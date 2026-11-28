@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-28T16:35:34+01:00",
+ "maj": "2026-11-28T18:36:33+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:18+01:00"
+   "le": "2026-11-28T18:34:16+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:23+01:00"
+   "le": "2026-11-28T18:34:21+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:27+01:00"
+   "le": "2026-11-28T18:34:25+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:30+01:00"
+   "le": "2026-11-28T18:34:29+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:34+01:00"
+   "le": "2026-11-28T18:34:34+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-28T16:33:37+01:00"
+   "le": "2026-11-28T18:34:37+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:41+01:00"
+   "le": "2026-11-28T18:34:41+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:45+01:00"
+   "le": "2026-11-28T18:34:46+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:50+01:00"
+   "le": "2026-11-28T18:34:50+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:54+01:00"
+   "le": "2026-11-28T18:34:54+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:33:58+01:00"
+   "le": "2026-11-28T18:34:59+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:02+01:00"
+   "le": "2026-11-28T18:35:03+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:06+01:00"
+   "le": "2026-11-28T18:35:07+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-28T16:34:09+01:00"
+   "le": "2026-11-28T18:35:12+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:13+01:00"
+   "le": "2026-11-28T18:35:16+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:16+01:00"
+   "le": "2026-11-28T18:35:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:20+01:00"
+   "le": "2026-11-28T18:35:26+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:24+01:00"
+   "le": "2026-11-28T18:35:32+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:28+01:00"
+   "le": "2026-11-28T18:35:36+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:33+01:00"
+   "le": "2026-11-28T18:35:43+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:37+01:00"
+   "le": "2026-11-28T18:35:47+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:41+01:00"
+   "le": "2026-11-28T18:35:51+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:45+01:00"
+   "le": "2026-11-28T18:35:55+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:48+01:00"
+   "le": "2026-11-28T18:36:00+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:52+01:00"
+   "le": "2026-11-28T18:36:04+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:34:59+01:00"
+   "le": "2026-11-28T18:36:08+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:35:03+01:00"
+   "le": "2026-11-28T18:36:12+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T16:35:06+01:00"
+   "le": "2026-11-28T18:36:17+01:00"
   }
  },
  "lues": 809,
@@ -888,6 +888,62 @@
    "reserve_le": "2026-11-27T02:21:36+01:00"
   },
   {
+   "titre": "Christ le Rédempteur semble flotter dans les nuages",
+   "resume": "Des images prises depuis un hélicoptère montrent la statue du Christ le Rédempteur au-dessus d’un océan de nuages à Rio de Janeiro. Le phénomène crée une illusion de flottement spectaculaire.",
+   "mots_cles": [
+    "C",
+    "h",
+    "r",
+    "i",
+    "s",
+    "t"
+   ],
+   "mots_cles_en": [
+    "C",
+    "h",
+    "r",
+    "i",
+    "s",
+    "t"
+   ],
+   "hashtags": [
+    "christredeemer",
+    "rio",
+    "nuages",
+    "illusions"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712775661743557902",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
+     "vues": 13600000,
+     "jaime": 3200000,
+     "commentaires": 16500,
+     "partages": 185100,
+     "date": 1795770583,
+     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "f7b7ccc6f7",
+   "score": 838,
+   "derniere_vue": 1795887390.1988115,
+   "vues": 13600000,
+   "jaime": 3200000,
+   "commentaires": 16500,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "sans_source",
+   "vu_le": "2026-11-28T18:36:33+01:00"
+  },
+  {
    "titre": "États-Unis : arrestation passagers à l’aéroport de Seattle",
    "resume": "Deux passagers ont été arrêtés à l’aéroport de Seattle avant leur vol, provoquant l’indignation des autorités locales. L’incident soulève des questions sur les politiques migratoires américaines.",
    "mots_cles": [
@@ -940,61 +996,6 @@
    "vu_le": "2026-11-24T20:46:45+01:00",
    "reserve_le": "2026-11-25T14:04:44+01:00",
    "video_id": "20261125-140606-2"
-  },
-  {
-   "titre": "Christ le Rédempteur flotte au-dessus des nuages",
-   "resume": "Une vidéo prise depuis un hélicoptère montre la statue du Christ le Rédempteur semblant flotter au-dessus d'un océan de nuages à Rio de Janeiro. La prise de vue a été réalisée lors d'un vol à haute altitude au-dessus de la ville.",
-   "mots_cles": [
-    "C",
-    "h",
-    "r",
-    "i",
-    "s",
-    "t"
-   ],
-   "mots_cles_en": [
-    "C",
-    "h",
-    "r",
-    "i",
-    "s",
-    "t"
-   ],
-   "hashtags": [
-    "christredeemer",
-    "rio",
-    "nuages"
-   ],
-   "insolite": 7,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 12800000,
-     "jaime": 3000000,
-     "commentaires": 15900,
-     "partages": 175800,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "35c5cdeebb",
-   "score": 823,
-   "derniere_vue": 1795880120.572692,
-   "vues": 12800000,
-   "jaime": 3000000,
-   "commentaires": 15900,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-28T10:02:28+01:00"
   },
   {
    "titre": "Explosion à Middletown capturée par drone",
@@ -4564,54 +4565,6 @@
    "vu_le": "2026-11-24T18:38:52+01:00"
   },
   {
-   "titre": "Macron inaugure nouvelle ligne Airbus A320 Toulouse",
-   "resume": "Emmanuel Macron visite l'usine Airbus de Toulouse pour l'inauguration d'une nouvelle ligne d'assemblage de l'A320. Un événement marquant pour l'industrie aéronautique française.",
-   "mots_cles": [
-    "Airbus",
-    "A320",
-    "Macron",
-    "Toulouse",
-    "industrie"
-   ],
-   "hashtags": [
-    "airbus",
-    "a320",
-    "macron",
-    "toulouse",
-    "aéronautique"
-   ],
-   "insolite": 2,
-   "videos": [
-    {
-     "id": "7711327867719814423",
-     "compte": "bfmtv",
-     "url": "https://www.tiktok.com/@bfmtv/video/7711327867719814423",
-     "vues": 924000,
-     "jaime": 94100,
-     "commentaires": 1009,
-     "partages": 4489,
-     "date": 1795433441,
-     "texte": "Ce lundi, le président de la République s'est rendu dans l'usine d'Airbus à Toulouse dans le cadre de l'inauguration d'une nouvelle ligne d'assemblage de l'A320. #macron #lycee #airbus",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711327867719814423?description=1&music_info=1"
-    }
-   ],
-   "id": "67ccec0235",
-   "score": 147,
-   "derniere_vue": 1795535043.6691308,
-   "vues": 924000,
-   "jaime": 94100,
-   "commentaires": 1009,
-   "hashtags_viraux": [
-    "macron",
-    "lycee",
-    "airbus"
-   ],
-   "statut": "utilise",
-   "vu_le": "2026-11-24T16:44:03+01:00",
-   "video_id": "20261124-194231-1"
-  },
-  {
    "titre": "Interview ratée Cristina Córdula sur RMC",
    "resume": "Cristina Córdula a participé à l’émission *Pire Interview* sur RMC, où son comportement a suscité des réactions mitigées. L’incident a été largement commenté sur les réseaux sociaux.",
    "mots_cles": [
@@ -6216,64 +6169,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
-  },
-  {
-   "titre": "Policier vole vélo à cycliste à Toulouse",
-   "resume": "Un policier a pris le vélo d'une cycliste à Toulouse, déclenchant une polémique virale. La Dépêche du Midi et des images partagées sur les réseaux sociaux alimentent le débat.",
-   "mots_cles": [
-    "police",
-    "vol",
-    "vélo",
-    "Toulouse",
-    "polémique"
-   ],
-   "hashtags": [
-    "policevolvélo",
-    "toulouse",
-    "polémiquesociale",
-    "justice",
-    "cycliste"
-   ],
-   "insolite": 9,
-   "videos": [
-    {
-     "id": "7710976210918001952",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7710976210918001952",
-     "vues": 647800,
-     "jaime": 48500,
-     "commentaires": 1270,
-     "partages": 6469,
-     "date": 1795351553,
-     "texte": "À Toulouse, la scène fait le tour des réseaux sociaux depuis vendredi. Sur des images publiées par @le.media.toulousain, on voit un policier se jeter sur une cycliste en pleine rue, lui prendre son vélo puis pédaler tant bien que mal, la propriétaire courant derrière lui. Selon La Dépêche du Midi et ici Occitanie, l'agent poursuivait un lycéen soupçonné d'avoir lancé un projectile en marge d'une m",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7710976210918001952?description=1&music_info=1"
-    },
-    {
-     "id": "7712514053561650434",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712514053561650434",
-     "vues": 937800,
-     "jaime": 49800,
-     "commentaires": 1121,
-     "partages": 3843,
-     "date": 1795712400,
-     "texte": "🔴 Une vidéo virale, tournée mi-novembre en marge d'une manifestation à Toulouse, montre un policier réquisitionnant le vélo d'une passante pour poursuivre un jeune homme. ➡️ En avait-il le droit ? Une équipe de TF1 se penche sur ce que dit la loi.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712514053561650434?description=1&music_info=1"
-    }
-   ],
-   "id": "8446b43f08",
-   "score": 79,
-   "derniere_vue": 1795535043.6691308,
-   "vues": 1585600,
-   "jaime": 98300,
-   "commentaires": 2391,
-   "hashtags_viraux": [],
-   "statut": "utilise",
-   "vu_le": "2026-11-24T16:44:03+01:00",
-   "video_id": "20261125-224006-1"
   },
   {
    "titre": "Garçon de trois ans court à Idaho",
