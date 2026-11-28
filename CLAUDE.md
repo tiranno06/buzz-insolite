@@ -1062,3 +1062,12 @@ vidéo redessinée). Corrigé :
 - Plan rapproché au milieu des épaves sur le bulldozer (angle « côté » du scénario = plan de choc) → un plan rapproché
   imposé n'est gardé que si un vrai choc / explosion / chute arrive à l'objet filmé à ±3 s, sinon plan large
   (`plans_camera`). Tests : `TestCorrectionsGizehR8`.
+
+## Analyse de Gizeh r9 (28/11, 100/100, 62 min) et corrections
+Bons : nuit réelle (17 h 40 en novembre au Caire), carte satellite de nuit avec voile léger, choc → feu → secours, 3D
+contrôlée avant le rendu (5 défauts vus, 10 plans passés en large), rendu sur 12 machines en 4 min (2 fois).
+Défauts : 1) épaves en feu jusqu'à la fin alors que la règle V6 avait placé l'extinction : au contrôle final, l'IA « ne
+voyait pas le bulldozer » et `corriger_anime` a RETIRÉ les actions de la phrase (extinction + bulldozer) → jamais retirés :
+`eteindre`, `arroser`, et les actions des secours / engins / personnes ; 2) 18 min de redessin partiel de 42 s sur UNE
+machine (phrase redite au 2e tour = sous-titres décalés) → redessin partiel seulement pour ≤ max(10 s, 15 % de la vidéo),
+sinon rendu complet réparti (~4 min). Tests : `TestCorrectionsGizehR9`.

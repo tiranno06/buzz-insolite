@@ -664,8 +664,13 @@ def corriger_anime(script, fautifs, tour, journal=print):
                 cad[str(i)] = "large"; sc["cadres"] = cad; n += 1
             else:
                 avant = len(sc.get("actions") or [])
+                # (Gizeh r9, 28/11 : l'IA « ne voit pas le bulldozer » → l'extinction et le bulldozer étaient retirés, les
+                # épaves brûlaient jusqu'à la fin) jamais retirés : le cœur du récit, l'extinction, l'arrosage, et ce que
+                # font les secours et les engins (les retirer rend la scène encore plus fausse)
+                types = {o.get("id"): o.get("type") for o in sc.get("objets") or []}
                 sc["actions"] = [a for a in sc.get("actions") or [] if str(a.get("phrase")) != str(i)
-                                 or a.get("faire") in ("bruler", "exploser", "heurter", "se_coucher", "deverser")]
+                                 or a.get("faire") in ("bruler", "exploser", "heurter", "se_coucher", "deverser", "eteindre", "arroser")
+                                 or types.get(a.get("objet")) in ("bulldozer", "police", "ambulance", "pompiers", "personne", "foule")]
                 n += avant != len(sc["actions"])
         for sc in anim.get("scenes") or []:
             if i in (sc.get("phrases") or []) and tour > 0:

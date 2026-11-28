@@ -2268,3 +2268,20 @@ class TestCorrectionsGizehR8(unittest.TestCase):
         actions = [{"objet": "citerne", "faire": "bruler", "a": 2.0, "duree": 5}, {"objet": "bulldozer", "faire": "avancer", "a": 20.0, "duree": 4}]
         cam = realisateur.plans_camera(actions, objets, "citerne", 40, cadres=[(20.0, "cote", "bulldozer")])
         self.assertFalse([p for p in cam if p.get("suivre") == "bulldozer" and p.get("_cle") == "heurter"])
+
+
+class TestCorrectionsGizehR9(unittest.TestCase):
+    """28/11, Gizeh r9 : la correction automatique retirait l'extinction du feu et le bulldozer (épaves en feu jusqu'à la fin)."""
+
+    def test_extinction_et_secours_jamais_retires(self):
+        from robot import controle
+        script = {"animation": {"scenes": [{"type": "3d", "phrases": [9],
+                                            "objets": [{"id": "citerne", "type": "citerne"}, {"id": "b", "type": "bulldozer"}, {"id": "v", "type": "voiture"}],
+                                            "actions": [{"objet": "citerne", "faire": "eteindre", "phrase": 9},
+                                                        {"objet": "b", "faire": "avancer", "phrase": 9},
+                                                        {"objet": "v", "faire": "avancer", "phrase": 9}]}]}}
+        controle.corriger_anime(script, {9: ("3D : incoherent", "anime")}, 1, journal=lambda *a: None)
+        faits = [(a["objet"], a["faire"]) for a in script["animation"]["scenes"][0]["actions"]]
+        self.assertIn(("citerne", "eteindre"), faits)
+        self.assertIn(("b", "avancer"), faits)
+        self.assertNotIn(("v", "avancer"), faits)                    # le reste peut toujours être retiré

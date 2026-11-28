@@ -965,8 +965,11 @@ def rendre_partiel(ancien_json, sb, video, sortie, journal=print, pas=0.5):
                 fenetres.append([a, b])
         fenetres = [(a, min(b, duree)) for a, b in fenetres]
         refait = sum(b - a for a, b in fenetres)
-        if refait > 0.7 * duree:
-            return None                                                # presque tout change : rendu complet (réparti)
+        # (Gizeh r9, 28/11 : 42 s redessinées sur UNE machine = 18 min, quand 12 machines font toute la vidéo en 4 min) le
+        # redessin partiel se fait sur cette machine : il ne vaut que pour un court passage, sinon rendu complet réparti
+        if refait > max(10.0, 0.15 * duree):
+            journal(f"  {refait:.0f} s à redessiner : rendu complet sur toutes les machines (plus rapide)")
+            return None
         nouveau_json = os.path.join(tmp, "nouveau.json")
         with open(nouveau_json, "w", encoding="utf-8") as f:
             json.dump(sb, f, ensure_ascii=False)
