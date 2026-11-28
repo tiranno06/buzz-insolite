@@ -310,7 +310,8 @@ dialog form { position: absolute; top: 6px; right: 6px; }
         <h3>🎙️ Voix et description</h3>
         <div class="grille2">
           <label class="champ">Voix <select id="r-voix">
-            <option value="chatterbox-bernard">Homme (voix choisie, par défaut)</option>
+            <option value="qwen-bernard">Homme (Qwen3, choisi le 28/11, par défaut)</option>
+            <option value="chatterbox-bernard">Homme (Chatterbox, l'ancienne voix)</option>
             <option value="kokoro-ff_siwis">Femme</option></select></label>
           <label class="champ">Vitesse <span>0,80 = choisi le 24/11 ; plus petit = plus rapide</span><input type="number" id="r-vitesse" min="0.65" max="1.1" step="0.01"></label>
           <label class="champ">Style des vidéos <span>« Animé » : tout est dessiné (cartes, chiffres, 3D), aucune image d'un autre média</span><select id="r-style">
@@ -380,7 +381,7 @@ const DEMO_DATA = {
   "journal.json": { evenements: [{ date: ilya(2), niveau: "info", texte: "🎬 Nouvelle vidéo « 1 an enfermés sur « Mars » » (62 s, 13 écrans illustrés)" },
     { date: ilya(0.5), niveau: "info", texte: "🔥 Buzz : 1 sujet(s) au-dessus des seuils" }] },
   "reglages.json": { buzz: { comptes: ["hugodecrypte", "brut", "bfmtv"], vues_min: 500000, jaime_min: 10000, commentaires_min: 1000, heures: 72 },
-    video: { voix: "chatterbox-bernard", vitesse: 0.8 }, publication: { mode: "cocher", auto: true, heures: ["12:30", "19:00"], compte: "" },
+    video: { voix: "qwen-bernard", vitesse: 0.8 }, publication: { mode: "cocher", auto: true, heures: ["12:30", "19:00"], compte: "" },
     creation: { auto: false, par_jour: 2, heures: ["07:15", "16:15"] }, hashtags: { fixes: ["#insolite", "#actu", "#buzz"], nombre: 6 } },
   "garde.json": {},
   "prononciation.json": { mots: { "Ferguson": { dire: "Feurgueusonne", source: "auteur" }, "Gueye": { dire: "Guèye", source: "robot" } } },
@@ -677,7 +678,7 @@ function remplirReglages() {
   const E = (D["buzz.json"] || {}).comptes || {};
   $("#r-comptes-etat").textContent = Object.keys(E).length ? "Dernier relevé : " + Object.entries(E).map(([k, e]) => `${e.ok ? "🟢" : "🔴"} @${k}`).join("  ") : "";
   $("#r-style").value = V.style === "classique" ? "classique" : "anime";
-  $("#r-voix").value = ["chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "chatterbox-bernard"; $("#r-vitesse").value = V.vitesse ?? 0.8;
+  $("#r-voix").value = ["qwen-bernard", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-bernard"; $("#r-vitesse").value = V.vitesse ?? 0.8;
   $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;
   const MH = (D["stats.json"] || {}).meilleures_heures || [];

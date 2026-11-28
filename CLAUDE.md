@@ -99,8 +99,8 @@ commentaires, commits, textes du site), explications simples, sans jargon.
   au moins), formats, musiques, hashtags qui marchent → stats.json, onglet 📊 Stats ; `publication.heures_auto` = publier aux
   meilleures heures.
 
-- **Voix proposées sur le site** (demande de l'auteur du 25/11) : seulement les 2 voix non robotiques retenues — Homme
-  (`chatterbox-bernard`, par défaut) et Femme (`kokoro-ff_siwis`). Les autres restent dans le code (secours) mais ne sont
+- **Voix proposées sur le site** (demande de l'auteur du 25/11) : seulement les voix non robotiques retenues — Homme
+  (`qwen-bernard`, par défaut depuis le 28/11 ; `chatterbox-bernard` avant) et Femme (`kokoro-ff_siwis`). Les autres restent dans le code (secours) mais ne sont
   plus proposées.
 
 ## Contrôle qualité en 4 niveaux (demande de l'auteur du 24/11 : « comme l'autre projet », correction du seul passage fautif)
@@ -1016,10 +1016,12 @@ mois par `dictionnaires.yml` ; `phonetique.complet(langue)` passe avant WikiPron
 (`phonetique.LANGUES`, `api_langue`, `references`). L'IA des noms étrangers reçoit ces prononciations de référence
 (`_refs_texte`) ; sans IA, la conversion de la prononciation française. Cache creer.yml `phonetique-v3-<mois>`.
 Tests : `TestDictionnairesPhonetiques`.
-- **Qwen3-TTS 0.6B** (Apache 2.0, `robot/qwen_voix.py`, voix `qwen-bernard`, même voix imitée) : voix d'homme de SECOURS
-  quand Chatterbox est en panne (avant : femme Kokoro) ; espace à part ~/venv-qwen installé seulement le jour où il sert
-  (`voix._python_qwen`) ; accélérée (`0,90 / vitesse`, demande de l'auteur). `VOIX_QWEN=0` pour la couper. L'auteur compare
-  encore Chatterbox et Qwen3 pour choisir la voix par défaut.
+- **Qwen3-TTS 0.6B = VOIX PAR DÉFAUT depuis le 28/11** (choix de l'auteur après écoute des deux ; Apache 2.0,
+  `robot/qwen_voix.py`, voix `qwen-bernard`, même voix imitée bernard.wav) : `commun` + `reglages.json` + site (Réglages →
+  Voix : Homme Qwen3 / Homme Chatterbox / Femme). Panne → Chatterbox (homme), puis Kokoro (femme) (`voix._preparer`,
+  `_tentes`). Espace à part ~/venv-qwen + modèle dans ~/.cache/hf-qwen (`HF_HOME`), en cache dans creer.yml et essai.yml
+  (`qwen-v1-py312-0.1.1`) ; installé à la volée sinon (`voix._python_qwen`). Accélérée (`0,90 / vitesse`, demande de
+  l'auteur). `VOIX_QWEN=0` pour la couper. Essai de la nuit : Qwen3 puis Chatterbox. Tests : `TestVoixQwenParDefaut`.
 - **Sons Freesound** (`robot/freesound.py`, CC0 seulement, clé gratuite facultative `FREESOUND_API_KEY`) et **GDELT**
   (`sources.gdelt`, presse mondiale, 2 appels espacés de 6 s) ajoutés. Écartés : Sonniss (refuse les robots, 403), Stable
   Audio (dépendances incompatibles), IA locale qui voit SmolVLM / Moondream (jugements faux à l'essai).

@@ -23,9 +23,10 @@ KOKORO = {"kokoro-ff_siwis": "femme", "kokoro-pm_alex": "homme (Alex)", "kokoro-
 # Voix choisie par l'auteur le 24/11/2026 : homme français sans accent, Chatterbox Multilingual (MIT) qui imite « Bernard »
 # (lecteur LibriVox, domaine public). Tourne dans son propre espace Python (robot/chatterbox_voix.py, CHATTERBOX_PYTHON).
 CHATTERBOX = {"chatterbox-bernard": "homme français (Bernard)"}
-# voix d'homme de SECOURS (28/11) : Qwen3-TTS 0.6B (Apache 2.0) imite la même référence ; prend le relais de Chatterbox
-QWEN = {"qwen-bernard": "homme français (Bernard, secours Qwen3-TTS)"}
-REFERENCES = {"chatterbox-bernard": "bernard.wav"}
+# voix d'homme PAR DÉFAUT depuis le 28/11 (choix de l'auteur après écoute) : Qwen3-TTS 0.6B (Apache 2.0), même référence ;
+# Chatterbox devient la voix d'homme de secours
+QWEN = {"qwen-bernard": "homme français (Bernard, Qwen3-TTS)"}
+REFERENCES = {"chatterbox-bernard": "bernard.wav", "qwen-bernard": "bernard.wav"}
 KOKORO_FICHIERS = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 _KOKORO = None
 
@@ -178,6 +179,8 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
                        "phrases": [{"texte": textes[i], "chemin": bruts[i], "emotion": emotions[i]} for i in g]},
                       f, ensure_ascii=False)
         env = dict(os.environ, OMP_NUM_THREADS=str(coeurs), MKL_NUM_THREADS=str(coeurs), CHATTERBOX_COEURS=str(coeurs))
+        if moteur == "qwen":                          # modèle de Qwen3 dans son propre cache (creer.yml)
+            env["HF_HOME"] = os.environ.get("QWEN_HF_HOME") or os.path.expanduser("~/.cache/hf-qwen")
         procs.append(subprocess.Popen([py, os.path.join(RACINE, "robot", script), travail], env=env))
     erreurs = []
     for p in procs:
@@ -262,7 +265,7 @@ def preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, memoire=None
     return nom_voix
 
 
-def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None):
+def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=()):
     """Voix de toutes les phrases : p["son"] doit être donné ; remplit p["duree"] et p["mots"].
     Chatterbox (un peu au hasard d'un essai à l'autre) : une phrase mal comprise par Whisper (< 75 % des mots) est refaite
     une fois. Si Chatterbox est en panne, la voix Kokoro (femme) prend le relais pour toute la vidéo."""
@@ -278,12 +281,14 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None):
                             [emotion(phrases[i]["voix"], phrases[i].get("_premiere", False)) for i in a_faire],
                             moteur=moteur, journal=journal)
             except Exception as e:
-                if moteur == "chatterbox" and os.environ.get("VOIX_QWEN", "1") != "0":
-                    # (28/11) d'abord la voix d'homme de secours Qwen3-TTS (même voix imitée), puis seulement Kokoro femme
-                    journal(f"  ⚠️ voix Chatterbox en panne ({str(e)[:120]}) : voix d'homme de secours Qwen3-TTS")
-                    return _preparer(phrases, "qwen-bernard", vitesse, journal, suivi)
+                # (28/11) l'autre voix d'homme d'abord (Qwen3 par défaut ↔ Chatterbox, même voix imitée), puis Kokoro femme
+                tentes = tuple(_tentes) + (nom_voix,)
+                autre = "chatterbox-bernard" if moteur == "qwen" else "qwen-bernard"
+                if autre not in tentes and not (autre in QWEN and os.environ.get("VOIX_QWEN", "1") == "0"):
+                    journal(f"  ⚠️ voix {moteur} en panne ({str(e)[:120]}) : voix d'homme de secours {autre}")
+                    return _preparer(phrases, autre, vitesse, journal, suivi, tentes)
                 journal(f"  ⚠️ voix {moteur} en panne ({str(e)[:120]}) : voix Kokoro à la place")
-                return _preparer(phrases, "kokoro-ff_siwis", vitesse, journal, suivi)
+                return _preparer(phrases, "kokoro-ff_siwis", vitesse, journal, suivi, tentes)
             refaire = []
             for i, b in zip(a_faire, bruts):
                 p = phrases[i]

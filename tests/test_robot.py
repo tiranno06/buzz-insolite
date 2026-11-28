@@ -2154,3 +2154,26 @@ class TestDictionnairesPhonetiques(unittest.TestCase):
                 mock.patch("robot.depot.enregistrer", side_effect=lambda f, msg: f()):
             self.P.enregistrer_appris({"Caire": "Kaïr", "Zorglub": "Zorgloub"}, journal=lambda *a: None)
         self.assertNotIn("Caire", ecrit["mots"]); self.assertIn("Zorglub", ecrit["mots"])
+
+
+class TestVoixQwenParDefaut(unittest.TestCase):
+    """28/11 : l'auteur préfère Qwen3 → voix d'homme par défaut ; panne = Chatterbox (homme), puis Kokoro (femme)."""
+
+    def test_defaut(self):
+        import json
+        from robot import commun
+        self.assertIn('"voix": "qwen-bernard"', open(commun.__file__, encoding="utf-8").read())
+        self.assertEqual(json.load(open("docs/donnees/reglages.json", encoding="utf-8"))["video"]["voix"], "qwen-bernard")
+
+    def test_ordre_des_secours(self):
+        from unittest import mock
+        from robot import voix
+        essais = []
+
+        def panne(textes, bruts, emotions=None, moteur="chatterbox", journal=print):
+            essais.append(moteur); raise RuntimeError("panne")
+        with mock.patch.object(voix, "_chatterbox", side_effect=panne), \
+                mock.patch.object(voix, "_dire_kokoro", side_effect=RuntimeError("stop")):
+            with self.assertRaises(RuntimeError):
+                voix._preparer([{"voix": "Bonjour à tous.", "son": "/tmp/x.wav"}], "qwen-bernard", 0.8, journal=lambda *a: None)
+        self.assertEqual(essais, ["qwen", "chatterbox"])

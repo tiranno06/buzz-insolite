@@ -1,7 +1,7 @@
 """Essai complet de chaque nuit (amélioration 16 du 25/11) : chaque maillon de la fabrication est essayé pour de vrai,
 SANS publier ni ajouter de vidéo sur le site, pour qu'une panne soit trouvée avant les vraies vidéos.
 
-Maillons essayés : tests du code (montage complet compris), voix d'homme (Chatterbox, 1 phrase), calage des mots
+Maillons essayés : tests du code (montage complet compris), voix d'homme (Qwen3 et Chatterbox, 1 phrase), calage des mots
 (Whisper), téléchargement d'une vidéo TikTok d'origine, recadrage et agrandissement (OpenCV), orthographe (LanguageTool),
 IA qui écrit, IA qui voit. Résultat : sante.json → « essai_nuit » (onglet Santé) ; une panne est écrite dans le journal.
 """
@@ -42,9 +42,15 @@ def main():
     wav = os.path.join(d, "voix.wav")
 
     def voix_homme():
-        voix._chatterbox(["Bonsoir, ceci est l'essai de la nuit."], [wav], [0.5])
+        voix._chatterbox(["Bonsoir, ceci est l'essai de la nuit."], [wav], [0.5], moteur="qwen")
         return f"{voix.duree(wav):.1f} s de voix"
-    res.append(_essai("Voix d'homme (Chatterbox)", voix_homme))
+
+    def voix_secours():
+        w2 = os.path.join(d, "voix2.wav")
+        voix._chatterbox(["Bonsoir, ceci est l'essai de la nuit."], [w2], [0.5])
+        return f"{voix.duree(w2):.1f} s de voix"
+    res.append(_essai("Voix d'homme (Qwen3, par défaut)", voix_homme))
+    res.append(_essai("Voix d'homme de secours (Chatterbox)", voix_secours))
     res.append(_essai("Calage des mots (Whisper)", lambda: f"{len(voix.mots_entendus(wav))} mots entendus"))
 
     video = os.path.join(d, "tiktok.mp4")
