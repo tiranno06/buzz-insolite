@@ -330,7 +330,7 @@ def monter(script, dossier, sortie, suivi=None):
 
 
 # ------------------------------------------------------------------ nouveau style « 100 % fabriqué » (demande de l'auteur du 26/11)
-def monter_anime(script, dossier, sortie, suivi=None):
+def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
     """Vidéo entièrement dessinée (robot/rendu : cartes, chiffres, 3D, sous-titres sans fond noir) + la même voix, la même
     musique et le même réglage du son que le montage classique. Le rendu (le plus long) n'est refait que si l'image change
     (texte, scènes ou calage des mots). Renvoie la durée de la vidéo."""
@@ -361,6 +361,16 @@ def monter_anime(script, dossier, sortie, suivi=None):
             mots.append(dict(m=m, d=round(debuts[i] + tm[k][0], 3), f=round(debuts[i] + tm[k][1], 3),
                              cle=V.norm(m) in cles or bool(re.search(r"\d", m))))
     sb = realisateur.pour_rendu(anim, script, debuts, mots, total, script.get("source_courte", ""))
+    # (28/11) VITESSE : la 3D est contrôlée par l'IA sur des IMAGES FIXES avant le rendu (2 tours de corrections au plus),
+    # puis la vidéo n'est dessinée qu'UNE fois. Avant : vidéo entière, IA, correction, vidéo entière redessinée (Gizeh r7 :
+    # 42 min de rendu + 44 min de contrôle final)
+    if avant_rendu:
+        for tour in range(2):
+            if not avant_rendu(sb, debuts, tour):
+                break
+            anim = script["animation"]
+            sb = realisateur.pour_rendu(anim, script, debuts, mots, total, script.get("source_courte", ""))
+        script["_3d_regarde"] = True
     # (28/11) APERÇU EN DIRECT sur le site : le storyboard part tout de suite (avant le rendu) ; le site le fait jouer dans
     # le navigateur avec le même moteur 3D, à la version exacte du code (GITHUB_SHA)
     sb["moteur"] = os.environ.get("GITHUB_SHA", "main")

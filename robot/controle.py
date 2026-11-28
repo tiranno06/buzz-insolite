@@ -544,6 +544,8 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
         if os.path.exists(img) and os.path.getsize(img) > 0:
             lots.append((i, img))
     if anime:                                             # reconstitution 3D : une IA regarde chaque plan (27/11)
+        if script.get("_3d_regarde"):                     # (28/11) déjà regardée sur images fixes AVANT le rendu
+            return fautifs
         return _regarder_anime(lots, script, fautifs, B, journal, sans_ia)
     if sans_ia:
         B.saute("regard de l'IA sur la vidéo finie (mode secours)")
@@ -620,6 +622,31 @@ def _regarder_anime(lots, script, fautifs, B, journal, sans_ia):
             else:
                 import time; time.sleep(60 * (essai + 1))
     return fautifs
+
+
+def regarder_3d_avant_rendu(script, sb, debuts, dossier, B, journal=print, sans_ia=False):
+    """(28/11) Une image fixe par phrase filmée en 3D, dessinée en quelques secondes, regardée par l'IA AVANT le rendu
+    complet. Renvoie les plans fautifs (même forme que controle_video)."""
+    from . import realisateur
+    if sans_ia:
+        return {}
+    ph = script["phrases"]
+    bases = sorted((s_ for s_ in sb.get("scenes") or [] if s_.get("type") in realisateur.BASES), key=lambda s_: s_.get("debut", 0))
+    temps, numeros = [], []
+    for i, p in enumerate(ph):
+        t = debuts[i] + min(1.2, (p.get("duree") or 2) / 2)
+        decor = next((s_ for s_ in reversed(bases) if s_.get("debut", 0) <= t), None)
+        if decor and decor.get("type") == "3d":
+            temps.append(t); numeros.append(i)
+    if not temps:
+        return {}
+    try:
+        fichiers = realisateur.apercus(sb, temps, os.path.join(dossier, "apercus"), journal)
+    except Exception as e:
+        B.saute(f"images fixes de la 3D ({str(e)[:80]})")
+        return {}
+    lots = [(i, f) for i, f in zip(numeros, fichiers) if os.path.exists(f) and os.path.getsize(f) > 0]
+    return {i: v for i, v in _regarder_anime(lots, script, {}, B, journal, False).items() if v[1] == "anime"}
 
 
 def corriger_anime(script, fautifs, tour, journal=print):

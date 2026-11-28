@@ -2177,3 +2177,36 @@ class TestVoixQwenParDefaut(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 voix._preparer([{"voix": "Bonjour à tous.", "son": "/tmp/x.wav"}], "qwen-bernard", 0.8, journal=lambda *a: None)
         self.assertEqual(essais, ["qwen", "chatterbox"])
+
+
+class TestControle3DAvantRendu(unittest.TestCase):
+    """28/11 (« la construction met une éternité ») : la 3D est regardée sur des images fixes AVANT le rendu, une seule fois."""
+
+    def test_images_seulement_sur_la_3d_et_pas_de_2e_regard(self):
+        from unittest import mock
+        from robot import controle
+        script = {"phrases": [{"ecrit": "Carte.", "duree": 3}, {"ecrit": "Le choc.", "duree": 3}, {"ecrit": "Le feu.", "duree": 3}]}
+        sb = {"scenes": [{"type": "carte", "debut": 0}, {"type": "3d", "debut": 3}, {"type": "chiffre", "debut": 6}]}
+        vus = {}
+
+        def apercus(sb_, temps, dossier, journal=print):
+            vus["temps"] = temps
+            return [os.path.join(dossier, f"img{k:02d}.jpg") for k in range(len(temps))]
+        B = mock.Mock()
+        with mock.patch("robot.realisateur.apercus", side_effect=apercus), \
+                mock.patch("os.path.exists", return_value=True), mock.patch("os.path.getsize", return_value=10), \
+                mock.patch.object(controle, "_regarder_anime", return_value={2: ("3D : flotte", "anime")}):
+            f = controle.regarder_3d_avant_rendu(script, sb, [0, 3, 6], "/tmp", B, journal=lambda *a: None)
+        self.assertEqual(len(vus["temps"]), 2)                       # phrases 2 et 3 (la 3D reste sous l'encadré)
+        self.assertEqual(f, {2: ("3D : flotte", "anime")})
+        self.assertEqual(controle.regarder_3d_avant_rendu(script, sb, [0, 3, 6], "/tmp", B, sans_ia=True), {})
+
+    def test_machines_selon_les_places_libres(self):
+        from unittest import mock
+        from robot import realisateur
+        en_cours = json.dumps([{"workflowName": "Créer des vidéos"}, {"workflowName": "Métronome"}])
+        rep = lambda *a, **k: mock.Mock(returncode=0, stdout=en_cours if "in_progress" in a else "[]")
+        with mock.patch.object(realisateur, "_gh", side_effect=rep):
+            self.assertEqual(realisateur.places_libres(), 20 - 2 - 3)          # création = 2, métronome = 1
+        with mock.patch.object(realisateur, "_gh", return_value=mock.Mock(returncode=1, stdout="")):
+            self.assertIsNone(realisateur.places_libres())

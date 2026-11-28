@@ -454,7 +454,18 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             noms = list(dict.fromkeys(noms))[:4]
             script["sources_ecran"] = ("Sources : " + ", ".join(noms)) if noms else ""
             E["accroche_faite"] = True
-        E["duree"] = monter(script, dossier, fichier, suivi=lambda k, nb: avancement.progres(68 + 18 * k / nb, f"écran {k}/{nb}"))
+        options = {}
+        if anime and not simulation():                    # (28/11) 3D contrôlée sur images fixes AVANT le rendu
+            def avant_rendu(sb, debuts, tour):
+                avancement.etape(pre + f"Contrôle de la 3D avant le rendu (tour {tour + 1})", 68)
+                f = controle.regarder_3d_avant_rendu(script, sb, debuts, dossier, B, journal, sans_ia=secours)
+                if not f:
+                    return False
+                journal(f"  3D vue avant le rendu (tour {tour + 1}) : " + ", ".join(f"écran {i + 1} ({p})" for i, (p, _) in f.items()))
+                return controle.corriger_anime(script, f, tour, journal) > 0
+            options["avant_rendu"] = avant_rendu
+        E["duree"] = monter(script, dossier, fichier, suivi=lambda k, nb: avancement.progres(68 + 18 * k / nb, f"écran {k}/{nb}"),
+                            **options)
     etape("montage", 68, montage_)
 
     # ---------- 6. contrôle 4/4 : la vidéo finie (boucle jusqu'à zéro problème ; le tour en cours est gardé)

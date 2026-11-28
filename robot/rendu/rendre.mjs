@@ -1,6 +1,8 @@
 // Enregistre une vidéo « 100 % fabriquée » : ouvre page.html dans Chromium sans écran, dessine chaque image (rendre(t))
 // et l'envoie à ffmpeg. 30 images par seconde, 1080 × 1920, H.264 de haute qualité. Le son est ajouté ensuite (Python).
 //   node robot/rendu/rendre.mjs storyboard.json sortie.mp4 [--debut 0] [--fin 10] [--ips 30] [--processus 2]
+//   node robot/rendu/rendre.mjs storyboard.json dossier --images 1.2,5.8,…   (28/11) quelques IMAGES FIXES seulement (img00.jpg…),
+//   en quelques secondes : l'IA contrôle la 3D AVANT le rendu complet (avant : vidéo entière redessinée à chaque défaut vu)
 // Plusieurs morceaux de la vidéo peuvent être dessinés en même temps (--processus, un par paire de cœurs), puis recollés.
 import { createRequire } from "node:module";
 import http from "node:http";
@@ -88,8 +90,31 @@ async function morceau(n, a, b, fichier) {   // dessine les images de a à b (se
   await page.close();
 }
 
+async function imagesFixes(temps, dossier) {   // une image (540 × 960) à chaque instant demandé, pour le contrôle de l'IA
+  fs.mkdirSync(dossier, { recursive: true });
+  const page = await navigateur.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const erreurs = [];
+  page.on("pageerror", e => erreurs.push(e.message));
+  await page.goto(ADRESSE);
+  await page.waitForFunction(() => typeof window.charger === "function", null, { timeout: 60000 }).catch(() => {});
+  await page.evaluate(s => window.charger(s), sb);
+  const cdp = await page.context().newCDPSession(page);
+  for (const [k, t] of temps.entries()) {
+    await page.evaluate(x => window.rendre(x), Math.round(t * IPS) / IPS);
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 80,
+      clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 0.5 } });
+    fs.writeFileSync(path.join(dossier, `img${String(k).padStart(2, "0")}.jpg`), Buffer.from(data, "base64"));
+  }
+  if (erreurs.length) throw new Error("page de rendu : " + erreurs.join(" | "));
+  await page.close();
+}
+
 const debutCalcul = Date.now();
 try {
+  if (opt("images") !== null) {
+    await imagesFixes(opt("images").split(",").filter(Boolean).map(Number), sortie);
+    console.log(`images fixes terminées en ${Math.round((Date.now() - debutCalcul) / 1000)} s : ${sortie}`);
+  } else {
   const duree = FIN - DEBUT, n = Math.min(PROC, Math.max(1, Math.floor(duree / 4)));
   if (n === 1) await morceau(0, DEBUT, FIN, sortie);
   else {
@@ -104,6 +129,7 @@ try {
     fs.rmSync(dossier, { recursive: true, force: true });
   }
   console.log(`rendu terminé en ${Math.round((Date.now() - debutCalcul) / 1000)} s : ${sortie}`);
+  }
 } finally {
   await navigateur.close(); serveur.close();
 }

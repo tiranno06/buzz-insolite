@@ -817,6 +817,49 @@ def _rendre_reparti(fichier, sortie, n, duree, journal):
         _gh("release", "delete", tag, "--yes", "--cleanup-tag")
 
 
+# (28/11, l'auteur : « active le maximum de machines possible sans créer aucun problème ») GitHub accepte 20 tâches en même
+# temps pour un compte gratuit ; d'autres tournent déjà (métronome, garde, autres vidéos) : le robot les compte et ne prend que
+# les places LIBRES, avec une marge de 2. Au-delà de 12 machines, chacune passerait plus de temps à s'installer (~2-3 min)
+# qu'à dessiner. Les cœurs : le moteur 3D (SwiftShader) occupe déjà les 4 cœurs de chaque machine (mesuré : même temps avec 2
+# ou 4 dessins en parallèle).
+LIMITE_GITHUB, MARGE_MACHINES, MACHINES_MAX = 20, 2, 12
+
+
+def places_libres():
+    """Nombre de machines GitHub encore libres (None si inconnu). Une création de vidéo en cours compte pour 2 (sa machine et
+    ses morceaux), les autres tâches pour 1."""
+    occupees = 0
+    for statut in ("in_progress", "queued"):
+        r = _gh("run", "list", "--status", statut, "--limit", "100", "--json", "workflowName", timeout=60)
+        if r.returncode:
+            return None
+        try:
+            occupees += sum(2 if "créer" in (x.get("workflowName") or "").lower() or "creer" in (x.get("workflowName") or "").lower()
+                            else 1 for x in json.loads(r.stdout or "[]"))
+        except ValueError:
+            return None
+    return max(0, LIMITE_GITHUB - MARGE_MACHINES - occupees)
+
+
+def apercus(sb, temps, dossier, journal=print):
+    """(28/11) IMAGES FIXES de la reconstitution aux instants demandés, sans dessiner la vidéo : quelques secondes au lieu
+    de plusieurs minutes. Sert au contrôle de la 3D par l'IA AVANT le rendu complet. Renvoie la liste des fichiers."""
+    from .commun import reglages
+    sb = dict(sb, echelle_3d=float(reglages()["video"].get("echelle_3d") or 0.6667))
+    os.makedirs(dossier, exist_ok=True)
+    fichier = os.path.join(dossier, "storyboard.json")
+    with open(fichier, "w", encoding="utf-8") as f:
+        json.dump(sb, f, ensure_ascii=False)
+    r = subprocess.run(["node", os.path.join(RACINE, "robot", "rendu", "rendre.mjs"), fichier, dossier,
+                        "--images", ",".join(f"{t:.3f}" for t in temps)], capture_output=True, text=True, timeout=1800)
+    if r.returncode:
+        raise RuntimeError(f"images fixes impossibles : {(r.stderr or r.stdout)[-300:]}")
+    for ligne in (r.stdout or "").splitlines():
+        if "terminées" in ligne:
+            journal(f"  {ligne}")
+    return [os.path.join(dossier, f"img{k:02d}.jpg") for k in range(len(temps))]
+
+
 def rendre(sb, sortie, journal=print):
     """Lance le rendu (Chromium + ffmpeg) ; vidéo SANS son, 30 images par seconde. Sur GitHub, réparti sur plusieurs
     machines (réglage video.rendu_machines) ; en cas de souci, tout est dessiné sur cette machine."""
@@ -826,8 +869,13 @@ def rendre(sb, sortie, journal=print):
     fichier = sortie + ".json"
     with open(fichier, "w", encoding="utf-8") as f:
         json.dump(sb, f, ensure_ascii=False)
-    n = max(1, min(8, int(V_.get("rendu_machines") or 1)))
+    n = max(1, min(MACHINES_MAX, int(V_.get("rendu_machines") or 1)))
     duree = float(sb.get("duree") or 0)
+    if n > 1 and os.environ.get("GITHUB_ACTIONS"):
+        libres = places_libres()
+        if libres is not None:
+            journal(f"  machines GitHub libres : {libres} (sur {LIMITE_GITHUB} au plus pour un compte gratuit)")
+            n = max(1, min(n, libres + 1))                              # (+1 : cette machine dessine aussi)
     if n > 1 and duree >= 20 and os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN") \
             and any(s.get("type") == "3d" for s in sb.get("scenes") or []):
         try:

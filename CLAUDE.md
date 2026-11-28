@@ -1025,3 +1025,17 @@ Tests : `TestDictionnairesPhonetiques`.
 - **Sons Freesound** (`robot/freesound.py`, CC0 seulement, clé gratuite facultative `FREESOUND_API_KEY`) et **GDELT**
   (`sources.gdelt`, presse mondiale, 2 appels espacés de 6 s) ajoutés. Écartés : Sonniss (refuse les robots, 403), Stable
   Audio (dépendances incompatibles), IA locale qui voit SmolVLM / Moondream (jugements faux à l'essai).
+
+## Vitesse de fabrication (28/11, l'auteur : « la construction met une éternité », « le maximum de machines », « tous les cœurs »)
+Mesuré sur Gizeh r7 (1 h 50) : rendu 3D 42 min + contrôle final 44 min (l'IA regardait la vidéo FINIE, un défaut = toute la
+vidéo redessinée). Corrigé :
+- **3D contrôlée AVANT le rendu sur images fixes** (`rendre.mjs --images t1,t2…` → `realisateur.apercus`,
+  `controle.regarder_3d_avant_rendu`, crochet `avant_rendu` de `montage.monter_anime`) : une image par phrase filmée en 3D
+  (16 images en 15 s pour Gizeh), l'IA juge, `corriger_anime` corrige (2 tours), puis la vidéo n'est dessinée qu'UNE fois ;
+  `script["_3d_regarde"]` : le contrôle final ne regarde plus la 3D (plus de 2e rendu). Test : `TestControle3DAvantRendu`.
+- **Rendu réparti sur le maximum de machines SANS risque** : `realisateur.places_libres` compte les tâches GitHub en cours
+  (limite 20 d'un compte gratuit, marge 2, une création = 2) ; jusqu'à 12 machines (`MACHINES_MAX`, réglage
+  `video.rendu_machines` 12) ; au-delà, l'installation (~2-3 min) coûte plus que le dessin. Morceau en retard = dessiné sur
+  place (jamais de vidéo cassée).
+- **Cœurs** : SwiftShader occupe déjà les 4 cœurs de chaque machine (mesuré : 6 s de feu en 133 s avec 2 ou 4 dessins en
+  parallèle) → réglage `--processus` inchangé. Coût mesuré : ~0,74 s par image et par machine sur un passage de feu.
