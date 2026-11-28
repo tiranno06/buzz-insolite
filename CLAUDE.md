@@ -1001,3 +1001,25 @@ Listes communautaires (awesome-free-llm-apis) relues ; retenues = gratuites, san
 ## Avant d'envoyer
 `python -m unittest discover -s tests` (aucun appel réseau ni IA ; ffmpeg nécessaire pour l'essai complet). Essai sans IA :
 `SIMULATION=1 python -m robot.principal --libre "Essai"`. ⚠️ Cet essai local écrit dans `docs/donnees` et `docs/miniatures` : `git checkout docs/ && git clean -fd docs/miniatures` AVANT d'envoyer (26/11 : une fausse vidéo d'essai est partie sur le site). Site : servir `docs/` et l'ouvrir à 400 px de large.
+
+## Dictionnaires phonétiques COMPLETS et voix Qwen3 (28/11, l'auteur : « les dictionnaires de phonétique entiers et complets »)
+Constat : « Caire » dit « Kaïr » (mot mal APPRIS par le robot, aussi Ring → Rineg, Road → raode, Khaled → Kalde : 9 erreurs
+retirées de `docs/donnees/prononciation.json`). Désormais, par ordre de priorité (`prononciation.charger`) :
+1. mots de l'auteur (Réglages → Prononciation) ; 2. **dictionnaire mondial écrit à la main** `robot/donnees/phonetique_monde.json`
+(330 noms de l'actualité par langue : arabe, turc, russe, ukrainien, chinois, japonais, coréen, hindi, anglais, espagnol,
+portugais, allemand, italien… ; écriture identique au nom = « bien lu tel quel », protège d'une erreur d'apprentissage ;
+jamais réappris par le robot) ; 3. mots appris par le robot.
+**Wiktionnaire français ENTIER** (CC BY-SA 4.0, extrait kaikki.org) : `outils/dictionnaires_phonetiques.py` le lit en continu
+(7,5 millions de pages, 235 langues, 5 millions de prononciations, dont 1,7 million en français, noms propres du monde entier :
+Caire, Khaled, Shenzhen, Kharkiv, Pyongyang…) → Release « dictionnaires » (`phon_<langue>.tsv.gz`, 28 Mo), refaite chaque
+mois par `dictionnaires.yml` ; `phonetique.complet(langue)` passe avant WikiPron ; WikiPron aussi en 15 langues
+(`phonetique.LANGUES`, `api_langue`, `references`). L'IA des noms étrangers reçoit ces prononciations de référence
+(`_refs_texte`) ; sans IA, la conversion de la prononciation française. Cache creer.yml `phonetique-v3-<mois>`.
+Tests : `TestDictionnairesPhonetiques`.
+- **Qwen3-TTS 0.6B** (Apache 2.0, `robot/qwen_voix.py`, voix `qwen-bernard`, même voix imitée) : voix d'homme de SECOURS
+  quand Chatterbox est en panne (avant : femme Kokoro) ; espace à part ~/venv-qwen installé seulement le jour où il sert
+  (`voix._python_qwen`) ; accélérée (`0,90 / vitesse`, demande de l'auteur). `VOIX_QWEN=0` pour la couper. L'auteur compare
+  encore Chatterbox et Qwen3 pour choisir la voix par défaut.
+- **Sons Freesound** (`robot/freesound.py`, CC0 seulement, clé gratuite facultative `FREESOUND_API_KEY`) et **GDELT**
+  (`sources.gdelt`, presse mondiale, 2 appels espacés de 6 s) ajoutés. Écartés : Sonniss (refuse les robots, 403), Stable
+  Audio (dépendances incompatibles), IA locale qui voit SmolVLM / Moondream (jugements faux à l'essai).

@@ -1,0 +1,39 @@
+"""Voix de SECOURS « homme français » : Qwen3-TTS 0.6B (Alibaba Qwen, licence Apache 2.0), dans son propre espace Python.
+
+(28/11, choix de l'auteur dans la recherche d'outils : « tout Voix et phonétique ».) Essai du 28/11 sur 4 cœurs : 5,8 s de voix
+en 30 s de calcul (un peu plus rapide que Chatterbox), phrase comprise mot pour mot par Whisper. Il imite la même voix de
+référence (sons/voix/bernard.wav, domaine public). Il prend le relais quand Chatterbox est en panne, AVANT la voix de femme
+Kokoro : la vidéo garde une voix d'homme.
+
+Ses bibliothèques (transformers 4.57) gêneraient Chatterbox : espace à part ~/venv-qwen, installé par robot/voix.py la
+première fois qu'on en a besoin (QWEN_PYTHON pour un autre chemin).
+
+    python robot/qwen_voix.py travail.json        (même format que robot/chatterbox_voix.py)
+"""
+import json
+import os
+import sys
+import wave
+
+
+def main():
+    import numpy as np
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    travail = json.load(open(sys.argv[1], encoding="utf-8"))
+    torch.set_num_threads(int(os.environ.get("CHATTERBOX_COEURS") or max(1, torch.get_num_threads())))
+    modele = Qwen3TTSModel.from_pretrained(os.environ.get("QWEN_MODELE", "Qwen/Qwen3-TTS-12Hz-0.6B-Base"),
+                                           device_map="cpu", dtype=torch.float32)
+    for i, p in enumerate(travail["phrases"]):
+        sons, sr = modele.generate_voice_clone(text=p["texte"], language="French", ref_audio=travail["reference"],
+                                               x_vector_only_mode=True)
+        x = np.asarray(sons[0], dtype=np.float32)
+        with wave.open(p["chemin"], "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(sr))
+            w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        print(f"phrase {i + 1}/{len(travail['phrases'])}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

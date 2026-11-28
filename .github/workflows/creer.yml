@@ -97,6 +97,8 @@ jobs:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}         # facultatif : vidéos Vimeo sous licence libre
+      FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # facultatif (28/11) : sons CC0 à la demande
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}                     # facultatif (28/11) : modèles Hugging Face à accès accepté
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -113,11 +115,14 @@ jobs:
             ~/.cache/buzz-insolite
             ~/.cache/buzz-modeles
           key: outils-v1-${{ hashFiles('requirements.txt') }}
-      - name: Retrouver les dictionnaires de prononciation (WikiPron, Lexique 3.83)
+      - name: Mois en cours (les dictionnaires complets sont refaits chaque mois)
+        id: mois
+        run: echo "mois=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Retrouver les dictionnaires de prononciation (Wiktionnaire complet, WikiPron, Lexique 3.83)
         uses: actions/cache@v4
         with:
           path: ~/.cache/buzz-phonetique
-          key: phonetique-v2
+          key: phonetique-v3-${{ steps.mois.outputs.mois }}
       - name: Installer ffmpeg
         timeout-minutes: 25
         run: bash outils/installer_ffmpeg.sh

@@ -34,16 +34,26 @@ _DICO = {"charge": None}
 
 
 def charger():
-    """Dictionnaire complet : BASE, puis mots appris par le robot, puis mots de l'auteur (prioritaires)."""
+    """Dictionnaire complet : BASE, puis mots appris par le robot, puis le DICTIONNAIRE MONDIAL (28/11 : il corrige les
+    erreurs d'apprentissage, « Caire → Kaïr »), puis mots de l'auteur (prioritaires)."""
     if _DICO["charge"] is None:
+        from . import phonetique
         d = dict(BASE)
+        f = {}
         try:
             from .commun import lire
             f = lire(FICHIER) or {}
-            for source in ("robot", "auteur"):
-                d.update({m: x["dire"] for m, x in (f.get("mots") or {}).items() if x.get("source") == source and x.get("dire")})
         except Exception:
             pass
+        mots = f.get("mots") or {}
+        d.update({m: x["dire"] for m, x in mots.items() if x.get("source") == "robot" and x.get("dire")})
+        for m, dire in phonetique.monde().items():
+            # écriture identique = « bien lu tel quel » : retire un mot appris par erreur, sans rien remplacer
+            if dire == m:
+                d.pop(m, None)
+            else:
+                d[m] = dire
+        d.update({m: x["dire"] for m, x in mots.items() if x.get("source") == "auteur" and x.get("dire")})
         _DICO["charge"] = d
     return {**_DICO["charge"], **APPRIS}
 
@@ -185,13 +195,16 @@ françaises, qu'une voix française lira correctement (ex. « Ferguson » → «
 Réponds uniquement en JSON : {"dire": "écriture phonétique"}"""
 
 
-def respeller(mot, phrase="", journal=print):
+def respeller(mot, phrase="", journal=print, langue=None):
     """Écriture phonétique d'un mot mal prononcé : l'IA, aidée par la prononciation FRANÇAISE du Wiktionnaire (WikiPron,
     27/11) ou, à défaut, par eSpeak-NG ; sans IA, la conversion de cette prononciation."""
     from . import phonetique
+    if mot in phonetique.monde():                       # dictionnaire mondial : jamais deviné autrement
+        return phonetique.monde()[mot]
     ref_fr = phonetique.api_fr(mot)                    # comment un Français le dit (noms étrangers compris)
-    ref = ref_fr or (ipa(mot) if not re.search(r"[éèêàùç]", mot) else ipa(mot, "fr-fr"))
-    origine = "française (Wiktionnaire)" if ref_fr else "eSpeak"
+    refs = phonetique.references(mot, langue)          # WikiPron dans la langue du nom (28/11)
+    ref = ref_fr or (refs[0][1] if refs else "") or (ipa(mot) if not re.search(r"[éèêàùç]", mot) else ipa(mot, "fr-fr"))
+    origine = ("française (Wiktionnaire)" if ref_fr else f"en langue « {refs[0][0]} » (Wiktionnaire)" if refs else "eSpeak")
     try:
         from . import ia
         d, _ = ia.demander_json(CONSIGNE, f"MOT : {mot}\nPHRASE : {phrase}\nPRONONCIATION DE RÉFÉRENCE {origine} : {ref or 'inconnue'}",
@@ -204,6 +217,17 @@ def respeller(mot, phrase="", journal=print):
     if ref_fr:
         return phonetique.api_fr_vers_ecrit(ref_fr)
     return ipa_vers_francais(ref) if ref else ""
+
+
+def _refs_texte(noms):
+    """Prononciations de référence (WikiPron, langue du nom) des noms à vérifier, pour guider l'IA."""
+    from . import phonetique
+    lignes = []
+    for n in noms:
+        for langue, api in phonetique.references(n):
+            lignes.append(f"{n} ({langue}) : /{api}/")
+            break
+    return ("\n\nPRONONCIATIONS DE RÉFÉRENCE (Wiktionnaire, alphabet phonétique) :\n" + "\n".join(lignes)) if lignes else ""
 
 
 # ------------------------------------------------------------------ noms étrangers de TOUTES les langues, avant la 1re prise
@@ -241,16 +265,17 @@ def noms_etrangers(texte):
 
 def preparer_etrangers(textes, journal=print):
     """À appeler AVANT la voix : les noms étrangers de la vidéo reçoivent leur prononciation française (APPRIS)."""
-    dico = charger()
+    from . import phonetique
+    dico, mondial = charger(), phonetique.monde()
     noms = []
     for t in textes:
-        noms += [n for n in noms_etrangers(t) if n not in dico and n not in noms]
+        noms += [n for n in noms_etrangers(t) if n not in dico and n not in mondial and n not in noms]
     if not noms:
         return {}
     trouves = {}
     try:
         from . import ia
-        d, qui = ia.demander_json(CONSIGNE_ETRANGERS, "TEXTE :\n" + "\n".join(textes) + "\n\nNOMS À VÉRIFIER : " + ", ".join(noms),
+        d, qui = ia.demander_json(CONSIGNE_ETRANGERS, "TEXTE :\n" + "\n".join(textes) + "\n\nNOMS À VÉRIFIER : " + ", ".join(noms) + _refs_texte(noms),
                                   temperature=0.1, max_tokens=1500, journal=lambda *a: None)
         for x in d.get("mots") or []:
             mot, dire = str(x.get("mot") or "").strip(), str(x.get("dire") or "").strip()
@@ -258,8 +283,16 @@ def preparer_etrangers(textes, journal=print):
                 trouves[mot] = dire
     except Exception as e:
         journal(f"  prononciation des noms étrangers : IA indisponible ({str(e)[:60]}), eSpeak seul")
-    for n in noms:                                      # secours : eSpeak-NG dans la langue la plus probable (anglais)
-        if n not in trouves and ANGLAIS.search(n):
+    from . import phonetique
+    for n in noms:                                      # secours : WikiPron (vraie prononciation), sinon eSpeak-NG anglais
+        if n in trouves:
+            continue
+        refs = phonetique.references(n)
+        if refs and refs[0][0] == "fr":                 # Wiktionnaire français complet : comment un Français le dit
+            trouves[n] = phonetique.api_fr_vers_ecrit(refs[0][1])
+        elif refs:
+            trouves[n] = ipa_vers_francais(refs[0][1])
+        elif ANGLAIS.search(n):
             api = ipa(n)
             if api:
                 trouves[n] = ipa_vers_francais(api)
@@ -293,7 +326,10 @@ def enregistrer_appris(valides, journal=print):
 
     def appliquer():
         f = lire(FICHIER) or {"mots": {}}
+        from . import phonetique
         for mot, dire in valides.items():
+            if mot in phonetique.monde():                 # le dictionnaire mondial a déjà la bonne prononciation
+                continue
             if (f["mots"].get(mot) or {}).get("source") != "auteur":     # un mot de l'auteur n'est jamais remplacé
                 f["mots"][mot] = {"dire": dire, "source": "robot", "le": iso()}
         ecrire(FICHIER, f)

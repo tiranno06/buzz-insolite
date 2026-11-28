@@ -129,6 +129,8 @@ def mixer(voix, phrases, debuts, total, humeur, sortie, avec_musique=True, forma
     for e in effets or ():
         fichier, vol = EFFETS.get(e.get("son"), (None, 0))
         chemin = os.path.join(SONS, "reconstitution", fichier or "")
+        if e.get("chemin"):                        # son trouvé à la demande (Freesound CC0, 28/11)
+            chemin, vol, fichier = e["chemin"], float(e.get("volume") or 0.3), os.path.basename(e["chemin"])
         if not fichier or not os.path.exists(chemin):
             continue
         ms, duree = int(float(e["t"]) * 1000), e.get("duree")

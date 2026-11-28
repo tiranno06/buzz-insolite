@@ -620,6 +620,24 @@ def evenements_sonores(sb):
                 out.append(dict(son="fusee", t=round(t, 2)))
         if sc.get("decor") == "tribunal" and not sc.get("accroche"):
             out.append(dict(son="marteau", t=round(sc["debut"] + 0.4, 2)))
+        # (28/11) ce que nos sons ne couvrent pas : cherché à la demande sur Freesound (CC0 seulement, clé gratuite facultative)
+        from . import freesound
+        if freesound.cle():
+            if sc.get("decor") not in AMBIANCES and sc.get("decor") in freesound.BRUITS and not sc.get("accroche"):
+                ch = freesound.bruit(sc["decor"])
+                if ch:
+                    out.append(dict(son="ambiance", chemin=ch, volume=0.12, t=round(sc["debut"], 2), duree=round(fin_decor - sc["debut"], 2)))
+            faits = set()
+            for o in sc.get("objets") or []:
+                t_ = o.get("type")
+                if t_ in freesound.BRUITS and t_ not in CRIS and t_ not in faits:
+                    ch = freesound.bruit(t_)
+                    if ch:
+                        premier = min([float(a.get("a") or 0) for a in sc.get("actions") or [] if a["objet"] == o["id"]] + [0.5])
+                        t = sc["debut"] + premier
+                        if t < fin_decor:
+                            out.append(dict(son=t_, chemin=ch, volume=0.35, t=round(t, 2), duree=round(min(8.0, fin_decor - t), 2)))
+                            faits.add(t_)
     return [e for e in out if 0 <= e["t"] < total and e.get("duree", 1) > 0.3]
 
 

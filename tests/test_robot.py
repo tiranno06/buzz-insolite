@@ -1506,11 +1506,13 @@ class TestPhonetiqueEtBruitages(unittest.TestCase):
         anciens = phonetique._PRON, phonetique._MOTS
         try:
             phonetique._PRON, phonetique._MOTS = {"Seattle": ["sjatœl"]}, {"camion"}
+            phonetique._COMPLET["fr"] = {}
             self.assertEqual(phonetique.api_fr("Seattle"), "sjatœl")
             self.assertEqual(phonetique.api_fr("Inconnu"), "")
             self.assertTrue(phonetique.mot_courant("Camion"))
         finally:
             phonetique._PRON, phonetique._MOTS = anciens
+            phonetique._COMPLET.pop("fr", None)
 
     def test_evenements_sonores(self):
         from robot import realisateur
@@ -2106,3 +2108,49 @@ class TestSoleil(unittest.TestCase):
         ete = S.lumiere(48.85, 2.35, "le 21 juin au soir")                         # Paris : soleil à l'ouest
         self.assertTrue(250 < ete["azimut"] < 320 and ete["moment"] == "jour")
         self.assertFalse(S.lumiere(48.85, 2.35, "un jour")["sure"])
+
+
+class TestDictionnairesPhonetiques(unittest.TestCase):
+    """28/11 : « Caire » appris « Kaïr » par erreur → dictionnaire mondial écrit à la main + Wiktionnaire français COMPLET."""
+
+    def setUp(self):
+        from robot import phonetique, prononciation
+        self.F, self.P = phonetique, prononciation
+        self.ancien = dict(phonetique._COMPLET)
+        phonetique._COMPLET.update({"fr": {"Caire": "kɛʁ", "Pyongyang": "pjɔ̃ɡjɑ̃ɡ", "Netanyahou": "netanyau"}, "en": {}})
+        prononciation._DICO["charge"] = None
+
+    def tearDown(self):
+        self.F._COMPLET.clear(); self.F._COMPLET.update(self.ancien)
+        self.P._DICO["charge"] = None
+
+    def test_dictionnaire_mondial(self):
+        m = self.F.monde()
+        self.assertGreater(len(m), 300)
+        self.assertEqual(m["Caire"], "Caire")                        # protégé : lu tel quel
+        self.assertEqual(m["Shenzhen"], "Chènne-djène")
+
+    def test_erreur_apprise_corrigee(self):
+        from unittest import mock
+        with mock.patch("robot.commun.lire", return_value={"mots": {"Caire": {"dire": "Kaïr", "source": "robot"},
+                                                                    "Bidule": {"dire": "Bidoul", "source": "auteur"}}}):
+            d = self.P.charger()
+        self.assertNotIn("Caire", d)                                 # l'erreur du robot est retirée
+        self.assertEqual(d["Bidule"], "Bidoul")                      # l'auteur garde toujours le dernier mot
+        t = self.P.pour_voix("Un camion s'est renversé au Caire, près du square, à Shenzhen.", d)
+        self.assertIn("Caire", t); self.assertIn("square", t); self.assertIn("Chènne-djène", t)
+
+    def test_wiktionnaire_complet_et_conversion(self):
+        self.assertEqual(self.F.api_fr("Caire"), "kɛʁ")
+        self.assertEqual(self.F.api_fr_vers_ecrit(self.F.api_fr("Pyongyang")), "pyong-yang")
+        self.assertEqual(self.F.api_fr_vers_ecrit(self.F.api_fr("Netanyahou")), "nétanyaou")
+        self.assertEqual(self.F.references("Caire")[0], ("fr", "kɛʁ"))
+
+    def test_rien_appris_sur_un_nom_du_dictionnaire(self):
+        from unittest import mock
+        ecrit = {}
+        with mock.patch("robot.commun.lire", return_value={"mots": {}}), \
+                mock.patch("robot.commun.ecrire", side_effect=lambda nom, f: ecrit.update(f)), \
+                mock.patch("robot.depot.enregistrer", side_effect=lambda f, msg: f()):
+            self.P.enregistrer_appris({"Caire": "Kaïr", "Zorglub": "Zorgloub"}, journal=lambda *a: None)
+        self.assertNotIn("Caire", ecrit["mots"]); self.assertIn("Zorglub", ecrit["mots"])

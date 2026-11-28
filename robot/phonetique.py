@@ -20,6 +20,94 @@ WIKIPRON = "https://raw.githubusercontent.com/CUNY-CL/wikipron/master/data/scrap
 LEXIQUE = "http://www.lexique.org/databases/Lexique383/Lexique383.zip"
 _PRON, _MOTS = None, None
 
+# (28/11, l'auteur : « un dictionnaire de phonétique des langues mondiales principales ») WikiPron dans d'autres langues :
+# la VRAIE prononciation d'un nom dans sa langue (« Shenzhen », « Houston », « Würzburg »), donnée à l'IA comme référence et
+# convertie en lettres françaises quand l'IA ne répond pas. Téléchargés seulement quand ils servent, puis gardés en cache.
+_WP = "https://raw.githubusercontent.com/CUNY-CL/wikipron/master/data/scrape/tsv/"
+LANGUES = {"en": "eng_latn_us_broad.tsv", "es": "spa_latn_la_broad.tsv", "de": "deu_latn_broad.tsv", "it": "ita_latn_broad.tsv",
+           "pt": "por_latn_bz_broad.tsv", "nl": "nld_latn_broad.tsv", "pl": "pol_latn_broad.tsv", "tr": "tur_latn_broad.tsv",
+           "id": "ind_latn_broad.tsv", "ro": "ron_latn_broad.tsv", "sv": "swe_latn_broad.tsv", "vi": "vie_latn_hanoi_narrow.tsv",
+           "cs": "ces_latn_narrow.tsv", "hu": "hun_latn_narrow.tsv", "ms": "msa_latn_broad.tsv"}
+_LANGUE = {}
+MONDE_FICHIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "donnees", "phonetique_monde.json")
+_MONDE = None
+
+
+def monde():
+    """Dictionnaire phonétique MONDIAL écrit à la main (robot/donnees/phonetique_monde.json) : {nom: comment le dire}."""
+    global _MONDE
+    if _MONDE is None:
+        import json
+        _MONDE = {}
+        try:
+            with open(MONDE_FICHIER, encoding="utf-8") as f:
+                for langue, mots in json.load(f).items():
+                    if not langue.startswith("_"):
+                        _MONDE.update(mots)
+        except Exception:
+            pass
+    return _MONDE
+
+
+# (28/11) DICTIONNAIRES COMPLETS : le Wiktionnaire FRANÇAIS entier, toutes langues (Release « dictionnaires », refaite chaque
+# mois par dictionnaires.yml) : passe AVANT WikiPron (plus complet : noms propres, lieux, personnes du monde entier).
+COMPLETS = "https://github.com/tiranno06/buzz-insolite/releases/download/dictionnaires/phon_{}.tsv.gz"
+_COMPLET = {}
+
+
+def complet(langue):
+    """{mot: prononciation} du Wiktionnaire français entier pour cette langue ({} si indisponible)."""
+    if langue not in _COMPLET:
+        import gzip
+        d = {}
+        p = os.path.join(CACHE, f"complet_{langue}.tsv.gz")
+        if _telecharger(COMPLETS.format(langue), p):
+            try:
+                with gzip.open(p, "rt", encoding="utf-8") as f:
+                    for ligne in f:
+                        m, _, api = ligne.rstrip("\n").partition("\t")
+                        if m and api:
+                            d[m] = api.replace(" ", "").replace(".", "")
+            except Exception:
+                d = {}
+        _COMPLET[langue] = d
+    return _COMPLET[langue]
+
+
+def _cherche(d, mot):
+    return d.get(mot) or d.get(mot.lower()) or d.get(mot.capitalize()) or ""
+
+
+def api_langue(mot, langue):
+    """Prononciation de référence du mot DANS SA LANGUE (Wiktionnaire complet, sinon WikiPron), « » si inconnue."""
+    if langue == "fr":
+        return api_fr(mot)
+    api = _cherche(complet(langue), mot) if langue else ""
+    if api or langue not in LANGUES:
+        return api
+    if langue not in _LANGUE:
+        d = {}
+        p = os.path.join(CACHE, "wikipron_" + langue + ".tsv")
+        if _telecharger(_WP + LANGUES[langue], p):
+            with open(p, encoding="utf-8") as f:
+                for ligne in f:
+                    m, _, api = ligne.rstrip("\n").partition("\t")
+                    if m and api and m not in d:
+                        d[m] = api.replace(" ", "")
+        _LANGUE[langue] = d
+    d = _LANGUE[langue]
+    return d.get(mot) or d.get(mot.lower()) or d.get(mot.capitalize()) or ""
+
+
+def references(mot, langue=None):
+    """[(langue, prononciation)] : français d'abord (comment un Français le dit), puis la langue indiquée, puis l'anglais."""
+    out = []
+    for l in dict.fromkeys(["fr", langue or "en", "en"]):
+        api = api_langue(mot, l) if l else ""
+        if api:
+            out.append((l, api))
+    return out
+
 
 def _telecharger(url, chemin):
     if os.path.exists(chemin) and os.path.getsize(chemin) > 1000:
@@ -81,7 +169,10 @@ def genre(mot):
 
 
 def api_fr(mot):
-    """Prononciation française de référence (Wiktionnaire), « » si le mot n'y est pas."""
+    """Prononciation française de référence (Wiktionnaire français COMPLET, sinon WikiPron), « » si le mot n'y est pas."""
+    api = _cherche(complet("fr"), mot)
+    if api:
+        return api
     pron, _ = charger()
     v = pron.get(mot) or pron.get(mot.capitalize()) or pron.get(mot.lower())
     return v[0] if v else ""
@@ -101,7 +192,9 @@ _API_FR = [("ɑ̃", "an"), ("ɛ̃", "in"), ("ɔ̃", "on"), ("œ̃", "un"), ("ʃ"
 
 def api_fr_vers_ecrit(api):
     """« w a ʃ i ŋ t ɔ n » → « ouachingtonne » (lisible par la voix française)."""
-    api = api.replace(" ", "")
+    api = api.replace(" ", "").replace(".", "")
+    api = re.sub(r"y(?=[aɑeɛoɔuə])", "j", api)               # « y » écrit pour « j » devant une voyelle (Netanyahou)
+    api = api.replace("ɡj", "ɡ-j")                          # « Pyongyang » : pyong-yang (pas « pyonguyang »)
     sons = sorted(_API_FR, key=lambda x: -len(x[0]))
     out, i = [], 0
     while i < len(api):

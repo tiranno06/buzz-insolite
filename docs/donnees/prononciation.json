@@ -1,10 +1,5 @@
 {
  "mots": {
-  "Deir-e": {
-   "dire": "dèri",
-   "source": "robot",
-   "le": "2026-11-25T21:41:40+01:00"
-  },
   "Gachin": {
    "dire": "gatchin",
    "source": "robot",
@@ -14,11 +9,6 @@
    "dire": "Bi-tche",
    "source": "robot",
    "le": "2026-11-25T22:12:16+01:00"
-  },
-  "than": {
-   "dire": "zan",
-   "source": "robot",
-   "le": "2026-11-25T22:28:10+01:00"
   },
   "Faury": {
    "dire": "fori",
@@ -40,40 +30,10 @@
    "source": "robot",
    "le": "2026-11-27T02:42:58+01:00"
   },
-  "New-Yorkais": {
-   "dire": "nou-ior-kaïze",
-   "source": "robot",
-   "le": "2026-11-27T02:42:58+01:00"
-  },
-  "new-yorkais": {
-   "dire": "niou-yorcaize",
-   "source": "robot",
-   "le": "2026-11-27T02:42:58+01:00"
-  },
-  "newyorkcity": {
-   "dire": "niou-yor-citey",
-   "source": "robot",
-   "le": "2026-11-27T02:42:58+01:00"
-  },
   "Middletown": {
    "dire": "Mideulntaoune",
    "source": "robot",
    "le": "2026-11-27T08:07:58+01:00"
-  },
-  "Ring": {
-   "dire": "Rineg",
-   "source": "robot",
-   "le": "2026-11-27T22:46:40+01:00"
-  },
-  "Road": {
-   "dire": "raode",
-   "source": "robot",
-   "le": "2026-11-27T22:46:40+01:00"
-  },
-  "Khaled": {
-   "dire": "Kalde",
-   "source": "robot",
-   "le": "2026-11-28T00:06:01+01:00"
   },
   "Abdel": {
    "dire": "Abdelle",
@@ -89,11 +49,6 @@
    "dire": "Madbouli",
    "source": "robot",
    "le": "2026-11-28T00:39:25+01:00"
-  },
-  "Caire": {
-   "dire": "Kaïr",
-   "source": "robot",
-   "le": "2026-11-28T02:23:44+01:00"
   }
  }
 }

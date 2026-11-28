@@ -23,6 +23,8 @@ KOKORO = {"kokoro-ff_siwis": "femme", "kokoro-pm_alex": "homme (Alex)", "kokoro-
 # Voix choisie par l'auteur le 24/11/2026 : homme français sans accent, Chatterbox Multilingual (MIT) qui imite « Bernard »
 # (lecteur LibriVox, domaine public). Tourne dans son propre espace Python (robot/chatterbox_voix.py, CHATTERBOX_PYTHON).
 CHATTERBOX = {"chatterbox-bernard": "homme français (Bernard)"}
+# voix d'homme de SECOURS (28/11) : Qwen3-TTS 0.6B (Apache 2.0) imite la même référence ; prend le relais de Chatterbox
+QWEN = {"qwen-bernard": "homme français (Bernard, secours Qwen3-TTS)"}
 REFERENCES = {"chatterbox-bernard": "bernard.wav"}
 KOKORO_FICHIERS = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 _KOKORO = None
@@ -93,6 +95,8 @@ def dire(texte, chemin, nom_voix, vitesse=0.80, brut=None):
     tempo = ""
     if brut:
         k = max(0.8, min(1.4, 0.92 / vitesse))          # Chatterbox parle lentement : même rythme que validé
+        if nom_voix in QWEN:                              # Qwen3-TTS parle déjà à un rythme naturel (essai du 28/11)
+            k = max(0.9, min(1.25, 0.90 / vitesse))      # (28/11, l'auteur : « accélère un peu »)
         # atempo (découpe dans le temps) : le meilleur pour une voix parlée. Rubber Band (essayé le 27/11) donnait une voix
         # « dans un tunnel » (avis de l'auteur) : il n'est plus utilisé que si VOIX_RUBBERBAND=1
         tempo = (f",rubberband=tempo={k:.3f}:pitchq=quality:transients=crisp:phase=independent:window=short"
@@ -136,8 +140,24 @@ def processus_voix(nb_phrases):
     return max(1, min(n, nb_phrases))
 
 
-def _chatterbox(textes, bruts, emotions=None):
-    """Fabrique toutes les phrases avec Chatterbox. Les phrases sont réparties entre plusieurs calculs qui tournent EN MÊME
+def _python_qwen(journal=print):
+    """Python de l'espace à part de Qwen3-TTS, installé la 1re fois qu'il sert (5 min environ, seulement si Chatterbox est
+    en panne : pas de place prise dans les caches de GitHub le reste du temps)."""
+    py = os.environ.get("QWEN_PYTHON") or os.path.expanduser("~/venv-qwen/bin/python")
+    if os.path.exists(py):
+        return py
+    dossier = os.path.dirname(os.path.dirname(py))
+    journal("  installation de la voix de secours Qwen3-TTS (une fois)…")
+    subprocess.run([sys.executable, "-m", "venv", dossier], check=True)
+    pip = [os.path.join(dossier, "bin", "pip"), "install", "-q"]
+    subprocess.run(pip + ["torch==2.6.0", "torchaudio==2.6.0", "--index-url", "https://download.pytorch.org/whl/cpu"],
+                   check=True, timeout=1500)
+    subprocess.run(pip + ["qwen-tts==0.1.1", "soundfile"], check=True, timeout=1500)
+    return py
+
+
+def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print):
+    """Fabrique toutes les phrases avec Chatterbox (ou Qwen3-TTS, moteur="qwen", même voix de référence). Les phrases sont réparties entre plusieurs calculs qui tournent EN MÊME
     TEMPS (chacun charge le modèle une fois et prend sa part des cœurs du processeur)."""
     import json
     from .commun import RACINE
@@ -146,7 +166,10 @@ def _chatterbox(textes, bruts, emotions=None):
     coeurs = max(1, (os.cpu_count() or 2) // n)
     ordre = sorted(range(len(textes)), key=lambda i: -len(textes[i]))   # longues phrases réparties équitablement
     groupes = [ordre[k::n] for k in range(n)]
-    py = os.environ.get("CHATTERBOX_PYTHON") or os.path.expanduser("~/venv-chatterbox/bin/python")
+    if moteur == "qwen":
+        py, script = _python_qwen(journal), "qwen_voix.py"
+    else:
+        py, script = os.environ.get("CHATTERBOX_PYTHON") or os.path.expanduser("~/venv-chatterbox/bin/python"), "chatterbox_voix.py"
     procs = []
     for k, g in enumerate(groupes):
         travail = bruts[0] + f".travail{k}.json"
@@ -155,7 +178,7 @@ def _chatterbox(textes, bruts, emotions=None):
                        "phrases": [{"texte": textes[i], "chemin": bruts[i], "emotion": emotions[i]} for i in g]},
                       f, ensure_ascii=False)
         env = dict(os.environ, OMP_NUM_THREADS=str(coeurs), MKL_NUM_THREADS=str(coeurs), CHATTERBOX_COEURS=str(coeurs))
-        procs.append(subprocess.Popen([py, os.path.join(RACINE, "robot", "chatterbox_voix.py"), travail], env=env))
+        procs.append(subprocess.Popen([py, os.path.join(RACINE, "robot", script), travail], env=env))
     erreurs = []
     for p in procs:
         try:
@@ -164,7 +187,7 @@ def _chatterbox(textes, bruts, emotions=None):
         except subprocess.TimeoutExpired:
             p.kill(); erreurs.append("trop long")
     if erreurs:
-        raise RuntimeError(f"Chatterbox : {len(erreurs)} calcul(s) en échec ({erreurs})")
+        raise RuntimeError(f"{moteur} : {len(erreurs)} calcul(s) en échec ({erreurs})")
 
 
 def ressemblance(texte, entendus):
@@ -245,15 +268,21 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None):
     une fois. Si Chatterbox est en panne, la voix Kokoro (femme) prend le relais pour toute la vidéo."""
     from . import prononciation as PR
     essayes = {}                                            # mot → écriture phonétique essayée (point 2 : apprentissage)
-    if nom_voix in CHATTERBOX:
+    if nom_voix in CHATTERBOX or nom_voix in QWEN:
+        moteur = "qwen" if nom_voix in QWEN else "chatterbox"
         a_faire = list(range(len(phrases)))
         for essai in range(2):
             bruts = [phrases[i]["son"] + f".cb{essai}.wav" for i in a_faire]
             try:
                 _chatterbox([PR.pour_voix(phrases[i]["voix"]) for i in a_faire], bruts,
-                            [emotion(phrases[i]["voix"], phrases[i].get("_premiere", False)) for i in a_faire])
+                            [emotion(phrases[i]["voix"], phrases[i].get("_premiere", False)) for i in a_faire],
+                            moteur=moteur, journal=journal)
             except Exception as e:
-                journal(f"  ⚠️ voix Chatterbox en panne ({str(e)[:120]}) : voix Kokoro à la place")
+                if moteur == "chatterbox" and os.environ.get("VOIX_QWEN", "1") != "0":
+                    # (28/11) d'abord la voix d'homme de secours Qwen3-TTS (même voix imitée), puis seulement Kokoro femme
+                    journal(f"  ⚠️ voix Chatterbox en panne ({str(e)[:120]}) : voix d'homme de secours Qwen3-TTS")
+                    return _preparer(phrases, "qwen-bernard", vitesse, journal, suivi)
+                journal(f"  ⚠️ voix {moteur} en panne ({str(e)[:120]}) : voix Kokoro à la place")
                 return _preparer(phrases, "kokoro-ff_siwis", vitesse, journal, suivi)
             refaire = []
             for i, b in zip(a_faire, bruts):

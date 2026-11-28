@@ -1,0 +1,31 @@
+name: Dictionnaires phonétiques complets
+
+# (28/11, demande de l'auteur : « les dictionnaires de phonétique entiers et complets ») Chaque mois, le Wiktionnaire FRANÇAIS
+# entier (CC BY-SA 4.0, extrait kaikki.org) est relu : chaque mot de chaque langue avec sa prononciation, noms propres compris.
+# Les fichiers compacts (phon_<langue>.tsv.gz) vont dans la Release « dictionnaires », lue par robot/phonetique.py.
+on:
+  schedule:
+    - cron: "37 4 9 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lire tout le Wiktionnaire français
+        run: python outils/dictionnaires_phonetiques.py /tmp/dicos
+      - name: Déposer les dictionnaires dans la Release « dictionnaires »
+        run: |
+          gh release view dictionnaires >/dev/null 2>&1 || gh release create dictionnaires --title "Dictionnaires phonétiques" \
+            --notes "Prononciations du Wiktionnaire français (CC BY-SA 4.0, via kaikki.org), refaites chaque mois. Utilisées par la voix du robot."
+          gh release upload dictionnaires /tmp/dicos/*.tsv.gz /tmp/dicos/resume.json --clobber

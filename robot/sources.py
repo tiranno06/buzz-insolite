@@ -122,6 +122,30 @@ def bing(requete, n=12, langue="fr"):
     return out
 
 
+_GDELT = {"dernier": 0.0, "appels": 0}
+
+
+def gdelt(requete, n=15, journal=print):
+    """(28/11, choix de l'auteur dans la recherche d'outils) GDELT : la presse du MONDE ENTIER (65 langues), gratuit, sans clé.
+    Leur règle : une demande toutes les 5 s au plus → 6 s d'écart, 2 demandes par passage ; refus (429) ou panne = ignoré."""
+    import time
+    if _GDELT["appels"] >= 2 or not requete.strip():
+        return []
+    attente = 6.0 - (time.time() - _GDELT["dernier"])
+    if attente > 0:
+        time.sleep(attente)
+    _GDELT["dernier"], _GDELT["appels"] = time.time(), _GDELT["appels"] + 1
+    url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
+        {"query": requete, "mode": "ArtList", "format": "json", "maxrecords": str(n), "timespan": "7d", "sort": "HybridRel"})
+    try:
+        import json as _json
+        d = _json.loads(_ouvrir(url, timeout=25))
+    except Exception as e:
+        journal(f"  GDELT indisponible ({str(e)[:60]})")
+        return []
+    return [(a.get("title") or "", a.get("url") or "", "") for a in d.get("articles") or [] if a.get("url")]
+
+
 def chercher(sujet, mots_cles=(), maxi=8, journal=print, mots_en=()):
     """Articles qui parlent du sujet : [{media, titre, lien, resume, texte}] (les plus proches d'abord)."""
     voulus = _mots(sujet + " " + " ".join(mots_cles))
@@ -160,6 +184,12 @@ def chercher(sujet, mots_cles=(), maxi=8, journal=print, mots_en=()):
                     candidats.append((commun, urllib.parse.urlparse(lien).netloc.replace("www.", ""), titre, lien, resume))
         except Exception as e:
             journal(f"  Bing (anglais) illisible ({str(e)[:80]})")
+    # GDELT : la presse du monde entier, d'autres médias que Bing (28/11)
+    voulus_tous = voulus | _mots(" ".join(mots_en or ()))
+    for titre, lien, resume in gdelt(" ".join(list(mots_en or mots_cles)[:4]) or sujet, journal=journal):
+        commun = len(voulus_tous & _mots(titre))
+        if commun >= 2:
+            candidats.append((commun, urllib.parse.urlparse(lien).netloc.replace("www.", ""), titre, lien, resume))
     candidats.sort(key=lambda c: (c[1] == "Google Actualités", -c[0]))   # vrais articles d'abord, Google (titres seuls) en dernier
     out, vus = [], set()
     for _, media, titre, lien, resume in candidats:
