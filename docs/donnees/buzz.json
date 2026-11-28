@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-28T18:36:33+01:00",
+ "maj": "2026-11-28T20:37:17+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:16+01:00"
+   "le": "2026-11-28T20:35:08+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:21+01:00"
+   "le": "2026-11-28T20:35:13+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:25+01:00"
+   "le": "2026-11-28T20:35:17+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:29+01:00"
+   "le": "2026-11-28T20:35:20+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:34+01:00"
+   "le": "2026-11-28T20:35:24+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-28T18:34:37+01:00"
+   "le": "2026-11-28T20:35:28+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:41+01:00"
+   "le": "2026-11-28T20:35:31+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:46+01:00"
+   "le": "2026-11-28T20:35:35+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:50+01:00"
+   "le": "2026-11-28T20:35:40+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:54+01:00"
+   "le": "2026-11-28T20:35:44+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:34:59+01:00"
+   "le": "2026-11-28T20:35:48+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:03+01:00"
+   "le": "2026-11-28T20:35:53+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:07+01:00"
+   "le": "2026-11-28T20:35:56+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-28T18:35:12+01:00"
+   "le": "2026-11-28T20:36:01+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:16+01:00"
+   "le": "2026-11-28T20:36:05+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:22+01:00"
+   "le": "2026-11-28T20:36:10+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:26+01:00"
+   "le": "2026-11-28T20:36:14+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:32+01:00"
+   "le": "2026-11-28T20:36:18+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:36+01:00"
+   "le": "2026-11-28T20:36:22+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:43+01:00"
+   "le": "2026-11-28T20:36:26+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:47+01:00"
+   "le": "2026-11-28T20:36:30+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:51+01:00"
+   "le": "2026-11-28T20:36:35+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:35:55+01:00"
+   "le": "2026-11-28T20:36:38+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:36:00+01:00"
+   "le": "2026-11-28T20:36:42+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:36:04+01:00"
+   "le": "2026-11-28T20:36:46+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:36:08+01:00"
+   "le": "2026-11-28T20:36:50+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:36:12+01:00"
+   "le": "2026-11-28T20:36:55+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T18:36:17+01:00"
+   "le": "2026-11-28T20:36:59+01:00"
   }
  },
  "lues": 809,
@@ -888,8 +888,8 @@
    "reserve_le": "2026-11-27T02:21:36+01:00"
   },
   {
-   "titre": "Christ le Rédempteur semble flotter dans les nuages",
-   "resume": "Des images prises depuis un hélicoptère montrent la statue du Christ le Rédempteur au-dessus d’un océan de nuages à Rio de Janeiro. Le phénomène crée une illusion de flottement spectaculaire.",
+   "titre": "Christ le Rédempteur vu au-dessus des nuages",
+   "resume": "Des images d'hélicoptère montrent la statue de Christ le Rédempteur semblant flotter au-dessus d'un océan de nuages à Rio de Janeiro. La prise de vue a été réalisée depuis le mont Corcovado.",
    "mots_cles": [
     "C",
     "h",
@@ -909,8 +909,7 @@
    "hashtags": [
     "christredeemer",
     "rio",
-    "nuages",
-    "illusions"
+    "nuages"
    ],
    "insolite": 7,
    "categorie": "culture",
@@ -920,10 +919,10 @@
      "id": "7712775661743557902",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 13600000,
-     "jaime": 3200000,
-     "commentaires": 16500,
-     "partages": 185100,
+     "vues": 14300000,
+     "jaime": 3400000,
+     "commentaires": 17100,
+     "partages": 192100,
      "date": 1795770583,
      "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
      "indisponible": false,
@@ -931,17 +930,17 @@
     }
    ],
    "sous_seuils": false,
-   "id": "f7b7ccc6f7",
-   "score": 838,
-   "derniere_vue": 1795887390.1988115,
-   "vues": 13600000,
-   "jaime": 3200000,
-   "commentaires": 16500,
+   "id": "c093dd05c8",
+   "score": 849,
+   "derniere_vue": 1795894631.8431053,
+   "vues": 14300000,
+   "jaime": 3400000,
+   "commentaires": 17100,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "sans_source",
-   "vu_le": "2026-11-28T18:36:33+01:00"
+   "vu_le": "2026-11-28T20:37:17+01:00"
   },
   {
    "titre": "États-Unis : arrestation passagers à l’aéroport de Seattle",
@@ -3501,67 +3500,6 @@
    "vu_le": "2026-11-25T23:02:41+01:00"
   },
   {
-   "titre": "Escalateur de l'Université BRAC s'emballe",
-   "resume": "Des étudiants ont dû sauter lorsque l'escalateur de l'université a commencé à accélérer brutalement. L'incident, filmé en décembre 2025, a circulé largement en ligne.",
-   "mots_cles": [
-    "e",
-    "s",
-    "c",
-    "a",
-    "l",
-    "a"
-   ],
-   "mots_cles_en": [
-    "e",
-    "s",
-    "c",
-    "a",
-    "l",
-    "a"
-   ],
-   "hashtags": [
-    "escalator",
-    "bangladesh",
-    "accident"
-   ],
-   "insolite": 6,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712510013171911949",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712510013171911949",
-     "vues": 8100000,
-     "jaime": 522200,
-     "commentaires": 5315,
-     "partages": 38700,
-     "date": 1795708700,
-     "texte": "Students at BRAC University in Bangladesh were forced to jump clear after an escalator suddenly began moving at an alarming speed. Footage from December 2025 shows passengers leaping off at the bottom before rushing out of the way as others came hurtling down behind them. One viewer joked: ‘Stairway to heaven for a reason.’ #bangladesh #viral #escalator #hardnews #news ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712510013171911949?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "1be704c41d",
-   "score": 257,
-   "derniere_vue": 1795849290.278421,
-   "vues": 8100000,
-   "jaime": 522200,
-   "commentaires": 5315,
-   "hashtags_viraux": [
-    "bangladesh",
-    "viral",
-    "escalator",
-    "hardnews",
-    "news"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T02:44:21+01:00"
-  },
-  {
    "titre": "Naissance des étoiles : son capturé par la NASA",
    "resume": "La NASA a enregistré le son de la formation d’étoiles, un phénomène cosmique fascinant. Ces ondes, transformées en audio, révèlent les mystères de l’univers et attirent l’attention des scientifiques.",
    "mots_cles": [
@@ -3673,52 +3611,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
-  },
-  {
-   "titre": "Son mystérieux naissance étoiles captivant internautes",
-   "resume": "Une vidéo du son émis lors de la naissance d’étoiles fascine les internautes. Ce phénomène rare, capté par des télescopes, offre un aperçu des mécanismes cosmiques.",
-   "mots_cles": [
-    "naissance étoiles",
-    "son spatial",
-    "télescope",
-    "cosmos",
-    "NASA"
-   ],
-   "hashtags": [
-    "",
-    "s",
-    "o",
-    "n",
-    "é"
-   ],
-   "insolite": 9,
-   "videos": [
-    {
-     "id": "7711334506657090838",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7711334506657090838",
-     "vues": 1200000,
-     "jaime": 151200,
-     "commentaires": 1691,
-     "partages": 17900,
-     "date": 1795434961,
-     "texte": "Voici le son de la naissance d'étoiles.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711334506657090838?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "be48919887",
-   "score": 252,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 1200000,
-   "jaime": 151200,
-   "commentaires": 1691,
-   "hashtags_viraux": [],
-   "statut": "utilise",
-   "vu_le": "2026-11-24T18:38:52+01:00",
-   "reserve_le": "2026-11-24T19:50:48+01:00",
-   "video_id": "20261124-195233-2"
   },
   {
    "titre": "Le Tribunal Arbitral du Sport, la plus haute juridiction du sport mondial, a désigné ce ma",
@@ -3977,6 +3869,67 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
+  },
+  {
+   "titre": "Escalateur de l'université BRAC s'emballe",
+   "resume": "Des étudiants de l'université BRAC au Bangladesh ont dû sauter lorsque l'escalier mécanique a commencé à accélérer dangereusement. L'incident a été filmé en décembre 2025.",
+   "mots_cles": [
+    "e",
+    "s",
+    "c",
+    "a",
+    "l",
+    "a"
+   ],
+   "mots_cles_en": [
+    "e",
+    "s",
+    "c",
+    "a",
+    "l",
+    "a"
+   ],
+   "hashtags": [
+    "escalator",
+    "bangladesh",
+    "accident"
+   ],
+   "insolite": 6,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712510013171911949",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712510013171911949",
+     "vues": 8800000,
+     "jaime": 560700,
+     "commentaires": 5749,
+     "partages": 41800,
+     "date": 1795708700,
+     "texte": "Students at BRAC University in Bangladesh were forced to jump clear after an escalator suddenly began moving at an alarming speed. Footage from December 2025 shows passengers leaping off at the bottom before rushing out of the way as others came hurtling down behind them. One viewer joked: ‘Stairway to heaven for a reason.’ #bangladesh #viral #escalator #hardnews #news ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712510013171911949?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "1be704c41d",
+   "score": 229,
+   "derniere_vue": 1795894631.8431053,
+   "vues": 8800000,
+   "jaime": 560700,
+   "commentaires": 5749,
+   "hashtags_viraux": [
+    "bangladesh",
+    "viral",
+    "escalator",
+    "hardnews",
+    "news"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T02:44:21+01:00"
   },
   {
    "titre": "Arnaque consoles jeux en ligne",
@@ -4518,96 +4471,6 @@
    "medias": 0,
    "statut": "nouveau",
    "vu_le": "2026-11-24T20:46:45+01:00"
-  },
-  {
-   "titre": "Rumeur galet compression mode hiver infondée",
-   "resume": "Une fausse rumeur affirme qu’un galet de compression sur les fenêtres PVC permettrait de passer en mode hiver. Les experts démentent cette allégation, mais le phénomène viral persiste.",
-   "mots_cles": [
-    "galet compression",
-    "fenêtre PVC",
-    "mode hiver",
-    "infox",
-    "énergie"
-   ],
-   "hashtags": [
-    "",
-    "g",
-    "a",
-    "l",
-    "e"
-   ],
-   "insolite": 4,
-   "videos": [
-    {
-     "id": "7711361843385732354",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7711361843385732354",
-     "vues": 2100000,
-     "jaime": 117700,
-     "commentaires": 418,
-     "partages": 17100,
-     "date": 1795441349,
-     "texte": "🪟 INFO/INFOX : Tourner le galet de compression suffirait-il à passer du mode été au mode hiver ? ➡️ Les internautes ont découvert une toute petite pièce, le galet de compression, qui se trouve sur les fenêtres en PVC. Certains affirment qu'elle permettrait de passer en \"mode hiver\" et, donc, de faire baisser la facture de chauffage. Cette pièce ne sert pas du tout à régler vos fenêtres en fonction",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711361843385732354?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "eb7c11305e",
-   "score": 152,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 2100000,
-   "jaime": 117700,
-   "commentaires": 418,
-   "hashtags_viraux": [],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
-  },
-  {
-   "titre": "Interview ratée Cristina Córdula sur RMC",
-   "resume": "Cristina Córdula a participé à l’émission *Pire Interview* sur RMC, où son comportement a suscité des réactions mitigées. L’incident a été largement commenté sur les réseaux sociaux.",
-   "mots_cles": [
-    "Cristina Córdula",
-    "pire interview",
-    "RMC",
-    "réactions",
-    "médias"
-   ],
-   "hashtags": [
-    "",
-    "c",
-    "r",
-    "i",
-    "s"
-   ],
-   "insolite": 6,
-   "videos": [
-    {
-     "id": "7711415634198039831",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7711415634198039831",
-     "vues": 1100000,
-     "jaime": 211400,
-     "commentaires": 560,
-     "partages": 39500,
-     "date": 1795455481,
-     "texte": "Cristina Córdula s’est prêtée au jeu de la Pire interview et elle n’aurait peut-être pas dû 👀 Cristina Córdula est sur RMC avec son émission : Shopping Illimité mais également sur sa chaine YouTube : Métamorphose | Pire Interview",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711415634198039831?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e519099a13",
-   "score": 145,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 1100000,
-   "jaime": 211400,
-   "commentaires": 560,
-   "hashtags_viraux": [],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
   },
   {
    "titre": "Massachusetts : femme poursuivie par des dindes sauvages",
@@ -5898,62 +5761,6 @@
    "vu_le": "2026-11-26T19:24:57+01:00"
   },
   {
-   "titre": "Mirage supérieur fait flotter un cargo à Ajman",
-   "resume": "Un cargo a semblé flotter au-dessus de l'eau au large d'Ajman, aux Émirats arabes unis, à cause d'un mirage supérieur provoqué par des différences de température atmosphérique. Le phénomène a été capturé depuis le rivage.",
-   "mots_cles": [
-    "m",
-    "i",
-    "r",
-    "a",
-    "g",
-    "e"
-   ],
-   "mots_cles_en": [
-    "m",
-    "i",
-    "r",
-    "a",
-    "g",
-    "e"
-   ],
-   "hashtags": [
-    "mirage",
-    "cargo",
-    "ajman"
-   ],
-   "insolite": 8,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712893684391480607",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
-     "vues": 3700000,
-     "jaime": 179700,
-     "commentaires": 2464,
-     "partages": 24000,
-     "date": 1795798021,
-     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "696300c569",
-   "score": 85,
-   "derniere_vue": 1795880120.572692,
-   "vues": 3700000,
-   "jaime": 179700,
-   "commentaires": 2464,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T02:44:21+01:00"
-  },
-  {
    "titre": "Des seniors s'éclatent à jouer à GTA",
    "resume": "Dans une résidence pour personnes âgées, plusieurs résidents ont été filmés en train de jouer intensément à Grand Theft Auto. La vidéo montre que les jeux vidéo attirent aussi les plus âgés.",
    "mots_cles": [
@@ -6008,6 +5815,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Mirage supérieur fait flotter un cargo à Ajman",
+   "resume": "Une vidéo montre un cargo semblant flotter au-dessus de l'eau au large d'Ajman, aux Émirats arabes unis, à cause d'un mirage supérieur. Le phénomène résulte de différences de température qui courbent la lumière.",
+   "mots_cles": [
+    "m",
+    "i",
+    "r",
+    "a",
+    "g",
+    "e"
+   ],
+   "mots_cles_en": [
+    "m",
+    "i",
+    "r",
+    "a",
+    "g",
+    "e"
+   ],
+   "hashtags": [
+    "mirage",
+    "cargo",
+    "ajman"
+   ],
+   "insolite": 8,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712893684391480607",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
+     "vues": 4100000,
+     "jaime": 197600,
+     "commentaires": 2648,
+     "partages": 26300,
+     "date": 1795798021,
+     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "696300c569",
+   "score": 84,
+   "derniere_vue": 1795894631.8431053,
+   "vues": 4100000,
+   "jaime": 197600,
+   "commentaires": 2648,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T02:44:21+01:00"
   },
   {
    "titre": "Condamnation pour vandalisme statue Vierge Porto-Vecchio",
@@ -6385,56 +6248,6 @@
    "vu_le": "2026-11-25T12:43:45+01:00"
   },
   {
-   "titre": "Arrêt baron drogue El Chapo Isidro Mexique",
-   "resume": "Le Mexique a arrêté Fausto Isidro Meza, alias *El Chapo Isidro*, l’un des criminels les plus recherchés par le FBI. Son interpellation a provoqué des affrontements dans l’État de Sinaloa.",
-   "mots_cles": [
-    "El Chapo Isidro",
-    "FBI",
-    "Mexique",
-    "drogue",
-    "arrestation"
-   ],
-   "hashtags": [
-    "",
-    "e",
-    "l",
-    "c",
-    "h"
-   ],
-   "insolite": 8,
-   "videos": [
-    {
-     "id": "7711365169900735766",
-     "compte": "bfmtv",
-     "url": "https://www.tiktok.com/@bfmtv/video/7711365169900735766",
-     "vues": 715600,
-     "jaime": 65200,
-     "commentaires": 108,
-     "partages": 2971,
-     "date": 1795442124,
-     "texte": "Il était l'un des dix criminels en fuite les plus recherchés par le FBI. Le Mexique a arrêté ce vendredi 20 novembre le baron de la drogue Fausto Isidro Meza, alias \"El Chapo Isidro\". Cette interpellation a déclenché de violents affrontements dans l'État de Sinaloa, dans le nord-ouest du pays, où il opérait et a coûté la vie à quatre militaires et sept criminels présumés. #mexique #police #fbi #et",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711365169900735766?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "31c6205653",
-   "score": 67,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 715600,
-   "jaime": 65200,
-   "commentaires": 108,
-   "hashtags_viraux": [
-    "mexique",
-    "police",
-    "fbi",
-    "et"
-   ],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
-  },
-  {
    "titre": "GTA 6 rend hommage à l’orque Lolita",
    "resume": "Dans le jeu GTA 6, un oceanarium virtuel inclut une mission pour libérer une orque, rappelant le cas réel de Tokitae. Les joueurs ont remarqué ce clin d’œil au célèbre animal captif.",
    "mots_cles": [
@@ -6709,56 +6522,6 @@
    "vu_le": "2026-11-28T08:01:39+01:00"
   },
   {
-   "titre": "Jensen Huang revient diriger Nvidia après scandale",
-   "resume": "Jensen Huang, PDG de Nvidia, est revenu à la tête de l’entreprise après sa démission liée à un scandale impliquant adultère, espionnage et contrebande. Son retour relance les débats éthiques dans la tech.",
-   "mots_cles": [
-    "Nvidia",
-    "Jensen Huang",
-    "scandale",
-    "IA",
-    "technologie"
-   ],
-   "hashtags": [
-    "",
-    "n",
-    "v",
-    "i",
-    "d"
-   ],
-   "insolite": 6,
-   "videos": [
-    {
-     "id": "7711464729171987734",
-     "compte": "bfmtv",
-     "url": "https://www.tiktok.com/@bfmtv/video/7711464729171987734",
-     "vues": 543500,
-     "jaime": 53000,
-     "commentaires": 370,
-     "partages": 2848,
-     "date": 1795465302,
-     "texte": "Jensen Huang redevient le directeur général et président de Nvidia, géant américain des puces, onze jours après sa démission liée à un scandale mêlant adultère, espionnage et contrebande. #nvidia#jensen#jensenhuang#ia",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711464729171987734?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3edf5b66a4",
-   "score": 59,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 543500,
-   "jaime": 53000,
-   "commentaires": 370,
-   "hashtags_viraux": [
-    "nvidia",
-    "jensen",
-    "jensenhuang",
-    "ia"
-   ],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
-  },
-  {
    "titre": "Victoire juridique pour le gel des loyers à New York",
    "resume": "Un juge de Manhattan a rejeté la contestation des propriétaires contre le gel des loyers, maintenant la mesure qui bloque les augmentations pour environ un million de logements stabilisés.",
    "mots_cles": [
@@ -6923,96 +6686,6 @@
    "medias": 0,
    "statut": "nouveau",
    "vu_le": "2026-11-25T02:05:25+01:00"
-  },
-  {
-   "titre": "Joan revisite In Ze Boîte 20 ans après",
-   "resume": "L’animateur Joan revient sur l’émission culte *In Ze Boîte* diffusée sur Gulli il y a 20 ans. Il évoque son nostalgie et les critiques actuelles autour de ce programme.",
-   "mots_cles": [
-    "In Ze Boîte",
-    "Joan",
-    "Gulli",
-    "nostalgie",
-    "médias"
-   ],
-   "hashtags": [
-    "",
-    "i",
-    "n",
-    "z",
-    "e"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7710288799200333078",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7710288799200333078",
-     "vues": 913600,
-     "jaime": 115300,
-     "commentaires": 375,
-     "partages": 6001,
-     "date": 1795298400,
-     "texte": "Vous vous souvenez d'In Ze Boîte ? On a ramené l'animateur de Gulli, @joan , pour qu'il revienne sur cette émission culte pour toute une génération : la boîte noire, son envie de la faire revenir pour les 20 ans de la chaîne, mais aussi les répercussions et les commentaires qu'il reçoit sur son In Ze Boîte, mais pas que… | Remember",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7710288799200333078?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "28d0e74aa1",
-   "score": 47,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 913600,
-   "jaime": 115300,
-   "commentaires": 375,
-   "hashtags_viraux": [],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
-  },
-  {
-   "titre": "Anthropic entre en bourse historique marché tech",
-   "resume": "Anthropic, entreprise spécialisée en IA, a réalisé une entrée en bourse record, marquant un tournant pour le secteur technologique. L’opération a suscité un vif intérêt des investisseurs.",
-   "mots_cles": [
-    "Anthropic",
-    "entrée en bourse",
-    "IA",
-    "technologie",
-    "marché"
-   ],
-   "hashtags": [
-    "",
-    "a",
-    "n",
-    "t",
-    "h"
-   ],
-   "insolite": 7,
-   "videos": [
-    {
-     "id": "7711305060277292321",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7711305060277292321",
-     "vues": 572300,
-     "jaime": 49800,
-     "commentaires": 145,
-     "partages": 1567,
-     "date": 1795428126,
-     "texte": "(21/11) 🚨Entrée en bourse historique d’Anthropic.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711305060277292321?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7b4736815b",
-   "score": 47,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 572300,
-   "jaime": 49800,
-   "commentaires": 145,
-   "hashtags_viraux": [],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
   },
   {
    "titre": "Sabrina Bahsoon plaide pour des tests médicaux systématiques",
@@ -7371,51 +7044,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
-   "titre": "Leandro Paredes s’effondre après victoire Copa Sudamericana",
-   "resume": "Leandro Paredes, champion de la Copa Sudamericana avec Boca Juniors, s’est effondré lors d’une interview après le match. Son malaise a été rapidement pris en charge par les secours.",
-   "mots_cles": [
-    "Leandro Paredes",
-    "Copa Sudamericana",
-    "malaise",
-    "Boca Juniors",
-    "football"
-   ],
-   "hashtags": [
-    "",
-    "p",
-    "a",
-    "r",
-    "e"
-   ],
-   "insolite": 4,
-   "videos": [
-    {
-     "id": "7710919532759600416",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7710919532759600416",
-     "vues": 783200,
-     "jaime": 66900,
-     "commentaires": 510,
-     "partages": 3618,
-     "date": 1795338360,
-     "texte": "Tout juste sacré champion de la Copa Sudamericana avec Boca Juniors ce samedi, Leandro Paredes a vécu une fin de soirée pour le moins inquiétante. En pleine interview d'après-match, l'ancien milieu du PSG s'est effondré devant les caméras, perdant connaissance quelques instants avant d'être rapidement pris en charge par les secours. Plus de peur que de mal toutefois puisque l'international argenti",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7710919532759600416?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "616fc74340",
-   "score": 39,
-   "derniere_vue": 1795541932.2769299,
-   "vues": 783200,
-   "jaime": 66900,
-   "commentaires": 510,
-   "hashtags_viraux": [],
-   "statut": "nouveau",
-   "vu_le": "2026-11-24T18:38:52+01:00"
   },
   {
    "titre": "Jamie Beaton : 13 diplômes à 31 ans",
