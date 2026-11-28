@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-28T22:54:39+01:00",
+ "maj": "2026-11-29T00:54:21+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:52:41+01:00"
+   "le": "2026-11-29T00:52:14+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:52:45+01:00"
+   "le": "2026-11-29T00:52:19+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:52:49+01:00"
+   "le": "2026-11-29T00:52:23+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:52:52+01:00"
+   "le": "2026-11-29T00:52:26+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:52:56+01:00"
+   "le": "2026-11-29T00:52:31+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-28T22:52:59+01:00"
+   "le": "2026-11-29T00:52:34+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:02+01:00"
+   "le": "2026-11-29T00:52:38+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:06+01:00"
+   "le": "2026-11-29T00:52:42+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:10+01:00"
+   "le": "2026-11-29T00:52:47+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:14+01:00"
+   "le": "2026-11-29T00:52:50+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:18+01:00"
+   "le": "2026-11-29T00:52:54+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:21+01:00"
+   "le": "2026-11-29T00:52:58+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:25+01:00"
+   "le": "2026-11-29T00:53:03+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-28T22:53:28+01:00"
+   "le": "2026-11-29T00:53:07+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:31+01:00"
+   "le": "2026-11-29T00:53:11+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:35+01:00"
+   "le": "2026-11-29T00:53:15+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:38+01:00"
+   "le": "2026-11-29T00:53:19+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:42+01:00"
+   "le": "2026-11-29T00:53:23+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:47+01:00"
+   "le": "2026-11-29T00:53:28+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:50+01:00"
+   "le": "2026-11-29T00:53:32+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:54+01:00"
+   "le": "2026-11-29T00:53:36+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:53:57+01:00"
+   "le": "2026-11-29T00:53:40+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:54:01+01:00"
+   "le": "2026-11-29T00:53:44+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:54:04+01:00"
+   "le": "2026-11-29T00:53:49+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:54:09+01:00"
+   "le": "2026-11-29T00:53:53+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:54:12+01:00"
+   "le": "2026-11-29T00:53:57+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:54:16+01:00"
+   "le": "2026-11-29T00:54:01+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-28T22:54:19+01:00"
+   "le": "2026-11-29T00:54:04+01:00"
   }
  },
  "lues": 809,
@@ -515,55 +515,6 @@
    "vu_le": "2026-11-25T21:39:33+01:00"
   },
   {
-   "titre": "Christ le Rédempteur flottant au-dessus des nuages",
-   "resume": "Une vidéo prise depuis un hélicoptère montre la statue du Christ Rédempteur semblant flotter au-dessus d'un océan de nuages à Rio de Janeiro. Le phénomène a été attribué à un effet d'optique lié à la lumière et aux conditions atmosphériques.",
-   "mots_cles": [
-    "Christ le Rédempteur",
-    "mirage",
-    "Rio de Janeiro"
-   ],
-   "mots_cles_en": [
-    "Christ the Redeemer",
-    "mirage",
-    "Rio de Janeiro"
-   ],
-   "hashtags": [
-    "christredeemer",
-    "mirage",
-    "rio"
-   ],
-   "insolite": 7,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 15000000,
-     "jaime": 3500000,
-     "commentaires": 17700,
-     "partages": 198400,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b4ff309cfe",
-   "score": 3392,
-   "derniere_vue": 1795901882.503596,
-   "vues": 15000000,
-   "jaime": 3500000,
-   "commentaires": 17700,
-   "hashtags_viraux": [],
-   "medias": 11,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
    "titre": "Semi-truck loses control in Ohio",
    "resume": "A semi-truck skidded across a gap between off-ramps in Ohio, but was recovered without injuries. The incident was captured by the Ohio Department of Transportation.",
    "mots_cles": [
@@ -770,6 +721,62 @@
    "vu_le": "2026-11-26T15:24:57+01:00",
    "reserve_le": "2026-11-26T16:28:38+01:00",
    "video_id": "20261126-163041-1"
+  },
+  {
+   "titre": "Christ le Rédempteur flottant au-dessus des nuages",
+   "resume": "Une vidéo prise depuis un hélicoptère montre la statue du Christ le Rédempteur semblant flotter au-dessus d'un océan de nuages à Rio de Janeiro. Le phénomène est dû à la perspective depuis les hauteurs.",
+   "mots_cles": [
+    "C",
+    "h",
+    "r",
+    "i",
+    "s",
+    "t"
+   ],
+   "mots_cles_en": [
+    "C",
+    "h",
+    "r",
+    "i",
+    "s",
+    "t"
+   ],
+   "hashtags": [
+    "christredeemer",
+    "rio",
+    "nuages",
+    "helicopter"
+   ],
+   "insolite": 8,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712775661743557902",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
+     "vues": 15600000,
+     "jaime": 3600000,
+     "commentaires": 18300,
+     "partages": 205000,
+     "date": 1795770583,
+     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b4ff309cfe",
+   "score": 866,
+   "derniere_vue": 1795910057.8474963,
+   "vues": 15600000,
+   "jaime": 3600000,
+   "commentaires": 18300,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "sans_source",
+   "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
    "titre": "GTA 6 : buzz autour du jeu",
