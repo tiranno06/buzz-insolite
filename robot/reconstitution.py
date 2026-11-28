@@ -137,7 +137,9 @@ def valider(d, script, journal=print):
             if a.get("cible"):
                 x["cible"] = a["cible"]
             acts.append(x)
-        etiq = re.sub(r"\s+", " ", re.sub(r"[^\w' /:.,%-]", "", str(p.get("etiquette") or "").replace("_", " "))).strip().upper()[:24]
+        etiq = re.sub(r"\s+", " ", re.sub(r"[^\w' /:.,%-]", "", str(p.get("etiquette") or "").replace("_", " "))).strip().upper()
+        if len(etiq) > 24:                          # (Gizeh r8 : « RENVERSEMENT DU POIDS LO ») jamais un mot coupé
+            etiq = re.sub(r"\s+(DU|DE|DES|LA|LE|LES|D'|L'|AU|AUX|ET|EN|A|À)$", "", etiq[:25].rsplit(" ", 1)[0]).strip()
         if etiq and (not re.search(r"[AEIOUYÀÂÉÈÊËÎÏÔÙÛ]", etiq) or re.search(r"\b[A-Z]{2,}_", etiq)):
             etiq = ""                                   # (« PAS_DE_LEAD », Iowa du 27/11 : étiquette en anglais / code)
         if etiq and not _chiffres(etiq) <= connus:

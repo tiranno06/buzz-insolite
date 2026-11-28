@@ -1050,3 +1050,15 @@ vidéo redessinée). Corrigé :
   place (jamais de vidéo cassée).
 - **Cœurs** : SwiftShader occupe déjà les 4 cœurs de chaque machine (mesuré : 6 s de feu en 133 s avec 2 ou 4 dessins en
   parallèle) → réglage `--processus` inchangé. Coût mesuré : ~0,74 s par image et par machine sur un passage de feu.
+
+## Analyse de Gizeh r8 (28/11, 34 min de fabrication au lieu de 1 h 50, « à vérifier » 75/100) et corrections
+- Carte sans épingle ni zoom : « Le Caire, Égypte » introuvable (Photon / OpenStreetMap refusent souvent GitHub) →
+  `carte._geonames` : secours HORS LIGNE GeoNames (villes > 15 000 hab., noms dans toutes les langues, CC BY 4.0) ; ce qui
+  suit la virgule doit être la région ou le pays (« Middletown, Iowa » ≠ Middletown du New Jersey → rien plutôt qu'une
+  fausse épingle), sinon la plus peuplée.
+- Pays en aplat rouge opaque sur le satellite → voile léger (`moteur.js`, 0,10 + 0,16, contour gardé).
+- Étiquette « RENVERSEMENT DU POIDS LO » (coupée à 24 signes) → coupure au mot entier (`reconstitution.valider`) et
+  `_etiquettes_sans_faute` refuse tout mot de 2 lettres ou plus inconnu (unités km, h… permises).
+- Plan rapproché au milieu des épaves sur le bulldozer (angle « côté » du scénario = plan de choc) → un plan rapproché
+  imposé n'est gardé que si un vrai choc / explosion / chute arrive à l'objet filmé à ±3 s, sinon plan large
+  (`plans_camera`). Tests : `TestCorrectionsGizehR8`.

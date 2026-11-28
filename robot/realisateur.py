@@ -414,6 +414,12 @@ def plans_camera(actions, objets, principal, duree, cadres=None, dense=False, ac
             feux[x["objet"]] = min(feux.get(x["objet"], 1e9), x["a"])
     if cadres:
         imposes = sorted((max(0.0, a - 0.1), CADRES.get(c, c), s) for a, c, s in cadres if c in CADRES or c in PLANS)
+        # (28/11, Gizeh r8 : angle « de côté » demandé pour le bulldozer qui déblaie → plan de choc rapproché au milieu des
+        # épaves) un plan rapproché n'est gardé que si un VRAI moment fort arrive à l'objet filmé à ce moment-là
+        def fort_ici(a, suivi):
+            return any(x["faire"] in ("heurter", "exploser", "tomber") and suivi in (x.get("objet"), x.get("cible"))
+                       and abs(x["a"] - a) <= 3 for x in actions)
+        imposes = [(a, "large" if c in PROCHES and not fort_ici(a, s) else c, s) for a, c, s in imposes]
         auto = [x for x in plans_camera(actions, objets, principal, duree)[::2] if all(abs(x["a"] - i[0]) > 1.4 for i in imposes)]
         coupes = sorted(imposes + [(x["a"], x["_cle"], x["suivre"]) for x in auto])
         return _cam(coupes, types, duree, dense, feux, principal, accroche, phrases_t, decor, actions)
@@ -760,9 +766,12 @@ def _etiquettes_sans_faute(sb, script):
         connus |= set(re.findall(r"[a-z]+", _sans_accent(p.get("ecrit") or p.get("voix") or "")))
     connus |= set(re.findall(r"[a-z]+", _sans_accent(script.get("titre") or "")))
 
+    unites = {"km", "h", "m", "kg", "t", "cm", "mm", "s", "min", "l", "ha", "°c", "mw", "kw"}
+
     def bonne(texte):
         for m in re.findall(r"[^\W\d_]+", str(texte)):
-            if len(m) < 4 or _sans_accent(m) in connus or phonetique.mot_courant(m.lower()):
+            # (Gizeh r8 : « …DU POIDS LO » : un bout de mot de 2 lettres passait) tout mot de 2 lettres ou plus doit exister
+            if len(m) < 2 or m.lower() in unites or _sans_accent(m) in connus or phonetique.mot_courant(m.lower()):
                 continue
             return False
         return True

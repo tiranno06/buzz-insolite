@@ -2240,3 +2240,31 @@ class TestRedessinPartiel(unittest.TestCase):
         with open(os.path.join(d, "a.json"), "w") as f:
             json.dump({"duree": 30}, f)
         self.assertIsNone(realisateur.rendre_partiel(os.path.join(d, "a.json"), {"duree": 31}, "x.mp4", os.path.join(d, "y.mp4")))
+
+
+class TestCorrectionsGizehR8(unittest.TestCase):
+    """28/11, Gizeh r8 : carte sans épingle (« Le Caire » introuvable), étiquette coupée, plan rapproché sur le bulldozer."""
+
+    def test_lieu_hors_ligne_verifie_le_pays(self):
+        from robot import carte
+        ancien = carte._VILLES
+        try:
+            carte._VILLES = {"caire": [(30.06, 31.25, 9e6, {"egypte", "egypt", "eg", "le caire"})],
+                             "middletown": [(40.39, -74.12, 66000, {"new jersey", "etats-unis", "united states", "us"})]}
+            self.assertEqual(carte._geonames("Le Caire, Égypte")["lat"], 30.06)
+            self.assertIsNone(carte._geonames("Middletown, Iowa"))           # jamais une autre ville du même nom
+        finally:
+            carte._VILLES = ancien
+
+    def test_bout_de_mot_refuse(self):
+        from robot import realisateur
+        sb = {"scenes": [{"etiquettes": [{"texte": "RENVERSEMENT DU POIDS LO"}, {"texte": "120 KM/H"}]}]}
+        realisateur._etiquettes_sans_faute(sb, {"phrases": [{"ecrit": "Le renversement du poids lourd à 120 km/h."}]})
+        self.assertEqual([e["texte"] for e in sb["scenes"][0]["etiquettes"]], ["120 KM/H"])
+
+    def test_pas_de_plan_rapproche_sans_moment_fort(self):
+        from robot import realisateur
+        objets = [{"id": "citerne", "type": "citerne"}, {"id": "bulldozer", "type": "bulldozer"}]
+        actions = [{"objet": "citerne", "faire": "bruler", "a": 2.0, "duree": 5}, {"objet": "bulldozer", "faire": "avancer", "a": 20.0, "duree": 4}]
+        cam = realisateur.plans_camera(actions, objets, "citerne", 40, cadres=[(20.0, "cote", "bulldozer")])
+        self.assertFalse([p for p in cam if p.get("suivre") == "bulldozer" and p.get("_cle") == "heurter"])
