@@ -74,10 +74,13 @@ async function morceau(n, a, b, fichier) {   // dessine les images de a à b (se
   if (erreurs.length) throw new Error("page de rendu : " + erreurs.join(" | "));
   await page.evaluate(s => window.charger(s), sb);
   const cdp = await page.context().newCDPSession(page);
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(IPS), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", String(IPS), "-movflags", "+faststart", fichier],
-    { stdio: ["pipe", "inherit", "inherit"] });
   const premiere = Math.round(a * IPS), derniere = Math.round(b * IPS);
+  // (28/11) une image-clé à CHAQUE seconde entière de la vidéo (temps absolu) : un passage corrigé peut être redessiné seul
+  // et recollé à sa place sans réencoder le reste (realisateur.rendre_partiel)
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(IPS), "-c:v", "mjpeg", "-i", "-",
+    "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", String(IPS),
+    "-force_key_frames", `expr:eq(mod(n+${premiere},${IPS}),0)`, "-movflags", "+faststart", fichier],
+    { stdio: ["pipe", "inherit", "inherit"] });
   for (let i = premiere; i < derniere; i++) {
     await page.evaluate(t => window.rendre(t), i / IPS);
     const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 94, optimizeForSpeed: true });

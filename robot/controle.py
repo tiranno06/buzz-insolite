@@ -544,8 +544,8 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
         if os.path.exists(img) and os.path.getsize(img) > 0:
             lots.append((i, img))
     if anime:                                             # reconstitution 3D : une IA regarde chaque plan (27/11)
-        if script.get("_3d_regarde"):                     # (28/11) déjà regardée sur images fixes AVANT le rendu
-            return fautifs
+        # (28/11) déjà regardée sur images fixes AVANT le rendu, et regardée de NOUVEAU ici sur la vidéo finie (idée de
+        # l'auteur) : une correction ne redessine que les passages changés (realisateur.rendre_partiel)
         return _regarder_anime(lots, script, fautifs, B, journal, sans_ia)
     if sans_ia:
         B.saute("regard de l'IA sur la vidéo finie (mode secours)")

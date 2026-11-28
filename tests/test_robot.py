@@ -2210,3 +2210,33 @@ class TestControle3DAvantRendu(unittest.TestCase):
             self.assertEqual(realisateur.places_libres(), 20 - 2 - 3)          # création = 2, métronome = 1
         with mock.patch.object(realisateur, "_gh", return_value=mock.Mock(returncode=1, stdout="")):
             self.assertIsNone(realisateur.places_libres())
+
+
+class TestRedessinPartiel(unittest.TestCase):
+    """28/11 (idée de l'auteur) : contrôle final sur la vidéo finie + seuls les passages corrigés redessinés."""
+
+    def test_image_changee(self):
+        import tempfile
+        from PIL import Image, ImageDraw
+        from robot import realisateur
+        d = tempfile.mkdtemp()
+        a, b, c = (os.path.join(d, n) for n in ("a.png", "b.png", "c.png"))
+        Image.new("RGB", (270, 480), (30, 40, 60)).save(a)
+        Image.new("RGB", (270, 480), (30, 40, 60)).save(b)
+        im = Image.new("RGB", (270, 480), (30, 40, 60)); ImageDraw.Draw(im).rectangle((20, 40, 120, 60), fill=(220, 30, 30)); im.save(c)
+        self.assertFalse(realisateur.image_changee(a, b))
+        self.assertTrue(realisateur.image_changee(a, c))              # une étiquette changée se voit
+
+    def test_etiquette_mal_ecrite_retiree(self):
+        from robot import realisateur
+        sb = {"scenes": [{"etiquettes": [{"texte": "TRANSPORT DE PÉROLE"}, {"texte": "31 MORTS"}, {"texte": "PERIPHERIQUE"}]}]}
+        realisateur._etiquettes_sans_faute(sb, {"phrases": [{"ecrit": "Un camion de pétrole sur le périphérique : 31 morts."}]})
+        self.assertEqual([e["texte"] for e in sb["scenes"][0]["etiquettes"]], ["31 MORTS", "PERIPHERIQUE"])
+
+    def test_duree_changee_rendu_complet(self):
+        import tempfile
+        from robot import realisateur
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "a.json"), "w") as f:
+            json.dump({"duree": 30}, f)
+        self.assertIsNone(realisateur.rendre_partiel(os.path.join(d, "a.json"), {"duree": 31}, "x.mp4", os.path.join(d, "y.mp4")))

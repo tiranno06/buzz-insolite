@@ -492,7 +492,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             journal(f"  vidéo finie (tour {tour + 1}) : {len(fautifs)} passage(s) à corriger : "
                     + ", ".join(f"{'vidéo' if i is None else f'écran {i + 1}'} ({p})" for i, (p, _) in fautifs.items()))
             if anime and any(a == "anime" for _, a in fautifs.values()):
-                if tour >= 2 or not controle.corriger_anime(script, fautifs, tour, journal):
+                # (la vue avant le rendu a déjà essayé le plan large : on passe directement à l'étape suivante)
+                if tour >= 2 or not controle.corriger_anime(script, fautifs, max(tour, 1) if script.get("_3d_regarde") else tour,
+                                                            journal):
                     return                                    # (rendu long : 2 corrections au plus, le reste au bulletin)
                 fautifs = {i: v for i, v in fautifs.items() if v[1] != "anime"}
             if fautifs:

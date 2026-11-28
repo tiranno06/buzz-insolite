@@ -741,7 +741,34 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         h = re.match(r"(\d{1,2})\s*[h:]\s*(\d{2})?", chrono[0]["heure"]) if chrono else None
         if h:
             sb["viseur_heure"] = int(h.group(1)) * 3600 + int(h.group(2) or 0) * 60
+    _etiquettes_sans_faute(sb, script)
     return sb
+
+
+def _sans_accent(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(t).lower()) if unicodedata.category(c) != "Mn")
+
+
+def _etiquettes_sans_faute(sb, script):
+    """(28/11, « TRANSPORT DE PÉROLE » dans Gizeh r7) Une étiquette écrite par l'IA n'est gardée que si chacun de ses mots
+    est dans le texte de la vidéo (accents mis à part) ou est un mot français connu (Lexique 3.83) ; sinon elle est retirée.
+    Les chiffres et les petits mots passent toujours."""
+    from . import phonetique
+    connus = set()
+    for p in script.get("phrases") or []:
+        connus |= set(re.findall(r"[a-z]+", _sans_accent(p.get("ecrit") or p.get("voix") or "")))
+    connus |= set(re.findall(r"[a-z]+", _sans_accent(script.get("titre") or "")))
+
+    def bonne(texte):
+        for m in re.findall(r"[^\W\d_]+", str(texte)):
+            if len(m) < 4 or _sans_accent(m) in connus or phonetique.mot_courant(m.lower()):
+                continue
+            return False
+        return True
+    for sc in sb.get("scenes") or []:
+        if isinstance(sc.get("etiquettes"), list):
+            sc["etiquettes"] = [e for e in sc["etiquettes"] if not isinstance(e, dict) or bonne(e.get("texte", ""))]
 
 
 def _rendre_local(fichier, sortie, journal, debut=None, fin=None):
@@ -860,6 +887,119 @@ def apercus(sb, temps, dossier, journal=print):
     return [os.path.join(dossier, f"img{k:02d}.jpg") for k in range(len(temps))]
 
 
+def _images_cles(video):
+    """Instants (s) des images-clés d'une vidéo (là où on peut la couper sans réencoder)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-skip_frame", "nokey", "-show_entries",
+                        "frame=pts_time", "-of", "csv=p=0", video], capture_output=True, text=True, timeout=300)
+    out = set()
+    for x in r.stdout.split():
+        try:
+            out.add(round(float(x.strip(",")), 2))
+        except ValueError:
+            pass
+    return out
+
+
+def _nb_images(video):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries",
+                        "stream=nb_read_packets", "-of", "csv=p=0", video], capture_output=True, text=True, timeout=300)
+    return int((r.stdout.strip() or "0").split(",")[0] or 0)
+
+
+def image_changee(a, b):
+    """Deux images de la reconstitution diffèrent-elles VRAIMENT ? Mesuré le 28/11 sur Gizeh : deux dessins de la même
+    version diffèrent au plus de 0,01 en moyenne et d'aucun pixel net (petit bruit de la carte satellite) ; une étiquette
+    changée = 0,68 % des pixels nettement différents. Seuils : 0,01 % de pixels nets ou 0,03 de moyenne."""
+    try:
+        from PIL import Image, ImageChops
+        d = ImageChops.difference(Image.open(a).convert("L"), Image.open(b).convert("L")).histogram()
+    except Exception:
+        return True                                                    # image illusible : on redessine, par prudence
+    n = sum(d) or 1
+    moyenne = sum(i * c for i, c in enumerate(d)) / n
+    nets = sum(d[41:]) / n
+    return nets > 0.0001 or moyenne > 0.03
+
+
+def rendre_partiel(ancien_json, sb, video, sortie, journal=print, pas=0.5):
+    """(28/11, idée de l'auteur) Après une correction, ne redessine QUE les passages qui changent vraiment.
+    Le moteur est exact au pixel près (même storyboard = même image) : on compare, toutes les `pas` secondes, l'image de
+    l'ancienne et de la nouvelle version ; les passages différents (±1 s de marge, arrondis aux secondes entières où sont
+    les images-clés) sont redessinés et recollés SANS réencoder le reste. Renvoie sortie, ou None = rendu complet."""
+    import shutil
+    import tempfile
+    ips = 30
+    with open(ancien_json, encoding="utf-8") as f:
+        ancien = json.load(f)
+    duree = float(sb.get("duree") or 0)
+    if abs(float(ancien.get("duree") or 0) - duree) > 1 / ips or duree < 4:
+        return None                                                    # durée changée (voix refaite) : tout a bougé
+    cles = _images_cles(video)
+    if not {1.0, 2.0, 3.0} <= cles:
+        return None                                                    # vidéo d'avant le 28/11 (sans image-clé par seconde)
+    temps = [round(k * pas, 3) for k in range(int(duree / pas) + 1) if k * pas < duree - 1 / ips]
+    tmp = tempfile.mkdtemp(prefix="partiel-", dir=os.path.dirname(sortie) or None)
+    try:
+        fichiers = [apercus(x, temps, os.path.join(tmp, nom), journal=lambda *a: None)
+                    for nom, x in (("ancien", ancien), ("nouveau", sb))]
+        changes = [t for t, a, b in zip(temps, *fichiers) if image_changee(a, b)]
+        if not changes:
+            shutil.copy(video, sortie)
+            journal("  correction sans effet visible : vidéo gardée telle quelle")
+            return sortie
+        fenetres = []
+        for t in changes:                                              # passages à redessiner (secondes entières)
+            a, b = max(0, int(t - pas - 1)), min(int(duree) + 1, int(t + pas + 1) + 1)
+            if fenetres and a <= fenetres[-1][1]:
+                fenetres[-1][1] = max(fenetres[-1][1], b)
+            else:
+                fenetres.append([a, b])
+        fenetres = [(a, min(b, duree)) for a, b in fenetres]
+        refait = sum(b - a for a, b in fenetres)
+        if refait > 0.7 * duree:
+            return None                                                # presque tout change : rendu complet (réparti)
+        nouveau_json = os.path.join(tmp, "nouveau.json")
+        with open(nouveau_json, "w", encoding="utf-8") as f:
+            json.dump(sb, f, ensure_ascii=False)
+        # la vidéo actuelle est découpée en tranches d'1 s, pile sur ses images-clés (sans réencoder) ; les tranches des
+        # passages corrigés sont remplacées par le nouveau dessin
+        tranches = os.path.join(tmp, "tranches")
+        os.makedirs(tranches)
+        bornes = ",".join(str(k) for k in range(1, int(duree) + (0 if duree == int(duree) else 1)))
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-map", "0:v", "-c", "copy", "-f", "segment",
+                            "-segment_times", bornes, "-segment_time_delta", f"{0.5 / ips:.4f}", "-reset_timestamps", "1", os.path.join(tranches, "t%04d.mp4")],
+                           capture_output=True, text=True)
+        noms = sorted(os.listdir(tranches))
+        if r.returncode or len(noms) != int(-(-duree // 1)):
+            journal("  découpage de la vidéo impossible : rendu complet")
+            return None
+        liste, k = [], 0
+        for a, b in fenetres:
+            liste += [f"file '{os.path.join(tranches, n)}'\n" for n in noms[k:int(a)]]
+            seg = os.path.join(tmp, f"passage{int(a)}.mp4")
+            _rendre_local(nouveau_json, seg, journal, a, b)
+            liste.append(f"file '{os.path.abspath(seg)}'\n")
+            k = int(-(-b // 1))
+        liste += [f"file '{os.path.join(tranches, n)}'\n" for n in noms[k:]]
+        lst = os.path.join(tmp, "liste.txt")
+        with open(lst, "w", encoding="utf-8") as f:
+            f.writelines(liste)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
+                            "-movflags", "+faststart", sortie], capture_output=True, text=True)
+        attendu = int(round(duree * ips))
+        if r.returncode or _nb_images(sortie) != attendu:
+            journal("  recollage des passages corrigés impossible : rendu complet")
+            return None
+        journal(f"  correction : {refait:.0f} s redessinées sur {duree:.0f} s ("
+                + ", ".join(f"{a:.0f}-{b:.0f} s" for a, b in fenetres) + "), le reste gardé")
+        return sortie
+    except Exception as e:
+        journal(f"  redessin partiel impossible ({str(e)[:100]}) : rendu complet")
+        return None
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def rendre(sb, sortie, journal=print):
     """Lance le rendu (Chromium + ffmpeg) ; vidéo SANS son, 30 images par seconde. Sur GitHub, réparti sur plusieurs
     machines (réglage video.rendu_machines) ; en cas de souci, tout est dessiné sur cette machine."""
@@ -867,6 +1007,14 @@ def rendre(sb, sortie, journal=print):
     V_ = reglages()["video"]
     sb = dict(sb, echelle_3d=float(V_.get("echelle_3d") or 0.6667))
     fichier = sortie + ".json"
+    # (28/11) vidéo déjà dessinée (correction du contrôle final) : seuls les passages qui changent sont redessinés
+    if os.path.exists(sortie) and os.path.exists(fichier):
+        provisoire = sortie + ".partiel.mp4"
+        if rendre_partiel(fichier, sb, sortie, provisoire, journal):
+            os.replace(provisoire, sortie)
+            with open(fichier, "w", encoding="utf-8") as f:
+                json.dump(sb, f, ensure_ascii=False)
+            return sortie
     with open(fichier, "w", encoding="utf-8") as f:
         json.dump(sb, f, ensure_ascii=False)
     n = max(1, min(MACHINES_MAX, int(V_.get("rendu_machines") or 1)))

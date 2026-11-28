@@ -1029,10 +1029,21 @@ Tests : `TestDictionnairesPhonetiques`.
 ## Vitesse de fabrication (28/11, l'auteur : « la construction met une éternité », « le maximum de machines », « tous les cœurs »)
 Mesuré sur Gizeh r7 (1 h 50) : rendu 3D 42 min + contrôle final 44 min (l'IA regardait la vidéo FINIE, un défaut = toute la
 vidéo redessinée). Corrigé :
+- **Contrôle final de la 3D gardé + redessin PARTIEL** (idée de l'auteur, 28/11) : l'IA regarde de nouveau la vidéo FINIE ;
+  une correction ne redessine que les passages qui changent (`realisateur.rendre_partiel`, appelé par `rendre` quand une
+  vidéo existe déjà) : images de l'ancienne et de la nouvelle version toutes les 0,5 s comparées (`image_changee` : le moteur
+  est exact, 2 dessins de la même version ne diffèrent que d'un bruit de carte < 0,01 ; une étiquette changée = 0,68 % de
+  pixels nets), passages différents ±1 s arrondis aux secondes, vidéo découpée en tranches d'1 s sur ses images-clés
+  (`-force_key_frames` à chaque seconde entière dans `rendre.mjs`, `-segment_time_delta` d'une demi-image), tranches
+  remplacées, recollées SANS réencodage, nombre d'images vérifié (exact, sinon rendu complet). Durée changée (voix refaite)
+  ou plus de 70 % à refaire = rendu complet réparti. Essai Gizeh 20 s : 8 s redessinées en 2 min au lieu de 4 min 30, 600
+  images sur 600, seule la carte corrigée change. Le contrôle sur images fixes AVANT le rendu reste (corrige l'essentiel sans
+  rien redessiner). Étiquettes de l'IA mal écrites retirées (`_etiquettes_sans_faute`, « TRANSPORT DE PÉROLE » de la r7).
+  Tests : `TestRedessinPartiel`.
 - **3D contrôlée AVANT le rendu sur images fixes** (`rendre.mjs --images t1,t2…` → `realisateur.apercus`,
   `controle.regarder_3d_avant_rendu`, crochet `avant_rendu` de `montage.monter_anime`) : une image par phrase filmée en 3D
   (16 images en 15 s pour Gizeh), l'IA juge, `corriger_anime` corrige (2 tours), puis la vidéo n'est dessinée qu'UNE fois ;
-  `script["_3d_regarde"]` : le contrôle final ne regarde plus la 3D (plus de 2e rendu). Test : `TestControle3DAvantRendu`.
+  `script["_3d_regarde"]` : le contrôle final passe directement aux corrections du 2e niveau. Test : `TestControle3DAvantRendu`.
 - **Rendu réparti sur le maximum de machines SANS risque** : `realisateur.places_libres` compte les tâches GitHub en cours
   (limite 20 d'un compte gratuit, marge 2, une création = 2) ; jusqu'à 12 machines (`MACHINES_MAX`, réglage
   `video.rendu_machines` 12) ; au-delà, l'installation (~2-3 min) coûte plus que le dessin. Morceau en retard = dessiné sur
