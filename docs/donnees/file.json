@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261127-190259-1-r8",
-   "tag": "v-20261127-190259-1-r8",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r8/buzz-20261127-190259-1-r8.mp4",
+   "id": "20261127-190259-1-r9",
+   "tag": "v-20261127-190259-1-r9",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r9/buzz-20261127-190259-1-r9.mp4",
    "titre": "Camion-citerne en flammes à Gizeh",
-   "accroche": "CAMION-CITERNE EN FLAMMES À",
+   "accroche": "FLAMMES SUR LE RING",
    "sujet_id": "d6d8e1865b",
    "sujet": "Accident de camion-citerne à Gizeh, incendie meurtrier",
    "buzz": {
@@ -14,18 +14,19 @@
     "commentaires": 2169,
     "score": 133
    },
-   "description": "🚒 Un camion chargé de pétrole renverse et embrase le Ring Road du Caire, laissant 31 morts. #incendie",
-   "question": "Et toi, comment réagirais-tu face à un tel brasier ?",
+   "description": "Un camion chargé de pétrole renversé a embrasé le Ring Road, faisant 31 morts. 🚒",
+   "question": "Et toi, comment réagirais-tu face à un tel drame ?",
    "hashtags": [
     "#egypte",
-    "#incendie",
+    "#accident",
     "#tanker",
     "#giza",
+    "#incendie",
     "#insolite",
     "#actu",
     "#buzz"
    ],
-   "duree": 71.4,
+   "duree": 69.9,
    "sources": [
     {
      "media": "jeune-independant.net",
@@ -75,11 +76,12 @@
    ],
    "verification": {
     "par": "gemini:gemini-flash-lite-latest",
-    "corrigees": 1,
-    "retirees": 1,
+    "corrigees": 3,
+    "retirees": 0,
     "problemes": [
-     "Le bulldozer retire l'épave alors que la foule et les secours se sont rassemblés, pas au milieu des flammes.",
-     "Le Premier ministre Mostafa Madbouly n'est pas mentionné dans les articles fournis."
+     "fait non confirmé, exagération",
+     "Le conducteur est suspecté mais la phrase affirme qu'il a admis l'excès de vitesse sans précaution oratoire, de plus les articles indiquent qu'il a admis les fa",
+     "Le prénom et le nom du Premier ministre ne sont pas mentionnés dans les articles fournis."
     ]
    },
    "verifie": true,
@@ -87,37 +89,36 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [],
-   "ecrans_illustres": 17,
-   "ecrans_total": 17,
+   "ecrans_illustres": 16,
+   "ecrans_total": 16,
    "format": "buzz",
    "voix": "qwen-bernard",
-   "lieu": "Warraq, Gizeh, Égypte",
+   "lieu": "Warraq, Giza Governorate, Egypt",
    "humeur": "tension",
    "categorie": "faits_divers",
    "texte": [
-    "Le camion prend feu et brûle très vite.",
-    "Mercredi 25 novembre 2026, le périphérique du Caire à Warraq, Gizeh, devient théâtre du drame.",
-    "Le poids lourd chargé de produits pétroliers bascule sur la voie très fréquentée.",
-    "Le carburant se met à brûler immédiatement, projetant un mur de flammes.",
+    "Les flammes se sont propagées rapidement le long du Ring Road.",
+    "Mercredi 25 novembre, le périphérique du Caire à Warraq, Gizeh, devient le théâtre du drame.",
+    "Un camion-citerne chargé de produits pétroliers bascule sur la voie très fréquentée.",
+    "Le carburant se met immédiatement à brûler, projetant un mur de feu.",
     "Les flammes atteignent plusieurs véhicules, dont des bus bondés de passagers.",
-    "Des colonnes épaisses de fumée noire s’élèvent, obscurcissant le ciel.",
-    "Le ministère de la Santé annonce 31 morts.",
-    "Il précise 21 personnes blessées, dont 4 en état critique.",
-    "40 ambulances sont dépêchées pour évacuer les blessés vers les hôpitaux.",
-    "Un bulldozer retire l'épave calcinée d'une voiture au milieu des secours.",
-    "La police arrête un conducteur soupçonné d’avoir percuté le camion.",
+    "Denses colonnes de fumée noire s'élèvent, obscurcissant le ciel nocturne.",
+    "40 ambulances sont envoyées sur place pour transporter 15 blessés à l'hôpital",
+    "Le bilan s'élève à trente-et-une victimes mortelles.",
+    "Il y a 21 personnes blessées, et 4 sont très gravement touchées.",
+    "Un bulldozer retire l'épave calcinée d'une automobile au milieu des secours.",
+    "La police arrête le conducteur suspecté d'avoir percuté le camion.",
     "Une enquête est ouverte, des analyses ADN seront réalisées pour identifier les victimes.",
-    "Après plusieurs heures, le Ring Road est rouvert à la circulation.",
-    "Le conducteur a admis qu'il roulait à une vitesse excessive au moment de la collision.",
-    "Plus de 24 voitures et motos réduites en cendres.",
-    "Le président Abdel Fattah al-Sissi présente ses condoléances.",
-    "Près de 6000 morts sur les routes l'an dernier.",
+    "Après plusieurs heures, le Ring Road est de nouveau ouvert à la circulation.",
+    "le conducteur a admis selon le parquet qu'il roulait à une vitesse excessive lors de la collision",
+    "plus de 24 voitures et motos ont été réduites en cendres",
+    "le Premier ministre a exigé des investigations approfondies",
     "Et toi, comment réagirais-tu face à un tel brasier ? Dis-le en commentaire !"
    ],
    "famille": "incendie_explosion",
    "gabarit": "accident_route",
    "essai": false,
-   "cree_le": "2026-11-28T21:52:53+01:00",
+   "cree_le": "2026-11-28T23:12:47+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 0,
@@ -131,17 +132,17 @@
      "erreurs": 4,
      "restant_demandes": "998",
      "limite_demandes": "1000",
-     "restant_mots": "1251"
+     "restant_mots": "591"
     },
     "gemini": {
-     "appels": 17,
+     "appels": 23,
      "refus": 1,
      "erreurs": 1
     }
    },
-   "fabrication_s": 1767,
+   "fabrication_s": 3590,
    "controles": {
-    "note": 75,
+    "note": 100,
     "lignes": [
      {
       "niveau": "texte",
@@ -156,14 +157,14 @@
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "texte trop court (environ 60 s, il faut plus d'1 minute)",
+      "probleme": "texte trop court (environ 52 s, il faut plus d'1 minute)",
       "corrige": true,
-      "essais": 3,
+      "essais": 2,
       "solution": "phrase réécrite et revérifiée"
      },
      {
       "niveau": "voix",
-      "ecran": 18,
+      "ecran": 23,
       "gravite": "moyen",
       "probleme": "mots mal prononcés",
       "corrige": true,
@@ -171,40 +172,41 @@
       "solution": "phrase simplifiée puis refaite"
      },
      {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : L'image numéro 4 montre le camion et le bus qui planent ou traversent le terre-plein central d'une m",
-      "corrige": false,
-      "essais": 1
+      "niveau": "voix",
+      "ecran": 25,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase simplifiée puis refaite"
      }
     ],
     "sautes": [],
-    "corriges": 3,
-    "restants": 1,
-    "graves_restants": 1
+    "corriges": 4,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 800,
    "durees": {
-    "texte": 50,
-    "images": 6,
-    "voix": 383,
-    "montage": 397,
-    "controle_final": 908,
+    "texte": 49,
+    "images": 7,
+    "voix": 433,
+    "montage": 347,
+    "controle_final": 2735,
     "regles": 1,
-    "chef": 4,
+    "chef": 5,
     "rangement": 9
    },
    "refaite": {
-    "de": "20261127-190259-1-r7",
+    "de": "20261127-190259-1-r8",
     "etape": "tout",
-    "remarque": "Nouvelle version avec tous les nouveaux outils (voix Qwen3, dictionnaires phonétiques, lumière du soleil, personnages animés, cadreur) et le rendu accéléré (3D contrôlée avant le rendu, machines libres)."
+    "remarque": "Tout le dernier code (corrections de la r8 comprises) : lieu trouvé hors ligne, carte satellite visible, étiquettes jamais coupées, pas de plan rapproché sans moment fort, contrôle 3D avant et après le rendu avec redessin partiel. Défaut de la r8 à éviter : camion et bus qui semblent planer ou traverser le terre-plein central."
    },
-   "statut": "a_verifier",
-   "refaite_de": "20261127-190259-1-r7",
-   "apercu": "donnees/storyboards/20261127-190259-1-r8.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261127-190259-1-r8",
+   "apercu": "donnees/storyboards/20261127-190259-1-r9.json"
   },
   {
    "id": "20261127-124839-1",
