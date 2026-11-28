@@ -1,21 +1,21 @@
 {
  "videos": [
   {
-   "id": "20261127-190259-1-r9",
-   "tag": "v-20261127-190259-1-r9",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r9/buzz-20261127-190259-1-r9.mp4",
-   "titre": "Camion-citerne en flammes à Gizeh",
-   "accroche": "FLAMMES SUR LE RING",
+   "id": "20261127-190259-1-r10",
+   "tag": "v-20261127-190259-1-r10",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r10/buzz-20261127-190259-1-r10.mp4",
+   "titre": "Camion-citerne en feu à Gizeh",
+   "accroche": "FLAMMES MORTELLES",
    "sujet_id": "d6d8e1865b",
    "sujet": "Accident de camion-citerne à Gizeh, incendie meurtrier",
    "buzz": {
-    "vues": 1700000,
-    "jaime": 80000,
-    "commentaires": 2169,
+    "vues": 3100000,
+    "jaime": 209600,
+    "commentaires": 2943,
     "score": 133
    },
-   "description": "Un camion chargé de pétrole renversé a embrasé le Ring Road, faisant 31 morts. 🚒",
-   "question": "Et toi, comment réagirais-tu face à un tel drame ?",
+   "description": "Un camion chargé de carburant s’est renversé, déclenchant un incendie qui a fait 31 morts. 🚒",
+   "question": "Et toi, que ferais-tu face à un tel brasier ? Dis-le en commentaire !",
    "hashtags": [
     "#egypte",
     "#accident",
@@ -26,7 +26,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 69.9,
+   "duree": 68.8,
    "sources": [
     {
      "media": "jeune-independant.net",
@@ -76,12 +76,11 @@
    ],
    "verification": {
     "par": "gemini:gemini-flash-lite-latest",
-    "corrigees": 3,
-    "retirees": 0,
+    "corrigees": 0,
+    "retirees": 2,
     "problemes": [
-     "fait non confirmé, exagération",
-     "Le conducteur est suspecté mais la phrase affirme qu'il a admis l'excès de vitesse sans précaution oratoire, de plus les articles indiquent qu'il a admis les fa",
-     "Le prénom et le nom du Premier ministre ne sont pas mentionnés dans les articles fournis."
+     "Le Premier ministre n'est pas mentionné dans les articles fournis.",
+     "Les articles ne mentionnent pas le chiffre exact de 6 000 morts sur les routes l'an dernier."
     ]
    },
    "verifie": true,
@@ -89,36 +88,35 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [],
-   "ecrans_illustres": 16,
-   "ecrans_total": 16,
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
    "format": "buzz",
    "voix": "qwen-bernard",
-   "lieu": "Warraq, Giza Governorate, Egypt",
+   "lieu": "Warraq, Gizeh, Égypte",
    "humeur": "tension",
    "categorie": "faits_divers",
    "texte": [
-    "Les flammes se sont propagées rapidement le long du Ring Road.",
-    "Mercredi 25 novembre, le périphérique du Caire à Warraq, Gizeh, devient le théâtre du drame.",
-    "Un camion-citerne chargé de produits pétroliers bascule sur la voie très fréquentée.",
-    "Le carburant se met immédiatement à brûler, projetant un mur de feu.",
+    "Flammes gigantesques engloutissent le camion.",
+    "Mercredi 25 novembre 2026, le périphérique du Caire à Warraq, Gizeh, devient le théâtre du drame.",
+    "Un camion chargé de produits pétroliers bascule sur la voie très fréquentée.",
+    "Le carburant s’enflamme immédiatement, formant un mur de feu.",
     "Les flammes atteignent plusieurs véhicules, dont des bus bondés de passagers.",
-    "Denses colonnes de fumée noire s'élèvent, obscurcissant le ciel nocturne.",
-    "40 ambulances sont envoyées sur place pour transporter 15 blessés à l'hôpital",
-    "Le bilan s'élève à trente-et-une victimes mortelles.",
-    "Il y a 21 personnes blessées, et 4 sont très gravement touchées.",
-    "Un bulldozer retire l'épave calcinée d'une automobile au milieu des secours.",
-    "La police arrête le conducteur suspecté d'avoir percuté le camion.",
-    "Une enquête est ouverte, des analyses ADN seront réalisées pour identifier les victimes.",
-    "Après plusieurs heures, le Ring Road est de nouveau ouvert à la circulation.",
-    "le conducteur a admis selon le parquet qu'il roulait à une vitesse excessive lors de la collision",
-    "plus de 24 voitures et motos ont été réduites en cendres",
-    "le Premier ministre a exigé des investigations approfondies",
-    "Et toi, comment réagirais-tu face à un tel brasier ? Dis-le en commentaire !"
+    "De denses colonnes de fumée noire s’élèvent, obscurcissant le ciel nocturne.",
+    "40 ambulances sont dépêchées sur les lieux pour prendre en charge les blessés.",
+    "Le bilan s’aligne à 31 morts.",
+    "21 personnes sont blessées, dont 4 dans un état critique.",
+    "Un bulldozer retire l’épave calcinée d’une automobile au milieu des secours.",
+    "Le ministre de la Santé, Khaled Abdel Ghaffar, se rend sur place pour superviser les opérations.",
+    "La police arrête le conducteur suspecté d’avoir percuté le camion à vitesse excessive.",
+    "Le parquet ouvre une enquête et prévoit des analyses ADN pour identifier les victimes.",
+    "Qu'aurais-tu fait si tu avais assisté à cette terrifiante scène de cauchemar sur l'autoroute ?",
+    "Le périphérique du Caire a finalement été rouvert à la circulation après l'intervention des secours.",
+    "Et toi, tu en penses quoi ? Dis-le en commentaire !"
    ],
    "famille": "incendie_explosion",
    "gabarit": "accident_route",
    "essai": false,
-   "cree_le": "2026-11-28T23:12:47+01:00",
+   "cree_le": "2026-11-28T23:57:10+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 0,
@@ -128,61 +126,52 @@
     },
     "groq": {
      "appels": 3,
-     "refus": 4,
+     "refus": 2,
      "erreurs": 4,
      "restant_demandes": "998",
      "limite_demandes": "1000",
-     "restant_mots": "591"
+     "restant_mots": "1362"
     },
     "gemini": {
-     "appels": 23,
+     "appels": 21,
      "refus": 1,
      "erreurs": 1
     }
    },
-   "fabrication_s": 3590,
+   "fabrication_s": 1015,
    "controles": {
     "note": 100,
     "lignes": [
      {
       "niveau": "texte",
-      "ecran": 1,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
+      "ecran": 13,
       "gravite": "moyen",
-      "probleme": "texte trop court (environ 52 s, il faut plus d'1 minute)",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
       "corrige": true,
       "essais": 2,
       "solution": "phrase réécrite et revérifiée"
      },
      {
-      "niveau": "voix",
-      "ecran": 23,
+      "niveau": "texte",
+      "ecran": null,
       "gravite": "moyen",
-      "probleme": "mots mal prononcés",
+      "probleme": "texte trop court (environ 54 s, il faut plus d'1 minute)",
       "corrige": true,
-      "essais": 3,
-      "solution": "phrase simplifiée puis refaite"
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
      },
      {
-      "niveau": "voix",
-      "ecran": 25,
+      "niveau": "texte",
+      "ecran": 16,
       "gravite": "moyen",
-      "probleme": "mots mal prononcés",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
       "corrige": true,
-      "essais": 3,
-      "solution": "phrase simplifiée puis refaite"
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
      }
     ],
     "sautes": [],
-    "corriges": 4,
+    "corriges": 3,
     "restants": 0,
     "graves_restants": 0
    },
@@ -190,23 +179,23 @@
    "preuves": [],
    "couverture_ms": 800,
    "durees": {
-    "texte": 49,
-    "images": 7,
-    "voix": 433,
-    "montage": 347,
-    "controle_final": 2735,
-    "regles": 1,
-    "chef": 5,
-    "rangement": 9
+    "texte": 19,
+    "images": 5,
+    "voix": 354,
+    "montage": 294,
+    "controle_final": 79,
+    "regles": 250,
+    "chef": 3,
+    "rangement": 6
    },
    "refaite": {
-    "de": "20261127-190259-1-r8",
+    "de": "20261127-190259-1-r9",
     "etape": "tout",
-    "remarque": "Tout le dernier code (corrections de la r8 comprises) : lieu trouvé hors ligne, carte satellite visible, étiquettes jamais coupées, pas de plan rapproché sans moment fort, contrôle 3D avant et après le rendu avec redessin partiel. Défaut de la r8 à éviter : camion et bus qui semblent planer ou traverser le terre-plein central."
+    "remarque": "Dernier code : l'extinction du feu, l'arrosage et les secours ne sont plus retirés par la correction automatique (r9 : épaves en feu jusqu'à la fin pendant « route rouverte ») ; long redessin = toutes les machines."
    },
    "statut": "nouvelle",
-   "refaite_de": "20261127-190259-1-r8",
-   "apercu": "donnees/storyboards/20261127-190259-1-r9.json"
+   "refaite_de": "20261127-190259-1-r9",
+   "apercu": "donnees/storyboards/20261127-190259-1-r10.json"
   },
   {
    "id": "20261127-124839-1",
