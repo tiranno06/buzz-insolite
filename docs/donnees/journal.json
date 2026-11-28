@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-28T22:38:19+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 101 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-11-28T21:52:53+01:00",
    "niveau": "info",
    "texte": "🔁 « Camion-citerne en flammes à Gizeh » refaite (tout) : note 75/100, corrige : « Nouvelle version avec tous les nouveaux outils (voix Qwen3, dictionnaires phonétiques, lumière du soleil, personnages animés, cadreur) et le rendu accéléré (3D contrôlée avant le rendu, machines libres). » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T02:05:27+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 29 sujet(s) au-dessus des seuils — en tête : « Brésil : golden retriever sauve enfant noyé »"
-  },
-  {
-   "date": "2026-11-25T01:56:06+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Fascistes en Espagne : un hommage choc à Franco » refaite (images) : note 65/100, corrige : « Scènes de 5 à 10 s en vraies vidéos de toutes les sources, sans doublon » — l'ancienne version est remplacée"
   }
  ]
 }
