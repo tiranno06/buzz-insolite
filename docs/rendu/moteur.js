@@ -189,7 +189,8 @@ TYPES.carte = async (sc, couche) => {
       const p = ease.sortie(prog(t, z.a, 0.6)); if (p <= 0) continue;
       // une ville précise dans un grand pays (Iowa, 27/11 : tout l'écran rouge) : le pays n'est plus qu'un voile léger
       const leger = points.length && !sc.cadrer_zones ? 0.35 : 1;
-      cx.save(); cx.globalAlpha = ((fondSat ? 0.18 : 0.25) + (fondSat ? 0.32 : 0.6) * p) * leger; cx.shadowColor = z.couleur; cx.shadowBlur = 40 * p;
+      cx.save(); cx.globalAlpha = ((fondSat ? 0.10 : 0.25) + (fondSat ? 0.16 : 0.6) * p) * leger; cx.shadowColor = z.couleur; cx.shadowBlur = 40 * p;
+      // (Gizeh r8 : aplat rouge opaque) sur le satellite, le pays n'est qu'un voile : la Terre reste visible
       cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
     }
