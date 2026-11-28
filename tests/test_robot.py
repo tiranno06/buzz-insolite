@@ -2285,3 +2285,18 @@ class TestCorrectionsGizehR9(unittest.TestCase):
         self.assertIn(("citerne", "eteindre"), faits)
         self.assertIn(("b", "avancer"), faits)
         self.assertNotIn(("v", "avancer"), faits)                    # le reste peut toujours être retiré
+
+
+class TestCorrectionsGizehR10(unittest.TestCase):
+    """28/11, Gizeh r10 : 9 s de route vide en suivant de petits « techniciens » de nuit."""
+
+    def test_personnage_secondaire_jamais_seul_a_l_ecran(self):
+        from robot import realisateur
+        objets = [{"id": "citerne", "type": "citerne"}, {"id": "techniciens", "type": "personne"}]
+        actions = [{"objet": "citerne", "faire": "bruler", "a": 2.0, "duree": 5},
+                   {"objet": "techniciens", "faire": "avancer", "a": 20.0, "duree": 6}]
+        cam = realisateur.plans_camera(actions, objets, "citerne", 40)
+        self.assertFalse([p for p in cam if p.get("suivre") == "techniciens"])
+        objets2 = [{"id": "nageur", "type": "personne"}]
+        cam2 = realisateur.plans_camera([{"objet": "nageur", "faire": "avancer", "a": 3.0, "duree": 5}], objets2, "nageur", 20)
+        self.assertTrue(all(p.get("suivre") == "nageur" for p in cam2))   # sujet principal : toujours suivi

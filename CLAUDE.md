@@ -1071,3 +1071,10 @@ voyait pas le bulldozer » et `corriger_anime` a RETIRÉ les actions de la phras
 `eteindre`, `arroser`, et les actions des secours / engins / personnes ; 2) 18 min de redessin partiel de 42 s sur UNE
 machine (phrase redite au 2e tour = sous-titres décalés) → redessin partiel seulement pour ≤ max(10 s, 15 % de la vidéo),
 sinon rendu complet réparti (~4 min). Tests : `TestCorrectionsGizehR9`.
+
+## Analyse de Gizeh r10 (28/11, 100/100, 20 MIN de fabrication) et correction
+Bons : le feu s'éteint (règle V6 gardée), « voie rouverte » propre (V9 : 9 objets enlevés, circulation qui reprend), plans
+longs et stables (5 coupures en 69 s), 3D vue avant le rendu, 2 rendus complets sur 12 machines (3 min chacun).
+Défaut : 51-60 s, la caméra suivait de petits « techniciens » de nuit → 9 s de route vide et sombre. Règle : un personnage
+SECONDAIRE (personne, foule) n'a jamais un plan pour lui seul, plan large sur le cœur de l'événement (sauf s'il est le
+sujet principal) (`realisateur._cam`). Test : `TestCorrectionsGizehR10`.

@@ -516,6 +516,11 @@ def _cam(coupes, types, duree, dense=False, feux=None, principal=None, accroche=
     feux = feux or {}
     coupes = [(d, "bruler" if c in ("avancer", "heurter", "se_coucher", "interieur", "deraper", "tonneau") and s in feux
                and feux[s] < d - 0.5 else c, s) for d, c, s in coupes]
+    # (Gizeh r10, 28/11 : 9 s de route vide et sombre en suivant des « techniciens » de nuit) un personnage SECONDAIRE
+    # (personne, foule, témoins) n'a jamais un plan pour lui seul : plan large sur le cœur de l'événement, où il apparaît ;
+    # sauf si c'est lui le sujet principal (sauvetage, manifestation…)
+    coupes = [(d, "large", principal) if principal and s != principal and types.get(s) in ("personne", "foule")
+              and types.get(principal) not in ("personne", "foule") else (d, c, s) for d, c, s in coupes]
     if not coupes:                                      # jamais sans caméra (inondation du 27/11 : rendu planté)
         coupes = [(0.0, "large", principal or next(iter(types), None))]
     # on ne suit jamais une voiture de la circulation ni du bouchon (r7 : plan serré sur une petite voiture orange qui
