@@ -43,14 +43,26 @@ _MORTS = set()                         # (fournisseur, modèle) retirés par le 
 RETIRE = ("does not exist", "no longer available", "not found", "decommissioned", "deprecated", "is not supported")
 
 
+def limite_minute(bas):
+    """(29/11, r12 : Gemini et Groq mis de côté pour TOUTE la fabrication à cause d'une limite À LA MINUTE — Groq écrit
+    « billing » dans son message de limite par minute, Gemini « quota » — alors l'extraction des faits, le scénario 3D, le
+    réalisateur critique et le contrôle de la 3D sont partis en secours) : une limite par minute est passagère, jamais du jour."""
+    if any(m in bas for m in ("per day", "per-day", "perday", "(rpd)", "(tpd)", "requests per day", "tokens per day")):
+        return False
+    if any(m in bas for m in ("per minute", "perminute", "per-minute", "(rpm)", "(tpm)", "tokens per minute", "requests per minute")):
+        return True
+    m = re.search(r"(?:retry|try again) in (\d+(?:\.\d+)?)\s*(ms|s)\b", bas)
+    return bool(m) and (float(m.group(1)) / (1000 if m.group(2) == "ms" else 1)) < 180
+
+
 def _mort(fourn, modele, code, corps):
     if code in (400, 404) and any(m in corps.lower() for m in RETIRE):
         _MORTS.add((fourn, modele))
     bas = corps.lower()
     # fournisseur entier hors service pour ce passage (25/11 : Mistral « You need a subscription » 402 à CHAQUE appel,
     # 111 essais perdus par vidéo ; OpenRouter « free-models-per-day » : plus rien jusqu'au lendemain) : plus essayé
-    par_jour = "per-day" in bas or "per day" in bas or "perday" in bas
-    if code == 429 and fourn in ("gemini", "groq") and ("quota" in bas or "billing" in bas):
+    par_jour = "per-day" in bas or "per day" in bas or "perday" in bas or "(rpd)" in bas or "(tpd)" in bas
+    if code == 429 and fourn in ("gemini", "groq") and ("quota" in bas or "billing" in bas) and not limite_minute(bas):
         par_jour = True        # Gemini, quota épuisé : « check your plan and billing details » (429), PAR MODÈLE, pas un abonnement
     if code in (401, 402, 403) or (code != 429 and ("billing" in bas or "subscription" in bas)):
         _SAUTES.add(fourn)
@@ -232,6 +244,7 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
     messages = [{"role": "system", "content": consigne}, {"role": "user", "content": texte}]
     derniere = "aucune clé d'IA gratuite (secrets MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)"
     for fourn in [f for f in disponibles() if f not in exclure]:
+        derniere = "tous ses modèles ont atteint leur limite du jour pendant ce passage"
         for modele in [m for m in modeles(fourn) if (fourn, m) not in _MORTS]:
             for essai in range(3):
                 try:
@@ -239,10 +252,10 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                     UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
                     return _objet(lire_json(rep)), f"{fourn}:{modele}"
                 except urllib.error.HTTPError as e:
-                    corps = e.read()[:400].decode("utf-8", "ignore"); bas = corps.lower()
+                    corps = e.read()[:2500].decode("utf-8", "ignore"); bas = corps.lower()
                     derniere = f"{fourn} {modele} {e.code} : {corps[:200]}"
                     _mort(fourn, modele, e.code, corps)
-                    if e.code == 429 and not any(m in bas for m in ("quota", "per day", "exhausted", "(tpd)", "(rpd)")) and essai < 2:
+                    if e.code == 429 and (limite_minute(bas) or not any(m in bas for m in ("quota", "per day", "exhausted", "(tpd)", "(rpd)"))) and essai < 2:
                         time.sleep(10 * (essai + 1)); continue               # trop de demandes à la minute : on patiente
                     if e.code in (500, 502, 503, 504) and essai < 2:
                         time.sleep(5 * (essai + 1)); continue                # serveur saturé un instant
@@ -294,7 +307,7 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
                     UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
                     return _objet(lire_json(rep)), f"{fourn}:{modele}"
                 except urllib.error.HTTPError as e:
-                    corps = e.read()[:300].decode("utf-8", "ignore"); derniere = f"{fourn} {modele} {e.code} : {corps[:160]}"
+                    corps = e.read()[:2500].decode("utf-8", "ignore"); derniere = f"{fourn} {modele} {e.code} : {corps[:160]}"
                     _mort(fourn, modele, e.code, corps)
                     if e.code in (429, 500, 502, 503, 504) and essai == 0 and "per day" not in corps.lower() \
                             and (not fin or fin - time.time() > 30):

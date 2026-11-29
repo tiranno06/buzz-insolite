@@ -1176,3 +1176,15 @@ Tests : `TestCorrectionsR11`.
   tanker) → `corriger` change le camion principal en citerne dans TOUTES les scènes (circulation et bouchon jamais touchés),
   `gabarits` aussi, et le fait « type:citerne » est dans la fiche des faits (la garde refuse toute correction qui le défait).
   Tests : `TestCamionDeCarburant`.
+
+## Analyse de Gizeh r12 (29/11, 31 min, « à vérifier » 55/100) et corrections
+Bons : témoins en 8,6 min (15 sources, 105 images de l'événement), reconstitution de @curioverse.actu analysée (30 plans),
+fiche des faits 10/10. Défauts → règles : 1) petit camion au lieu de la citerne (« camion transportant du carburant ») → voir
+« Camion de carburant = camion-citerne » ; 2) **Gemini et Groq mis de côté pour TOUTE la fabrication** à cause d'une limite
+À LA MINUTE (Groq écrit « billing » dans son message par minute, Gemini « quota ») → extraction des faits, scénario 3D,
+réalisateur critique et contrôles de la 3D partis en secours (« recette d'après le texte seul ») : `ia.limite_minute` (« per
+minute », TPM / RPM, « retry in 41 s » = passager, jamais du jour), corps des erreurs lu sur 2 500 signes, regards des témoins
+par 2 (`EN_PARALLELE`) ; 3) « 6 000 personnes » affiché « 000 PERSONNES » et une statistique nationale prise pour le bilan →
+`en_chiffres` lit les milliers, `stat_generale` (l'an dernier, chaque année, par an…) exclue du bilan ; 4) « le nouveau texte
+a perdu 15 blessés » alors que ce chiffre périmé avait été retiré exprès → `faits_du_texte` ne garde que le DERNIER chiffre de
+chaque bilan. Tests : `TestCorrectionsR12`.

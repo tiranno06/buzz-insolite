@@ -141,7 +141,7 @@ def _images_de_video(fichier, dossier, base, nb=IMAGES_PAR_VIDEO):
 # regards partent par 3 en même temps.
 DELAI_REGARD = 90
 BUDGET_S = 12 * 60
-EN_PARALLELE = 3
+EN_PARALLELE = 2              # (3 en même temps faisait buter Gemini sur sa limite à la minute)
 _ETAT = {"fin": None, "rates": 0}
 
 

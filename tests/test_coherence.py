@@ -579,3 +579,35 @@ class TestCamionDeCarburant(unittest.TestCase):
             return 1
         coherence.garde(s, "essai", casse, lambda *a: None)
         self.assertEqual(s["animation"]["scenes"][0]["objets"][0]["type"], "citerne")
+
+
+class TestCorrectionsR12(unittest.TestCase):
+    """Défauts de la r12 (29/11) devenus des règles pour toutes les vidéos."""
+
+    def test_limite_a_la_minute_n_est_pas_du_jour(self):
+        from robot import ia
+        groq = "rate limit reached on tokens per minute (tpm): limit 6000. please try again in 2.5s. upgrade at console.groq.com/settings/billing"
+        gemini = "you exceeded your current quota, please check your plan and billing details. limit: 10. please retry in 41.2s."
+        self.assertTrue(ia.limite_minute(groq)); self.assertTrue(ia.limite_minute(gemini))
+        self.assertFalse(ia.limite_minute("rate limit reached on requests per day (rpd): limit 1000"))
+        ia._MORTS.clear(); ia._SAUTES.clear()
+        ia._mort("groq", "m1", 429, groq); ia._mort("gemini", "g1", 429, gemini)
+        self.assertEqual((ia._MORTS, ia._SAUTES), (set(), set()))
+        ia._mort("groq", "m2", 429, "limit reached on tokens per day (tpd)")
+        self.assertIn(("groq", "m2"), ia._MORTS)
+        ia._MORTS.clear(); ia._SAUTES.clear()
+
+    def test_milliers_et_statistiques_generales(self):
+        from robot import coherence
+        self.assertEqual(coherence.en_chiffres("près de 6 000 personnes"), "près de 6000 personnes")
+        s = {"phrases": [{"ecrit": "Accroche."}, {"ecrit": "Le bilan est de 31 morts."},
+                         {"ecrit": "Près de 6 000 personnes ont perdu la vie sur les routes égyptiennes l’an dernier."}, {"ecrit": "Et toi ?"}],
+             "animation": {"scenes": [{"type": "suite", "phrases": [1, 2], "etiquettes": []}]}}
+        coherence.corriger(s, lambda *a: None)
+        self.assertEqual([e["texte"] for e in s["animation"]["scenes"][0]["etiquettes"]], ["31 MORTS"])
+
+    def test_chiffre_perime_n_est_pas_un_fait_perdu(self):
+        from robot import coherence
+        vieux = {"phrases": [{"ecrit": "A."}, {"ecrit": "Les ambulances transportent quinze blessés."}, {"ecrit": "Bilan : 21 blessés et 31 morts."}, {"ecrit": "?"}]}
+        neuf = {"phrases": [{"ecrit": "A."}, {"ecrit": "Le bilan fait état de 31 morts et 21 blessés."}, {"ecrit": "?"}]}
+        self.assertEqual(coherence.faits_du_texte(vieux) - coherence.faits_du_texte(neuf), set())

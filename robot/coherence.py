@@ -80,7 +80,17 @@ def en_chiffres(t):
                 d[v] = n
         _LETTRES = (d, re.compile(r"\b(" + "|".join(sorted(map(re.escape, d), key=len, reverse=True)) + r")\b", re.I))
     d, motif = _LETTRES
-    return motif.sub(lambda m: str(d.get(m.group(1).lower(), m.group(1))), str(t or ""))
+    t = re.sub(r"\b(\d{1,3})((?:[ \u202f\u00a0]\d{3})+)\b", lambda m: m.group(1) + re.sub(r"\D", "", m.group(2)), str(t or ""))
+    return motif.sub(lambda m: str(d.get(m.group(1).lower(), m.group(1))), t)
+
+
+# (r12 : « près de 6 000 personnes ont perdu la vie sur les routes égyptiennes l'an dernier » affiché « 000 PERSONNES » sur la
+# reconstitution) : une statistique générale n'est PAS le bilan de l'événement
+STAT_GENERALE = r"l['’]an(?:née)? derni[eè]re?|chaque année|par an\b|en moyenne|depuis (?:le début de )?l['’]année|sur les routes \w+ (?:chaque|en un)|dans le monde"
+
+
+def stat_generale(t):
+    return bool(re.search(STAT_GENERALE, _p(t)))
 
 
 def _p(t):
@@ -157,6 +167,8 @@ def _bilan_sans_contradiction(script, journal):
     for nom, motif in BILAN:
         vus = []
         for i, p in enumerate(ph[:-1]):
+            if stat_generale(p.get("ecrit")):
+                continue
             for m in re.finditer(rf"\b(\d{{1,6}})\s+(?:{motif})\b", en_chiffres(p.get("ecrit") or ""), re.I):
                 vus.append((i, int(m.group(1))))
         if len({v for _, v in vus}) < 2:
@@ -331,7 +343,7 @@ def corriger(script, journal=print):
            if isinstance(e, dict)}
     vus |= {re.sub(r"\D", "", str(sc.get("valeur") or "")) for sc in anim.get("scenes") or []}
     for i, t in enumerate(textes[1:n - 1], start=1):
-        for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b(?:\s+(?:sont|ont été|sont mortes|ont péri)?\s*(blessée?s?|tuée?s?|mortes?|disparue?s?|évacuée?s?))?", t):
+        for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b(?:\s+(?:sont|ont été|sont mortes|ont péri)?\s*(blessée?s?|tuée?s?|mortes?|disparue?s?|évacuée?s?))?", t)):
             if m.group(1) in vus or not compte_utile(m.group(1), m.group(2)):
                 continue
             mot = m.group(3) or m.group(2)
@@ -396,7 +408,7 @@ def examiner(sb, script, duree_max_plan=9.5):
     affiches = " ".join(str(e.get("texte") or "") for sc in scenes for e in sc.get("etiquettes") or [] if isinstance(e, dict))
     affiches += " " + " ".join(str(sc.get("valeur") or "") for sc in scenes)
     for i, t in enumerate(textes[1:n - 1], start=1):
-        for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t):
+        for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t)):
             if compte_utile(m.group(1), m.group(2)) and m.group(1) not in re.findall(r"\d+", affiches):
                 pbs.append(f"chiffre du bilan jamais affiché : {m.group(0)}")
     return list(dict.fromkeys(pbs))
@@ -460,7 +472,7 @@ def contrat(script):
             for type_, motif in CITES:
                 if type_ != "bulldozer" and re.search(motif, t):
                     ajouter("vu:" + type_, i, f"{type_} visible quand on en parle")
-        for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t):
+        for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t)):
             if compte_utile(m.group(1), m.group(2)):
                 ajouter("chiffre:" + m.group(1), i, f"« {m.group(0)} » affiché")
     if a3d and est_citerne(script):
@@ -564,7 +576,13 @@ def note(script, anim=None):
 def faits_du_texte(script):
     """Les faits ESSENTIELS d'un texte, pour voir ce qu'un texte refait aurait perdu : chiffres du bilan et événements."""
     t = " ".join(_phrases(script)[:-1])
-    faits = {f"« {m.group(0)} »" for m in re.finditer(r"\b(\d{1,6})\s+(morts?|décès|victimes?|blessés?|disparus?)\b", t)}
+    derniers = {}
+    for phrase in _phrases(script)[:-1]:
+        if stat_generale(phrase):
+            continue
+        for m in re.finditer(r"\b(\d{1,6})\s+(morts?|décès|victimes?|blessés?|disparus?)\b", phrase):
+            derniers[m.group(2).rstrip("s")[:5]] = m.group(0)
+    faits = {f"« {v} »" for v in derniers.values()}
     for nom, motif in (("le choc", CHOC), ("l'incendie", FEU), ("l'explosion", EXPLOSION), ("le renversement", RENVERSE)):
         if re.search(motif, t):
             faits.add(nom)
