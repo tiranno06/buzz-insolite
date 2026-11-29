@@ -1448,16 +1448,20 @@ export async function creer3d(sc, couche, T) {
     etiquettes.forEach((e, i) => {
       const m = sc.reperes[i], g = groupes[m.objet]; if (!g) return;
       const ta = g.userData.taille || [4, 2, 2], v = new T.Vector3(g.position.x, g.position.y + ta[1] + 1.2, g.position.z).project(camera);
+      // (Gizeh r14 du 29/11 : étiquettes d'objets HORS de l'image ramenées au bord et posées l'une sur l'autre, « le bus » sur
+      // « le camion-citerne ») : objet hors champ = pas d'étiquette ; écartement fait APRÈS le retour dans l'écran
+      if ((m.fin != null && t >= m.fin) || !g.visible || v.z > 1 || Math.abs(v.x) > 1.05 || v.y > 1.05 || v.y < -1.05) {
+        e.style.opacity = 0; return;                                                       // objet disparu ou hors champ
+      }
       let x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
-      for (let essai = 0; essai < 6; essai++) {
+      x = Math.max(40, Math.min(W - 330, x)); y = Math.max(330, Math.min(H - 520, y));   // jamais coupée au bord de l'écran
+      for (let essai = 0; essai < 8; essai++) {
         const gene = places.find(p => Math.abs(p[0] - x) < 260 && Math.abs(p[1] - y) < 44);
         if (!gene) break;
-        y = gene[1] - 48;
+        y = gene[1] - 48 < 330 ? gene[1] + 48 : gene[1] - 48;                           // au-dessus, sinon en dessous
       }
-      x = Math.max(40, Math.min(W - 330, x)); y = Math.max(330, Math.min(H - 520, y));   // jamais coupée au bord de l'écran
       places.push([x, y]);
       e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)";
-      if ((m.fin != null && t >= m.fin) || !g.visible) { e.style.opacity = 0; return; }   // objet disparu : plus d'étiquette
       apparition(e, t, m.a ?? 0.5);
     });
     if (avancerEffets) avancerEffets(t);
