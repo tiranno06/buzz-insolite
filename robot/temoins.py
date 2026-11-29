@@ -14,6 +14,13 @@ Quelques images de chaque vidéo sont montrées à l'IA (`CONSIGNE`), qui ne dé
 type de route et nombre de voies, véhicules (type, couleur, état : renversé, en feu, écrasé), feu, fumée, foule, immeubles.
 `fusionner` ne garde qu'un détail vu sur 2 images au moins et majoritaire (jamais un détail vu une seule fois).
 
+Vérification (29/11, l'auteur : « parfois ce ne sont en aucun cas des vidéos de l'événement ») : chaque vidéo / photo est
+d'abord montrée (4 images + son texte) avec la description de l'événement PRÉCIS (titre, lieu, récit) : seules celles jugées
+« oui, CET événement » sont gardées (doute = écartée) ; puis `ecarter_intrus` retire une source qui contredit toutes les autres.
+Reconstitutions 3D d'autres rédactions (comptes `buzz.COMPTES_RECONSTITUTION` ou vidéos reconnues comme telles) : 24 images
+analysées plan par plan (`inspirer` : vue, ce qui est montré, objets, positions, actions, étiquettes, effets) et données comme
+MODÈLE de mise en scène à l'IA du scénario (`inspiration_pour_ia`), jamais montrées ni copiées.
+
 Utilisation :
   - `texte_pour_ia` : « ce que montrent les vidéos et photos » est donné aux IA qui extraient les faits et écrivent le
     scénario plan par plan (gabarits / reconstitution) ;
@@ -59,7 +66,7 @@ COULEURS = {"blanc": "#eeeeee", "noir": "#1d1f24", "gris": "#8a9099", "rouge": "
             "vert": "#27ae60", "orange": "#e67e22"}
 IMAGES_PAR_VIDEO = 16          # (29/11, l'auteur : « bien plus de 4 images par vidéo »)
 IMAGES_MAXI = 120              # en tout (24 regards de l'IA par paquets de 5)
-VIDEOS_MAXI = 5
+VIDEOS_MAXI = 6
 
 
 # ------------------------------------------------------------------------------------------------------- les sources
@@ -129,59 +136,158 @@ def _images_de_video(fichier, dossier, base, nb=IMAGES_PAR_VIDEO):
     return out
 
 
-def rassembler(sujet, articles, dossier, journal=print):
-    """[(source, chemin_image)] : images des vidéos TikTok de l'événement, des vidéos des articles, et photos de presse."""
+CONSIGNE_VERIF = """Tu vérifies qu'une vidéo ou une photo montre BIEN l'événement PRÉCIS décrit (même lieu, même jour, même
+accident / incendie / fait), et pas un autre événement qui lui ressemble, une archive, un autre pays, un autre accident.
+Pour chaque GROUPE (les images d'une même vidéo, ou une photo seule), regarde les images ET le texte de la vidéo / de l'article.
+- "oui" seulement si tout colle : décor et type de lieu, véhicules / bâtiments / éléments décrits, moment, texte qui parle de
+  CET événement. Le moindre indice d'un autre événement (autre ville, autre date, autre véhicule, autre type d'accident,
+  « archive », « en 2019 ») = "non". Si tu ne peux pas savoir = "doute".
+- "genre" : "images_reelles" (filmé sur place, caméra, téléphone, drone), "reconstitution_3d" (scène animée en 3D / maquette /
+  infographie animée qui reconstitue l'événement), "plateau_tv" (présentateur, interview en studio), "carte" (carte seule),
+  "autre".
+Réponds uniquement en JSON : {"groupes": [{"n": 1, "meme_evenement": "oui"|"non"|"doute", "genre": "...",
+"raison": "ce qui colle ou ne colle pas, 15 mots au plus"}]}"""
+
+CONSIGNE_INSPIRATION = """Ces images viennent, DANS L'ORDRE, d'une RECONSTITUTION 3D de l'événement faite par une autre rédaction.
+Un réalisateur veut refaire la même reconstitution avec ses propres modèles 3D : relève, image par image, la MISE EN SCÈNE.
+Réponds uniquement en JSON :
+{"images": [{"n": 1, "vue": "dessus"|"maquette"|"large"|"cote"|"face"|"suivi"|"interieur"|"carte",
+  "montre": "ce que montre ce plan, 15 mots au plus (ex. la citerne roule sur la voie de droite)",
+  "objets": [{"type": "voiture"|"camion"|"citerne"|"bus"|"moto"|"police"|"ambulance"|"pompiers"|"bulldozer"|"personne"|"foule"|"batiment",
+              "position": "voie_gauche"|"voie_centre"|"voie_droite"|"bas_cote"|"travers"|"centre"|null,
+              "action": "roule"|"freine"|"percute"|"se_renverse"|"brule"|"explose"|"arrive"|"arrete"|"fuit"|null}],
+  "etiquette": "texte affiché à l'écran ou null", "effet": "fleche"|"anneau"|"ralenti"|"zoom"|"trajectoire"|null}]}"""
+IMAGES_RECONSTITUTION = 24
+
+
+def _duree(fichier):
+    try:
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fichier],
+                                    capture_output=True, text=True, timeout=30).stdout.strip() or 0)
+    except Exception:
+        return 0.0
+
+
+def evenement_de(sujet, script=None):
+    """Description de l'événement PRÉCIS pour l'IA qui vérifie : titre, lieu, date, et le récit (phrases du texte)."""
+    morceaux = [f"TITRE : {sujet.get('titre', '')}", f"RÉSUMÉ : {sujet.get('resume', '')}"]
+    if script:
+        if script.get("lieu"):
+            morceaux.append(f"LIEU : {script['lieu']}")
+        morceaux.append("RÉCIT : " + " ".join(p.get("ecrit", "") for p in (script.get("phrases") or [])[:-1])[:1500])
+    return "\n".join(morceaux)
+
+
+def verifier_groupes(groupes, evenement, journal=print):
+    """groupes = [(étiquette, texte de la source, [images])] → [(verdict, genre, raison)] (un par groupe). Un groupe de 4 images
+    au plus ; plusieurs groupes dans un même regard tant qu'on reste à 5 images. IA indisponible = « doute » (écarté)."""
+    out = [("doute", "autre", "non vérifié")] * len(groupes)
+    lot, taille = [], 0
+    def envoyer(lot):
+        imgs, lignes = [], []
+        for k, (i, (lab, txt, ims)) in enumerate(lot):
+            debut = len(imgs) + 1
+            imgs += ims
+            lignes.append(f"Groupe {k + 1} = images {debut} à {len(imgs)} — {lab} — texte : {str(txt or '')[:300]}")
+        try:
+            d, _ = ia.regarder_json(CONSIGNE_VERIF, "ÉVÉNEMENT PRÉCIS :\n" + evenement + "\n\n" + "\n".join(lignes), imgs, journal=journal)
+        except Exception as e:
+            journal(f"  vérification des vidéos impossible ({str(e)[:60]})")
+            return
+        for r in (d.get("groupes") if isinstance(d, dict) else None) or []:
+            try:
+                k = int(r.get("n")) - 1
+            except (TypeError, ValueError):
+                continue
+            if 0 <= k < len(lot):
+                v = str(r.get("meme_evenement") or "doute").lower()
+                out[lot[k][0]] = (v if v in ("oui", "non", "doute") else "doute", str(r.get("genre") or "autre"), str(r.get("raison") or "")[:120])
+    for i, g in enumerate(groupes):
+        ims = g[2][:4]
+        if taille + len(ims) > 5 and lot:
+            envoyer(lot); lot, taille = [], 0
+        lot.append((i, (g[0], g[1], ims))); taille += len(ims)
+    if lot:
+        envoyer(lot)
+    return out
+
+
+def _candidats(sujet, articles, dossier, journal):
+    """Vidéos candidates téléchargées : [(étiquette, texte de la source, fichier)]."""
     from . import citations, sources
-    os.makedirs(dossier, exist_ok=True)
-    imgs, n_videos = [], 0
-    try:                                                    # 1. vidéos des médias sur TikTok
-        for k, v in enumerate(citations.videos_du_meme_evenement(sujet, journal, maxi=VIDEOS_MAXI)):
+    vids = []
+    try:                                                    # 1. TikTok : médias suivis + comptes de reconstitutions 3D
+        for k, v in enumerate(citations.videos_du_meme_evenement(sujet, journal, maxi=VIDEOS_MAXI + 3, reconstitutions=True)):
             f = os.path.join(dossier, f"tiktok-{k}.mp4")
             try:
                 citations.telecharger(v["url"], f, essais=2)
-                vues = _images_de_video(f, dossier, f"tiktok-{k}")
-                if vues:
-                    n_videos += 1
-                    imgs += [(f"vidéo @{v.get('compte')}", c) for c in vues]
+                if _duree(f) > 1:
+                    vids.append((f"vidéo @{v.get('compte')}" + (" (compte de reconstitutions 3D)" if v.get("reconstitution") else ""),
+                                 v.get("texte") or "", f))
             except Exception as e:
                 journal(f"  vidéo @{v.get('compte')} illisible ({str(e)[:60]})")
-            finally:
-                if os.path.exists(f):
-                    os.remove(f)
     except Exception as e:
         journal(f"  vidéos TikTok de l'événement indisponibles ({str(e)[:60]})")
+    n_art = 0
     for k, a in enumerate(articles or []):                  # 2. vidéos intégrées aux articles (début seulement)
         lien = a.get("lien") or ""
-        if not lien.startswith("http") or "news.google.com" in lien or n_videos >= VIDEOS_MAXI + 3:
+        if not lien.startswith("http") or "news.google.com" in lien or n_art >= 4:
             continue
         try:
             page = sources._ouvrir(lien, timeout=20).decode("utf-8", "ignore")
         except Exception:
             continue
+        titre = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
         for j, u in enumerate(videos_de_page(page, lien, maxi=2)):
             f = os.path.join(dossier, f"article-{k}-{j}.mp4")
-            try:
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "60", "-i", u, "-c", "copy", f], capture_output=True, timeout=120)
-                vues = _images_de_video(f, dossier, f"article-{k}-{j}") if os.path.exists(f) else []
-                if vues:
-                    n_videos += 1
-                    imgs += [(f"vidéo de l'article ({a.get('media') or 'presse'})", c) for c in vues]
-            except Exception:
-                pass
-            finally:
-                if os.path.exists(f):
-                    os.remove(f)
-    try:                                                    # 3. photos des articles (déjà triées par l'IA)
-        for m in citations.photos_presse(articles or [], sujet, dossier, journal, maxi=6):
-            imgs.append((f"photo ({m.get('compte')})", m["chemin"]))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "90", "-i", u, "-c", "copy", f], capture_output=True, timeout=150)
+            if os.path.exists(f) and _duree(f) > 1:
+                n_art += 1
+                vids.append((f"vidéo de l'article ({a.get('media') or 'presse'})",
+                             (titre.group(1).strip() if titre else "") + " — " + (a.get("titre") or ""), f))
+    return vids
+
+
+def rassembler(sujet, articles, dossier, journal=print, script=None):
+    """Images à regarder, SEULEMENT de l'événement PRÉCIS (vérifié par l'IA sur 4 images + le texte de chaque source) :
+    renvoie (images réelles [(source, chemin)], reconstitutions 3D [(source, [chemins dans l'ordre])])."""
+    from . import citations
+    os.makedirs(dossier, exist_ok=True)
+    evenement = evenement_de(sujet, script)
+    vids = _candidats(sujet, articles, dossier, journal)
+    echantillons = [(lab, txt, _images_de_video(f, dossier, f"verif-{k}", nb=4)) for k, (lab, txt, f) in enumerate(vids)]
+    verdicts = verifier_groupes([e for e in echantillons if e[2]], evenement, journal) if any(e[2] for e in echantillons) else []
+    it = iter(verdicts)
+    imgs, recons, ecartees = [], [], []
+    for k, ((lab, txt, f), (_, _, ech)) in enumerate(zip(vids, echantillons)):
+        verdict, genre, raison = next(it) if ech else ("doute", "autre", "illisible")
+        if verdict == "oui" and genre == "images_reelles":
+            imgs += [(lab, c) for c in _images_de_video(f, dossier, f"video-{k}")]
+        elif verdict == "oui" and genre in ("reconstitution_3d", "infographie"):
+            vues = _images_de_video(f, dossier, f"reconstitution-{k}", nb=IMAGES_RECONSTITUTION)
+            if vues:
+                recons.append((lab, vues))
+        else:
+            ecartees.append(f"{lab} ({verdict}, {genre} : {raison})")
+        if os.path.exists(f):
+            os.remove(f)
+    try:                                                    # 3. photos des articles, revérifiées sur l'événement PRÉCIS
+        photos = citations.photos_presse(articles or [], sujet, dossier, journal, maxi=6)
+        avis = verifier_groupes([(f"photo ({m.get('compte')})", "", [m["chemin"]]) for m in photos], evenement, journal) if photos else []
+        for m, (verdict, genre, raison) in zip(photos, avis):
+            if verdict == "oui" and genre == "images_reelles":
+                imgs.append((f"photo ({m.get('compte')})", m["chemin"]))
+            else:
+                ecartees.append(f"photo ({m.get('compte')}) ({verdict} : {raison})")
     except Exception as e:
         journal(f"  photos de presse indisponibles ({str(e)[:60]})")
-    journal(f"  👁️ témoins visuels : {n_videos} vidéo(s) et {sum(1 for s, _ in imgs if s.startswith('photo'))} photo(s) "
-            f"de l'événement ({len(imgs)} images à regarder)")
-    return imgs
+    if ecartees:
+        journal("  👁️ écartées (pas CET événement, doute ou plateau) : " + " ; ".join(ecartees[:8]))
+    journal(f"  👁️ témoins visuels de l'événement précis : {len({s for s, _ in imgs})} source(s) réelle(s), {len(imgs)} images ; "
+            f"{len(recons)} reconstitution(s) 3D d'autres rédactions")
+    return imgs, recons
 
 
-# ---------------------------------------------------------------------------------------------- regarder et fusionner
 def _repartir(imgs, maxi=IMAGES_MAXI):
     """Au plus `maxi` images, prises À TOUR DE RÔLE dans chaque source (aucune source oubliée si on dépasse)."""
     par_source = {}
@@ -329,18 +435,90 @@ def resume(v):
     return " ; ".join(b for b in m if b.strip())
 
 
-def observer(sujet, articles, dossier, journal=print):
-    """Rassemble, regarde et fusionne. Renvoie la fiche visuelle ({} si rien d'exploitable)."""
-    imgs = rassembler(sujet, articles, os.path.join(dossier, "temoins"), journal)
-    if not imgs:
+def ecarter_intrus(obs, journal=print):
+    """Dernier filet : une source dont les images contredisent TOUTES les autres sur le moment ET le lieu (nuit / jour,
+    autoroute / ville…) montre sans doute un autre événement : ses observations sont retirées."""
+    sources_ = sorted({o.get("source") for o in obs})
+    if len(sources_) < 3:
+        return obs
+    garde = []
+    for src in sources_:
+        siennes = [o for o in obs if o.get("source") == src]
+        autres = [o for o in obs if o.get("source") != src]
+        contre = 0
+        for cle in ("moment", "lieu"):
+            a, b = _majorite([o.get(cle) for o in siennes], 1), _majorite([o.get(cle) for o in autres])
+            contre += bool(a and b and a != b)
+        if contre == 2:
+            journal(f"  👁️ {src} écartée : ses images contredisent les autres sources (autre moment ET autre lieu)")
+        else:
+            garde += siennes
+    return garde
+
+
+def inspirer(recons, sujet, journal=print):
+    """Analyse PLAN PAR PLAN des reconstitutions 3D d'autres rédactions (24 images chacune, dans l'ordre)."""
+    plans = []
+    for src, vues in recons:
+        for k in range(0, len(vues), 5):
+            paquet = vues[k:k + 5]
+            try:
+                d, _ = ia.regarder_json(CONSIGNE_INSPIRATION, f"ÉVÉNEMENT : {sujet.get('titre', '')} — images {k + 1} à {k + len(paquet)} "
+                                        f"sur {len(vues)} de la reconstitution de {src}", paquet, journal=journal)
+            except Exception as e:
+                journal(f"  reconstitution de {src} non analysée ({str(e)[:60]})")
+                break
+            for r in (d.get("images") if isinstance(d, dict) else None) or []:
+                if isinstance(r, dict) and r.get("montre"):
+                    plans.append(dict(r, source=src))
+    if not plans:
         return {}
-    v = fusionner(regarder(imgs, sujet, journal))
-    r = resume(v)
-    journal(f"  👁️ ce que montrent les vidéos et photos ({v['images']} images de l'événement) : {r or 'rien de sûr'}")
-    return v if r else {}
+    fusion = []                                             # plans qui se suivent avec la même vue et le même contenu = un plan
+    for p in plans:
+        if fusion and fusion[-1]["vue"] == p.get("vue") and fusion[-1]["montre"] == p.get("montre"):
+            continue
+        fusion.append(dict(vue=p.get("vue"), montre=str(p.get("montre"))[:120], etiquette=p.get("etiquette"),
+                           effet=p.get("effet"), source=p["source"],
+                           objets=[o for o in p.get("objets") or [] if isinstance(o, dict) and o.get("type")][:6]))
+    vues = {}
+    for p in fusion:
+        vues[p["vue"]] = vues.get(p["vue"], 0) + 1
+    return dict(sources=sorted({p["source"] for p in fusion}), plans=fusion[:30], vues=vues,
+                etiquettes=list(dict.fromkeys(p["etiquette"] for p in fusion if p.get("etiquette")))[:8])
 
 
-# --------------------------------------------------------------------------------------------------------- l'emploi
+def resume_inspiration(ins):
+    if not ins or not ins.get("plans"):
+        return ""
+    lignes = []
+    for i, p in enumerate(ins["plans"][:20], start=1):
+        obj = ", ".join(" ".join(filter(None, [o.get("type"), (o.get("position") or "").replace("_", " "), o.get("action")]))
+                        for o in p.get("objets") or [])
+        lignes.append(f"{i}. vue {p.get('vue')} : {p['montre']}" + (f" [{obj}]" if obj else "") + (f" (effet : {p['effet']})" if p.get("effet") else ""))
+    return "\n".join(lignes)
+
+
+def observer(sujet, articles, dossier, journal=print, script=None):
+    """Rassemble (événement PRÉCIS vérifié), regarde, écarte les intrus, fusionne ; analyse les reconstitutions 3D d'autres
+    rédactions. Renvoie la fiche visuelle ({} si rien d'exploitable), avec `inspiration` si une reconstitution a été vue."""
+    imgs, recons = rassembler(sujet, articles, os.path.join(dossier, "temoins"), journal, script=script)
+    v = {}
+    if imgs:
+        v = fusionner(ecarter_intrus(regarder(imgs, sujet, journal), journal))
+        r = resume(v)
+        journal(f"  👁️ ce que montrent les vidéos et photos ({v['images']} images de l'événement) : {r or 'rien de sûr'}")
+        if not r:
+            v = {}
+    if recons:
+        ins = inspirer(recons, sujet, journal)
+        if ins:
+            v = v or dict(images=0, sources=0)
+            v["inspiration"] = ins
+            journal(f"  🎬 reconstitution(s) 3D de {', '.join(ins['sources'])} analysée(s) : {len(ins['plans'])} plans, vues "
+                    + ", ".join(f"{k} ×{n}" for k, n in sorted(ins["vues"].items(), key=lambda x: -x[1])))
+    return v
+
+
 def texte_pour_ia(v):
     """Pseudo-article donné aux IA qui extraient les faits et écrivent le scénario 3D (jamais pour écrire le texte dit)."""
     r = resume(v)
@@ -352,6 +530,19 @@ def texte_pour_ia(v):
                       "sur la route ; feu, fumée et son sens, flaque, débris, foule, travail des secours, ce qu'on voit avant / "
                       "pendant / après). Ce qui n'est pas vu reste simple ; aucun événement ajouté.",
                 media="Témoins visuels", lien="")
+
+
+def inspiration_pour_ia(v):
+    """Pseudo-article : la reconstitution d'une autre rédaction, plan par plan, comme MODÈLE de mise en scène."""
+    r = resume_inspiration((v or {}).get("inspiration"))
+    if not r:
+        return None
+    return dict(titre="RECONSTITUTION 3D DE CET ÉVÉNEMENT PAR UNE AUTRE RÉDACTION (modèle de mise en scène)",
+                texte="Une autre rédaction a reconstitué cet événement en 3D, plan par plan :\n" + r + "\nRefais la MÊME mise en place "
+                      "(positions des véhicules, trajectoires, ordre des plans, angles quand ils existent chez nous : large, côté, "
+                      "face, dessus, suivi, maquette) avec nos modèles, sans copier leurs graphismes ni leurs textes, et sans "
+                      "ajouter un événement que notre texte ne raconte pas.",
+                media="Inspiration (reconstitution d'une autre rédaction)", lien="")
 
 
 def appliquer(script, journal=print):

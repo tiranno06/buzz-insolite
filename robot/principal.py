@@ -400,12 +400,12 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 # l'événement sont REGARDÉES par une IA (jamais montrées) ; ce qu'elles montrent guide la reconstitution
                 if "_visuel" not in script:
                     try:
-                        script["_visuel"] = temoins.observer(sujet, E["articles"], dossier, journal)
+                        script["_visuel"] = temoins.observer(sujet, E["articles"], dossier, journal, script=script)
                     except Exception as e:
                         journal(f"  témoins visuels impossibles ({str(e)[:80]}) : reconstitution d'après les articles seuls")
                         script["_visuel"] = {}
-                vu = temoins.texte_pour_ia(script["_visuel"])
-                arts = list(E["articles"]) + ([vu] if vu else [])
+                arts = list(E["articles"]) + [x for x in (temoins.texte_pour_ia(script["_visuel"]),
+                                                          temoins.inspiration_pour_ia(script["_visuel"])) if x]
                 anim = gabarits.realiser(script, arts, journal) \
                     if R["video"].get("realisation", "gabarit") == "gabarit" else None
                 script["animation"] = anim or realisateur.realiser(script, arts, journal)

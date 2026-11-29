@@ -133,7 +133,7 @@ moment) ; écarte celles qui parlent d'un autre événement, même proche (autre
 Réponds uniquement en JSON : {"garder": [numéros]}"""
 
 
-def videos_du_meme_evenement(sujet, journal=print, maxi=12):
+def videos_du_meme_evenement(sujet, journal=print, maxi=12, reconstitutions=False):
     """Vidéos de l'événement sur TOUS les comptes suivis (demande de l'auteur du 25/11) : les vidéos virales du sujet, puis
     toutes les autres vidéos lues ces 7 jours (videos_lues.json, même sous les seuils) qui parlent du MÊME événement
     (mots en commun, puis confirmation par l'IA)."""
@@ -152,6 +152,8 @@ def videos_du_meme_evenement(sujet, journal=print, maxi=12):
     for v in stock:
         if str(v.get("id")) in ids or not v.get("url") or v.get("compte") in risque:
             continue
+        if v.get("reconstitution") and not reconstitutions:   # (29/11) reconstitutions 3D d'autres comptes : jamais citées,
+            continue                                          # seulement analysées par temoins.py
         commun = len(voulus & images._mots_sujet(v.get("texte") or ""))
         if commun >= 2:
             cand.append((commun, v))

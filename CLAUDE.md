@@ -1137,3 +1137,15 @@ ce rejeu au vert.**
   travail des secours, repères lisibles (enseignes, panneaux). `fusionner` : nombres médians, repères vus 2 fois, ce qu'on voit
   par phase. La fiche visuelle est aussi la RÉFÉRENCE du contrôle de la 3D (`controle._regarder_anime` : un écart flagrant
   avec les vraies vidéos = défaut « incohérence »). Tests : `TestTemoinsDetailles`.
+  **Seulement l'événement PRÉCIS + reconstitutions des autres en inspiration (29/11, l'auteur)** : chaque vidéo (TikTok,
+  article) et chaque photo est d'abord VÉRIFIÉE (`verifier_groupes`, `CONSIGNE_VERIF` : 4 images + son texte, comparés à
+  `evenement_de` = titre, lieu, récit du texte) : seules « oui » + « images_reelles » deviennent témoins ; « non » / « doute » /
+  plateau / carte écartés (journal « 👁️ écartées » avec la raison ; IA indisponible = doute = écartée) ; puis `ecarter_intrus`
+  retire une source qui contredit toutes les autres (autre moment ET autre lieu). Les RECONSTITUTIONS 3D d'autres rédactions
+  (« oui » + « reconstitution_3d », ou comptes `buzz.COMPTES_RECONSTITUTION` : curioverse.actu, bonnequestion.tv,
+  vudenhaut.fr, relevés par le buzz pour référence SEULEMENT — jamais des sujets, jamais cités : `videos_du_meme_evenement(
+  reconstitutions=False)` par défaut) : 24 images analysées plan par plan (`inspirer`, `CONSIGNE_INSPIRATION` : vue, ce qui est
+  montré, objets, positions, actions, étiquettes, effets) → `script["_visuel"]["inspiration"]` → pseudo-article
+  `inspiration_pour_ia` donné à l'IA du scénario (même mise en place, positions, trajectoires, ordre et angles des plans, avec
+  NOS modèles, sans copier graphismes ni textes, sans événement que notre texte ne raconte pas). Tests :
+  `TestEvenementPreciseEtReconstitutions`.

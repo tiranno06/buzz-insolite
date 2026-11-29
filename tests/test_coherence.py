@@ -383,3 +383,59 @@ class TestTemoinsDetailles(unittest.TestCase):
         with open(os.path.join(ICI, "..", "robot", "controle.py"), encoding="utf-8") as f:
             self.assertIn("RÉFÉRENCE — les vraies vidéos", f.read())
         self.assertTrue(hasattr(controle, "_regarder_anime"))
+
+
+class TestEvenementPreciseEtReconstitutions(unittest.TestCase):
+    """(29/11, l'auteur) seulement les vidéos de l'événement PRÉCIS ; les reconstitutions 3D d'autres rédactions = inspiration."""
+
+    def test_verdict_par_groupe(self):
+        from robot import ia, temoins
+        rep = {"groupes": [{"n": 1, "meme_evenement": "oui", "genre": "images_reelles", "raison": "même autoroute"},
+                           {"n": 2, "meme_evenement": "non", "genre": "images_reelles", "raison": "accident en Inde en 2019"}]}
+        groupes = [("vidéo @bbcnews", "Giza tanker fire", ["a.jpg", "b.jpg"]), ("vidéo @cnn", "India crash", ["c.jpg", "d.jpg"]),
+                   ("vidéo @skynews", "", ["e.jpg", "f.jpg", "g.jpg", "h.jpg"])]
+        with mock.patch.object(ia, "regarder_json", return_value=(rep, "essai")) as m:
+            v = temoins.verifier_groupes(groupes, "TITRE : Gizeh", lambda *a: None)
+        self.assertEqual(v[0][0], "oui")
+        self.assertEqual(v[1][0], "non")
+        self.assertEqual(m.call_count, 2)                               # jamais plus de 5 images par regard
+        self.assertTrue(all(len(c.args[2]) <= 5 for c in m.call_args_list))
+
+    def test_ia_indisponible_tout_est_ecarte(self):
+        from robot import ia, temoins
+        with mock.patch.object(ia, "regarder_json", side_effect=ia.AucuneIA("hors ligne")):
+            v = temoins.verifier_groupes([("vidéo @x", "", ["a.jpg"])], "TITRE : x", lambda *a: None)
+        self.assertEqual(v[0][0], "doute")                              # doute = jamais regardée comme témoin
+
+    def test_source_qui_contredit_toutes_les_autres(self):
+        from robot import temoins
+        nuit = [dict(source=s, moment="nuit", lieu="autoroute") for s in ("a", "a", "b", "b", "c", "c")]
+        intrus = [dict(source="d", moment="jour", lieu="ville"), dict(source="d", moment="jour", lieu="ville")]
+        garde = temoins.ecarter_intrus(nuit + intrus, lambda *a: None)
+        self.assertEqual({o["source"] for o in garde}, {"a", "b", "c"})
+
+    def test_reconstitution_analysee_plan_par_plan(self):
+        from robot import ia, temoins
+        rep = {"images": [{"n": 1, "vue": "dessus", "montre": "la citerne roule sur la voie de droite",
+                           "objets": [{"type": "citerne", "position": "voie_droite", "action": "roule"}]},
+                          {"n": 2, "vue": "dessus", "montre": "la citerne roule sur la voie de droite"},
+                          {"n": 3, "vue": "cote", "montre": "une voiture percute l'arrière de la citerne", "effet": "ralenti",
+                           "objets": [{"type": "voiture", "action": "percute"}], "etiquette": "IMPACT"}]}
+        with mock.patch.object(ia, "regarder_json", return_value=(rep, "essai")):
+            ins = temoins.inspirer([("vidéo @bonnequestion.tv", ["1.jpg", "2.jpg", "3.jpg"])], {"titre": "Gizeh"}, lambda *a: None)
+        self.assertEqual(len(ins["plans"]), 2)                          # deux images identiques = un seul plan
+        a = temoins.inspiration_pour_ia({"inspiration": ins})
+        self.assertIn("vue cote : une voiture percute l'arrière de la citerne", a["texte"])
+        self.assertIn("sans copier leurs graphismes", a["texte"])
+        self.assertEqual(temoins.IMAGES_RECONSTITUTION, 24)
+
+    def test_reconstitutions_jamais_citees(self):
+        from robot import buzz, citations
+        self.assertIn("bonnequestion.tv", buzz.COMPTES_RECONSTITUTION)
+        stock = {"videos": [{"id": "1", "compte": "bonnequestion.tv", "url": "u", "texte": "camion citerne Gizeh incendie autoroute",
+                             "reconstitution": True}]}
+        sujet = {"titre": "Incendie camion citerne Gizeh autoroute", "videos": [], "mots_cles": ["citerne", "Gizeh"]}
+        with mock.patch.object(citations, "lire", return_value=stock), \
+                mock.patch("robot.ia.demander_json", return_value=({"garder": [0]}, "essai")):
+            self.assertEqual(citations.videos_du_meme_evenement(sujet, lambda *a: None), [])
+            self.assertEqual(len(citations.videos_du_meme_evenement(sujet, lambda *a: None, reconstitutions=True)), 1)

@@ -53,6 +53,11 @@ def videos_du_compte(pseudo, n=30):
     return []
 
 
+# (29/11, l'auteur) comptes qui publient des RECONSTITUTIONS 3D d'événements réels : leurs vidéos ne deviennent jamais des
+# sujets, elles sont seulement gardées dans videos_lues.json pour que le robot les ANALYSE comme inspiration (temoins.py)
+COMPTES_RECONSTITUTION = ["curioverse.actu", "bonnequestion.tv", "vudenhaut.fr"]
+
+
 def garder_videos_lues(toutes, jours=7):
     """Toutes les vidéos lues sur TOUS les comptes suivis (pas seulement celles au-dessus des seuils), gardées 7 jours :
     les courtes citations y cherchent d'autres vidéos du MÊME événement (demande de l'auteur du 25/11)."""
@@ -60,7 +65,7 @@ def garder_videos_lues(toutes, jours=7):
     stock = {v["id"]: v for v in (lire("videos_lues.json") or {}).get("videos") or [] if (v.get("date") or time.time()) >= limite}
     for v in toutes:
         if (v.get("date") or time.time()) >= limite:
-            stock[v["id"]] = {k: v.get(k) for k in ("id", "compte", "url", "vues", "date")} | {"texte": (v.get("texte") or "")[:300]}
+            stock[v["id"]] = {k: v.get(k) for k in ("id", "compte", "url", "vues", "date", "reconstitution")} | {"texte": (v.get("texte") or "")[:300]}
     return sorted(stock.values(), key=lambda v: -(v.get("date") or 0))
 
 
@@ -259,7 +264,17 @@ def relever(journal=print):
         journal(f"  @{p} : {len(vids)} vidéos lues" if vids else f"  @{p} : rien lu (compte introuvable ou TikTok refuse)")
         toutes += vids
         time.sleep(1.5)
-    lues = garder_videos_lues(toutes)                       # TOUTES les vidéos lues, pour les extraits (25/11)
+    reference = []                                          # reconstitutions 3D d'autres comptes : référence seulement
+    for p in B.get("comptes_reconstitution", COMPTES_RECONSTITUTION):
+        p = str(p).strip().lstrip("@")
+        if p and p not in pauses and p not in [str(c).strip().lstrip("@") for c in B["comptes"]]:
+            vids = videos_du_compte(p)
+            for v in vids:
+                v["reconstitution"] = True
+            journal(f"  @{p} (reconstitutions 3D, référence) : {len(vids)} vidéos lues")
+            reference += vids
+            time.sleep(1.5)
+    lues = garder_videos_lues(toutes + reference)           # TOUTES les vidéos lues, pour les extraits (25/11)
     retenues = virales(toutes, B)
     journal(f"{len(toutes)} vidéos lues, {len(retenues)} au-dessus des seuils "
             f"({B['vues_min']:,} vues, {B['jaime_min']:,} j'aime, {B['commentaires_min']:,} commentaires)")
