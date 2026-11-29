@@ -81,6 +81,10 @@ def en_chiffres(t):
         _LETTRES = (d, re.compile(r"\b(" + "|".join(sorted(map(re.escape, d), key=len, reverse=True)) + r")\b", re.I))
     d, motif = _LETTRES
     t = re.sub(r"\b(\d{1,3})((?:[ \u202f\u00a0]\d{3})+)\b", lambda m: m.group(1) + re.sub(r"\D", "", m.group(2)), str(t or ""))
+    # (r14 : « une quarantaine d'ambulances » jamais affiché « 40 AMBULANCES ») : « une quarantaine » = 40 ; « des dizaines »
+    # (vague, pluriel) n'est jamais changé
+    inv = {v: k for k, v in _ENVIRON.items()}
+    t = re.sub(r"\bune (" + "|".join(inv) + r")\b(?: d['’]| de )?", lambda m: str(inv[m.group(1).lower()]) + " ", t, flags=re.I)
     return motif.sub(lambda m: str(d.get(m.group(1).lower(), m.group(1))), t)
 
 
@@ -217,6 +221,31 @@ def _bilan_sans_contradiction(script, journal):
     return n
 
 
+FIN_DU_FEU = (r"ma[iî]tris|[ée]teint|rouv(?:re|ert|rir|erture)|reprend|d[ée]blai|d[ée]gag\w* (?:les|des) [ée]paves|"
+              r"carcasses|retour à la normale")
+DIT_LE_FEU = r"flamm|fum[ée]e|\bfeu\b|brasier|incendie|embras|br[uû]l"
+
+
+def _feu_a_sa_place(script, journal):
+    """(Gizeh r14 du 29/11 : « Des images montrent des colonnes de fumée noire » racontée APRÈS « le périphérique rouvre » :
+    la 3D, fidèle à la chronologie, n'avait plus de fumée, et le contrôle l'a signalé) : une phrase qui décrit le feu ou la
+    fumée, placée après la fin du feu (extinction, épaves dégagées, route rouverte), est remise juste avant cette fin.
+    Jamais l'accroche ni la dernière phrase ; jamais une statistique générale."""
+    ph = script.get("phrases") or []
+    fin = next((i for i, p in enumerate(ph) if i > 0 and re.search(FIN_DU_FEU, _p(p.get("ecrit")))), None)
+    if fin is None:
+        return 0
+    n = 0
+    for i in range(fin + 1, len(ph) - 1):
+        e = _p(ph[i].get("ecrit"))
+        if re.search(DIT_LE_FEU, e) and not re.search(FIN_DU_FEU, e) and not stat_generale(e) and "?" not in e:
+            p = ph.pop(i)
+            ph.insert(fin, p)
+            journal(f"  📏 cohérence : phrase sur le feu remise avant la fin du feu (« {str(p.get('ecrit'))[:60]} »)")
+            fin += 1; n += 1
+    return n
+
+
 def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
     """Avant la voix : tournures fautives connues ; UNE seule question au public, à la fin (r10 : « Qu'aurais-tu fait… ? » au
     milieu, puis « tu en penses quoi ? », puis une 3e question sur la carte)."""
@@ -232,6 +261,7 @@ def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
     n += _sans_remplissage(script, journal, duree_min)
     n += _bilan_sans_contradiction(script, journal)
     n += _sans_doublons(script, journal, duree_min)
+    n += _feu_a_sa_place(script, journal)
     ph = script.get("phrases") or []
     for i in range(len(ph) - 2, 0, -1):                # jamais la 1re (accroche) ni la dernière
         e = ph[i].get("ecrit") or ""

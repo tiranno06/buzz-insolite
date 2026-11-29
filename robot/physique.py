@@ -254,6 +254,12 @@ def appliquer(sc, journal=print, texte="", phrases=None):
         dernier = max((int(a.get("phrase") or 0) for a in feux), default=None)
         ph = None if dernier is None else next((i for i, p in enumerate(phrases) if i > dernier
                                                 and re.search(EXTINCTION, str(p).lower())), None)
+        # (Gizeh r14 du 29/11 : « Un bulldozer dégage les épaves calcinées » : le feu s'éteignait PENDANT cette phrase, les
+        # flammes cachaient le bulldozer) : une phrase qui raconte l'APRÈS (épaves calcinées, déblaiement, route rouverte)
+        # suppose le feu déjà éteint → il s'éteint pendant la phrase d'avant (si le feu y est déjà fini de raconter)
+        if ph is not None and ph - 1 > dernier and not re.search(r"ma[îi]tris|[ée]teint|extinction", str(phrases[ph]).lower()) \
+                and not re.search(r"flamm|fum[ée]e|\bfeu\b|brasier|incendie|embras|br[uû]l", str(phrases[ph - 1]).lower()):
+            ph -= 1
         if ph is not None:
             for k, oid in enumerate(sorted({a["objet"] for a in feux})):
                 actions.append(dict(objet=oid, faire="eteindre", phrase=ph, duree=3.0, retard=round(0.15 * k, 2)))
@@ -425,9 +431,16 @@ def appliquer(sc, journal=print, texte="", phrases=None):
             if a["objet"] == o["id"] and a["faire"] == "avancer" and a.get("vers_position") is not None:
                 x = float(a["vers_position"])
         return x
-    danger_pos = [place_finale(o) for o in objets
-                  if any(a["objet"] == o["id"] and a["faire"] in ("exploser", "bruler") for a in actions) and o.get("type") not in SECOURS]
+    # (Gizeh r14 du 29/11 : la police arrivait APRÈS l'extinction mais s'arrêtait encore loin du « feu » éteint, la caméra
+    # filmait une route vide pendant l'arrestation) : seul un feu ENCORE ALLUMÉ à l'arrivée des secours compte
+    eteint = {}
+    for a in actions:
+        if a["faire"] == "eteindre":
+            eteint[a["objet"]] = min(eteint.get(a["objet"], (99, 0.0)), _fin(a))    # (feu qui baisse : encore dangereux)
+    dangers = [(place_finale(o), eteint.get(o["id"], (999, 0.0))) for o in objets
+               if any(a["objet"] == o["id"] and a["faire"] in ("exploser", "bruler") for a in actions) and o.get("type") not in SECOURS]
     for a in actions:                                                    # E5
+        danger_pos = [x for x, fin in dangers if _t(a) < fin]
         if types[a["objet"]] in SECOURS and a["faire"] == "avancer" and a.get("vers_position") is not None and danger_pos:
             vp, depart = float(a["vers_position"]), float(next(o for o in objets if o["id"] == a["objet"]).get("position") or 0)
             # les secours arrivent de derrière : ils s'arrêtent 18 m avant le PREMIER feu qu'ils rencontrent

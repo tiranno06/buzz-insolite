@@ -1201,3 +1201,16 @@ allonger posées à la fin (les ambulances arrivaient après la réouverture de 
 plus loin → `coherence._sans_doublons` (60 % des mots déjà dits = redite retirée) ; « La scène a été filmée… » = remplissage ;
 5) le dernier écran (question + « abonne-toi ») était jugé comme une reconstitution (« encadré jaune qui cache la scène ») →
 jamais regardé par le contrôle 3D. Tests : `TestCorrectionsR13`.
+
+## Analyse de Gizeh r14 (29/11, 26 min, 90/100, « à vérifier ») et corrections
+Bons : citerne noire percutée par la voiture, renversement → fuite → feu → bus et bouchon en feu, étiquettes 24 VOITURES ET
+MOTOS / 31 MORTS / 21 BLESSÉS, fiche des faits 14/14, chaque fait sourcé, rendu sur 12 machines (7 min 40). Défauts → règles :
+1) **seul problème restant = une voix jamais refaite** : au contrôle final, quand la 3D n'avait rien à corriger, la boucle
+s'arrêtait AVANT de refaire la phrase mal prononcée → les autres problèmes (voix…) sont toujours corrigés (`corrige_3d`) ;
+2) « Un bulldozer dégage les épaves calcinées » joué pendant que le feu s'éteignait (flammes qui cachaient le bulldozer) →
+règle V6 : une phrase de l'APRÈS (épaves calcinées, déblaiement, route rouverte) suppose le feu éteint → extinction pendant la
+phrase d'avant (si elle ne parle plus du feu) ; 3) police arrêtée à 64 m pour l'arrestation (E5 comptait les feux ÉTEINTS) →
+seul un feu encore allumé à l'arrivée compte ; 4) « Des images montrent des colonnes de fumée noire » racontée après la
+réouverture (la 3D, sans feu, était jugée fausse) → `coherence._feu_a_sa_place` la remet avant la fin du feu ; 5) « une
+quarantaine d'ambulances » jamais affiché → `en_chiffres` : « une quarantaine » = 40 (« des dizaines » jamais changé) ;
+6) étiquettes d'objets HORS champ ramenées au bord et superposées → cachées (scenes3d.js). Tests : `TestCorrectionsR14`.

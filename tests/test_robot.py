@@ -1849,7 +1849,8 @@ class TestGizehR4(unittest.TestCase):
         faits = physique.appliquer(sc, lambda *a: None, " ".join(phrases), phrases)
         a = {(x["objet"], x["faire"]): x for x in sc["actions"]}
         self.assertGreaterEqual(a[("c", "bruler")]["retard"], 2.5 + 1.0 + 0.8)          # V7
-        self.assertEqual(a[("c", "eteindre")]["phrase"], 10)                            # V6 : carcasses retirées
+        # V6 : « carcasses retirées » suppose le feu déjà éteint → il s'éteint pendant la phrase d'avant (r14 du 29/11)
+        self.assertEqual(a[("c", "eteindre")]["phrase"], 9)
         self.assertIn(("b", "eteindre"), a)
         self.assertNotIn(("v", "avancer"), a)                                           # C10
         self.assertTrue(any(f.startswith("V6") for f in faits) and any(f.startswith("C10") for f in faits))

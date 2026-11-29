@@ -523,10 +523,13 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             if anime and any(a == "anime" for _, a in fautifs.values()):
                 # (la vue avant le rendu a déjà essayé le plan large : on passe directement à l'étape suivante)
                 from . import coherence
-                if tour >= 2 or not coherence.garde(script, "correction de la 3D (vidéo finie)", lambda: controle.corriger_anime(
-                        script, fautifs, max(tour, 1) if script.get("_3d_regarde") else tour, journal), journal):
-                    return                                    # (rendu long : 2 corrections au plus, le reste au bulletin)
+                corrige_3d = tour < 2 and coherence.garde(script, "correction de la 3D (vidéo finie)", lambda: controle.corriger_anime(
+                    script, fautifs, max(tour, 1) if script.get("_3d_regarde") else tour, journal), journal)
                 fautifs = {i: v for i, v in fautifs.items() if v[1] != "anime"}
+                # (Gizeh r14 du 29/11 : la 3D n'avait rien à corriger → on s'arrêtait AVANT de refaire la phrase mal prononcée,
+                # restée ouverte → « à vérifier ») : les autres problèmes (voix…) sont toujours corrigés
+                if not corrige_3d and not fautifs:
+                    return                                    # (rendu long : 2 corrections au plus, le reste au bulletin)
             if fautifs:
                 controle.corriger_ecrans(script, fautifs, dossier, B, journal, E.get("nom_voix", R["video"]["voix"]),
                                          E.get("vitesse", 0.8), E["articles"])

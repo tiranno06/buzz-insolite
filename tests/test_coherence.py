@@ -650,3 +650,59 @@ class TestCorrectionsR13(unittest.TestCase):
         coherence._sans_doublons(s, lambda *a: None, duree_min=5)
         self.assertFalse(any("rapidement envahi" in p["ecrit"] for p in s["phrases"]))
         self.assertEqual(len(s["phrases"]), len(textes) - 1)
+
+
+from robot import coherence  # noqa: E402
+
+
+class TestCorrectionsR14(unittest.TestCase):
+    """Gizeh r14 (29/11, 90/100, « à vérifier ») : défauts devenus règles pour toutes les vidéos."""
+
+    def test_une_quarantaine_devient_40(self):
+        self.assertEqual(coherence.en_chiffres("avec une quarantaine d’ambulances et une dizaine de pompiers, des dizaines de bus"),
+                         "avec 40 ambulances et 10 pompiers, des dizaines de bus")
+
+    def test_phrase_sur_la_fumee_remise_avant_la_fin_du_feu(self):
+        textes = ["Des flammes géantes embrasent le camion.", "Un camion de carburant se renverse.", "Le feu gagne les bus.",
+                  "Les secours interviennent avec des ambulances.", "Un bulldozer dégage les épaves calcinées.",
+                  "Le périphérique rouvre progressivement.", "Des images montrent des colonnes de fumée noire.",
+                  "Tu serais resté pour aider ?"]
+        script = {"phrases": [{"ecrit": t, "voix": t} for t in textes]}
+        n = coherence._feu_a_sa_place(script, lambda *a: None)
+        self.assertEqual(n, 1)
+        dits = [p["ecrit"] for p in script["phrases"]]
+        self.assertLess(dits.index("Des images montrent des colonnes de fumée noire."),
+                        dits.index("Un bulldozer dégage les épaves calcinées."))
+        self.assertEqual(dits[0], textes[0]); self.assertEqual(dits[-1], textes[-1])
+
+    def _scene(self):
+        return dict(type="3d", decor="autoroute",
+                    objets=[dict(id="c", type="citerne", voie=2, position=0), dict(id="v", type="voiture", voie=2, position=-30),
+                            dict(id="p", type="police", voie=1, position=-150)],
+                    actions=[dict(objet="v", faire="heurter", cible="c", phrase=1, duree=2.2),
+                             dict(objet="c", faire="bruler", phrase=2, duree=1.0),
+                             dict(objet="p", faire="avancer", phrase=6, duree=2.2, vers_position=-8)])
+
+    def test_feu_eteint_avant_le_bulldozer_et_police_pres_de_l_epave(self):
+        from robot import physique
+        sc = self._scene()
+        phrases = ["Flammes.", "Une voiture percute la citerne.", "La citerne prend feu.", "31 morts.",
+                   "Les secours arrivent.", "Un bulldozer dégage les épaves calcinées.", "Le conducteur est arrêté par la police.",
+                   "Et toi ?"]
+        physique.appliquer(sc, lambda *a: None, " ".join(phrases), phrases)
+        a = {(x["objet"], x["faire"]): x for x in sc["actions"]}
+        self.assertEqual(a[("c", "eteindre")]["phrase"], 4)            # éteint AVANT la phrase du bulldozer
+        self.assertEqual(a[("p", "avancer")]["vers_position"], -8)     # feu éteint : la police va jusqu'à l'épave
+
+    def test_feu_encore_allume_la_police_reste_a_distance(self):
+        from robot import physique
+        sc = self._scene()
+        sc["actions"][-1]["phrase"] = 3
+        phrases = ["Flammes.", "Une voiture percute la citerne.", "La citerne prend feu.", "La police arrive.", "Et toi ?"]
+        physique.appliquer(sc, lambda *a: None, " ".join(phrases), phrases)
+        p = next(x for x in sc["actions"] if x["objet"] == "p" and x["faire"] == "avancer")
+        self.assertLessEqual(p["vers_position"], -16)
+
+    def test_controle_final_corrige_la_voix_meme_sans_correction_3d(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8").read()
+        self.assertIn("if not corrige_3d and not fautifs:", src)
