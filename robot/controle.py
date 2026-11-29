@@ -79,7 +79,9 @@ texte complet numéroté, les articles de presse, et pour chaque phrase à corri
 avec des faits présents dans les articles. Pour chacune : "voix" (nombres en lettres), "ecrit" (nombres en chiffres),
 "ecran" (chiffre fort ou nom, 3 mots max, ou ""), "image" (2 à 4 mots anglais concrets et filmables), "entite" (la vraie
 personne / le lieu / l'objet dont parle la phrase, comme le titre de son article Wikipédia, ou "").
-Si on te demande d'AJOUTER des phrases, donne-les dans "ajouts" (même format), à placer avant la question finale.
+Si on te demande d'AJOUTER des phrases, donne-les dans "ajouts" (même format + "apres": numéro de la phrase après laquelle
+elle se place, À SA PLACE DANS L'ORDRE DU RÉCIT : un fait du début de l'événement ne va jamais à la fin), sans jamais
+redire un fait déjà raconté.
 Réponds uniquement en JSON : {"phrases": {"numéro": {...}}, "ajouts": [{...}]}"""
 
 
@@ -206,8 +208,8 @@ def controle_texte(script, articles, B, journal=print, tours=3):
             # ajoutés comme phrases → vidéos à 0/100)
             if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \
                     and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a["voix"]))) >= 5:
-                ph.insert(len(ph) - 1, dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
-                                            ecran=str(a.get("ecran") or "")[:24], image=str(a.get("image") or script.get("theme_image", ""))))
+                ph.insert(place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
+                                                   ecran=str(a.get("ecran") or "")[:24], image=str(a.get("image") or script.get("theme_image", ""))))
                 refaites += 1
         journal(f"  contrôle du texte (tour {tour + 1}) : {len(pb)} problème(s), {refaites} phrase(s) réécrite(s) par {qui}")
     restant = regles_texte(script)
@@ -597,6 +599,7 @@ Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "flotte" 
 def _regarder_anime(lots, script, fautifs, B, journal, sans_ia):
     """Regard de l'IA sur la vidéo 3D finie (avant : aucun, les défauts n'étaient vus que par l'auteur). Un plan fautif est
     rendu au robot (`principal` : plan large au 1er tour, action retirée au 2e)."""
+    lots = [(n, c) for n, c in lots if n is None or n < len(script["phrases"]) - 1]   # (r13) jamais l'écran de la question
     if sans_ia or not lots:
         if sans_ia:
             B.saute("regard de l'IA sur la reconstitution 3D (mode secours)")
@@ -651,7 +654,7 @@ def regarder_3d_avant_rendu(script, sb, debuts, dossier, B, journal=print, sans_
     except Exception as e:
         B.saute(f"images fixes de la 3D ({str(e)[:80]})")
         return {}
-    lots = [(i, f) for i, f in zip(numeros, fichiers) if os.path.exists(f) and os.path.getsize(f) > 0]
+    lots = [(i, f) for i, f in zip(numeros, fichiers) if os.path.exists(f) and os.path.getsize(f) > 0 and i < len(ph) - 1]
     return {i: v for i, v in _regarder_anime(lots, script, {}, B, journal, False).items() if v[1] == "anime"}
 
 
@@ -769,6 +772,16 @@ def corriger_ecrans(script, fautifs, dossier, B, journal=print, nom_voix="", vit
             l.setdefault("solution", "voix refaite")
 
 
+def place_ajout(a, ph):
+    """(29/11, r13 : « 40 ambulances ont été dépêchées » ajouté APRÈS la réouverture de la route et l'enquête) : une phrase
+    ajoutée va à sa place dans l'ordre du récit (« apres » donné par l'IA), jamais avant l'accroche ni après la question."""
+    try:
+        k = int(a.get("apres")) + 1
+    except (TypeError, ValueError):
+        return len(ph) - 1
+    return max(1, min(len(ph) - 1, k))
+
+
 def controle_texte_ajout(script, articles, journal=print):
     """Ajoute 2 à 4 phrases de faits (pour une vidéo trop courte), sans toucher aux autres."""
     ph = script["phrases"]
@@ -780,9 +793,9 @@ def controle_texte_ajout(script, articles, journal=print):
     for a in d.get("ajouts") or []:
         if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \
                 and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a["voix"]))) >= 5:
-            ph.insert(len(ph) - 1, dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
-                                        ecran=str(a.get("ecran") or "")[:24], image=str(a.get("image") or script.get("theme_image", "")),
-                                        entite=str(a.get("entite") or "")[:80]))
+            ph.insert(place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
+                                               ecran=str(a.get("ecran") or "")[:24], image=str(a.get("image") or script.get("theme_image", "")),
+                                               entite=str(a.get("entite") or "")[:80]))
 
 
 # ------------------------------------------------------------------ 5. avant publication

@@ -678,6 +678,20 @@ def evenements_sonores(sb):
     return [e for e in out if 0 <= e["t"] < total and e.get("duree", 1) > 0.3]
 
 
+def etiquettes_prioritaires(etiquettes, maxi=3):
+    """(29/11, r13 : « 21 BLESSÉS » perdu derrière « FLAMMES NOIR » et « DEGAGER », 3 étiquettes au plus) : les chiffres du
+    bilan d'abord ; jamais un verbe seul à l'infinitif (« DÉGAGER ») ni une étiquette en double."""
+    vus, bilan, autres = set(), [], []
+    for e in etiquettes or []:
+        t = str(e if isinstance(e, str) else (e or {}).get("texte", "")).strip()
+        if not t or t.upper() in vus or re.fullmatch(r"[A-ZÀ-Ÿa-zà-ÿ]+(?:ER|IR|RE)", t.upper()) and len(t.split()) == 1 \
+                and t.upper() not in ("INCENDIE", "CITERNE", "COLÈRE", "MÈRE", "PÈRE", "FRÈRE", "VERRE", "TERRE", "GUERRE", "PIERRE", "LIVRE", "AFFAIRE"):
+            continue
+        vus.add(t.upper())
+        (bilan if re.search(r"\d", t) else autres).append(e)
+    return (bilan + autres)[:maxi]
+
+
 def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     """Storyboard pour rendre.mjs : `debuts` = début de chaque phrase (s), `mots` = [{m, d, f, cle}] de toute la vidéo."""
     scenes = []
@@ -699,7 +713,7 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         s["etiquettes"] = [dict(texte=str(e if isinstance(e, str) else e.get("texte", ""))[:28].upper(),
                                 a=quand(e["phrase"]) + 0.2 if isinstance(e, dict) and "phrase" in e else 0.25 + 0.45 * n,
                                 style=(e.get("style") if isinstance(e, dict) else None) or ("rouge" if n == 0 and sc["type"] == "carte" else ""))
-                           for n, e in enumerate((sc.get("etiquettes") or [])[:3]) if e]
+                           for n, e in enumerate(etiquettes_prioritaires(sc.get("etiquettes"))) if e]
         if sc["type"] == "carte":
             s["departements"] = [dict(x, a=0.4 + 0.25 * n) for n, x in enumerate(sc.get("departements") or [])]
             s["pays"] = [dict(x, a=0.4 + 0.25 * n) for n, x in enumerate(sc.get("pays") or [])]

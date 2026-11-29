@@ -129,7 +129,7 @@ Réponds uniquement en JSON : {"ecrit": "phrase avec les nombres en chiffres", "
 
 # (29/11, r11 : « rappelant un océan d'obsidienne », « Imagine-toi sur l'autoroute… ») : des images inventées, pas des faits
 REMPLISSAGE_PROPOSITION = r",\s*(?:rappelant|évoquant|tel(?:le)?s? (?:un|une|des)|comme (?:un|une|des)) [^.,;!?]*"
-REMPLISSAGE_PHRASE = r"^\s*(?:imagine|imaginez|imagine-toi|figure-toi|pense à)\b"
+REMPLISSAGE_PHRASE = r"^\s*(?:imagine|imaginez|imagine-toi|figure-toi|pense à|la scène a été filmée|des images (?:ont circulé|circulent))\b"
 BILAN = (("morts", r"morts?|décès|tués?|victimes?|personnes? (?:sont )?(?:mortes|décédées|tuées)"),
          ("blessés", r"blessés?|blessées?"), ("disparus", r"disparus?|disparues?"))
 
@@ -154,6 +154,35 @@ def _sans_remplissage(script, journal, duree_min):
             ph[i]["voix"] = re.sub(REMPLISSAGE_PROPOSITION, "", ph[i].get("voix") or nouveau, flags=re.I)
             journal(f"  📏 cohérence : comparaison inventée retirée (« {e[len(nouveau) - 1:][:50]} »)")
             n += 1
+    return n
+
+
+MOTS_VIDES = set("le la les un une des du de d l au aux et ou en a à dans sur pour par avec qui que plus ont été est sont son sa ses leur leurs ce cet cette ces".split())
+
+
+def _mots(t):
+    return {m for m in re.findall(r"[a-zà-ÿ0-9]{3,}", _p(t)) if m not in MOTS_VIDES}
+
+
+def _sans_doublons(script, journal, duree_min):
+    """(r13 : « l'impact a déclenché un feu qui a envahi plusieurs véhicules, dont des bus bondés » puis, plus loin, « le feu
+    a rapidement envahi plusieurs bus bondés ») : un fait déjà raconté n'est pas redit ; la redite est retirée (si la vidéo
+    reste assez longue)."""
+    from . import commun, controle
+    ph = script.get("phrases") or []
+    n = 0
+    for i in range(len(ph) - 2, 1, -1):
+        a = _mots(ph[i].get("ecrit"))
+        if len(a) < 4:
+            continue
+        for j in range(1, i):
+            b = _mots(ph[j].get("ecrit"))
+            if b and len(a & b) / len(a) >= 0.6:
+                reste = [q for k, q in enumerate(ph) if k != i]
+                if controle.duree_estimee(reste) >= duree_min:
+                    journal(f"  📏 cohérence : redite retirée (« {ph[i].get('ecrit', '')[:60]} » redit la phrase {j})")
+                    commun.retirer_phrase(script, i); ph = script["phrases"]; n += 1
+                break
     return n
 
 
@@ -202,6 +231,7 @@ def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
     ph = script.get("phrases") or []
     n += _sans_remplissage(script, journal, duree_min)
     n += _bilan_sans_contradiction(script, journal)
+    n += _sans_doublons(script, journal, duree_min)
     ph = script.get("phrases") or []
     for i in range(len(ph) - 2, 0, -1):                # jamais la 1re (accroche) ni la dernière
         e = ph[i].get("ecrit") or ""
@@ -656,6 +686,29 @@ def _articles_texte(articles):
     return " ".join(f"{a.get('titre') or ''} {a.get('texte') or ''}" for a in articles or []).lower()
 
 
+_EN = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_DIZ_EN = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
+_ENVIRON = {10: "dizaine", 12: "douzaine", 15: "quinzaine", 20: "vingtaine", 30: "trentaine", 40: "quarantaine", 50: "cinquantaine",
+            60: "soixantaine", 100: "centaine"}
+
+
+def nombre_ecrit(n):
+    """Les façons dont un article peut écrire ce nombre (r13 : « 40 ambulances » introuvable, l'article disait « une
+    quarantaine d'ambulances » / « forty ambulances ») : en lettres français et anglais, et « une quarantaine » (environ)."""
+    from .nombres import en_lettres
+    formes = {en_lettres(n).lower(), en_lettres(n).lower().replace("-", " ")}
+    if n < 20:
+        formes.add(_EN[n])
+    elif n < 100:
+        d, u = divmod(n, 10)
+        formes.add(_DIZ_EN[d * 10] + (f"-{_EN[u]}" if u else ""))
+    if n in _ENVIRON:
+        formes |= {_ENVIRON[n], f"about {n}", f"around {n}", f"some {n}", f"près de {n}", f"environ {n}"}
+    if n == 12:
+        formes.add("dozen")
+    return {f for f in formes if len(f) >= 3}
+
+
 def non_sources(script, articles):
     """Faits de la fiche introuvables dans les articles : [(phrase, quoi)]. Sans articles lisibles : rien à juger ([])."""
     art = _articles_texte(articles)
@@ -667,11 +720,7 @@ def non_sources(script, articles):
         if c.startswith("chiffre:"):
             n = c.split(":")[1]
             ok = re.search(rf"(?<![\d,.]){n}(?![\d])", art) or re.search(rf"(?<![\d,.]){n}(?![\d])", art.replace(" ", "").replace(" ", ""))
-            from . import nombres
-            try:
-                ok = ok or nombres.dire_les_nombres(n).lower() in art
-            except Exception:
-                pass
+            ok = ok or any(m in art for m in nombre_ecrit(int(n)))
         elif c in SOURCE:
             from . import temoins                     # (29/11) un fait VU sur les vidéos / photos de l'événement est sourcé
             ok = re.search(SOURCE[c], art) or temoins.confirme(script.get("_visuel"), c)

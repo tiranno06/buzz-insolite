@@ -611,3 +611,42 @@ class TestCorrectionsR12(unittest.TestCase):
         vieux = {"phrases": [{"ecrit": "A."}, {"ecrit": "Les ambulances transportent quinze blessés."}, {"ecrit": "Bilan : 21 blessés et 31 morts."}, {"ecrit": "?"}]}
         neuf = {"phrases": [{"ecrit": "A."}, {"ecrit": "Le bilan fait état de 31 morts et 21 blessés."}, {"ecrit": "?"}]}
         self.assertEqual(coherence.faits_du_texte(vieux) - coherence.faits_du_texte(neuf), set())
+
+
+class TestCorrectionsR13(unittest.TestCase):
+    """Défauts de la r13 (29/11, la citerne était enfin la bonne) devenus des règles."""
+
+    def test_quarantaine_et_anglais_sont_des_sources(self):
+        from robot import coherence
+        s = {"phrases": [{"ecrit": "A."}, {"ecrit": "40 ambulances ont été dépêchées sur place."}, {"ecrit": "?"}]}
+        self.assertEqual(coherence.non_sources(s, [{"titre": "x", "texte": "Une quarantaine d'ambulances sont arrivées. " * 20}]), [])
+        self.assertEqual(coherence.non_sources(s, [{"titre": "x", "texte": "Forty ambulances rushed to the scene. " * 20}]), [])
+        self.assertTrue(coherence.non_sources(s, [{"titre": "x", "texte": "Des ambulances sont arrivées. " * 20}]))
+
+    def test_etiquettes_du_bilan_d_abord(self):
+        from robot import realisateur
+        e = realisateur.etiquettes_prioritaires(["FLAMMES NOIR", {"texte": "31 MORTS"}, "DEGAGER", {"texte": "21 BLESSÉS"}, "INCENDIE"])
+        textes = [x if isinstance(x, str) else x["texte"] for x in e]
+        self.assertEqual(textes, ["31 MORTS", "21 BLESSÉS", "FLAMMES NOIR"])
+
+    def test_phrase_ajoutee_a_sa_place(self):
+        from robot import controle
+        ph = [{"ecrit": f"p{k}"} for k in range(8)]
+        self.assertEqual(controle.place_ajout({"apres": 2}, ph), 3)
+        self.assertEqual(controle.place_ajout({}, ph), 7)                  # sans indication : avant la question
+        self.assertEqual(controle.place_ajout({"apres": 99}, ph), 7)       # jamais après la question
+        self.assertEqual(controle.place_ajout({"apres": -5}, ph), 1)       # jamais avant l'accroche
+
+    def test_redite_retiree(self):
+        from robot import coherence
+        textes = ["Accroche.", "L’impact a déclenché un énorme feu qui a envahi plusieurs véhicules, dont des bus bondés."] + \
+                 ["Les pompiers arrivent sur place en quelques minutes.", "Le parquet ouvre une enquête pour homicide.",
+                  "Le conducteur reconnaît avoir roulé trop vite.", "Des analyses ADN doivent identifier les victimes.",
+                  "La circulation reprend dans la soirée sur le périphérique.", "Le ministère relève son niveau d'alerte.",
+                  "Quarante ambulances évacuent les blessés vers les hôpitaux.", "Les témoins décrivent une chaleur insoutenable.",
+                  "Un bulldozer dégage la carcasse d'une voiture.", "Le gouverneur se rend sur les lieux du drame."] + \
+                 ["Le feu a rapidement envahi plusieurs bus bondés, provoquant la panique.", "Et toi ?"]
+        s = {"phrases": [dict(ecrit=t, voix=t) for t in textes]}
+        coherence._sans_doublons(s, lambda *a: None, duree_min=5)
+        self.assertFalse(any("rapidement envahi" in p["ecrit"] for p in s["phrases"]))
+        self.assertEqual(len(s["phrases"]), len(textes) - 1)

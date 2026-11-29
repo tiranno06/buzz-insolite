@@ -1188,3 +1188,16 @@ par 2 (`EN_PARALLELE`) ; 3) « 6 000 personnes » affiché « 000 PERSONNES » e
 `en_chiffres` lit les milliers, `stat_generale` (l'an dernier, chaque année, par an…) exclue du bilan ; 4) « le nouveau texte
 a perdu 15 blessés » alors que ce chiffre périmé avait été retiré exprès → `faits_du_texte` ne garde que le DERNIER chiffre de
 chaque bilan. Tests : `TestCorrectionsR12`.
+
+## Analyse de Gizeh r13 (29/11, 20 min, « à vérifier » 40/100) et corrections
+Bons : enfin le CAMION-CITERNE (noir, comme sur les vraies vidéos), 14 sources réelles (115 images de l'événement, le plateau
+de TF1 écarté), reconstitution de @curioverse.actu analysée (30 plans), extraction des faits ET scénario par une vraie IA
+(plus de secours), 40 ambulances en renforts, fiche des faits 13/13. Défauts → règles : 1) « 21 BLESSÉS » perdu (3 étiquettes
+au plus, prises par « FLAMMES NOIR », « DEGAGER ») → `realisateur.etiquettes_prioritaires` (bilan d'abord, jamais un verbe
+seul à l'infinitif, pas de doublon) ; 2) « 40 ambulances » introuvable alors que l'article disait « une quarantaine » /
+« forty » → `coherence.nombre_ecrit` (lettres FR + anglais, « une quarantaine », « about 40ε ») ; 3) phrases AJOUTÉES pour
+allonger posées à la fin (les ambulances arrivaient après la réouverture de la route) → l'IA donne « apres » et
+`controle.place_ajout` les remet à leur place dans le récit ; 4) « le feu a rapidement envahi plusieurs bus bondés » redit
+plus loin → `coherence._sans_doublons` (60 % des mots déjà dits = redite retirée) ; « La scène a été filmée… » = remplissage ;
+5) le dernier écran (question + « abonne-toi ») était jugé comme une reconstitution (« encadré jaune qui cache la scène ») →
+jamais regardé par le contrôle 3D. Tests : `TestCorrectionsR13`.
