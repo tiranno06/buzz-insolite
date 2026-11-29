@@ -144,6 +144,8 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
                  for l in lignes if not l.get("corrige")
                  for i in [next((k for k, p in enumerate(ph) if p.get("uid") == l.get("ecran")), -1)]]
     faites = ["articles", "ecriture", "texte"]
+    from . import coherence                               # (29/11) note d'histoire de la version précédente : la nouvelle
+    h_avant = coherence.note(script) if script.get("animation") else None   # ne doit jamais être MOINS fidèle
 
     if etape == "controle":                               # tout est gardé ; écrans vides complétés ; contrôles refaits
         journal("  vidéo gardée telle quelle : seuls les contrôles sont refaits (et les écrans vides complétés)")
@@ -195,8 +197,26 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
             nouveau["_citations_reserve"] = reserve
         if script.get("_citations_toutes"):
             nouveau["_citations_toutes"] = script["_citations_toutes"]
+        # (29/11, cause n° 5 de la régression) le texte refait ne doit perdre AUCUN fait essentiel des versions d'avant
+        perdus = coherence.faits_du_texte(script) - coherence.faits_du_texte(nouveau)
+        if perdus:
+            journal("  📉 le nouveau texte a perdu : " + ", ".join(sorted(perdus)) + " — il est réécrit en les gardant")
+            try:
+                encore = ecrire.refaire_texte(sujet, articles, script, problemes + [
+                    "GARDE ABSOLUMENT ces faits de la version précédente (ils sont dans les articles) : " + ", ".join(sorted(perdus))],
+                    remarque, tout=etape == "tout", journal=journal, format_=v.get("format") or "buzz")
+                if len(coherence.faits_du_texte(script) - coherence.faits_du_texte(encore)) < len(perdus):
+                    for k in ("voix_utilisee", "_musique", "_citations_reserve", "_citations_toutes"):
+                        if k in nouveau:
+                            encore[k] = nouveau[k]
+                    nouveau = encore
+            except Exception as e:
+                journal(f"  réécriture impossible ({str(e)[:60]})")
+            nouveau["_faits_perdus"] = sorted(coherence.faits_du_texte(script) - coherence.faits_du_texte(nouveau))
         script = nouveau
         faites = ["articles", "ecriture"]                   # le texte corrigé repasse le contrôle des faits
+    if h_avant and h_avant["faits"]:
+        script["_histoire_avant"] = dict(faits=h_avant["faits"], montres=h_avant["montres"])
     etat = dict(vid=v["_nouvel_id"], dossier=dossier, t0=time.time(), B=controle.Bulletin(), faites=faites,
                 articles=articles, script=script, deja=deja, refaite=dict(de=v["id"], etape=etape, remarque=remarque))
     if etape not in ("images", "tout", "controle"):         # images gardées : pas de nouvelle recherche de vidéos du sujet

@@ -395,10 +395,15 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 script["animation"] = anim or realisateur.realiser(script, E["articles"], journal)
                 from . import coherence, equipe, physique     # (29/11) l'histoire d'abord : la scène doit raconter le texte
                 coherence.corriger(script, journal)           # (qui percute, qui brûle, renforts, caméra, chiffres), puis le
-                physique.appliquer_storyboard(script["animation"], script, journal)   # code de la reconstitution, le réalisateur
-                if equipe.critique_storyboard(script, script["animation"], journal):  # critique, et de nouveau la cohérence
-                    coherence.corriger(script, journal)       # et les règles (le critique ne doit jamais casser l'histoire)
-                    physique.appliquer_storyboard(script["animation"], script, journal)
+                # code de la reconstitution et le réalisateur critique, chacun sous GARDE (29/11, cause de la régression r3 →
+                # r10) : une correction qui fait perdre un fait du texte est annulée en entier
+                coherence.garde(script, "règles physiques", lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
+                if coherence.garde(script, "réalisateur critique", lambda: equipe.critique_storyboard(script, script["animation"], journal), journal):
+                    coherence.corriger(script, journal)
+                    coherence.garde(script, "règles physiques (2e passage)",
+                                    lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
+                h = coherence.note(script)
+                journal(f"  📖 fiche des faits : {h['montres']}/{h['faits']} montrés" + (" — manque : " + " ; ".join(h["manque"]) if h["manque"] else ""))
         ph = script["phrases"]
         for i, p in enumerate(ph):                            # chaque phrase est « illustrée » par l'animation
             p["media"] = None if i == len(ph) - 1 else {"type": "anime", "id": f"anime{p['uid']}", "credit": ""}
@@ -466,7 +471,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 if not f:
                     return False
                 journal(f"  3D vue avant le rendu (tour {tour + 1}) : " + ", ".join(f"écran {i + 1} ({p})" for i, (p, _) in f.items()))
-                return controle.corriger_anime(script, f, tour, journal) > 0
+                from . import coherence
+                return coherence.garde(script, "correction de la 3D (avant le rendu)",
+                                       lambda: controle.corriger_anime(script, f, tour, journal), journal) > 0
             options["avant_rendu"] = avant_rendu
         E["duree"] = monter(script, dossier, fichier, suivi=lambda k, nb: avancement.progres(68 + 18 * k / nb, f"écran {k}/{nb}"),
                             **options)
@@ -497,8 +504,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                     + ", ".join(f"{'vidéo' if i is None else f'écran {i + 1}'} ({p})" for i, (p, _) in fautifs.items()))
             if anime and any(a == "anime" for _, a in fautifs.values()):
                 # (la vue avant le rendu a déjà essayé le plan large : on passe directement à l'étape suivante)
-                if tour >= 2 or not controle.corriger_anime(script, fautifs, max(tour, 1) if script.get("_3d_regarde") else tour,
-                                                            journal):
+                from . import coherence
+                if tour >= 2 or not coherence.garde(script, "correction de la 3D (vidéo finie)", lambda: controle.corriger_anime(
+                        script, fautifs, max(tour, 1) if script.get("_3d_regarde") else tour, journal), journal):
                     return                                    # (rendu long : 2 corrections au plus, le reste au bulletin)
                 fautifs = {i: v for i, v in fautifs.items() if v[1] != "anime"}
             if fautifs:
@@ -565,7 +573,18 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         # (29/11) EXAMEN DE L'HISTOIRE : la reconstitution finale raconte-t-elle exactement le texte ? Écart = grave
         if anime and script.get("_storyboard"):
             from . import coherence
-            ecarts = coherence.examiner(script["_storyboard"], script)
+            ecarts = coherence.examiner(script["_storyboard"], script) + coherence.verifier(script)
+            ecarts = list(dict.fromkeys(ecarts))
+            h = coherence.note(script)
+            E["histoire"] = dict(faits=h["faits"], montres=h["montres"])
+            avant = script.get("_histoire_avant") or {}       # (29/11) jamais MOINS fidèle que la version précédente
+            if avant.get("faits") and h["faits"] and h["montres"] / h["faits"] < avant["montres"] / avant["faits"]:
+                ecarts.append(f"moins fidèle que la version précédente ({h['montres']}/{h['faits']} faits montrés, "
+                              f"avant {avant['montres']}/{avant['faits']})")
+            for x in script.get("_faits_perdus") or []:       # le texte refait a perdu un fait des versions d'avant
+                ecarts.append(f"le nouveau texte a perdu {x}")
+            if script.get("_conflits"):
+                journal("  🛡️ corrections annulées car elles cassaient l'histoire : " + " ; ".join(script["_conflits"]))
             if ecarts:
                 journal("  ⚠️ histoire : " + " ; ".join(ecarts))
                 B.ouvrir("histoire", "reconstitution ≠ texte : " + " ; ".join(ecarts), None, "grave")
@@ -612,7 +631,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 extraits_perdus=E.get("extraits_perdus", 0), regles_non_respectees=E.get("regles", []),
                 ecrans_illustres=controle.part_illustree(script)[0], ecrans_total=controle.part_illustree(script)[1], format=format_, voix=script.get("voix_utilisee", ""), lieu=script.get("lieu", ""),
                 humeur=script.get("humeur", ""), categorie=sujet.get("categorie") or script.get("categorie") or "actualite", texte=[p["ecrit"] for p in script["phrases"]],
-                famille=script.get("famille", ""), gabarit=(script.get("animation") or {}).get("gabarit", ""),
+                famille=script.get("famille", ""), histoire=E.get("histoire"), conflits=script.get("_conflits", []), gabarit=(script.get("animation") or {}).get("gabarit", ""),
                 essai=simulation(), cree_le=iso(), ia_quotas={k: dict(v) for k, v in ia.QUOTAS.items()}, fabrication_s=round(time.time() - E["t0"]), controles=bulletin,
                 reprises=E.get("reprises", 0), preuves=preuves_licences(script), couverture_ms=couverture_ms(script),
                 durees=E.get("durees", {}), refaite=E.get("refaite"),

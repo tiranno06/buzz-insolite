@@ -15,7 +15,12 @@ l'IA, IA réalisatrice, critique, règles physiques) :
 - `examiner(sb, script)` : sur le storyboard final ; tout écart restant est un problème GRAVE (jamais 100/100).
 Le rejeu de Gizeh (tests/test_coherence.py, données réelles de la r10) refait ces contrôles à CHAQUE changement du code :
 une régression est vue avant d'arriver sur une vraie vidéo.
+
+CAUSES de la régression corrigées (29/11, voir en bas du fichier) : `contrat` (fiche des faits tirée du texte), `garde` (chaque
+correction vérifiée, annulée si elle fait perdre un fait), `note` (jamais moins fidèle que la version précédente),
+`faits_du_texte` (un texte refait ne perd aucun fait), rejeux sur 5 familles d'événements + 300 corrections au hasard.
 """
+import copy
 import re
 
 VEHICULES = ("voiture", "camion", "citerne", "bus", "moto", "camionnette", "taxi", "police", "ambulance", "pompiers", "bulldozer")
@@ -23,7 +28,7 @@ VEHICULES = ("voiture", "camion", "citerne", "bus", "moto", "camionnette", "taxi
 QUI_PERCUTE = (("voiture", r"\b(?:voiture|automobile|conducteur|conductrice|automobiliste|berline|4x4|suv)\b"),
                ("moto", r"\b(?:moto|motard|scooter)\b"), ("bus", r"\b(?:bus|autocar|car de)\b"),
                ("camion", r"\b(?:camion|poids lourd|semi-remorque)\b"))
-CHOC = r"percut|heurt|collision|percuté|est entré en collision|a embouti|a foncé"
+CHOC = r"percut|\bheurt(?:e|é|ée|er|ait|ent|ant)\b|collision|a embouti|a foncé"   # (pas « des heurts » d'une manifestation)
 FEU = r"flamme|feu\b|embras|br[ûu]l|incendi|calcin"
 # ce que le texte cite et que la caméra doit montrer à cette phrase
 CITES = (("ambulance", r"ambulance|secours|blessés? (?:sont|ont été) (?:pris|évacu|transport)"),
@@ -283,3 +288,164 @@ def examiner(sb, script, duree_max_plan=9.5):
             if m.group(1) not in re.findall(r"\d+", affiches):
                 pbs.append(f"chiffre du bilan jamais affiché : {m.group(0)}")
     return list(dict.fromkeys(pbs))
+
+
+
+# ===================================================================================== LES CAUSES DE LA RÉGRESSION (29/11)
+# L'auteur : « corrige aussi les causes de ce régressement ». Causes trouvées dans l'historique r3 → r10 :
+#  1. aucune référence commune : chaque étape (modèle fixe, scénario de l'IA, règles physiques, critique, contrôle 3D)
+#     modifiait la scène selon SA logique, sans savoir ce que le texte affirme ;
+#  2. aucune correction n'était VÉRIFIÉE après coup : une règle qui retirait un choc ou un feu « passait » ;
+#  3. chaque correctif était essayé sur la DERNIÈRE vidéo seulement (Gizeh) : il cassait autre chose ailleurs ;
+#  4. une nouvelle version pouvait être moins fidèle que la précédente sans que personne ne le voie ;
+#  5. refaire le texte pouvait perdre des faits (chiffres du bilan, choc, incendie) des versions d'avant.
+# Remèdes : la FICHE DES FAITS (`contrat`), la GARDE de chaque correction (`garde` : vérifiée, sinon annulée), la NOTE
+# d'histoire comparée à la version précédente (`note`), les faits perdus par un texte refait (`faits_du_texte`), et des rejeux
+# sur plusieurs familles d'événements dans tests/test_coherence.py (une correction doit tenir sur TOUS, pas sur un seul).
+
+EXPLOSION = r"explos|d[ée]flagration|d[ée]tonation"
+RENVERSE = r"se renvers|s['’]est renvers|renvers[ée]e? sur|couch[ée]e? sur le flanc|a chavir|fait un tonneau|fait des tonneaux"
+CASSE = ("heurter", "bruler", "exploser", "se_coucher", "tonneau", "effondrer", "couler", "desintegrer")
+
+
+def _actions_jouees(anim):
+    """(scène, action) des scènes 3D hors accroche (l'accroche rejoue le moment fort en avance : hors chronologie)."""
+    return [(sc, a) for sc in _scenes3d(anim) if not sc.get("accroche") for a in sc.get("actions") or []]
+
+
+def _num(x, defaut=99):
+    try:
+        return int(x)
+    except (TypeError, ValueError):
+        return defaut
+
+
+def contrat(script):
+    """La FICHE DES FAITS : ce que le TEXTE affirme et que la reconstitution doit montrer. Tirée du texte seul (la seule
+    source de vérité) ; chaque fait = {cle, phrase, quoi}. Les faits « 3D » ne valent que si la vidéo a une scène 3D."""
+    textes = _phrases(script)
+    n, faits = len(textes), []
+    a3d = bool(_scenes3d(script.get("animation")))
+    def ajouter(cle, i, quoi):
+        if cle not in {f["cle"] for f in faits}:
+            faits.append(dict(cle=cle, phrase=i, quoi=quoi))
+    for i, t in enumerate(textes[1:n - 1], start=1):
+        if a3d and re.search(CHOC, t):
+            ajouter("choc", i, "le choc est montré")
+            qui = _qui_percute([t])
+            if qui:
+                ajouter("percute:" + qui, i, f"c'est {'la' if qui in ('voiture', 'moto') else 'le'} {qui} qui percute")
+        if a3d and re.search(EXPLOSION, t):
+            ajouter("explosion", i, "l'explosion est montrée")
+        if a3d and re.search(RENVERSE, t):
+            ajouter("renverse", i, "le véhicule se renverse")
+        if a3d and re.search(FEU, t) and not re.search(r"\b(?:sans|aucun|pas d['e]) (?:feu|incendie|flamme)", t):
+            ajouter("feu", i, "le feu est montré")
+            for mot, type_ in ((r"\bbus\b|autocar", "bus"), (r"\bmotos?\b", "moto"), (r"\bvoitures?\b", "voiture")):
+                if re.search(mot, t):
+                    ajouter("brule:" + type_, i, f"{type_} en feu (le texte le dit)")
+        if a3d:
+            for type_, motif in CITES:
+                if type_ != "bulldozer" and re.search(motif, t):
+                    ajouter("vu:" + type_, i, f"{type_} visible quand on en parle")
+        for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t):
+            ajouter("chiffre:" + m.group(1), i, f"« {m.group(0)} » affiché")
+    if a3d:
+        ajouter("pas_de_retour", None, "un véhicule accidenté ne repart jamais")
+    ajouter("question", n - 1, "une seule question, à la fin")
+    return faits
+
+
+def verifier(script, anim=None):
+    """Faits de la fiche que la reconstitution NE montre PAS (liste de textes ; [] = fidèle). Travaille sur la scène
+    (numéros de phrases), à toute étape : c'est le juge de chaque correction (`garde`)."""
+    anim = script.get("animation") if anim is None else anim
+    textes = _phrases(script)
+    jouees = _actions_jouees(anim)
+    types = {o.get("id"): o.get("type") for sc in _scenes3d(anim) for o in sc.get("objets") or []}
+    faites = {a.get("faire") for _, a in jouees}
+    affiches = " ".join(str(e.get("texte") or "") for sc in (anim or {}).get("scenes") or [] for e in sc.get("etiquettes") or []
+                        if isinstance(e, dict)) + " " + " ".join(str(sc.get("valeur") or "") for sc in (anim or {}).get("scenes") or [])
+    nombres = set(re.findall(r"\d+", affiches))
+    manque = []
+    for f in contrat(dict(script, animation=anim)):
+        c = f["cle"]
+        ok = True
+        if c == "choc":
+            ok = "heurter" in faites
+        elif c.startswith("percute:"):
+            t = c.split(":")[1]
+            ok = all(types.get(a.get("objet")) in (t, "taxi" if t == "voiture" else t) for _, a in jouees if a.get("faire") == "heurter")
+        elif c == "explosion":
+            ok = "exploser" in faites
+        elif c == "renverse":
+            ok = bool(faites & {"se_coucher", "tonneau"})
+        elif c == "feu":
+            ok = bool(faites & {"bruler", "exploser"}) or any(a.get("faire") == "deverser" and a.get("feu") for _, a in jouees)
+        elif c.startswith("brule:"):
+            t = c.split(":")[1]
+            if t in types.values():                     # (seulement si ce véhicule est dans la scène)
+                ok = any(types.get(a.get("objet")) == t and a.get("faire") in ("bruler", "exploser") for _, a in jouees)
+        elif c.startswith("vu:"):
+            t = c.split(":")[1]
+            if t in ("ambulance", "pompiers", "police") and any(v in ("ambulance", "pompiers", "police", "bulldozer") for v in types.values()):
+                ok = t in types.values()
+        elif c.startswith("chiffre:"):
+            ok = c.split(":")[1] in nombres
+        elif c == "question":
+            q = [i for i, t in enumerate(textes) if "?" in t]
+            ok = len(q) <= 1 and (not q or q[-1] == len(textes) - 1)
+        elif c == "pas_de_retour":
+            for sc, a in jouees:
+                if a.get("faire") != "avancer" or str(a.get("objet")).startswith(PROTEGES):
+                    continue
+                ph = _num(a.get("phrase"))
+                if any((b.get("objet") == a.get("objet") and b.get("faire") in CASSE or b.get("cible") == a.get("objet"))
+                       and _num(b.get("phrase")) < ph for s2, b in jouees if s2 is sc):
+                    ok = False
+                    break
+        if not ok:
+            manque.append(f["quoi"] + (f" (phrase {f['phrase']})" if f.get("phrase") is not None else ""))
+    return manque
+
+
+def garde(script, nom, fonction, journal=print):
+    """Toute correction de la scène passe par ici : on note ce que la scène montre AVANT, on corrige, on revérifie. Un fait
+    du texte perdu par la correction = la cohérence essaie de le remettre ; s'il manque toujours, la correction ENTIÈRE est
+    annulée (la scène revient à son état d'avant) et notée dans `script["_conflits"]`. Renvoie le résultat de la correction
+    (0 si elle a été annulée)."""
+    anim = script.get("animation")
+    if not anim:
+        return fonction()
+    avant, e0 = copy.deepcopy(anim), set(verifier(script))
+    res = fonction()
+    nouveaux = set(verifier(script)) - e0
+    if nouveaux:
+        corriger(script, lambda *a: None)
+        nouveaux = set(verifier(script)) - e0
+    if not nouveaux:
+        return res
+    anim.clear(); anim.update(avant)                   # même objet : les autres étapes le gardent en main
+    if script.get("animation") is not anim:
+        script["animation"] = anim
+    msg = f"{nom} annulé : il cassait l'histoire ({' ; '.join(sorted(nouveaux))})"
+    journal(f"  🛡️ {msg}")
+    script.setdefault("_conflits", []).append(msg)
+    return 0
+
+
+def note(script, anim=None):
+    """Note d'histoire : faits de la fiche montrés / faits de la fiche (comparée d'une version à l'autre)."""
+    faits = contrat(dict(script, animation=script.get("animation") if anim is None else anim))
+    manque = verifier(script, anim)
+    return dict(faits=len(faits), montres=len(faits) - len(manque), manque=manque)
+
+
+def faits_du_texte(script):
+    """Les faits ESSENTIELS d'un texte, pour voir ce qu'un texte refait aurait perdu : chiffres du bilan et événements."""
+    t = " ".join(_phrases(script)[:-1])
+    faits = {f"« {m.group(0)} »" for m in re.finditer(r"\b(\d{1,6})\s+(morts?|décès|victimes?|blessés?|disparus?)\b", t)}
+    for nom, motif in (("le choc", CHOC), ("l'incendie", FEU), ("l'explosion", EXPLOSION), ("le renversement", RENVERSE)):
+        if re.search(motif, t):
+            faits.add(nom)
+    return faits

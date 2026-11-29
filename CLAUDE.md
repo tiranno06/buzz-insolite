@@ -1097,3 +1097,16 @@ cachée sans heure dite, étiquettes écartées et jamais coupées au bord, voit
 **Rejeu** `tests/test_coherence.py` (vraies données de la r10 dans `tests/donnees/rejeu_gizeh`) : les 21 défauts doivent
 être trouvés sur l'ancien storyboard et `examiner` doit rendre zéro écart après correction. **Toute modification doit garder
 ce rejeu au vert.**
+- **Causes de la régression corrigées (29/11, l'auteur : « corrige aussi les causes »)**. Causes : 1) aucune référence
+  commune entre les étapes qui modifient la scène ; 2) aucune correction vérifiée après coup ; 3) chaque correctif essayé sur
+  la DERNIÈRE vidéo seulement ; 4) une version pouvait être moins fidèle que la précédente sans alerte ; 5) refaire le texte
+  pouvait perdre des faits. Remèdes (`coherence.py`, bas du fichier) : **fiche des faits** `contrat` (tirée du texte seul :
+  choc, qui percute, explosion, renversement, feu, véhicule cité en feu, secours cités, chiffres, une seule question, épave
+  qui ne repart pas) et `verifier` ; **garde** `garde(script, nom, fonction)` autour de CHAQUE correction (règles physiques,
+  réalisateur critique, corrections de la 3D avant le rendu et sur la vidéo finie) : fait perdu → réparation, sinon
+  correction ANNULÉE en entier (`_conflits`, au journal « 🛡️ ») ; **note d'histoire** (faits montrés / faits) dans la fiche
+  de la vidéo (`histoire`), comparée à la version précédente (`_histoire_avant`, rangée par `refaire.preparer`) : moins
+  fidèle = grave ; **faits perdus** par un texte refait (`faits_du_texte`) : réécrit une fois en les gardant, sinon grave.
+  Tests : `TestToutesLesFamilles` (explosion, accident, inondation, manifestation + Gizeh, sans IA), `TestGardeDesCorrections`
+  (300 corrections au hasard ne font perdre aucun fait), `TestVersionsEtTexte` (dont : tout nouveau correcteur de la scène
+  dans principal.py doit passer par la garde). **Toute nouvelle étape qui modifie la scène passe par `coherence.garde`.**

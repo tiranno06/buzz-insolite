@@ -81,3 +81,156 @@ class TestRejeuGizeh(unittest.TestCase):
         self.assertIn(q["texte"].rstrip(" ?!.").lower()[:20], questions[0].lower())                    # la même, à l'écran
         self.assertFalse(re.search(r"s'aligne à", " ".join(p["ecrit"] for p in s["phrases"])))         # « s'élève à »
         self.assertTrue(any(sc.get("fumee_dense") for sc in s3))                                        # fumée noire
+
+
+# ================================================================== CAUSES DE LA RÉGRESSION (29/11) : protections durables
+SCENARIOS = {          # une correction doit tenir sur TOUTES les familles d'événements, pas seulement sur la dernière vidéo
+    "explosion": ("Middletown, Iowa", [
+        "Une explosion géante secoue un dépôt de munitions dans l'Iowa.", "Le dépôt se trouve à Middletown, dans l'Iowa.",
+        "Vers 21 heures, une première explosion retentit dans un entrepôt.", "Une boule de feu s'élève et l'incendie gagne les bâtiments voisins.",
+        "Les pompiers arrivent et arrosent les hangars pendant des heures.", "Les habitants sont évacués dans un rayon de deux kilomètres.",
+        "On compte 3 blessés légers parmi les employés.", "Les enquêteurs cherchent maintenant la cause de l'explosion.",
+        "Tu habiterais près d'un tel dépôt ?"]),
+    "accident": ("Lyon, France", [
+        "Un camion se renverse sur l'autoroute près de Lyon.", "L'accident se produit sur l'A7, au sud de Lyon.",
+        "Une voiture percute le camion qui changeait de voie.", "Le camion se renverse sur le flanc au milieu des voies.",
+        "Le camion prend feu quelques minutes plus tard.", "Les pompiers éteignent le feu en une heure.",
+        "On compte 2 blessés graves, transportés par ambulance.", "La police ferme l'autoroute pendant cinq heures.",
+        "Tu étais sur la route ce jour-là ?"]),
+    "inondation": ("Valence, Espagne", [
+        "Des pluies torrentielles noient la région de Valence.", "La ville de Valence est sous l'eau depuis la nuit.",
+        "L'eau monte de deux mètres en quelques heures dans les rues.", "Des voitures sont emportées par le courant.",
+        "Les secours évacuent les habitants en bateau.", "On compte 12 morts et des dizaines de disparus.",
+        "Les pompiers fouillent encore les maisons.", "La région attend de nouvelles pluies ce week-end.", "Tu as déjà vu une crue pareille ?"]),
+    "manifestation": ("Paris, France", [
+        "Des milliers de manifestants envahissent la place de la République.", "Le rassemblement a lieu à Paris en fin d'après-midi.",
+        "La foule marche vers le ministère en chantant.", "La police bloque l'avenue avec des camions.", "Des heurts éclatent devant les grilles.",
+        "On compte 15 interpellations selon la préfecture.", "Le cortège se disperse vers 20 heures.",
+        "Le syndicat promet une nouvelle journée la semaine prochaine.", "Tu serais allé manifester ?"]),
+}
+
+
+def _lieu(nom, secours=None):
+    return {"lat": 45.0, "lon": 4.8, "nom": nom.split(",")[0], "genre": "ville"}
+
+
+def _scenario(nom):
+    """Chaîne complète du robot SANS IA (recette d'après le texte seul) : modèle fixe → cohérence → règles sous garde → storyboard."""
+    from robot import carte, coherence, gabarits, ia, montage, physique, realisateur
+    lieu, ph = SCENARIOS[nom]
+    s = {"titre": nom, "lieu": lieu, "phrases": [dict(ecrit=p, voix=p, uid=i, duree=3.6, _pause=0.18) for i, p in enumerate(ph)]}
+    rien = lambda *a, **k: None
+    with mock.patch.object(ia, "demander_json", side_effect=ia.AucuneIA("hors ligne")), mock.patch.object(carte, "trouver_lieu", _lieu):
+        s["animation"] = gabarits.realiser(s, [], rien)
+        coherence.corriger(s, rien)
+        coherence.garde(s, "règles physiques", lambda: physique.appliquer_storyboard(s["animation"], s, rien), rien)
+        debuts, total = montage.debuts_et_total(s["phrases"])
+        sb = realisateur.pour_rendu(copy.deepcopy(s["animation"]), s, debuts, [], total, "")
+    return s, sb
+
+
+class TestToutesLesFamilles(unittest.TestCase):
+    """Cause n° 3 : chaque correctif était essayé sur la dernière vidéo seulement. Ici, 5 familles à chaque changement."""
+
+    def test_chaque_famille_raconte_son_texte(self):
+        from robot import coherence
+        for nom in SCENARIOS:
+            with self.subTest(nom):
+                s, sb = _scenario(nom)
+                self.assertEqual(coherence.verifier(s), [], nom)
+                self.assertEqual(coherence.examiner(sb, s), [], nom)
+                h = coherence.note(s)
+                self.assertEqual(h["montres"], h["faits"], nom)
+
+    def test_la_fiche_lit_bien_le_texte(self):
+        from robot import coherence
+        cles = lambda nom: {f["cle"] for f in coherence.contrat(_scenario(nom)[0])}
+        self.assertTrue({"explosion", "feu", "chiffre:3"} <= cles("explosion"))
+        self.assertTrue({"choc", "percute:voiture", "renverse", "feu", "chiffre:2"} <= cles("accident"))
+        self.assertNotIn("choc", cles("manifestation"))          # « des heurts » ≠ un choc de véhicules
+        self.assertIn("chiffre:12", cles("inondation"))
+
+
+class TestGardeDesCorrections(unittest.TestCase):
+    """Causes n° 1 et 2 : une correction qui fait perdre un fait du texte est ANNULÉE (la scène revient à son état d'avant)."""
+
+    def test_correction_qui_retire_le_choc_est_annulee(self):
+        from robot import coherence
+        s, _ = _scenario("accident")
+        avant = copy.deepcopy(s["animation"])
+        def casse():
+            for sc in s["animation"]["scenes"]:
+                sc["actions"] = [a for a in sc.get("actions") or [] if a.get("faire") not in ("heurter", "bruler")]
+            return 1
+        notes = []
+        self.assertEqual(coherence.garde(s, "essai", casse, notes.append), 0)
+        self.assertEqual(s["animation"], avant)
+        self.assertTrue(any("annulé" in n for n in notes))
+        self.assertTrue(s["_conflits"])
+
+    def test_correction_utile_est_gardee(self):
+        from robot import coherence
+        s, _ = _scenario("accident")
+        def utile():
+            s["animation"]["scenes"][0]["essai_utile"] = True
+            return 1
+        self.assertEqual(coherence.garde(s, "essai", utile, lambda *a: None), 1)
+        self.assertTrue(s["animation"]["scenes"][0].get("essai_utile"))
+
+    def test_trois_cents_corrections_au_hasard(self):
+        """Aucune suite de corrections, même absurde, ne peut faire perdre un fait : la garde les arrête toutes."""
+        import random
+        from robot import coherence
+        hasard = random.Random(29)
+        for nom in ("accident", "explosion"):
+            s, _ = _scenario(nom)
+            depart = set(coherence.verifier(s))
+            for _ in range(150):
+                def abime():
+                    scs = [sc for sc in s["animation"]["scenes"] if sc.get("type") == "3d"] or s["animation"]["scenes"]
+                    sc = hasard.choice(scs)
+                    acts, objs = sc.get("actions") or [], sc.get("objets") or []
+                    geste = hasard.randrange(5)
+                    if geste == 0 and acts:
+                        acts.pop(hasard.randrange(len(acts)))
+                    elif geste == 1 and objs:
+                        o = hasard.choice(objs); o["type"] = hasard.choice(["bus", "moto", "camion", "personne"])
+                    elif geste == 2:
+                        for x in s["animation"]["scenes"]:
+                            x["etiquettes"] = []
+                    elif geste == 3 and acts:
+                        hasard.choice(acts)["phrase"] = hasard.randrange(1, 8)
+                    elif geste == 4 and objs:
+                        sc["objets"] = [o for o in objs if o is not hasard.choice(objs)]
+                    return 1
+                coherence.garde(s, "hasard", abime, lambda *a: None)
+                self.assertLessEqual(set(coherence.verifier(s)), depart, nom)
+
+
+class TestVersionsEtTexte(unittest.TestCase):
+    """Causes n° 4 et 5 : une version moins fidèle que la précédente, ou un texte refait qui perd un fait, est signalé."""
+
+    def test_faits_perdus_par_un_texte_refait(self):
+        from robot import coherence
+        vieux = {"phrases": [{"ecrit": "Une voiture percute un camion."}, {"ecrit": "Le camion prend feu."},
+                             {"ecrit": "On compte 31 morts."}, {"ecrit": "Et toi ?"}]}
+        neuf = {"phrases": [{"ecrit": "Un accident a lieu."}, {"ecrit": "Le camion prend feu."}, {"ecrit": "Et toi ?"}]}
+        self.assertEqual(coherence.faits_du_texte(vieux) - coherence.faits_du_texte(neuf), {"le choc", "« 31 morts »"})
+
+    def test_note_baisse_quand_un_fait_disparait(self):
+        from robot import coherence
+        s, _ = _scenario("accident")
+        h1 = coherence.note(s)
+        for sc in s["animation"]["scenes"]:
+            sc["actions"] = [a for a in sc.get("actions") or [] if a.get("faire") != "heurter"]
+        h2 = coherence.note(s)
+        self.assertLess(h2["montres"] / h2["faits"], h1["montres"] / h1["faits"])
+
+    def test_le_robot_branche_bien_les_gardes(self):
+        """Chaque étape qui modifie la scène passe par la garde (un nouveau correcteur oublié = ce test échoue)."""
+        with open(os.path.join(ICI, "..", "robot", "principal.py"), encoding="utf-8") as f:
+            src = f.read()
+        for appel in ("physique.appliquer_storyboard", "equipe.critique_storyboard", "controle.corriger_anime"):
+            for m in re.finditer(re.escape(appel) + r"\(", src):
+                ligne = src[src.rfind("\n", 0, m.start()) + 1: m.start()]
+                self.assertIn("garde", ligne + src[max(0, m.start() - 160): m.start()], f"{appel} sans garde")
