@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-29T14:46:23+01:00",
+ "maj": "2026-11-29T16:45:48+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:06+01:00"
+   "le": "2026-11-29T16:43:38+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:10+01:00"
+   "le": "2026-11-29T16:43:42+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:14+01:00"
+   "le": "2026-11-29T16:43:46+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:17+01:00"
+   "le": "2026-11-29T16:43:49+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:21+01:00"
+   "le": "2026-11-29T16:43:54+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T14:44:24+01:00"
+   "le": "2026-11-29T16:43:57+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:27+01:00"
+   "le": "2026-11-29T16:44:00+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:32+01:00"
+   "le": "2026-11-29T16:44:04+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:37+01:00"
+   "le": "2026-11-29T16:44:07+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:41+01:00"
+   "le": "2026-11-29T16:44:11+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:45+01:00"
+   "le": "2026-11-29T16:44:15+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:49+01:00"
+   "le": "2026-11-29T16:44:18+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:44:53+01:00"
+   "le": "2026-11-29T16:44:22+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T14:44:56+01:00"
+   "le": "2026-11-29T16:44:25+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:01+01:00"
+   "le": "2026-11-29T16:44:28+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:04+01:00"
+   "le": "2026-11-29T16:44:32+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:08+01:00"
+   "le": "2026-11-29T16:44:36+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:13+01:00"
+   "le": "2026-11-29T16:44:40+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:17+01:00"
+   "le": "2026-11-29T16:44:44+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:20+01:00"
+   "le": "2026-11-29T16:44:48+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:24+01:00"
+   "le": "2026-11-29T16:44:51+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:28+01:00"
+   "le": "2026-11-29T16:44:55+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:31+01:00"
+   "le": "2026-11-29T16:44:59+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:35+01:00"
+   "le": "2026-11-29T16:45:02+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:40+01:00"
+   "le": "2026-11-29T16:45:06+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:44+01:00"
+   "le": "2026-11-29T16:45:09+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:48+01:00"
+   "le": "2026-11-29T16:45:13+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:45:52+01:00"
+   "le": "2026-11-29T16:45:16+01:00"
   }
  },
  "lues": 809,
@@ -2264,56 +2264,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Jermaine Haley, star WWE, décède à 38 ans",
-   "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans suite à des complications médicales. Sa mort a été annoncée par la WWE après une blessure survenue lors d'un événement en Arabie Saoudite.",
-   "mots_cles": [
-    "Jermaine Haley",
-    "WWE",
-    "décès"
-   ],
-   "mots_cles_en": [
-    "Jermaine Haley",
-    "WWE",
-    "death"
-   ],
-   "hashtags": [
-    "jermainehaley",
-    "wwe",
-    "deces"
-   ],
-   "insolite": 6,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713278812795997471",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
-     "vues": 3800000,
-     "jaime": 221100,
-     "commentaires": 1534,
-     "partages": 8087,
-     "date": 1795887687,
-     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a17f1e9c82",
-   "score": 375,
-   "derniere_vue": 1795959975.3057375,
-   "vues": 3800000,
-   "jaime": 221100,
-   "commentaires": 1534,
-   "hashtags_viraux": [],
-   "medias": 13,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
    "titre": "Brigade suspendue Chile : vents violents",
@@ -4600,60 +4550,62 @@
    "vu_le": "2026-11-26T19:24:57+01:00"
   },
   {
-   "titre": "Des seniors s'éclatent à jouer à GTA",
-   "resume": "Dans une résidence pour personnes âgées, plusieurs résidents ont été filmés en train de jouer intensément à Grand Theft Auto. La vidéo montre que les jeux vidéo attirent aussi les plus âgés.",
+   "titre": "Jermaine Haley, star WWE, décède à 38 ans",
+   "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans des suites de complications médicales. Sa mort survient après une blessure subie lors d'un événement WWE en Arabie Saoudite.",
    "mots_cles": [
-    "s",
+    "J",
     "e",
-    "n",
-    "i",
-    "o",
-    "r"
+    "r",
+    "m",
+    "a",
+    "i"
    ],
    "mots_cles_en": [
-    "s",
+    "J",
     "e",
-    "n",
-    "i",
-    "o",
-    "r"
+    "r",
+    "m",
+    "a",
+    "i"
    ],
    "hashtags": [
-    "seniors",
-    "gta",
-    "gaming"
+    "jermainehaley",
+    "wwe",
+    "bronsonreed",
+    "décès",
+    "sport"
    ],
-   "insolite": 7,
-   "categorie": "people",
+   "insolite": 4,
+   "categorie": "sport",
    "ville_france": "",
    "videos": [
     {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 2800000,
-     "jaime": 307700,
-     "commentaires": 1984,
-     "partages": 130700,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
+     "id": "7713278812795997471",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
+     "vues": 3900000,
+     "jaime": 230400,
+     "commentaires": 1585,
+     "partages": 8470,
+     "date": 1795887687,
+     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "bceac44626",
-   "score": 85,
-   "derniere_vue": 1795880120.572692,
-   "vues": 2800000,
-   "jaime": 307700,
-   "commentaires": 1984,
+   "id": "a17f1e9c82",
+   "score": 84,
+   "derniere_vue": 1795967139.731179,
+   "vues": 3900000,
+   "jaime": 230400,
+   "commentaires": 1585,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-28T16:35:34+01:00"
+   "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
    "titre": "Tanker pétrolier renversé à Gizeh",
@@ -4706,6 +4658,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
+  },
+  {
+   "titre": "Des seniors s'éclatent à jouer à GTA",
+   "resume": "Une équipe a infiltré une résidence senior pour filmer des résidents jouant intensément à Grand Theft Auto. La vidéo montre des personnes âgées maîtrisant le jeu avec enthousiasme, brisant les stéréotypes liés à l'âge et aux jeux vidéo.",
+   "mots_cles": [
+    "s",
+    "e",
+    "n",
+    "i",
+    "o",
+    "r"
+   ],
+   "mots_cles_en": [
+    "s",
+    "e",
+    "n",
+    "i",
+    "o",
+    "r"
+   ],
+   "hashtags": [
+    "seniors",
+    "gta",
+    "gaming",
+    "résidence",
+    "stéréotypes"
+   ],
+   "insolite": 7,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712936506985319719",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
+     "vues": 4400000,
+     "jaime": 465300,
+     "commentaires": 2782,
+     "partages": 185500,
+     "date": 1795807974,
+     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "bceac44626",
+   "score": 76,
+   "derniere_vue": 1795967139.731179,
+   "vues": 4400000,
+   "jaime": 465300,
+   "commentaires": 2782,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
    "titre": "Résidence senior : les aînés jouent à GTA",
@@ -5373,6 +5383,64 @@
    "vu_le": "2026-11-25T23:02:41+01:00"
   },
   {
+   "titre": "Marine partage technique d'endormissement et nouvel album",
+   "resume": "Marine, créatrice de contenu, dévoile sa méthode pour s'endormir paisiblement dans une vidéo de Konbini. Elle annonce également la sortie de son nouvel album 'Le feu, le brasier, le magma' et une tournée en France.",
+   "mots_cles": [
+    "M",
+    "a",
+    "r",
+    "i",
+    "n",
+    "e"
+   ],
+   "mots_cles_en": [
+    "M",
+    "a",
+    "r",
+    "i",
+    "n",
+    "e"
+   ],
+   "hashtags": [
+    "marine",
+    "sommeil",
+    "album",
+    "konbini",
+    "tournée"
+   ],
+   "insolite": 2,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829085390572822",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
+     "vues": 2100000,
+     "jaime": 180200,
+     "commentaires": 1079,
+     "partages": 13200,
+     "date": 1795856400,
+     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "09f6e28ca1",
+   "score": 37,
+   "derniere_vue": 1795967139.731179,
+   "vues": 2100000,
+   "jaime": 180200,
+   "commentaires": 1079,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T16:45:48+01:00"
+  },
+  {
    "titre": "Saisie de près de 2 000 plantes à Grenade",
    "resume": "Les forces de l’ordre espagnoles ont confisqué 1 954 plantes dans une installation de 180 m² à Grenade, équipée de systèmes de lumière et de climatisation. L’opération vise à démanteler un réseau de culture illégale.",
    "mots_cles": [
@@ -5771,6 +5839,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
+  },
+  {
+   "titre": "GTA 6 honore la fille d'un développeur décédée",
+   "resume": "Le jeu GTA 6 inclut un mémorial dédié à la petite fille d'un des développeurs de Rockstar, décédée pendant la production. Cette initiative émotive rend hommage aux pertes personnelles au sein de l'équipe.",
+   "mots_cles": [
+    "G",
+    "T",
+    "A",
+    " ",
+    "6",
+    ","
+   ],
+   "mots_cles_en": [
+    "G",
+    "T",
+    "A",
+    " ",
+    "6",
+    ","
+   ],
+   "hashtags": [
+    "gta6",
+    "memorial",
+    "rockstar",
+    "hommage",
+    "gaming"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829464136191246",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
+     "vues": 1600000,
+     "jaime": 136300,
+     "commentaires": 410,
+     "partages": 9397,
+     "date": 1795783110,
+     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "13f86707a5",
+   "score": 21,
+   "derniere_vue": 1795967139.731179,
+   "vues": 1600000,
+   "jaime": 136300,
+   "commentaires": 410,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T16:45:48+01:00"
   },
   {
    "titre": "Livreur DHL jette PS5 au Mexique",
