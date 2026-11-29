@@ -48,7 +48,9 @@
   "citations": true,
   "citations_nombre": 12,
   "citations_photos": 6,
-  "style": "anime"
+  "style": "anime",
+  "rendu_machines": 12,
+  "echelle_3d": 0.6667
  },
  "publication": {
   "mode": "cocher",

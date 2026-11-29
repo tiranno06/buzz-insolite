@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28T12:43:32+01:00",
+ "maj": "2026-11-29T12:52:02+01:00",
  "ia": [
   {
    "nom": "mistral",
@@ -38,8 +38,8 @@
   },
   {
    "nom": "openrouter",
-   "ok": true,
-   "detail": "openrouter:particle-ai/particle-1:free"
+   "ok": false,
+   "detail": "openrouter google/gemma-4-26b-a4b-it:free 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests"
   }
  ],
  "sources": [
@@ -116,43 +116,43 @@
  },
  "durees": {
   "regles": 1,
-  "controle_final": 396,
-  "montage": 1303,
-  "texte": 98,
-  "images": 16,
-  "rangement": 6,
-  "articles": 0,
   "ecriture": 15,
-  "voix": 42,
+  "texte": 74,
   "chef": 1,
-  "total": 1877
+  "rangement": 6,
+  "montage": 1136,
+  "controle_final": 151,
+  "images": 140,
+  "voix": 111,
+  "articles": 0,
+  "total": 1561
  },
  "creations_24h": {
-  "reussies": 14,
-  "ratees": 1,
+  "reussies": 4,
+  "ratees": 0,
   "en_cours": 1
  },
  "quotas": {
   "mistral": {
    "appels": 0,
    "refus": 0,
-   "erreurs": 15,
+   "erreurs": 5,
    "restant_minute": "0",
    "sature": false
   },
   "groq": {
-   "appels": 10,
-   "refus": 4,
-   "erreurs": 11,
+   "appels": 2,
+   "refus": 2,
+   "erreurs": 4,
    "restant_demandes": "999",
    "limite_demandes": "1000",
-   "restant_mots": "7679",
-   "sature": false
+   "restant_mots": "7578",
+   "sature": true
   },
   "gemini": {
-   "appels": 15,
-   "refus": 2,
-   "erreurs": 8,
+   "appels": 51,
+   "refus": 1,
+   "erreurs": 19,
    "sature": false
   },
   "github": {
@@ -180,10 +180,10 @@
    "sature": false
   },
   "openrouter": {
-   "appels": 0,
-   "refus": 0,
+   "appels": 12,
+   "refus": 9,
    "erreurs": 0,
-   "sature": false
+   "sature": true
   }
  },
  "reparations": [
@@ -259,65 +259,5 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : mistral, github, cerebras, cloudflare, zai",
- "essai_nuit": {
-  "le": "2026-11-29T10:42:50+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 211 tests in 476.022s  OK",
-    "duree_s": 477.7
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "4.1 s de voix",
-    "duree_s": 28.5
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.3 s de voix",
-    "duree_s": 47.8
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.3
-   },
-   {
-    "nom": "Téléchargement d'une vidéo TikTok d'origine",
-    "ok": true,
-    "detail": "@bfmtv : 70 s",
-    "duree_s": 2.4
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : 0.2240000069141388, photo agrandie",
-    "duree_s": 1.1
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.8
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:openai/gpt-oss-120b",
-    "duree_s": 3.0
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 22.6
-   }
-  ],
-  "ok": true
- }
+ "resume": "⚠️ En panne : mistral, github, cerebras, cloudflare, zai, openrouter"
 }
