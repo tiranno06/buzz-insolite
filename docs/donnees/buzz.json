@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-29T04:16:02+01:00",
+ "maj": "2026-11-29T06:16:15+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:13:59+01:00"
+   "le": "2026-11-29T06:14:22+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:03+01:00"
+   "le": "2026-11-29T06:14:26+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:07+01:00"
+   "le": "2026-11-29T06:14:30+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:11+01:00"
+   "le": "2026-11-29T06:14:33+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:14+01:00"
+   "le": "2026-11-29T06:14:36+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T04:14:17+01:00"
+   "le": "2026-11-29T06:14:39+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:21+01:00"
+   "le": "2026-11-29T06:14:42+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:24+01:00"
+   "le": "2026-11-29T06:14:46+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:28+01:00"
+   "le": "2026-11-29T06:14:49+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:31+01:00"
+   "le": "2026-11-29T06:14:52+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:36+01:00"
+   "le": "2026-11-29T06:14:56+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:40+01:00"
+   "le": "2026-11-29T06:14:59+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:44+01:00"
+   "le": "2026-11-29T06:15:03+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T04:14:47+01:00"
+   "le": "2026-11-29T06:15:06+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:51+01:00"
+   "le": "2026-11-29T06:15:10+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:55+01:00"
+   "le": "2026-11-29T06:15:13+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:14:58+01:00"
+   "le": "2026-11-29T06:15:17+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:03+01:00"
+   "le": "2026-11-29T06:15:21+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:07+01:00"
+   "le": "2026-11-29T06:15:24+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:11+01:00"
+   "le": "2026-11-29T06:15:28+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:14+01:00"
+   "le": "2026-11-29T06:15:31+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:18+01:00"
+   "le": "2026-11-29T06:15:35+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:22+01:00"
+   "le": "2026-11-29T06:15:38+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:25+01:00"
+   "le": "2026-11-29T06:15:41+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:29+01:00"
+   "le": "2026-11-29T06:15:45+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:33+01:00"
+   "le": "2026-11-29T06:15:48+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:37+01:00"
+   "le": "2026-11-29T06:15:51+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T04:15:41+01:00"
+   "le": "2026-11-29T06:15:55+01:00"
   }
  },
  "lues": 809,
@@ -575,8 +575,8 @@
    "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
-   "titre": "Séisme de magnitude 5 perturbe l'aéroport LAX",
-   "resume": "Un séisme de magnitude 5,0 a été ressenti à proximité de Los Angeles, provoquant des secousses ressenties par les contrôleurs aériens de LAX. Les pilotes ont été priés d'effectuer des procédures de contournement et plusieurs atterrissages ont été annulés.",
+   "titre": "Séisme de magnitude 5,0 secoue l'aéroport LAX",
+   "resume": "Un séisme de magnitude 5,0 a secoué la côte de Los Angeles, provoquant des secousses ressenties à l'aéroport international LAX. Les contrôleurs aériens ont interrompu les atterrissages et les fenêtres se sont brisées.",
    "mots_cles": [
     "s",
     "é",
@@ -594,22 +594,22 @@
     "q"
    ],
    "hashtags": [
-    "séisme",
+    "seisme",
     "losangeles",
     "lax"
    ],
-   "insolite": 4,
-   "categorie": "faits_divers",
+   "insolite": 5,
+   "categorie": "nature",
    "ville_france": "",
    "videos": [
     {
      "id": "7713298224114715935",
      "compte": "cbsnews",
      "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 11900000,
-     "jaime": 1300000,
-     "commentaires": 18600,
-     "partages": 142200,
+     "vues": 14000000,
+     "jaime": 1500000,
+     "commentaires": 21100,
+     "partages": 161100,
      "date": 1795892220,
      "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
      "indisponible": false,
@@ -619,10 +619,10 @@
      "id": "7713314391579462925",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 1900000,
-     "jaime": 137600,
-     "commentaires": 1754,
-     "partages": 12500,
+     "vues": 2300000,
+     "jaime": 168600,
+     "commentaires": 2005,
+     "partages": 14100,
      "date": 1795895954,
      "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
      "sous_seuils": true,
@@ -633,29 +633,43 @@
      "id": "7713365098818981134",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 1500000,
-     "jaime": 86400,
-     "commentaires": 889,
-     "partages": 3521,
+     "vues": 2000000,
+     "jaime": 116500,
+     "commentaires": 1186,
+     "partages": 4945,
      "date": 1795907777,
      "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
+    },
+    {
+     "id": "7713284591586381086",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
+     "vues": 1500000,
+     "jaime": 82400,
+     "commentaires": 2740,
+     "partages": 15400,
+     "date": 1795889030,
+     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
-   "id": "218b6359cf",
-   "score": 2132,
-   "derniere_vue": 1795922154.40336,
-   "vues": 15300000,
-   "jaime": 1524000,
-   "commentaires": 21243,
+   "id": "57f8d433f5",
+   "score": 2906,
+   "derniere_vue": 1795929366.209822,
+   "vues": 19800000,
+   "jaime": 1867500,
+   "commentaires": 27031,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-29T02:55:08+01:00"
+   "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
    "titre": "Décret afghan impose surnoms aux femmes",
@@ -4362,6 +4376,62 @@
    "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
+   "titre": "Jermaine Haley, star WWE, décède à 38 ans",
+   "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans suite à des complications médicales. Sa mort intervient après une blessure subie lors d’un événement WWE en Arabie Saoudite.",
+   "mots_cles": [
+    "J",
+    "e",
+    "r",
+    "m",
+    "a",
+    "i"
+   ],
+   "mots_cles_en": [
+    "J",
+    "e",
+    "r",
+    "m",
+    "a",
+    "i"
+   ],
+   "hashtags": [
+    "wwe",
+    "jermainehaley",
+    "mort"
+   ],
+   "insolite": 6,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713278812795997471",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
+     "vues": 2900000,
+     "jaime": 160500,
+     "commentaires": 1222,
+     "partages": 6168,
+     "date": 1795887687,
+     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a17f1e9c82",
+   "score": 104,
+   "derniere_vue": 1795929366.209822,
+   "vues": 2900000,
+   "jaime": 160500,
+   "commentaires": 1222,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T06:16:15+01:00"
+  },
+  {
    "titre": "Cannabis médical menacent patients épileptiques au Royaume-Uni",
    "resume": "Une mère réclame au Premier ministre britannique la continuité de l'accès au cannabis médical pour son fils épileptique. Le médicament risque de devenir indisponible au Royaume-Uni.",
    "mots_cles": [
@@ -5226,7 +5296,7 @@
   },
   {
    "titre": "Résidence senior : les aînés jouent à GTA",
-   "resume": "Des résidents d'une maison de retraite ont été filmés en train de jouer intensément au jeu vidéo GTA, montrant que les seniors peuvent aussi s'adonner aux jeux modernes. La vidéo est devenue virale sur les réseaux sociaux.",
+   "resume": "Des résidents d’une maison de retraite ont été filmés en train de jouer intensément à Grand Theft Auto, montrant que les jeux vidéo attirent aussi les plus âgés. La vidéo a rapidement fait le buzz sur les réseaux.",
    "mots_cles": [
     "s",
     "e",
@@ -5244,9 +5314,9 @@
     "r"
    ],
    "hashtags": [
-    "seniors",
+    "senior",
     "gta",
-    "maisonderetraite"
+    "gaming"
    ],
    "insolite": 7,
    "categorie": "people",
@@ -5257,9 +5327,9 @@
      "compte": "konbini",
      "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
      "vues": 3600000,
-     "jaime": 388800,
-     "commentaires": 2428,
-     "partages": 159000,
+     "jaime": 391700,
+     "commentaires": 2446,
+     "partages": 159900,
      "date": 1795807974,
      "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
      "sous_seuils": true,
@@ -5269,11 +5339,11 @@
    ],
    "sous_seuils": true,
    "id": "6f40f3e14e",
-   "score": 79,
-   "derniere_vue": 1795922154.40336,
+   "score": 76,
+   "derniere_vue": 1795929366.209822,
    "vues": 3600000,
-   "jaime": 388800,
-   "commentaires": 2428,
+   "jaime": 391700,
+   "commentaires": 2446,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
@@ -6188,7 +6258,7 @@
   },
   {
    "titre": "Saisie de près de 2 000 plantes à Grenade",
-   "resume": "Les forces de l'ordre espagnoles ont confisqué 1 954 plantes dans une plantation de 180 m² à Grenade, en Espagne, dans le cadre d'une opération anti-drogue. Le site était équipé de systèmes de climatisation et d'éclairage pour la culture.",
+   "resume": "Les forces de l’ordre espagnoles ont confisqué 1 954 plantes dans une installation de 180 m² à Grenade, équipée de systèmes de lumière et de climatisation. L’opération vise à démanteler un réseau de culture illégale.",
    "mots_cles": [
     "G",
     "r",
@@ -6211,7 +6281,7 @@
     "plantes"
    ],
    "insolite": 5,
-   "categorie": "faits_divers",
+   "categorie": "societe",
    "ville_france": "",
    "videos": [
     {
@@ -6219,9 +6289,9 @@
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7712844214328970518",
      "vues": 2200000,
-     "jaime": 193500,
-     "commentaires": 2047,
-     "partages": 44200,
+     "jaime": 194500,
+     "commentaires": 2060,
+     "partages": 44500,
      "date": 1795786469,
      "texte": "The plantation stretched to approximately 180 square metres, with two rooms equipped with lighting, ventilation, and climate-control systems. A total of 1,954 plants were seized at the site. #Granada #Spain #Police #LawEnforcement #BBCNews",
      "sous_seuils": true,
@@ -6231,11 +6301,11 @@
    ],
    "sous_seuils": true,
    "id": "9b47bdb392",
-   "score": 37,
-   "derniere_vue": 1795922154.40336,
+   "score": 36,
+   "derniere_vue": 1795929366.209822,
    "vues": 2200000,
-   "jaime": 193500,
-   "commentaires": 2047,
+   "jaime": 194500,
+   "commentaires": 2060,
    "hashtags_viraux": [
     "granada",
     "spain",
