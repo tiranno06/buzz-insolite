@@ -136,6 +136,50 @@ def _images_de_video(fichier, dossier, base, nb=IMAGES_PAR_VIDEO):
     return out
 
 
+# (29/11, r12 bloquée plus d'une heure) : un BUDGET pour les témoins visuels. Ils aident la 3D mais ne doivent jamais retenir
+# la vidéo : 90 s au plus par regard, 3 regards ratés de suite = l'IA qui voit est saturée (on arrête), 12 min en tout, et les
+# regards partent par 3 en même temps.
+DELAI_REGARD = 90
+BUDGET_S = 12 * 60
+EN_PARALLELE = 3
+_ETAT = {"fin": None, "rates": 0}
+
+
+class Arret(Exception):
+    """Budget des témoins épuisé ou IA qui voit saturée : on continue avec ce qui a déjà été vu."""
+
+
+def _reste():
+    return (_ETAT["fin"] - __import__("time").time()) if _ETAT["fin"] else 1e9
+
+
+def _voir(consigne, texte, images, journal):
+    if _ETAT["rates"] >= 3 or _reste() <= 5:
+        raise Arret("IA qui voit saturée" if _ETAT["rates"] >= 3 else "budget de temps épuisé")
+    try:
+        d = ia.regarder_json(consigne, texte, images, journal=journal, delai=min(DELAI_REGARD, max(10, _reste())))[0]
+        _ETAT["rates"] = 0
+        return d
+    except Exception:
+        _ETAT["rates"] += 1
+        raise
+
+
+def _en_parallele(taches, journal):
+    """taches = [fonction sans argument] → résultats (None pour une tâche ratée), dans l'ordre."""
+    from concurrent.futures import ThreadPoolExecutor
+    def sure(f):
+        try:
+            return f()
+        except Arret:
+            return None
+        except Exception as e:
+            journal(f"  témoins visuels : un regard raté ({str(e)[:60]})")
+            return None
+    with ThreadPoolExecutor(EN_PARALLELE) as ex:
+        return list(ex.map(sure, taches))
+
+
 CONSIGNE_VERIF = """Tu vérifies qu'une vidéo ou une photo montre BIEN l'événement PRÉCIS décrit (même lieu, même jour, même
 accident / incendie / fait), et pas un autre événement qui lui ressemble, une archive, un autre pays, un autre accident.
 Pour chaque GROUPE (les images d'une même vidéo, ou une photo seule), regarde les images ET le texte de la vidéo / de l'article.
@@ -191,7 +235,7 @@ def verifier_groupes(groupes, evenement, journal=print):
             imgs += ims
             lignes.append(f"Groupe {k + 1} = images {debut} à {len(imgs)} — {lab} — texte : {str(txt or '')[:300]}")
         try:
-            d, _ = ia.regarder_json(CONSIGNE_VERIF, "ÉVÉNEMENT PRÉCIS :\n" + evenement + "\n\n" + "\n".join(lignes), imgs, journal=journal)
+            d = _voir(CONSIGNE_VERIF, "ÉVÉNEMENT PRÉCIS :\n" + evenement + "\n\n" + "\n".join(lignes), imgs, journal)
         except Exception as e:
             journal(f"  vérification des vidéos impossible ({str(e)[:60]})")
             return
@@ -203,13 +247,15 @@ def verifier_groupes(groupes, evenement, journal=print):
             if 0 <= k < len(lot):
                 v = str(r.get("meme_evenement") or "doute").lower()
                 out[lot[k][0]] = (v if v in ("oui", "non", "doute") else "doute", str(r.get("genre") or "autre"), str(r.get("raison") or "")[:120])
+    lots = []
     for i, g in enumerate(groupes):
         ims = g[2][:4]
         if taille + len(ims) > 5 and lot:
-            envoyer(lot); lot, taille = [], 0
+            lots.append(lot); lot, taille = [], 0
         lot.append((i, (g[0], g[1], ims))); taille += len(ims)
     if lot:
-        envoyer(lot)
+        lots.append(lot)
+    _en_parallele([lambda lo=lo: envoyer(lo) for lo in lots], journal)
     return out
 
 
@@ -224,6 +270,8 @@ def _candidats(sujet, articles, dossier, journal):
                   [v for v in tout if v.get("reconstitution")][:RECONSTITUTIONS_MAXI]
         journal(f"  🎬 reconstitutions 3D de l'événement trouvées : {sum(1 for v in tout if v.get('reconstitution'))}")
         for k, v in enumerate(choisis):
+            if _reste() < BUDGET_S * 0.45:                   # plus de la moitié du budget passée à télécharger : on s'arrête
+                journal("  👁️ téléchargements arrêtés (budget de temps)"); break
             f = os.path.join(dossier, f"tiktok-{k}.mp4")
             try:
                 citations.telecharger(v["url"], f, essais=2)
@@ -311,19 +359,12 @@ def regarder(imgs, sujet, journal=print):
     choisies = _repartir(imgs)
     rang = {c: i for i, (_, c) in enumerate(imgs)}
     choisies.sort(key=lambda x: rang[x[1]])
-    obs, ratees = [], 0
-    for k in range(0, len(choisies), 5):
-        paquet = choisies[k:k + 5]
-        try:
-            d, _ = ia.regarder_json(CONSIGNE, f"ÉVÉNEMENT : {sujet.get('titre', '')} — {sujet.get('resume', '')}\n"
-                                    + "\n".join(f"Image {j + 1} : {src}" for j, (src, _) in enumerate(paquet)),
-                                    [c for _, c in paquet], journal=journal)
-        except Exception as e:
-            ratees += 1
-            journal(f"  témoins visuels : paquet {k // 5 + 1} non regardé ({str(e)[:60]})")
-            if ratees >= 3:
-                break
-            continue
+    paquets = [choisies[k:k + 5] for k in range(0, len(choisies), 5)]
+    texte = f"ÉVÉNEMENT : {sujet.get('titre', '')} — {sujet.get('resume', '')}\n"
+    reponses = _en_parallele([lambda p=p: _voir(CONSIGNE, texte + "\n".join(f"Image {j + 1} : {src}" for j, (src, _) in enumerate(p)),
+                                                 [c for _, c in p], journal) for p in paquets], journal)
+    obs = []
+    for paquet, d in zip(paquets, reponses):
         for r in (d.get("images") if isinstance(d, dict) else None) or []:
             try:
                 i = int(r.get("n")) - 1
@@ -331,6 +372,9 @@ def regarder(imgs, sujet, journal=print):
                 continue
             if 0 <= i < len(paquet) and r.get("evenement") is not False:
                 obs.append(dict(r, source=paquet[i][0]))
+    vus = sum(1 for d in reponses if d)
+    if vus < len(paquets):
+        journal(f"  👁️ {len(paquets) - vus} paquet(s) sur {len(paquets)} non regardé(s) (IA saturée ou budget de temps)")
     journal(f"  👁️ {len(choisies)} images regardées, {len(obs)} montrent l'événement")
     return obs
 
@@ -464,19 +508,19 @@ def ecarter_intrus(obs, journal=print):
 
 def inspirer(recons, sujet, journal=print):
     """Analyse PLAN PAR PLAN des reconstitutions 3D d'autres rédactions (24 images chacune, dans l'ordre)."""
-    plans = []
+    taches, cles = [], []
     for src, vues in recons:
         for k in range(0, len(vues), 5):
             paquet = vues[k:k + 5]
-            try:
-                d, _ = ia.regarder_json(CONSIGNE_INSPIRATION, f"ÉVÉNEMENT : {sujet.get('titre', '')} — images {k + 1} à {k + len(paquet)} "
-                                        f"sur {len(vues)} de la reconstitution de {src}", paquet, journal=journal)
-            except Exception as e:
-                journal(f"  reconstitution de {src} non analysée ({str(e)[:60]})")
-                break
-            for r in (d.get("images") if isinstance(d, dict) else None) or []:
-                if isinstance(r, dict) and r.get("montre"):
-                    plans.append(dict(r, source=src))
+            cles.append(src)
+            taches.append(lambda src=src, k=k, paquet=paquet, n=len(vues): _voir(
+                CONSIGNE_INSPIRATION, f"ÉVÉNEMENT : {sujet.get('titre', '')} — images {k + 1} à {k + len(paquet)} sur {n} de la "
+                f"reconstitution de {src}", paquet, journal))
+    plans = []
+    for src, d in zip(cles, _en_parallele(taches, journal)):
+        for r in (d.get("images") if isinstance(d, dict) else None) or []:
+            if isinstance(r, dict) and r.get("montre"):
+                plans.append(dict(r, source=src))
     if not plans:
         return {}
     fusion = []                                             # plans qui se suivent avec la même vue et le même contenu = un plan
@@ -507,6 +551,17 @@ def resume_inspiration(ins):
 def observer(sujet, articles, dossier, journal=print, script=None):
     """Rassemble (événement PRÉCIS vérifié), regarde, écarte les intrus, fusionne ; analyse les reconstitutions 3D d'autres
     rédactions. Renvoie la fiche visuelle ({} si rien d'exploitable), avec `inspiration` si une reconstitution a été vue."""
+    import time
+    debut = time.time()
+    _ETAT.update(fin=debut + BUDGET_S, rates=0)
+    try:
+        return _observer(sujet, articles, dossier, journal, script)
+    finally:
+        journal(f"  👁️ témoins visuels faits en {(time.time() - debut) / 60:.1f} min")
+        _ETAT.update(fin=None, rates=0)
+
+
+def _observer(sujet, articles, dossier, journal, script):
     imgs, recons = rassembler(sujet, articles, os.path.join(dossier, "temoins"), journal, script=script)
     v = {}
     if imgs:

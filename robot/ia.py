@@ -188,7 +188,7 @@ def lire_json(texte):
     raise ValueError("pas de JSON dans la réponse")
 
 
-def _appel(fourn, modele, messages, temperature, max_tokens):
+def _appel(fourn, modele, messages, temperature, max_tokens, timeout=180):
     F = FOURNISSEURS[fourn]
     corps = {"model": modele, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
     if fourn in ("mistral", "groq", "gemini"):
@@ -198,7 +198,7 @@ def _appel(fourn, modele, messages, temperature, max_tokens):
                                           "User-Agent": ROBOT_UA, "X-Title": "buzz-insolite-robot"})
     st = QUOTAS.setdefault(fourn, {"appels": 0, "refus": 0, "erreurs": 0})
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             _noter_restant(st, r.headers)
             d = json.loads(r.read())
         st["appels"] += 1
@@ -274,22 +274,30 @@ def _image_b64(chemin):
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
-def regarder_json(consigne, texte, images, journal=print, exclure=()):
-    """Montre des images (5 au plus, fichiers .jpg) à une IA gratuite qui voit, et renvoie (objet JSON, « fournisseur:modèle »)."""
+def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None):
+    """Montre des images (5 au plus, fichiers .jpg) à une IA gratuite qui voit, et renvoie (objet JSON, « fournisseur:modèle »).
+    `delai` (secondes) : au-delà, on n'essaie plus d'autre modèle (29/11, r12 : un regard qui échoue essayait TOUS les modèles
+    de tous les fournisseurs avec des pauses de 15 s → la vidéo est restée bloquée plus d'une heure)."""
+    fin = time.time() + delai if delai else None
     contenu = [{"type": "text", "text": texte}] + [{"type": "image_url", "image_url": {"url": _image_b64(c)}} for c in images[:5]]
     messages = [{"role": "system", "content": consigne}, {"role": "user", "content": contenu}]
     derniere = "aucune IA qui voit les images (GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY)"
     for fourn in [f for f in VISION_ORDRE if a_cle(f) and f not in exclure and f not in _SAUTES]:
         for modele in [m for m in modeles(fourn, vision=True) if (fourn, m) not in _MORTS]:
             for essai in range(2):
+                reste = (fin - time.time()) if fin else 180
+                if reste <= 3:
+                    journal(f"    ⚠️ IA qui voit : délai de {delai:.0f} s dépassé ({derniere[:120]})")
+                    raise AucuneIA(f"délai dépassé : {derniere}")
                 try:
-                    rep = _appel(fourn, modele, messages, 0.1, 2500)
+                    rep = _appel(fourn, modele, messages, 0.1, 2500, timeout=min(180, max(10, reste)))
                     UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
                     return _objet(lire_json(rep)), f"{fourn}:{modele}"
                 except urllib.error.HTTPError as e:
                     corps = e.read()[:300].decode("utf-8", "ignore"); derniere = f"{fourn} {modele} {e.code} : {corps[:160]}"
                     _mort(fourn, modele, e.code, corps)
-                    if e.code in (429, 500, 502, 503, 504) and essai == 0 and "per day" not in corps.lower():
+                    if e.code in (429, 500, 502, 503, 504) and essai == 0 and "per day" not in corps.lower() \
+                            and (not fin or fin - time.time() > 30):
                         time.sleep(15); continue
                     break
                 except (ValueError, urllib.error.URLError, TimeoutError, OSError) as e:

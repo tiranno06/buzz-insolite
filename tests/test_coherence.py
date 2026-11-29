@@ -494,3 +494,43 @@ class TestCorrectionsR11(unittest.TestCase):
     def test_orthographe_bonne_suggestion(self):
         from robot.langue import meilleure_suggestion
         self.assertEqual(meilleure_suggestion("arreste", ["arrêté", "arrête", "arrêtes"]), "arrête")
+
+
+class TestTemoinsNeBloquentJamais(unittest.TestCase):
+    """r12 (29/11) : plus d'une heure bloquée sur les témoins visuels. Ils ne doivent JAMAIS retenir la vidéo."""
+
+    def test_ia_saturee_on_arrete_vite(self):
+        from robot import ia, temoins
+        appels = []
+        def rate(*a, **k):
+            appels.append(1); raise ia.AucuneIA("saturée")
+        imgs = [(f"vidéo {k % 4}", f"{k}.jpg") for k in range(120)]
+        with mock.patch.object(ia, "regarder_json", side_effect=rate):
+            temoins._ETAT.update(fin=None, rates=0)
+            obs = temoins.regarder(imgs, {"titre": "x"}, lambda *a: None)
+        self.assertEqual(obs, [])
+        self.assertLessEqual(len(appels), 3 + temoins.EN_PARALLELE)      # 24 paquets, mais l'arrêt vient après 3 échecs
+        temoins._ETAT.update(fin=None, rates=0)
+
+    def test_budget_de_temps(self):
+        import time
+        from robot import ia, temoins
+        temoins._ETAT.update(fin=time.time() - 1, rates=0)               # budget déjà épuisé
+        with mock.patch.object(ia, "regarder_json", side_effect=AssertionError("ne doit pas être appelé")):
+            self.assertEqual(temoins.regarder([("v", "a.jpg")], {"titre": "x"}, lambda *a: None), [])
+        temoins._ETAT.update(fin=None, rates=0)
+
+    def test_un_regard_ne_depasse_pas_son_delai(self):
+        import time
+        import urllib.error
+        from robot import ia
+        def lent(*a, **k):
+            time.sleep(0.3)
+            raise urllib.error.HTTPError("u", 429, "trop", {}, None)
+        with mock.patch.object(ia, "_appel", side_effect=lent), mock.patch.object(ia, "a_cle", return_value=True), \
+                mock.patch.object(ia, "modeles", return_value=[f"m{k}" for k in range(20)]), \
+                mock.patch.object(ia, "_image_b64", return_value="data:"), mock.patch("time.sleep"):
+            t = time.time()
+            with self.assertRaises(ia.AucuneIA):
+                ia.regarder_json("c", "t", ["a.jpg"], journal=lambda *a: None, delai=4)
+            self.assertLess(time.time() - t, 6)

@@ -1163,3 +1163,9 @@ flanc / le toit) et un événement VU sur les vraies vidéos n'est jamais « inv
 bulldozer qui retire l'épave → `suivis` : celui qui AGIT à la phrase d'abord ; 7) 0 reconstitution analysée alors que 4 vidéos du
 Caire existaient (coupées par la limite) → places RÉSERVÉES (`temoins.RECONSTITUTIONS_MAXI` 4, `citations` : 10 candidates à part).
 Tests : `TestCorrectionsR11`.
+- **r12 bloquée plus d'une heure (29/11)** sur les témoins visuels : un regard raté de l'IA qui voit essayait TOUS les modèles
+  de tous les fournisseurs (pauses de 15 s, 180 s d'attente chacun), une soixantaine de regards à la suite. Corrigé :
+  `ia.regarder_json(delai=)` (plus d'autre modèle après le délai), `temoins` : 90 s par regard (`DELAI_REGARD`), 3 regards
+  ratés de suite = IA saturée → arrêt (`Arret`), budget de 12 min en tout (`BUDGET_S`, téléchargements arrêtés à mi-budget),
+  regards par 3 en même temps (`_en_parallele`), durée au journal (« 👁️ témoins visuels faits en … min »). Les témoins aident
+  la 3D mais ne retiennent JAMAIS la vidéo. Tests : `TestTemoinsNeBloquentJamais`.
