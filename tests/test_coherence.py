@@ -279,3 +279,60 @@ class TestRienDInventeToutSource(unittest.TestCase):
         from robot import coherence
         s, _ = _scenario("accident")
         self.assertEqual(coherence.non_sources(s, []), [])
+
+
+class TestTemoinsVisuels(unittest.TestCase):
+    """(29/11) Les vidéos et photos de l'événement (TikTok des médias, vidéos et photos des articles) guident la 3D."""
+
+    OBS = [dict(source="vidéo @bbcnews", moment="nuit", lieu="autoroute", voies=8, terre_plein=True, fumee="noire_epaisse",
+                feu="grand", vehicules=[{"type": "citerne", "couleur": "blanc", "etat": "renverse"}, {"type": "citerne", "couleur": "blanc", "etat": "en_feu"}]),
+           dict(source="vidéo @aljazeeraenglish", moment="nuit", lieu="autoroute", voies=8, fumee="noire_epaisse", feu="grand",
+                vehicules=[{"type": "citerne", "couleur": "blanc", "etat": "renverse"}, {"type": "bus", "couleur": "jaune", "etat": "en_feu"}]),
+           dict(source="photo (Reuters)", moment="nuit", lieu="ville", voies=6, fumee="noire_epaisse",
+                vehicules=[{"type": "citerne", "couleur": "blanc", "etat": "calcine"}])]
+
+    def test_fusion_ne_garde_que_le_sur(self):
+        from robot import temoins
+        v = temoins.fusionner(self.OBS)
+        self.assertEqual(v["moment"], "nuit")
+        self.assertEqual(v["voies"], 8)
+        self.assertEqual(v["lieu"], "autoroute")
+        self.assertEqual(v["vehicules"]["citerne"]["couleur"], "blanc")
+        self.assertIn("renverse", v["vehicules"]["citerne"]["etats"])
+        self.assertNotIn("bus", v["vehicules"])                      # vu sur une seule image : écarté
+        self.assertIsNone(temoins.fusionner(self.OBS[:1])["moment"])   # une seule image : rien de sûr
+
+    def test_la_scene_prend_les_details_vus_jamais_un_evenement(self):
+        from robot import coherence, temoins
+        s, _ = _scenario("accident")
+        s["_visuel"] = temoins.fusionner(self.OBS + [dict(self.OBS[0], vehicules=[{"type": "camion", "couleur": "rouge", "etat": "renverse"},
+                                                                                 {"type": "voiture", "couleur": "bleu", "etat": "intact"}]),
+                                                    dict(self.OBS[1], vehicules=[{"type": "camion", "couleur": "rouge"}, {"type": "voiture", "couleur": "bleu"}])])
+        actions_avant = [copy.deepcopy(sc.get("actions")) for sc in s["animation"]["scenes"]]
+        temoins.appliquer(s, lambda *a: None)
+        s3 = [sc for sc in s["animation"]["scenes"] if sc["type"] == "3d"]
+        self.assertTrue(all(sc["moment"] == "nuit" and sc.get("fumee_dense") for sc in s3))
+        self.assertTrue(any(o.get("couleur") == temoins.COULEURS["rouge"] for sc in s3 for o in sc["objets"] if o["type"] == "camion"))
+        self.assertEqual([sc.get("actions") for sc in s["animation"]["scenes"]], actions_avant)   # aucun événement ajouté
+        self.assertEqual(coherence.verifier(s), [])
+
+    def test_un_fait_vu_compte_comme_source(self):
+        from robot import coherence, temoins
+        s, _ = _scenario("accident")
+        articles = [{"titre": "Accident", "texte": "Un camion et une voiture sur l'A7, 2 blessés graves. " * 10}]
+        self.assertTrue(any("feu" in q for _, q in coherence.non_sources(s, articles)))
+        s["_visuel"] = temoins.fusionner(self.OBS)
+        self.assertFalse(any("feu" in q for _, q in coherence.non_sources(s, articles)))
+
+    def test_videos_d_un_article(self):
+        from robot import temoins
+        page = ('<meta property="og:video" content="https://cdn.exemple.fr/v/accident.mp4?x=1">'
+                '<video src="/media/clip.webm"></video><img src="logo.png">')
+        self.assertEqual(temoins.videos_de_page(page, "https://exemple.fr/article"),
+                         ["https://cdn.exemple.fr/v/accident.mp4?x=1", "https://exemple.fr/media/clip.webm"])
+
+    def test_pseudo_article_pour_les_ia(self):
+        from robot import temoins
+        a = temoins.texte_pour_ia(temoins.fusionner(self.OBS))
+        self.assertIn("nuit", a["texte"]); self.assertIn("8 voies", a["texte"]); self.assertIn("citerne blanc", a["texte"])
+        self.assertIsNone(temoins.texte_pour_ia({}))

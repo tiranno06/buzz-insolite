@@ -169,6 +169,11 @@ def avec_ia(fonction, journal, attente_max_min=90):
             time.sleep(300)
 
 
+def temoins_resume(v):
+    from . import temoins
+    return temoins.resume(v)
+
+
 def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=False, etat=None, attendre=None):
     """Une vidéo complète, découpée en ÉTAPES qui se reprennent (demande de l'auteur du 24/11 : une étape qui plante recommence
     à cette étape, jamais toute la vidéo). Chaque étape réussie est gardée dans `etat` ; une étape qui plante est refaite seule
@@ -390,12 +395,23 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             if simulation():
                 script["animation"] = realisateur.valider({}, script, [], journal)
             else:                                             # modèle FIXE par type d'actualité (27/11), sinon l'IA réalisatrice
-                from . import gabarits
-                anim = gabarits.realiser(script, E["articles"], journal) \
+                from . import gabarits, temoins
+                # (29/11) TÉMOINS VISUELS : les vidéos (TikTok des médias, vidéos des articles) et photos de presse de
+                # l'événement sont REGARDÉES par une IA (jamais montrées) ; ce qu'elles montrent guide la reconstitution
+                if "_visuel" not in script:
+                    try:
+                        script["_visuel"] = temoins.observer(sujet, E["articles"], dossier, journal)
+                    except Exception as e:
+                        journal(f"  témoins visuels impossibles ({str(e)[:80]}) : reconstitution d'après les articles seuls")
+                        script["_visuel"] = {}
+                vu = temoins.texte_pour_ia(script["_visuel"])
+                arts = list(E["articles"]) + ([vu] if vu else [])
+                anim = gabarits.realiser(script, arts, journal) \
                     if R["video"].get("realisation", "gabarit") == "gabarit" else None
-                script["animation"] = anim or realisateur.realiser(script, E["articles"], journal)
+                script["animation"] = anim or realisateur.realiser(script, arts, journal)
                 from . import coherence, equipe, physique     # (29/11) l'histoire d'abord : la scène doit raconter le texte
                 coherence.corriger(script, journal)           # (qui percute, qui brûle, renforts, caméra, chiffres), puis le
+                temoins.appliquer(script, journal)            # détails VUS (moment, voies, couleurs, fumée), puis le
                 # code de la reconstitution et le réalisateur critique, chacun sous GARDE (29/11, cause de la régression r3 →
                 # r10) : une correction qui fait perdre un fait du texte est annulée en entier
                 coherence.garde(script, "règles physiques", lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
@@ -634,7 +650,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 extraits_perdus=E.get("extraits_perdus", 0), regles_non_respectees=E.get("regles", []),
                 ecrans_illustres=controle.part_illustree(script)[0], ecrans_total=controle.part_illustree(script)[1], format=format_, voix=script.get("voix_utilisee", ""), lieu=script.get("lieu", ""),
                 humeur=script.get("humeur", ""), categorie=sujet.get("categorie") or script.get("categorie") or "actualite", texte=[p["ecrit"] for p in script["phrases"]],
-                famille=script.get("famille", ""), histoire=E.get("histoire"), conflits=script.get("_conflits", []), gabarit=(script.get("animation") or {}).get("gabarit", ""),
+                famille=script.get("famille", ""), histoire=E.get("histoire"), temoins=dict(images=(script.get("_visuel") or {}).get("images", 0),
+                                                    vu=temoins_resume(script.get("_visuel"))), conflits=script.get("_conflits", []), gabarit=(script.get("animation") or {}).get("gabarit", ""),
                 essai=simulation(), cree_le=iso(), ia_quotas={k: dict(v) for k, v in ia.QUOTAS.items()}, fabrication_s=round(time.time() - E["t0"]), controles=bulletin,
                 reprises=E.get("reprises", 0), preuves=preuves_licences(script), couverture_ms=couverture_ms(script),
                 durees=E.get("durees", {}), refaite=E.get("refaite"),

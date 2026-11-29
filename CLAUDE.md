@@ -1117,3 +1117,14 @@ ce rejeu au vert.**
   de la fiche — chiffres du bilan, choc, feu, explosion, renversement, qui percute — doit se retrouver dans au moins un
   article, français ou anglais ; sinon la phrase est revérifiée par une 2e IA contre les articles ; reste sans source =
   GRAVE à l'étape regles, jamais publiée seule). Tests : `TestRienDInventeToutSource`.
+- **Témoins visuels (29/11, l'auteur : « tenir compte des articles ET des vidéos de ces événements, dans les articles ou tout
+  autre média »)** : `robot/temoins.py`, étape réalisation. Vidéos TikTok de l'événement publiées par les médias suivis
+  (`citations.videos_du_meme_evenement`, 5 au plus), vidéos intégrées aux articles (`videos_de_page` : og:video, <video>,
+  <source> ; 60 premières secondes), photos des articles (`citations.photos_presse`) → 4 images par vidéo regardées par l'IA
+  qui voit (`CONSIGNE` : seulement le VISIBLE : moment, météo, route et voies, terre-plein, immeubles, véhicules type /
+  couleur / état, feu, fumée, foule) → `fusionner` (un détail vu sur 2 images au moins ET majoritaire) → `script["_visuel"]`
+  (gardé au refaire). Emploi : pseudo-article « ce que montrent les vidéos et photos » donné aux IA de la reconstitution
+  (`texte_pour_ia`, JAMAIS au texte dit) ; `appliquer` pose les détails vus dans la 3D (moment si aucune heure dite, pluie,
+  brouillard, voies, terre-plein, immeubles, couleurs des véhicules, fumée noire) — jamais un événement ; `confirme` : un fait
+  vu compte comme sourcé (`coherence.non_sources`). Les vidéos ne sont JAMAIS montrées (style 100 % fabriqué) : référence
+  seulement. Fiche de la vidéo : `temoins` {images, vu}. Tests : `TestTemoinsVisuels`.

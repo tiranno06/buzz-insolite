@@ -190,7 +190,7 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
                         p[k] = vieux[k]
         if etape == "tout":
             deja |= {str(p["media"]["id"]) for p in ph if (p.get("media") or {}).get("id")}
-        for k in ("voix_utilisee", "_musique"):
+        for k in ("voix_utilisee", "_musique", "_visuel"):   # (29/11) même événement : mêmes témoins visuels
             if k in script:
                 nouveau[k] = script[k]
         if reserve:

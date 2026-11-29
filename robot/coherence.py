@@ -537,7 +537,8 @@ def non_sources(script, articles):
             except Exception:
                 pass
         elif c in SOURCE:
-            ok = re.search(SOURCE[c], art)
+            from . import temoins                     # (29/11) un fait VU sur les vidéos / photos de l'événement est sourcé
+            ok = re.search(SOURCE[c], art) or temoins.confirme(script.get("_visuel"), c)
         else:
             continue
         if not ok:
