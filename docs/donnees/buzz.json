@@ -1,148 +1,148 @@
 {
- "maj": "2026-11-29T18:46:59+01:00",
+ "maj": "2026-11-29T20:47:56+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:44:50+01:00"
+   "le": "2026-11-29T20:45:34+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:44:54+01:00"
+   "le": "2026-11-29T20:45:39+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:44:58+01:00"
+   "le": "2026-11-29T20:45:45+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:01+01:00"
+   "le": "2026-11-29T20:45:49+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:05+01:00"
+   "le": "2026-11-29T20:45:53+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T18:45:07+01:00"
+   "le": "2026-11-29T20:45:57+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:11+01:00"
+   "le": "2026-11-29T20:46:01+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:15+01:00"
+   "le": "2026-11-29T20:46:05+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:19+01:00"
+   "le": "2026-11-29T20:46:08+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:22+01:00"
+   "le": "2026-11-29T20:46:12+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:26+01:00"
+   "le": "2026-11-29T20:46:17+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:30+01:00"
+   "le": "2026-11-29T20:46:22+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:33+01:00"
+   "le": "2026-11-29T20:46:26+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T18:45:37+01:00"
+   "le": "2026-11-29T20:46:29+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:41+01:00"
+   "le": "2026-11-29T20:46:34+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:45+01:00"
+   "le": "2026-11-29T20:46:38+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:48+01:00"
+   "le": "2026-11-29T20:46:42+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:52+01:00"
+   "le": "2026-11-29T20:46:46+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:45:56+01:00"
+   "le": "2026-11-29T20:46:49+01:00"
   },
   "washingtonpost": {
    "ok": true,
-   "videos": 30,
-   "le": "2026-11-29T18:46:00+01:00"
+   "videos": 15,
+   "le": "2026-11-29T20:46:54+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:03+01:00"
+   "le": "2026-11-29T20:46:59+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:07+01:00"
+   "le": "2026-11-29T20:47:03+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:10+01:00"
+   "le": "2026-11-29T20:47:07+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:14+01:00"
+   "le": "2026-11-29T20:47:12+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:17+01:00"
+   "le": "2026-11-29T20:47:15+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:21+01:00"
+   "le": "2026-11-29T20:47:19+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:25+01:00"
+   "le": "2026-11-29T20:47:24+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T18:46:29+01:00"
+   "le": "2026-11-29T20:47:28+01:00"
   }
  },
- "lues": 809,
+ "lues": 794,
  "retenues": 2,
  "sujets": [
   {
@@ -221,15 +221,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
+    },
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1600000,
+     "jaime": 151100,
+     "commentaires": 1470,
+     "partages": 6183,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "57f8d433f5",
    "score": 10614,
    "derniere_vue": 1795959975.3057375,
-   "vues": 28400000,
-   "jaime": 2606500,
-   "commentaires": 35518,
+   "vues": 30000000,
+   "jaime": 2757600,
+   "commentaires": 36988,
    "hashtags_viraux": [],
    "medias": 13,
    "tendance": null,
@@ -652,55 +666,6 @@
    "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
-   "titre": "Christ le Rédempteur semble flotter au-dessus des nuages",
-   "resume": "Une vidéo prise depuis un hélicoptère montre la statue du Christ le Rédempteur au Brésil semblant flotter au-dessus d’un océan de nuages. Le phénomène a été capturé alors que l’appareil survolait Rio de Janeiro.",
-   "mots_cles": [
-    "Christ le Rédempteur",
-    "nuages",
-    "Rio de Janeiro"
-   ],
-   "mots_cles_en": [
-    "Christ the Redeemer",
-    "clouds",
-    "Rio de Janeiro"
-   ],
-   "hashtags": [
-    "christredeemer",
-    "nuages",
-    "rio"
-   ],
-   "insolite": 7,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 18300000,
-     "jaime": 4200000,
-     "commentaires": 20900,
-     "partages": 237100,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "4c58e106b8",
-   "score": 3173,
-   "derniere_vue": 1795959975.3057375,
-   "vues": 18300000,
-   "jaime": 4200000,
-   "commentaires": 20900,
-   "hashtags_viraux": [],
-   "medias": 12,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-29T14:46:23+01:00"
-  },
-  {
    "titre": "Décret afghan impose surnoms aux femmes",
    "resume": "Un nouveau décret en Afghanistan oblige les femmes à porter des surnoms, supprimant leurs noms personnels.",
    "mots_cles": [
@@ -937,6 +902,63 @@
    "statut": "sans_source",
    "vu_le": "2026-11-26T13:26:29+01:00",
    "reserve_le": "2026-11-27T02:21:36+01:00"
+  },
+  {
+   "titre": "Christ le Rédempteur semble flotter au-dessus des nuages",
+   "resume": "Une prise de vue depuis un hélicoptère montre la statue emblématique de Rio semblant léviter au-dessus d'un océan de nuages. Le phénomène est attribué à la perspective et aux conditions atmosphériques.",
+   "mots_cles": [
+    "C",
+    "h",
+    "r",
+    "i",
+    "s",
+    "t"
+   ],
+   "mots_cles_en": [
+    "C",
+    "h",
+    "r",
+    "i",
+    "s",
+    "t"
+   ],
+   "hashtags": [
+    "christredeemer",
+    "rio",
+    "nuages",
+    "miracle",
+    "insolite"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712775661743557902",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
+     "vues": 20400000,
+     "jaime": 4600000,
+     "commentaires": 22900,
+     "partages": 255800,
+     "date": 1795770583,
+     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "4c58e106b8",
+   "score": 811,
+   "derniere_vue": 1795981671.0992947,
+   "vues": 20400000,
+   "jaime": 4600000,
+   "commentaires": 22900,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "sans_source",
+   "vu_le": "2026-11-29T14:46:23+01:00"
   },
   {
    "titre": "Explosion à Middletown capturée par drone",
