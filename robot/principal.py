@@ -243,6 +243,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 break
         from . import coherence                               # (29/11) une seule question, à la fin ; tournures fautives
         coherence.corriger_texte(script, journal, articles=articles_)
+        coherence.sourcer_texte(script, articles_, journal)   # (29/11) chaque fait doit se retrouver dans les articles
         n = langue.corriger(script, journal)                  # orthographe et grammaire des sous-titres (LanguageTool)
         if n:
             B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True,
@@ -581,6 +582,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             if avant.get("faits") and h["faits"] and h["montres"] / h["faits"] < avant["montres"] / avant["faits"]:
                 ecarts.append(f"moins fidèle que la version précédente ({h['montres']}/{h['faits']} faits montrés, "
                               f"avant {avant['montres']}/{avant['faits']})")
+            for _, q in coherence.non_sources(script, E.get("articles") or []):   # (29/11) faits RÉELS : tout est sourcé
+                ecarts.append(f"fait introuvable dans les articles : {q}")
             for x in script.get("_faits_perdus") or []:       # le texte refait a perdu un fait des versions d'avant
                 ecarts.append(f"le nouveau texte a perdu {x}")
             if script.get("_conflits"):

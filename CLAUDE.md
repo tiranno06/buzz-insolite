@@ -1110,3 +1110,10 @@ ce rejeu au vert.**
   Tests : `TestToutesLesFamilles` (explosion, accident, inondation, manifestation + Gizeh, sans IA), `TestGardeDesCorrections`
   (300 corrections au hasard ne font perdre aucun fait), `TestVersionsEtTexte` (dont : tout nouveau correcteur de la scène
   dans principal.py doit passer par la garde). **Toute nouvelle étape qui modifie la scène passe par `coherence.garde`.**
+- **Rien d'inventé, tout vérifié dans la presse (29/11, PRIORITÉ de l'auteur : « reconstruction précise, faits bien réels »,
+  pour toutes les vidéos)** : `coherence.inventions` / `retirer_inventions` (un événement montré — explosion, choc,
+  renversement, feu, effondrement, naufrage — que le texte ne raconte nulle part est retiré ; compté par `verifier`, donc
+  la garde refuse toute correction qui en ajoute un) ; `coherence.non_sources` / `sourcer_texte` (étape texte : chaque fait
+  de la fiche — chiffres du bilan, choc, feu, explosion, renversement, qui percute — doit se retrouver dans au moins un
+  article, français ou anglais ; sinon la phrase est revérifiée par une 2e IA contre les articles ; reste sans source =
+  GRAVE à l'étape regles, jamais publiée seule). Tests : `TestRienDInventeToutSource`.

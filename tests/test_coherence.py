@@ -234,3 +234,48 @@ class TestVersionsEtTexte(unittest.TestCase):
             for m in re.finditer(re.escape(appel) + r"\(", src):
                 ligne = src[src.rfind("\n", 0, m.start()) + 1: m.start()]
                 self.assertIn("garde", ligne + src[max(0, m.start() - 160): m.start()], f"{appel} sans garde")
+
+
+class TestRienDInventeToutSource(unittest.TestCase):
+    """Priorité de l'auteur (29/11) : une reconstruction PRÉCISE, des faits RÉELS. Rien d'inventé, tout vérifié dans la presse."""
+
+    ARTICLES = [{"titre": "Egypt tanker crash", "texte": ("A tanker truck overturned on the Ring Road in Giza after a car hit it; "
+                 "a huge fire broke out. 31 people were killed and 21 injured, 40 ambulances were sent. ") * 4}]
+
+    def test_evenement_invente_retire(self):
+        from robot import coherence
+        s, _ = _scenario("accident")
+        sc = next(x for x in s["animation"]["scenes"] if x["type"] == "3d" and not x.get("accroche"))
+        sc["actions"].append({"objet": sc["objets"][0]["id"], "faire": "exploser", "phrase": 4})   # le texte ne parle d'aucune explosion
+        self.assertTrue(coherence.inventions(s))
+        self.assertTrue(any("ne le raconte pas" in m for m in coherence.verifier(s)))
+        coherence.corriger(s, lambda *a: None)
+        self.assertEqual(coherence.inventions(s), [])
+
+    def test_garde_refuse_une_invention(self):
+        from robot import coherence
+        s, _ = _scenario("manifestation")
+        def invente():
+            sc = next(x for x in s["animation"]["scenes"] if x["type"] == "3d")
+            sc["actions"].append({"objet": sc["objets"][0]["id"], "faire": "exploser", "phrase": 3})
+            return 1
+        coherence.garde(s, "essai", invente, lambda *a: None)     # réparée (invention retirée) ou annulée : jamais gardée
+        self.assertEqual(coherence.inventions(s), [])
+
+    def test_faits_de_gizeh_trouves_dans_la_presse_anglaise(self):
+        from robot import coherence
+        s = _script()
+        _fabriquer(s)
+        self.assertEqual(coherence.non_sources(s, self.ARTICLES), [])
+
+    def test_chiffre_faux_repere(self):
+        from robot import coherence
+        s = _script()
+        _fabriquer(s)
+        s["phrases"][7]["ecrit"] = s["phrases"][7]["ecrit"].replace("31", "57")
+        self.assertTrue(any("57" in q for _, q in coherence.non_sources(s, self.ARTICLES)))
+
+    def test_sans_articles_rien_n_est_juge(self):
+        from robot import coherence
+        s, _ = _scenario("accident")
+        self.assertEqual(coherence.non_sources(s, []), [])

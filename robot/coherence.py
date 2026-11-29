@@ -132,6 +132,7 @@ def _qui_percute(textes):
 def corriger(script, journal=print):
     """Rend la reconstitution fidèle au texte (avant les règles physiques, qui passent ensuite). Renvoie les corrections."""
     anim = script.get("animation") or {}
+    retirer_inventions(script, journal)              # 0. rien d'inventé (29/11)
     textes = _phrases(script)
     faits = []
     n = len(textes)
@@ -406,6 +407,8 @@ def verifier(script, anim=None):
                     break
         if not ok:
             manque.append(f["quoi"] + (f" (phrase {f['phrase']})" if f.get("phrase") is not None else ""))
+    for faire, objet in inventions(script, anim):        # rien d'inventé : un événement que le texte ne raconte pas
+        manque.append(f"« {faire} » de « {objet} » montré alors que le texte ne le raconte pas")
     return manque
 
 
@@ -438,7 +441,8 @@ def note(script, anim=None):
     """Note d'histoire : faits de la fiche montrés / faits de la fiche (comparée d'une version à l'autre)."""
     faits = contrat(dict(script, animation=script.get("animation") if anim is None else anim))
     manque = verifier(script, anim)
-    return dict(faits=len(faits), montres=len(faits) - len(manque), manque=manque)
+    inv = inventions(script, anim)
+    return dict(faits=len(faits) + len(inv), montres=len(faits) + len(inv) - len(manque), manque=manque)
 
 
 def faits_du_texte(script):
@@ -449,3 +453,114 @@ def faits_du_texte(script):
         if re.search(motif, t):
             faits.add(nom)
     return faits
+
+
+
+# ======================================================== RIEN D'INVENTÉ, TOUT VÉRIFIÉ DANS LA PRESSE (29/11, priorité de l'auteur)
+# L'auteur : « la vidéo doit être une reconstruction PRÉCISE des événements et les faits doivent être bien RÉELS ». Deux
+# protections de plus, pour toutes les vidéos :
+#  - `inventions` : un événement montré dans la scène (explosion, choc, renversement, feu, effondrement, naufrage) que le
+#    texte ne raconte NULLE PART est inventé → retiré (`retirer_inventions`, au début de `corriger`) et compté par `verifier`
+#    (une correction qui en ajoute un est donc annulée par la garde) ;
+#  - `non_sources` : chaque fait de la fiche (chiffre du bilan, choc, feu, explosion, renversement, qui percute) doit se
+#    retrouver dans au moins un article (français ou anglais) ; sinon la phrase est revérifiée par une 2e IA contre les
+#    articles, et ce qui reste sans source est un problème GRAVE (jamais publié seul).
+INVENTE = {            # action de la scène → mots du texte qui la justifient
+    "exploser": EXPLOSION,
+    "heurter": CHOC,
+    "se_coucher": RENVERSE + r"|renvers|chavir|tonneau|couch[ée]",
+    "tonneau": RENVERSE + r"|renvers|tonneau",
+    "bruler": FEU + "|" + EXPLOSION,
+    "effondrer": r"effondr|[ée]croul|d[ée]trui|ras[ée]|s[ée]isme|tremblement de terre|ruine|décombres",
+    "couler": r"coul[ée]|sombr|naufrag|chavir|englouti",
+}
+SOURCE = {             # fait de la fiche → mots attendus dans les ARTICLES (français ou anglais)
+    "choc": CHOC + r"|crash|collid|collision|hit |rammed|struck|smash",
+    "explosion": EXPLOSION + r"|blast|exploded|explosion|detonat",
+    "renverse": RENVERSE + r"|renvers|overturn|flipped|rolled over|capsiz|toppl",
+    "feu": FEU + r"|fire|blaze|flame|burn|ablaze|inferno",
+    "percute:voiture": r"voiture|automobil|conducteur|car\b|driver|vehicle",
+    "percute:moto": r"moto|scooter|motorcycl|motorbike",
+    "percute:bus": r"\bbus\b|autocar|coach",
+    "percute:camion": r"camion|poids lourd|truck|lorry",
+}
+
+
+def _texte(script):
+    return " ".join(_phrases(script)[:-1])
+
+
+def inventions(script, anim=None):
+    """(action, objet) des événements montrés que le texte ne raconte nulle part."""
+    anim = script.get("animation") if anim is None else anim
+    t = _texte(script)
+    hors = []
+    for sc in _scenes3d(anim):
+        for a in sc.get("actions") or []:
+            motif = INVENTE.get(a.get("faire"))
+            if motif and not re.search(motif, t):
+                hors.append((a.get("faire"), a.get("objet")))
+    return list(dict.fromkeys(hors))
+
+
+def retirer_inventions(script, journal=print):
+    """Retire de la scène les événements que le texte ne raconte pas (rien d'inventé). Renvoie le nombre retiré."""
+    hors = set(inventions(script))
+    n = 0
+    for sc in _scenes3d(script.get("animation")):
+        avant = len(sc.get("actions") or [])
+        sc["actions"] = [a for a in sc.get("actions") or [] if (a.get("faire"), a.get("objet")) not in hors]
+        n += avant - len(sc["actions"])
+    for faire, objet in sorted(hors, key=str):
+        journal(f"  📏 cohérence : « {faire} » de « {objet} » retiré (le texte ne raconte pas cet événement : rien d'inventé)")
+    return n
+
+
+def _articles_texte(articles):
+    return " ".join(f"{a.get('titre') or ''} {a.get('texte') or ''}" for a in articles or []).lower()
+
+
+def non_sources(script, articles):
+    """Faits de la fiche introuvables dans les articles : [(phrase, quoi)]. Sans articles lisibles : rien à juger ([])."""
+    art = _articles_texte(articles)
+    if len(art) < 300:
+        return []
+    manque = []
+    for f in contrat(script):
+        c = f["cle"]
+        if c.startswith("chiffre:"):
+            n = c.split(":")[1]
+            ok = re.search(rf"(?<![\d,.]){n}(?![\d])", art) or re.search(rf"(?<![\d,.]){n}(?![\d])", art.replace(" ", "").replace(" ", ""))
+            from . import nombres
+            try:
+                ok = ok or nombres.dire_les_nombres(n).lower() in art
+            except Exception:
+                pass
+        elif c in SOURCE:
+            ok = re.search(SOURCE[c], art)
+        else:
+            continue
+        if not ok:
+            manque.append((f.get("phrase"), f["quoi"]))
+    return manque
+
+
+def sourcer_texte(script, articles, journal=print):
+    """Étape texte : les phrases dont un fait est introuvable dans les articles sont revérifiées par une 2e IA contre les
+    articles (corrigées ou retirées). Renvoie les faits toujours sans source (gardés dans `script["_non_sources"]`)."""
+    manque = non_sources(script, articles)
+    phrases = sorted({i for i, _ in manque if isinstance(i, int)})
+    if phrases:
+        journal("  🔎 faits introuvables dans les articles : " + " ; ".join(q for _, q in manque) + " — phrases revérifiées")
+        try:
+            from . import ecrire
+            ecrire.verifier(script, articles, journal, seulement=phrases)
+        except Exception as e:
+            journal(f"  revérification impossible ({str(e)[:60]})")
+        manque = non_sources(script, articles)
+    script["_non_sources"] = [q for _, q in manque]
+    if manque:
+        journal("  ⚠️ faits toujours sans source : " + " ; ".join(script["_non_sources"]))
+    else:
+        journal("  ✅ chaque fait de la vidéo se retrouve dans les articles")
+    return script["_non_sources"]
