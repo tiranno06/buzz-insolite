@@ -1128,3 +1128,12 @@ ce rejeu au vert.**
   brouillard, voies, terre-plein, immeubles, couleurs des véhicules, fumée noire) — jamais un événement ; `confirme` : un fait
   vu compte comme sourcé (`coherence.non_sources`). Les vidéos ne sont JAMAIS montrées (style 100 % fabriqué) : référence
   seulement. Fiche de la vidéo : `temoins` {images, vu}. Tests : `TestTemoinsVisuels`.
+  **Plus d'images, plus de détails (29/11, l'auteur : « bien plus de 4 images par vidéo »)** : 16 images par vidéo
+  (`IMAGES_PAR_VIDEO`, `_instants` : le milieu de CHAQUE plan détecté par `vision.scenes`, complété par des instants réguliers,
+  0,6 s d'écart au moins ; images presque identiques écartées par empreinte), 120 images regardées au plus (`IMAGES_MAXI`,
+  `_repartir` : à tour de rôle dans chaque source, aucune oubliée). La consigne relève aussi : phase avant / pendant / après,
+  éclairage public, glissières, pont / échangeur, hauteur des immeubles, sol, végétation, NOMBRE de chaque véhicule, côté des
+  dégâts, position sur la route, où brûle le feu, hauteur des flammes, sens de la fumée, flaque, débris, taille de la foule,
+  travail des secours, repères lisibles (enseignes, panneaux). `fusionner` : nombres médians, repères vus 2 fois, ce qu'on voit
+  par phase. La fiche visuelle est aussi la RÉFÉRENCE du contrôle de la 3D (`controle._regarder_anime` : un écart flagrant
+  avec les vraies vidéos = défaut « incohérence »). Tests : `TestTemoinsDetailles`.

@@ -336,3 +336,50 @@ class TestTemoinsVisuels(unittest.TestCase):
         a = temoins.texte_pour_ia(temoins.fusionner(self.OBS))
         self.assertIn("nuit", a["texte"]); self.assertIn("8 voies", a["texte"]); self.assertIn("citerne blanc", a["texte"])
         self.assertIsNone(temoins.texte_pour_ia({}))
+
+
+class TestTemoinsDetailles(unittest.TestCase):
+    """(29/11, l'auteur : « bien plus de 4 images par vidéo » et « retenir bien plus de détails »)."""
+
+    def test_seize_images_reparties_sur_les_plans(self):
+        from robot import temoins
+        t = temoins._instants(40.0, [3.0, 7.5, 12.0, 20.0, 31.0], 16)
+        self.assertGreaterEqual(len(t), 14)
+        self.assertLessEqual(len(t), 16)
+        self.assertTrue(all(b - a >= 0.59 for a, b in zip(t, t[1:])))
+        for milieu in (5.25, 9.75, 16.0, 25.5):                        # le milieu de chaque plan est regardé
+            self.assertTrue(any(abs(x - milieu) < 1.3 for x in t))
+        self.assertEqual(temoins.IMAGES_PAR_VIDEO, 16)
+
+    def test_aucune_source_oubliee_quand_il_y_a_trop_d_images(self):
+        from robot import temoins
+        imgs = [("vidéo @bbcnews", f"a{k}") for k in range(100)] + [("vidéo @franceinfo", f"b{k}") for k in range(50)] + \
+               [("photo (Reuters)", f"c{k}") for k in range(5)]
+        r = temoins._repartir(imgs, 30)
+        self.assertEqual(len(r), 30)
+        self.assertEqual({s for s, _ in r}, {"vidéo @bbcnews", "vidéo @franceinfo", "photo (Reuters)"})
+
+    def test_details_retenus(self):
+        from robot import temoins
+        base = dict(moment="nuit", eclairage_public=True, lieu="autoroute", voies=8, glissieres=True, feu="grand",
+                    feu_ou="plusieurs_vehicules", flammes_hauteur_m=12, fumee="noire_epaisse", fumee_vers="droite", flaque=True,
+                    repere="Ring Road", secours_au_travail="arrosent", phase="pendant",
+                    vehicules=[{"type": "citerne", "nombre": 1, "couleur": "blanc", "etat": "renverse", "degats": "arriere",
+                                "position": "voie_droite"}, {"type": "ambulance", "nombre": 6, "couleur": "blanc"}])
+        v = temoins.fusionner([dict(base, source="a"), dict(base, source="b", flammes_hauteur_m=15),
+                               dict(base, source="c", vehicules=[{"type": "ambulance", "nombre": 8}])])
+        self.assertEqual(v["vehicules"]["citerne"]["degats"], "arriere")
+        self.assertEqual(v["vehicules"]["citerne"]["position"], "voie_droite")
+        self.assertEqual(v["vehicules"]["ambulance"]["nombre"], 6)
+        self.assertEqual(v["reperes"], ["Ring Road"])
+        self.assertIn("pendant", v["phases"])
+        r = temoins.resume(v)
+        for mot in ("éclairage public", "glissières", "dégâts arriere", "voie droite", "flammes d'environ", "poussée vers la droite",
+                    "flaque", "secours qui arrosent", "« Ring Road »", "6 × ambulance"):
+            self.assertIn(mot, r)
+
+    def test_la_3d_est_comparee_aux_vraies_videos(self):
+        from robot import controle
+        with open(os.path.join(ICI, "..", "robot", "controle.py"), encoding="utf-8") as f:
+            self.assertIn("RÉFÉRENCE — les vraies vidéos", f.read())
+        self.assertTrue(hasattr(controle, "_regarder_anime"))

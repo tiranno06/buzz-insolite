@@ -31,22 +31,34 @@ import urllib.parse
 from . import ia
 
 CONSIGNE = """Tu regardes des images tirées de VIDÉOS et de PHOTOS DE PRESSE d'un événement réel. Elles servent de référence à
-un dessinateur qui va reconstituer la scène en 3D. Décris UNIQUEMENT ce qui est clairement VISIBLE sur chaque image ; si tu
-n'es pas sûr, mets null. Une image qui ne montre pas l'événement (présentateur, plateau, logo, carte, texte seul, portrait
-d'archive) : "evenement": false et rien d'autre.
+un dessinateur qui va reconstituer la scène en 3D le plus EXACTEMENT possible. Relève TOUS les détails clairement VISIBLES sur
+chaque image ; si tu n'es pas sûr d'un détail, mets null (n'invente jamais). Une image qui ne montre pas l'événement
+(présentateur, plateau, logo, carte, texte seul, portrait d'archive, illustration) : "evenement": false et rien d'autre.
 Réponds uniquement en JSON :
 {"images": [{"n": 1, "evenement": true,
-  "moment": "jour"|"soir"|"nuit"|null, "meteo": "sec"|"pluie"|"neige"|"brouillard"|null,
-  "lieu": "autoroute"|"route"|"ville"|"pont"|"campagne"|"usine"|"port"|"mer"|"foret"|"place"|null,
-  "voies": nombre total de voies visibles ou null, "terre_plein": true|false|null, "batiments": true|false|null,
-  "vehicules": [{"type": "voiture"|"camion"|"citerne"|"bus"|"moto"|"police"|"ambulance"|"pompiers"|"bulldozer",
-                 "couleur": "blanc"|"noir"|"gris"|"rouge"|"bleu"|"jaune"|"vert"|"orange"|null,
-                 "etat": "intact"|"renverse"|"en_feu"|"calcine"|"ecrase"}],
-  "feu": "aucun"|"petit"|"grand"|null, "fumee": "aucune"|"claire"|"noire_epaisse"|null, "foule": true|false|null}]}"""
+  "phase": "avant"|"pendant"|"apres"|null,
+  "moment": "jour"|"soir"|"nuit"|null, "meteo": "sec"|"pluie"|"neige"|"brouillard"|null, "eclairage_public": true|false|null,
+  "lieu": "autoroute"|"route"|"ville"|"pont"|"campagne"|"usine"|"port"|"mer"|"foret"|"place"|"desert"|"montagne"|null,
+  "voies": nombre total de voies visibles ou null, "terre_plein": true|false|null, "glissieres": true|false|null,
+  "pont_ou_echangeur": true|false|null, "batiments": true|false|null, "hauteur_batiments": "bas"|"moyens"|"hauts"|null,
+  "sol": "asphalte"|"terre"|"sable"|"herbe"|"eau"|null, "vegetation": "aucune"|"palmiers"|"arbres"|"champs"|null,
+  "vehicules": [{"type": "voiture"|"camion"|"citerne"|"bus"|"moto"|"camionnette"|"police"|"ambulance"|"pompiers"|"bulldozer"|"grue",
+                 "nombre": nombre, "couleur": "blanc"|"noir"|"gris"|"rouge"|"bleu"|"jaune"|"vert"|"orange"|null,
+                 "etat": "intact"|"renverse"|"en_feu"|"calcine"|"ecrase"|null,
+                 "degats": "avant"|"arriere"|"cote"|"toit"|"tout"|null,
+                 "position": "voie_gauche"|"voie_centre"|"voie_droite"|"bas_cote"|"terre_plein"|"travers"|null}],
+  "feu": "aucun"|"petit"|"grand"|null, "feu_ou": "un_vehicule"|"plusieurs_vehicules"|"chaussee"|"batiment"|null,
+  "flammes_hauteur_m": nombre ou null,
+  "fumee": "aucune"|"claire"|"noire_epaisse"|null, "fumee_vers": "gauche"|"droite"|"haut"|null,
+  "flaque": true|false|null, "debris": true|false|null,
+  "foule": true|false|null, "foule_taille": "quelques"|"dizaines"|"centaines"|null,
+  "secours_au_travail": "aucun"|"arrosent"|"soignent"|"bouclent"|"deblaient"|null,
+  "repere": "monument, enseigne ou panneau lisible (texte exact) ou null", "detail": "un autre détail visible utile, 12 mots au plus"}]}"""
 
 COULEURS = {"blanc": "#eeeeee", "noir": "#1d1f24", "gris": "#8a9099", "rouge": "#c0392b", "bleu": "#2d6cdf", "jaune": "#f1c40f",
             "vert": "#27ae60", "orange": "#e67e22"}
-IMAGES_PAR_VIDEO = 4
+IMAGES_PAR_VIDEO = 16          # (29/11, l'auteur : « bien plus de 4 images par vidéo »)
+IMAGES_MAXI = 120              # en tout (24 regards de l'IA par paquets de 5)
 VIDEOS_MAXI = 5
 
 
@@ -66,8 +78,25 @@ def videos_de_page(page, url, maxi=3):
     return propres[:maxi]
 
 
+def _instants(d, plans, nb):
+    """Instants à regarder : le milieu de chaque PLAN (changement de plan = nouvel angle, nouveau détail), complétés par des
+    instants réguliers, sans le tout début ni la fin (titres, génériques). nb au plus, dans l'ordre."""
+    bornes = [0.0] + [p for p in plans if 0 < p < d] + [d]
+    cand = [(a + b) / 2 for a, b in zip(bornes, bornes[1:]) if b - a >= 0.4]
+    pas = max(0.8, d / (nb + 1))
+    cand += [d * 0.05 + k * pas for k in range(int(d * 0.9 / pas) + 1)]
+    cand = sorted(t for t in cand if d * 0.04 <= t <= d * 0.97)
+    garde = []
+    for t in cand:                                          # pas deux instants à moins de 0,6 s
+        if not garde or t - garde[-1] >= 0.6:
+            garde.append(t)
+    if len(garde) > nb:                                     # répartis sur toute la vidéo
+        garde = [garde[round(k * (len(garde) - 1) / (nb - 1))] for k in range(nb)]
+    return garde
+
+
 def _images_de_video(fichier, dossier, base, nb=IMAGES_PAR_VIDEO):
-    """nb images réparties dans la vidéo (en évitant le tout début et la fin : titres, génériques)."""
+    """Jusqu'à nb images de la vidéo, une par plan d'abord, sans deux images presque identiques."""
     try:
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fichier],
                                  capture_output=True, text=True, timeout=30).stdout.strip() or 0)
@@ -75,14 +104,28 @@ def _images_de_video(fichier, dossier, base, nb=IMAGES_PAR_VIDEO):
         d = 0
     if d <= 1:
         return []
-    out = []
-    for k in range(nb):
-        t = d * (0.15 + 0.7 * k / max(1, nb - 1))
-        chemin = os.path.join(dossier, f"{base}-{k}.jpg")
+    try:
+        from . import vision
+        plans = vision.scenes(fichier)
+    except Exception:
+        plans = []
+    from .citations import _empreinte
+    out, vues = [], []
+    for k, t in enumerate(_instants(d, plans, nb)):
+        chemin = os.path.join(dossier, f"{base}-{k:02d}.jpg")
         r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", fichier, "-frames:v", "1",
                             "-vf", "scale=720:-2", chemin], capture_output=True, timeout=60)
-        if r.returncode == 0 and os.path.exists(chemin) and os.path.getsize(chemin) > 2000:
-            out.append(chemin)
+        if r.returncode != 0 or not os.path.exists(chemin) or os.path.getsize(chemin) <= 2000:
+            continue
+        try:
+            e = _empreinte(chemin)
+            if any(bin(e ^ x).count("1") <= 4 for x in vues):   # même image (plan fixe) : inutile de la regarder deux fois
+                os.remove(chemin)
+                continue
+            vues.append(e)
+        except Exception:
+            pass
+        out.append(chemin)
     return out
 
 
@@ -139,17 +182,36 @@ def rassembler(sujet, articles, dossier, journal=print):
 
 
 # ---------------------------------------------------------------------------------------------- regarder et fusionner
+def _repartir(imgs, maxi=IMAGES_MAXI):
+    """Au plus `maxi` images, prises À TOUR DE RÔLE dans chaque source (aucune source oubliée si on dépasse)."""
+    par_source = {}
+    for src, c in imgs:
+        par_source.setdefault(src, []).append((src, c))
+    out, k = [], 0
+    while len(out) < maxi and any(k < len(l) for l in par_source.values()):
+        out += [l[k] for l in par_source.values() if k < len(l)][:maxi - len(out)]
+        k += 1
+    return out
+
+
 def regarder(imgs, sujet, journal=print):
-    """Observations de l'IA qui voit, une par image (paquets de 5)."""
-    obs = []
-    for k in range(0, min(len(imgs), 30), 5):
-        paquet = imgs[k:k + 5]
+    """Observations de l'IA qui voit, une par image (paquets de 5, images d'une même source ensemble et dans l'ordre)."""
+    choisies = _repartir(imgs)
+    rang = {c: i for i, (_, c) in enumerate(imgs)}
+    choisies.sort(key=lambda x: rang[x[1]])
+    obs, ratees = [], 0
+    for k in range(0, len(choisies), 5):
+        paquet = choisies[k:k + 5]
         try:
-            d, _ = ia.regarder_json(CONSIGNE, f"ÉVÉNEMENT : {sujet.get('titre', '')} — {sujet.get('resume', '')}",
+            d, _ = ia.regarder_json(CONSIGNE, f"ÉVÉNEMENT : {sujet.get('titre', '')} — {sujet.get('resume', '')}\n"
+                                    + "\n".join(f"Image {j + 1} : {src}" for j, (src, _) in enumerate(paquet)),
                                     [c for _, c in paquet], journal=journal)
         except Exception as e:
-            journal(f"  témoins visuels non regardés ({str(e)[:60]})")
-            break
+            ratees += 1
+            journal(f"  témoins visuels : paquet {k // 5 + 1} non regardé ({str(e)[:60]})")
+            if ratees >= 3:
+                break
+            continue
         for r in (d.get("images") if isinstance(d, dict) else None) or []:
             try:
                 i = int(r.get("n")) - 1
@@ -157,6 +219,7 @@ def regarder(imgs, sujet, journal=print):
                 continue
             if 0 <= i < len(paquet) and r.get("evenement") is not False:
                 obs.append(dict(r, source=paquet[i][0]))
+    journal(f"  👁️ {len(choisies)} images regardées, {len(obs)} montrent l'événement")
     return obs
 
 
@@ -172,13 +235,24 @@ def _majorite(valeurs, mini=2):
     return None
 
 
+CHAMPS = ("moment", "meteo", "eclairage_public", "lieu", "terre_plein", "glissieres", "pont_ou_echangeur", "batiments",
+          "hauteur_batiments", "sol", "vegetation", "feu", "feu_ou", "fumee", "fumee_vers", "flaque", "debris", "foule",
+          "foule_taille", "secours_au_travail")
+
+
+def _nombre(valeurs):
+    """Nombre médian de ce qui est vu (2 images au moins)."""
+    vals = sorted(int(x) for x in valeurs if str(x).isdigit())
+    return vals[len(vals) // 2] if len(vals) >= 2 else None
+
+
 def fusionner(obs):
-    """La FICHE VISUELLE : seulement les détails vus sur 2 images au moins et majoritaires."""
+    """La FICHE VISUELLE : seulement les détails vus sur 2 images au moins et majoritaires (jamais un détail vu une fois)."""
     v = dict(images=len(obs), sources=len({o.get("source") for o in obs}))
-    for cle in ("moment", "meteo", "lieu", "terre_plein", "batiments", "feu", "fumee", "foule"):
+    for cle in CHAMPS:
         v[cle] = _majorite([o.get(cle) for o in obs])
-    voies = [int(o["voies"]) for o in obs if str(o.get("voies") or "").isdigit() and 1 <= int(o["voies"]) <= 12]
-    v["voies"] = _majorite(voies)
+    v["voies"] = _majorite([int(o["voies"]) for o in obs if str(o.get("voies") or "").isdigit() and 1 <= int(o["voies"]) <= 12])
+    v["flammes_hauteur_m"] = _nombre(o.get("flammes_hauteur_m") for o in obs)
     vehicules = {}
     for o in obs:
         for x in o.get("vehicules") or []:
@@ -189,35 +263,70 @@ def fusionner(obs):
         vus = len({id(o) for o in obs for x in o.get("vehicules") or [] if isinstance(x, dict) and x.get("type") == t})
         if vus < 2:
             continue                                        # vu sur une seule image : pas assez sûr
-        v["vehicules"][t] = dict(vu=vus, couleur=_majorite([x.get("couleur") for x in liste]),
-                                 etats=sorted({x.get("etat") for x in liste if x.get("etat") and
-                                               sum(1 for y in liste if y.get("etat") == x.get("etat")) >= 2}))
+        deux_fois = lambda cle: sorted({x.get(cle) for x in liste if x.get(cle) and sum(1 for y in liste if y.get(cle) == x.get(cle)) >= 2})
+        v["vehicules"][t] = dict(vu=vus, nombre=_nombre(x.get("nombre") for x in liste), couleur=_majorite([x.get("couleur") for x in liste]),
+                                 etats=deux_fois("etat"), degats=_majorite([x.get("degats") for x in liste]),
+                                 position=_majorite([x.get("position") for x in liste]))
+    reperes = {}                                            # monuments, enseignes, panneaux lisibles (vus 2 fois)
+    for o in obs:
+        r = str(o.get("repere") or "").strip()
+        if 3 <= len(r) <= 60 and r.lower() not in ("null", "none", "aucun"):
+            reperes[r.lower()] = reperes.get(r.lower(), (r, 0))[0], reperes.get(r.lower(), (r, 0))[1] + 1
+    v["reperes"] = [r for r, n in reperes.values() if n >= 2][:4]
+    v["phases"] = {}                                        # ce qu'on voit AVANT / PENDANT / APRÈS (ordre des images)
+    for ph in ("avant", "pendant", "apres"):
+        lot = [o for o in obs if o.get("phase") == ph]
+        if len(lot) >= 2:
+            etats = sorted({f"{x.get('type')} {x.get('etat').replace('_', ' ')}" for o in lot for x in o.get("vehicules") or []
+                            if isinstance(x, dict) and x.get("etat") and x.get("etat") != "intact"})
+            v["phases"][ph] = dict(images=len(lot), etats=etats[:5], secours=_majorite([o.get("secours_au_travail") for o in lot]))
     return v
 
 
 def resume(v):
-    """La fiche visuelle en une phrase lisible (journal, consignes des IA)."""
+    """La fiche visuelle en phrases lisibles (journal, consignes des IA, contrôle de la 3D)."""
     if not v or not v.get("images"):
         return ""
-    morceaux = []
+    m = []
     if v.get("moment"):
-        morceaux.append({"jour": "en plein jour", "soir": "au crépuscule", "nuit": "de nuit"}.get(v["moment"], v["moment"]))
+        m.append({"jour": "en plein jour", "soir": "au crépuscule", "nuit": "de nuit"}.get(v["moment"], v["moment"])
+                 + (", éclairage public allumé" if v.get("eclairage_public") else ""))
     if v.get("meteo") and v["meteo"] != "sec":
-        morceaux.append(f"temps : {v['meteo']}")
+        m.append(f"temps : {v['meteo']}")
     if v.get("lieu"):
-        morceaux.append(v["lieu"] + (f" à {v['voies']} voies" if v.get("voies") else "")
-                        + (" avec terre-plein central" if v.get("terre_plein") else ""))
+        m.append(v["lieu"] + (f" à {v['voies']} voies" if v.get("voies") else "") + (" avec terre-plein central" if v.get("terre_plein") else "")
+                 + (", glissières" if v.get("glissieres") else "") + (", pont ou échangeur" if v.get("pont_ou_echangeur") else ""))
     if v.get("batiments"):
-        morceaux.append("immeubles autour")
+        m.append(f"immeubles {v.get('hauteur_batiments') or ''} autour".replace("  ", " "))
+    if v.get("sol") and v["sol"] != "asphalte":
+        m.append(f"sol : {v['sol']}")
+    if v.get("vegetation") and v["vegetation"] != "aucune":
+        m.append(f"végétation : {v['vegetation']}")
     for t, x in (v.get("vehicules") or {}).items():
-        morceaux.append(" ".join(filter(None, [t, x.get("couleur"), ", ".join(e.replace("_", " ") for e in x.get("etats") or [])])))
+        bout = " ".join(filter(None, [f"{x['nombre']} ×" if x.get("nombre") and x["nombre"] > 1 else "", t, x.get("couleur"),
+                                       ", ".join(e.replace("_", " ") for e in x.get("etats") or []),
+                                       f"dégâts {x['degats']}" if x.get("degats") else "",
+                                       f"({x['position'].replace('_', ' ')})" if x.get("position") else ""]))
+        m.append(bout)
     if v.get("feu") and v["feu"] != "aucun":
-        morceaux.append(f"feu {v['feu']}")
+        m.append(f"feu {v['feu']}" + (f" ({v['feu_ou'].replace('_', ' ')})" if v.get("feu_ou") else "")
+                 + (f", flammes d'environ {v['flammes_hauteur_m']} m" if v.get("flammes_hauteur_m") else ""))
     if v.get("fumee") and v["fumee"] != "aucune":
-        morceaux.append("fumée " + v["fumee"].replace("_", " "))
+        m.append("fumée " + v["fumee"].replace("_", " ") + (f" poussée vers la {v['fumee_vers']}" if v.get("fumee_vers") in ("gauche", "droite") else ""))
+    if v.get("flaque"):
+        m.append("flaque de carburant au sol")
+    if v.get("debris"):
+        m.append("débris sur la chaussée")
     if v.get("foule"):
-        morceaux.append("foule sur place")
-    return " ; ".join(morceaux)
+        m.append("foule sur place" + (f" ({v['foule_taille']})" if v.get("foule_taille") else ""))
+    if v.get("secours_au_travail") and v["secours_au_travail"] != "aucun":
+        m.append(f"secours qui {v['secours_au_travail']}")
+    if v.get("reperes"):
+        m.append("repères visibles : " + ", ".join(f"« {r} »" for r in v["reperes"]))
+    for ph, x in (v.get("phases") or {}).items():
+        if x.get("etats") or x.get("secours"):
+            m.append(f"{ph} : " + ", ".join(x.get("etats") or []) + (f" ; secours qui {x['secours']}" if x.get("secours") and x["secours"] != "aucun" else ""))
+    return " ; ".join(b for b in m if b.strip())
 
 
 def observer(sujet, articles, dossier, journal=print):
@@ -239,7 +348,9 @@ def texte_pour_ia(v):
         return None
     return dict(titre="CE QUE MONTRENT LES VIDÉOS ET PHOTOS DE L'ÉVÉNEMENT (référence visuelle pour la reconstitution)",
                 texte=f"Vu sur {v['images']} images de {v['sources']} source(s) : {r}. Reconstitue la scène avec CES détails "
-                      "(moment, route, voies, véhicules et leurs couleurs, état des véhicules, fumée).",
+                      "(moment, route, voies, terre-plein, immeubles, véhicules : nombre, couleur, état, côté des dégâts, position "
+                      "sur la route ; feu, fumée et son sens, flaque, débris, foule, travail des secours, ce qu'on voit avant / "
+                      "pendant / après). Ce qui n'est pas vu reste simple ; aucun événement ajouté.",
                 media="Témoins visuels", lien="")
 
 

@@ -606,7 +606,13 @@ def _regarder_anime(lots, script, fautifs, B, journal, sans_ia):
         try:
             for k in range(0, len(lots), 5):
                 paquet = lots[k:k + 5]
-                d, qui = ia.regarder_json(CONSIGNE_3D, "\n".join(f"Image {j + 1} = phrase « {ph[n]['ecrit']} »" for j, (n, _) in enumerate(paquet)),
+                from .temoins import resume as _vu       # (29/11) les VRAIES vidéos de l'événement servent de référence
+                ref = _vu(script.get("_visuel"))
+                d, qui = ia.regarder_json(CONSIGNE_3D, (f"RÉFÉRENCE — les vraies vidéos et photos de l'événement montrent : {ref}. "
+                                                        "Un écart flagrant avec cette référence (jour au lieu de nuit, mauvais "
+                                                        "véhicule, mauvaise couleur, mauvais état) est un défaut « incohérence ».\n"
+                                                        if ref else "")
+                                          + "\n".join(f"Image {j + 1} = phrase « {ph[n]['ecrit']} »" for j, (n, _) in enumerate(paquet)),
                                           [c for _, c in paquet], journal=journal)
                 for r in d.get("images") or []:
                     try:
