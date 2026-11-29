@@ -239,9 +239,19 @@ def _noter_restant(st, entetes):
         pass
 
 
+def date_du_jour():
+    """(Gizeh r15 du 29/11 : le rédacteur en chef a bloqué la vidéo car « 25 novembre 2026 est dans le futur » : les IA
+    croient vivre à la date de leurs connaissances) : la VRAIE date est donnée à chaque IA."""
+    import datetime
+    mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+    j = datetime.date.today()
+    return (f"\n\nDATE DU JOUR : {j.day} {mois[j.month - 1]} {j.year}. Tes connaissances peuvent être plus anciennes : "
+            "une date récente ou de cette année n'est PAS une erreur ni une date « dans le futur ».")
+
+
 def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(), journal=print):
     """Pose la question à la première IA gratuite qui répond. Renvoie (objet JSON, « fournisseur:modèle »)."""
-    messages = [{"role": "system", "content": consigne}, {"role": "user", "content": texte}]
+    messages = [{"role": "system", "content": consigne + date_du_jour()}, {"role": "user", "content": texte}]
     derniere = "aucune clé d'IA gratuite (secrets MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)"
     for fourn in [f for f in disponibles() if f not in exclure]:
         derniere = "tous ses modèles ont atteint leur limite du jour pendant ce passage"
@@ -293,7 +303,7 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
     de tous les fournisseurs avec des pauses de 15 s → la vidéo est restée bloquée plus d'une heure)."""
     fin = time.time() + delai if delai else None
     contenu = [{"type": "text", "text": texte}] + [{"type": "image_url", "image_url": {"url": _image_b64(c)}} for c in images[:5]]
-    messages = [{"role": "system", "content": consigne}, {"role": "user", "content": contenu}]
+    messages = [{"role": "system", "content": consigne + date_du_jour()}, {"role": "user", "content": contenu}]
     derniere = "aucune IA qui voit les images (GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY)"
     for fourn in [f for f in VISION_ORDRE if a_cle(f) and f not in exclure and f not in _SAUTES]:
         for modele in [m for m in modeles(fourn, vision=True) if (fourn, m) not in _MORTS]:

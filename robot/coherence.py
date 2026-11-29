@@ -97,6 +97,21 @@ def stat_generale(t):
     return bool(re.search(STAT_GENERALE, _p(t)))
 
 
+# (Gizeh r15 du 29/11 : « 4 blessés se trouvent dans un état critique » pris pour un 2e bilan → « 21 blessés » retiré et
+# « 4 BLESSÉS » affiché) : une PARTIE du bilan (état critique, graves, parmi eux…) n'est ni le bilan ni une contradiction
+QUALIFIE = r"\s*(?:graves?|grièvement|gravement|sérieusement|légers?|légèrement)\b"   # (« 3 blessés légers » peut être TOUT le bilan)
+SOUS_ENSEMBLE = (r"\s*(?:en urgence absolue|"
+                 r"(?:\w+\s+){0,3}(?:dans un état|en état) (?:critique|grave|sérieux|désespéré)|(?:sont |restent )?entre la vie et la mort)")
+
+
+def partiel(t, fin):
+    """Vrai si le chiffre qui finit à la position `fin` de `t` n'est qu'une PARTIE du bilan (« 4 blessés graves »,
+    « 4 blessés se trouvent dans un état critique », « dont 4 blessés »)."""
+    t = str(t or "")
+    debut = t[max(0, fin - 60):fin].lower()
+    return bool(re.match(SOUS_ENSEMBLE, t[fin:fin + 60], re.I)) or bool(re.search(r"\b(?:dont|parmi (?:eux|elles|lesquels))\s+\S+\s+\S+$", debut))
+
+
 def _p(t):
     return en_chiffres(str(t or "")).lower()
 
@@ -202,8 +217,10 @@ def _bilan_sans_contradiction(script, journal):
         for i, p in enumerate(ph[:-1]):
             if stat_generale(p.get("ecrit")):
                 continue
-            for m in re.finditer(rf"\b(\d{{1,6}})\s+(?:{motif})\b", en_chiffres(p.get("ecrit") or ""), re.I):
-                vus.append((i, int(m.group(1))))
+            t = en_chiffres(p.get("ecrit") or "")
+            for m in re.finditer(rf"\b(\d{{1,6}})\s+(?:{motif})\b", t, re.I):
+                if not partiel(t, m.end()) and not re.match(QUALIFIE, t[m.end():], re.I):   # (« 4 blessés graves » ≠ 2e bilan)
+                    vus.append((i, int(m.group(1))))
         if len({v for _, v in vus}) < 2:
             continue
         dernier = vus[-1][1]
@@ -404,7 +421,7 @@ def corriger(script, journal=print):
     vus |= {re.sub(r"\D", "", str(sc.get("valeur") or "")) for sc in anim.get("scenes") or []}
     for i, t in enumerate(textes[1:n - 1], start=1):
         for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b(?:\s+(?:sont|ont été|sont mortes|ont péri)?\s*(blessée?s?|tuée?s?|mortes?|disparue?s?|évacuée?s?))?", t)):
-            if m.group(1) in vus or not compte_utile(m.group(1), m.group(2)):
+            if m.group(1) in vus or not compte_utile(m.group(1), m.group(2)) or partiel(t, m.end(2)):
                 continue
             mot = m.group(3) or m.group(2)
             mot = {"blessées": "blessés", "blessée": "blessé", "tuées": "tués", "mortes": "morts"}.get(mot, mot)
@@ -469,7 +486,7 @@ def examiner(sb, script, duree_max_plan=9.5):
     affiches += " " + " ".join(str(sc.get("valeur") or "") for sc in scenes)
     for i, t in enumerate(textes[1:n - 1], start=1):
         for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t)):
-            if compte_utile(m.group(1), m.group(2)) and m.group(1) not in re.findall(r"\d+", affiches):
+            if compte_utile(m.group(1), m.group(2)) and not partiel(t, m.end()) and m.group(1) not in re.findall(r"\d+", affiches):
                 pbs.append(f"chiffre du bilan jamais affiché : {m.group(0)}")
     return list(dict.fromkeys(pbs))
 
@@ -533,7 +550,7 @@ def contrat(script):
                 if type_ != "bulldozer" and re.search(motif, t):
                     ajouter("vu:" + type_, i, f"{type_} visible quand on en parle")
         for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t)):
-            if compte_utile(m.group(1), m.group(2)):
+            if compte_utile(m.group(1), m.group(2)) and not partiel(t, m.end()):
                 ajouter("chiffre:" + m.group(1), i, f"« {m.group(0)} » affiché")
     if a3d and est_citerne(script):
         ajouter("type:citerne", None, "le camion est un camion-citerne")
@@ -633,6 +650,14 @@ def note(script, anim=None):
     return dict(faits=len(faits) + len(inv), montres=len(faits) + len(inv) - len(manque), manque=manque)
 
 
+def phrase_essentielle(t):
+    """Vrai si la phrase porte un fait du récit (choc, feu, explosion, renversement, chiffre du bilan) : elle n'est jamais
+    retirée pour une voix ratée (r15)."""
+    t = _p(t)
+    return bool(re.search("|".join((CHOC, FEU, EXPLOSION, RENVERSE)), t)) or \
+        bool(re.search(rf"\b\d{{1,6}}\s+(?:{UNITES_BILAN})\b", t) and not stat_generale(t))
+
+
 def faits_du_texte(script):
     """Les faits ESSENTIELS d'un texte, pour voir ce qu'un texte refait aurait perdu : chiffres du bilan et événements."""
     t = " ".join(_phrases(script)[:-1])
@@ -641,7 +666,8 @@ def faits_du_texte(script):
         if stat_generale(phrase):
             continue
         for m in re.finditer(r"\b(\d{1,6})\s+(morts?|décès|victimes?|blessés?|disparus?)\b", phrase):
-            derniers[m.group(2).rstrip("s")[:5]] = m.group(0)
+            if not partiel(phrase, m.end()):                  # (r15 : « 4 blessés dans un état critique » ≠ le bilan)
+                derniers[m.group(2).rstrip("s")[:5]] = m.group(0)
     faits = {f"« {v} »" for v in derniers.values()}
     for nom, motif in (("le choc", CHOC), ("l'incendie", FEU), ("l'explosion", EXPLOSION), ("le renversement", RENVERSE)):
         if re.search(motif, t):

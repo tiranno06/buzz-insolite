@@ -1214,3 +1214,17 @@ seul un feu encore allumé à l'arrivée compte ; 4) « Des images montrent des 
 réouverture (la 3D, sans feu, était jugée fausse) → `coherence._feu_a_sa_place` la remet avant la fin du feu ; 5) « une
 quarantaine d'ambulances » jamais affiché → `en_chiffres` : « une quarantaine » = 40 (« des dizaines » jamais changé) ;
 6) étiquettes d'objets HORS champ ramenées au bord et superposées → cachées (scenes3d.js). Tests : `TestCorrectionsR14`.
+
+## Analyse de Gizeh r15 (29/11, 69 MIN, « à vérifier » 40/100) et corrections
+Bons : feu maîtrisé avant le bulldozer (V6), 40 AMBULANCES affichées (4 ambulances en renfort), fiche des faits 16/16, route
+rouverte propre (V9). Défauts → règles pour TOUTES les vidéos : 1) **la même phrase (« Mostafa Madbouly ») refaite 4 fois, une
+fois par tour, et toute la 3D redessinée à chaque fois (4 × 7 min)** → l'échelle de la voix (nouvelle prise → mots simplifiés →
+phrase retirée) se fait EN ENTIER dans `corriger_ecrans`, sans redessiner (Whisper juge chaque prise) ; 6 prises au plus
+(`prises`), puis laissée au bulletin ; la phrase est retirée si la vidéo garde 62 s d'après les durées RÉELLES (`_duree_sans` ;
+l'estimation disait < 62 s pour 71 s), jamais une phrase qui porte un fait (`coherence.phrase_essentielle`) ; 2) « 4 blessés dans
+un état critique » pris pour un 2e bilan → « 21 blessés » RETIRÉ du texte et « 4 BLESSÉS » affiché → `coherence.partiel` (état
+critique, entre la vie et la mort, dont / parmi eux ; « graves / légers » seulement pour la contradiction) : une partie du bilan
+n'est ni le bilan ni une contradiction ; 3) rédacteur en chef : « 25 novembre 2026 est dans le futur » → `ia.date_du_jour()`
+ajoutée à la consigne de CHAQUE IA ; 4) carte satellite de jour jugée « incohérente » pour un drame de nuit → `CONSIGNE_3D` : une
+carte est toujours une image de jour. Non corrigé (extérieur) : « aucune 2e IA disponible » (Mistral 402, OpenRouter limite du
+jour, GitHub Models en panne, Groq `llama-3.1-8b-instant` retiré) → règle « faits non vérifiés ». Tests : `TestCorrectionsR15`.

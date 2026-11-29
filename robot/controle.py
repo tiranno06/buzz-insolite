@@ -591,7 +591,9 @@ image on te donne la phrase dite à ce moment. Signale seulement les VRAIS défa
 - "incoherent" : ce qu'on voit contredit la phrase (ex. un choc alors que la phrase parle des secours, un véhicule intact alors
   qu'il vient d'exploser) ;
 - "texte" : un encadré ou une étiquette cache l'action principale.
-Une maquette simple, des couleurs vives, des flammes en particules sont NORMALES : ce ne sont pas des défauts.
+Une maquette simple, des couleurs vives, des flammes en particules sont NORMALES : ce ne sont pas des défauts. Une CARTE
+satellite (vue de la Terre d'en haut, pays ou ville repérés) est TOUJOURS une image de jour, même pour un drame de nuit : ce
+n'est pas un défaut (r15). Une carte qui situe le lieu pendant une phrase de date / de lieu n'est pas incohérente.
 Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "flotte" | "camera" | "vide" | "incoherent" | "texte",
 "explication": "…"}]}"""
 
@@ -749,27 +751,45 @@ def corriger_ecrans(script, fautifs, dossier, B, journal=print, nom_voix="", vit
             p["ecran"] = " ".join((p.get("ecran") or "").split()[:2])[:14] if l["essais"] == 1 else ""
             l["solution"] = "titre raccourci" if p["ecran"] else "titre retiré"
         elif action == "voix":
-            n = l["essais"]
-            # Chatterbox coûte ~1 min par phrase : la phrase a DÉJÀ été refaite 2 fois à l'étape de la voix, donc on passe tout de
-            # suite à des mots plus simples (avant : 2 essais de plus à l'identique, puis encore 2… la vidéo GTA a pris 99 min).
-            if n in (1, 3) or n > 4:
-                try:
-                    d, _ = ia.demander_json(CONSIGNE_SIMPLIFIER, p["ecrit"], temperature=0.6, journal=journal)
-                    if simplification_valable(p["ecrit"], str(d.get("ecrit") or d.get("voix") or "")):
-                        p["voix"] = nombres.dire_les_nombres(str(d["voix"])); p["ecrit"] = str(d.get("ecrit") or d["voix"])
-                        l["solution"] = "phrase simplifiée puis refaite"
-                    else:                                  # réponse absurde de l'IA (« 18 7 18 », vidéo CAN r13) : refusée
-                        journal(f"  écran {i + 1} : simplification refusée (« {str(d.get('ecrit') or d.get('voix'))[:40]} »)")
-                except ia.AucuneIA:
-                    pass
-            if n >= 3 and 0 < i < len(ph) - 1 and duree_estimee(ph[:i] + ph[i + 1:]) >= 62:
-                commun.retirer_phrase(script, i)         # dernier recours : la phrase est retirée (vidéo assez longue)
-                l.update(solution="phrase retirée", corrige=True)
+            # (Gizeh r15 du 29/11 : la MÊME phrase refaite une fois par tour, 4 tours, chaque fois toute la 3D redessinée
+            # — 30 min perdues — et jamais réussie) : toute l'échelle est montée ICI, sans rien redessiner (une prise de
+            # voix se contrôle seule par Whisper) : nouvelle prise → mots simplifiés → phrase retirée ; la vidéo n'est
+            # redessinée qu'UNE fois après
+            if l.get("prises", 0) >= 6:                  # 6 prises déjà : on ne redessine plus la vidéo pour rien
+                journal(f"  écran {i + 1} : voix toujours imparfaite après 6 prises, laissée au bulletin")
                 continue
-            p.pop("mots", None); p.pop("_voix_defaut", None)
-            V.oublier(p, nom_voix, vitesse, os.path.join(dossier, "memoire_voix"))
-            V.preparer([p], nom_voix, vitesse, journal, memoire=os.path.join(dossier, "memoire_voix"))
-            l.setdefault("solution", "voix refaite")
+            for k in range(3):
+                n = l["prises"] = l.get("prises", 0) + 1
+                from . import coherence
+                if n >= 3 and 0 < i < len(ph) - 1 and _duree_sans(ph, i) >= 62 and not coherence.phrase_essentielle(p.get("ecrit")):
+                    commun.retirer_phrase(script, i)     # dernier recours : la phrase est retirée (vidéo assez longue)
+                    l.update(solution="phrase retirée", corrige=True)
+                    break
+                if n in (1, 2) or n > 4:
+                    try:
+                        d, _ = ia.demander_json(CONSIGNE_SIMPLIFIER, p["ecrit"], temperature=0.6, journal=journal)
+                        if simplification_valable(p["ecrit"], str(d.get("ecrit") or d.get("voix") or "")):
+                            p["voix"] = nombres.dire_les_nombres(str(d["voix"])); p["ecrit"] = str(d.get("ecrit") or d["voix"])
+                            l["solution"] = "phrase simplifiée puis refaite"
+                        else:                              # réponse absurde de l'IA (« 18 7 18 », vidéo CAN r13) : refusée
+                            journal(f"  écran {i + 1} : simplification refusée (« {str(d.get('ecrit') or d.get('voix'))[:40]} »)")
+                    except ia.AucuneIA:
+                        pass
+                p.pop("mots", None); p.pop("_voix_defaut", None)
+                V.oublier(p, nom_voix, vitesse, os.path.join(dossier, "memoire_voix"))
+                V.preparer([p], nom_voix, vitesse, journal, memoire=os.path.join(dossier, "memoire_voix"))
+                l.setdefault("solution", "voix refaite")
+                if not p.get("_voix_defaut"):
+                    break
+
+
+def _duree_sans(ph, i):
+    """Durée de la vidéo sans la phrase i : durées RÉELLES des voix quand elles existent (r15 : l'estimation à 3,5 mots/s
+    disait moins de 62 s pour une vidéo de 71 s → la phrase n'était jamais retirée), sinon l'estimation."""
+    reste = ph[:i] + ph[i + 1:]
+    if all(q.get("duree") for q in reste):
+        return sum(float(q["duree"]) + float(q.get("_pause") or 0.18) for q in reste) + 1.0
+    return duree_estimee(reste)
 
 
 def place_ajout(a, ph):

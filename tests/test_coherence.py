@@ -706,3 +706,38 @@ class TestCorrectionsR14(unittest.TestCase):
     def test_controle_final_corrige_la_voix_meme_sans_correction_3d(self):
         src = open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8").read()
         self.assertIn("if not corrige_3d and not fautifs:", src)
+
+
+class TestCorrectionsR15(unittest.TestCase):
+    """Gizeh r15 (29/11, 40/100, 69 min) : défauts devenus règles pour toutes les vidéos."""
+
+    def test_une_partie_du_bilan_n_est_pas_une_contradiction(self):
+        textes = ["31 morts.", "Le bilan : 31 morts et 21 blessés.", "4 blessés se trouvent dans un état critique.",
+                  "Et toi ?"]
+        script = {"phrases": [{"ecrit": t, "voix": t} for t in textes]}
+        self.assertEqual(coherence._bilan_sans_contradiction(script, lambda *a: None), 0)
+        self.assertIn("21 blessés", script["phrases"][1]["ecrit"])
+        self.assertTrue(coherence.partiel("dont 4 blessés graves", len("dont 4 blessés")))
+        s2 = {"phrases": [{"ecrit": t, "voix": t} for t in ["a", "21 blessés.", "4 blessés graves.", "Et toi ?"]]}
+        self.assertEqual(coherence._bilan_sans_contradiction(s2, lambda *a: None), 0)
+        self.assertFalse(coherence.partiel("21 blessés selon les autorités", len("21 blessés")))
+        self.assertEqual(coherence.faits_du_texte(script) & {"« 4 blessés »"}, set())
+
+    def test_phrase_essentielle_jamais_retiree(self):
+        self.assertFalse(coherence.phrase_essentielle("Le Premier ministre exige des investigations approfondies."))
+        self.assertTrue(coherence.phrase_essentielle("Le liquide inflammable s'embrase sur la route."))
+        self.assertTrue(coherence.phrase_essentielle("Le bilan est de 31 morts."))
+
+    def test_duree_reelle_pour_retirer_une_phrase(self):
+        from robot import controle
+        ph = [{"voix": "un deux", "ecrit": "un deux", "duree": 4.0} for _ in range(18)]
+        self.assertGreaterEqual(controle._duree_sans(ph, 5), 62)
+
+    def test_voix_refaite_sans_redessiner_a_chaque_essai(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", "robot", "controle.py"), encoding="utf-8").read()
+        self.assertIn('l.get("prises", 0) >= 6', src)
+
+    def test_date_du_jour_donnee_aux_ia(self):
+        from robot import ia
+        import datetime
+        self.assertIn(str(datetime.date.today().year), ia.date_du_jour())
