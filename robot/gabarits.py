@@ -248,7 +248,8 @@ def _completer(f, script):
     acteurs = [a for a in f.get("acteurs") or [] if isinstance(a, dict) and a.get("id")]
     deroule = [e for e in f.get("deroule") or [] if isinstance(e, dict)]
     texte_tout = " ".join(p["ecrit"] for p in script["phrases"]).lower()
-    if "citerne" in texte_tout and not any(a.get("type") == "citerne" for a in acteurs):
+    from .coherence import est_citerne
+    if est_citerne(script) and not any(a.get("type") == "citerne" for a in acteurs):
         # « camion-citerne » dans le texte, mais l'IA a mis « camion » (Gizeh, 27/11 : un petit camion blanc à l'écran)
         c = next((a for a in acteurs if a.get("type") in ("camion", "camionnette")), None)
         if c:
@@ -257,7 +258,7 @@ def _completer(f, script):
     if not principal:                                   # aucun véhicule nommé : celui que l'événement suppose
         t0 = {"crash_avion": "avion", "naufrage": "bateau", "deraillement": "train"}.get(typ, "camion")
         texte = " ".join(p["ecrit"] for p in script["phrases"]).lower()
-        if typ in ("accident_route", "incendie", "explosion") and "citerne" in texte:
+        if typ in ("accident_route", "incendie", "explosion") and est_citerne(script):
             t0 = "citerne"
         elif typ in ("incendie", "explosion") and not re.search(r"camion|voiture|\bbus\b|véhicule", texte):
             t0 = "batiment"                             # usine, entrepôt, immeuble : c'est le bâtiment qui brûle / explose

@@ -1169,3 +1169,10 @@ Tests : `TestCorrectionsR11`.
   ratés de suite = IA saturée → arrêt (`Arret`), budget de 12 min en tout (`BUDGET_S`, téléchargements arrêtés à mi-budget),
   regards par 3 en même temps (`_en_parallele`), durée au journal (« 👁️ témoins visuels faits en … min »). Les témoins aident
   la 3D mais ne retiennent JAMAIS la vidéo. Tests : `TestTemoinsNeBloquentJamais`.
+- **Camion de carburant = camion-citerne (29/11, l'auteur dans l'aperçu de la r12 : « un petit véhicule normal se renverse au
+  lieu du camion-citerne »)** : le texte disait « un camion transportant du carburant » (sans le mot « citerne ») → petit camion
+  de livraison Kenney (9 m). `coherence.est_citerne` (texte, titre du sujet `script["sujet_titre"]`, ou citerne VUE sur les vraies
+  vidéos ; `CITERNE` : transporte / chargé de carburant, essence, gaz, pétrole, produits chimiques…, « camion de carburant »,
+  tanker) → `corriger` change le camion principal en citerne dans TOUTES les scènes (circulation et bouchon jamais touchés),
+  `gabarits` aussi, et le fait « type:citerne » est dans la fiche des faits (la garde refuse toute correction qui le défait).
+  Tests : `TestCamionDeCarburant`.

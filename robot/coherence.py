@@ -38,6 +38,22 @@ CITES = (("ambulance", r"ambulance|secours|blessés? (?:sont|ont été) (?:pris|
 UNITES_BILAN = r"morts?|décès|victimes?|blessés?|personnes?|ambulances?|véhicules?|voitures?|maisons?|habitants?|familles?|disparus?"
 
 
+# (29/11, r12 vue par l'auteur dans l'aperçu : « un camion transportant du carburant » → un petit camion de livraison à
+# l'écran au lieu du camion-citerne). Un camion qui transporte un liquide ou un gaz EST une citerne, que le mot « citerne »
+# soit écrit ou non (texte, titre du sujet, ou vu sur les vraies vidéos).
+CITERNE = (r"citerne|tanker|\b(?:transport\w*|charg\w*|rempli\w*|plein)\b[^.]{0,30}\b(?:carburant|essence|gazole|diesel|fioul|"
+           r"fuel|kérosène|hydrocarbures?|pétrole|gaz|propane|butane|produits? chimiques?|acide|lait|eau)\b|"
+           r"\bcamion\w*[- ](?:de |d['’])?(?:carburant|essence|gaz|pétrole|fuel)\b")
+
+
+def est_citerne(script):
+    """Le camion de l'histoire est-il une CITERNE ? (texte, titre, sujet, ou vu sur les vraies vidéos)"""
+    from . import temoins  # noqa: F401  (la fiche visuelle vient de temoins.fusionner)
+    t = " ".join([_p(p.get("ecrit")) for p in script.get("phrases") or []] + [_p(script.get("titre")), _p(script.get("sujet_titre"))])
+    vus = ((script.get("_visuel") or {}).get("vehicules") or {})
+    return bool(re.search(CITERNE, t)) or "citerne" in vus
+
+
 def compte_utile(n, unite):
     """Un chiffre du bilan à afficher : toujours pour les personnes ; pour les choses (voitures, maisons…) à partir de 3
     (« deux voitures » écrit en lettres n'est pas un bilan)."""
@@ -220,6 +236,15 @@ def corriger(script, journal=print):
     """Rend la reconstitution fidèle au texte (avant les règles physiques, qui passent ensuite). Renvoie les corrections."""
     anim = script.get("animation") or {}
     retirer_inventions(script, journal)              # 0. rien d'inventé (29/11)
+    if est_citerne(script):                          # 0 bis. le camion qui transporte du carburant EST une citerne
+        for sc in _scenes3d(anim):
+            if any(o.get("type") == "citerne" for o in sc.get("objets") or []):
+                continue
+            principal = next((o for o in sc.get("objets") or [] if o.get("type") in ("camion", "camionnette")
+                              and not str(o.get("id")).startswith(PROTEGES)), None)
+            if principal:
+                principal["type"] = "citerne"; principal.pop("couleur", None)
+                journal(f"  📏 cohérence : « {principal['id']} » devient un camion-citerne (le texte parle d'un camion de carburant)")
     textes = _phrases(script)
     faits = []
     n = len(textes)
@@ -438,6 +463,8 @@ def contrat(script):
         for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t):
             if compte_utile(m.group(1), m.group(2)):
                 ajouter("chiffre:" + m.group(1), i, f"« {m.group(0)} » affiché")
+    if a3d and est_citerne(script):
+        ajouter("type:citerne", None, "le camion est un camion-citerne")
     if a3d:
         ajouter("pas_de_retour", None, "un véhicule accidenté ne repart jamais")
     ajouter("question", n - 1, "une seule question, à la fin")
@@ -480,6 +507,8 @@ def verifier(script, anim=None):
                 ok = t in types.values()
         elif c.startswith("chiffre:"):
             ok = c.split(":")[1] in nombres
+        elif c == "type:citerne":
+            ok = all(any(o.get("type") == "citerne" for o in sc.get("objets") or []) for sc in _scenes3d(anim))
         elif c == "question":
             q = [i for i, t in enumerate(textes) if "?" in t]
             ok = len(q) <= 1 and (not q or q[-1] == len(textes) - 1)

@@ -398,6 +398,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 from . import gabarits, temoins
                 # (29/11) TÉMOINS VISUELS : les vidéos (TikTok des médias, vidéos des articles) et photos de presse de
                 # l'événement sont REGARDÉES par une IA (jamais montrées) ; ce qu'elles montrent guide la reconstitution
+                script["sujet_titre"] = sujet.get("titre", "")   # (le titre du sujet dit souvent « camion-citerne »)
                 if "_visuel" not in script:
                     try:
                         script["_visuel"] = temoins.observer(sujet, E["articles"], dossier, journal, script=script)

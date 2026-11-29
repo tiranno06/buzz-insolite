@@ -314,6 +314,7 @@ class TestTemoinsVisuels(unittest.TestCase):
         self.assertTrue(all(sc["moment"] == "nuit" and sc.get("fumee_dense") for sc in s3))
         self.assertTrue(any(o.get("couleur") == temoins.COULEURS["rouge"] for sc in s3 for o in sc["objets"] if o["type"] == "camion"))
         self.assertEqual([sc.get("actions") for sc in s["animation"]["scenes"]], actions_avant)   # aucun événement ajouté
+        coherence.corriger(s, lambda *a: None)          # les vidéos montrent une CITERNE : le camion en devient une
         self.assertEqual(coherence.verifier(s), [])
 
     def test_un_fait_vu_compte_comme_source(self):
@@ -534,3 +535,47 @@ class TestTemoinsNeBloquentJamais(unittest.TestCase):
             with self.assertRaises(ia.AucuneIA):
                 ia.regarder_json("c", "t", ["a.jpg"], journal=lambda *a: None, delai=4)
             self.assertLess(time.time() - t, 6)
+
+
+class TestCamionDeCarburant(unittest.TestCase):
+    """r12 (29/11, vue par l'auteur dans l'aperçu) : « un camion transportant du carburant » dessiné en petit camion."""
+
+    def _s(self, phrase):
+        return {"phrases": [{"ecrit": "Un mur de flammes."}, {"ecrit": phrase}, {"ecrit": "Et toi ?"}],
+                "animation": {"scenes": [{"type": "3d", "phrases": [1], "objets": [{"id": "principal", "type": "camion", "couleur": "#8a9099"},
+                                                                                   {"id": "bouchon2", "type": "camion"}],
+                                          "actions": [{"objet": "principal", "faire": "se_coucher", "phrase": 1}]}]}}
+
+    def test_camion_de_carburant_devient_citerne(self):
+        from robot import coherence
+        s = self._s("Sur le périphérique de Gizeh, un camion transportant du carburant se renverse.")
+        self.assertTrue(coherence.est_citerne(s))
+        self.assertIn("le camion est un camion-citerne", coherence.verifier(s))
+        coherence.corriger(s, lambda *a: None)
+        types = {o["id"]: o["type"] for o in s["animation"]["scenes"][0]["objets"]}
+        self.assertEqual(types, {"principal": "citerne", "bouchon2": "camion"})     # la circulation n'est pas touchée
+        self.assertEqual(coherence.verifier(s), [])
+
+    def test_titre_ou_videos_disent_citerne(self):
+        from robot import coherence
+        s = self._s("Un camion se renverse sur l'autoroute.")
+        self.assertFalse(coherence.est_citerne(s))
+        s["sujet_titre"] = "Camion-citerne en feu à Gizeh"
+        self.assertTrue(coherence.est_citerne(s))
+        s2 = self._s("Un camion se renverse sur l'autoroute.")
+        s2["_visuel"] = {"vehicules": {"citerne": {"vu": 5}}}
+        self.assertTrue(coherence.est_citerne(s2))
+
+    def test_un_simple_camion_reste_un_camion(self):
+        from robot import coherence
+        self.assertFalse(coherence.est_citerne(self._s("Un camion de déménagement percute un pont.")))
+
+    def test_la_garde_refuse_de_remettre_un_petit_camion(self):
+        from robot import coherence
+        s = self._s("Un camion chargé d'essence bascule.")
+        coherence.corriger(s, lambda *a: None)
+        def casse():
+            s["animation"]["scenes"][0]["objets"][0]["type"] = "camion"
+            return 1
+        coherence.garde(s, "essai", casse, lambda *a: None)
+        self.assertEqual(s["animation"]["scenes"][0]["objets"][0]["type"], "citerne")
