@@ -1078,3 +1078,22 @@ longs et stables (5 coupures en 69 s), 3D vue avant le rendu, 2 rendus complets 
 Défaut : 51-60 s, la caméra suivait de petits « techniciens » de nuit → 9 s de route vide et sombre. Règle : un personnage
 SECONDAIRE (personne, foule) n'a jamais un plan pour lui seul, plan large sur le cœur de l'événement (sauf s'il est le
 sujet principal) (`realisateur._cam`). Test : `TestCorrectionsGizehR10`.
+
+## Cohérence de l'histoire et rejeu de Gizeh (29/11, l'auteur : « plus on corrige, moins l'histoire est précise »)
+Scan de la r10 : 21 erreurs (voiture du choc remplacée par une autre, bus jamais en feu, « 40 ambulances » jamais vues,
+plan de 38 s, carte sans épingle, chiffres du bilan jamais affichés, question posée au milieu, « bilan s'aligne à »…).
+Cause de la régression : chaque correction (physique, critique, contrôle 3D) modifiait la scène SANS revérifier qu'elle
+racontait encore le texte. `robot/coherence.py`, appliqué à CHAQUE vidéo :
+- `corriger_texte` (étape texte) : tournures fautives, une seule question (à la fin ; une question au milieu est retirée
+  ou réécrite en phrase de faits par l'IA), `script["question"]` = la vraie dernière question (`question_finale`).
+- `corriger` (après la réalisation, et de nouveau après le réalisateur critique) : qui percute = ce que dit le texte ;
+  chaque véhicule cité en feu brûle ; « N ambulances » = des ambulances visibles ; la caméra suit les secours et engins
+  cités (`sc.suivis`) ; fumée épaisse si le texte en parle ; chaque chiffre du bilan devient une étiquette (« 21 BLESSÉS »).
+- `examiner` (étape regles) : la reconstitution finale est comparée au texte (plan > 9,5 s, mauvais véhicule, épave qui
+  repart, feu dit mais pas montré, question pas à la fin, carte sans épingle, chiffre jamais affiché) → problème GRAVE
+  (« à vérifier », jamais publiée seule).
+Aussi : `realisateur._combler` (jamais un plan de plus de 8 s), épingle trouvée sans l'article (« du Caire »), horloge
+cachée sans heure dite, étiquettes écartées et jamais coupées au bord, voitures du bouchon cachées près de la caméra.
+**Rejeu** `tests/test_coherence.py` (vraies données de la r10 dans `tests/donnees/rejeu_gizeh`) : les 21 défauts doivent
+être trouvés sur l'ancien storyboard et `examiner` doit rendre zéro écart après correction. **Toute modification doit garder
+ce rejeu au vert.**

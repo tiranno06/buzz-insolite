@@ -1,0 +1,754 @@
+{
+ "titre": "Camion-citerne en feu à Gizeh",
+ "lieu": "Warraq, Gizeh, Égypte",
+ "question": "Et toi, que ferais-tu face à un tel brasier ? Dis-le en commentaire !",
+ "famille": "incendie_explosion",
+ "format": "buzz",
+ "animation": {
+  "titre": "Choc en **Égypte** : 31 morts",
+  "lieu_date": "LE CAIRE · MERCREDI 25 NOVEMBRE 2026",
+  "source": "Source : Ministère égyptien de la Santé",
+  "cles": {},
+  "scenes": [
+   {
+    "type": "3d",
+    "decor": "autoroute",
+    "moment": "nuit",
+    "objets": [
+     {
+      "id": "citerne",
+      "type": "citerne",
+      "voie": 2,
+      "position": 0.0
+     },
+     {
+      "id": "voiture",
+      "type": "voiture",
+      "voie": 2,
+      "position": -30.0
+     },
+     {
+      "id": "bus",
+      "type": "bus",
+      "voie": 1,
+      "position": 10.0
+     },
+     {
+      "id": "ambulance",
+      "type": "ambulance",
+      "voie": 3,
+      "position": -80.0
+     },
+     {
+      "id": "police",
+      "type": "police",
+      "voie": 3,
+      "position": -115.0
+     },
+     {
+      "id": "bouchon0",
+      "type": "voiture",
+      "voie": 1,
+      "position": -18.0
+     },
+     {
+      "id": "bouchon1",
+      "type": "voiture",
+      "voie": 2,
+      "position": -20.0
+     },
+     {
+      "id": "bouchon2",
+      "type": "camion",
+      "voie": 3,
+      "position": -22.0
+     },
+     {
+      "id": "bouchon3",
+      "type": "voiture",
+      "voie": 1,
+      "position": -27.0
+     },
+     {
+      "id": "bouchon4",
+      "type": "camionnette",
+      "voie": 2,
+      "position": -37.0
+     }
+    ],
+    "actions": [
+     {
+      "objet": "bus",
+      "faire": "heurter",
+      "phrase": 0,
+      "duree": 0.6,
+      "cible": "citerne",
+      "retard": 0.0
+     },
+     {
+      "objet": "citerne",
+      "faire": "se_coucher",
+      "phrase": 0,
+      "duree": 0.9,
+      "retard": 0.5
+     },
+     {
+      "objet": "citerne",
+      "faire": "deverser",
+      "phrase": 0,
+      "duree": 0.9,
+      "retard": 0.6
+     },
+     {
+      "objet": "citerne",
+      "faire": "bruler",
+      "phrase": 0,
+      "duree": 0.9,
+      "retard": 1.23
+     },
+     {
+      "objet": "bouchon0",
+      "faire": "bruler",
+      "phrase": 0,
+      "duree": 0.8,
+      "retard": 1.5
+     },
+     {
+      "objet": "bouchon1",
+      "faire": "bruler",
+      "phrase": 0,
+      "duree": 0.8,
+      "retard": 1.62
+     },
+     {
+      "objet": "bouchon2",
+      "faire": "bruler",
+      "phrase": 0,
+      "duree": 0.8,
+      "retard": 1.74
+     },
+     {
+      "objet": "bouchon3",
+      "faire": "bruler",
+      "phrase": 0,
+      "duree": 0.8,
+      "retard": 1.8599999999999999
+     },
+     {
+      "objet": "bouchon4",
+      "faire": "bruler",
+      "phrase": 0,
+      "duree": 0.8,
+      "retard": 1.98
+     }
+    ],
+    "reperes": [],
+    "etiquettes": [],
+    "accroche": true,
+    "phrases": [
+     0
+    ],
+    "cadres": {
+     "0": "large",
+     "9": "large",
+     "10": "large"
+    }
+   },
+   {
+    "type": "carte",
+    "zone": null,
+    "nuit": true,
+    "departements": [],
+    "pays": [
+     {
+      "iso": "EGY",
+      "couleur": "rouge"
+     }
+    ],
+    "lieux": [
+     "Le Caire, Égypte"
+    ],
+    "effet": null,
+    "etiquettes": [
+     "LE CAIRE"
+    ],
+    "phrases": [
+     1
+    ],
+    "points": []
+   },
+   {
+    "type": "3d",
+    "cadres": {
+     "2": "suivi",
+     "3": "cote",
+     "4": "face",
+     "5": "dessus",
+     "6": "large",
+     "9": "large",
+     "14": "large",
+     "0": "large",
+     "10": "large"
+    },
+    "decor": "autoroute",
+    "moment": "nuit",
+    "objets": [
+     {
+      "id": "citerne",
+      "type": "citerne",
+      "voie": 2,
+      "position": 0.0
+     },
+     {
+      "id": "voiture",
+      "type": "voiture",
+      "voie": 2,
+      "position": -30.0
+     },
+     {
+      "id": "bus",
+      "type": "bus",
+      "voie": 1,
+      "position": 10.0
+     },
+     {
+      "id": "ambulance",
+      "type": "ambulance",
+      "voie": 3,
+      "position": -80.0
+     },
+     {
+      "id": "bulldozer",
+      "type": "bulldozer",
+      "voie": 2,
+      "position": -38.7
+     },
+     {
+      "id": "police",
+      "type": "police",
+      "voie": 3,
+      "position": -115.0
+     },
+     {
+      "id": "techniciens",
+      "type": "personne",
+      "voie": 1,
+      "position": 26.0
+     },
+     {
+      "id": "bouchon0",
+      "type": "voiture",
+      "voie": 1,
+      "position": -160.0
+     },
+     {
+      "id": "bouchon1",
+      "type": "voiture",
+      "voie": 2,
+      "position": -172.0
+     },
+     {
+      "id": "bouchon2",
+      "type": "camion",
+      "voie": 3,
+      "position": -184.0
+     },
+     {
+      "id": "bouchon3",
+      "type": "voiture",
+      "voie": 1,
+      "position": -196.0
+     },
+     {
+      "id": "bouchon4",
+      "type": "camionnette",
+      "voie": 2,
+      "position": -208.0
+     }
+    ],
+    "actions": [
+     {
+      "objet": "citerne",
+      "faire": "apparaitre",
+      "phrase": 2,
+      "duree": 1.0
+     },
+     {
+      "objet": "citerne",
+      "faire": "avancer",
+      "phrase": 2,
+      "duree": 3.0,
+      "vers_position": 0
+     },
+     {
+      "objet": "bus",
+      "faire": "heurter",
+      "phrase": 2,
+      "duree": 2.2,
+      "cible": "citerne"
+     },
+     {
+      "objet": "bouchon0",
+      "faire": "avancer",
+      "phrase": 2,
+      "duree": 3.0,
+      "vers_position": -18,
+      "retard": 0.0
+     },
+     {
+      "objet": "bouchon1",
+      "faire": "avancer",
+      "phrase": 2,
+      "duree": 3.0,
+      "vers_position": -20,
+      "retard": 0.3
+     },
+     {
+      "objet": "bouchon2",
+      "faire": "avancer",
+      "phrase": 2,
+      "duree": 3.0,
+      "vers_position": -22,
+      "retard": 0.6
+     },
+     {
+      "objet": "bouchon3",
+      "faire": "avancer",
+      "phrase": 2,
+      "duree": 3.0,
+      "vers_position": -27,
+      "retard": 0.8999999999999999
+     },
+     {
+      "objet": "citerne",
+      "faire": "se_coucher",
+      "phrase": 2,
+      "duree": 1.0,
+      "retard": 2.5
+     },
+     {
+      "objet": "citerne",
+      "faire": "deverser",
+      "phrase": 3,
+      "duree": 3.0
+     },
+     {
+      "objet": "citerne",
+      "faire": "bruler",
+      "phrase": 3,
+      "duree": 1.0
+     },
+     {
+      "objet": "bouchon0",
+      "faire": "bruler",
+      "phrase": 4,
+      "duree": 1.0,
+      "retard": 0.3
+     },
+     {
+      "objet": "bouchon1",
+      "faire": "bruler",
+      "phrase": 4,
+      "duree": 1.0,
+      "retard": 1.0
+     },
+     {
+      "objet": "bouchon2",
+      "faire": "bruler",
+      "phrase": 4,
+      "duree": 1.0,
+      "retard": 1.7
+     },
+     {
+      "objet": "ambulance",
+      "faire": "avancer",
+      "phrase": 6,
+      "duree": 2.2,
+      "vers_position": -40.0
+     },
+     {
+      "objet": "bulldozer",
+      "faire": "avancer",
+      "phrase": 9,
+      "duree": 4.0,
+      "vers_position": -26.7
+     },
+     {
+      "objet": "bouchon0",
+      "faire": "eteindre",
+      "phrase": 9,
+      "duree": 3.0,
+      "retard": 0.0
+     },
+     {
+      "objet": "bulldozer",
+      "faire": "apparaitre",
+      "phrase": 9,
+      "duree": 0.6,
+      "retard": 0.0
+     },
+     {
+      "objet": "bouchon1",
+      "faire": "eteindre",
+      "phrase": 9,
+      "duree": 3.0,
+      "retard": 0.15
+     },
+     {
+      "objet": "bouchon2",
+      "faire": "eteindre",
+      "phrase": 9,
+      "duree": 3.0,
+      "retard": 0.3
+     },
+     {
+      "objet": "citerne",
+      "faire": "eteindre",
+      "phrase": 9,
+      "duree": 3.0,
+      "retard": 0.45
+     },
+     {
+      "objet": "police",
+      "faire": "avancer",
+      "phrase": 11,
+      "duree": 2.2,
+      "vers_position": -40.0
+     },
+     {
+      "objet": "techniciens",
+      "faire": "avancer",
+      "phrase": 12,
+      "duree": 2.2,
+      "vers_position": 12
+     },
+     {
+      "objet": "techniciens",
+      "faire": "apparaitre",
+      "phrase": 12,
+      "duree": 0.6,
+      "retard": 0.0
+     },
+     {
+      "objet": "citerne",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 1.0
+     },
+     {
+      "objet": "voiture",
+      "faire": "avancer",
+      "phrase": 14,
+      "duree": 2.2,
+      "vers_position": 80
+     },
+     {
+      "objet": "bus",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "ambulance",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "bulldozer",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "police",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "techniciens",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "bouchon0",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "bouchon1",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "bouchon2",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     },
+     {
+      "objet": "bouchon3",
+      "faire": "disparaitre",
+      "phrase": 14,
+      "duree": 0.6,
+      "retard": 0.05
+     }
+    ],
+    "reperes": [
+     {
+      "objet": "citerne",
+      "texte": "le camion-citerne",
+      "phrase": 2
+     },
+     {
+      "objet": "voiture",
+      "texte": "la voiture percutant le cami",
+      "phrase": 14
+     },
+     {
+      "objet": "bus",
+      "texte": "le bus de passagers",
+      "phrase": 2
+     }
+    ],
+    "etiquettes": [
+     {
+      "texte": "UN CAMION BASCULE",
+      "phrase": 2,
+      "style": ""
+     },
+     {
+      "texte": "MUR DE FEU",
+      "phrase": 3,
+      "style": ""
+     },
+     {
+      "texte": "VÉHICULES TOUCHÉS",
+      "phrase": 4,
+      "style": ""
+     }
+    ],
+    "phrases": [
+     2,
+     3,
+     4
+    ],
+    "rouvert": 14
+   },
+   {
+    "type": "suite",
+    "phrases": [
+     5,
+     6,
+     7
+    ],
+    "etiquettes": []
+   },
+   {
+    "type": "suite",
+    "phrases": [
+     8,
+     9,
+     10
+    ],
+    "etiquettes": []
+   },
+   {
+    "type": "suite",
+    "phrases": [
+     11,
+     12,
+     13
+    ],
+    "etiquettes": []
+   },
+   {
+    "type": "suite",
+    "phrases": [
+     14
+    ],
+    "etiquettes": [
+     {
+      "texte": "VOIE ROUVERTE",
+      "phrase": 14,
+      "style": ""
+     }
+    ]
+   },
+   {
+    "type": "question",
+    "phrases": [
+     15
+    ],
+    "texte": "Et toi, que ferais-tu face à un tel brasier ? Dis-le en commentaire !",
+    "etiquettes": []
+   }
+  ],
+  "lieu": {
+   "nom": "Warraq",
+   "lat": 30.1129853,
+   "lon": 31.2287297
+  },
+  "nuit": true,
+  "gabarit": "accident_route",
+  "date": {
+   "phrase": 1,
+   "jour": "25",
+   "mois": "NOVEMBRE"
+  },
+  "chrono": [],
+  "viseur": "LE CAIRE, ÉGYPTE",
+  "soleil": {
+   "hauteur": -80.16,
+   "azimut": 342.6,
+   "moment": "nuit",
+   "heure": 23.5,
+   "fuseau": "Africa/Cairo",
+   "date": "2026-11-25",
+   "sure": true
+  }
+ },
+ "source_courte": "jeune-independant.net, bfmtv.com",
+ "phrases": [
+  {
+   "uid": 16,
+   "ecrit": "Flammes gigantesques engloutissent le camion.",
+   "voix": "Flammes gigantesques engloutissent le camion.",
+   "duree": 2.885601,
+   "_pause": 0.295,
+   "ecran": ""
+  },
+  {
+   "uid": 17,
+   "ecrit": "Mercredi 25 novembre 2026, le périphérique du Caire à Warraq, Gizeh, devient le théâtre du drame.",
+   "voix": "Mercredi 25 novembre 2026, le périphérique du Caire à Warraq, Gizeh, devient le théâtre du drame.",
+   "duree": 5.486599,
+   "_pause": 0.273,
+   "ecran": ""
+  },
+  {
+   "uid": 18,
+   "ecrit": "Un camion chargé de produits pétroliers bascule sur la voie très fréquentée.",
+   "voix": "Un camion chargé de produits pétroliers bascule sur la voie très fréquentée.",
+   "duree": 3.931837,
+   "_pause": 0.387,
+   "ecran": ""
+  },
+  {
+   "uid": 19,
+   "ecrit": "Le carburant s’enflamme immédiatement, formant un mur de feu.",
+   "voix": "Le carburant s’enflamme immédiatement, formant un mur de feu.",
+   "duree": 3.177052,
+   "_pause": 0.422,
+   "ecran": ""
+  },
+  {
+   "uid": 20,
+   "ecrit": "Les flammes atteignent plusieurs véhicules, dont des bus bondés de passagers.",
+   "voix": "Les flammes atteignent plusieurs véhicules, dont des bus bondés de passagers.",
+   "duree": 4.619229,
+   "_pause": 0.419,
+   "ecran": ""
+  },
+  {
+   "uid": 21,
+   "ecrit": "De denses colonnes de fumée noire s’élèvent, obscurcissant le ciel nocturne.",
+   "voix": "De denses colonnes de fumée noire s’élèvent, obscurcissant le ciel nocturne.",
+   "duree": 4.466667,
+   "_pause": 0.212,
+   "ecran": ""
+  },
+  {
+   "uid": 22,
+   "ecrit": "40 ambulances sont dépêchées sur les lieux pour prendre en charge les blessés.",
+   "voix": "40 ambulances sont dépêchées sur les lieux pour prendre en charge les blessés.",
+   "duree": 4.048209,
+   "_pause": 0.271,
+   "ecran": ""
+  },
+  {
+   "uid": 23,
+   "ecrit": "Le bilan s’aligne à 31 morts.",
+   "voix": "Le bilan s’aligne à 31 morts.",
+   "duree": 2.281224,
+   "_pause": 0.239,
+   "ecran": ""
+  },
+  {
+   "uid": 24,
+   "ecrit": "21 personnes sont blessées, dont 4 dans un état critique.",
+   "voix": "21 personnes sont blessées, dont 4 dans un état critique.",
+   "duree": 3.640091,
+   "_pause": 0.318,
+   "ecran": ""
+  },
+  {
+   "uid": 25,
+   "ecrit": "Un bulldozer retire l’épave calcinée d’une automobile au milieu des secours.",
+   "voix": "Un bulldozer retire l’épave calcinée d’une automobile au milieu des secours.",
+   "duree": 3.342222,
+   "_pause": 0.257,
+   "ecran": ""
+  },
+  {
+   "uid": 26,
+   "ecrit": "Le ministre de la Santé, Khaled Abdel Ghaffar, se rend sur place pour superviser les opérations.",
+   "voix": "Le ministre de la Santé, Khaled Abdel Ghaffar, se rend sur place pour superviser les opérations.",
+   "duree": 5.508934,
+   "_pause": 0.249,
+   "ecran": ""
+  },
+  {
+   "uid": 27,
+   "ecrit": "La police arrête le conducteur suspecté d’avoir percuté le camion à vitesse excessive.",
+   "voix": "La police arrête le conducteur suspecté d’avoir percuté le camion à vitesse excessive.",
+   "duree": 4.072721,
+   "_pause": 0.247,
+   "ecran": ""
+  },
+  {
+   "uid": 28,
+   "ecrit": "Le parquet ouvre une enquête et prévoit des analyses ADN pour identifier les victimes.",
+   "voix": "Le parquet ouvre une enquête et prévoit des analyses ADN pour identifier les victimes.",
+   "duree": 4.388685,
+   "_pause": 0.29,
+   "ecran": ""
+  },
+  {
+   "uid": 29,
+   "ecrit": "Qu'aurais-tu fait si tu avais assisté à cette terrifiante scène de cauchemar sur l'autoroute ?",
+   "voix": "Qu'aurais-tu fait si tu avais assisté à cette terrifiante scène de cauchemar sur l'autoroute ?",
+   "duree": 3.971179,
+   "_pause": 0.348,
+   "ecran": ""
+  },
+  {
+   "uid": 30,
+   "ecrit": "Le périphérique du Caire a finalement été rouvert à la circulation après l'intervention des secours.",
+   "voix": "Le périphérique du Caire a finalement été rouvert à la circulation après l'intervention des secours.",
+   "duree": 4.569433,
+   "_pause": 0.109,
+   "ecran": ""
+  },
+  {
+   "uid": 31,
+   "ecrit": "Et toi, tu en penses quoi ? Dis-le en commentaire !",
+   "voix": "Et toi, tu en penses quoi ? Dis-le en commentaire !",
+   "duree": 2.246667,
+   "_pause": 0.273,
+   "ecran": ""
+  }
+ ]
+}

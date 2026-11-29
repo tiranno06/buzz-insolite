@@ -32,17 +32,21 @@ function feu(T, tex, taille) {
   });
 }
 
-function fumee(T, tex, taille) {
+function fumee(T, tex, taille, dense = false) {
+  // (29/11, r10 : « denses colonnes de fumée noire obscurcissant le ciel », fumée presque invisible) dense = plus de
+  // particules, plus grosses, plus sombres, qui montent plus haut
   return new ParticleSystem({
-    duration: 1, looping: true, worldSpace: true, maxParticle: 220,
-    startLife: new IntervalValue(2.8, 4.5), startSpeed: new IntervalValue(2 * taille, 4 * taille),
-    startSize: new IntervalValue(2.4 * taille, 4 * taille), startRotation: new IntervalValue(0, 6.28),
-    startColor: new ConstantColor(new V4(1, 1, 1, 1)), emissionOverTime: new ConstantValue(28),
+    duration: 1, looping: true, worldSpace: true, maxParticle: dense ? 420 : 220,
+    startLife: new IntervalValue(dense ? 4.5 : 2.8, dense ? 7 : 4.5), startSpeed: new IntervalValue(2 * taille, (dense ? 5 : 4) * taille),
+    startSize: new IntervalValue((dense ? 3.4 : 2.4) * taille, (dense ? 6 : 4) * taille), startRotation: new IntervalValue(0, 6.28),
+    startColor: new ConstantColor(new V4(1, 1, 1, 1)), emissionOverTime: new ConstantValue(dense ? 52 : 28),
     shape: new ConeEmitter({ radius: 1.8 * taille, angle: 0.35 }),
     material: new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }),
     renderMode: RenderMode.BillBoard,
     behaviors: [
-      new ColorOverLife(new Gradient([[new V3(0.32, 0.29, 0.27), 0], [new V3(0.16, 0.15, 0.15), 0.4], [new V3(0.35, 0.35, 0.36), 1]],
+      dense ? new ColorOverLife(new Gradient([[new V3(0.14, 0.13, 0.12), 0], [new V3(0.06, 0.06, 0.06), 0.4], [new V3(0.16, 0.16, 0.17), 1]],
+                                             [[0, 0], [0.85, 0.12], [0.62, 0.6], [0, 1]]))
+            : new ColorOverLife(new Gradient([[new V3(0.32, 0.29, 0.27), 0], [new V3(0.16, 0.15, 0.15), 0.4], [new V3(0.35, 0.35, 0.36), 1]],
                                      [[0, 0], [0.5, 0.12], [0.32, 0.6], [0, 1]])),   // plus légère : elle cachait la scène (Gizeh, 27/11)
       new SizeOverLife(new PiecewiseBezier([[new Bezier(0.6, 1.2, 1.9, 2.6), 0]])),
       new ApplyForce(new V3(1, 0.35, 0.2), new ConstantValue(1.6 * taille)),         // le vent emporte la fumée
@@ -89,7 +93,7 @@ function etincelles(T, tex, taille) {
 }
 
 // sources : [{ debut, taille, position: t => [x, y, z] }] ; renvoie avancer(t) à appeler avant chaque image
-export function creerEffets(T, scene, sources, textures, graine = 7) {
+export function creerEffets(T, scene, sources, textures, graine = 7, opts = {}) {
   const lot = new BatchedRenderer(); scene.add(lot);
   const hasardFixe = suite(graine);
   let tSim = 0;
@@ -104,7 +108,7 @@ export function creerEffets(T, scene, sources, textures, graine = 7) {
           if (!s.systemes && tSim >= s.debut) {   // le feu prend à son instant (même pas de temps dans chaque morceau)
             const k = s.taille || 1;
             s.systemes = s.poussiere ? [poussiere(T, texturePoussiere(T), k)]
-              : [fumee(T, textures.fumee, k), feu(T, textures.flamme, k), etincelles(T, textures.flamme, k)];
+              : [fumee(T, textures.fumee, k, !!opts.dense), feu(T, textures.flamme, k), etincelles(T, textures.flamme, k)];
             for (const ps of s.systemes) { lot.addSystem(ps); scene.add(ps.emitter); ps.emitter.rotation.x = -Math.PI / 2; }
             actifs.push(s);
           }

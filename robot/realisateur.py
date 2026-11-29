@@ -244,7 +244,9 @@ def valider(d, script, articles, journal=print):
                 # « Middletown, Iowa » : la ville doit être dans le texte, mais on cherche le nom COMPLET (vidéo de l'Iowa du
                 # 27/11 : « Middletown » seul → une autre Middletown, dans le nord-est des États-Unis)
                 court = nom.split(",")[0].strip()
-                if court and court.lower() in (dits + " " + bas).lower():
+                # (29/11, r10 : « Le Caire » absent de « … du Caire » → aucune épingle) le nom est cherché sans son article
+                sans_article = re.sub(r"^(?:le|la|les|l['’])\s*", "", court, flags=re.I)
+                if court and sans_article.lower() in (dits + " " + bas).lower():
                     l = (_lieu(nom, cache) if court != nom else None) or _lieu(court, cache)
                     if l:
                         points.append(dict(nom=court, lat=l["lat"], lon=l["lon"]))
@@ -309,7 +311,8 @@ def valider(d, script, articles, journal=print):
             scenes.append(dict(type="question", phrases=[n - 1]))
         else:
             der["type"] = "question"
-    scenes[-1]["texte"] = script.get("question") or script["phrases"][-1]["ecrit"]
+    from .coherence import question_finale             # (29/11, r10 : 3 questions différentes) la carte reprend la question DITE
+    scenes[-1]["texte"] = question_finale(script) or script.get("question") or script["phrases"][-1]["ecrit"]
     titre = str(d.get("titre") or script.get("titre") or "")[:60]
     if "**" not in titre:
         mots = titre.split()
@@ -491,6 +494,28 @@ def _plans_stables(coupes, principal, accroche=False):
 LIEUX_FERMES = ("tribunal", "interieur")              # la caméra reste dans la pièce (pas de plan à 40 m)
 
 
+def _combler(coupes, duree, phrases_t=None):
+    """(29/11, Gizeh r10 : UN plan de 38 s — « jamais deux plans identiques de suite » retirait les plans larges successifs,
+    pris pourtant de côtés différents) Dernière passe : aucun plan de plus de DUREE_MAX_PLAN ; on coupe au début d'une
+    phrase quand c'est possible, sur un angle différent du précédent (large ↔ vu d'en haut), sur le même sujet."""
+    out = []
+    bornes = [c[0] for c in coupes[1:]] + [duree]
+    for (d, c, s_), fin in zip(coupes, bornes):
+        out.append((d, c, s_))
+        prec, x = c, d
+        while fin - x > DUREE_MAX_PLAN:
+            cible = x + min(DUREE_MAX_PLAN, max(DUREE_MIN_PLAN, (fin - x) / 2))
+            if phrases_t:                                  # sur la parole, si une phrase commence assez près
+                p = min(phrases_t, key=lambda t: abs(t - cible))
+                if x + DUREE_MIN_PLAN <= p <= min(x + DUREE_MAX_PLAN, fin - DUREE_MIN_PLAN) and abs(p - cible) < 2.5:
+                    cible = p
+            if fin - cible < DUREE_MIN_PLAN:
+                break
+            v = "haut" if prec != "haut" else "large"
+            out.append((round(cible, 2), v, s_)); prec, x = v, cible
+    return out
+
+
 def _sur_la_parole(coupes, phrases_t, actions):
     """(28/11) Une coupure tombe au DÉBUT de la phrase la plus proche (à 4 s près), jamais au milieu d'un mot ; aucune coupure pendant
     un moment fort (choc, explosion, chute) sauf le plan de ce moment ; et toujours 3,5 s entre deux coupures."""
@@ -546,6 +571,7 @@ def _cam(coupes, types, duree, dense=False, feux=None, principal=None, accroche=
     coupes = _plans_stables(plein, principal or coupes[0][2], accroche)
     if not accroche:
         coupes = _sur_la_parole(coupes, phrases_t, actions)
+        coupes = _combler(coupes, duree, phrases_t)
     cam, n_large = [], 0
     for k, (debut, cle, suivre) in enumerate(coupes):
         fin = coupes[k + 1][0] - 0.04 if k + 1 < len(coupes) else max(debut + 1.5, duree)
@@ -721,6 +747,12 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                 x = fort or (ici[0] if ici else None)
                 suivre = (x.get("cible") if x and x["faire"] == "heurter" else x["objet"]) if x else principal
                 cadres.append((quand(ph), fort["faire"] if fort else c, suivre))
+            for ph, obj in (sc.get("suivis") or {}).items():   # (29/11) la caméra va sur ce dont la phrase parle
+                if str(ph).isdigit() and any(o["id"] == obj for o in objets) and int(ph) < len(debuts):
+                    cadres.append((quand(ph), "avancer", obj))
+            cadres.sort(key=lambda c: c[0])
+            if sc.get("fumee_dense"):
+                s["fumee_dense"] = True
             debuts_phrases = [round(x - a, 2) for x in debuts if 0 < x - a < total - a]       # coupes sur la parole
             s["camera"] = plans_camera(actions, objets, principal, total - a, cadres, dense=sc.get("decor") in ("usine", "ville", "port"),
                                        accroche=bool(sc.get("accroche")), phrases_t=debuts_phrases, decor=sc.get("decor"))

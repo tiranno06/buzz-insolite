@@ -241,6 +241,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 script = ecrire.verifier(script, articles_, journal, seulement=nouvelles)
             if len(script["phrases"]) >= 9 and controle.duree_estimee(script["phrases"]) >= 62 and not controle.regles_texte(script):
                 break
+        from . import coherence                               # (29/11) une seule question, à la fin ; tournures fautives
+        coherence.corriger_texte(script, journal, articles=articles_)
         n = langue.corriger(script, journal)                  # orthographe et grammaire des sous-titres (LanguageTool)
         if n:
             B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True,
@@ -391,9 +393,11 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 anim = gabarits.realiser(script, E["articles"], journal) \
                     if R["video"].get("realisation", "gabarit") == "gabarit" else None
                 script["animation"] = anim or realisateur.realiser(script, E["articles"], journal)
-                from . import equipe, physique                # code de la reconstitution (règles P, C, E, D, L, V), puis
-                physique.appliquer_storyboard(script["animation"], script, journal)   # le réalisateur critique relit la 3D,
-                if equipe.critique_storyboard(script, script["animation"], journal):  # puis les règles une 2e fois
+                from . import coherence, equipe, physique     # (29/11) l'histoire d'abord : la scène doit raconter le texte
+                coherence.corriger(script, journal)           # (qui percute, qui brûle, renforts, caméra, chiffres), puis le
+                physique.appliquer_storyboard(script["animation"], script, journal)   # code de la reconstitution, le réalisateur
+                if equipe.critique_storyboard(script, script["animation"], journal):  # critique, et de nouveau la cohérence
+                    coherence.corriger(script, journal)       # et les règles (le critique ne doit jamais casser l'histoire)
                     physique.appliquer_storyboard(script["animation"], script, journal)
         ph = script["phrases"]
         for i, p in enumerate(ph):                            # chaque phrase est « illustrée » par l'animation
@@ -558,6 +562,17 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             B.ouvrir("regles", x["message"], None if x.get("ecran") is None else controle.uid(script, x["ecran"]), "grave")
         if not pbs:
             journal("  ✅ toutes les règles sont respectées")
+        # (29/11) EXAMEN DE L'HISTOIRE : la reconstitution finale raconte-t-elle exactement le texte ? Écart = grave
+        if anime and script.get("_storyboard"):
+            from . import coherence
+            ecarts = coherence.examiner(script["_storyboard"], script)
+            if ecarts:
+                journal("  ⚠️ histoire : " + " ; ".join(ecarts))
+                B.ouvrir("histoire", "reconstitution ≠ texte : " + " ; ".join(ecarts), None, "grave")
+                E["regles"] = E.get("regles", []) + ecarts
+            else:
+                B.fermer("histoire", None)
+                journal("  ✅ la reconstitution raconte exactement le texte")
     etape("regles", 94, regles_)
 
     # ---------- 6 quater. agent « rédacteur en chef » (27/11) : dernier regard sur la vidéo finie, défaut grave = à vérifier

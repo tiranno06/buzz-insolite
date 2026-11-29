@@ -1046,7 +1046,7 @@ export async function creer3d(sc, couche, T) {
                      position: t => { const e = etat(o, actions, t, objets); return [e.x, Math.max(0, e.y) + 0.3, e.z]; } });
       for (const q of particules[o.id] || []) if (!q.lueur && !q.flaque) q.quarks = true;   // les anciennes flammes s'effacent
     }
-    if (sources.length) avancerEffets = QUARKS.creerEffets(T, scene, sources, { flamme: MATS.flamme.map, fumee: MATS.fumee.map }, (sc.graine || 3) * 7919);
+    if (sources.length) avancerEffets = QUARKS.creerEffets(T, scene, sources, { flamme: MATS.flamme.map, fumee: MATS.fumee.map }, (sc.graine || 3) * 7919, { dense: !!sc.fumee_dense });
   }
   // CHOCS (heurter) : éclair, débris qui volent et retombent, caméra qui tremble (vidéo du Caire du 27/11 : « on ne voit pas l'accident »)
   const chocs = actions.filter(a => a.faire === "heurter").map((a, n) => {
@@ -1427,15 +1427,36 @@ export async function creer3d(sc, couche, T) {
         if (q.distanceTo(P) < 25 || devant || (u > 0.05 && u < 0.98 && q.distanceTo(proj) < 5) || vehicules.some(v => Math.hypot(v.x - q.x, v.z - q.z) < 8))
           x.g.visible = false;
       }
+      // (29/11, r10 : les voitures du BOUCHON passaient devant l'objectif pendant que le camion basculait) tant qu'elles
+      // roulent (avant de brûler), elles obéissent à la même règle que la circulation
+      for (const o of objets) {
+        if (!String(o.id).startsWith("bouchon")) continue;
+        const g = groupes[o.id]; if (!g || !g.visible) continue;
+        const feu = (sc.actions || []).filter(a => a.objet === o.id && (a.faire === "bruler" || a.faire === "exploser")).map(a => a.a ?? 0);
+        if (feu.length && t >= Math.min(...feu)) continue;
+        const q = g.position, u = Math.max(0, Math.min(1, q.clone().sub(P).dot(L) / l2));
+        const devant = u > 0.02 && u < 0.85 && q.clone().sub(P).angleTo(L) < 0.6 && q.distanceTo(C) > 15;
+        if (q.distanceTo(P) < 25 || devant) g.visible = false;
+      }
     }
     camera.updateMatrixWorld();
     // anneaux et étiquettes qui suivent leur objet
     anneaux.forEach(({ a, m }) => { const g = groupes[m.objet]; if (!g) return; const v = prog(t, m.a ?? 0.5, 0.4); a.visible = v > 0 && t < (m.fin ?? (m.a ?? 0.5) + 3.5);   // l'anneau désigne, puis s'efface
       const ta = g.userData.taille || [4, 2, 2], r = Math.max(ta[0], ta[2]) * 0.6 * mix(1.5, 1, ease.sortie(v)); a.scale.set(r, r, 1); a.position.set(g.position.x, 0.08, g.position.z); a.material.opacity = v; });
+    // (29/11, r10 : « le bus de passagers » écrit sur « le camion-citerne ») deux étiquettes trop proches sont écartées
+    const places = [];
     etiquettes.forEach((e, i) => {
       const m = sc.reperes[i], g = groupes[m.objet]; if (!g) return;
       const ta = g.userData.taille || [4, 2, 2], v = new T.Vector3(g.position.x, g.position.y + ta[1] + 1.2, g.position.z).project(camera);
-      e.style.left = ((v.x + 1) / 2 * W) + "px"; e.style.top = ((1 - v.y) / 2 * H) + "px"; e.dataset.base = "translate(-14px,-50%)";
+      let x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+      for (let essai = 0; essai < 6; essai++) {
+        const gene = places.find(p => Math.abs(p[0] - x) < 260 && Math.abs(p[1] - y) < 44);
+        if (!gene) break;
+        y = gene[1] - 48;
+      }
+      x = Math.max(40, Math.min(W - 330, x)); y = Math.max(330, Math.min(H - 520, y));   // jamais coupée au bord de l'écran
+      places.push([x, y]);
+      e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)";
       if ((m.fin != null && t >= m.fin) || !g.visible) { e.style.opacity = 0; return; }   // objet disparu : plus d'étiquette
       apparition(e, t, m.a ?? 0.5);
     });
