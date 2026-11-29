@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261127-190259-1-r13",
-   "tag": "v-20261127-190259-1-r13",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r13/buzz-20261127-190259-1-r13.mp4",
-   "titre": "Incendie meurtrier à Gizeh",
-   "accroche": "INCENDIE MEURTRIER À GIZEH",
+   "id": "20261127-190259-1-r14",
+   "tag": "v-20261127-190259-1-r14",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r14/buzz-20261127-190259-1-r14.mp4",
+   "titre": "CAMION-CITERNE EN FLAMMES À GIZEH",
+   "accroche": "LE CIEL NOIRCI PAR LES FEUX",
    "sujet_id": "d6d8e1865b",
    "sujet": "Accident de camion-citerne à Gizeh, incendie meurtrier",
    "buzz": {
@@ -14,18 +14,19 @@
     "commentaires": 2943,
     "score": 133
    },
-   "description": "Incendie de camion-citerne à Gizeh : 31 morts, 21 blessés 😱",
-   "question": "Et toi, que penses-tu de la sécurité routière dans les grandes villes ?",
+   "description": "Un incendie monstre sur une autoroute égyptienne a tout consumé. Au moins 31 morts et 21 blessés. 🔥",
+   "question": "Tu serais resté pour aider ou parti en courant ?",
    "hashtags": [
-    "#incendie",
-    "#gizeh",
+    "#incendie_meurtrier",
+    "#egypte",
     "#tanker",
     "#giza",
+    "#incendie",
     "#insolite",
     "#actu",
     "#buzz"
    ],
-   "duree": 62.0,
+   "duree": 68.1,
    "sources": [
     {
      "media": "jeune-independant.net",
@@ -74,78 +75,76 @@
     }
    ],
    "verification": {
-    "par": "gemini:gemini-flash-lite-latest",
-    "corrigees": 1,
-    "retirees": 2,
+    "par": "groq:openai/gpt-oss-20b",
+    "corrigees": 5,
+    "retirees": 0,
     "problemes": [
-     "Les articles indiquent qu'il y a 21 blessés (ou au moins 15 selon un bilan, ou 21 au total), dont quatre dans un état critique (et non 15).",
-     "La phrase affirme un chiffre sans source explicite dans les passages principaux, bien que mentionné ailleurs, mais restons stricts sur la formulation exacte.",
-     "Répétition d'un chiffre déjà donné dans d'autres phrases du texte (40 ambulances).",
-     "Répétition d'un fait déjà énoncé dans la phrase 1.",
-     "Répétition de la phrase 4 concernant les 40 ambulances."
+     "Exagération non confirmée : les articles ne précisent pas que tout a été englouti en quelques secondes",
+     "Heure précise (21 h 30) non mentionnée dans les sources",
+     "Nombre exact de véhicules (plus de 20) non confirmé par les articles",
+     "Heure précise (21 h 45) non attestée dans les sources",
+     "Une personne mise en cause reste « suspectée » tant qu'elle n'a pas été jugée."
     ]
    },
    "verifie": true,
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "chiffre du bilan jamais affiché : 21 blessés",
-    "fait introuvable dans les articles : « 40 ambulances » affiché"
-   ],
-   "ecrans_illustres": 13,
-   "ecrans_total": 13,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
    "format": "buzz",
    "voix": "qwen-bernard",
-   "lieu": "Gizeh, Egypt",
+   "lieu": "Gizeh, Égypte",
    "humeur": "tension",
    "categorie": "faits_divers",
    "texte": [
-    "Un camion-citerne s'est renversé à Gizeh.",
-    "L'impact a immédiatement déclenché un énorme feu qui a envahi plusieurs véhicules, dont des bus bondés.",
-    "Des flammes gigantesques ont illuminé le ciel nocturne, créant des colonnes de fumée noire.",
-    "Au bilan, au moins 31 morts et 21 blessés ont été recensés.",
-    "Un bulldozer a été utilisé pour dégager l'épave calcinée d'une voiture.",
-    "La circulation a été bloquée puis réouverte après les interventions des autorités.",
-    "Le parquet a arrêté le conducteur d'une voiture accusé d'avoir percuté le camion à vitesse excessive.",
-    "Le conducteur a admis qu'il roulait trop vite lorsqu'il a dévié de sa trajectoire.",
-    "Des analyses ADN sont en cours pour identifier les victimes.",
-    "Le ministère de la Santé a relevé son niveau d'alerte d'urgence.",
-    "La scène a été filmée montrant un brasier qui a envahi l'autoroute.",
-    "Le feu a rapidement envahi plusieurs bus bondés, provoquant la panique parmi les passagers.",
-    "40 ambulances ont été dépêchées pour évacuer les blessés, dont quatre étaient dans un état critique.",
-    "Et toi, que penses-tu de la sécurité routière dans les grandes villes ?"
+    "Des flammes géantes ont rapidement embrasé le camion et les véhicules alentours.",
+    "Mercredi 25 novembre 2026, dans le quartier de Warraq à Gizeh, tout bascule.",
+    "Un camion transportant du carburant se renverse sur le périphérique du Caire.",
+    "Le liquide inflammable s’enflamme rapidement.",
+    "Les flammes atteignent de nombreux véhicules, dont des bus, en quelques minutes.",
+    "Plus de 24 voitures et motos ont été réduites en cendres, selon le ministère de la Santé.",
+    "Le bilan est lourd : 31 morts et 21 blessés, selon les autorités sanitaires.",
+    "Le ministre de la Santé, Khaled Abdel Ghaffar, a annoncé qu'il se rendrait sur place.",
+    "Les secours interviennent avec une quarantaine d’ambulances et des pompiers sur place.",
+    "Un bulldozer dégage les épaves calcinées, tandis que des examens ADN sont lancés pour identifier les victimes.",
+    "Le conducteur d’une voiture, suspecté d’avoir percuté le camion à vitesse excessive, a été arrêté.",
+    "Le périphérique du Caire rouvre progressivement après des heures de blocage.",
+    "Des images montrent des colonnes de fumée noire s’élever vers le ciel nocturne.",
+    "En Égypte, les accidents de la route font des milliers de victimes chaque année.",
+    "Tu serais resté pour aider ou parti en courant ? Dis-le en commentaire !"
    ],
    "famille": "incendie_explosion",
    "histoire": {
-    "faits": 13,
-    "montres": 13
+    "faits": 14,
+    "montres": 14
    },
    "temoins": {
-    "images": 115,
-    "vu": "de nuit, éclairage public allumé ; immeubles moyens autour ; voiture calcine, intact dégâts tout ; bulldozer jaune intact ; ambulance jaune intact ; 3 × police intact ; camionnette blanc intact ; citerne noir renverse dégâts tout (travers) ; pompiers rouge intact (voie droite) ; moto intact (bas cote) ; bus ; camion calcine, renverse dégâts tout (voie droite) ; feu grand (plusieurs vehicules), flammes d'environ 10 m ; fumée noire epaisse ; débris sur la chaussée ; foule sur place (quelques) ; repères visibles : « Freespeech313 via X », « Brut. », « GIZA GOVERNORATE, IMBABA, EGYPT », « REUTERS » ; pendant : citerne en feu, voiture calcine, voiture en feu ; apres : bus calcine, camion calcine, camion renverse, camionnette calcine, citerne renverse"
+    "images": 111,
+    "vu": "de nuit, éclairage public allumé ; immeubles moyens autour ; 2 × voiture blanc calcine, en feu, intact dégâts tout ; bulldozer jaune intact ; 2 × ambulance intact ; 3 × police intact ; camionnette blanc calcine, intact dégâts tout (voie centre) ; citerne noir renverse dégâts tout (travers) ; pompiers rouge intact ; camion blanc calcine, en feu, renverse dégâts tout ; bus ; moto intact ; feu grand (plusieurs vehicules), flammes d'environ 15 m ; fumée noire epaisse ; flaque de carburant au sol ; débris sur la chaussée ; foule sur place ; repères visibles : « Le Caire - Égypte », « Brut. », « GIZA GOVERNORATE, IMBABA, EGYPT », « OBTAINED VIA X » ; pendant : camion en feu, camionnette en feu, voiture calcine, voiture en feu ; apres : bus calcine, camion calcine, camion renverse, camionnette calcine, citerne renverse"
    },
    "conflits": [],
    "gabarit": "accident_route",
    "essai": false,
-   "cree_le": "2026-11-29T13:28:13+01:00",
+   "cree_le": "2026-11-29T14:21:19+01:00",
    "ia_quotas": {
     "mistral": {
-     "appels": 0,
+     "appels": 1,
      "refus": 0,
-     "erreurs": 5,
+     "erreurs": 4,
      "restant_minute": "0"
     },
     "groq": {
-     "appels": 6,
-     "refus": 10,
-     "erreurs": 6,
+     "appels": 4,
+     "refus": 5,
+     "erreurs": 10,
      "restant_demandes": "997",
      "limite_demandes": "1000",
-     "restant_mots": "2615"
+     "restant_mots": "2536"
     },
     "gemini": {
-     "appels": 63,
+     "appels": 61,
      "refus": 6,
      "erreurs": 3
     },
@@ -156,37 +155,28 @@
     },
     "openrouter": {
      "appels": 0,
-     "refus": 8,
+     "refus": 10,
      "erreurs": 0
     }
    },
-   "fabrication_s": 1199,
+   "fabrication_s": 1554,
    "controles": {
-    "note": 40,
+    "note": 90,
     "lignes": [
      {
       "niveau": "texte",
-      "ecran": 0,
-      "gravite": "moyen",
-      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 61 s, il faut plus d'1 minute)",
+      "ecran": 1,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
       "corrige": true,
       "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
+      "solution": "corrigé automatiquement"
      },
      {
       "niveau": "texte",
-      "ecran": 15,
+      "ecran": 5,
       "gravite": "info",
-      "probleme": "phrase en double",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
       "corrige": true,
       "essais": 1,
       "solution": "corrigé automatiquement"
@@ -194,54 +184,56 @@
      {
       "niveau": "texte",
       "ecran": null,
-      "gravite": "grave",
-      "probleme": "texte un peu court (environ 59 s)",
-      "corrige": false,
-      "essais": 1
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 52 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "info",
+      "probleme": "titre d'écran trop long",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
      },
      {
       "niveau": "voix",
-      "ecran": 14,
+      "ecran": 16,
       "gravite": "moyen",
       "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : chiffre du bilan jamais affiché : 21 blessés ; fait introuvable dans les articles : « 40 ambulances » affiché",
       "corrige": false,
       "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 3,
-    "restants": 3,
-    "graves_restants": 3
+    "corriges": 4,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 800,
    "durees": {
-    "texte": 70,
-    "voix": 702,
-    "images": 729,
-    "montage": 290,
-    "controle_final": 84,
+    "texte": 170,
+    "images": 666,
+    "voix": 717,
+    "montage": 563,
+    "controle_final": 82,
     "regles": 1,
     "chef": 4,
-    "rangement": 10
+    "rangement": 7
    },
    "refaite": {
-    "de": "20261127-190259-1-r12",
+    "de": "20261127-190259-1-r13",
     "etape": "tout",
-    "remarque": "r13 : camion de carburant = camion-citerne, IA plus mises de côté pour une limite à la minute, bilan sans statistique générale"
+    "remarque": "r14 : bilan affiché en priorité, phrases ajoutées à leur place, redites retirées, sources approximatives"
    },
    "statut": "a_verifier",
-   "refaite_de": "20261127-190259-1-r12",
-   "apercu": "donnees/storyboards/20261127-190259-1-r13.json"
+   "refaite_de": "20261127-190259-1-r13",
+   "apercu": "donnees/storyboards/20261127-190259-1-r14.json"
   },
   {
    "id": "20261127-124839-1",
