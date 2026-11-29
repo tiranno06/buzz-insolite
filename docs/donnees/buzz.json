@@ -1,150 +1,286 @@
 {
- "maj": "2026-11-29T22:49:08+01:00",
+ "maj": "2026-11-29T22:57:29+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:46:38+01:00"
+   "le": "2026-11-29T22:55:08+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:46:42+01:00"
+   "le": "2026-11-29T22:55:12+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:46:47+01:00"
+   "le": "2026-11-29T22:55:15+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:46:50+01:00"
+   "le": "2026-11-29T22:55:19+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:46:55+01:00"
+   "le": "2026-11-29T22:55:22+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T22:46:57+01:00"
+   "le": "2026-11-29T22:55:25+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:01+01:00"
+   "le": "2026-11-29T22:55:28+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:05+01:00"
+   "le": "2026-11-29T22:55:32+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:09+01:00"
+   "le": "2026-11-29T22:55:35+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:13+01:00"
+   "le": "2026-11-29T22:55:39+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:16+01:00"
+   "le": "2026-11-29T22:55:42+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:20+01:00"
+   "le": "2026-11-29T22:55:46+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:24+01:00"
+   "le": "2026-11-29T22:55:49+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T22:47:29+01:00"
+   "le": "2026-11-29T22:55:53+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:33+01:00"
+   "le": "2026-11-29T22:55:56+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:38+01:00"
+   "le": "2026-11-29T22:56:00+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:42+01:00"
+   "le": "2026-11-29T22:56:04+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:46+01:00"
+   "le": "2026-11-29T22:56:08+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:50+01:00"
+   "le": "2026-11-29T22:56:11+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:54+01:00"
+   "le": "2026-11-29T22:56:15+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:47:58+01:00"
+   "le": "2026-11-29T22:56:18+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:02+01:00"
+   "le": "2026-11-29T22:56:22+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:06+01:00"
+   "le": "2026-11-29T22:56:25+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:10+01:00"
+   "le": "2026-11-29T22:56:29+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:15+01:00"
+   "le": "2026-11-29T22:56:34+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:18+01:00"
+   "le": "2026-11-29T22:56:37+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:22+01:00"
+   "le": "2026-11-29T22:56:40+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:48:26+01:00"
+   "le": "2026-11-29T22:56:45+01:00"
   }
  },
  "lues": 809,
  "retenues": 2,
  "sujets": [
+  {
+   "titre": "Séisme 5.0 frappe Los Angeles",
+   "resume": "Un tremblement de terre de magnitude 5.0 a secoué Los Angeles samedi matin, provoquant des perturbations à l'aéroport international. Aucune victime ni dégât majeur n'a été signalé, mais des répliques ont suivi l'événement.",
+   "mots_cles": [
+    "séisme",
+    "Los Angeles",
+    "aéroport",
+    "répliques",
+    "tremblement"
+   ],
+   "mots_cles_en": [
+    "earthquake",
+    "Los Angeles",
+    "airport",
+    "aftershocks",
+    "tremor"
+   ],
+   "hashtags": [
+    "seismelaxtremblementterrecalifornieurgenceactualite",
+    "earthquakelalaxdisruption"
+   ],
+   "insolite": 3,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713298224114715935",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
+     "vues": 23400000,
+     "jaime": 2500000,
+     "commentaires": 31900,
+     "partages": 230100,
+     "date": 1795892220,
+     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
+    },
+    {
+     "id": "7712893684391480607",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
+     "vues": 5300000,
+     "jaime": 249800,
+     "commentaires": 3143,
+     "partages": 33200,
+     "date": 1795798021,
+     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
+    },
+    {
+     "id": "7713314391579462925",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
+     "vues": 5000000,
+     "jaime": 364100,
+     "commentaires": 3175,
+     "partages": 20600,
+     "date": 1795895954,
+     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
+    },
+    {
+     "id": "7713291317291273511",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713291317291273511",
+     "vues": 4900000,
+     "jaime": 171300,
+     "commentaires": 3885,
+     "partages": 158300,
+     "date": 1795890585,
+     "texte": "Images @Remy Buisine ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713291317291273511?description=1&music_info=1"
+    },
+    {
+     "id": "7713365098818981134",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
+     "vues": 4400000,
+     "jaime": 215700,
+     "commentaires": 1996,
+     "partages": 8443,
+     "date": 1795907777,
+     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
+    },
+    {
+     "id": "7713278812795997471",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
+     "vues": 4200000,
+     "jaime": 248400,
+     "commentaires": 1711,
+     "partages": 9240,
+     "date": 1795887687,
+     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
+    },
+    {
+     "id": "7713284591586381086",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
+     "vues": 1700000,
+     "jaime": 90500,
+     "commentaires": 2949,
+     "partages": 16000,
+     "date": 1795889030,
+     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "0e20f9d396",
+   "score": 16481,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 48900000,
+   "jaime": 3839800,
+   "commentaires": 48759,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
+  },
   {
    "titre": "Séisme magnitude 5 secoue l'aéroport de LAX",
    "resume": "Un séisme de magnitude 5,0 a secoué la côte de Los Angeles, provoquant des secousses à l'aéroport international LAX. Les contrôleurs aériens ont interrompu les atterrissages et ordonné des procédures d’évacuation.",
@@ -448,95 +584,56 @@
    "vu_le": "2026-11-28T10:02:28+01:00"
   },
   {
-   "titre": "Séisme magnitude 5,0 ressenti près de Los Angeles",
-   "resume": "Un séisme de magnitude 5,0 s'est produit au large de Los Angeles, faisant ressentir des secousses aux contrôleurs aériens de LAX. Aucun dommage majeur n'a été signalé immédiatement après le tremblement.",
+   "titre": "Statue Christ-Rédempteur au-dessus des nuages",
+   "resume": "Des images aériennes montrent la statue emblématique du Christ-Rédempteur de Rio flottant au-dessus des nuages. Ce phénomène visuel spectaculaire a été capturé depuis un hélicoptère.",
    "mots_cles": [
-    "séisme",
-    "Los Angeles",
-    "magnitude 5"
+    "Christ-Rédempteur",
+    "Rio",
+    "nuage",
+    "statue",
+    "phénomène"
    ],
    "mots_cles_en": [
-    "earthquake",
-    "Los Angeles",
-    "magnitude 5"
+    "Christ the Redeemer",
+    "Rio",
+    "clouds",
+    "statue",
+    "phenomenon"
    ],
    "hashtags": [
-    "seisme",
-    "losangeles",
-    "quake"
+    "christredeemerrionuagebrésilviral",
+    "floatingstatueaerialview"
    ],
-   "insolite": 4,
-   "categorie": "societe",
+   "insolite": 9,
+   "categorie": "insolite",
    "ville_france": "",
    "videos": [
     {
-     "id": "7713298224114715935",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 4300000,
-     "jaime": 458200,
-     "commentaires": 8303,
-     "partages": 56300,
-     "date": 1795892220,
-     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
+     "id": "7712775661743557902",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
+     "vues": 21200000,
+     "jaime": 4800000,
+     "commentaires": 23700,
+     "partages": 261800,
+     "date": 1795770583,
+     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
-    },
-    {
-     "id": "7713314391579462925",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 2600000,
-     "jaime": 188400,
-     "commentaires": 2256,
-     "partages": 15100,
-     "date": 1795895954,
-     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
-    },
-    {
-     "id": "7713365098818981134",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 2400000,
-     "jaime": 136500,
-     "commentaires": 1365,
-     "partages": 5769,
-     "date": 1795907777,
-     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
-    },
-    {
-     "id": "7713284591586381086",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
-     "vues": 1500000,
-     "jaime": 84200,
-     "commentaires": 2782,
-     "partages": 15600,
-     "date": 1795889030,
-     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
-   "id": "9c8b157764",
-   "score": 3927,
-   "derniere_vue": 1795901882.503596,
-   "vues": 10800000,
-   "jaime": 867300,
-   "commentaires": 14706,
+   "id": "ef9567d82c",
+   "score": 3504,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 21200000,
+   "jaime": 4800000,
+   "commentaires": 23700,
    "hashtags_viraux": [],
-   "medias": 19,
+   "medias": 13,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
+   "statut": "sans_source",
+   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "Semi-truck loses control in Ohio",
@@ -597,55 +694,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
-  },
-  {
-   "titre": "Christ le Rédempteur vu au-dessus des nuages",
-   "resume": "Une vidéo de drone montre la statue du Christ le Rédempteur semblant flotter au-dessus d’un océan de nuages à Rio de Janeiro. Le cliché a rapidement fait le tour des réseaux sociaux.",
-   "mots_cles": [
-    "Christ le Rédempteur",
-    "Rio de Janeiro",
-    "nuages"
-   ],
-   "mots_cles_en": [
-    "Christ the Redeemer",
-    "Rio de Janeiro",
-    "clouds"
-   ],
-   "hashtags": [
-    "christredeemer",
-    "rio",
-    "clouds"
-   ],
-   "insolite": 7,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 21200000,
-     "jaime": 4800000,
-     "commentaires": 23700,
-     "partages": 261500,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "c093dd05c8",
-   "score": 3303,
-   "derniere_vue": 1795988940.625667,
-   "vues": 21200000,
-   "jaime": 4800000,
-   "commentaires": 23700,
-   "hashtags_viraux": [],
-   "medias": 12,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-29T22:49:08+01:00"
   },
   {
    "titre": "Décret afghan impose surnoms aux femmes",
@@ -2596,6 +2644,59 @@
    "vu_le": "2026-11-26T03:01:44+01:00"
   },
   {
+   "titre": "Navire flottant illusion optique aux Émirats",
+   "resume": "Un cargo semble flotter au-dessus de l'eau près d'Ajman, aux Émirats arabes unis, à cause d'un mirage supérieur. Ce phénomène rare est dû à une déformation de la lumière par les différences de température.",
+   "mots_cles": [
+    "mirage",
+    "navire",
+    "Émirats",
+    "optique",
+    "illusion"
+   ],
+   "mots_cles_en": [
+    "mirage",
+    "ship",
+    "UAE",
+    "optical",
+    "illusion"
+   ],
+   "hashtags": [
+    "miragenavirefantomeémiratsoptiquephénomène",
+    "superiormirageajman"
+   ],
+   "insolite": 8,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712893684391480607",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
+     "vues": 5300000,
+     "jaime": 249800,
+     "commentaires": 3143,
+     "partages": 33200,
+     "date": 1795798021,
+     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7c8a01c1bb",
+   "score": 270,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 5300000,
+   "jaime": 249800,
+   "commentaires": 3143,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
    "titre": "Miss Universe 2026 : première mère",
    "resume": "Jennifer Barreto, mère de 27 ans, remporte Miss Universe 2026. Elle représente Porto Rico et bat 115 concurrents.",
    "mots_cles": [
@@ -2823,6 +2924,59 @@
    "vu_le": "2026-11-26T01:00:57+01:00"
   },
   {
+   "titre": "Mémorial émouvant dans GTA 6",
+   "resume": "GTA 6 inclut un mémorial en hommage aux proches de développeurs décédés, dont une baby fille d'un employé. Ce détail poignant rend hommage à Evelyn, née en 2023.",
+   "mots_cles": [
+    "GTA 6",
+    "mémorial",
+    "Rockstar",
+    "jeu vidéo",
+    "hommage"
+   ],
+   "mots_cles_en": [
+    "GTA 6",
+    "memorial",
+    "Rockstar",
+    "video game",
+    "tribute"
+   ],
+   "hashtags": [
+    "gta6mémorialrockstarjeuvideohommage",
+    "gamingnewsemotionalgame"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713396589313658142",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713396589313658142",
+     "vues": 2000000,
+     "jaime": 232500,
+     "commentaires": 2678,
+     "partages": 11400,
+     "date": 1795915107,
+     "texte": "“Sounds to me like a lot of virtue signaling.” Children’s entertainer Ms. Rachel takes a departure from her usual kid-friendly content, dropping profanity while taking aim at celebrities who stay silent on Israel’s war against Hamas. The Big Weekend Show raises questions about her $1 million pledge with rapper Macklemore for Gaza, saying there is no documentation confirming the funds were received",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "442499179f",
+   "score": 232,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 2000000,
+   "jaime": 232500,
+   "commentaires": 2678,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
    "titre": "Escalator accident forces students to jump",
    "resume": "At BRAC University in Bangladesh, an escalator accelerated unexpectedly, causing students to leap to safety. The incident was captured on video and raised safety concerns.",
    "mots_cles": [
@@ -2882,6 +3036,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
+  },
+  {
+   "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
+   "resume": "L'animatrice Ms. Rachel, connue pour son contenu enfantin, utilise des propos vulgaires pour critiquer les célébrités silencieuses sur la guerre Israël-Hamas. Son million de dollars de dons est aussi questionné.",
+   "mots_cles": [
+    "Ms. Rachel",
+    "guerre",
+    "Israël-Hamas",
+    "controversé",
+    "dons"
+   ],
+   "mots_cles_en": [
+    "Ms. Rachel",
+    "war",
+    "Israel-Hamas",
+    "controversy",
+    "donations"
+   ],
+   "hashtags": [
+    "msrachelguerreisraelcontroverséanimatricedons",
+    "celebritydebatesocialmedia"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713396589313658142",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713396589313658142",
+     "vues": 2000000,
+     "jaime": 232500,
+     "commentaires": 2678,
+     "partages": 11400,
+     "date": 1795915107,
+     "texte": "“Sounds to me like a lot of virtue signaling.” Children’s entertainer Ms. Rachel takes a departure from her usual kid-friendly content, dropping profanity while taking aim at celebrities who stay silent on Israel’s war against Hamas. The Big Weekend Show raises questions about her $1 million pledge with rapper Macklemore for Gaza, saying there is no documentation confirming the funds were received",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "53b1728229",
+   "score": 224,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 2000000,
+   "jaime": 232500,
+   "commentaires": 2678,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "Enfant de trois ans court chez sa grand‑mère en Idaho",
@@ -3096,6 +3303,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T14:03:04+01:00"
+  },
+  {
+   "titre": "Témoignage survivante crash aérien Laura Weibel",
+   "resume": "Laura Weibel, seule survivante d'un crash aérien, partage son récit poignant. Les droits d'auteur de son livre seront reversés aux associations pour grands brûlés.",
+   "mots_cles": [
+    "crash aérien",
+    "Laura Weibel",
+    "témoignage",
+    "survivante",
+    "livre"
+   ],
+   "mots_cles_en": [
+    "plane crash",
+    "Laura Weibel",
+    "testimony",
+    "survivor",
+    "book"
+   ],
+   "hashtags": [
+    "crashavionlaurawiebelsurvivantetémoignagesolidarité",
+    "aviatonnewsinspiring"
+   ],
+   "insolite": 6,
+   "categorie": "faits_divers",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7713337881426693398",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
+     "vues": 1900000,
+     "jaime": 192500,
+     "commentaires": 429,
+     "partages": 1855,
+     "date": 1795901401,
+     "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713337881426693398?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "08bace87ce",
+   "score": 190,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 1900000,
+   "jaime": 192500,
+   "commentaires": 429,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "Homme et chien s’échappent indemnes en Oregon",
@@ -5185,6 +5445,59 @@
    "vu_le": "2026-11-25T23:02:41+01:00"
   },
   {
+   "titre": "Astuce endormissement par Marine Musique",
+   "resume": "Marine Musique partage une technique pour s'endormir paisiblement dans un nouvel épisode de Wake Up!. Son nouvel album sortira le 27 novembre.",
+   "mots_cles": [
+    "Marine Musique",
+    "endormissement",
+    "Wake Up!",
+    "album",
+    "technique"
+   ],
+   "mots_cles_en": [
+    "Marine Musique",
+    "sleep technique",
+    "Wake Up!",
+    "album",
+    "relaxation"
+   ],
+   "hashtags": [
+    "marinemusiqueendormissementwakeupalbumtechnique",
+    "relaxationmusique"
+   ],
+   "insolite": 2,
+   "categorie": "sante",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7712829085390572822",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
+     "vues": 2400000,
+     "jaime": 203100,
+     "commentaires": 1211,
+     "partages": 15000,
+     "date": 1795856400,
+     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "dff8f82fc1",
+   "score": 37,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 2400000,
+   "jaime": 203100,
+   "commentaires": 1211,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
    "titre": "Marine lance son album « Le feu »",
    "resume": "La chanteuse Marine dévoile son nouvel album « Le feu, le brasier, le magma » disponible depuis le 27 novembre, avec une tournée nationale incluant un concert au Zénith de Paris le 7 mars. Une vidéo promotionnelle a été publiée sur la chaîne Konbini.",
    "mots_cles": [
@@ -5469,6 +5782,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-26T19:24:57+01:00"
+  },
+  {
+   "titre": "Mort soudaine d'un adolescent de 15 ans",
+   "resume": "Jack Thomas, 15 ans, est mort subitement en 2012, mais les causes restent inconnues. Ses parents réclament des défibrillateurs publics et des contrôles cardiaques pour les adolescents.",
+   "mots_cles": [
+    "mort soudaine",
+    "adolescent",
+    "défibrillateur",
+    "santé",
+    "enquête"
+   ],
+   "mots_cles_en": [
+    "sudden death",
+    "teenager",
+    "defibrillator",
+    "health",
+    "investigation"
+   ],
+   "hashtags": [
+    "mortsubiteadolescentsantedefibrillateurjustice",
+    "teenhealthmysterydeath"
+   ],
+   "insolite": 2,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713291532194827542",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
+     "vues": 1700000,
+     "jaime": 112200,
+     "commentaires": 1099,
+     "partages": 4009,
+     "date": 1795890606,
+     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "98f01d80cb",
+   "score": 30,
+   "derniere_vue": 1795989437.0978942,
+   "vues": 1700000,
+   "jaime": 112200,
+   "commentaires": 1099,
+   "hashtags_viraux": [
+    "wales",
+    "health",
+    "bbcnews"
+   ],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "Effondrement du quai Pacifica à Californie",
