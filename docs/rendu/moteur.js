@@ -646,7 +646,8 @@ window.rendre = t => {
     vi.style.opacity = borne(prog(t, 0, 0.2)) * (1 - prog(t, acc.sc.fin - 0.25, 0.25));
     const s0 = (SB.viseur_heure ?? 45177) + Math.floor(t), hh = String(Math.floor(s0 / 3600) % 24).padStart(2, "0"),
           mm = String(Math.floor(s0 / 60) % 60).padStart(2, "0"), ss = String(s0 % 60).padStart(2, "0");
-    vi.querySelector(".rec span").textContent = `${SB.viseur || ""}   ${hh}:${mm}:${ss}`;
+    // (29/11, r10 : « 12:32 » sur une scène de nuit) l'horloge ne s'affiche que si l'heure est CONNUE (dite dans le texte)
+    vi.querySelector(".rec span").textContent = SB.viseur_heure == null ? `${SB.viseur || ""}` : `${SB.viseur || ""}   ${hh}:${mm}:${ss}`;
   }
   soustitres(t);
   return true;
