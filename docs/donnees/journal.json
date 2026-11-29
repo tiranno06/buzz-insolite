@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-29T14:46:25+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 84 sujet(s) au-dessus des seuils — en tête : « Séisme de magnitude 5 secoue l'aéroport LAX »"
+  },
+  {
    "date": "2026-11-29T14:21:20+01:00",
    "niveau": "info",
    "texte": "🔁 « CAMION-CITERNE EN FLAMMES À GIZEH » refaite (tout) : note 90/100, corrige : « r14 : bilan affiché en priorité, phrases ajoutées à leur place, redites retirées, sources approximatives » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T05:26:59+01:00",
    "niveau": "info",
    "texte": "🔁 « Macron et l'A320 : un futur qui décolle » refaite (images) : note 50/100, corrige : « Il faut des scènes de vraies vidéos » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T05:19:44+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Le Sénégal récupère son titre » refaite (images) : note 80/100, corrige : « Aucune vraie image : scènes de vraies vidéos et photos » — l'ancienne version est remplacée"
   }
  ]
 }

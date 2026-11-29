@@ -1,150 +1,241 @@
 {
- "maj": "2026-11-29T14:14:48+01:00",
+ "maj": "2026-11-29T14:46:23+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:12:38+01:00"
+   "le": "2026-11-29T14:44:06+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:12:42+01:00"
+   "le": "2026-11-29T14:44:10+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:12:46+01:00"
+   "le": "2026-11-29T14:44:14+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:12:49+01:00"
+   "le": "2026-11-29T14:44:17+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:12:53+01:00"
+   "le": "2026-11-29T14:44:21+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T14:12:56+01:00"
+   "le": "2026-11-29T14:44:24+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:12:59+01:00"
+   "le": "2026-11-29T14:44:27+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:03+01:00"
+   "le": "2026-11-29T14:44:32+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:07+01:00"
+   "le": "2026-11-29T14:44:37+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:11+01:00"
+   "le": "2026-11-29T14:44:41+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:15+01:00"
+   "le": "2026-11-29T14:44:45+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:19+01:00"
+   "le": "2026-11-29T14:44:49+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:23+01:00"
+   "le": "2026-11-29T14:44:53+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T14:13:27+01:00"
+   "le": "2026-11-29T14:44:56+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:30+01:00"
+   "le": "2026-11-29T14:45:01+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:34+01:00"
+   "le": "2026-11-29T14:45:04+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:39+01:00"
+   "le": "2026-11-29T14:45:08+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:43+01:00"
+   "le": "2026-11-29T14:45:13+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:46+01:00"
+   "le": "2026-11-29T14:45:17+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:50+01:00"
+   "le": "2026-11-29T14:45:20+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:53+01:00"
+   "le": "2026-11-29T14:45:24+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:13:57+01:00"
+   "le": "2026-11-29T14:45:28+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:14:01+01:00"
+   "le": "2026-11-29T14:45:31+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:14:06+01:00"
+   "le": "2026-11-29T14:45:35+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:14:10+01:00"
+   "le": "2026-11-29T14:45:40+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:14:14+01:00"
+   "le": "2026-11-29T14:45:44+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:14:17+01:00"
+   "le": "2026-11-29T14:45:48+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T14:14:21+01:00"
+   "le": "2026-11-29T14:45:52+01:00"
   }
  },
  "lues": 809,
  "retenues": 2,
  "sujets": [
+  {
+   "titre": "Séisme de magnitude 5 secoue l'aéroport LAX",
+   "resume": "Un séisme de magnitude 5,0 a été ressenti à Los Angeles, provoquant des secousses à l'aéroport international LAX. Les contrôleurs aériens ont interrompu les atterrissages et conseillé aux pilotes de faire demi-tour.",
+   "mots_cles": [
+    "séisme Los Angeles",
+    "LAX",
+    "tremblements"
+   ],
+   "mots_cles_en": [
+    "Los Angeles earthquake",
+    "LAX",
+    "tremors"
+   ],
+   "hashtags": [
+    "seisme",
+    "lax",
+    "losangeles"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713298224114715935",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
+     "vues": 20000000,
+     "jaime": 2100000,
+     "commentaires": 28300,
+     "partages": 205900,
+     "date": 1795892220,
+     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
+    },
+    {
+     "id": "7713314391579462925",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
+     "vues": 3400000,
+     "jaime": 238100,
+     "commentaires": 2639,
+     "partages": 17300,
+     "date": 1795895954,
+     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
+    },
+    {
+     "id": "7713365098818981134",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
+     "vues": 3400000,
+     "jaime": 180900,
+     "commentaires": 1739,
+     "partages": 7265,
+     "date": 1795907777,
+     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
+    },
+    {
+     "id": "7713284591586381086",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
+     "vues": 1600000,
+     "jaime": 87500,
+     "commentaires": 2840,
+     "partages": 15800,
+     "date": 1795889030,
+     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "57f8d433f5",
+   "score": 10614,
+   "derniere_vue": 1795959975.3057375,
+   "vues": 28400000,
+   "jaime": 2606500,
+   "commentaires": 35518,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T06:16:15+01:00"
+  },
   {
    "titre": "Mirage : statue et navire flottants",
    "resume": "Des images montrent un mirage où un monument et un navire semblent flotter.",
@@ -561,102 +652,53 @@
    "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
-   "titre": "Séisme de magnitude 5 secoue l'aéroport LAX",
-   "resume": "Un séisme de magnitude 5,0 a secoué la région de Los Angeles, provoquant des secousses ressenties par les contrôleurs aériens de l'aéroport international de Los Angeles (LAX). Les pilotes ont été priés d'effectuer des procédures de remise en vol et aucune victime n'a été signalée.",
+   "titre": "Christ le Rédempteur semble flotter au-dessus des nuages",
+   "resume": "Une vidéo prise depuis un hélicoptère montre la statue du Christ le Rédempteur au Brésil semblant flotter au-dessus d’un océan de nuages. Le phénomène a été capturé alors que l’appareil survolait Rio de Janeiro.",
    "mots_cles": [
-    "s",
-    "é",
-    "i",
-    "s",
-    "m",
-    "e"
+    "Christ le Rédempteur",
+    "nuages",
+    "Rio de Janeiro"
    ],
    "mots_cles_en": [
-    "e",
-    "a",
-    "r",
-    "t",
-    "h",
-    "q"
+    "Christ the Redeemer",
+    "clouds",
+    "Rio de Janeiro"
    ],
    "hashtags": [
-    "earthquake",
-    "losangeles",
-    "lax",
-    "aftershocks"
+    "christredeemer",
+    "nuages",
+    "rio"
    ],
-   "insolite": 5,
-   "categorie": "faits_divers",
+   "insolite": 7,
+   "categorie": "culture",
    "ville_france": "",
    "videos": [
     {
-     "id": "7713298224114715935",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 19700000,
-     "jaime": 2100000,
-     "commentaires": 27900,
-     "partages": 203500,
-     "date": 1795892220,
-     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
+     "id": "7712775661743557902",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
+     "vues": 18300000,
+     "jaime": 4200000,
+     "commentaires": 20900,
+     "partages": 237100,
+     "date": 1795770583,
+     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
-    },
-    {
-     "id": "7713314391579462925",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 3300000,
-     "jaime": 233600,
-     "commentaires": 2588,
-     "partages": 17100,
-     "date": 1795895954,
-     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
-    },
-    {
-     "id": "7713365098818981134",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 3300000,
-     "jaime": 176800,
-     "commentaires": 1706,
-     "partages": 7121,
-     "date": 1795907777,
-     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
-    },
-    {
-     "id": "7713284591586381086",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
-     "vues": 1600000,
-     "jaime": 87300,
-     "commentaires": 2860,
-     "partages": 15800,
-     "date": 1795889030,
-     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
-   "id": "57f8d433f5",
-   "score": 2672,
-   "derniere_vue": 1795958084.4980354,
-   "vues": 27900000,
-   "jaime": 2597700,
-   "commentaires": 35054,
+   "id": "4c58e106b8",
+   "score": 3173,
+   "derniere_vue": 1795959975.3057375,
+   "vues": 18300000,
+   "jaime": 4200000,
+   "commentaires": 20900,
    "hashtags_viraux": [],
-   "medias": 0,
+   "medias": 12,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T06:16:15+01:00"
+   "statut": "sans_source",
+   "vu_le": "2026-11-29T14:46:23+01:00"
   },
   {
    "titre": "Décret afghan impose surnoms aux femmes",
@@ -805,62 +847,6 @@
    "vu_le": "2026-11-26T15:24:57+01:00",
    "reserve_le": "2026-11-26T16:28:38+01:00",
    "video_id": "20261126-163041-1"
-  },
-  {
-   "titre": "Christ le Rédempteur flottant au-dessus des nuages",
-   "resume": "Une vidéo prise depuis un hélicoptère montre la statue du Christ le Rédempteur semblant flotter au-dessus d'un océan de nuages à Rio de Janeiro. Le phénomène est dû à la perspective depuis les hauteurs.",
-   "mots_cles": [
-    "C",
-    "h",
-    "r",
-    "i",
-    "s",
-    "t"
-   ],
-   "mots_cles_en": [
-    "C",
-    "h",
-    "r",
-    "i",
-    "s",
-    "t"
-   ],
-   "hashtags": [
-    "christredeemer",
-    "rio",
-    "nuages",
-    "helicopter"
-   ],
-   "insolite": 8,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 15600000,
-     "jaime": 3600000,
-     "commentaires": 18300,
-     "partages": 205000,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b4ff309cfe",
-   "score": 866,
-   "derniere_vue": 1795910057.8474963,
-   "vues": 15600000,
-   "jaime": 3600000,
-   "commentaires": 18300,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
    "titre": "GTA 6 : buzz autour du jeu",
@@ -2278,6 +2264,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "Jermaine Haley, star WWE, décède à 38 ans",
+   "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans suite à des complications médicales. Sa mort a été annoncée par la WWE après une blessure survenue lors d'un événement en Arabie Saoudite.",
+   "mots_cles": [
+    "Jermaine Haley",
+    "WWE",
+    "décès"
+   ],
+   "mots_cles_en": [
+    "Jermaine Haley",
+    "WWE",
+    "death"
+   ],
+   "hashtags": [
+    "jermainehaley",
+    "wwe",
+    "deces"
+   ],
+   "insolite": 6,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713278812795997471",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
+     "vues": 3800000,
+     "jaime": 221100,
+     "commentaires": 1534,
+     "partages": 8087,
+     "date": 1795887687,
+     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a17f1e9c82",
+   "score": 375,
+   "derniere_vue": 1795959975.3057375,
+   "vues": 3800000,
+   "jaime": 221100,
+   "commentaires": 1534,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
    "titre": "Brigade suspendue Chile : vents violents",
@@ -3915,62 +3951,6 @@
    "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
-   "titre": "Jermaine Haley, star WWE, décède à 38 ans",
-   "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans suite à des complications médicales. Sa mort intervient après une blessure subie lors d’un événement WWE en Arabie Saoudite.",
-   "mots_cles": [
-    "J",
-    "e",
-    "r",
-    "m",
-    "a",
-    "i"
-   ],
-   "mots_cles_en": [
-    "J",
-    "e",
-    "r",
-    "m",
-    "a",
-    "i"
-   ],
-   "hashtags": [
-    "wwe",
-    "jermainehaley",
-    "mort"
-   ],
-   "insolite": 6,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713278812795997471",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
-     "vues": 2900000,
-     "jaime": 160500,
-     "commentaires": 1222,
-     "partages": 6168,
-     "date": 1795887687,
-     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a17f1e9c82",
-   "score": 104,
-   "derniere_vue": 1795929366.209822,
-   "vues": 2900000,
-   "jaime": 160500,
-   "commentaires": 1222,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T06:16:15+01:00"
-  },
-  {
    "titre": "Cannabis médical menacent patients épileptiques au Royaume-Uni",
    "resume": "Une mère réclame au Premier ministre britannique la continuité de l'accès au cannabis médical pour son fils épileptique. Le médicament risque de devenir indisponible au Royaume-Uni.",
    "mots_cles": [
@@ -4083,6 +4063,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-26T01:00:57+01:00"
+  },
+  {
+   "titre": "Bunker géant de cannabis découvert près de Grenade",
+   "resume": "Les autorités ont découvert un immense bunker souterrain dédié à la culture du cannabis sous une aire de jeux près de Grenade, en Espagne. Le site, dissimulé, aurait servi à la production massive de drogue.",
+   "mots_cles": [
+    "bunker cannabis",
+    "Grenade",
+    "Espagne"
+   ],
+   "mots_cles_en": [
+    "cannabis bunker",
+    "Granada",
+    "Spain"
+   ],
+   "hashtags": [
+    "cannabis",
+    "bunker",
+    "grenade"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712753246883925287",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7712753246883925287",
+     "vues": 1600000,
+     "jaime": 177500,
+     "commentaires": 770,
+     "partages": 26500,
+     "date": 1795765315,
+     "texte": "😮 Un bunker géant de culture de c*nn*bis a été découvert près de de Grenade en Espagne sous... une aire de jeux pour enfants ! ⤴️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712753246883925287?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "669d553b87",
+   "score": 98,
+   "derniere_vue": 1795959975.3057375,
+   "vues": 1600000,
+   "jaime": 177500,
+   "commentaires": 770,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
    "titre": "Nouveaux drogues vape gas stations",
@@ -4309,6 +4339,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T20:06:45+01:00"
+  },
+  {
+   "titre": "GTA 6 rend hommage à la fille d'un développeur",
+   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié à la petite fille d’un de ses développeurs décédée pendant la création du jeu. Le geste émouvant a été partagé par le studio sur les réseaux.",
+   "mots_cles": [
+    "GTA 6",
+    "hommage",
+    "développeur"
+   ],
+   "mots_cles_en": [
+    "GTA 6",
+    "tribute",
+    "developer"
+   ],
+   "hashtags": [
+    "gta6",
+    "hommage",
+    "rockstar"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829464136191246",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
+     "vues": 1600000,
+     "jaime": 134600,
+     "commentaires": 413,
+     "partages": 9278,
+     "date": 1795783110,
+     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "24495e8cbf",
+   "score": 92,
+   "derniere_vue": 1795959975.3057375,
+   "vues": 1600000,
+   "jaime": 134600,
+   "commentaires": 413,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T12:13:49+01:00"
   },
   {
    "titre": "Mouton handicapé apprend à se déplacer",
@@ -5639,118 +5719,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T12:01:52+01:00"
-  },
-  {
-   "titre": "Bunker géant de cannabis découvert près de Grenade",
-   "resume": "Des autorités ont mis au jour un vaste bunker souterrain destiné à la culture du cannabis sous une aire de jeux près de Grenade, en Espagne. L'installation, massive, soulève des questions sur le trafic de drogue.",
-   "mots_cles": [
-    "b",
-    "u",
-    "n",
-    "k",
-    "e",
-    "r"
-   ],
-   "mots_cles_en": [
-    "c",
-    "a",
-    "n",
-    "n",
-    "a",
-    "b"
-   ],
-   "hashtags": [
-    "cannabisbunker",
-    "granada",
-    "espagne"
-   ],
-   "insolite": 8,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712753246883925287",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712753246883925287",
-     "vues": 1600000,
-     "jaime": 174300,
-     "commentaires": 757,
-     "partages": 26000,
-     "date": 1795765315,
-     "texte": "😮 Un bunker géant de culture de c*nn*bis a été découvert près de de Grenade en Espagne sous... une aire de jeux pour enfants ! ⤴️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712753246883925287?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "669d553b87",
-   "score": 26,
-   "derniere_vue": 1795950819.680391,
-   "vues": 1600000,
-   "jaime": 174300,
-   "commentaires": 757,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T16:35:34+01:00"
-  },
-  {
-   "titre": "GTA 6 rend hommage à la fille d'un développeur",
-   "resume": "Le jeu GTA 6 inclut un mémorial virtuel dédié à la petite fille d'un des développeurs de Rockstar, décédée en 2023. Cette initiative émotive a été révélée par le créateur du jeu.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "hashtags": [
-    "gta6",
-    "hommage",
-    "rockstar"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712829464136191246",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
-     "vues": 1500000,
-     "jaime": 132300,
-     "commentaires": 409,
-     "partages": 9110,
-     "date": 1795783110,
-     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "24495e8cbf",
-   "score": 22,
-   "derniere_vue": 1795950819.680391,
-   "vues": 1500000,
-   "jaime": 132300,
-   "commentaires": 409,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T12:13:49+01:00"
   },
   {
    "titre": "Obama aide banque alimentaire à Chicago",
