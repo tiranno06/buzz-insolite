@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261127-190259-1-r11",
-   "tag": "v-20261127-190259-1-r11",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r11/buzz-20261127-190259-1-r11.mp4",
-   "titre": "Camion-citerne à Gizeh : 31 morts",
-   "accroche": "INCENDIE DÉVASTATEUR",
+   "id": "20261127-190259-1-r12",
+   "tag": "v-20261127-190259-1-r12",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r12/buzz-20261127-190259-1-r12.mp4",
+   "titre": "Incendie mortel sur le périphérique du Caire",
+   "accroche": "INCENDIE MORTEL SUR LE",
    "sujet_id": "d6d8e1865b",
    "sujet": "Accident de camion-citerne à Gizeh, incendie meurtrier",
    "buzz": {
@@ -14,11 +14,11 @@
     "commentaires": 2943,
     "score": 133
    },
-   "description": "Un camion-citerne a dévasté Warraq, créant un feu monstrueux. 🔥",
-   "question": "Qu'as-tu pensé de cet accident tragique ?",
+   "description": "Un camion-citerne s'est renversé sur le périphérique du Caire, provoquant un terrible incendie. 🚒",
+   "question": "Et toi, penses-tu que la sécurité routière devrait être renforcée d'urgence ?",
    "hashtags": [
-    "#camionciterne",
-    "#gizeh",
+    "#egypte",
+    "#lecaire",
     "#tanker",
     "#giza",
     "#incendie",
@@ -26,7 +26,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 69.9,
+   "duree": 68.1,
    "sources": [
     {
      "media": "jeune-independant.net",
@@ -75,55 +75,57 @@
     }
    ],
    "verification": {
-    "par": "gemini:gemini-flash-lite-latest",
+    "par": "openrouter:particle-ai/particle-1:free",
     "corrigees": 2,
     "retirees": 0,
     "problemes": [
-     "Le bilan des blessés est de 21 personnes, mais la phrase prête à confusion avec le précédent bilan des morts ou le chiffre de 15 blessés mentionné plus tôt.",
-     "Les articles ne mentionnent aucun appel des autorités à la vigilance ; ils indiquent seulement que les accidents de la route sont fréquents et meurtriers en Égy"
+     "Aucun article consulté ne mentionne que le Premier ministre Mostafa Madbouly a exigé des investigations approfondies ; le passage de BFMTV est tronqué et ne per",
+     "L’article évoque près de 6 000 morts sur les routes égyptiennes l’an dernier selon une « agence na… » tronquée, sans permettre d’attribuer ce chiffre à l’agence"
     ]
    },
    "verifie": true,
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [],
+   "regles_non_respectees": [
+    "le nouveau texte a perdu « 15 blessés »"
+   ],
    "ecrans_illustres": 13,
    "ecrans_total": 13,
    "format": "buzz",
    "voix": "qwen-bernard",
-   "lieu": "Warraq, Gizeh",
+   "lieu": "Gizeh, Égypte",
    "humeur": "tension",
    "categorie": "faits_divers",
    "texte": [
-    "Incendie d’un camion-citerne à Gizeh fait 31 morts.",
-    "Mercredi 25 novembre 2026, le périphérique du Caire à Warraq devient le théâtre du drame.",
-    "Un camion chargé de carburant bascule sur l’autoroute très fréquentée, déclenchant immédiatement un feu.",
-    "Les flammes s’élèvent en un mur de feu, touchant plusieurs véhicules, dont des bus bondés.",
-    "Une colonne de fumée noire obscurcit le ciel nocturne, rappelant un océan d’obsidienne.",
-    "Quarante ambulances arrivent, transportant quinze blessés vers les hôpitaux, quatre d’entre eux dans un état critique.",
-    "Les pompiers maîtrisent le feu tandis qu’un bulldozer retire l’épave calcinée d’une voiture.",
-    "Le ministère de la Santé augmente son niveau d’alerte maximale, annonçant la réouverture progressive de la circulation.",
-    "Le parquet arrêté le conducteur d’une voiture, suspecté d’avoir percuté le camion à vitesse excessive.",
-    "Une enquête est ouverte, avec des analyses ADN prévues pour identifier les victimes.",
-    "Le bilan humain fait état de 21 blessés selon les dernières révisions du ministère.",
-    "Les accidents de la route font des milliers de morts chaque année en Égypte, notamment à cause de la vitesse excessive et du mauvais état des routes.",
-    "Imagine-toi sur l’autoroute, les flammes s’élevant, la scène d’une tragédie en pleine nuit.",
-    "Qu'as-tu pensé de cet accident tragique ?"
+    "Un mur de flammes géant illumine le ciel du Caire.",
+    "Mercredi 25 novembre 2026, sur le périphérique de Gizeh, un camion transportant du carburant se renverse.",
+    "En quelques instants, le liquide inflammable s'embrase et atteint des transports en commun bondés.",
+    "Plus de deux douzaines de voitures et de motos sont réduites en cendres dans le quartier de Warraq.",
+    "Une quarantaine d'ambulances foncent sur les lieux pour secourir les victimes.",
+    "Le bilan provisoire fait état de 31 morts et 21 blessés selon le ministère de la Santé.",
+    "Un bulldozer intervient pour dégager l'épave calcinée d'une automobile au milieu des débris.",
+    "Le parquet annonce l'arrestation du conducteur d'une voiture suspecté d'avoir percuté le camion à vitesse excessive.",
+    "Des analyses ADN sont en cours pour identifier formellement les victimes de la catastrophe.",
+    "Le trafic routier reprend progressivement après la réouverture de l'axe par les autorités.",
+    "Le conducteur a admis aux procureurs qu'il roulait à une vitesse excessive au moment de la collision.",
+    "Le procureur général d’Égypte a annoncé qu’une enquête avait été ouverte sur l’incendie.",
+    "Selon une agence nationale, près de 6 000 personnes ont perdu la vie sur les routes égyptiennes l’an dernier.",
+    "Et toi, penses-tu que la sécurité routière devrait être renforcée d'urgence ? Dis-le en commentaire !"
    ],
    "famille": "incendie_explosion",
    "histoire": {
-    "faits": 11,
-    "montres": 11
+    "faits": 10,
+    "montres": 10
    },
    "temoins": {
-    "images": 94,
-    "vu": "de nuit, éclairage public allumé ; immeubles moyens autour ; 2 × voiture calcine, en feu, intact dégâts tout ; bulldozer jaune intact (voie gauche) ; pompiers rouge intact ; ambulance jaune intact ; 3 × police blanc intact ; camion calcine, intact dégâts tout ; moto intact ; citerne blanc renverse (travers) ; camionnette blanc intact ; bus ; feu grand (plusieurs vehicules), flammes d'environ 10 m ; fumée noire epaisse ; flaque de carburant au sol ; débris sur la chaussée ; repères visibles : « Brut. », « Le Caire, Égypte », « Images @MiddlEast_24 via X », « Giza, EGYPT » ; pendant : camion en feu, camion renverse, voiture calcine, voiture en feu ; apres : bus calcine, camion calcine, camionnette calcine, citerne renverse, voiture calcine"
+    "images": 105,
+    "vu": "de nuit, éclairage public allumé ; ville à 4 voies, glissières, pont ou échangeur ; immeubles moyens autour ; 3 × voiture calcine, en feu, intact dégâts tout ; bulldozer jaune intact (voie gauche) ; ambulance jaune intact ; 3 × police intact ; pompiers rouge intact (voie droite) ; camionnette blanc intact ; citerne noir renverse dégâts tout (travers) ; bus ; camion gris calcine dégâts tout ; feu grand (plusieurs vehicules), flammes d'environ 10 m ; fumée noire epaisse ; flaque de carburant au sol ; débris sur la chaussée ; repères visibles : « GIZA GOVERNORATE, IMBABA, EGYPT, NOVEMBER 25 », « OBTAINED VIA X », « Le Parisien », « Le Caire, Égypte » ; pendant : camion renverse, citerne renverse, voiture calcine, voiture en feu ; apres : bus calcine, camion calcine, camionnette calcine, citerne renverse, voiture calcine"
    },
    "conflits": [],
-   "gabarit": "incendie",
+   "gabarit": "accident_route",
    "essai": false,
-   "cree_le": "2026-11-29T10:57:22+01:00",
+   "cree_le": "2026-11-29T12:53:18+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 0,
@@ -134,15 +136,15 @@
     "groq": {
      "appels": 2,
      "refus": 2,
-     "erreurs": 4,
-     "restant_demandes": "999",
+     "erreurs": 6,
+     "restant_demandes": "998",
      "limite_demandes": "1000",
-     "restant_mots": "2962"
+     "restant_mots": "1247"
     },
     "gemini": {
-     "appels": 51,
-     "refus": 1,
-     "erreurs": 19
+     "appels": 48,
+     "refus": 4,
+     "erreurs": 3
     },
     "github": {
      "appels": 0,
@@ -150,76 +152,62 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 12,
-     "refus": 9,
+     "appels": 22,
+     "refus": 12,
      "erreurs": 0
     }
    },
-   "fabrication_s": 1493,
+   "fabrication_s": 1803,
    "controles": {
-    "note": 65,
+    "note": 55,
     "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": 14,
-      "gravite": "moyen",
-      "probleme": "la dernière phrase n'est pas une question au spectateur",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
      {
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "probleme": "texte trop court (environ 54 s, il faut plus d'1 minute)",
       "corrige": true,
       "essais": 1,
-      "solution": "LanguageTool + IA"
+      "solution": "phrase réécrite et revérifiée"
      },
      {
-      "niveau": "voix",
-      "ecran": 19,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
+      "niveau": "histoire",
+      "ecran": null,
       "gravite": "grave",
-      "probleme": "Rédacteur en chef : Faute de grammaire importante sur l'image 4 : 'Le parquet arrêté le conducteur' au lieu de 'Le parqu ; Le texte présente des contradictions majeures dans les chiffres du bilan huma",
+      "probleme": "reconstitution ≠ texte : le nouveau texte a perdu « 15 blessés »",
       "corrige": false,
       "essais": 1
      }
     ],
-    "sautes": [],
-    "corriges": 2,
-    "restants": 2,
-    "graves_restants": 2
+    "sautes": [
+     "regard de l'IA sur la reconstitution 3D (IA indisponible : github openai/gpt-4.1 : Expecting value: line 1 column 1 (char 0))",
+     "avis du rédacteur en chef (IA indisponible : github openai/gpt-4.1 : Expecting value: line 1 column 1 (char 0))"
+    ],
+    "corriges": 1,
+    "restants": 1,
+    "graves_restants": 3
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 800,
    "durees": {
-    "texte": 45,
-    "voix": 521,
-    "images": 878,
-    "montage": 477,
-    "controle_final": 68,
+    "texte": 35,
+    "voix": 508,
+    "images": 953,
+    "montage": 557,
+    "controle_final": 242,
     "regles": 1,
-    "chef": 5,
-    "rangement": 7
+    "chef": 1,
+    "rangement": 6
    },
    "refaite": {
-    "de": "20261127-190259-1-r10",
+    "de": "20261127-190259-1-r11",
     "etape": "tout",
-    "remarque": "r11 : événement précis vérifié, reconstitutions 3D d'autres rédactions en inspiration, 16 images par vidéo"
+    "remarque": "r12 : corrections de la r11 + témoins visuels qui ne bloquent plus (budget 12 min, regards en parallèle)"
    },
    "statut": "a_verifier",
-   "refaite_de": "20261127-190259-1-r10",
-   "apercu": "donnees/storyboards/20261127-190259-1-r11.json"
+   "refaite_de": "20261127-190259-1-r11",
+   "apercu": "donnees/storyboards/20261127-190259-1-r12.json"
   },
   {
    "id": "20261127-124839-1",
