@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-29T12:13:51+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 94 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-11-29T10:57:23+01:00",
    "niveau": "info",
    "texte": "🔁 « Camion-citerne à Gizeh : 31 morts » refaite (tout) : note 65/100, corrige : « r11 : événement précis vérifié, reconstitutions 3D d'autres rédactions en inspiration, 16 images par vidéo » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T04:12:00+01:00",
    "niveau": "info",
    "texte": "🔁 « Macron sauveur en urgence » refaite (images) : note 0/100, corrige : « Images hors sujet (chevaux, cavalerie) à remplacer » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T03:47:11+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Le Sénégal récupère son titre » refaite (images) : note 75/100, corrige : « Aucune vraie image : scènes de vraies vidéos et photos » — l'ancienne version est remplacée"
   }
  ]
 }
