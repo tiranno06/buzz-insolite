@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-29T12:13:49+01:00",
+ "maj": "2026-11-29T14:14:48+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:11:50+01:00"
+   "le": "2026-11-29T14:12:38+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:11:53+01:00"
+   "le": "2026-11-29T14:12:42+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:11:56+01:00"
+   "le": "2026-11-29T14:12:46+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:00+01:00"
+   "le": "2026-11-29T14:12:49+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:03+01:00"
+   "le": "2026-11-29T14:12:53+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T12:12:06+01:00"
+   "le": "2026-11-29T14:12:56+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:09+01:00"
+   "le": "2026-11-29T14:12:59+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:12+01:00"
+   "le": "2026-11-29T14:13:03+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:15+01:00"
+   "le": "2026-11-29T14:13:07+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:18+01:00"
+   "le": "2026-11-29T14:13:11+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:22+01:00"
+   "le": "2026-11-29T14:13:15+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:25+01:00"
+   "le": "2026-11-29T14:13:19+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:28+01:00"
+   "le": "2026-11-29T14:13:23+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T12:12:31+01:00"
+   "le": "2026-11-29T14:13:27+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:34+01:00"
+   "le": "2026-11-29T14:13:30+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:38+01:00"
+   "le": "2026-11-29T14:13:34+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:41+01:00"
+   "le": "2026-11-29T14:13:39+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:45+01:00"
+   "le": "2026-11-29T14:13:43+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:48+01:00"
+   "le": "2026-11-29T14:13:46+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:51+01:00"
+   "le": "2026-11-29T14:13:50+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:54+01:00"
+   "le": "2026-11-29T14:13:53+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:12:58+01:00"
+   "le": "2026-11-29T14:13:57+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:13:01+01:00"
+   "le": "2026-11-29T14:14:01+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:13:04+01:00"
+   "le": "2026-11-29T14:14:06+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:13:08+01:00"
+   "le": "2026-11-29T14:14:10+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:13:11+01:00"
+   "le": "2026-11-29T14:14:14+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:13:14+01:00"
+   "le": "2026-11-29T14:14:17+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T12:13:17+01:00"
+   "le": "2026-11-29T14:14:21+01:00"
   }
  },
  "lues": 809,
@@ -562,7 +562,7 @@
   },
   {
    "titre": "Séisme de magnitude 5 secoue l'aéroport LAX",
-   "resume": "Un séisme de magnitude 5,0 a été ressenti à Los Angeles, provoquant des secousses à l'aéroport international LAX. Les contrôleurs aériens ont interrompu les atterrissages et les fenêtres se sont brisées, mais aucun dommage majeur n'a été signalé.",
+   "resume": "Un séisme de magnitude 5,0 a secoué la région de Los Angeles, provoquant des secousses ressenties par les contrôleurs aériens de l'aéroport international de Los Angeles (LAX). Les pilotes ont été priés d'effectuer des procédures de remise en vol et aucune victime n'a été signalée.",
    "mots_cles": [
     "s",
     "é",
@@ -572,30 +572,31 @@
     "e"
    ],
    "mots_cles_en": [
-    "L",
-    "o",
-    "s",
-    " ",
-    "A",
-    "n"
+    "e",
+    "a",
+    "r",
+    "t",
+    "h",
+    "q"
    ],
    "hashtags": [
-    "losangeles",
     "earthquake",
-    "lax"
+    "losangeles",
+    "lax",
+    "aftershocks"
    ],
-   "insolite": 4,
-   "categorie": "societe",
+   "insolite": 5,
+   "categorie": "faits_divers",
    "ville_france": "",
    "videos": [
     {
      "id": "7713298224114715935",
      "compte": "cbsnews",
      "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 18500000,
-     "jaime": 2000000,
-     "commentaires": 26600,
-     "partages": 194300,
+     "vues": 19700000,
+     "jaime": 2100000,
+     "commentaires": 27900,
+     "partages": 203500,
      "date": 1795892220,
      "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
      "indisponible": false,
@@ -605,10 +606,10 @@
      "id": "7713314391579462925",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 3100000,
-     "jaime": 221700,
-     "commentaires": 2511,
-     "partages": 16600,
+     "vues": 3300000,
+     "jaime": 233600,
+     "commentaires": 2588,
+     "partages": 17100,
      "date": 1795895954,
      "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
      "sous_seuils": true,
@@ -619,10 +620,10 @@
      "id": "7713365098818981134",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 3100000,
-     "jaime": 164300,
-     "commentaires": 1614,
-     "partages": 6791,
+     "vues": 3300000,
+     "jaime": 176800,
+     "commentaires": 1706,
+     "partages": 7121,
      "date": 1795907777,
      "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
      "sous_seuils": true,
@@ -634,8 +635,8 @@
      "compte": "foxnews",
      "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
      "vues": 1600000,
-     "jaime": 86400,
-     "commentaires": 2842,
+     "jaime": 87300,
+     "commentaires": 2860,
      "partages": 15800,
      "date": 1795889030,
      "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
@@ -646,11 +647,11 @@
    ],
    "sous_seuils": false,
    "id": "57f8d433f5",
-   "score": 2660,
-   "derniere_vue": 1795950819.680391,
-   "vues": 26300000,
-   "jaime": 2472400,
-   "commentaires": 33567,
+   "score": 2672,
+   "derniere_vue": 1795958084.4980354,
+   "vues": 27900000,
+   "jaime": 2597700,
+   "commentaires": 35054,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
@@ -2482,40 +2483,6 @@
    "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
-   "titre": "Iranian singer Parastoo Ahmadi and eight members of her production team received a punishm",
-   "resume": "Iranian singer Parastoo Ahmadi and eight members of her production team received a punishment of 74 lashings each after a court found them guilty of \"hurting public decency\" by publishing videos of Ahmadi singing Persian folk songs online. In Iran, women are barred from singing solo in public, and doing so without a hijab is considered an even more serious offense.",
-   "mots_cles": [],
-   "hashtags": [],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711819275983490318",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7711819275983490318",
-     "vues": 1100000,
-     "jaime": 116400,
-     "commentaires": 5638,
-     "partages": 8587,
-     "date": 1795547871,
-     "texte": "Iranian singer Parastoo Ahmadi and eight members of her production team received a punishment of 74 lashings each after a court found them guilty of \"hurting public decency\" by publishing videos of Ahmadi singing Persian folk songs online. In Iran, women are barred from singing solo in public, and doing so without a hijab is considered an even more serious offense.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711819275983490318?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "f9da6076f5",
-   "score": 304,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 1100000,
-   "jaime": 116400,
-   "commentaires": 5638,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
    "titre": "Système IA déclenche canon à eau au ski",
    "resume": "Un système de suppression d'incendie automatisé a activé un canon à eau au plafond d'un stand de restauration du Wanlong Ski Resort en Chine, inondant le comptoir. La scène a provoqué la panique parmi les clients.",
    "mots_cles": [
@@ -2839,41 +2806,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
-  },
-  {
-   "titre": "Le Tribunal Arbitral du Sport, la plus haute juridiction du sport mondial, a désigné ce ma",
-   "resume": "Le Tribunal Arbitral du Sport, la plus haute juridiction du sport mondial, a désigné ce mardi le Sénégal comme vainqueur de la Coupe d’Afrique des Nations 2025. Le Sénégal avait remporté le titre à l’issue de la finale dans un premier temps, avant de se le voir retirer par la Confédération Africaine de Football (CAF) sur tapis vert en mars. Il était reproché aux joueurs de l’équipe sénégalaise d’a",
-   "mots_cles": [],
-   "hashtags": [],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711746571976707361",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7711746571976707361",
-     "vues": 2000000,
-     "jaime": 270300,
-     "commentaires": 2213,
-     "partages": 31500,
-     "date": 1795530924,
-     "texte": "Le Tribunal Arbitral du Sport, la plus haute juridiction du sport mondial, a désigné ce mardi le Sénégal comme vainqueur de la Coupe d’Afrique des Nations 2025. Le Sénégal avait remporté le titre à l’issue de la finale dans un premier temps, avant de se le voir retirer par la Confédération Africaine de Football (CAF) sur tapis vert en mars. Il était reproché aux joueurs de l’équipe sénégalaise d’a",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711746571976707361?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "20a37a477a",
-   "score": 241,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 2000000,
-   "jaime": 270300,
-   "commentaires": 2213,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
   },
   {
    "titre": "Escalator saccadé à l'université bangladaise",
@@ -3318,53 +3250,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T18:05:37+01:00"
-  },
-  {
-   "titre": "Sabrina Bahsoon, known globally as Tube Girl, wants hospitals to offer a series of tests a",
-   "resume": "Sabrina Bahsoon, known globally as Tube Girl, wants hospitals to offer a series of tests as standard practice if patients suddenly develop the symptoms that led to her misdiagnosis. #TubeGirl #SabrinaBahsoon #WomensHealth #AutoImmuneDisease #BBCNews",
-   "mots_cles": [],
-   "hashtags": [
-    "tubegirl",
-    "sabrinabahsoon",
-    "womenshealth",
-    "autoimmunedisease",
-    "bbcnews"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711799474699488534",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7711799474699488534",
-     "vues": 1500000,
-     "jaime": 122500,
-     "commentaires": 534,
-     "partages": 7012,
-     "date": 1795543212,
-     "texte": "Sabrina Bahsoon, known globally as Tube Girl, wants hospitals to offer a series of tests as standard practice if patients suddenly develop the symptoms that led to her misdiagnosis. #TubeGirl #SabrinaBahsoon #WomensHealth #AutoImmuneDisease #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711799474699488534?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "1918a93c92",
-   "score": 170,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 1500000,
-   "jaime": 122500,
-   "commentaires": 534,
-   "hashtags_viraux": [
-    "tubegirl",
-    "sabrinabahsoon",
-    "womenshealth",
-    "autoimmunedisease",
-    "bbcnews"
-   ],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
   },
   {
    "titre": "Arnaque consoles neuves à Noël",
@@ -4149,80 +4034,6 @@
    "vu_le": "2026-11-27T08:15:09+01:00"
   },
   {
-   "titre": "A woman was caught on a ring camera stealing a package moments after delivering it to a ho",
-   "resume": "A woman was caught on a ring camera stealing a package moments after delivering it to a home in Georgia.  The footage shows the woman dropping off the parcel, taking a photo and then snatching it before fleeing to her car.  Lululemon reimbursed the $100 Christmas gift, but warned that package theft can have a serious impact on families who cannot afford to lose valuable deliveries, particularly du",
-   "mots_cles": [],
-   "hashtags": [],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711759134198123789",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7711759134198123789",
-     "vues": 2600000,
-     "jaime": 227800,
-     "commentaires": 2433,
-     "partages": 6321,
-     "date": 1795533881,
-     "texte": "A woman was caught on a ring camera stealing a package moments after delivering it to a home in Georgia.  The footage shows the woman dropping off the parcel, taking a photo and then snatching it before fleeing to her car.  Lululemon reimbursed the $100 Christmas gift, but warned that package theft can have a serious impact on families who cannot afford to lose valuable deliveries, particularly du",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711759134198123789?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "080061b2fc",
-   "score": 104,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 2600000,
-   "jaime": 227800,
-   "commentaires": 2433,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": {
-    "recherche": "hugh hume",
-    "pays": "GB",
-    "trafic": "500+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
-   "titre": "Federal immigration officers on Saturday arrested two passengers at Seattle-Tacoma Interna",
-   "resume": "Federal immigration officers on Saturday arrested two passengers at Seattle-Tacoma International Airport as they were boarding an Alaska Airlines flight, prompting criticism from Washington’s governor and airport officials, who called the incident “distressing.” The Port of Seattle, which operates the airport, and Alaska Airlines said they did not have advance knowledge of the immigration enforcem",
-   "mots_cles": [],
-   "hashtags": [],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711127723879582989",
-     "compte": "nytimes",
-     "url": "https://www.tiktok.com/@nytimes/video/7711127723879582989",
-     "vues": 11400000,
-     "jaime": 166800,
-     "commentaires": 4004,
-     "partages": 9291,
-     "date": 1795386861,
-     "texte": "Federal immigration officers on Saturday arrested two passengers at Seattle-Tacoma International Airport as they were boarding an Alaska Airlines flight, prompting criticism from Washington’s governor and airport officials, who called the incident “distressing.” The Port of Seattle, which operates the airport, and Alaska Airlines said they did not have advance knowledge of the immigration enforcem",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711127723879582989?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7967341cac",
-   "score": 103,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 11400000,
-   "jaime": 166800,
-   "commentaires": 4004,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
    "titre": "Chanteuse iranienne fouettée pour sans voile",
    "resume": "Une chanteuse iranienne a reçu 74 coups de fouet pour avoir chanté sans voile, avec épaules dénudées.",
    "mots_cles": [
@@ -4930,53 +4741,6 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
-   "titre": "Struggling to switch off a racing mind? A viral TikTok sound is gaining attention for its ",
-   "resume": "Struggling to switch off a racing mind? A viral TikTok sound is gaining attention for its supposed ability to help quiet overthinking and encourage relaxation. The audio uses a 5Hz theta binaural beat, alongside alternating sounds that move between the left and right ears, a technique known as bilateral stimulation that is also used in EMDR therapy. #overthinking #audio #viral #science #anxiety ",
-   "mots_cles": [],
-   "hashtags": [
-    "overthinking",
-    "audio",
-    "viral",
-    "science",
-    "anxiety"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711696996100263182",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7711696996100263182",
-     "vues": 2800000,
-     "jaime": 263100,
-     "commentaires": 3174,
-     "partages": 23100,
-     "date": 1795519475,
-     "texte": "Struggling to switch off a racing mind? A viral TikTok sound is gaining attention for its supposed ability to help quiet overthinking and encourage relaxation. The audio uses a 5Hz theta binaural beat, alongside alternating sounds that move between the left and right ears, a technique known as bilateral stimulation that is also used in EMDR therapy. #overthinking #audio #viral #science #anxiety ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711696996100263182?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e18daeb1a5",
-   "score": 67,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 2800000,
-   "jaime": 263100,
-   "commentaires": 3174,
-   "hashtags_viraux": [
-    "overthinking",
-    "audio",
-    "viral",
-    "science",
-    "anxiety"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
    "titre": "GTA 6 rend hommage à l’orque Lolita",
    "resume": "Dans le jeu GTA 6, un oceanarium virtuel inclut une mission pour libérer une orque, rappelant le cas réel de Tokitae. Les joueurs ont remarqué ce clin d’œil au célèbre animal captif.",
    "mots_cles": [
@@ -5364,86 +5128,6 @@
    "vu_le": "2026-11-26T13:26:29+01:00"
   },
   {
-   "titre": "Psychologists suggest men who bend or break traffic rules may possess personality traits t",
-   "resume": "Psychologists suggest men who bend or break traffic rules may possess personality traits that make them more attractive as long-term partners, including confidence, assertiveness and a willingness to take risks. Experts say rule-breaking behavior can create an impression of power and high social status, potentially contributing to the appeal of the so-called ‘bad boy’ type. However, this doesn’t m",
-   "mots_cles": [],
-   "hashtags": [],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711706139641105678",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7711706139641105678",
-     "vues": 1800000,
-     "jaime": 159300,
-     "commentaires": 2015,
-     "partages": 76100,
-     "date": 1795521576,
-     "texte": "Psychologists suggest men who bend or break traffic rules may possess personality traits that make them more attractive as long-term partners, including confidence, assertiveness and a willingness to take risks. Experts say rule-breaking behavior can create an impression of power and high social status, potentially contributing to the appeal of the so-called ‘bad boy’ type. However, this doesn’t m",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711706139641105678?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "ceda503d52",
-   "score": 43,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 1800000,
-   "jaime": 159300,
-   "commentaires": 2015,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
-   "titre": "In The Private Diary of Pope Francis, which was released this week, is a collection of the",
-   "resume": "In The Private Diary of Pope Francis, which was released this week, is a collection of the late pope's diaries edited by a longtime friend. #PopeFrancis #Rome #Religion #BBCNews",
-   "mots_cles": [],
-   "hashtags": [
-    "popefrancis",
-    "rome",
-    "religion",
-    "bbcnews"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711845590346272022",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7711845590346272022",
-     "vues": 1300000,
-     "jaime": 109800,
-     "commentaires": 2272,
-     "partages": 9112,
-     "date": 1795553953,
-     "texte": "In The Private Diary of Pope Francis, which was released this week, is a collection of the late pope's diaries edited by a longtime friend. #PopeFrancis #Rome #Religion #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711845590346272022?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47add17363",
-   "score": 43,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 1300000,
-   "jaime": 109800,
-   "commentaires": 2272,
-   "hashtags_viraux": [
-    "popefrancis",
-    "rome",
-    "religion",
-    "bbcnews"
-   ],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
    "titre": "Phénomène météorologique capturé",
    "resume": "Un phénomène météorologique a été filmé par un réalisateur brésilien.",
    "mots_cles": [
@@ -5727,51 +5411,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Sky's political correspondent Lucy McDaid asks whether the Number 10 policy on involving i",
-   "resume": "Sky's political correspondent Lucy McDaid asks whether the Number 10 policy on involving influencers has backfired. Responding to the video and its removal, Max Balegde said his content is 'always meant to be light hearted and funny', insisted no malice was intended and apologised for 'any offence caused'. #skynews #uk #influencer #number10 ",
-   "mots_cles": [],
-   "hashtags": [
-    "skynews",
-    "uk",
-    "influencer",
-    "number10"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711836882820254998",
-     "compte": "skynews",
-     "url": "https://www.tiktok.com/@skynews/video/7711836882820254998",
-     "vues": 1200000,
-     "jaime": 70600,
-     "commentaires": 1723,
-     "partages": 16700,
-     "date": 1795551953,
-     "texte": "Sky's political correspondent Lucy McDaid asks whether the Number 10 policy on involving influencers has backfired. Responding to the video and its removal, Max Balegde said his content is 'always meant to be light hearted and funny', insisted no malice was intended and apologised for 'any offence caused'. #skynews #uk #influencer #number10 ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711836882820254998?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "03f572610b",
-   "score": 35,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 1200000,
-   "jaime": 70600,
-   "commentaires": 1723,
-   "hashtags_viraux": [
-    "skynews",
-    "uk",
-    "influencer",
-    "number10"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
-  },
-  {
    "titre": "Poundland menace de 11 000 emplois",
    "resume": "La chaîne de magasins Poundland risque de perdre 11 000 postes après l'absence d'acheteur. La situation inquiète le commerce de proximité.",
    "mots_cles": [
@@ -6000,49 +5639,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T12:01:52+01:00"
-  },
-  {
-   "titre": "A new generation of drugs is for sale inside gas station convenience stores and smoke shop",
-   "resume": "A new generation of drugs is for sale inside gas station convenience stores and smoke shops across the country. It can be difficult to know what’s actually inside these items. To better understand this phenomenon, The New York Times purchased and lab-tested 28 products. #gasstation #vape #hallucinogens",
-   "mots_cles": [],
-   "hashtags": [
-    "gasstation",
-    "vape",
-    "hallucinogens"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7711424511110843661",
-     "compte": "nytimes",
-     "url": "https://www.tiktok.com/@nytimes/video/7711424511110843661",
-     "vues": 1700000,
-     "jaime": 152300,
-     "commentaires": 1825,
-     "partages": 22200,
-     "date": 1795455960,
-     "texte": "A new generation of drugs is for sale inside gas station convenience stores and smoke shops across the country. It can be difficult to know what’s actually inside these items. To better understand this phenomenon, The New York Times purchased and lab-tested 28 products. #gasstation #vape #hallucinogens",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711424511110843661?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "76adbb2db7",
-   "score": 27,
-   "derniere_vue": 1795607012.4707718,
-   "vues": 1700000,
-   "jaime": 152300,
-   "commentaires": 1825,
-   "hashtags_viraux": [
-    "gasstation",
-    "vape",
-    "hallucinogens"
-   ],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T12:43:45+01:00"
   },
   {
    "titre": "Bunker géant de cannabis découvert près de Grenade",

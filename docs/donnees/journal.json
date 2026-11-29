@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-29T14:14:51+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 84 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-11-29T13:28:14+01:00",
    "niveau": "info",
    "texte": "🔁 « Incendie meurtrier à Gizeh » refaite (tout) : note 40/100, corrige : « r13 : camion de carburant = camion-citerne, IA plus mises de côté pour une limite à la minute, bilan sans statistique générale » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T05:15:59+01:00",
    "niveau": "attention",
    "texte": "🔁 Refaire « CAN 2025 : Le Sénégal récupère son titre » : étape ratée ('list' object has no attribute 'get') — reprise 4/4"
-  },
-  {
-   "date": "2026-11-25T05:07:05+01:00",
-   "niveau": "attention",
-   "texte": "🔁 Refaire « CAN 2025 : Le Sénégal récupère son titre » : étape ratée ('list' object has no attribute 'get') — reprise 3/4"
   }
  ]
 }
