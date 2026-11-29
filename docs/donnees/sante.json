@@ -259,5 +259,65 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : mistral, github, cerebras, cloudflare, zai"
+ "resume": "⚠️ En panne : mistral, github, cerebras, cloudflare, zai",
+ "essai_nuit": {
+  "le": "2026-11-29T10:42:50+01:00",
+  "resultats": [
+   {
+    "nom": "Tests du code (montage compris)",
+    "ok": true,
+    "detail": "Ran 211 tests in 476.022s  OK",
+    "duree_s": 477.7
+   },
+   {
+    "nom": "Voix d'homme (Qwen3, par défaut)",
+    "ok": true,
+    "detail": "4.1 s de voix",
+    "duree_s": 28.5
+   },
+   {
+    "nom": "Voix d'homme de secours (Chatterbox)",
+    "ok": true,
+    "detail": "3.3 s de voix",
+    "duree_s": 47.8
+   },
+   {
+    "nom": "Calage des mots (Whisper)",
+    "ok": true,
+    "detail": "7 mots entendus",
+    "duree_s": 0.3
+   },
+   {
+    "nom": "Téléchargement d'une vidéo TikTok d'origine",
+    "ok": true,
+    "detail": "@bfmtv : 70 s",
+    "duree_s": 2.4
+   },
+   {
+    "nom": "Recadrage et agrandissement (OpenCV)",
+    "ok": true,
+    "detail": "visage : 0.2240000069141388, photo agrandie",
+    "duree_s": 1.1
+   },
+   {
+    "nom": "Orthographe (LanguageTool)",
+    "ok": true,
+    "detail": "1 faute(s) vue(s)",
+    "duree_s": 0.8
+   },
+   {
+    "nom": "IA qui écrit",
+    "ok": true,
+    "detail": "groq:openai/gpt-oss-120b",
+    "duree_s": 3.0
+   },
+   {
+    "nom": "IA qui voit",
+    "ok": true,
+    "detail": "gemini:gemini-flash-lite-latest",
+    "duree_s": 22.6
+   }
+  ],
+  "ok": true
+ }
 }
