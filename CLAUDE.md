@@ -1149,3 +1149,17 @@ ce rejeu au vert.**
   `inspiration_pour_ia` donné à l'IA du scénario (même mise en place, positions, trajectoires, ordre et angles des plans, avec
   NOS modèles, sans copier graphismes ni textes, sans événement que notre texte ne raconte pas). Tests :
   `TestEvenementPreciseEtReconstitutions`.
+
+## Analyse de Gizeh r11 (29/11, 26 min, « à vérifier » 65/100 — le rédacteur en chef a bloqué) et corrections
+Bons : 14 sources réelles vérifiées (161 images, 94 de l'événement), détails vus appliqués (nuit, citerne blanche, fumée noire,
+couleurs des secours), fiche des faits 11/11, chaque fait sourcé, règles et histoire « ✅ ». Défauts → règles pour TOUTES les
+vidéos : 1) « Le parquet arrêté le conducteur » (LanguageTool proposait « arrêté » avant « arrête ») → `langue.meilleure_suggestion`
+(la plus proche sans accents, même fin de mot) ; 2) « quinze blessés » puis « 21 blessés » → `coherence._bilan_sans_contradiction`
+(le DERNIER chiffre est gardé, le périmé devient « des blessés ») ; 3) nombres écrits en LETTRES ignorés (« Quarante ambulances »
+sans renforts) → `coherence.en_chiffres` pour toute l'analyse (jamais « un / une ») ; chiffres de CHOSES affichés à partir de 3
+(`compte_utile`) ; 4) « bascule » non reconnu → renversement retiré comme « inventé » → `RENVERSE` élargi (bascule, couché, sur le
+flanc / le toit) et un événement VU sur les vraies vidéos n'est jamais « inventé » ; 5) « rappelant un océan d'obsidienne »,
+« Imagine-toi… » → `_sans_remplissage` (comparaison retirée, phrase d'imagination retirée) ; 6) caméra sur les pompiers au lieu du
+bulldozer qui retire l'épave → `suivis` : celui qui AGIT à la phrase d'abord ; 7) 0 reconstitution analysée alors que 4 vidéos du
+Caire existaient (coupées par la limite) → places RÉSERVÉES (`temoins.RECONSTITUTIONS_MAXI` 4, `citations` : 10 candidates à part).
+Tests : `TestCorrectionsR11`.

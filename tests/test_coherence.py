@@ -439,3 +439,58 @@ class TestEvenementPreciseEtReconstitutions(unittest.TestCase):
                 mock.patch("robot.ia.demander_json", return_value=({"garder": [0]}, "essai")):
             self.assertEqual(citations.videos_du_meme_evenement(sujet, lambda *a: None), [])
             self.assertEqual(len(citations.videos_du_meme_evenement(sujet, lambda *a: None, reconstitutions=True)), 1)
+
+
+class TestCorrectionsR11(unittest.TestCase):
+    """Défauts de la r11 (29/11) devenus des règles pour TOUTES les vidéos."""
+
+    def test_nombres_en_lettres(self):
+        from robot import coherence
+        self.assertEqual(coherence.en_chiffres("Quarante ambulances, quinze blessés, une voiture"), "40 ambulances, 15 blessés, une voiture")
+
+    def test_bilan_contradictoire(self):
+        from robot import coherence
+        s = {"phrases": [{"ecrit": "Accroche."}, {"ecrit": "Quarante ambulances arrivent, transportant quinze blessés vers les hôpitaux."},
+                         {"ecrit": "Le bilan fait état de 21 blessés selon les dernières révisions."}, {"ecrit": "Et toi ?"}]}
+        coherence._bilan_sans_contradiction(s, lambda *a: None)
+        self.assertEqual(s["phrases"][1]["ecrit"], "Quarante ambulances arrivent, transportant des blessés vers les hôpitaux.")
+        self.assertIn("21 blessés", s["phrases"][2]["ecrit"])
+
+    def test_remplissage_retire(self):
+        from robot import coherence
+        s = {"phrases": [dict(ecrit=t, voix=t) for t in ["Accroche.", "Une colonne de fumée noire obscurcit le ciel nocturne, rappelant un océan d’obsidienne.",
+                                                          "Imagine-toi sur l’autoroute, les flammes s’élevant."] + ["Phrase de faits " * 6] * 12 + ["Et toi ?"]]}
+        coherence._sans_remplissage(s, lambda *a: None, duree_min=10)
+        textes = [p["ecrit"] for p in s["phrases"]]
+        self.assertIn("Une colonne de fumée noire obscurcit le ciel nocturne.", textes)
+        self.assertFalse(any("Imagine" in t for t in textes))
+
+    def test_bascule_est_un_renversement(self):
+        from robot import coherence
+        s = {"phrases": [{"ecrit": "Accroche."}, {"ecrit": "Un camion chargé de carburant bascule sur l’autoroute."}, {"ecrit": "Et toi ?"}],
+             "animation": {"scenes": [{"type": "3d", "phrases": [1], "objets": [{"id": "citerne", "type": "citerne"}],
+                                       "actions": [{"objet": "citerne", "faire": "se_coucher", "phrase": 1}]}]}}
+        self.assertEqual(coherence.inventions(s), [])
+        self.assertIn("renverse", {f["cle"] for f in coherence.contrat(s)})
+
+    def test_renfort_ecrit_en_lettres(self):
+        from robot import coherence
+        s = {"phrases": [{"ecrit": "Accroche."}, {"ecrit": "Le feu prend."}, {"ecrit": "Quarante ambulances arrivent sur place."}, {"ecrit": "Et toi ?"}],
+             "animation": {"scenes": [{"type": "3d", "phrases": [1, 2], "objets": [{"id": "ambulance", "type": "ambulance", "position": -80}],
+                                       "actions": [{"objet": "ambulance", "faire": "avancer", "phrase": 2}]}]}}
+        coherence.corriger(s, lambda *a: None)
+        sc = s["animation"]["scenes"][0]
+        self.assertGreaterEqual(sum(1 for o in sc["objets"] if o["type"] == "ambulance"), 3)
+        self.assertIn("40 AMBULANCES", [e["texte"] for e in sc["etiquettes"]])
+
+    def test_camera_sur_celui_qui_agit(self):
+        from robot import coherence
+        s = {"phrases": [{"ecrit": "Accroche."}, {"ecrit": "Les pompiers maîtrisent le feu tandis qu’un bulldozer retire l’épave."}, {"ecrit": "Et toi ?"}],
+             "animation": {"scenes": [{"type": "3d", "phrases": [1], "objets": [{"id": "pompiers", "type": "pompiers"}, {"id": "bulldozer", "type": "bulldozer"}],
+                                       "actions": [{"objet": "bulldozer", "faire": "avancer", "phrase": 1}]}]}}
+        coherence.corriger(s, lambda *a: None)
+        self.assertEqual(s["animation"]["scenes"][0]["suivis"]["1"], "bulldozer")
+
+    def test_orthographe_bonne_suggestion(self):
+        from robot.langue import meilleure_suggestion
+        self.assertEqual(meilleure_suggestion("arreste", ["arrêté", "arrête", "arrêtes"]), "arrête")

@@ -157,7 +157,8 @@ def videos_du_meme_evenement(sujet, journal=print, maxi=12, reconstitutions=Fals
         commun = len(voulus & images._mots_sujet(v.get("texte") or ""))
         if commun >= 2:
             cand.append((commun, v))
-    cand = [v for _, v in sorted(cand, key=lambda x: (-x[0], -(x[1].get("vues") or 0)))[:25]]
+    tri = [v for _, v in sorted(cand, key=lambda x: (-x[0], -(x[1].get("vues") or 0)))]
+    cand = [v for v in tri if not v.get("reconstitution")][:25] + [v for v in tri if v.get("reconstitution")][:10]
     autres = []
     if cand:
         texte = f"ÉVÉNEMENT : {sujet.get('titre', '')} — {sujet.get('resume', '')}\n" + "\n".join(

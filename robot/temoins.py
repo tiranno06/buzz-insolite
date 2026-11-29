@@ -158,6 +158,7 @@ Réponds uniquement en JSON :
               "action": "roule"|"freine"|"percute"|"se_renverse"|"brule"|"explose"|"arrive"|"arrete"|"fuit"|null}],
   "etiquette": "texte affiché à l'écran ou null", "effet": "fleche"|"anneau"|"ralenti"|"zoom"|"trajectoire"|null}]}"""
 IMAGES_RECONSTITUTION = 24
+RECONSTITUTIONS_MAXI = 4
 
 
 def _duree(fichier):
@@ -217,7 +218,12 @@ def _candidats(sujet, articles, dossier, journal):
     from . import citations, sources
     vids = []
     try:                                                    # 1. TikTok : médias suivis + comptes de reconstitutions 3D
-        for k, v in enumerate(citations.videos_du_meme_evenement(sujet, journal, maxi=VIDEOS_MAXI + 3, reconstitutions=True)):
+        tout = citations.videos_du_meme_evenement(sujet, journal, maxi=60, reconstitutions=True)
+        # (r11 : les 4 reconstitutions du Caire étaient coupées par la limite) : des places RÉSERVÉES aux reconstitutions
+        choisis = [v for v in tout if not v.get("reconstitution")][:VIDEOS_MAXI + 3] + \
+                  [v for v in tout if v.get("reconstitution")][:RECONSTITUTIONS_MAXI]
+        journal(f"  🎬 reconstitutions 3D de l'événement trouvées : {sum(1 for v in tout if v.get('reconstitution'))}")
+        for k, v in enumerate(choisis):
             f = os.path.join(dossier, f"tiktok-{k}.mp4")
             try:
                 citations.telecharger(v["url"], f, essais=2)
@@ -261,9 +267,9 @@ def rassembler(sujet, articles, dossier, journal=print, script=None):
     imgs, recons, ecartees = [], [], []
     for k, ((lab, txt, f), (_, _, ech)) in enumerate(zip(vids, echantillons)):
         verdict, genre, raison = next(it) if ech else ("doute", "autre", "illisible")
-        if verdict == "oui" and genre == "images_reelles":
+        if verdict == "oui" and genre == "images_reelles" and "reconstitutions 3D" not in lab:
             imgs += [(lab, c) for c in _images_de_video(f, dossier, f"video-{k}")]
-        elif verdict == "oui" and genre in ("reconstitution_3d", "infographie"):
+        elif verdict == "oui" and (genre in ("reconstitution_3d", "infographie") or "reconstitutions 3D" in lab):
             vues = _images_de_video(f, dossier, f"reconstitution-{k}", nb=IMAGES_RECONSTITUTION)
             if vues:
                 recons.append((lab, vues))

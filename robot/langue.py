@@ -45,6 +45,37 @@ def pronominaux(ecrit):
     return re.sub(motif, rep, ecrit, flags=re.I)
 
 
+def _sans_accents(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _distance(a, b):
+    ligne = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prec, ligne[0] = ligne[0], i
+        for j, y in enumerate(b, 1):
+            prec, ligne[j] = ligne[j], min(ligne[j] + 1, ligne[j - 1] + 1, prec + (x != y))
+    return ligne[-1]
+
+
+def meilleure_suggestion(mot, reps):
+    """La suggestion la plus PROCHE du mot tapé (r11 : « arreste » → LanguageTool proposait « arrêté » en 1er, ce qui donnait
+    « Le parquet arrêté le conducteur » ; la bonne est « arrête »). Lettres sans accents d'abord, puis la fin du mot (é ≠ e :
+    un verbe conjugué ne devient pas un participe), puis le rang de LanguageTool. Aucune proche (2 lettres d'écart au plus) :
+    None (l'IA décide avec la phrase entière)."""
+    if not reps:
+        return None
+    base = _sans_accents(mot)
+    notes = []
+    for rang, r in enumerate(reps[:6]):
+        d = _distance(base, _sans_accents(r))
+        fin = (r[-1:].lower() != mot[-1:].lower())
+        notes.append((d, fin, len(r) != len(mot) - 1 and len(r) != len(mot), rang, r))
+    d, fin, _, _, r = min(notes)
+    return r if d <= 2 and not (fin and len(reps) > 1 and d > 0 and mot[-1:].lower() in "e" and r[-1:].lower() == "é") else None
+
+
 def corriger(script, journal=print):
     """Relit les sous-titres de toutes les phrases (une seule demande) et corrige. Renvoie le nombre de phrases corrigées."""
     ph = script["phrases"]
@@ -85,8 +116,9 @@ def corriger(script, journal=print):
             if f["rule"]["category"]["id"] == "TYPOS":
                 if mot[:1].isupper() or not reps:
                     continue                                          # nom propre (Gueye, Mané…) : jamais touché
-                if len(reps) == 1 or reps[0].lower().startswith(mot[:3].lower()):
-                    ecrit = ecrit[:a] + reps[0] + ecrit[b:]
+                meilleure = meilleure_suggestion(mot, reps)
+                if meilleure:
+                    ecrit = ecrit[:a] + meilleure + ecrit[b:]
                     continue
             reste.append(f"« {mot} » : {f.get('message', '')} (suggestions : {', '.join(reps[:3])})")
         if reste:

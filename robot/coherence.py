@@ -36,14 +36,39 @@ CITES = (("ambulance", r"ambulance|secours|blessés? (?:sont|ont été) (?:pris|
          ("police", r"polic|gendarm|arrêt[ée]|interpell"),
          ("bulldozer", r"bulldozer|engin|d[ée]blay|d[ée]panneuse|grue"))
 UNITES_BILAN = r"morts?|décès|victimes?|blessés?|personnes?|ambulances?|véhicules?|voitures?|maisons?|habitants?|familles?|disparus?"
+
+
+def compte_utile(n, unite):
+    """Un chiffre du bilan à afficher : toujours pour les personnes ; pour les choses (voitures, maisons…) à partir de 3
+    (« deux voitures » écrit en lettres n'est pas un bilan)."""
+    return int(n) >= 3 or bool(re.match(r"mort|décès|victime|bless|personne|disparu", unite))
 # tournures fautives déjà vues (une par ligne : motif → remplacement)
 TOURNURES = ((r"\bbilan s['’]aligne à\b", "bilan s'élève à"), (r"\bbilan s['’]établit désormais à\b", "bilan s'élève désormais à"),
              (r"\bs['’]aligne à (\d)", r"s'élève à \1"))
 PROTEGES = ("bouchon", "circulation", "trafic")
 
 
+_LETTRES = None
+
+
+def en_chiffres(t):
+    """Le texte avec les nombres écrits en LETTRES remis en chiffres, pour l'analyse seulement (r11 : « Quarante ambulances »,
+    « quinze blessés » n'étaient ni comptés, ni affichés, ni comparés). « un / une » ne sont jamais changés."""
+    global _LETTRES
+    if _LETTRES is None:
+        from .nombres import en_lettres
+        d = {}
+        for n in range(2, 1001):
+            mot = en_lettres(n).lower()
+            for v in {mot, mot.replace("-", " "), mot.replace(" et un", "-et-un")}:
+                d[v] = n
+        _LETTRES = (d, re.compile(r"\b(" + "|".join(sorted(map(re.escape, d), key=len, reverse=True)) + r")\b", re.I))
+    d, motif = _LETTRES
+    return motif.sub(lambda m: str(d.get(m.group(1).lower(), m.group(1))), str(t or ""))
+
+
 def _p(t):
-    return str(t or "").lower()
+    return en_chiffres(str(t or "")).lower()
 
 
 def _phrases(script):
@@ -76,6 +101,65 @@ y avoir qu'UNE question, à la fin. Remplace-la par UNE phrase d'information de 
 Réponds uniquement en JSON : {"ecrit": "phrase avec les nombres en chiffres", "voix": "même phrase, nombres en lettres"}"""
 
 
+# (29/11, r11 : « rappelant un océan d'obsidienne », « Imagine-toi sur l'autoroute… ») : des images inventées, pas des faits
+REMPLISSAGE_PROPOSITION = r",\s*(?:rappelant|évoquant|tel(?:le)?s? (?:un|une|des)|comme (?:un|une|des)) [^.,;!?]*"
+REMPLISSAGE_PHRASE = r"^\s*(?:imagine|imaginez|imagine-toi|figure-toi|pense à)\b"
+BILAN = (("morts", r"morts?|décès|tués?|victimes?|personnes? (?:sont )?(?:mortes|décédées|tuées)"),
+         ("blessés", r"blessés?|blessées?"), ("disparus", r"disparus?|disparues?"))
+
+
+def _sans_remplissage(script, journal, duree_min):
+    """Retire les images inventées (comparaisons poétiques, « imagine-toi… ») : une vidéo d'actualité ne dit que des faits."""
+    from . import commun, controle
+    n = 0
+    ph = script.get("phrases") or []
+    for i in range(len(ph) - 2, 0, -1):
+        e = ph[i].get("ecrit") or ""
+        if re.search(REMPLISSAGE_PHRASE, e, re.I):
+            reste = [q for j, q in enumerate(ph) if j != i]
+            if controle.duree_estimee(reste) >= duree_min:
+                commun.retirer_phrase(script, i); ph = script["phrases"]
+                journal(f"  📏 cohérence : phrase d'imagination retirée (« {e[:60]} ») : seulement des faits")
+                n += 1
+                continue
+        nouveau = re.sub(REMPLISSAGE_PROPOSITION, "", e, flags=re.I)
+        if nouveau != e and len(nouveau.split()) >= 5:
+            ph[i]["ecrit"] = nouveau
+            ph[i]["voix"] = re.sub(REMPLISSAGE_PROPOSITION, "", ph[i].get("voix") or nouveau, flags=re.I)
+            journal(f"  📏 cohérence : comparaison inventée retirée (« {e[len(nouveau) - 1:][:50]} »)")
+            n += 1
+    return n
+
+
+def _bilan_sans_contradiction(script, journal):
+    """r11 : « quarante ambulances transportant QUINZE blessés » puis « 21 blessés selon les dernières révisions » : deux
+    bilans différents dans la même vidéo. On garde le DERNIER chiffre donné (le plus récent) ; le chiffre périmé est retiré
+    des phrases d'avant (« des blessés »)."""
+    from . import nombres
+    ph = script.get("phrases") or []
+    n = 0
+    for nom, motif in BILAN:
+        vus = []
+        for i, p in enumerate(ph[:-1]):
+            for m in re.finditer(rf"\b(\d{{1,6}})\s+(?:{motif})\b", en_chiffres(p.get("ecrit") or ""), re.I):
+                vus.append((i, int(m.group(1))))
+        if len({v for _, v in vus}) < 2:
+            continue
+        dernier = vus[-1][1]
+        for i, v in vus:
+            if v == dernier:
+                continue
+            p = ph[i]
+            lettres = nombres.en_lettres(v)
+            for k in ("ecrit", "voix"):
+                t = p.get(k) or ""
+                t = re.sub(rf"\b(?:{v}|{re.escape(lettres)}|{re.escape(lettres.replace('-', ' '))})\s+(?=(?:{motif})\b)", "des ", t, flags=re.I)
+                p[k] = t
+            journal(f"  📏 cohérence : bilan contradictoire ({v} puis {dernier} {nom}) : le chiffre périmé {v} est retiré")
+            n += 1
+    return n
+
+
 def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
     """Avant la voix : tournures fautives connues ; UNE seule question au public, à la fin (r10 : « Qu'aurais-tu fait… ? » au
     milieu, puis « tu en penses quoi ? », puis une 3e question sur la carte)."""
@@ -87,6 +171,9 @@ def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
                 nouveau = re.sub(motif, rempl, p.get(k) or "", flags=re.I)
                 if nouveau != (p.get(k) or ""):
                     p[k] = nouveau; n += 1
+    ph = script.get("phrases") or []
+    n += _sans_remplissage(script, journal, duree_min)
+    n += _bilan_sans_contradiction(script, journal)
     ph = script.get("phrases") or []
     for i in range(len(ph) - 2, 0, -1):                # jamais la 1re (accroche) ni la dernière
         e = ph[i].get("ecrit") or ""
@@ -199,16 +286,15 @@ def corriger(script, journal=print):
         sc = _scene_de(anim, i)
         if not sc:
             continue
-        for type_, motif in CITES:
-            if not re.search(motif, t):
-                continue
-            enleves = {a.get("objet") for a in sc.get("actions") or [] if a.get("faire") == "disparaitre"
-                       and int(a.get("phrase") if str(a.get("phrase")).isdigit() else 99) <= i}
-            o = next((x for x in sc.get("objets") or [] if x.get("type") == type_ and x.get("id") not in enleves), None)
-            if o:
-                sc.setdefault("suivis", {})[str(i)] = o["id"]
-                faits.append(f"caméra : phrase {i} → {o['id']}")
-                break
+        enleves = {a.get("objet") for a in sc.get("actions") or [] if a.get("faire") == "disparaitre"
+                   and int(a.get("phrase") if str(a.get("phrase")).isdigit() else 99) <= i}
+        cites = [o for type_, motif in CITES if re.search(motif, t)
+                 for o in sc.get("objets") or [] if o.get("type") == type_ and o.get("id") not in enleves]
+        agit = {a.get("objet") for a in sc.get("actions") or [] if str(a.get("phrase")) == str(i) and a.get("faire") != "disparaitre"}
+        cites.sort(key=lambda o: o.get("id") not in agit)     # celui qui agit à cette phrase d'abord, puis l'ordre de CITES
+        if cites:
+            sc.setdefault("suivis", {})[str(i)] = cites[0]["id"]
+            faits.append(f"caméra : phrase {i} → {cites[0]['id']}")
     # 4 bis. « colonnes de fumée noire » : la fumée devient épaisse et sombre (r10 : presque invisible)
     for i, t in enumerate(textes[1:n - 1], start=1):
         if re.search(r"fum[ée]e noire|colonnes? de fum[ée]e|panache|nuage (?:noir|de fum[ée]e)|fum[ée]e (?:épaisse|dense)", t):
@@ -221,7 +307,7 @@ def corriger(script, journal=print):
     vus |= {re.sub(r"\D", "", str(sc.get("valeur") or "")) for sc in anim.get("scenes") or []}
     for i, t in enumerate(textes[1:n - 1], start=1):
         for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b(?:\s+(?:sont|ont été|sont mortes|ont péri)?\s*(blessée?s?|tuée?s?|mortes?|disparue?s?|évacuée?s?))?", t):
-            if m.group(1) in vus:
+            if m.group(1) in vus or not compte_utile(m.group(1), m.group(2)):
                 continue
             mot = m.group(3) or m.group(2)
             mot = {"blessées": "blessés", "blessée": "blessé", "tuées": "tués", "mortes": "morts"}.get(mot, mot)
@@ -286,7 +372,7 @@ def examiner(sb, script, duree_max_plan=9.5):
     affiches += " " + " ".join(str(sc.get("valeur") or "") for sc in scenes)
     for i, t in enumerate(textes[1:n - 1], start=1):
         for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t):
-            if m.group(1) not in re.findall(r"\d+", affiches):
+            if compte_utile(m.group(1), m.group(2)) and m.group(1) not in re.findall(r"\d+", affiches):
                 pbs.append(f"chiffre du bilan jamais affiché : {m.group(0)}")
     return list(dict.fromkeys(pbs))
 
@@ -305,7 +391,7 @@ def examiner(sb, script, duree_max_plan=9.5):
 # sur plusieurs familles d'événements dans tests/test_coherence.py (une correction doit tenir sur TOUS, pas sur un seul).
 
 EXPLOSION = r"explos|d[ée]flagration|d[ée]tonation"
-RENVERSE = r"se renvers|s['’]est renvers|renvers[ée]e? sur|couch[ée]e? sur le flanc|a chavir|fait un tonneau|fait des tonneaux"
+RENVERSE = r"se renvers|s['’]est renvers|renvers[ée]e?s? sur|bascul|couch[ée]e?s? sur|chavir|fait un tonneau|fait des tonneaux|sur le flanc|sur le toit"   # (r11 : « bascule » oublié)
 CASSE = ("heurter", "bruler", "exploser", "se_coucher", "tonneau", "effondrer", "couler", "desintegrer")
 
 
@@ -350,7 +436,8 @@ def contrat(script):
                 if type_ != "bulldozer" and re.search(motif, t):
                     ajouter("vu:" + type_, i, f"{type_} visible quand on en parle")
         for m in re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t):
-            ajouter("chiffre:" + m.group(1), i, f"« {m.group(0)} » affiché")
+            if compte_utile(m.group(1), m.group(2)):
+                ajouter("chiffre:" + m.group(1), i, f"« {m.group(0)} » affiché")
     if a3d:
         ajouter("pas_de_retour", None, "un véhicule accidenté ne repart jamais")
     ajouter("question", n - 1, "une seule question, à la fin")
@@ -495,10 +582,12 @@ def inventions(script, anim=None):
     anim = script.get("animation") if anim is None else anim
     t = _texte(script)
     hors = []
+    from . import temoins
+    vu = {"se_coucher": "renverse", "tonneau": "renverse", "bruler": "feu", "heurter": "choc"}
     for sc in _scenes3d(anim):
         for a in sc.get("actions") or []:
             motif = INVENTE.get(a.get("faire"))
-            if motif and not re.search(motif, t):
+            if motif and not re.search(motif, t) and not temoins.confirme(script.get("_visuel"), vu.get(a.get("faire"), "")):
                 hors.append((a.get("faire"), a.get("objet")))
     return list(dict.fromkeys(hors))
 
