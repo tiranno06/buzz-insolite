@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-29T10:11:27+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 93 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-11-29T08:17:27+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 102 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T03:10:22+01:00",
    "niveau": "info",
    "texte": "🔁 « Macron et l'A320 : un futur qui décolle » refaite (images) : note 10/100, corrige : « Images illisibles : il faut des scènes de vraies vidéos et photos » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T03:00:24+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Le Sénégal récupère son titre » refaite (images) : note 75/100, corrige : « Images illisibles : il faut des scènes de vraies vidéos et photos » — l'ancienne version est remplacée"
   }
  ]
 }
