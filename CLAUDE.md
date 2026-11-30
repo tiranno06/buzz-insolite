@@ -1286,3 +1286,10 @@ Tests : `TestSeismeLosAngeles`, `TestSeismeLosAngelesTexte`.
   3) « texte un peu court (55 s) » resté GRAVE alors que le contrôle final avait ajouté 2 phrases (vidéo de 67 s) → à l'étape
   règles, la durée RÉELLE (≥ 61 s) clôt les problèmes de texte trop court. 43 → 44 règles de reconstitution.
   Tests : `TestSeismeLosAngelesFini`.
+- **Séisme de LA r1 (30/11, 66 s, 75/100)** : bons : plus d'effondrement ni de fuite inventés, avion Delta EN VOL (P12),
+  « texte court » clos, plans larges, fiche des faits 3/3. Défauts → règles : 1) « …au milieu de la matinée Samedi à 9h30, la
+  côte… » (accroche collée à la phrase suivante) → `_phrases_collees` : un JOUR de la semaine en majuscule au milieu d'une phrase
+  ouvre une nouvelle phrase ; 2) « magnitude 3.8 », « 4.5 » (point anglais) → `coherence.decimales_francaises` (dans `decouper`) :
+  virgule décimale, milliers « 6.000 » et heures intacts ; 3) rédacteur en chef (grave) : « l'épicentre se situe en mer, sous
+  Manhattan Beach » alors que les articles disaient « au sud-ouest de Manhattan Beach » → `CONSIGNE_VERIF` contrôle aussi la
+  POSITION exacte des lieux. Tests : `TestSeismeLosAngelesR1`.

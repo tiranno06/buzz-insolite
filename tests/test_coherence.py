@@ -912,6 +912,24 @@ class TestSeismeLosAngelesFini(unittest.TestCase):
         self.assertEqual(sc2["actions"][0]["faire"], "avancer")           # sur la piste, il roule
 
 
+class TestSeismeLosAngelesR1(unittest.TestCase):
+    def test_jour_en_majuscule_ouvre_une_phrase(self):
+        t = "5,0 sur l'échelle de Richter au milieu de la matinée Samedi à 9h30, la côte californienne subit une secousse."
+        s = {"phrases": [{"ecrit": x, "voix": x} for x in ["Accroche.", t, "Et toi ?"]]}
+        coherence._phrases_collees(s, lambda *a: None)
+        self.assertIn("matinée. Samedi à 9h30", s["phrases"][1]["ecrit"])
+
+    def test_virgule_decimale(self):
+        t = "À 10h30, une réplique de magnitude 3.8 surprend les habitants, puis 4.5, et 6.000 personnes l'ont ressentie."
+        s = {"phrases": [{"ecrit": t, "voix": t}]}
+        coherence.decimales_francaises(s, lambda *a: None)
+        e = s["phrases"][0]["ecrit"]
+        self.assertIn("magnitude 3,8", e)
+        self.assertIn("puis 4,5", e)
+        self.assertIn("6.000 personnes", e)
+        self.assertIn("10h30", e)
+
+
 class TestSeismeLosAngelesTexte(unittest.TestCase):
     def test_phrase_collee_par_une_majuscule_separee_a_la_fin(self):
         t = ("12h30, les pompiers de Los Angeles ne rapportent pas de blessé ni de gros dégât La maire Karen Bass assure "

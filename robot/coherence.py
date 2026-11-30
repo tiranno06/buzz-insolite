@@ -215,7 +215,10 @@ def _phrases_collees(script, journal):
     collées par l'IA, sans point) : un article ou pronom en MAJUSCULE au milieu d'une phrase, après un mot en minuscules qui
     n'est pas une préposition (« à La Réunion », « vers Le Caire » restent), ouvre une nouvelle phrase."""
     n = 0
-    motif = re.compile(r"\b([a-zà-ÿ]+) ((?:Le|La|Les|Un|Une|Des|Il|Elle|Ils|Elles|Selon|Ce|Cette|Ces|Au|Aux) )")
+    # (séisme de LA r1 du 30/11 : « …au milieu de la matinée Samedi à 9h30, la côte… ») : un jour de la semaine en majuscule
+    # au milieu d'une phrase ouvre aussi une nouvelle phrase (en français, il s'écrit en minuscules)
+    motif = re.compile(r"\b([a-zà-ÿ]+) ((?:Le|La|Les|Un|Une|Des|Il|Elle|Ils|Elles|Selon|Ce|Cette|Ces|Au|Aux"
+                       r"|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche) )")
     for p in script.get("phrases") or []:
         for k in ("ecrit", "voix"):
             t = p.get(k) or ""
@@ -244,6 +247,24 @@ def _point_de_coupe(mots):
     return min(cands, key=lambda k: abs(k - len(mots) / 2)) if cands else None
 
 
+DECIMALE_ANGLAISE = re.compile(r"(?<![\d.,:])(\d{1,3})\.(\d{1,2})(?!\d|\.\d)")
+
+
+def decimales_francaises(script, journal=print):
+    """(séisme de LA r1 du 30/11 : « une réplique de magnitude 3.8 », « 4.5 » repris tels quels des articles anglais) : un
+    nombre décimal s'écrit avec une VIRGULE en français (« 3,8 ») ; les milliers (« 6.000 ») et les heures ne sont pas touchés."""
+    n = 0
+    for p in script.get("phrases") or []:
+        for k in ("ecrit", "voix"):
+            t = p.get(k) or ""
+            nouveau = DECIMALE_ANGLAISE.sub(r"\1,\2", t)
+            if nouveau != t:
+                p[k] = nouveau; n += 1
+                if k == "ecrit":
+                    journal(f"  📏 cohérence : virgule décimale (« {nouveau[:70]} »)")
+    return n
+
+
 def decouper(script, journal=print):
     """(Gizeh r18 du 30/11, pourtant 100/100 : « le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence le
     procureur général a ouvert une instruction judiciaire des analyses ADN sont en cours… Le bilan grimpe à 31 morts » : QUATRE
@@ -255,6 +276,7 @@ def decouper(script, journal=print):
     # vérification des sources ; sans verbe juste après « La maire », la coupe d'ici ne le voyait pas) : les phrases collées
     # par une majuscule sont d'abord rouvertes par un point
     n = _phrases_collees(script, journal)
+    n += decimales_francaises(script, journal)
     ph = script.get("phrases") or []
     i = 0
     while i < len(ph) - 1:
