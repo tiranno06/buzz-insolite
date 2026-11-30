@@ -704,7 +704,8 @@ class TestCorrectionsR14(unittest.TestCase):
         self.assertLessEqual(p["vers_position"], -16)
 
     def test_controle_final_corrige_la_voix_meme_sans_correction_3d(self):
-        src = open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8").read()
+        with open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8") as fh:
+            src = fh.read()
         self.assertIn("if not corrige_3d and not fautifs:", src)
 
 
@@ -734,10 +735,45 @@ class TestCorrectionsR15(unittest.TestCase):
         self.assertGreaterEqual(controle._duree_sans(ph, 5), 62)
 
     def test_voix_refaite_sans_redessiner_a_chaque_essai(self):
-        src = open(os.path.join(os.path.dirname(__file__), "..", "robot", "controle.py"), encoding="utf-8").read()
+        with open(os.path.join(os.path.dirname(__file__), "..", "robot", "controle.py"), encoding="utf-8") as fh:
+            src = fh.read()
         self.assertIn('l.get("prises", 0) >= 6', src)
 
     def test_date_du_jour_donnee_aux_ia(self):
         from robot import ia
         import datetime
         self.assertIn(str(datetime.date.today().year), ia.date_du_jour())
+
+
+class TestCorrectionsR16(unittest.TestCase):
+    """Gizeh r16 (30/11, 75/100, 54 min) : défauts devenus règles pour toutes les vidéos."""
+
+    def test_personnes_qui_perissent_sont_des_morts(self):
+        s = {"phrases": [{"ecrit": t, "voix": t} for t in
+                         ["a", "31 personnes périssent dans le feu.", "21 blessés sont transportés.", "Et toi ?"]]}
+        self.assertTrue({"« 31 morts »", "« 21 blessés »"} <= coherence.faits_du_texte(s))
+        s2 = {"phrases": [{"ecrit": t, "voix": t} for t in ["a", "6 personnes attendaient le bus.", "Et toi ?"]]}
+        self.assertFalse(any("personnes" in f for f in coherence.faits_du_texte(s2)))
+
+    def test_deux_phrases_collees_separees(self):
+        s = {"phrases": [{"ecrit": t, "voix": t} for t in
+                         ["a", "40 ambulances arrivent pour les blessés Le ministère élève son alerte.",
+                          "Il habite à La Réunion.", "Et toi ?"]]}
+        coherence._phrases_collees(s, lambda *a: None)
+        self.assertIn("blessés. Le ministère", s["phrases"][1]["ecrit"])
+        self.assertEqual(s["phrases"][2]["ecrit"], "Il habite à La Réunion.")
+
+    def test_redite_retiree_puis_faits_ajoutes(self):
+        textes = ["Flammes géantes sur la route.", "Un camion-citerne se renverse au Caire.",
+                  "Plus de deux douzaines de voitures et de motos ont été réduites en cendres.",
+                  "Le brasier atteint plusieurs bus bondés.",
+                  "Plus de deux douzaines de voitures et motos sont consumées par les flammes.", "Et toi ?"]
+        s = {"phrases": [{"ecrit": t, "voix": t} for t in textes]}
+        ajout = lambda script, articles, journal=print: script["phrases"].insert(
+            -1, {"ecrit": "Quarante ambulances arrivent sur les lieux du drame.", "voix": "x"})
+        with mock.patch("robot.controle.controle_texte_ajout", side_effect=ajout), \
+                mock.patch("robot.ecrire.verifier", return_value=None):
+            coherence.corriger_texte(s, lambda *a: None, articles=[{"texte": "x" * 400}])
+        dits = [p["ecrit"] for p in s["phrases"]]
+        self.assertEqual(sum("douzaines" in d for d in dits), 1)
+        self.assertIn("Quarante ambulances arrivent sur les lieux du drame.", dits)

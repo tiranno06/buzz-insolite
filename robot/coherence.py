@@ -183,7 +183,7 @@ def _mots(t):
     return {m for m in re.findall(r"[a-zà-ÿ0-9]{3,}", _p(t)) if m not in MOTS_VIDES}
 
 
-def _sans_doublons(script, journal, duree_min):
+def _sans_doublons(script, journal, duree_min, peut_allonger=False):
     """(r13 : « l'impact a déclenché un feu qui a envahi plusieurs véhicules, dont des bus bondés » puis, plus loin, « le feu
     a rapidement envahi plusieurs bus bondés ») : un fait déjà raconté n'est pas redit ; la redite est retirée (si la vidéo
     reste assez longue)."""
@@ -198,10 +198,32 @@ def _sans_doublons(script, journal, duree_min):
             b = _mots(ph[j].get("ecrit"))
             if b and len(a & b) / len(a) >= 0.6:
                 reste = [q for k, q in enumerate(ph) if k != i]
-                if controle.duree_estimee(reste) >= duree_min:
+                # (r16 : « Plus de deux douzaines de voitures et motos » dit 2 fois : l'estimation à 3,5 mots/s disait la
+                # vidéo trop courte sans elle) : avec des articles, la redite part et des FAITS sont ajoutés ensuite
+                if peut_allonger or controle.duree_estimee(reste) >= duree_min:
                     journal(f"  📏 cohérence : redite retirée (« {ph[i].get('ecrit', '')[:60]} » redit la phrase {j})")
                     commun.retirer_phrase(script, i); ph = script["phrases"]; n += 1
                 break
+    return n
+
+
+APRES_COLLE = {"à", "de", "du", "des", "en", "vers", "sur", "près", "par", "pour", "depuis", "avec", "chez", "et", "ou", "dans", "sous"}
+
+
+def _phrases_collees(script, journal):
+    """(r16 : « 40 ambulances arrivent pour transporter les blesses Le ministère de la Santé élève son alerte… » : deux phrases
+    collées par l'IA, sans point) : un article ou pronom en MAJUSCULE au milieu d'une phrase, après un mot en minuscules qui
+    n'est pas une préposition (« à La Réunion », « vers Le Caire » restent), ouvre une nouvelle phrase."""
+    n = 0
+    motif = re.compile(r"\b([a-zà-ÿ]+) ((?:Le|La|Les|Un|Une|Des|Il|Elle|Ils|Elles|Selon|Ce|Cette|Ces|Au|Aux) )")
+    for p in script.get("phrases") or []:
+        for k in ("ecrit", "voix"):
+            t = p.get(k) or ""
+            nouveau = motif.sub(lambda m: m.group(0) if m.group(1).lower() in APRES_COLLE else f"{m.group(1)}. {m.group(2)}", t)
+            if nouveau != t:
+                p[k] = nouveau; n += 1
+                if k == "ecrit":
+                    journal(f"  📏 cohérence : deux phrases collées séparées (« {nouveau[:70]} »)")
     return n
 
 
@@ -277,7 +299,21 @@ def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
     ph = script.get("phrases") or []
     n += _sans_remplissage(script, journal, duree_min)
     n += _bilan_sans_contradiction(script, journal)
-    n += _sans_doublons(script, journal, duree_min)
+    n += _phrases_collees(script, journal)
+    retirees = _sans_doublons(script, journal, duree_min, peut_allonger=bool(articles))
+    n += retirees
+    if retirees and articles and controle.duree_estimee(script.get("phrases") or []) < duree_min:
+        try:                                            # trop court sans la redite : des faits des articles à la place
+            from . import ecrire
+            avant = {id(p) for p in script["phrases"]}
+            controle.controle_texte_ajout(script, articles, journal)
+            nouvelles = [k for k, p in enumerate(script["phrases"]) if id(p) not in avant]
+            if nouvelles:
+                ecrire.verifier(script, articles, journal, seulement=nouvelles)   # vérifiées par une 2e IA
+                journal(f"  📏 cohérence : {len(nouvelles)} phrase(s) de faits ajoutée(s) à la place des redites")
+                _sans_doublons(script, journal, duree_min)
+        except Exception as ex:
+            journal(f"  cohérence : texte non rallongé ({str(ex)[:60]})")
     n += _feu_a_sa_place(script, journal)
     ph = script.get("phrases") or []
     for i in range(len(ph) - 2, 0, -1):                # jamais la 1re (accroche) ni la dernière
@@ -665,9 +701,23 @@ def faits_du_texte(script):
     for phrase in _phrases(script)[:-1]:
         if stat_generale(phrase):
             continue
-        for m in re.finditer(r"\b(\d{1,6})\s+(morts?|décès|victimes?|blessés?|disparus?)\b", phrase):
-            if not partiel(phrase, m.end()):                  # (r15 : « 4 blessés dans un état critique » ≠ le bilan)
-                derniers[m.group(2).rstrip("s")[:5]] = m.group(0)
+        phrase = en_chiffres(phrase)
+        # (r16 : « 31 personnes périssent » = « 31 morts » ; avant, « le nouveau texte a perdu 31 morts » → « à vérifier »)
+        for m in re.finditer(r"\b(\d{1,6})\s+(morts?|décès|tués?|victimes?|blessés?|disparus?|personnes?)\b(?:\s+\S+){0,2}?\s*"
+                             r"(périssent|ont péri|meurent|sont mortes|sont décédées|perdent la vie|ont perdu la vie|"
+                             r"sont tuées|ont été tuées|sont blessées|ont été blessées|sont portées disparues)?", phrase):
+            unite, verbe = m.group(2), m.group(3) or ""
+            if partiel(phrase, m.end(2)):                    # (r15 : « 4 blessés dans un état critique » ≠ le bilan)
+                continue
+            if re.match(r"mort|décès|tué|victime", unite) or re.match(r"pér|meur|.*mort|.*décéd|.*vie|.*tué", verbe):
+                nom = "morts"
+            elif unite.startswith("bless") or "bless" in verbe:
+                nom = "blessés"
+            elif unite.startswith("disparu") or "dispar" in verbe:
+                nom = "disparus"
+            else:
+                continue                                       # (« 6 personnes » sans verbe : pas un bilan)
+            derniers[nom] = f"{m.group(1)} {nom}"
     faits = {f"« {v} »" for v in derniers.values()}
     for nom, motif in (("le choc", CHOC), ("l'incendie", FEU), ("l'explosion", EXPLOSION), ("le renversement", RENVERSE)):
         if re.search(motif, t):

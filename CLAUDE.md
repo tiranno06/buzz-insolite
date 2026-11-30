@@ -1228,3 +1228,15 @@ n'est ni le bilan ni une contradiction ; 3) rédacteur en chef : « 25 novembre 
 ajoutée à la consigne de CHAQUE IA ; 4) carte satellite de jour jugée « incohérente » pour un drame de nuit → `CONSIGNE_3D` : une
 carte est toujours une image de jour. Non corrigé (extérieur) : « aucune 2e IA disponible » (Mistral 402, OpenRouter limite du
 jour, GitHub Models en panne, Groq `llama-3.1-8b-instant` retiré) → règle « faits non vérifiés ». Tests : `TestCorrectionsR15`.
+
+## Analyse de Gizeh r16 (30/11, 54 min, « à vérifier » 75/100) et corrections
+Bons : IA remises à zéro → texte écrit par Groq, vérifié par Gemini ET OpenRouter (plus de « faits non vérifiés »), rédacteur
+en chef sans « date dans le futur », 31 MORTS / 21 BLESSÉS / 40 AMBULANCES affichés, fiche des faits 14/14, voix refaite sans
+rendu par essai (2 phrases au 1er tour, réglées). Seul problème restant : « le nouveau texte a perdu 31 morts ». Défauts →
+règles : 1) « 31 personnes périssent » ≠ « 31 morts » pour `faits_du_texte` → personnes + verbe de mort (périssent, ont péri,
+perdent la vie…) = morts, nombres en lettres lus ; 2) « Plus de deux douzaines de voitures et motos » dit 2 fois (l'estimation à
+3,5 mots/s disait la vidéo trop courte sans la redite : 59,7 s estimées pour 66,7 s réelles) → avec des articles, la redite est
+retirée et des FAITS des articles ajoutés à sa place (`controle_texte_ajout`, revérifiés par une 2e IA) ; 3) « …les blesses Le
+ministère de la Santé élève… » (deux phrases collées sans point) → `coherence._phrases_collees` (article / pronom en majuscule
+après un mot en minuscules, sauf après une préposition : « à La Réunion »). Durée : 3 rendus complets (voix redite au contrôle
+final, puis redite retirée par les règles) ; un rendu complet = ~7 min. Tests : `TestCorrectionsR16`.
