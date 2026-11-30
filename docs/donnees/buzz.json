@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-30T10:44:34+01:00",
+ "maj": "2026-11-30T12:45:55+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:35+01:00"
+   "le": "2026-11-30T12:43:49+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:38+01:00"
+   "le": "2026-11-30T12:43:53+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:42+01:00"
+   "le": "2026-11-30T12:43:56+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:45+01:00"
+   "le": "2026-11-30T12:44:01+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:48+01:00"
+   "le": "2026-11-30T12:44:04+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T10:42:51+01:00"
+   "le": "2026-11-30T12:44:07+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:54+01:00"
+   "le": "2026-11-30T12:44:10+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:42:57+01:00"
+   "le": "2026-11-30T12:44:13+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:00+01:00"
+   "le": "2026-11-30T12:44:17+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:03+01:00"
+   "le": "2026-11-30T12:44:20+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:06+01:00"
+   "le": "2026-11-30T12:44:23+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:09+01:00"
+   "le": "2026-11-30T12:44:26+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:12+01:00"
+   "le": "2026-11-30T12:44:29+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T10:43:15+01:00"
+   "le": "2026-11-30T12:44:33+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:19+01:00"
+   "le": "2026-11-30T12:44:36+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:22+01:00"
+   "le": "2026-11-30T12:44:40+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:25+01:00"
+   "le": "2026-11-30T12:44:43+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:29+01:00"
+   "le": "2026-11-30T12:44:46+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:32+01:00"
+   "le": "2026-11-30T12:44:50+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:35+01:00"
+   "le": "2026-11-30T12:44:55+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:38+01:00"
+   "le": "2026-11-30T12:44:59+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:42+01:00"
+   "le": "2026-11-30T12:45:02+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:45+01:00"
+   "le": "2026-11-30T12:45:06+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:48+01:00"
+   "le": "2026-11-30T12:45:10+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:51+01:00"
+   "le": "2026-11-30T12:45:13+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:54+01:00"
+   "le": "2026-11-30T12:45:17+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:43:57+01:00"
+   "le": "2026-11-30T12:45:20+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T10:44:00+01:00"
+   "le": "2026-11-30T12:45:24+01:00"
   }
  },
  "lues": 809,
@@ -1315,83 +1315,6 @@
    "statut": "utilise",
    "vu_le": "2026-11-27T00:17:46+01:00",
    "video_id": "20261127-100236-1"
-  },
-  {
-   "titre": "GTA 6 : vidéos virales et hommage à l’orque",
-   "resume": "Deux vidéos liées à GTA 6 ont fait le buzz : un caméraman a reçu les félicitations d’un Oscar pour ses images, et le jeu inclut un clin d’œil à l’orque Tokitae. Ces contenus suscitent l'engouement des joueurs et des observateurs.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    "6",
-    ",",
-    " "
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    "6",
-    ",",
-    " "
-   ],
-   "hashtags": [
-    "gta6",
-    "viral",
-    "orque",
-    "gaming"
-   ],
-   "insolite": 7,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712092395827137806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712092395827137806",
-     "vues": 7300000,
-     "jaime": 945900,
-     "commentaires": 8610,
-     "partages": 146300,
-     "date": 1795611455,
-     "texte": "The cameraman deserves an Oscar 👏😭 🎥 @GTAboy AWAL  #gta6 #gaming #viral #rockstargames #gta",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712092395827137806?description=1&music_info=1"
-    },
-    {
-     "id": "7712145580939693325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712145580939693325",
-     "vues": 1700000,
-     "jaime": 278900,
-     "commentaires": 904,
-     "partages": 9846,
-     "date": 1795623836,
-     "texte": "Players have spotted what appears to be a tribute to Tokitae, also known as Lolita, in GTA 6's Vice City Oceanarium, which features a captive orca and a side mission to free it. The real-life whale was captured off Washington state in 1970 and spent 53 years at Miami Seaquarium before dying in August 2023, aged 57. The Easter egg comes as GTA 6 enjoys a record-breaking launch following years of an",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712145580939693325?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "9df8621e5c",
-   "score": 588,
-   "derniere_vue": 1795688721.8146834,
-   "vues": 9000000,
-   "jaime": 1224800,
-   "commentaires": 9514,
-   "hashtags_viraux": [
-    "gta6",
-    "gaming",
-    "viral",
-    "rockstargames",
-    "gta"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-26T11:25:26+01:00",
-   "reserve_le": "2026-11-27T12:45:19+01:00"
   },
   {
    "titre": "Escalator accéléré force étudiants à sauter à Dhaka",
@@ -2854,63 +2777,6 @@
    "vu_le": "2026-11-27T04:14:05+01:00"
   },
   {
-   "titre": "Afghanistan : nouvelles règles imposent surnoms aux femmes",
-   "resume": "Deuxième décret oblige les femmes afghanes à ne plus porter leur prénom officiel, mais à utiliser un surnom attribué par les autorités. Cette mesure suscite de vives critiques de la part des organisations de droits humains.",
-   "mots_cles": [
-    "A",
-    "f",
-    "g",
-    "h",
-    "a",
-    "n"
-   ],
-   "mots_cles_en": [
-    "A",
-    "f",
-    "g",
-    "h",
-    "a",
-    "n"
-   ],
-   "hashtags": [
-    "afghanistan",
-    "femmes",
-    "droits",
-    "décret",
-    "surnoms"
-   ],
-   "insolite": 8,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711838616284040470",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7711838616284040470",
-     "vues": 3200000,
-     "jaime": 562600,
-     "commentaires": 6157,
-     "partages": 60500,
-     "date": 1795552321,
-     "texte": "Dans cette région d’Afghanistan, les femmes n’ont désormais plus de nom, un nouveau décret leur impose des surnoms.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711838616284040470?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "8553112fc8",
-   "score": 159,
-   "derniere_vue": 1795688721.8146834,
-   "vues": 3200000,
-   "jaime": 562600,
-   "commentaires": 6157,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T22:59:59+01:00"
-  },
-  {
    "titre": "Explosion d’un camion-citerne à Giza",
    "resume": "Un camion transportant des produits pétroliers s’est renversé à Giza, déclenchant un incendie qui a fait au moins 31 morts. Les secours luttent contre les flammes et les victimes.",
    "mots_cles": [
@@ -4160,70 +4026,56 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
-   "titre": "Ms. Rachel profane, critique le silence sur Gaza",
-   "resume": "L'animatrice pour enfants Ms. Rachel a publié une vidéo où elle utilise un langage grossier pour dénoncer le silence des célébrités face à la guerre en Israël‑Palestine. La prise de parole a suscité un débat sur le rôle des influenceurs.",
+   "titre": "Ms Rachel profane, critique silence sur Gaza",
+   "resume": "L'animatrice pour enfants Ms Rachel a publié une vidéo où elle utilise des jurons et dénonce le silence des célébrités face à la guerre en Gaza. La polémique a relancé le débat sur le rôle des influenceurs.",
    "mots_cles": [
     "M",
     "s",
-    ".",
     " ",
     "R",
-    "a"
+    "a",
+    "c"
    ],
    "mots_cles_en": [
     "M",
     "s",
-    ".",
     " ",
     "R",
-    "a"
+    "a",
+    "c"
    ],
    "hashtags": [
     "msrachel",
     "gaza",
     "controverse",
-    "influenceur"
+    "influenceurs"
    ],
    "insolite": 7,
-   "categorie": "societe",
+   "categorie": "politique",
    "ville_france": "",
    "videos": [
     {
      "id": "7713396589313658142",
      "compte": "foxnews",
      "url": "https://www.tiktok.com/@foxnews/video/7713396589313658142",
-     "vues": 2500000,
-     "jaime": 292100,
-     "commentaires": 3130,
-     "partages": 14500,
+     "vues": 3000000,
+     "jaime": 351900,
+     "commentaires": 3367,
+     "partages": 17300,
      "date": 1795915107,
      "texte": "“Sounds to me like a lot of virtue signaling.” Children’s entertainer Ms. Rachel takes a departure from her usual kid-friendly content, dropping profanity while taking aim at celebrities who stay silent on Israel’s war against Hamas. The Big Weekend Show raises questions about her $1 million pledge with rapper Macklemore for Gaza, saying there is no documentation confirming the funds were received",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
-    },
-    {
-     "id": "7712881549607226638",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712881549607226638",
-     "vues": 3200000,
-     "jaime": 344200,
-     "commentaires": 2665,
-     "partages": 12600,
-     "date": 1795795213,
-     "texte": "This is the moment a three-year-old boy in Idaho set off on his own after being told he couldn’t visit his grandma, sneaking out of his home and running half a mile to her house. The little boy’s journey was captured on security cameras at both homes, with his grandmother alerting his mother once he arrived safely. She hopes the incident serves as a reminder of how quickly young children can wande",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712881549607226638?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "104033f2ca",
-   "score": 68,
-   "derniere_vue": 1796004043.5796404,
-   "vues": 5700000,
-   "jaime": 636300,
-   "commentaires": 5795,
+   "score": 64,
+   "derniere_vue": 1796039146.5794134,
+   "vues": 3000000,
+   "jaime": 351900,
+   "commentaires": 3367,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
@@ -4562,35 +4414,42 @@
    "vu_le": "2026-11-26T13:26:29+01:00"
   },
   {
-   "titre": "Enfant de trois ans court chez sa grand-mère en Idaho",
-   "resume": "Un petit garçon de trois ans a quitté sa maison en secret pour se rendre à la maison de sa grand-mère, parcourant près d'un kilomètre. Le trajet a été enregistré par les caméras de sécurité des deux domiciles.",
+   "titre": "Enfant de 3 ans court chez sa grand-mère",
+   "resume": "Un garçon de trois ans a quitté clandestinement son domicile pour parcourir un demi-mile jusqu'à la maison de sa grand-mère en Idaho. Les caméras de sécurité ont capturé toute la fugue.",
    "mots_cles": [
-    "enfant Idaho",
-    "course grand-mère",
-    "caméras sécurité"
+    "I",
+    "d",
+    "a",
+    "h",
+    "o",
+    ","
    ],
    "mots_cles_en": [
-    "Idaho child",
-    "grandmother run",
-    "security cameras"
+    "I",
+    "d",
+    "a",
+    "h",
+    "o",
+    ","
    ],
    "hashtags": [
-    "enfant",
     "idaho",
-    "sécurité"
+    "enfant",
+    "fugue",
+    "grandmere"
    ],
-   "insolite": 5,
-   "categorie": "faits_divers",
+   "insolite": 6,
+   "categorie": "societe",
    "ville_france": "",
    "videos": [
     {
      "id": "7712881549607226638",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7712881549607226638",
-     "vues": 3200000,
-     "jaime": 347600,
-     "commentaires": 2690,
-     "partages": 12600,
+     "vues": 3300000,
+     "jaime": 350200,
+     "commentaires": 2707,
+     "partages": 12700,
      "date": 1795795213,
      "texte": "This is the moment a three-year-old boy in Idaho set off on his own after being told he couldn’t visit his grandma, sneaking out of his home and running half a mile to her house. The little boy’s journey was captured on security cameras at both homes, with his grandmother alerting his mother once he arrived safely. She hopes the incident serves as a reminder of how quickly young children can wande",
      "sous_seuils": true,
@@ -4599,17 +4458,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "e4be1910f6",
-   "score": 40,
-   "derniere_vue": 1796031863.9311597,
-   "vues": 3200000,
-   "jaime": 347600,
-   "commentaires": 2690,
+   "id": "3e657033f3",
+   "score": 41,
+   "derniere_vue": 1796039146.5794134,
+   "vues": 3300000,
+   "jaime": 350200,
+   "commentaires": 2707,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
+   "vu_le": "2026-11-30T12:45:55+01:00"
   },
   {
    "titre": "Phénomène météorologique capturé",
@@ -5064,60 +4923,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "GTA 6 rend hommage à la fille d'un développeur",
-   "resume": "Le nouveau GTA 6 comporte un mémorial virtuel dédié à la petite fille décédée d'un des développeurs de Rockstar, offrant un clin d'œil émouvant aux équipes du jeu.",
-   "mots_cles": [
-    "GTA 6 mémorial",
-    "Rockstar hommage",
-    "fille développeur"
-   ],
-   "mots_cles_en": [
-    "GTA 6 memorial",
-    "Rockstar tribute",
-    "developer's daughter"
-   ],
-   "hashtags": [
-    "gta6",
-    "memorial",
-    "rockstar"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712829464136191246",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
-     "vues": 1800000,
-     "jaime": 151200,
-     "commentaires": 444,
-     "partages": 10500,
-     "date": 1795783110,
-     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "24495e8cbf",
-   "score": 28,
-   "derniere_vue": 1796031863.9311597,
-   "vues": 1800000,
-   "jaime": 151200,
-   "commentaires": 444,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": {
-    "recherche": "rockstar games",
-    "pays": "FR",
-    "trafic": "500+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T12:13:49+01:00"
-  },
-  {
    "titre": "Décès d'un adolescent pousse à la campagne défibrillateurs",
    "resume": "Le décès mystérieux de Jack Thomas, 15 ans, en 2012 relance la campagne pour installer des défibrillateurs publics. Sa famille réclame un dépistage cardiaque obligatoire pour les jeunes.",
    "mots_cles": [
@@ -5399,6 +5204,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T16:45:48+01:00"
+  },
+  {
+   "titre": "GTA 6 rend hommage à la fille d'un développeur",
+   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié à la petite fille décédée d'un de ses développeurs. Le geste émouvant a été partagé par le créateur du jeu.",
+   "mots_cles": [
+    "G",
+    "T",
+    "A",
+    " ",
+    "6",
+    ","
+   ],
+   "mots_cles_en": [
+    "G",
+    "T",
+    "A",
+    " ",
+    "6",
+    ","
+   ],
+   "hashtags": [
+    "gta6",
+    "hommage",
+    "rockstar",
+    "memorial"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829464136191246",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
+     "vues": 1800000,
+     "jaime": 152700,
+     "commentaires": 450,
+     "partages": 10600,
+     "date": 1795783110,
+     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "24495e8cbf",
+   "score": 19,
+   "derniere_vue": 1796039146.5794134,
+   "vues": 1800000,
+   "jaime": 152700,
+   "commentaires": 450,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T12:13:49+01:00"
   },
   {
    "titre": "Livreur DHL jette PS5 au Mexique",
