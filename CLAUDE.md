@@ -1275,4 +1275,6 @@ effondrée » mais deux immeubles s'effondraient et la foule fuyait (`gabarits._
 s'effondre que si le texte dit qu'un BÂTIMENT s'est effondré (et jamais avec « pas de gros dégât », `SANS_DEGATS`), la foule ne
 fuit que si le texte dit fuite / évacuation, l'arbre de la tempête ne tombe que si c'est dit (`_phrase_si` : jamais de phrase
 par défaut) ; 2) « 5 MAGNITUDE » → « MAGNITUDE 5 » (`gabarits.chiffre_et_unite`, `UNITES_AVANT` : magnitude, niveau,
-catégorie, alerte… ; `realisateur._ordre_unite` pour toute étiquette). Tests : `TestSeismeLosAngeles`.
+catégorie, alerte… ; `realisateur._ordre_unite` pour toute étiquette) ; 3) « …ni de gros dégât La maire Karen Bass assure… »
+recollé APRÈS `corriger_texte` (par la vérification des sources) → `decouper` relance `_phrases_collees` avant de couper.
+Tests : `TestSeismeLosAngeles`, `TestSeismeLosAngelesTexte`.

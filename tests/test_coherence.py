@@ -875,3 +875,13 @@ class TestSeismeLosAngeles(unittest.TestCase):
         self.assertEqual(gabarits.chiffre_et_unite("31", "morts"), "31 morts")
         self.assertEqual(realisateur._ordre_unite("4,5 MAGNITUDE"), "MAGNITUDE 4,5")
         self.assertEqual(realisateur._ordre_unite("21 BLESSÉS"), "21 BLESSÉS")
+
+
+class TestSeismeLosAngelesTexte(unittest.TestCase):
+    def test_phrase_collee_par_une_majuscule_separee_a_la_fin(self):
+        t = ("12h30, les pompiers de Los Angeles ne rapportent pas de blessé ni de gros dégât La maire Karen Bass assure "
+             "que tout fonctionne normalement dans la ville.")
+        s = {"phrases": [{"ecrit": x, "voix": x} for x in ["Accroche.", t, "Et toi ?"]]}
+        coherence.decouper(s, lambda *a: None)              # sans _phrases_collees avant : decouper s'en charge
+        dits = [p["ecrit"] for p in s["phrases"]]
+        self.assertIn("La maire Karen Bass assure que tout fonctionne normalement dans la ville.", dits)

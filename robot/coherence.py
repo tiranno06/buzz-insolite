@@ -251,8 +251,12 @@ def decouper(script, journal=print):
     texte, chaque phrase qui en contient plusieurs est séparée (points), une phrase-fleuve de plus de 32 mots est coupée
     là où une nouvelle phrase commence, et chaque phrase commence par une majuscule. Jamais la dernière (la question)."""
     from . import controle
+    # (séisme de LA du 30/11 : « …ni de gros dégât La maire Karen Bass assure… » recollé APRÈS corriger_texte, par la
+    # vérification des sources ; sans verbe juste après « La maire », la coupe d'ici ne le voyait pas) : les phrases collées
+    # par une majuscule sont d'abord rouvertes par un point
+    n = _phrases_collees(script, journal)
     ph = script.get("phrases") or []
-    n, i = 0, 0
+    i = 0
     while i < len(ph) - 1:
         p = ph[i]
         e = (p.get("ecrit") or "").strip()
