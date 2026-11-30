@@ -687,6 +687,13 @@ def evenements_sonores(sb):
     return [e for e in out if 0 <= e["t"] < total and e.get("duree", 1) > 0.3]
 
 
+def _ordre_unite(t):
+    """« 5 MAGNITUDE » → « MAGNITUDE 5 » (séisme de LA du 30/11), quelle que soit l'étape qui a écrit l'étiquette."""
+    from .gabarits import UNITES_AVANT
+    m = re.fullmatch(rf"\s*(\d[\d  ]*(?:[.,]\d+)?)\s+((?:{UNITES_AVANT})\.?)\s*", t, re.I)
+    return f"{m.group(2)} {m.group(1)}" if m else t
+
+
 def etiquettes_prioritaires(etiquettes, maxi=3):
     """(29/11, r13 : « 21 BLESSÉS » perdu derrière « FLAMMES NOIR » et « DEGAGER », 3 étiquettes au plus) : les chiffres du
     bilan d'abord ; jamais un verbe seul à l'infinitif (« DÉGAGER ») ni une étiquette en double."""
@@ -719,7 +726,7 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         s = {k2: v for k2, v in sc.items() if k2 not in ("phrases",)}
         s.update(debut=round(a, 3), fin=round(b, 3))
         quand = lambda x, defaut=0.3: round(max(0.0, debuts[int(x)] - a), 2) if str(x).isdigit() and int(x) < len(debuts) else defaut
-        s["etiquettes"] = [dict(texte=str(e if isinstance(e, str) else e.get("texte", ""))[:28].upper(),
+        s["etiquettes"] = [dict(texte=_ordre_unite(str(e if isinstance(e, str) else e.get("texte", "")))[:28].upper(),
                                 a=quand(e["phrase"]) + 0.2 if isinstance(e, dict) and "phrase" in e else 0.25 + 0.45 * n,
                                 style=(e.get("style") if isinstance(e, dict) else None) or ("rouge" if n == 0 and sc["type"] == "carte" else ""))
                            for n, e in enumerate(etiquettes_prioritaires(sc.get("etiquettes"))) if e]

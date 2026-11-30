@@ -1268,3 +1268,11 @@ des analyses ADN sont en cours… Le bilan grimpe à 31 morts », 14 s sous une 
 l'étape texte (après la vérification des sources, qui l'avait produite) : phrases séparées aux points, phrase de plus de 12 mots
 coupée avant un article / pronom qui suit un nom (pas un mot de liaison ni un participe) et dont le verbe suit de près
 (« urgence | le procureur général a… »), plus de 32 mots = coupée de toute façon, majuscule au début. Tests : `TestCorrectionsR18`.
+
+## Séisme de Los Angeles (30/11, magnitude 5, 1re vidéo après Gizeh) : premières corrections
+Défauts vus sur l'aperçu → règles pour TOUTES les vidéos : 1) **destruction inventée** : « pas de gros dégât, une cheminée
+effondrée » mais deux immeubles s'effondraient et la foule fuyait (`gabarits._naturel` les ajoutait toujours) → un immeuble ne
+s'effondre que si le texte dit qu'un BÂTIMENT s'est effondré (et jamais avec « pas de gros dégât », `SANS_DEGATS`), la foule ne
+fuit que si le texte dit fuite / évacuation, l'arbre de la tempête ne tombe que si c'est dit (`_phrase_si` : jamais de phrase
+par défaut) ; 2) « 5 MAGNITUDE » → « MAGNITUDE 5 » (`gabarits.chiffre_et_unite`, `UNITES_AVANT` : magnitude, niveau,
+catégorie, alerte… ; `realisateur._ordre_unite` pour toute étiquette). Tests : `TestSeismeLosAngeles`.

@@ -840,3 +840,38 @@ class TestCorrectionsR18(unittest.TestCase):
     def test_decouper_appele_a_la_fin_du_texte(self):
         with open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8") as fh:
             self.assertIn("coherence.decouper(script, journal)", fh.read())
+
+
+class TestSeismeLosAngeles(unittest.TestCase):
+    """Séisme de magnitude 5 à Los Angeles (30/11) : « pas de gros dégât », seulement une cheminée effondrée."""
+
+    def _script(self, textes):
+        return {"phrases": [{"ecrit": t, "voix": t} for t in textes]}
+
+    def test_pas_d_immeuble_effondre_ni_de_fuite_inventes(self):
+        from robot import gabarits
+        s = self._script(["9h30, la terre gronde.", "Los Angeles tremble sous un séisme de magnitude cinq.",
+                          "Une cheminée s'est effondrée à Manhattan Beach.",
+                          "Les pompiers ne rapportent pas de blessé ni de gros dégât.", "Et toi ?"])
+        f = {"type": "seisme", "acteurs": [], "deroule": []}
+        gabarits._naturel(f, s)
+        actions = {d["action"] for d in f["deroule"]}
+        self.assertIn("trembler", actions)
+        self.assertNotIn("effondrer", actions)
+        self.assertNotIn("fuir", actions)
+
+    def test_immeuble_effondre_quand_c_est_dit(self):
+        from robot import gabarits
+        s = self._script(["Accroche.", "Un séisme de magnitude 7 frappe la ville.", "Un immeuble de dix étages s'est effondré.",
+                          "Les habitants ont fui dans la rue.", "Et toi ?"])
+        f = {"type": "seisme", "acteurs": [], "deroule": []}
+        gabarits._naturel(f, s)
+        actions = {d["action"] for d in f["deroule"]}
+        self.assertTrue({"trembler", "effondrer", "fuir"} <= actions)
+
+    def test_magnitude_avant_le_chiffre(self):
+        from robot import gabarits, realisateur
+        self.assertEqual(gabarits.chiffre_et_unite("5", "magnitude"), "magnitude 5")
+        self.assertEqual(gabarits.chiffre_et_unite("31", "morts"), "31 morts")
+        self.assertEqual(realisateur._ordre_unite("4,5 MAGNITUDE"), "MAGNITUDE 4,5")
+        self.assertEqual(realisateur._ordre_unite("21 BLESSÉS"), "21 BLESSÉS")

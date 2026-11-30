@@ -198,6 +198,27 @@ def _phrase_ou(script, motif, defaut):
     return next((i for i, p in enumerate(script["phrases"][1:n - 1], start=1) if re.search(motif, p["ecrit"].lower())), defaut)
 
 
+# (séisme de LA, 30/11 : « 5 MAGNITUDE », « 4,5 MAGNITUDE ») : certaines unités se disent AVANT le nombre
+UNITES_AVANT = r"magnitude|force|niveau|indice|stade|cat[ée]gorie|degr[ée] d'alerte|alerte|n°|numéro|kilomètre|km|pk"
+
+
+def chiffre_et_unite(valeur, unite):
+    """« MAGNITUDE 5 », « NIVEAU 4 », mais « 31 MORTS » : l'ordre de la langue française."""
+    v, u = str(valeur or "").strip(), str(unite or "").strip()
+    if u and re.fullmatch(rf"(?:{UNITES_AVANT})\.?", u.lower()):
+        return f"{u} {v}"
+    return f"{v} {u}".strip()
+
+
+SANS_DEGATS = r"(?:pas|aucun|sans|ni) (?:de |d'|du )?(?:gros |importants? |graves? |majeurs? )?(?:d[ée]g[âa]ts?|dommages?|destruction)"
+
+
+def _phrase_si(script, motif):
+    """La 1re phrase (hors accroche et question) qui DIT ce motif, sinon None (jamais une phrase par défaut : rien d'inventé)."""
+    n = len(script["phrases"])
+    return next((i for i, p in enumerate(script["phrases"][1:n - 1], start=1) if re.search(motif, p["ecrit"].lower())), None)
+
+
 def _naturel(f, script):
     """Inondation, séisme, feu de forêt, tempête (27/11, « une multitude d'événements ») : la scène se met en place toute
     seule, chaque étape sur la phrase qui la raconte (l'eau qui monte, la secousse, le feu qui gagne, le vent)."""
@@ -216,9 +237,17 @@ def _naturel(f, script):
             a.append(dict(id=f"bat{k}", type=t_, position=-60 + 40 * k, z=-30 if k % 2 == 0 else -28))
         a += [dict(id="habitants", type="foule", role="les habitants", position=0, z=14), dict(id="auto0", type="voiture", voie=1, position=-10)]
         ph = _phrase_ou(script, r"s[ée]isme|secousse|trembl|magnitude", debut)
-        d += [dict(phrase=ph, qui="habitants", action="trembler"),
-              dict(phrase=min(ph + 1, n - 2), qui="bat0", action="effondrer"), dict(phrase=min(ph + 1, n - 2), qui="bat2", action="effondrer", retard=0.8),
-              dict(phrase=min(ph + 1, n - 2), qui="habitants", action="fuir", retard=0.4)]
+        d.append(dict(phrase=ph, qui="habitants", action="trembler"))
+        # (séisme de Los Angeles du 30/11, magnitude 5 « sans gros dégât » : deux immeubles s'effondraient et la foule fuyait,
+        # rien de cela n'était dit) : un immeuble ne s'effondre que si le texte dit qu'un BÂTIMENT s'est effondré (une
+        # cheminée, des objets tombés ne suffisent pas), la foule ne fuit que si le texte dit qu'on a fui / évacué
+        eff = _phrase_si(script, r"(?:immeuble|b[âa]timent|maison|tour|[ée]difice|habitation|[ée]cole|h[ôo]pital|pont)s?\b[^.]{0,40}"
+                                 r"(?:effondr|[ée]croul|d[ée]trui|rasé|s'est affaiss)")
+        if eff is not None and not re.search(SANS_DEGATS, " ".join(p["ecrit"].lower() for p in script["phrases"])):
+            d += [dict(phrase=eff, qui="bat0", action="effondrer"), dict(phrase=eff, qui="bat2", action="effondrer", retard=0.8)]
+        fuite = _phrase_si(script, r"fui|[ée]vacu|se sont pr[ée]cipit|dans la rue|sortis? (?:en courant|de chez)|panique")
+        if fuite is not None:
+            d.append(dict(phrase=fuite, qui="habitants", action="fuir", retard=0.4))
     elif typ == "feu_foret":
         for k in range(7):
             a.append(dict(id=f"arbre{k}", type="arbre", position=-30 + 10 * k, z=-14 - (k % 3) * 6))
@@ -233,8 +262,10 @@ def _naturel(f, script):
             a.append(dict(id=f"auto{k}", type="voiture", voie=1 + k % 2, position=-20 + 18 * k))
         a += [dict(id="arbre_tombe", type="arbre", position=4, z=-8), dict(id="maison1", type="maison", position=-40, z=-22)]
         ph = _phrase_ou(script, r"vent|rafale|temp[êe]te|ouragan|cyclone|tornade", debut)
-        d += [dict(phrase=ph, qui="auto0", action="tempete"),
-              dict(phrase=_phrase_ou(script, r"arbre|arrach|toit|d[ée]g[âa]t", min(ph + 1, n - 2)), qui="arbre_tombe", action="tomber")]
+        d.append(dict(phrase=ph, qui="auto0", action="tempete"))
+        tombe = _phrase_si(script, r"arbres?\b[^.]{0,30}(?:tomb|d[ée]racin|arrach|abattu)")   # (30/11) seulement si c'est dit
+        if tombe is not None:
+            d.append(dict(phrase=tombe, qui="arbre_tombe", action="tomber"))
     f["acteurs"], f["deroule"] = a, d
 
 
@@ -662,7 +693,7 @@ def composer(f, script):
     for ph in [p for p in encadres if p in phrases_3d and encadres[p]["type"] != "jauge"]:   # la jauge reste (instrument)
         e = encadres.pop(ph)
         if e["type"] == "chiffre":
-            etiq3d[ph] = dict(texte=f"{e['valeur']} {e.get('unite') or ''}".strip(), phrase=ph, style="rouge")
+            etiq3d[ph] = dict(texte=chiffre_et_unite(e["valeur"], e.get("unite")), phrase=ph, style="rouge")
     for ph, texte in (f.get("_etiquettes") or {}).items():
         if ph in phrases_3d and ph not in etiq3d:
             etiq3d[ph] = dict(texte=texte, phrase=ph, style="")
@@ -678,7 +709,7 @@ def composer(f, script):
             e = encadres.pop(i)
             role[i] = "carte"
             if e["type"] in ("chiffre", "jauge"):
-                carte = dict(carte, etiquettes=(carte.get("etiquettes") or [])[:1] + [f"{e['valeur']} {e.get('unite') or ''}".strip().upper()])
+                carte = dict(carte, etiquettes=(carte.get("etiquettes") or [])[:1] + [chiffre_et_unite(e["valeur"], e.get("unite")).upper()])
     if not avec_3d:
         _pictos(f, script, role, encadres)
     if not (f.get("lieu") or f.get("pays") or f.get("departements")):
