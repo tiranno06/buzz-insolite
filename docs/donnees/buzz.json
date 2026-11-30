@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-29T22:57:29+01:00",
+ "maj": "2026-11-30T01:00:09+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:08+01:00"
+   "le": "2026-11-30T00:57:35+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:12+01:00"
+   "le": "2026-11-30T00:57:41+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:15+01:00"
+   "le": "2026-11-30T00:57:45+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:19+01:00"
+   "le": "2026-11-30T00:57:50+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:22+01:00"
+   "le": "2026-11-30T00:57:54+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-29T22:55:25+01:00"
+   "le": "2026-11-30T00:57:57+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:28+01:00"
+   "le": "2026-11-30T00:58:02+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:32+01:00"
+   "le": "2026-11-30T00:58:08+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:35+01:00"
+   "le": "2026-11-30T00:58:12+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:39+01:00"
+   "le": "2026-11-30T00:58:16+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:42+01:00"
+   "le": "2026-11-30T00:58:20+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:46+01:00"
+   "le": "2026-11-30T00:58:25+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:49+01:00"
+   "le": "2026-11-30T00:58:30+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-29T22:55:53+01:00"
+   "le": "2026-11-30T00:58:34+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:55:56+01:00"
+   "le": "2026-11-30T00:58:38+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:00+01:00"
+   "le": "2026-11-30T00:58:43+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:04+01:00"
+   "le": "2026-11-30T00:58:47+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:08+01:00"
+   "le": "2026-11-30T00:58:51+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:11+01:00"
+   "le": "2026-11-30T00:58:55+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:15+01:00"
+   "le": "2026-11-30T00:59:00+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:18+01:00"
+   "le": "2026-11-30T00:59:04+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:22+01:00"
+   "le": "2026-11-30T00:59:13+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:25+01:00"
+   "le": "2026-11-30T00:59:18+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:29+01:00"
+   "le": "2026-11-30T00:59:21+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:34+01:00"
+   "le": "2026-11-30T00:59:25+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:37+01:00"
+   "le": "2026-11-30T00:59:28+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:40+01:00"
+   "le": "2026-11-30T00:59:32+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-29T22:56:45+01:00"
+   "le": "2026-11-30T00:59:36+01:00"
   }
  },
  "lues": 809,
@@ -266,15 +266,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
+    },
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1600000,
+     "jaime": 156600,
+     "commentaires": 1514,
+     "partages": 6359,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "0e20f9d396",
    "score": 16481,
    "derniere_vue": 1795989437.0978942,
-   "vues": 48900000,
-   "jaime": 3839800,
-   "commentaires": 48759,
+   "vues": 50500000,
+   "jaime": 3996400,
+   "commentaires": 50273,
    "hashtags_viraux": [],
    "medias": 16,
    "tendance": null,
@@ -932,61 +946,6 @@
    "statut": "sans_source",
    "vu_le": "2026-11-26T13:26:29+01:00",
    "reserve_le": "2026-11-27T02:21:36+01:00"
-  },
-  {
-   "titre": "Afghanistan: femmes sans noms imposés par décret",
-   "resume": "Un nouveau décret afghan impose des surnoms aux femmes, les privant de leurs noms personnels. Cette mesure a suscité des réactions internationales.",
-   "mots_cles": [
-    "décret afghan",
-    "femmes sans nom",
-    "surnoms",
-    "Afghanistan",
-    "droits des femmes"
-   ],
-   "mots_cles_en": [
-    "Afghan decree",
-    "women without names",
-    "aliases",
-    "Afghanistan",
-    "women's rights"
-   ],
-   "hashtags": [
-    "afghanistan",
-    "droitsdesfemmes",
-    "décret"
-   ],
-   "insolite": 8,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711838616284040470",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7711838616284040470",
-     "vues": 2800000,
-     "jaime": 494100,
-     "commentaires": 5329,
-     "partages": 54900,
-     "date": 1795552321,
-     "texte": "Dans cette région d’Afghanistan, les femmes n’ont désormais plus de nom, un nouveau décret leur impose des surnoms.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711838616284040470?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "f242ef4684",
-   "score": 735,
-   "derniere_vue": 1795644149.7443585,
-   "vues": 2800000,
-   "jaime": 494100,
-   "commentaires": 5329,
-   "hashtags_viraux": [],
-   "medias": 15,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-11-25T23:02:41+01:00",
-   "reserve_le": "2026-11-27T02:21:36+01:00",
-   "video_id": "20261127-022316-1"
   },
   {
    "titre": "Parade Thanksgiving de Macy's reportée",
@@ -1726,58 +1685,6 @@
    "vu_le": "2026-11-27T02:13:07+01:00"
   },
   {
-   "titre": "Affaire Christopher Payne : justice « otage » au Japon",
-   "resume": "Christopher Payne, arrêté au Japon en 2021, a vu sa condamnation annulée l'année dernière, mais reste incarcéré en attendant un nouveau procès. Son dossier met en lumière le système de « hostage justice » japonais.",
-   "mots_cles": [
-    "Christopher Payne",
-    "Japon",
-    "justice",
-    "hostage justice"
-   ],
-   "mots_cles_en": [
-    "Christopher Payne",
-    "Japan",
-    "justice system",
-    "hostage justice"
-   ],
-   "hashtags": [
-    "japon",
-    "justice",
-    "hostagejustice"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712046743042526478",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7712046743042526478",
-     "vues": 2300000,
-     "jaime": 296000,
-     "commentaires": 4262,
-     "partages": 10200,
-     "date": 1795600812,
-     "texte": "American Christopher Payne was arrested in Japan in 2021 for a crime he's always denied committing. His conviction was overturned last year and a retrial was ordered, but he remains behind bars. His lawyers say his case highlights Japan's \"hostage justice\" system, where suspects can be detained for lengthy periods without charge. Japan's Ministry of Justice has repeatedly rejected allegations of \"",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712046743042526478?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "1e5be40e16",
-   "score": 434,
-   "derniere_vue": 1795643989.07539,
-   "vues": 2300000,
-   "jaime": 296000,
-   "commentaires": 4262,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T22:59:59+01:00"
-  },
-  {
    "titre": "Vent violent fait vaciller un pont suspendu en Patagonie",
    "resume": "Un touriste allemand a lutté pour garder l'équilibre sur un pont suspendu sous des rafales puissantes au Chili. La vidéo montre la scène avec un sac de 40 livres.",
    "mots_cles": [
@@ -2484,58 +2391,6 @@
    "vu_le": "2026-11-27T00:17:46+01:00"
   },
   {
-   "titre": "Étude britannique : baisse du sexe, hausse du porno",
-   "resume": "Une enquête nationale révèle que les jeunes adultes britanniques ont moins de relations sexuelles que les générations précédentes, tout en augmentant leur consommation de pornographie et de sexting. C’est la première fois que le sondage Natsal couvre ces aspects.",
-   "mots_cles": [
-    "Étude sexuelle",
-    "Royaume-Uni",
-    "sexting",
-    "pornographie"
-   ],
-   "mots_cles_en": [
-    "sexual study",
-    "UK",
-    "sexting",
-    "pornography"
-   ],
-   "hashtags": [
-    "sexualité",
-    "royaumeuni",
-    "sexting"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712064128998821142",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712064128998821142",
-     "vues": 2000000,
-     "jaime": 129600,
-     "commentaires": 3129,
-     "partages": 71400,
-     "date": 1795604839,
-     "texte": "British people, particularly teens and young adults, are having less or no sex compared to past generations, but lots are watching porn and sexting, a major study indicated. It is the first time The National Survey of Sexual Attitudes and Lifestyles' (Natsal) research into general public sex lives has asked about online behaviours. The latest results were published in The Lancet and were based on ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712064128998821142?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "51c5facde7",
-   "score": 296,
-   "derniere_vue": 1795643989.07539,
-   "vues": 2000000,
-   "jaime": 129600,
-   "commentaires": 3129,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T22:59:59+01:00"
-  },
-  {
    "titre": "Table s'effondre lors du Thanksgiving au New Jersey",
    "resume": "Lors d'un repas de Thanksgiving, la table d'une famille du New Jersey s'est brisée sous le poids de la nourriture. Aucun blessé grave n'a été signalé.",
    "mots_cles": [
@@ -2695,60 +2550,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Miss Universe 2026 : première mère",
-   "resume": "Jennifer Barreto, mère de 27 ans, remporte Miss Universe 2026. Elle représente Porto Rico et bat 115 concurrents.",
-   "mots_cles": [
-    "Miss Universe 2026",
-    "Jennifer Barreto",
-    "mère",
-    "Porto Rico",
-    "concours"
-   ],
-   "mots_cles_en": [
-    "Miss Universe 2026",
-    "Jennifer Barreto",
-    "mother",
-    "Puerto Rico",
-    "contest"
-   ],
-   "hashtags": [
-    "missuniverse",
-    "mère",
-    "portorico"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712030539338747149",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712030539338747149",
-     "vues": 1400000,
-     "jaime": 238200,
-     "commentaires": 2338,
-     "partages": 5486,
-     "date": 1795597048,
-     "texte": "Jennifer Barreto, 27, has been crowned Miss Universe 2026, making history as the first mother to win the global beauty pageant. Representing Puerto Rico, she took home the crown in front of a home crowd in San Juan, beating 115 other contestants. The historic win comes three years after Miss Universe changed its rules to allow mothers and married women to compete for the title. Puerto Rico’s gover",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712030539338747149?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "340072cab1",
-   "score": 261,
-   "derniere_vue": 1795644149.7443585,
-   "vues": 1400000,
-   "jaime": 238200,
-   "commentaires": 2338,
-   "hashtags_viraux": [],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T23:02:41+01:00"
   },
   {
    "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
@@ -3139,60 +2940,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Arnaque consoles jeux en ligne",
-   "resume": "Des annonces sur les plateformes de seconde main vendent des consoles de jeux fictives. Les victimes reçoivent uniquement une photo du produit.",
-   "mots_cles": [
-    "arnaque consoles",
-    "jeux vidéo",
-    "seconde main",
-    "fraude",
-    "plateformes"
-   ],
-   "mots_cles_en": [
-    "console scam",
-    "video games",
-    "secondhand",
-    "fraud",
-    "platforms"
-   ],
-   "hashtags": [
-    "arnaque",
-    "jeuxvideo",
-    "fraude"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711847373802179873",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7711847373802179873",
-     "vues": 2300000,
-     "jaime": 157000,
-     "commentaires": 2450,
-     "partages": 46500,
-     "date": 1795554385,
-     "texte": "À l'approche de Noël, gare à cette nouvelle arnaque. Plusieurs annonces sur les plateformes de seconde main proposent, en apparence, des consoles de jeux dernier cri. En réalité, seule une photo du produit est mise en vente et livrée.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711847373802179873?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "fd846b1b64",
-   "score": 211,
-   "derniere_vue": 1795644149.7443585,
-   "vues": 2300000,
-   "jaime": 157000,
-   "commentaires": 2450,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T23:02:41+01:00"
   },
   {
    "titre": "Escalateur de l'Université BRAC s'emballe",
@@ -4242,64 +3989,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Nouveaux drogues vape gas stations",
-   "resume": "Des produits hallucinogènes sont vendus dans les stations-service. Le New York Times a testé 28 articles pour vérifier leur contenu.",
-   "mots_cles": [
-    "drogues vape",
-    "stations-service",
-    "hallucinogènes",
-    "NYT",
-    "test"
-   ],
-   "mots_cles_en": [
-    "vape drugs",
-    "gas stations",
-    "hallucinogens",
-    "NYT",
-    "testing"
-   ],
-   "hashtags": [
-    "vape",
-    "drogues",
-    "nyt"
-   ],
-   "insolite": 6,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711424511110843661",
-     "compte": "nytimes",
-     "url": "https://www.tiktok.com/@nytimes/video/7711424511110843661",
-     "vues": 1700000,
-     "jaime": 158700,
-     "commentaires": 1915,
-     "partages": 23400,
-     "date": 1795455960,
-     "texte": "A new generation of drugs is for sale inside gas station convenience stores and smoke shops across the country. It can be difficult to know what’s actually inside these items. To better understand this phenomenon, The New York Times purchased and lab-tested 28 products. #gasstation #vape #hallucinogens",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711424511110843661?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "57ac6e841b",
-   "score": 98,
-   "derniere_vue": 1795644149.7443585,
-   "vues": 1700000,
-   "jaime": 158700,
-   "commentaires": 1915,
-   "hashtags_viraux": [
-    "gasstation",
-    "vape",
-    "hallucinogens"
-   ],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T23:02:41+01:00"
-  },
-  {
    "titre": "Nouvelles drogues vendues dans les stations-service américaines",
    "resume": "Des produits contenant des substances hallucinogènes sont commercialisés dans les stations-service et boutiques de vape aux États-Unis. Le New York Times a acheté et testé 28 échantillons.",
    "mots_cles": [
@@ -4893,6 +4582,62 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
+   "titre": "Ms. Rachel profane, critique le silence sur Israël",
+   "resume": "L’animatrice pour enfants Ms. Rachel a publié une vidéo où elle utilise un langage grossier pour dénoncer le silence des célébrités face à la guerre en Israël. La polémique a suscité de vives réactions sur les réseaux.",
+   "mots_cles": [
+    "M",
+    "s",
+    ".",
+    " ",
+    "R",
+    "a"
+   ],
+   "mots_cles_en": [
+    "M",
+    "s",
+    ".",
+    " ",
+    "R",
+    "a"
+   ],
+   "hashtags": [
+    "msrachel",
+    "israel",
+    "controverse"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713396589313658142",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7713396589313658142",
+     "vues": 2300000,
+     "jaime": 265300,
+     "commentaires": 2962,
+     "partages": 13000,
+     "date": 1795915107,
+     "texte": "“Sounds to me like a lot of virtue signaling.” Children’s entertainer Ms. Rachel takes a departure from her usual kid-friendly content, dropping profanity while taking aim at celebrities who stay silent on Israel’s war against Hamas. The Big Weekend Show raises questions about her $1 million pledge with rapper Macklemore for Gaza, saying there is no documentation confirming the funds were received",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "56861cc138",
+   "score": 64,
+   "derniere_vue": 1795996801.3473752,
+   "vues": 2300000,
+   "jaime": 265300,
+   "commentaires": 2962,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T01:00:09+01:00"
+  },
+  {
    "titre": "GTA 6 rend hommage à l’orque Lolita",
    "resume": "Dans le jeu GTA 6, un oceanarium virtuel inclut une mission pour libérer une orque, rappelant le cas réel de Tokitae. Les joueurs ont remarqué ce clin d’œil au célèbre animal captif.",
    "mots_cles": [
@@ -5386,65 +5131,6 @@
    "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
-   "titre": "Politique influenceurs : polémique",
-   "resume": "Le gouvernement britannique a critiqué la politique d'influenceurs du 10. Les créateurs affirment qu'ils n'ont pas de malice.",
-   "mots_cles": [
-    "influenceurs",
-    "politique",
-    "Number 10",
-    "Lucy McDaid",
-    "controversy"
-   ],
-   "mots_cles_en": [
-    "influencers",
-    "policy",
-    "Number 10",
-    "Lucy McDaid",
-    "controversy"
-   ],
-   "hashtags": [
-    "influenceurs",
-    "politique",
-    "controversy"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711836882820254998",
-     "compte": "skynews",
-     "url": "https://www.tiktok.com/@skynews/video/7711836882820254998",
-     "vues": 2000000,
-     "jaime": 123200,
-     "commentaires": 2599,
-     "partages": 27900,
-     "date": 1795551953,
-     "texte": "Sky's political correspondent Lucy McDaid asks whether the Number 10 policy on involving influencers has backfired. Responding to the video and its removal, Max Balegde said his content is 'always meant to be light hearted and funny', insisted no malice was intended and apologised for 'any offence caused'. #skynews #uk #influencer #number10 ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711836882820254998?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "551dce854f",
-   "score": 38,
-   "derniere_vue": 1795644149.7443585,
-   "vues": 2000000,
-   "jaime": 123200,
-   "commentaires": 2599,
-   "hashtags_viraux": [
-    "skynews",
-    "uk",
-    "influencer",
-    "number10"
-   ],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-25T23:02:41+01:00"
-  },
-  {
    "titre": "Astuce endormissement par Marine Musique",
    "resume": "Marine Musique partage une technique pour s'endormir paisiblement dans un nouvel épisode de Wake Up!. Son nouvel album sortira le 27 novembre.",
    "mots_cles": [
@@ -5726,6 +5412,66 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-26T13:26:29+01:00"
+  },
+  {
+   "titre": "Famille réclame défibrillateurs publics après mort de Jack",
+   "resume": "Après le décès mystérieux de Jack Thomas, 15 ans, sa famille milite pour l’installation de défibrillateurs dans les lieux publics et le dépistage cardiaque des adolescents. La campagne a gagné en visibilité médiatique.",
+   "mots_cles": [
+    "J",
+    "a",
+    "c",
+    "k",
+    " ",
+    "T"
+   ],
+   "mots_cles_en": [
+    "J",
+    "a",
+    "c",
+    "k",
+    " ",
+    "T"
+   ],
+   "hashtags": [
+    "defibrillateur",
+    "jackthomas",
+    "campagne"
+   ],
+   "insolite": 4,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713291532194827542",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
+     "vues": 1700000,
+     "jaime": 115100,
+     "commentaires": 1134,
+     "partages": 4143,
+     "date": 1795890606,
+     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "b0cf7d45d2",
+   "score": 31,
+   "derniere_vue": 1795996801.3473752,
+   "vues": 1700000,
+   "jaime": 115100,
+   "commentaires": 1134,
+   "hashtags_viraux": [
+    "wales",
+    "health",
+    "bbcnews"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T01:00:09+01:00"
   },
   {
    "titre": "TAS sacrifie le titre AFCON au Sénégal",
