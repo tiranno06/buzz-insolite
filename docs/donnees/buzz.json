@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-30T04:44:09+01:00",
+ "maj": "2026-11-30T06:42:24+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:41:34+01:00"
+   "le": "2026-11-30T06:40:18+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:41:40+01:00"
+   "le": "2026-11-30T06:40:22+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:41:44+01:00"
+   "le": "2026-11-30T06:40:25+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:41:49+01:00"
+   "le": "2026-11-30T06:40:29+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:41:53+01:00"
+   "le": "2026-11-30T06:40:32+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T04:41:56+01:00"
+   "le": "2026-11-30T06:40:35+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:01+01:00"
+   "le": "2026-11-30T06:40:39+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:05+01:00"
+   "le": "2026-11-30T06:40:42+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:09+01:00"
+   "le": "2026-11-30T06:40:46+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:13+01:00"
+   "le": "2026-11-30T06:40:49+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:18+01:00"
+   "le": "2026-11-30T06:40:52+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:23+01:00"
+   "le": "2026-11-30T06:40:56+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:29+01:00"
+   "le": "2026-11-30T06:40:59+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T04:42:33+01:00"
+   "le": "2026-11-30T06:41:02+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:38+01:00"
+   "le": "2026-11-30T06:41:05+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:42+01:00"
+   "le": "2026-11-30T06:41:09+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:46+01:00"
+   "le": "2026-11-30T06:41:13+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:51+01:00"
+   "le": "2026-11-30T06:41:17+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:55+01:00"
+   "le": "2026-11-30T06:41:21+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:42:59+01:00"
+   "le": "2026-11-30T06:41:24+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:04+01:00"
+   "le": "2026-11-30T06:41:28+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:08+01:00"
+   "le": "2026-11-30T06:41:31+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:13+01:00"
+   "le": "2026-11-30T06:41:35+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:17+01:00"
+   "le": "2026-11-30T06:41:38+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:21+01:00"
+   "le": "2026-11-30T06:41:41+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:27+01:00"
+   "le": "2026-11-30T06:41:45+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:31+01:00"
+   "le": "2026-11-30T06:41:48+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T04:43:34+01:00"
+   "le": "2026-11-30T06:41:52+01:00"
   }
  },
  "lues": 809,
@@ -280,15 +280,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
+    },
+    {
+     "id": "7713651878193614094",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713651878193614094",
+     "vues": 1900000,
+     "jaime": 226700,
+     "commentaires": 793,
+     "partages": 1349,
+     "date": 1795974566,
+     "texte": "A mother was playing with her baby when a magnitude 5.0 earthquake struck Manhattan Beach, California, suddenly shaking the home and interrupting the sweet moment. The earthquake rattled communities throughout Southern California, prompting residents to react as buildings and homes shook. The tremor was followed by aftershocks, according to reports.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "0e20f9d396",
    "score": 16481,
    "derniere_vue": 1795989437.0978942,
-   "vues": 50500000,
-   "jaime": 3996400,
-   "commentaires": 50273,
+   "vues": 52400000,
+   "jaime": 4223100,
+   "commentaires": 51066,
    "hashtags_viraux": [],
    "medias": 16,
    "tendance": null,
@@ -1565,67 +1579,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T02:13:07+01:00"
-  },
-  {
-   "titre": "Le caméraman de GTA 6 acclamé comme Oscar",
-   "resume": "Un vidéaste a partagé une séquence de GTA 6 qui a reçu des éloges massifs sur les réseaux. La communauté le qualifie d’œuvre digne d’un Oscar.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "hashtags": [
-    "gta6",
-    "viral",
-    "gaming"
-   ],
-   "insolite": 4,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712092395827137806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712092395827137806",
-     "vues": 5900000,
-     "jaime": 753600,
-     "commentaires": 7164,
-     "partages": 121100,
-     "date": 1795611455,
-     "texte": "The cameraman deserves an Oscar 👏😭 🎥 @GTAboy AWAL  #gta6 #gaming #viral #rockstargames #gta",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712092395827137806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "702bde8c41",
-   "score": 419,
-   "derniere_vue": 1795666956.3074105,
-   "vues": 5900000,
-   "jaime": 753600,
-   "commentaires": 7164,
-   "hashtags_viraux": [
-    "gta6",
-    "gaming",
-    "viral",
-    "rockstargames",
-    "gta"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T05:22:43+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -3653,56 +3606,6 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
-   "titre": "GTA 6 rend hommage à la fille d'un développeur",
-   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié à la petite fille d’un de ses développeurs décédée pendant la création du jeu. Le geste émouvant a été partagé par le studio sur les réseaux.",
-   "mots_cles": [
-    "GTA 6",
-    "hommage",
-    "développeur"
-   ],
-   "mots_cles_en": [
-    "GTA 6",
-    "tribute",
-    "developer"
-   ],
-   "hashtags": [
-    "gta6",
-    "hommage",
-    "rockstar"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712829464136191246",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
-     "vues": 1600000,
-     "jaime": 134600,
-     "commentaires": 413,
-     "partages": 9278,
-     "date": 1795783110,
-     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "24495e8cbf",
-   "score": 92,
-   "derniere_vue": 1795959975.3057375,
-   "vues": 1600000,
-   "jaime": 134600,
-   "commentaires": 413,
-   "hashtags_viraux": [],
-   "medias": 6,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T12:13:49+01:00"
-  },
-  {
    "titre": "Mouton handicapé apprend à se déplacer",
    "resume": "Un mouton de Dartmouth, Massachusetts, atteint de Cache Valley virus, apprend à utiliser un fauteuil roulant motorisé.",
    "mots_cles": [
@@ -4174,15 +4077,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
+    },
+    {
+     "id": "7712881549607226638",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712881549607226638",
+     "vues": 3200000,
+     "jaime": 344200,
+     "commentaires": 2665,
+     "partages": 12600,
+     "date": 1795795213,
+     "texte": "This is the moment a three-year-old boy in Idaho set off on his own after being told he couldn’t visit his grandma, sneaking out of his home and running half a mile to her house. The little boy’s journey was captured on security cameras at both homes, with his grandmother alerting his mother once he arrived safely. She hopes the incident serves as a reminder of how quickly young children can wande",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712881549607226638?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "104033f2ca",
    "score": 68,
    "derniere_vue": 1796004043.5796404,
-   "vues": 2500000,
-   "jaime": 292100,
-   "commentaires": 3130,
+   "vues": 5700000,
+   "jaime": 636300,
+   "commentaires": 5795,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
@@ -4520,62 +4437,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
-  },
-  {
-   "titre": "Arnaque de consoles de jeu pendant les fêtes",
-   "resume": "Des annonces sur des sites de seconde main proposent des consoles neuves, mais seules des photos sont livrées. Les consommateurs sont mis en garde avant Noël.",
-   "mots_cles": [
-    "a",
-    "r",
-    "n",
-    "a",
-    "q",
-    "u"
-   ],
-   "mots_cles_en": [
-    "s",
-    "c",
-    "a",
-    "m",
-    ",",
-    " "
-   ],
-   "hashtags": [
-    "arnaque",
-    "consoles",
-    "noël"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711847373802179873",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7711847373802179873",
-     "vues": 2400000,
-     "jaime": 164700,
-     "commentaires": 2545,
-     "partages": 49000,
-     "date": 1795554385,
-     "texte": "À l'approche de Noël, gare à cette nouvelle arnaque. Plusieurs annonces sur les plateformes de seconde main proposent, en apparence, des consoles de jeux dernier cri. En réalité, seule une photo du produit est mise en vente et livrée.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711847373802179873?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4815392a1c",
-   "score": 45,
-   "derniere_vue": 1795666956.3074105,
-   "vues": 2400000,
-   "jaime": 164700,
-   "commentaires": 2545,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T05:22:43+01:00"
   },
   {
    "titre": "Activiste juif confronte ancien chef du Mossad",
@@ -5197,6 +5058,67 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
+   "titre": "Décès d'un adolescent pousse à la campagne défibrillateurs",
+   "resume": "Le décès mystérieux de Jack Thomas, 15 ans, en 2012 relance la campagne pour installer des défibrillateurs publics. Sa famille réclame un dépistage cardiaque obligatoire pour les jeunes.",
+   "mots_cles": [
+    "J",
+    "a",
+    "c",
+    "k",
+    " ",
+    "T"
+   ],
+   "mots_cles_en": [
+    "J",
+    "a",
+    "c",
+    "k",
+    " ",
+    "T"
+   ],
+   "hashtags": [
+    "defibrillateur",
+    "santé",
+    "campagne",
+    "cardiaque"
+   ],
+   "insolite": 4,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713291532194827542",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
+     "vues": 1800000,
+     "jaime": 117900,
+     "commentaires": 1153,
+     "partages": 4257,
+     "date": 1795890606,
+     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "cd21ac5c36",
+   "score": 28,
+   "derniere_vue": 1796017336.9801269,
+   "vues": 1800000,
+   "jaime": 117900,
+   "commentaires": 1153,
+   "hashtags_viraux": [
+    "wales",
+    "health",
+    "bbcnews"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T06:42:24+01:00"
+  },
+  {
    "titre": "Effondrement du quai Pacifica à Californie",
    "resume": "Une partie du célèbre Pacifica Pier s’est effondrée sous l’action de marées de roi et de vagues puissantes. Le quai de 335 mètres est fermé indéfiniment pour des réparations.",
    "mots_cles": [
@@ -5474,6 +5396,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T16:45:48+01:00"
+  },
+  {
+   "titre": "GTA 6 rend hommage à la fille d'un développeur",
+   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié à Evelyn, la petite fille décédée d’un des développeurs. Cette initiative émouvante rend hommage aux pertes personnelles au sein du studio.",
+   "mots_cles": [
+    "G",
+    "T",
+    "A",
+    " ",
+    "6",
+    ","
+   ],
+   "mots_cles_en": [
+    "G",
+    "T",
+    "A",
+    " ",
+    "6",
+    ","
+   ],
+   "hashtags": [
+    "gta6",
+    "memorial",
+    "rockstar",
+    "hommage"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829464136191246",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
+     "vues": 1700000,
+     "jaime": 148600,
+     "commentaires": 439,
+     "partages": 10400,
+     "date": 1795783110,
+     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "24495e8cbf",
+   "score": 20,
+   "derniere_vue": 1796017336.9801269,
+   "vues": 1700000,
+   "jaime": 148600,
+   "commentaires": 439,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T12:13:49+01:00"
   },
   {
    "titre": "Livreur DHL jette PS5 au Mexique",
