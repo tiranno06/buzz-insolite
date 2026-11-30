@@ -1,31 +1,31 @@
 {
  "videos": [
   {
-   "id": "20261130-135134-1",
-   "tag": "v-20261130-135134-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261130-135134-1/buzz-20261130-135134-1.mp4",
-   "titre": "Séisme 5.0 à Los Angeles",
-   "accroche": "SÉISME 5.0 À LOS",
+   "id": "20261130-135134-1-r1",
+   "tag": "v-20261130-135134-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261130-135134-1-r1/buzz-20261130-135134-1-r1.mp4",
+   "titre": "Séisme en direct à Los Angeles",
+   "accroche": "LA TERRE TREMBLE À LOS ANGELES",
    "sujet_id": "0e20f9d396",
    "sujet": "Séisme 5.0 frappe Los Angeles",
    "buzz": {
-    "vues": 52400000,
-    "jaime": 4223100,
-    "commentaires": 51066,
+    "vues": 53900000,
+    "jaime": 4289400,
+    "commentaires": 51612,
     "score": 16481
    },
-   "description": "Un séisme de magnitude 5 secoue LA ce matin, vitres brisées à l'aéroport 🌍",
+   "description": "Un séisme de magnitude 5 a secoué Los Angeles, provoquant des scènes de panique et des perturbations à l'aéroport. 🌍",
    "question": "Et toi, as-tu déjà vécu un séisme ?",
    "hashtags": [
-    "#séisme",
     "#losangeles",
+    "#seisme",
     "#seismelaxtremblementterrecalifornieurgenceactualite",
     "#earthquakelalaxdisruption",
     "#insolite",
     "#actu",
     "#buzz"
    ],
-   "duree": 66.7,
+   "duree": 66.3,
    "sources": [
     {
      "media": "letemps.ch",
@@ -74,70 +74,56 @@
     }
    ],
    "verification": {
-    "par": "gemini:gemini-flash-lite-latest",
-    "corrigees": 5,
-    "retirees": 13,
+    "par": "groq:openai/gpt-oss-20b",
+    "corrigees": 0,
+    "retirees": 2,
     "problemes": [
-     "La réplique de 3,8 n'est pas associée à Hermosa Beach dans les articles.",
-     "Lucy Jones indique que le South Bay n'avait pas connu un tel séisme depuis Northridge en 1994, et non qu'aucun séisme majeur n'a eu lieu depuis 2014.",
-     "Les articles mentionnent des vitres brisées et des dalles de plafond décrochées, mais la phrase affirme qu'aucune inspection n'a révélé de dommage structurel gl",
-     "Les articles mentionnent de se préparer et de vérifier que l'on est bien préparé, mais pas spécifiquement de « vérifier leurs kits d'urgence ».",
-     "Le texte affirme que les vitres explosent, alors que les articles indiquent qu’elles se brisent.",
-     "Aucune source précise l’heure 10h30 pour la première réplique ; l’information n’est pas confirmée.",
-     "Aucun article ne mentionne la fermeture des jetées par précaution.",
-     "Aucun article ne mentionne une raffinerie Chevron ayant craché des flammes après la secousse.",
-     "Cette information sur une raffinerie à El Segundo n'est pas présente dans les articles fournis.",
-     "La fermeture des jetées n'est mentionnée nulle part dans les articles."
+     "fait non confirmé, aucune mention d'une raffinerie ou de flammes industrielles dans les articles",
+     "fait non confirmé par les articles"
     ]
    },
    "verifie": true,
-   "credits": [
-    "Fearing, Lucy Hand / Wikimedia Commons, Public domain",
-    "aussiejeff from Perth, WA, Australia / Wikimedia Commons, CC BY-SA 2.0"
-   ],
+   "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "le feu est montré (phrase 4)"
-   ],
-   "ecrans_illustres": 15,
-   "ecrans_total": 15,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
    "format": "buzz",
    "voix": "qwen-bernard",
-   "lieu": "Los Angeles, Californie, États-Unis",
+   "lieu": "Los Angeles, États-Unis",
    "humeur": "tension",
    "categorie": "societe",
    "texte": [
-    "9h30, la terre gronde, les vitres se cassent.",
-    "Samedi matin, la côte de Los Angeles tremble sous un séisme magnitude cinq.",
-    "C'est le séisme le plus fort que la zone a connu depuis 12 ans.",
-    "L’épicentre, au sud-ouest de Manhattan Beach, se situe à douze kilomètres de profondeur.",
-    "Une raffinerie du groupe Chevron a craché des flammes dans le sud de la Californie.",
-    "Les contrôleurs LAX ordonnent à un vol Delta d’interrompre l’atterrissage.",
-    "À 11 heures 41, le tremblement a une force de 4,5, ressenti sur la plage.",
-    "Plus de quarante répliques ont suivi dans l’après-midi.",
-    "Par précaution, les jetées de Manhattan Beach et de Hermosa Beach ont été fermées.",
-    "Des objets sont tombés des étagères et une cheminée s'est effondrée à Manhattan Beach.",
-    "12h30, les pompiers de Los Angeles ne rapportent pas de blessé ni de gros dégât",
-    "La maire Karen Bass assure que tout fonctionne normalement dans la ville.",
-    "Lucy Jones rappelle l'historique sismique de la région.",
-    "Les inspections à l'aéroport ont révélé des vitres brisées et des dalles décrochées.",
-    "Les autorités invitent les résidents à s'assurer qu'ils sont bien préparés.",
+    "5.0 sur l'échelle de Richter au milieu de la matinée",
+    "Samedi à 9h30, la côte californienne subit une secousse majeure.",
+    "L'épicentre se situe en mer, à 12 km de profondeur sous Manhattan Beach.",
+    "D'après les spécialistes, il s'agit du tremblement de terre le plus puissant ressenti dans la région depuis douze ans.",
+    "À l'aéroport international, des vitres éclatent dans le terminal et des dalles de plafond se détachent.",
+    "Les contrôleurs aériens ordonnent à un avion Delta d'interrompre son atterrissage.",
+    "À 10h30, une réplique de magnitude 3.8 surprend les habitants.",
+    "À 11h41, une nouvelle secousse atteint 4.5.",
+    "Plus de 40 répliques secouent la région au cours des heures suivantes.",
+    "Une cheminée s'effondre sur une maison près de la 43e Rue.",
+    "À 12h30, les pompiers de Los Angeles dressent un premier bilan officiel.",
+    "Aucune victime ni aucun dégât structurel majeur n'est finalement recensé dans la ville.",
+    "La maire Karen Bass confirme que les infrastructures principales fonctionnent normalement.",
+    "Les autorités appellent toutefois la population à rester préparée pour les prochains jours.",
     "Et toi, as-tu déjà vécu un séisme ? Dis-le en commentaire !"
    ],
    "famille": "catastrophe",
    "histoire": {
-    "faits": 4,
+    "faits": 3,
     "montres": 3
    },
    "temoins": {
-    "images": 38,
-    "vu": "en plein jour ; ville ; immeubles moyens autour ; repères visibles : « Nov. 28, 2026 », « Credit: Airline Videos Live Nov. 28, 2026 », « Manhattan Beach, California », « LOS ANGELES NOVEMBER 28 » ; pendant :  ; apres : "
+    "images": 43,
+    "vu": "en plein jour ; ville ; immeubles bas autour ; voiture bleu intact (voie droite) ; bus blanc intact ; débris sur la chaussée ; repères visibles : « Terminal 7 », « Nov. 28, 2026 », « Credit: Airline Videos Live Nov. 28, 2026 », « Manhattan Beach, California » ; pendant :  ; apres : "
    },
    "conflits": [],
    "gabarit": "seisme",
    "essai": false,
-   "cree_le": "2026-11-30T14:43:48+01:00",
+   "cree_le": "2026-11-30T15:20:53+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 0,
@@ -146,127 +132,35 @@
      "restant_minute": "0"
     },
     "groq": {
-     "appels": 16,
-     "refus": 26,
-     "erreurs": 12,
-     "restant_demandes": "997",
+     "appels": 7,
+     "refus": 10,
+     "erreurs": 8,
+     "restant_demandes": "998",
      "limite_demandes": "1000",
-     "restant_mots": "7561"
+     "restant_mots": "7622"
     },
     "gemini": {
-     "appels": 46,
+     "appels": 38,
      "refus": 1,
-     "erreurs": 8
-    },
-    "github": {
-     "appels": 0,
-     "refus": 0,
-     "erreurs": 0
-    },
-    "openrouter": {
-     "appels": 2,
-     "refus": 2,
-     "erreurs": 0
+     "erreurs": 4
     }
    },
-   "fabrication_s": 3133,
+   "fabrication_s": 1299,
    "controles": {
-    "note": 50,
+    "note": 75,
     "lignes": [
      {
       "niveau": "texte",
-      "ecran": 4,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 6,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "texte trop court (environ 56 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 6,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 2,
-      "gravite": "info",
-      "probleme": "titre d'écran trop long",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 56 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 56 s, il faut plus d'1 minute)",
+      "probleme": "texte trop court (environ 59 s, il faut plus d'1 minute)",
       "corrige": true,
       "essais": 2,
       "solution": "phrase réécrite et revérifiée"
      },
      {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 56 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "texte un peu court (environ 55 s)",
-      "corrige": false,
-      "essais": 1
-     },
-     {
       "niveau": "voix",
-      "ecran": 14,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 1,
-      "solution": "phrase simplifiée puis refaite"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 19,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 3,
-      "prises": 6,
-      "solution": "phrase simplifiée puis refaite"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 22,
+      "ecran": 15,
       "gravite": "moyen",
       "probleme": "mots mal prononcés",
       "corrige": true,
@@ -276,64 +170,39 @@
      },
      {
       "niveau": "video",
-      "ecran": null,
+      "ecran": "redacteur_en_chef",
       "gravite": "grave",
-      "probleme": "vidéo de 58 s : pas plus d'1 minute (pas payée par TikTok)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "2 phrase(s) de faits ajoutée(s)"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : le feu est montré (phrase 4)",
+      "probleme": "Rédacteur en chef : Le texte indique que l'épicentre se situe sous Manhattan Beach (qui est en Californie, près de Los A",
       "corrige": false,
       "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 11,
-    "restants": 2,
-    "graves_restants": 2
+    "corriges": 2,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
-   "preuves": [
-    {
-     "ecran": 5,
-     "page": "https://commons.wikimedia.org/?curid=117538641",
-     "licence": "Public domain",
-     "auteur": "Fearing, Lucy Hand",
-     "titre": "",
-     "credit": "Fearing, Lucy Hand / Wikimedia Commons, Public domain",
-     "releve_le": "2026-11-30T14:43:48+01:00"
-    },
-    {
-     "ecran": 9,
-     "page": "https://commons.wikimedia.org/?curid=174145738",
-     "licence": "CC BY-SA 2.0",
-     "auteur": "aussiejeff from Perth, WA, Australia",
-     "titre": "",
-     "credit": "aussiejeff from Perth, WA, Australia / Wikimedia Commons, CC BY-SA 2.0",
-     "releve_le": "2026-11-30T14:43:48+01:00"
-    }
-   ],
-   "couverture_ms": 17658,
+   "preuves": [],
+   "couverture_ms": 800,
    "durees": {
-    "articles": 0,
-    "ecriture": 13,
-    "texte": 360,
-    "images": 378,
-    "voix": 624,
-    "montage": 283,
-    "controle_final": 1819,
-    "regles": 2,
-    "chef": 6,
-    "rangement": 6
+    "texte": 111,
+    "images": 226,
+    "voix": 411,
+    "montage": 345,
+    "controle_final": 402,
+    "regles": 1,
+    "chef": 5,
+    "rangement": 7
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261130-135134-1",
+    "etape": "tout",
+    "remarque": "Plans larges seulement ; pas d'effondrement ni de fuite inventés ; feu de la raffinerie montré ; avion Delta en vol ; MAGNITUDE 5 ; phrases collées séparées"
+   },
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261130-135134-1.json"
+   "refaite_de": "20261130-135134-1",
+   "apercu": "donnees/storyboards/20261130-135134-1-r1.json"
   },
   {
    "id": "20261127-190259-1-r18",

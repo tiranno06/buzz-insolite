@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-30T15:20:53+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Séisme en direct à Los Angeles » refaite (tout) : note 75/100, corrige : « Plans larges seulement ; pas d'effondrement ni de fuite inventés ; feu de la raffinerie montré ; avion Delta en vol ; MAGNITUDE 5 ; phrases collées séparées » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-11-30T14:47:03+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 81 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T12:13:24+01:00",
    "niveau": "erreur",
    "texte": "🧪 Essai de la nuit : en panne : Tests du code (montage compris), Recadrage et agrandissement (OpenCV)"
-  },
-  {
-   "date": "2026-11-25T11:34:53+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
   }
  ]
 }
