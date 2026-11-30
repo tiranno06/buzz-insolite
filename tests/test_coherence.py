@@ -815,3 +815,28 @@ class TestCorrectionsR17(unittest.TestCase):
         with mock.patch("robot.ia.demander_json", return_value=(reponse, "x")):
             trouves = P.preparer_etrangers(["La route à Warraq près de Gizeh."], journal=lambda *a: None)
         self.assertNotIn("Gizeh", trouves)
+
+
+class TestCorrectionsR18(unittest.TestCase):
+    """Gizeh r18 (30/11, 100/100, 30 min) : une phrase-fleuve de 4 phrases collées, sans point ni majuscule."""
+
+    def test_phrase_fleuve_decoupee(self):
+        fleuve = ("le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence le procureur général a ouvert une "
+                  "instruction judiciaire des analyses ADN sont en cours pour identifier les victimes Le bilan grimpe à 31 morts, "
+                  "21 blessés.")
+        normales = ["La police a arrêté le conducteur qui a fui après avoir percuté le camion sur la route du Caire.",
+                    "Plus de deux douzaines de voitures et motos sont consumées par le feu qui a tout ravagé."]
+        s = {"phrases": [{"ecrit": t, "voix": t} for t in ["Accroche.", fleuve] + normales + ["Et toi ?"]]}
+        coherence._phrases_collees(s, lambda *a: None)
+        coherence.decouper(s, lambda *a: None)
+        dits = [p["ecrit"] for p in s["phrases"]]
+        self.assertIn("Le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence.", dits)
+        self.assertIn("Des analyses ADN sont en cours pour identifier les victimes.", dits)
+        self.assertIn("Le bilan grimpe à 31 morts, 21 blessés.", dits)
+        for t in normales:
+            self.assertIn(t, dits)                             # une phrase normale n'est jamais coupée
+        self.assertTrue(all(d[0].isupper() for d in dits))
+
+    def test_decouper_appele_a_la_fin_du_texte(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8") as fh:
+            self.assertIn("coherence.decouper(script, journal)", fh.read())

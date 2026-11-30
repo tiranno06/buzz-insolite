@@ -1253,3 +1253,13 @@ compare au SON (`_son` : qu/k, gu/g, h muet, lettres doublées, finales muettes)
 comme compris (une vraie erreur reste refusée, essai : 0,80 < 0,85) ; 3) « Gizeh → Jizé » : l'IA des noms étrangers renvoyait
 un nom NON demandé (Gizeh, déjà « Guizé » dans le dictionnaire mondial) → `preparer_etrangers` ne garde que les noms demandés.
 Tests : `TestCorrectionsR17`.
+
+## Analyse de Gizeh r18 (30/11, 30 min, 100/100) et correction
+Bons : 1 seul rendu complet (4 min sur 12 machines), voix jugée au son (plus aucune phrase refaite pour rien), feu éteint à la
+phrase d'avant le bulldozer (V6), bulldozer jaune visible sur l'épave, route rouverte propre, 31 MORTS / 21 BLESSÉS /
+40 AMBULANCES, fiche des faits 13/13, texte vérifié par Gemini et Groq. Défaut vu malgré 100/100 : une PHRASE-FLEUVE de 4
+phrases collées sans point ni majuscule (« le ministère de la Santé a levé… l'état d'urgence le procureur général a ouvert…
+des analyses ADN sont en cours… Le bilan grimpe à 31 morts », 14 s sous une seule scène) → `coherence.decouper`, à la FIN de
+l'étape texte (après la vérification des sources, qui l'avait produite) : phrases séparées aux points, phrase de plus de 12 mots
+coupée avant un article / pronom qui suit un nom (pas un mot de liaison ni un participe) et dont le verbe suit de près
+(« urgence | le procureur général a… »), plus de 32 mots = coupée de toute façon, majuscule au début. Tests : `TestCorrectionsR18`.

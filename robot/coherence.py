@@ -227,6 +227,59 @@ def _phrases_collees(script, journal):
     return n
 
 
+LIENS = {"de", "du", "des", "à", "au", "aux", "par", "pour", "avec", "sur", "dans", "en", "et", "ou", "que", "qui", "a", "est",
+         "sont", "ont", "été", "être", "avoir", "le", "la", "les", "l'", "un", "une", "ne", "se", "s'", "sous", "vers", "chez", "dont"}
+DEBUTS = {"le", "la", "les", "des", "un", "une", "ce", "cette", "ces", "il", "elle", "ils", "elles", "selon"}
+MOTS_MAX = 32
+
+
+def _point_de_coupe(mots):
+    """Où couper une phrase-fleuve : avant un article / pronom qui suit un mot qui n'est PAS un mot de liaison
+    (« …l'état d'urgence | le procureur général a ouvert… »), le plus près du milieu ; sinon None."""
+    aux = {"a", "ont", "est", "sont", "était", "étaient", "avait", "avaient", "va", "vont", "sera", "seront"}
+    cands = [k for k in range(3, len(mots) - 2)
+             if mots[k].lower() in DEBUTS and mots[k - 1].lower().strip(",") not in LIENS and not mots[k - 1].endswith(",")
+             and not re.search(r"(?:é|ée|és|ées|er|ir|it|is|ait|ent)$", mots[k - 1].lower())     # « a arrêté | le conducteur »
+             and any(m.lower() in aux for m in mots[k + 1:k + 5])]    # une nouvelle phrase a son verbe juste après
+    return min(cands, key=lambda k: abs(k - len(mots) / 2)) if cands else None
+
+
+def decouper(script, journal=print):
+    """(Gizeh r18 du 30/11, pourtant 100/100 : « le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence le
+    procureur général a ouvert une instruction judiciaire des analyses ADN sont en cours… Le bilan grimpe à 31 morts » : QUATRE
+    phrases collées par la vérification, sans point ni majuscule, 14 s d'affilée sous une seule scène) : à la FIN de l'étape
+    texte, chaque phrase qui en contient plusieurs est séparée (points), une phrase-fleuve de plus de 32 mots est coupée
+    là où une nouvelle phrase commence, et chaque phrase commence par une majuscule. Jamais la dernière (la question)."""
+    from . import controle
+    ph = script.get("phrases") or []
+    n, i = 0, 0
+    while i < len(ph) - 1:
+        p = ph[i]
+        e = (p.get("ecrit") or "").strip()
+        if e and e[0].islower():
+            p["ecrit"] = e = e[0].upper() + e[1:]
+            p["voix"] = (p.get("voix") or e)[:1].upper() + (p.get("voix") or e)[1:]
+        morceaux = [m for m in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«])", e) if m.strip()]
+        if len(morceaux) == 1:
+            mots = e.split()
+            k = _point_de_coupe(mots) if len(mots) > 12 else None
+            if len(mots) <= MOTS_MAX and k is None:
+                i += 1; continue
+            if k is None:
+                nouveaux = controle.couper_en_deux(p)
+            else:
+                a, b2 = " ".join(mots[:k]).rstrip(",") + ".", " ".join(mots[k:])
+                nouveaux = [dict(p, ecrit=a, voix=a), dict(p, ecrit=b2[:1].upper() + b2[1:], voix=b2[:1].upper() + b2[1:], ecran="")]
+        else:
+            nouveaux = [dict(p, ecrit=m, voix=m, ecran=(p.get("ecran") if k == 0 else "")) for k, m in enumerate(morceaux)]
+        for q in nouveaux[1:]:
+            q.pop("uid", None)
+        ph[i:i + 1] = nouveaux
+        journal(f"  📏 cohérence : phrase-fleuve séparée en {len(nouveaux)} (« {e[:60]} »)")
+        n += 1                                           # (les morceaux sont revus : un morceau encore trop long est recoupé)
+    return n
+
+
 def _bilan_sans_contradiction(script, journal):
     """r11 : « quarante ambulances transportant QUINZE blessés » puis « 21 blessés selon les dernières révisions » : deux
     bilans différents dans la même vidéo. On garde le DERNIER chiffre donné (le plus récent) ; le chiffre périmé est retiré
