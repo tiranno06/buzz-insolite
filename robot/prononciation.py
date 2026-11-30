@@ -279,7 +279,9 @@ def preparer_etrangers(textes, journal=print):
                                   temperature=0.1, max_tokens=1500, journal=lambda *a: None)
         for x in d.get("mots") or []:
             mot, dire = str(x.get("mot") or "").strip(), str(x.get("dire") or "").strip()
-            if mot and dire and dire.lower() != mot.lower() and re.fullmatch(r"[\wÀ-ÿ' -]+", dire) and len(dire) < 3 * len(mot) + 10:
+            # (r17 du 30/11 : l'IA a renvoyé « Gizeh → Jizé » alors que Gizeh, déjà dans le dictionnaire mondial (« Guizé »),
+            # ne lui était PAS demandé) : seuls les noms demandés sont gardés
+            if mot in noms and dire and dire.lower() != mot.lower() and re.fullmatch(r"[\wÀ-ÿ' -]+", dire) and len(dire) < 3 * len(mot) + 10:
                 trouves[mot] = dire
     except Exception as e:
         journal(f"  prononciation des noms étrangers : IA indisponible ({str(e)[:60]}), eSpeak seul")

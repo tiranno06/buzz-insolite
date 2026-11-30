@@ -121,7 +121,7 @@ def _fin(a):
 
 
 EXTINCTION = (r"ma[îi]tris|[ée]teint|extinction|carcasses?|calcin[ée]+s? (?:sont|ont été|des)|d[ée]blay|bulldozer|d[ée]panneu"
-              r"|rouvert|r[ée]ouvert|circulation (?:a repris|reprend|r[ée]tablie)|trafic (?:a repris|reprend|r[ée]tabli)")
+              r"|rouvert|r[ée]ouvert|circulation (?:\w+ ){0,3}(?:repris|reprend|r[ée]tablie)|trafic (?:\w+ ){0,3}(?:repris|reprend|r[ée]tabli)")
 
 
 def appliquer(sc, journal=print, texte="", phrases=None):

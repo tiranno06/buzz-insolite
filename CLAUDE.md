@@ -1240,3 +1240,16 @@ retirée et des FAITS des articles ajoutés à sa place (`controle_texte_ajout`,
 ministère de la Santé élève… » (deux phrases collées sans point) → `coherence._phrases_collees` (article / pronom en majuscule
 après un mot en minuscules, sauf après une préposition : « à La Réunion »). Durée : 3 rendus complets (voix redite au contrôle
 final, puis redite retirée par les règles) ; un rendu complet = ~7 min. Tests : `TestCorrectionsR16`.
+
+## Analyse de Gizeh r17 (30/11, 67 min, « à vérifier » 90/100) et corrections
+Bons : « 31 morts » plus jamais « perdu », texte vérifié par Gemini et Groq, 31 MORTS / 21 BLESSÉS / 40 AMBULANCES, fiche des
+faits 13/13 ; une voix ratée n'est plus redessinée au-delà de 6 prises. Défauts → règles pour TOUTES les vidéos : 1) **bulldozer
+invisible, feu jamais éteint** : « Un bulldozer retire l'épave CALCINÉE d'une voiture » mettait le feu à la voiture À CETTE
+phrase (`coherence.corriger`, « calciné » = feu) → une phrase de l'APRÈS (épave, carcasse, retire, dégage, rouvert, rétabli,
+maîtrisé…) fait brûler l'objet à la 1re phrase du feu ; et « la circulation est progressivement rétablie » n'était pas lue par
+V6 → `physique.EXTINCTION` accepte jusqu'à 3 mots entre « circulation / trafic » et « reprend / rétablie » ; 2) **même phrase
+refaite 6 fois pour rien** (« …Caire à Warraq près de Gizeh brûle » : Whisper écrit « Warak », « Guizé ») → `voix.ressemblance`
+compare au SON (`_son` : qu/k, gu/g, h muet, lettres doublées, finales muettes) ; un mot entendu qui sonne comme l'écrit compte
+comme compris (une vraie erreur reste refusée, essai : 0,80 < 0,85) ; 3) « Gizeh → Jizé » : l'IA des noms étrangers renvoyait
+un nom NON demandé (Gizeh, déjà « Guizé » dans le dictionnaire mondial) → `preparer_etrangers` ne garde que les noms demandés.
+Tests : `TestCorrectionsR17`.

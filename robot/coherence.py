@@ -394,9 +394,18 @@ def corriger(script, journal=print):
             a["objet"] = bon["id"]
             types[bon["id"]] = attendu
     # 2. CE QUE LE TEXTE DIT BRÛLER BRÛLE (r10 : « les flammes atteignent des bus » et le bus restait intact)
+    # (Gizeh r17 du 30/11 : « Un bulldozer retire l'épave CALCINÉE d'une voiture » mettait le feu à la voiture À CETTE
+    # phrase : les flammes cachaient le bulldozer et le feu n'était jamais éteint) : une phrase de l'APRÈS parle d'un feu
+    # PASSÉ → l'objet brûle à la 1re phrase du feu, jamais pendant l'après
+    apres = r"[ée]paves?|carcasses?|retir|d[ée]gag|d[ée]blai|bulldozer|rouv|r[ée]tabli|ma[îi]tris|[ée]teint"
+    premier_feu = next((k for k, t in enumerate(textes[1:n - 1], start=1) if re.search(FEU, t) and not re.search(apres, t)), None)
     for i, t in enumerate(textes[1:n - 1], start=1):
         if not re.search(FEU, t):
             continue
+        if re.search(apres, t):
+            if premier_feu is None or premier_feu > i:
+                continue
+            i = premier_feu
         sc = _scene_de(anim, i)
         if not sc:
             continue

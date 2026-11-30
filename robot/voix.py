@@ -193,10 +193,33 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
         raise RuntimeError(f"{moteur} : {len(erreurs)} calcul(s) en échec ({erreurs})")
 
 
+def _son(mot):
+    """Écriture « au son » d'un mot, pour comparer ce qui est DIT et non l'orthographe (r17 du 30/11 : « Warraq » entendu
+    « Warak », « Gizeh » entendu « Guizé » : la phrase était jugée mal prononcée 6 fois de suite, la 3D redessinée pour rien)."""
+    import unicodedata
+    m = "".join(c for c in unicodedata.normalize("NFD", mot.lower()) if unicodedata.category(c) != "Mn")
+    for a, b in (("qu", "k"), ("q", "k"), ("ck", "k"), ("ch", "ch"), ("ph", "f"), ("gu", "g"), ("c", "k"), ("w", "ou"),
+                 ("y", "i"), ("eau", "o"), ("au", "o"), ("ai", "e"), ("ei", "e"), ("ou", "u"), ("h", "")):
+        m = m.replace(a, b)
+    m = re.sub(r"(.)\1+", r"\1", m)                         # lettres doublées
+    return re.sub(r"(?<=.)[estdx]$", "", m) or m              # finales muettes
+
+
 def ressemblance(texte, entendus):
-    """Part des mots du texte retrouvés dans ce que Whisper a entendu (1 = tout est compris)."""
+    """Part des mots du texte retrouvés dans ce que Whisper a entendu (1 = tout est compris). Un mot entendu qui SONNE
+    comme le mot écrit (nom étranger écrit autrement par Whisper) compte comme compris."""
     A = [norm(m) for m in texte.split() if norm(m)]; E = [norm(m) for m, _, _ in entendus if norm(m)]
-    return difflib.SequenceMatcher(None, A, E, autojunk=False).ratio() if A else 1.0
+    if not A:
+        return 1.0
+    sons = {a: _son(a) for a in A}
+    proches = []
+    for e in E:
+        if e in sons:
+            proches.append(e); continue
+        se = _son(e)
+        meilleur = max(A, key=lambda a: difflib.SequenceMatcher(None, sons[a], se).ratio())
+        proches.append(meilleur if len(meilleur) >= 4 and difflib.SequenceMatcher(None, sons[meilleur], se).ratio() >= 0.75 else e)
+    return difflib.SequenceMatcher(None, A, proches, autojunk=False).ratio()
 
 
 def _cle_voix(texte, nom_voix, vitesse):

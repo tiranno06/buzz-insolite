@@ -777,3 +777,41 @@ class TestCorrectionsR16(unittest.TestCase):
         dits = [p["ecrit"] for p in s["phrases"]]
         self.assertEqual(sum("douzaines" in d for d in dits), 1)
         self.assertIn("Quarante ambulances arrivent sur les lieux du drame.", dits)
+
+
+class TestCorrectionsR17(unittest.TestCase):
+    """Gizeh r17 (30/11, 90/100, 67 min) : défauts devenus règles pour toutes les vidéos."""
+
+    def test_nom_etranger_entendu_autrement_compte_comme_compris(self):
+        from robot import voix as V
+        t = "Mercredi 25 novembre 2026, la route du Caire à Warraq près de Gizeh brûle."
+        bon = [(w, 0, 0) for w in "Mercredi 25 novembre 2026 la route du Caire à Warak près de Guizé brûle".split()]
+        faux = [(w, 0, 0) for w in "Mercredi 25 novembre 2026 la route du Caire à la rue près de la plage brûle".split()]
+        self.assertGreaterEqual(V.ressemblance(t, bon), V.SEUIL_COMPRIS)
+        self.assertLess(V.ressemblance(t, faux), V.SEUIL_COMPRIS)
+
+    def test_epave_calcinee_ne_rallume_pas_le_feu(self):
+        textes = ["Flammes.", "Une voiture percute la citerne.", "Le feu embrase la citerne et une voiture.",
+                  "31 morts.", "Un bulldozer retire l'épave calcinée d'une voiture.", "Et toi ?"]
+        script = {"phrases": [{"ecrit": t, "voix": t} for t in textes],
+                  "animation": {"scenes": [
+                      {"type": "3d", "phrases": [1, 2, 3, 4],
+                       "objets": [{"id": "citerne", "type": "citerne"}, {"id": "v2", "type": "voiture"},
+                                  {"id": "bull", "type": "bulldozer"}],
+                       "actions": [{"objet": "citerne", "faire": "bruler", "phrase": 2}]},
+                      {"type": "question", "phrases": [5]}]}}
+        coherence.corriger(script, lambda *a: None)
+        feux = [a for a in script["animation"]["scenes"][0]["actions"] if a["objet"] == "v2" and a["faire"] == "bruler"]
+        self.assertTrue(feux)
+        self.assertTrue(all(a["phrase"] == 2 for a in feux))
+
+    def test_circulation_progressivement_retablie_eteint_le_feu(self):
+        from robot import physique
+        self.assertTrue(re.search(physique.EXTINCTION, "la circulation est progressivement rétablie."))
+
+    def test_ia_ne_change_pas_un_nom_non_demande(self):
+        from robot import prononciation as P
+        reponse = {"mots": [{"mot": "Gizeh", "dire": "Jizé"}, {"mot": "Warraq", "dire": "Warak"}]}
+        with mock.patch("robot.ia.demander_json", return_value=(reponse, "x")):
+            trouves = P.preparer_etrangers(["La route à Warraq près de Gizeh."], journal=lambda *a: None)
+        self.assertNotIn("Gizeh", trouves)
