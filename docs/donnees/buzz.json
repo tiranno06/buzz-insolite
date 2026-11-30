@@ -1,149 +1,149 @@
 {
- "maj": "2026-11-30T19:09:55+01:00",
+ "maj": "2026-11-30T21:10:47+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:29+01:00"
+   "le": "2026-11-30T21:08:29+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:35+01:00"
+   "le": "2026-11-30T21:08:33+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:38+01:00"
+   "le": "2026-11-30T21:08:37+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:42+01:00"
+   "le": "2026-11-30T21:08:40+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:46+01:00"
+   "le": "2026-11-30T21:08:44+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T19:07:49+01:00"
+   "le": "2026-11-30T21:08:47+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:52+01:00"
+   "le": "2026-11-30T21:08:51+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:07:56+01:00"
+   "le": "2026-11-30T21:08:55+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:01+01:00"
+   "le": "2026-11-30T21:08:59+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:05+01:00"
+   "le": "2026-11-30T21:09:02+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:10+01:00"
+   "le": "2026-11-30T21:09:07+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:14+01:00"
+   "le": "2026-11-30T21:09:11+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:17+01:00"
+   "le": "2026-11-30T21:09:14+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T19:08:21+01:00"
+   "le": "2026-11-30T21:09:18+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:25+01:00"
+   "le": "2026-11-30T21:09:21+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:29+01:00"
+   "le": "2026-11-30T21:09:25+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:33+01:00"
+   "le": "2026-11-30T21:09:29+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:37+01:00"
+   "le": "2026-11-30T21:09:33+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:42+01:00"
+   "le": "2026-11-30T21:09:37+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:47+01:00"
+   "le": "2026-11-30T21:09:41+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:51+01:00"
+   "le": "2026-11-30T21:09:44+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:55+01:00"
+   "le": "2026-11-30T21:09:48+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:08:59+01:00"
+   "le": "2026-11-30T21:09:51+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:09:03+01:00"
+   "le": "2026-11-30T21:09:55+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:09:08+01:00"
+   "le": "2026-11-30T21:09:58+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:09:11+01:00"
+   "le": "2026-11-30T21:10:02+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:09:15+01:00"
+   "le": "2026-11-30T21:10:05+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T19:09:19+01:00"
+   "le": "2026-11-30T21:10:09+01:00"
   }
  },
  "lues": 809,
- "retenues": 0,
+ "retenues": 1,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -871,6 +871,69 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
+   "titre": "Élections législatives anticipées en Espagne : victoire du PP",
+   "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
+   "mots_cles": [
+    "élections Espagne 2026",
+    "Parti populaire",
+    "Pedro Sánchez"
+   ],
+   "mots_cles_en": [
+    "Spain elections 2026",
+    "People's Party",
+    "Pedro Sánchez"
+   ],
+   "hashtags": [
+    "espagne",
+    "elections",
+    "politique"
+   ],
+   "insolite": 2,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 1600000,
+     "jaime": 219100,
+     "commentaires": 5355,
+     "partages": 16200,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    },
+    {
+     "id": "7713711371636067623",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7713711371636067623",
+     "vues": 1100000,
+     "jaime": 73200,
+     "commentaires": 2539,
+     "partages": 5674,
+     "date": 1795988380,
+     "texte": "Législatives anticipées en Espagne: la droite obtient la majorité absolue avec l'extrême droite, après dépouillement de près de 75% des bulletins",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713711371636067623?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "3c06856820",
+   "score": 998,
+   "derniere_vue": 1796069434.096989,
+   "vues": 2700000,
+   "jaime": 292300,
+   "commentaires": 7894,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T21:10:47+01:00"
+  },
+  {
    "titre": "Christ the Redeemer: aerial view above clouds",
    "resume": "A helicopter filmed Christ the Redeemer floating above a sea of clouds in Rio de Janeiro. The iconic statue remains a symbol of Christianity.",
    "mots_cles": [
@@ -1275,6 +1338,60 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T02:13:07+01:00"
+  },
+  {
+   "titre": "Enfant évite de justesse un train à Riga",
+   "resume": "Des images de vidéosurveillance montrent un écolier qui a sauté hors des rails juste avant le passage d'un train à la gare de Riga, en Lettonie, le 26 novembre. Aucun blessé n'est signalé.",
+   "mots_cles": [
+    "enfant train Riga",
+    "incident ferroviaire Lettonie",
+    "sécurité rail"
+   ],
+   "mots_cles_en": [
+    "child train Riga",
+    "Latvia railway incident",
+    "rail safety"
+   ],
+   "hashtags": [
+    "latvia",
+    "train",
+    "incident"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 1800000,
+     "jaime": 143700,
+     "commentaires": 2048,
+     "partages": 7261,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "8fb5d012e8",
+   "score": 435,
+   "derniere_vue": 1796069434.096989,
+   "vues": 1800000,
+   "jaime": 143700,
+   "commentaires": 2048,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": {
+    "recherche": "weather warnings scotland",
+    "pays": "GB",
+    "trafic": "5000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -1703,6 +1820,62 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
+   "titre": "Robot chien déployé par le Salvador à Haïti",
+   "resume": "Le président Nayib Bukele a publié une vidéo montrant un robot chien utilisé lors d'un raid au Haïti, après l'enlèvement présumé de techniciens salvadoriens. Le dispositif suscite des débats sur l'usage militaire de la robotique.",
+   "mots_cles": [
+    "robot chien Haïti",
+    "El Salvador raid",
+    "Nayib Bukele"
+   ],
+   "mots_cles_en": [
+    "robot dog Haiti",
+    "El Salvador raid",
+    "Nayib Bukele"
+   ],
+   "hashtags": [
+    "robotique",
+    "militaire",
+    "haiti"
+   ],
+   "insolite": 8,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713809453472042253",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7713809453472042253",
+     "vues": 1600000,
+     "jaime": 108400,
+     "commentaires": 1123,
+     "partages": 12000,
+     "date": 1796011232,
+     "texte": "A robot dog was seen taking part in a raid by El Salvador’s forces, deployed to Haiti after gangs allegedly kidnapped four Salvadorian technicians last month. President Nayib Bukele posted the footage, threatening consequences if the technicians’ return is not met. #news",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713809453472042253?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "eec554e9db",
+   "score": 304,
+   "derniere_vue": 1796069434.096989,
+   "vues": 1600000,
+   "jaime": 108400,
+   "commentaires": 1123,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 9,
+   "tendance": {
+    "recherche": "haïti",
+    "pays": "FR",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
    "titre": "Système IA déclenche canon à eau au ski",
    "resume": "Un système de suppression d'incendie automatisé a activé un canon à eau au plafond d'un stand de restauration du Wanlong Ski Resort en Chine, inondant le comptoir. La scène a provoqué la panique parmi les clients.",
    "mots_cles": [
@@ -1911,6 +2084,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Fan blessé à un concert de Harry Styles en Australie",
+   "resume": "Un fan a chuté d'une balustrade lors d'un concert de Harry Styles en Australie et a été hospitalisé dans un état stable. L'incident a été largement partagé sur les réseaux.",
+   "mots_cles": [
+    "Harry Styles concert Australie",
+    "fan blessé",
+    "chute balustrade"
+   ],
+   "mots_cles_en": [
+    "Harry Styles Australia concert",
+    "fan injury",
+    "balcony fall"
+   ],
+   "hashtags": [
+    "harrystyles",
+    "concert",
+    "australia"
+   ],
+   "insolite": 3,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713927532965399822",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713927532965399822",
+     "vues": 1400000,
+     "jaime": 123400,
+     "commentaires": 1157,
+     "partages": 10000,
+     "date": 1796038723,
+     "texte": "A fan is in stable condition in hospital after falling over a railing at a Harry Styles show in Australia.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713927532965399822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e3e9f52983",
+   "score": 255,
+   "derniere_vue": 1796069434.096989,
+   "vues": 1400000,
+   "jaime": 123400,
+   "commentaires": 1157,
+   "hashtags_viraux": [],
+   "medias": 21,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T21:10:47+01:00"
   },
   {
    "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
@@ -2706,146 +2929,6 @@
    "video_id": "20261127-190259-1"
   },
   {
-   "titre": "Élections législatives Espagne : PP en tête",
-   "resume": "Le Parti Populaire d’Alberto Núñez Feijóo a remporté les législatives anticipées en Espagne, devançant le PSOE. Le PP obtient 132 sièges, cinq de moins qu’en 2023.",
-   "mots_cles": [
-    "é",
-    "l",
-    "e",
-    "c",
-    "t",
-    "i"
-   ],
-   "mots_cles_en": [
-    "S",
-    "p",
-    "a",
-    "i",
-    "n",
-    " "
-   ],
-   "hashtags": [
-    "espagne",
-    "elections",
-    "partipopulaire"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 1400000,
-     "jaime": 189800,
-     "commentaires": 4613,
-     "partages": 14100,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    },
-    {
-     "id": "7713711371636067623",
-     "compte": "bfmtv",
-     "url": "https://www.tiktok.com/@bfmtv/video/7713711371636067623",
-     "vues": 1100000,
-     "jaime": 73000,
-     "commentaires": 2518,
-     "partages": 5661,
-     "date": 1795988380,
-     "texte": "Législatives anticipées en Espagne: la droite obtient la majorité absolue avec l'extrême droite, après dépouillement de près de 75% des bulletins",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713711371636067623?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4ba163d471",
-   "score": 132,
-   "derniere_vue": 1796062184.9604197,
-   "vues": 2500000,
-   "jaime": 262800,
-   "commentaires": 7131,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T19:09:55+01:00"
-  },
-  {
-   "titre": "Espagne : le PP remporte les législatives anticipées",
-   "resume": "Le Parti Populaire a obtenu la majorité absolue aux législatives anticipées, devançant le PSOE. Le résultat confirme une droite renforcée avec le soutien de Vox.",
-   "mots_cles": [
-    "E",
-    "s",
-    "p",
-    "a",
-    "g",
-    "n"
-   ],
-   "mots_cles_en": [
-    "S",
-    "p",
-    "a",
-    "i",
-    "n",
-    ","
-   ],
-   "hashtags": [
-    "spainelections",
-    "ppmajority",
-    "vox"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 1100000,
-     "jaime": 150900,
-     "commentaires": 3679,
-     "partages": 11500,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    },
-    {
-     "id": "7713711371636067623",
-     "compte": "bfmtv",
-     "url": "https://www.tiktok.com/@bfmtv/video/7713711371636067623",
-     "vues": 1100000,
-     "jaime": 72600,
-     "commentaires": 2492,
-     "partages": 5644,
-     "date": 1795988380,
-     "texte": "Législatives anticipées en Espagne: la droite obtient la majorité absolue avec l'extrême droite, après dépouillement de près de 75% des bulletins",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713711371636067623?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f98e264b1c",
-   "score": 130,
-   "derniere_vue": 1796054900.1901388,
-   "vues": 2200000,
-   "jaime": 223500,
-   "commentaires": 6171,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T17:08:31+01:00"
-  },
-  {
    "titre": "Femme condamnée pour pleurer sur banc",
    "resume": "Une femme a été sanctionnée pour avoir pleuré sur un banc de parc.",
    "mots_cles": [
@@ -3604,6 +3687,56 @@
    "vu_le": "2026-11-27T14:03:04+01:00"
   },
   {
+   "titre": "Cricket sur moto viral au Pakistan",
+   "resume": "Mehran Khan, 27 ans, a capturé une balle de cricket tout en étant passager d'une moto en mouvement, vidéo qui est devenue virale. Il a reçu une prime de 10 000 roupies pakistanaises.",
+   "mots_cles": [
+    "cricket moto Pakistan",
+    "vidéo virale cricket",
+    "Mehran Khan"
+   ],
+   "mots_cles_en": [
+    "cricket motorcycle Pakistan",
+    "viral cricket video",
+    "Mehran Khan"
+   ],
+   "hashtags": [
+    "cricket",
+    "pakistan",
+    "viral"
+   ],
+   "insolite": 6,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713550824063929613",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
+     "vues": 1200000,
+     "jaime": 87900,
+     "commentaires": 686,
+     "partages": 3445,
+     "date": 1795951069,
+     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1b187e415b",
+   "score": 89,
+   "derniere_vue": 1796069434.096989,
+   "vues": 1200000,
+   "jaime": 87900,
+   "commentaires": 686,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T21:10:47+01:00"
+  },
+  {
    "titre": "Décès du catcheur Jermaine Haley à 38 ans",
    "resume": "Le catcheur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans des suites de complications médicales. Sa mort survient après une blessure subie lors d’un événement WWE en Arabie Saoudite.",
    "mots_cles": [
@@ -3925,118 +4058,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
-   "titre": "Enfant évite de justesse un train à Riga",
-   "resume": "Une vidéo de la CCTV montre un écolier qui a sauté hors des rails à la gare de Riga, Lettonie, évitant de justesse d’être percuté par un train. L’incident s’est produit le 26 novembre.",
-   "mots_cles": [
-    "e",
-    "n",
-    "f",
-    "a",
-    "n",
-    "t"
-   ],
-   "mots_cles_en": [
-    "c",
-    "h",
-    "i",
-    "l",
-    "d",
-    ","
-   ],
-   "hashtags": [
-    "enfant",
-    "train",
-    "riga"
-   ],
-   "insolite": 5,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713892063372119326",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 1400000,
-     "jaime": 110400,
-     "commentaires": 1701,
-     "partages": 5558,
-     "date": 1796030470,
-     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "8fb5d012e8",
-   "score": 65,
-   "derniere_vue": 1796062184.9604197,
-   "vues": 1400000,
-   "jaime": 110400,
-   "commentaires": 1701,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T19:09:55+01:00"
-  },
-  {
-   "titre": "Fan blessé à un concert de Harry Styles",
-   "resume": "Un fan a chuté d’une rampe lors du concert de Harry Styles en Australie et a été hospitalisé en état stable. L’incident a eu lieu pendant le spectacle.",
-   "mots_cles": [
-    "f",
-    "a",
-    "n",
-    ",",
-    " ",
-    "b"
-   ],
-   "mots_cles_en": [
-    "f",
-    "a",
-    "n",
-    ",",
-    " ",
-    "i"
-   ],
-   "hashtags": [
-    "harrystyles",
-    "concert",
-    "blessure"
-   ],
-   "insolite": 3,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713927532965399822",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713927532965399822",
-     "vues": 1200000,
-     "jaime": 97500,
-     "commentaires": 940,
-     "partages": 8134,
-     "date": 1796038723,
-     "texte": "A fan is in stable condition in hospital after falling over a railing at a Harry Styles show in Australia.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713927532965399822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4aa13d94b5",
-   "score": 64,
-   "derniere_vue": 1796062184.9604197,
-   "vues": 1200000,
-   "jaime": 97500,
-   "commentaires": 940,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
    "titre": "Ms Rachel profane, critique silence sur Gaza",
@@ -4428,64 +4449,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
-  },
-  {
-   "titre": "Robot chien déployé par le Salvador à Haïti",
-   "resume": "Le président du Salvador, Nayib Bukele, a publié une vidéo montrant un robot chien utilisé lors d’un raid à Port‑au‑Prince, Haïti, après l’enlèvement de techniciens salvadoriens. Le dispositif suscite des débats sur l’usage militaire de la robotique.",
-   "mots_cles": [
-    "r",
-    "o",
-    "b",
-    "o",
-    "t",
-    " "
-   ],
-   "mots_cles_en": [
-    "r",
-    "o",
-    "b",
-    "o",
-    "t",
-    " "
-   ],
-   "hashtags": [
-    "robotchien",
-    "salvador",
-    "haiti"
-   ],
-   "insolite": 8,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713809453472042253",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7713809453472042253",
-     "vues": 1300000,
-     "jaime": 88500,
-     "commentaires": 945,
-     "partages": 9124,
-     "date": 1796011232,
-     "texte": "A robot dog was seen taking part in a raid by El Salvador’s forces, deployed to Haiti after gangs allegedly kidnapped four Salvadorian technicians last month. President Nayib Bukele posted the footage, threatening consequences if the technicians’ return is not met. #news",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713809453472042253?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "eec554e9db",
-   "score": 45,
-   "derniere_vue": 1796062184.9604197,
-   "vues": 1300000,
-   "jaime": 88500,
-   "commentaires": 945,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
@@ -4934,62 +4897,6 @@
    "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
-   "titre": "TAS sacrifie le titre AFCON au Sénégal",
-   "resume": "Le Tribunal Arbitral du Sport a confirmé le Sénégal champion de la Coupe d’Afrique des Nations 2025 après la décision de la CAF. Le titre avait été initialement retiré puis réattribué.",
-   "mots_cles": [
-    "T",
-    "A",
-    "S",
-    ",",
-    " ",
-    "A"
-   ],
-   "mots_cles_en": [
-    "C",
-    "A",
-    "S",
-    ",",
-    " ",
-    "A"
-   ],
-   "hashtags": [
-    "tas",
-    "afcon",
-    "senegal"
-   ],
-   "insolite": 4,
-   "categorie": "sport",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711746571976707361",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7711746571976707361",
-     "vues": 2000000,
-     "jaime": 273600,
-     "commentaires": 2211,
-     "partages": 31600,
-     "date": 1795530924,
-     "texte": "Le Tribunal Arbitral du Sport, la plus haute juridiction du sport mondial, a désigné ce mardi le Sénégal comme vainqueur de la Coupe d’Afrique des Nations 2025. Le Sénégal avait remporté le titre à l’issue de la finale dans un premier temps, avant de se le voir retirer par la Confédération Africaine de Football (CAF) sur tapis vert en mars. Il était reproché aux joueurs de l’équipe sénégalaise d’a",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711746571976707361?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "05829624e4",
-   "score": 31,
-   "derniere_vue": 1795717485.4852874,
-   "vues": 2000000,
-   "jaime": 273600,
-   "commentaires": 2211,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T19:24:57+01:00"
-  },
-  {
    "titre": "Mort soudaine d'un adolescent de 15 ans",
    "resume": "Jack Thomas, 15 ans, est mort subitement en 2012, mais les causes restent inconnues. Ses parents réclament des défibrillateurs publics et des contrôles cardiaques pour les adolescents.",
    "mots_cles": [
@@ -5108,62 +5015,6 @@
    "vu_le": "2026-11-30T06:42:24+01:00"
   },
   {
-   "titre": "Effondrement du quai Pacifica à Californie",
-   "resume": "Une partie du célèbre Pacifica Pier s’est effondrée sous l’action de marées de roi et de vagues puissantes. Le quai de 335 mètres est fermé indéfiniment pour des réparations.",
-   "mots_cles": [
-    "P",
-    "a",
-    "c",
-    "i",
-    "f",
-    "i"
-   ],
-   "mots_cles_en": [
-    "P",
-    "a",
-    "c",
-    "i",
-    "f",
-    "i"
-   ],
-   "hashtags": [
-    "pacificapiercollapse",
-    "california",
-    "pier"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712263407784758558",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7712263407784758558",
-     "vues": 1100000,
-     "jaime": 52800,
-     "commentaires": 1245,
-     "partages": 5280,
-     "date": 1795651263,
-     "texte": "WATCH: Dramatic video shows a massive section of Northern California’s iconic Pacifica Pier crashing into the ocean as powerful king tides and towering waves pound the Bay Area coastline. The 1,100-foot pier is now closed indefinitely after Wednesday’s collapse, while surging water floods nearby streets, forces road closures and creates dangerous conditions across the city.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712263407784758558?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "88dcd4b1e3",
-   "score": 28,
-   "derniere_vue": 1795717485.4852874,
-   "vues": 1100000,
-   "jaime": 52800,
-   "commentaires": 1245,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T19:24:57+01:00"
-  },
-  {
    "titre": "Neuralink autorisé pour essai clinique aux USA",
    "resume": "Les régulateurs américains ont donné le feu vert à Neuralink pour lancer un essai clinique majeur sur son implant cérébral. L’étude cible des patients paralysés par la SLA.",
    "mots_cles": [
@@ -5218,62 +5069,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T12:01:52+01:00"
-  },
-  {
-   "titre": "Cricket à moto : exploit viral au Pakistan",
-   "resume": "Mehran Khan a attrapé une balle de cricket en roulant à moto, vidéo devenue virale. Il a reçu une prime de 10 000 roupies pakistanaises pour cet exploit.",
-   "mots_cles": [
-    "P",
-    "a",
-    "k",
-    "i",
-    "s",
-    "t"
-   ],
-   "mots_cles_en": [
-    "P",
-    "a",
-    "k",
-    "i",
-    "s",
-    "t"
-   ],
-   "hashtags": [
-    "cricketmotorcycle",
-    "viralstunt",
-    "pakistan"
-   ],
-   "insolite": 6,
-   "categorie": "sport",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713550824063929613",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
-     "vues": 1200000,
-     "jaime": 85200,
-     "commentaires": 665,
-     "partages": 3311,
-     "date": 1795951069,
-     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "535c4f7a5e",
-   "score": 24,
-   "derniere_vue": 1796054900.1901388,
-   "vues": 1200000,
-   "jaime": 85200,
-   "commentaires": 665,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
    "titre": "Obama aide banque alimentaire à Chicago",
@@ -5841,62 +5636,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T14:47:02+01:00"
-  },
-  {
-   "titre": "R N B O I rend hommage à Céline Dion",
-   "resume": "Le groupe R N B O I a interprété « Hymne à l’amour » de Céline Dion lors de son concert à l’Olympia. Le public a chaleureusement accueilli la performance.",
-   "mots_cles": [
-    "R",
-    " ",
-    "N",
-    " ",
-    "B",
-    " "
-   ],
-   "mots_cles_en": [
-    "R",
-    " ",
-    "N",
-    " ",
-    "B",
-    " "
-   ],
-   "hashtags": [
-    "rnboi",
-    "celineolympia",
-    "concert"
-   ],
-   "insolite": 4,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711499579513965857",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7711499579513965857",
-     "vues": 1100000,
-     "jaime": 122000,
-     "commentaires": 336,
-     "partages": 12500,
-     "date": 1795473419,
-     "texte": "@R N B O I se la joue Céline Dion pour débuter son concert à l’Olympia en reprenant « Hymne à l’amour » d’Édith Piaf, et la salle adore.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711499579513965857?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "b36f25f34f",
-   "score": 13,
-   "derniere_vue": 1795717485.4852874,
-   "vues": 1100000,
-   "jaime": 122000,
-   "commentaires": 336,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T19:24:57+01:00"
   }
  ]
 }
