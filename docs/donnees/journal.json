@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-30T14:43:48+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Séisme 5.0 à Los Angeles » (67 s, 15 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-11-30T14:30:28+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, github, cerebras, cloudflare, zai"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-11-25T11:26:00+01:00",
-   "niveau": "info",
-   "texte": "🗑️ « Macron sauveur en urgence » supprimée."
-  },
-  {
-   "date": "2026-11-25T11:25:55+01:00",
    "niveau": "info",
    "texte": "🗑️ « Macron sauveur en urgence » supprimée."
   }
