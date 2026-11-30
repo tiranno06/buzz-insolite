@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T12:52:02+01:00",
+ "maj": "2026-11-30T14:30:26+01:00",
  "ia": [
   {
    "nom": "mistral",
@@ -38,15 +38,15 @@
   },
   {
    "nom": "openrouter",
-   "ok": false,
-   "detail": "openrouter google/gemma-4-26b-a4b-it:free 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests"
+   "ok": true,
+   "detail": "openrouter:baidu/ernie-5.5-flash-preview:free"
   }
  ],
  "sources": [
   {
    "nom": "Presse (Bing Actualités)",
    "ok": true,
-   "detail": "5 articles"
+   "detail": "2 articles"
   },
   {
    "nom": "PeerTube (vidéos libres)",
@@ -56,7 +56,7 @@
   {
    "nom": "Internet Archive (vidéos libres)",
    "ok": true,
-   "detail": "7 vidéos"
+   "detail": "8 vidéos"
   },
   {
    "nom": "Wikimedia Commons",
@@ -115,17 +115,17 @@
   "foxnews": 0
  },
  "durees": {
-  "regles": 1,
+  "controle_final": 156,
+  "texte": 145,
   "ecriture": 15,
-  "texte": 74,
+  "voix": 118,
+  "montage": 1112,
+  "images": 106,
+  "rangement": 7,
+  "regles": 1,
   "chef": 1,
-  "rangement": 6,
-  "montage": 1136,
-  "controle_final": 151,
-  "images": 140,
-  "voix": 111,
   "articles": 0,
-  "total": 1561
+  "total": 1580
  },
  "creations_24h": {
   "reussies": 4,
@@ -141,18 +141,18 @@
    "sature": false
   },
   "groq": {
-   "appels": 2,
-   "refus": 2,
-   "erreurs": 4,
+   "appels": 16,
+   "refus": 26,
+   "erreurs": 8,
    "restant_demandes": "999",
    "limite_demandes": "1000",
-   "restant_mots": "7578",
+   "restant_mots": "7540",
    "sature": true
   },
   "gemini": {
-   "appels": 51,
-   "refus": 1,
-   "erreurs": 19,
+   "appels": 66,
+   "refus": 4,
+   "erreurs": 4,
    "sature": false
   },
   "github": {
@@ -180,10 +180,10 @@
    "sature": false
   },
   "openrouter": {
-   "appels": 12,
-   "refus": 9,
+   "appels": 0,
+   "refus": 0,
    "erreurs": 0,
-   "sature": true
+   "sature": false
   }
  },
  "reparations": [
@@ -259,65 +259,5 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : mistral, github, cerebras, cloudflare, zai, openrouter",
- "essai_nuit": {
-  "le": "2026-11-30T11:51:40+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 245 tests in 490.266s  OK",
-    "duree_s": 491.3
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "4.1 s de voix",
-    "duree_s": 27.3
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.3 s de voix",
-    "duree_s": 46.2
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.3
-   },
-   {
-    "nom": "Téléchargement d'une vidéo TikTok d'origine",
-    "ok": true,
-    "detail": "@ouestfrance : 112 s",
-    "duree_s": 2.9
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : 0.5659999847412109, photo agrandie",
-    "duree_s": 0.9
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.7
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "mistral:ministral-14b-latest",
-    "duree_s": 4.6
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 38.6
-   }
-  ],
-  "ok": true
- }
+ "resume": "⚠️ En panne : mistral, github, cerebras, cloudflare, zai"
 }
