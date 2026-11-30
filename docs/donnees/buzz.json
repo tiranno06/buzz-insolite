@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-30T17:08:31+01:00",
+ "maj": "2026-11-30T19:09:55+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:15+01:00"
+   "le": "2026-11-30T19:07:29+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:19+01:00"
+   "le": "2026-11-30T19:07:35+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:22+01:00"
+   "le": "2026-11-30T19:07:38+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:25+01:00"
+   "le": "2026-11-30T19:07:42+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:28+01:00"
+   "le": "2026-11-30T19:07:46+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T17:06:31+01:00"
+   "le": "2026-11-30T19:07:49+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:34+01:00"
+   "le": "2026-11-30T19:07:52+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:38+01:00"
+   "le": "2026-11-30T19:07:56+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:42+01:00"
+   "le": "2026-11-30T19:08:01+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:45+01:00"
+   "le": "2026-11-30T19:08:05+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:49+01:00"
+   "le": "2026-11-30T19:08:10+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:52+01:00"
+   "le": "2026-11-30T19:08:14+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:06:55+01:00"
+   "le": "2026-11-30T19:08:17+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T17:06:59+01:00"
+   "le": "2026-11-30T19:08:21+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:02+01:00"
+   "le": "2026-11-30T19:08:25+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:06+01:00"
+   "le": "2026-11-30T19:08:29+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:09+01:00"
+   "le": "2026-11-30T19:08:33+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:12+01:00"
+   "le": "2026-11-30T19:08:37+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:16+01:00"
+   "le": "2026-11-30T19:08:42+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:20+01:00"
+   "le": "2026-11-30T19:08:47+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:24+01:00"
+   "le": "2026-11-30T19:08:51+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:30+01:00"
+   "le": "2026-11-30T19:08:55+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:36+01:00"
+   "le": "2026-11-30T19:08:59+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:42+01:00"
+   "le": "2026-11-30T19:09:03+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:45+01:00"
+   "le": "2026-11-30T19:09:08+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:49+01:00"
+   "le": "2026-11-30T19:09:11+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:52+01:00"
+   "le": "2026-11-30T19:09:15+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T17:07:56+01:00"
+   "le": "2026-11-30T19:09:19+01:00"
   }
  },
  "lues": 809,
@@ -871,72 +871,6 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
-   "titre": "Parade Thanksgiving de Macy's reportée",
-   "resume": "Pour la première fois, la célèbre parade de Thanksgiving à New York est déplacée au samedi à cause d'une tempête. La décision intervient après que le mauvais temps a menacé la sécurité des participants.",
-   "mots_cles": [
-    "Macy's Parade",
-    "Thanksgiving",
-    "report"
-   ],
-   "mots_cles_en": [
-    "Macy's Parade",
-    "Thanksgiving",
-    "postponement"
-   ],
-   "hashtags": [
-    "macysparde",
-    "thanksgiving",
-    "report"
-   ],
-   "insolite": 4,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712278929360407822",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712278929360407822",
-     "vues": 2700000,
-     "jaime": 292400,
-     "commentaires": 2629,
-     "partages": 10100,
-     "date": 1795654887,
-     "texte": "“I don’t feel like it’s really Thanksgiving,” a kid who lives near the Macy’s Thanksgiving Parade route in New York City said after learning the parade had been postponed for the first time ever to Saturday because of the weather.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712278929360407822?description=1&music_info=1"
-    },
-    {
-     "id": "7712222434350402830",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712222434350402830",
-     "vues": 1800000,
-     "jaime": 185300,
-     "commentaires": 1508,
-     "partages": 13200,
-     "date": 1795641725,
-     "texte": "The Macy's Thanksgiving Day Parade will happen on a Saturday for the first time in history. A storm set to hit New York on Thursday morning is postponing the parade, which will now take place two days later. In 1971, inclement weather grounded the parade's balloons, and the parade didn't happen from 1942-1944 due to World War II. This is the first time the parade has been postponed. Wind gusts are",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712222434350402830?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "8476cc946b",
-   "score": 733,
-   "derniere_vue": 1795710224.174458,
-   "vues": 4500000,
-   "jaime": 477700,
-   "commentaires": 4137,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-11-26T17:23:54+01:00",
-   "reserve_le": "2026-11-27T02:39:34+01:00",
-   "video_id": "20261127-024127-1"
-  },
-  {
    "titre": "Christ the Redeemer: aerial view above clouds",
    "resume": "A helicopter filmed Christ the Redeemer floating above a sea of clouds in Rio de Janeiro. The iconic statue remains a symbol of Christianity.",
    "mots_cles": [
@@ -1567,58 +1501,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Mamies et papis jouent à GTA",
-   "resume": "Des résidents seniors jouent à GTA dans une résidence.",
-   "mots_cles": [
-    "seniors",
-    "GTA",
-    "jeux vidéo",
-    "résidence"
-   ],
-   "mots_cles_en": [
-    "seniors",
-    "GTA",
-    "video games",
-    "retirement home"
-   ],
-   "hashtags": [
-    "seniors",
-    "gta",
-    "gaming"
-   ],
-   "insolite": 7,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 2600000,
-     "jaime": 277600,
-     "commentaires": 1830,
-     "partages": 120000,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c6c73fcc37",
-   "score": 340,
-   "derniere_vue": 1795872859.423719,
-   "vues": 2600000,
-   "jaime": 277600,
-   "commentaires": 1830,
-   "hashtags_viraux": [],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
    "titre": "Résidents seniors s'adonnent à GTA en résidence",
@@ -2589,56 +2471,6 @@
    "vu_le": "2026-11-27T18:05:37+01:00"
   },
   {
-   "titre": "Arnaque consoles neuves à Noël",
-   "resume": "Des annonces sur des sites de seconde main proposent des consoles de jeux neuves, mais seules des photos sont livrées aux acheteurs. Les victimes se retrouvent sans produit après paiement.",
-   "mots_cles": [
-    "arnaque",
-    "consoles",
-    "Noël"
-   ],
-   "mots_cles_en": [
-    "scam",
-    "consoles",
-    "Christmas"
-   ],
-   "hashtags": [
-    "arnaque",
-    "consoles",
-    "noel"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711847373802179873",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7711847373802179873",
-     "vues": 2800000,
-     "jaime": 189600,
-     "commentaires": 2821,
-     "partages": 56400,
-     "date": 1795554385,
-     "texte": "À l'approche de Noël, gare à cette nouvelle arnaque. Plusieurs annonces sur les plateformes de seconde main proposent, en apparence, des consoles de jeux dernier cri. En réalité, seule une photo du produit est mise en vente et livrée.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711847373802179873?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0794a61fac",
-   "score": 163,
-   "derniere_vue": 1795710224.174458,
-   "vues": 2800000,
-   "jaime": 189600,
-   "commentaires": 2821,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T17:23:54+01:00"
-  },
-  {
    "titre": "80 ans proteste en Albanie, autocollant sur bouclier",
    "resume": "Une femme de 80 ans, surnommée « Mère de la Révolution », a collé un sticker anti‑gouvernemental sur le bouclier d’un policier à Tirana. Elle participe aux manifestations étudiantes contre le gouvernement.",
    "mots_cles": [
@@ -2759,59 +2591,6 @@
    "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
-   "titre": "Survivante d’un crash d’avion raconte son histoire",
-   "resume": "Laura Weibel, unique survivante d’un accident aérien, partage son témoignage et a publié un livre dont les bénéfices seront reversés à des associations pour les brûlés.",
-   "mots_cles": [
-    "survivante crash avion",
-    "témoignage livre",
-    "Laura Weibel",
-    "associations brûlés"
-   ],
-   "mots_cles_en": [
-    "plane crash survivor",
-    "testimony book",
-    "Laura Weibel",
-    "charity for burn victims"
-   ],
-   "hashtags": [
-    "survivante",
-    "avion",
-    "témoignage",
-    "charité"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713337881426693398",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
-     "vues": 2200000,
-     "jaime": 215600,
-     "commentaires": 491,
-     "partages": 2109,
-     "date": 1795901401,
-     "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713337881426693398?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "59ca730ba1",
-   "score": 138,
-   "derniere_vue": 1796053686.96766,
-   "vues": 2200000,
-   "jaime": 215600,
-   "commentaires": 491,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T08:43:39+01:00"
-  },
-  {
    "titre": "Marine sort son album 'Le feu, le brasier, le magma'",
    "resume": "La chanteuse Marine annonce la sortie de son nouvel album et une tournée en France, dont un concert au Zénith de Paris le 7 mars. Un nouveau single accompagne la sortie.",
    "mots_cles": [
@@ -2927,54 +2706,74 @@
    "video_id": "20261127-190259-1"
   },
   {
-   "titre": "TAS proclame le Sénégal champion de l’AFCON 2025",
-   "resume": "Le Tribunal Arbitral du Sport a confirmé le Sénégal comme vainqueur de la Coupe d’Afrique des Nations 2025 après une contestation. La décision intervient suite à la rétractation du titre initialement attribué à une autre équipe.",
+   "titre": "Élections législatives Espagne : PP en tête",
+   "resume": "Le Parti Populaire d’Alberto Núñez Feijóo a remporté les législatives anticipées en Espagne, devançant le PSOE. Le PP obtient 132 sièges, cinq de moins qu’en 2023.",
    "mots_cles": [
-    "TAS",
-    "Sénégal",
-    "AFCON 2025"
+    "é",
+    "l",
+    "e",
+    "c",
+    "t",
+    "i"
    ],
    "mots_cles_en": [
-    "CAS",
-    "Senegal",
-    "AFCON 2025"
+    "S",
+    "p",
+    "a",
+    "i",
+    "n",
+    " "
    ],
    "hashtags": [
-    "tas",
-    "senegal",
-    "afcon2025"
+    "espagne",
+    "elections",
+    "partipopulaire"
    ],
-   "insolite": 5,
-   "categorie": "sport",
+   "insolite": 3,
+   "categorie": "politique",
    "ville_france": "",
    "videos": [
     {
-     "id": "7711746571976707361",
+     "id": "7713896592075541793",
      "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7711746571976707361",
-     "vues": 2000000,
-     "jaime": 273500,
-     "commentaires": 2206,
-     "partages": 31600,
-     "date": 1795530924,
-     "texte": "Le Tribunal Arbitral du Sport, la plus haute juridiction du sport mondial, a désigné ce mardi le Sénégal comme vainqueur de la Coupe d’Afrique des Nations 2025. Le Sénégal avait remporté le titre à l’issue de la finale dans un premier temps, avant de se le voir retirer par la Confédération Africaine de Football (CAF) sur tapis vert en mars. Il était reproché aux joueurs de l’équipe sénégalaise d’a",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 1400000,
+     "jaime": 189800,
+     "commentaires": 4613,
+     "partages": 14100,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711746571976707361?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    },
+    {
+     "id": "7713711371636067623",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7713711371636067623",
+     "vues": 1100000,
+     "jaime": 73000,
+     "commentaires": 2518,
+     "partages": 5661,
+     "date": 1795988380,
+     "texte": "Législatives anticipées en Espagne: la droite obtient la majorité absolue avec l'extrême droite, après dépouillement de près de 75% des bulletins",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713711371636067623?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "fb728e009b",
+   "id": "4ba163d471",
    "score": 132,
-   "derniere_vue": 1795710224.174458,
-   "vues": 2000000,
-   "jaime": 273500,
-   "commentaires": 2206,
+   "derniere_vue": 1796062184.9604197,
+   "vues": 2500000,
+   "jaime": 262800,
+   "commentaires": 7131,
    "hashtags_viraux": [],
-   "medias": 14,
+   "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-26T17:23:54+01:00"
+   "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
    "titre": "Espagne : le PP remporte les législatives anticipées",
@@ -3265,64 +3064,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Sénatrice australienne amène bébé à la Chambre",
-   "resume": "La sénatrice Fatima Payman a présenté son enfant pendant une séance du parlement australien, illustrant la conciliation entre maternité et fonctions législatives. La scène a rapidement fait le tour des réseaux sociaux.",
-   "mots_cles": [
-    "Australie",
-    "sénatrice",
-    "bébé",
-    "parlement"
-   ],
-   "mots_cles_en": [
-    "Australia",
-    "senator",
-    "baby",
-    "parliament"
-   ],
-   "hashtags": [
-    "australie",
-    "senateur",
-    "bebe"
-   ],
-   "insolite": 6,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712153821559917838",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712153821559917838",
-     "vues": 1100000,
-     "jaime": 118500,
-     "commentaires": 1220,
-     "partages": 1384,
-     "date": 1795625744,
-     "texte": "Australian Senator Fatima Payman brought her baby into Parliament, combining her parliamentary duties with motherhood. Fellow independent senator Lidia Thorpe was seen entertaining six-month-old Aliyah with a game of peekaboo during the session. #australia #motherhood #viral #peekaboo #hardnews 🎥 Parliament of Australia",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712153821559917838?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "8fdebd1f38",
-   "score": 117,
-   "derniere_vue": 1795710224.174458,
-   "vues": 1100000,
-   "jaime": 118500,
-   "commentaires": 1220,
-   "hashtags_viraux": [
-    "australia",
-    "motherhood",
-    "viral",
-    "peekaboo",
-    "hardnews"
-   ],
-   "medias": 10,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T17:23:54+01:00"
-  },
-  {
    "titre": "Chauffage au fioul remplacé par coquilles de noix",
    "resume": "Une famille a remplacé son chauffage au fioul par des coquilles de noix pour faire des économies. Cette solution alternative et insolite a attiré l'attention des médias et du public.",
    "mots_cles": [
@@ -3480,56 +3221,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Randonneur allemand menacé par vents en Patagonie",
-   "resume": "Un alpiniste a failli perdre l’équilibre sur une passerelle suspendue à cause de rafales violentes en Patagonie chilienne. Il s’est agrippé aux câbles pour éviter la chute.",
-   "mots_cles": [
-    "Patagonie",
-    "randonneur",
-    "rafales"
-   ],
-   "mots_cles_en": [
-    "Patagonia",
-    "hiker",
-    "gusts"
-   ],
-   "hashtags": [
-    "patagonie",
-    "randonnee",
-    "vent"
-   ],
-   "insolite": 5,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712182765873040663",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712182765873040663",
-     "vues": 1200000,
-     "jaime": 57800,
-     "commentaires": 744,
-     "partages": 11400,
-     "date": 1795632482,
-     "texte": "L'IMAGE DU JOUR - 😱 Grosse frayeur pour un randonneur allemand en Patagonie, au Chili. Alors qu'il traversait une passerelle suspendue, de violentes rafales de vent ont fait dangereusement osciller le pont. Avec un sac de 18 kilos sur le dos, le touriste s'est agrippé aux câbles pour tenter de garder son équilibre. Une scène vertigineuse filmée par un autre randonneur.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712182765873040663?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c13f30b2ce",
-   "score": 105,
-   "derniere_vue": 1795710224.174458,
-   "vues": 1200000,
-   "jaime": 57800,
-   "commentaires": 744,
-   "hashtags_viraux": [],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
    "titre": "Cannabis médical menacent patients épileptiques au Royaume-Uni",
@@ -4180,6 +3871,174 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
+   "titre": "Mamies et papis jouent à GTA",
+   "resume": "Des résidents d’une maison de retraite ont été filmés en train de jouer à Grand Theft Auto. La vidéo montre des seniors très investis dans le jeu vidéo.",
+   "mots_cles": [
+    "s",
+    "e",
+    "n",
+    "i",
+    "o",
+    "r"
+   ],
+   "mots_cles_en": [
+    "s",
+    "e",
+    "n",
+    "i",
+    "o",
+    "r"
+   ],
+   "hashtags": [
+    "seniors",
+    "gta",
+    "gaming"
+   ],
+   "insolite": 8,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712936506985319719",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
+     "vues": 5200000,
+     "jaime": 542500,
+     "commentaires": 3186,
+     "partages": 210600,
+     "date": 1795807974,
+     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c6c73fcc37",
+   "score": 66,
+   "derniere_vue": 1796062184.9604197,
+   "vues": 5200000,
+   "jaime": 542500,
+   "commentaires": 3186,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T14:34:34+01:00"
+  },
+  {
+   "titre": "Enfant évite de justesse un train à Riga",
+   "resume": "Une vidéo de la CCTV montre un écolier qui a sauté hors des rails à la gare de Riga, Lettonie, évitant de justesse d’être percuté par un train. L’incident s’est produit le 26 novembre.",
+   "mots_cles": [
+    "e",
+    "n",
+    "f",
+    "a",
+    "n",
+    "t"
+   ],
+   "mots_cles_en": [
+    "c",
+    "h",
+    "i",
+    "l",
+    "d",
+    ","
+   ],
+   "hashtags": [
+    "enfant",
+    "train",
+    "riga"
+   ],
+   "insolite": 5,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 1400000,
+     "jaime": 110400,
+     "commentaires": 1701,
+     "partages": 5558,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "8fb5d012e8",
+   "score": 65,
+   "derniere_vue": 1796062184.9604197,
+   "vues": 1400000,
+   "jaime": 110400,
+   "commentaires": 1701,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
+   "titre": "Fan blessé à un concert de Harry Styles",
+   "resume": "Un fan a chuté d’une rampe lors du concert de Harry Styles en Australie et a été hospitalisé en état stable. L’incident a eu lieu pendant le spectacle.",
+   "mots_cles": [
+    "f",
+    "a",
+    "n",
+    ",",
+    " ",
+    "b"
+   ],
+   "mots_cles_en": [
+    "f",
+    "a",
+    "n",
+    ",",
+    " ",
+    "i"
+   ],
+   "hashtags": [
+    "harrystyles",
+    "concert",
+    "blessure"
+   ],
+   "insolite": 3,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713927532965399822",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713927532965399822",
+     "vues": 1200000,
+     "jaime": 97500,
+     "commentaires": 940,
+     "partages": 8134,
+     "date": 1796038723,
+     "texte": "A fan is in stable condition in hospital after falling over a railing at a Harry Styles show in Australia.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713927532965399822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4aa13d94b5",
+   "score": 64,
+   "derniere_vue": 1796062184.9604197,
+   "vues": 1200000,
+   "jaime": 97500,
+   "commentaires": 940,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
    "titre": "Ms Rachel profane, critique silence sur Gaza",
    "resume": "L'animatrice pour enfants Ms Rachel a publié une vidéo où elle utilise des jurons et dénonce le silence des célébrités face à la guerre en Gaza. La polémique a relancé le débat sur le rôle des influenceurs.",
    "mots_cles": [
@@ -4235,56 +4094,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T03:00:53+01:00"
-  },
-  {
-   "titre": "GTA 6 rend hommage à l’orque Lolita",
-   "resume": "Dans le jeu GTA 6, un oceanarium virtuel inclut une mission pour libérer une orque, rappelant le cas réel de Tokitae. Les joueurs ont remarqué ce clin d’œil au célèbre animal captif.",
-   "mots_cles": [
-    "GTA 6",
-    "orque",
-    "hommage"
-   ],
-   "mots_cles_en": [
-    "GTA 6",
-    "orca",
-    "tribute"
-   ],
-   "hashtags": [
-    "gta6",
-    "orque",
-    "hommage"
-   ],
-   "insolite": 6,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712145580939693325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712145580939693325",
-     "vues": 2100000,
-     "jaime": 339700,
-     "commentaires": 1106,
-     "partages": 12800,
-     "date": 1795623836,
-     "texte": "Players have spotted what appears to be a tribute to Tokitae, also known as Lolita, in GTA 6's Vice City Oceanarium, which features a captive orca and a side mission to free it. The real-life whale was captured off Washington state in 1970 and spent 53 years at Miami Seaquarium before dying in August 2023, aged 57. The Easter egg comes as GTA 6 enjoys a record-breaking launch following years of an",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712145580939693325?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "27ee0dab81",
-   "score": 64,
-   "derniere_vue": 1795710224.174458,
-   "vues": 2100000,
-   "jaime": 339700,
-   "commentaires": 1106,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
    "titre": "Three-year-old boy sneaks to grandma",
@@ -4621,6 +4430,64 @@
    "vu_le": "2026-11-28T06:00:55+01:00"
   },
   {
+   "titre": "Robot chien déployé par le Salvador à Haïti",
+   "resume": "Le président du Salvador, Nayib Bukele, a publié une vidéo montrant un robot chien utilisé lors d’un raid à Port‑au‑Prince, Haïti, après l’enlèvement de techniciens salvadoriens. Le dispositif suscite des débats sur l’usage militaire de la robotique.",
+   "mots_cles": [
+    "r",
+    "o",
+    "b",
+    "o",
+    "t",
+    " "
+   ],
+   "mots_cles_en": [
+    "r",
+    "o",
+    "b",
+    "o",
+    "t",
+    " "
+   ],
+   "hashtags": [
+    "robotchien",
+    "salvador",
+    "haiti"
+   ],
+   "insolite": 8,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713809453472042253",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7713809453472042253",
+     "vues": 1300000,
+     "jaime": 88500,
+     "commentaires": 945,
+     "partages": 9124,
+     "date": 1796011232,
+     "texte": "A robot dog was seen taking part in a raid by El Salvador’s forces, deployed to Haiti after gangs allegedly kidnapped four Salvadorian technicians last month. President Nayib Bukele posted the footage, threatening consequences if the technicians’ return is not met. #news",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713809453472042253?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "eec554e9db",
+   "score": 45,
+   "derniere_vue": 1796062184.9604197,
+   "vues": 1300000,
+   "jaime": 88500,
+   "commentaires": 945,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
    "resume": "Un garçon de trois ans a quitté clandestinement son domicile pour parcourir un demi-mile jusqu'à la maison de sa grand-mère en Idaho. Les caméras de sécurité ont capturé toute la fugue.",
    "mots_cles": [
@@ -4953,6 +4820,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Survivante d’avion crash raconte son histoire",
+   "resume": "Laura Weibel, unique survivante d’un crash aérien, partage son témoignage. Son livre, co‑écrit avec Claire Larquemin, reversera les droits aux associations de grands brûlés.",
+   "mots_cles": [
+    "s",
+    "u",
+    "r",
+    "v",
+    "i",
+    "v"
+   ],
+   "mots_cles_en": [
+    "s",
+    "u",
+    "r",
+    "v",
+    "i",
+    "v"
+   ],
+   "hashtags": [
+    "survivante",
+    "crashavion",
+    "livre"
+   ],
+   "insolite": 4,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713337881426693398",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
+     "vues": 2300000,
+     "jaime": 220600,
+     "commentaires": 504,
+     "partages": 2152,
+     "date": 1795901401,
+     "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713337881426693398?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "59ca730ba1",
+   "score": 34,
+   "derniere_vue": 1796062184.9604197,
+   "vues": 2300000,
+   "jaime": 220600,
+   "commentaires": 504,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T08:43:39+01:00"
   },
   {
    "titre": "Marine Musique : nouveau single et technique sommeil",
