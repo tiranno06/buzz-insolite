@@ -1,149 +1,149 @@
 {
- "maj": "2026-11-30T06:42:24+01:00",
+ "maj": "2026-11-30T08:43:39+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:18+01:00"
+   "le": "2026-11-30T08:41:24+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:22+01:00"
+   "le": "2026-11-30T08:41:28+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:25+01:00"
+   "le": "2026-11-30T08:41:36+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:29+01:00"
+   "le": "2026-11-30T08:41:39+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:32+01:00"
+   "le": "2026-11-30T08:41:42+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T06:40:35+01:00"
+   "le": "2026-11-30T08:41:46+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:39+01:00"
+   "le": "2026-11-30T08:41:49+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:42+01:00"
+   "le": "2026-11-30T08:41:53+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:46+01:00"
+   "le": "2026-11-30T08:41:58+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:49+01:00"
+   "le": "2026-11-30T08:42:01+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:52+01:00"
+   "le": "2026-11-30T08:42:05+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:56+01:00"
+   "le": "2026-11-30T08:42:08+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:40:59+01:00"
+   "le": "2026-11-30T08:42:11+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T06:41:02+01:00"
+   "le": "2026-11-30T08:42:15+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:05+01:00"
+   "le": "2026-11-30T08:42:18+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:09+01:00"
+   "le": "2026-11-30T08:42:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:13+01:00"
+   "le": "2026-11-30T08:42:26+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:17+01:00"
+   "le": "2026-11-30T08:42:29+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:21+01:00"
+   "le": "2026-11-30T08:42:33+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:24+01:00"
+   "le": "2026-11-30T08:42:38+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:28+01:00"
+   "le": "2026-11-30T08:42:41+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:31+01:00"
+   "le": "2026-11-30T08:42:45+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:35+01:00"
+   "le": "2026-11-30T08:42:49+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:38+01:00"
+   "le": "2026-11-30T08:42:54+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:41+01:00"
+   "le": "2026-11-30T08:42:57+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:45+01:00"
+   "le": "2026-11-30T08:43:01+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:48+01:00"
+   "le": "2026-11-30T08:43:05+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T06:41:52+01:00"
+   "le": "2026-11-30T08:43:08+01:00"
   }
  },
  "lues": 809,
- "retenues": 2,
+ "retenues": 3,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -3001,6 +3001,56 @@
    "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
+   "titre": "Survivante d'un crash d'avion raconte son histoire",
+   "resume": "Laura Weibel, unique survivante d'un crash aérien, raconte son expérience dans un livre dont les droits sont reversés aux associations d'aide aux brûlés. Son témoignage a été partagé sur les réseaux.",
+   "mots_cles": [
+    "survivante crash avion",
+    "témoignage",
+    "livre caritatif"
+   ],
+   "mots_cles_en": [
+    "plane crash survivor",
+    "testimony",
+    "charity book"
+   ],
+   "hashtags": [
+    "planecrash",
+    "survivor",
+    "charity"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713337881426693398",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
+     "vues": 2100000,
+     "jaime": 204200,
+     "commentaires": 462,
+     "partages": 1977,
+     "date": 1795901401,
+     "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713337881426693398?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "59ca730ba1",
+   "score": 153,
+   "derniere_vue": 1796024610.559621,
+   "vues": 2100000,
+   "jaime": 204200,
+   "commentaires": 462,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T08:43:39+01:00"
+  },
+  {
    "titre": "Accident de camion-citerne à Gizeh, incendie meurtrier",
    "resume": "Un camion transportant des produits pétroliers s'est renversé dans la gouvernorat de Gizeh, déclenchant un incendie qui a fait au moins 31 morts et 21 blessés. Les autorités sanitaires ont confirmé les victimes.",
    "mots_cles": [
@@ -3336,6 +3386,60 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T20:06:45+01:00"
+  },
+  {
+   "titre": "Campagne pour des défibrillateurs publics après mort subite",
+   "resume": "La mort subite d'un adolescent de 15 ans en 2012 a relancé la campagne pour l'installation de défibrillateurs publics. Sa famille milite désormais pour que tous les lycéens puissent être dépistés.",
+   "mots_cles": [
+    "défibrillateur public",
+    "mort subite",
+    "campagne"
+   ],
+   "mots_cles_en": [
+    "public defibrillator",
+    "sudden death",
+    "campaign"
+   ],
+   "hashtags": [
+    "defibrillateur",
+    "suddendeath",
+    "campaign"
+   ],
+   "insolite": 3,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713291532194827542",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
+     "vues": 1800000,
+     "jaime": 118700,
+     "commentaires": 1166,
+     "partages": 4279,
+     "date": 1795890606,
+     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "cc6fed966d",
+   "score": 107,
+   "derniere_vue": 1796024610.559621,
+   "vues": 1800000,
+   "jaime": 118700,
+   "commentaires": 1166,
+   "hashtags_viraux": [
+    "wales",
+    "health",
+    "bbcnews"
+   ],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T08:43:39+01:00"
   },
   {
    "titre": "Chute du cours de l’or expliquée par HugoDécrypte",
@@ -3924,6 +4028,58 @@
    "vu_le": "2026-11-28T00:43:42+01:00"
   },
   {
+   "titre": "GTA 6 rend hommage aux proches décédés des développeurs",
+   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié aux proches décédés de ses développeurs, dont la petite fille d'un collaborateur. Cette initiative émouvante a été dévoilée dans les médias du jeu vidéo.",
+   "mots_cles": [
+    "GTA 6",
+    "hommage",
+    "développeur",
+    "enfant"
+   ],
+   "mots_cles_en": [
+    "GTA 6",
+    "memorial",
+    "developer",
+    "child"
+   ],
+   "hashtags": [
+    "gta6",
+    "memorial",
+    "rockstar"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829464136191246",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
+     "vues": 1700000,
+     "jaime": 149800,
+     "commentaires": 442,
+     "partages": 10400,
+     "date": 1795783110,
+     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d93c50345e",
+   "score": 77,
+   "derniere_vue": 1796024610.559621,
+   "vues": 1700000,
+   "jaime": 149800,
+   "commentaires": 442,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T08:43:39+01:00"
+  },
+  {
    "titre": "Incendie de camion-citerne en Égypte fait 31 morts",
    "resume": "Un camion-citerne transportant des produits pétroliers s'est renversé dans le gouvernorat de Gizeh, en Égypte. L'incendie qui a suivi a causé au moins 31 morts et 21 blessés.",
    "mots_cles": [
@@ -4323,63 +4479,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T02:13:07+01:00"
-  },
-  {
-   "titre": "Survivante d’avion raconte son expérience traumatisante",
-   "resume": "Laura Weibel, unique survivante d’un crash aérien, partage son témoignage et a publié un livre dont les bénéfices sont reversés aux brûlés. Son récit met en lumière les conséquences psychologiques d’un tel drame.",
-   "mots_cles": [
-    "s",
-    "u",
-    "r",
-    "v",
-    "i",
-    "v"
-   ],
-   "mots_cles_en": [
-    "p",
-    "l",
-    "a",
-    "n",
-    "e",
-    " "
-   ],
-   "hashtags": [
-    "survivante",
-    "avion",
-    "témoignage",
-    "charité"
-   ],
-   "insolite": 8,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713337881426693398",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
-     "vues": 2000000,
-     "jaime": 200600,
-     "commentaires": 449,
-     "partages": 1941,
-     "date": 1795901401,
-     "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713337881426693398?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7f192ab2d7",
-   "score": 47,
-   "derniere_vue": 1796004043.5796404,
-   "vues": 2000000,
-   "jaime": 200600,
-   "commentaires": 449,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
@@ -4822,67 +4921,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Famille réclame défibrillateurs publics après mort d’un ado",
-   "resume": "Après le décès mystérieux d’un adolescent de 15 ans en 2012, sa famille milite pour l’installation de défibrillateurs dans les lieux publics et le dépistage cardiaque des jeunes. Le mouvement gagne en visibilité.",
-   "mots_cles": [
-    "d",
-    "é",
-    "f",
-    "i",
-    "b",
-    "r"
-   ],
-   "mots_cles_en": [
-    "p",
-    "u",
-    "b",
-    "l",
-    "i",
-    "c"
-   ],
-   "hashtags": [
-    "defibrillateur",
-    "santé",
-    "adolescent",
-    "campagne"
-   ],
-   "insolite": 5,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713291532194827542",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
-     "vues": 1800000,
-     "jaime": 116700,
-     "commentaires": 1142,
-     "partages": 4201,
-     "date": 1795890606,
-     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "67c3865a63",
-   "score": 32,
-   "derniere_vue": 1796004043.5796404,
-   "vues": 1800000,
-   "jaime": 116700,
-   "commentaires": 1142,
-   "hashtags_viraux": [
-    "wales",
-    "health",
-    "bbcnews"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T03:00:53+01:00"
-  },
-  {
    "titre": "Poundland menace de 11 000 emplois",
    "resume": "La chaîne de magasins Poundland risque de perdre 11 000 postes après l'absence d'acheteur. La situation inquiète le commerce de proximité.",
    "mots_cles": [
@@ -5281,63 +5319,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
-  },
-  {
-   "titre": "GTA 6 rend hommage aux proches des développeurs",
-   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié aux proches décédés de ses employés, dont la petite fille d’un développeur. Cette initiative émotive a été dévoilée dans les médias.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "hashtags": [
-    "gta6",
-    "memorial",
-    "rockstar",
-    "tribute"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712829464136191246",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
-     "vues": 1700000,
-     "jaime": 145600,
-     "commentaires": 431,
-     "partages": 10100,
-     "date": 1795783110,
-     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e66a7d7c5b",
-   "score": 21,
-   "derniere_vue": 1796004043.5796404,
-   "vues": 1700000,
-   "jaime": 145600,
-   "commentaires": 431,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
    "titre": "GTA 6 honore la fille d'un développeur décédée",
