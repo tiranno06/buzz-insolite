@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261127-190259-1-r17",
-   "tag": "v-20261127-190259-1-r17",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r17/buzz-20261127-190259-1-r17.mp4",
+   "id": "20261127-190259-1-r18",
+   "tag": "v-20261127-190259-1-r18",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261127-190259-1-r18/buzz-20261127-190259-1-r18.mp4",
    "titre": "Camion-citerne en feu : 31 morts",
-   "accroche": "CAMION-CITERNE EN FEU :",
+   "accroche": "FEU MORTEL",
    "sujet_id": "d6d8e1865b",
    "sujet": "Accident de camion-citerne à Gizeh, incendie meurtrier",
    "buzz": {
@@ -14,19 +14,18 @@
     "commentaires": 2943,
     "score": 133
    },
-   "description": "Un camion chargé de carburant renverse et embrase la route du Caire, faisant 31 victimes. 🚒",
+   "description": "Un camion-citerne renversé à Warraq a déclenché un incendie meurtrier, faisant 31 victimes. 🚒",
    "question": "Et toi, comment réagirais-tu face à une telle tragédie ?",
    "hashtags": [
     "#egypte",
-    "#camionciterne",
+    "#incendie",
     "#tanker",
     "#giza",
-    "#incendie",
     "#insolite",
     "#actu",
     "#buzz"
    ],
-   "duree": 75.3,
+   "duree": 75.0,
    "sources": [
     {
      "media": "jeune-independant.net",
@@ -76,39 +75,45 @@
    ],
    "verification": {
     "par": "gemini:gemini-flash-lite-latest",
-    "corrigees": 0,
+    "corrigees": 3,
     "retirees": 0,
-    "problemes": []
+    "problemes": [
+     "Les articles précisent que les flammes ont touché plusieurs véhicules, dont des transports en commun, et non uniquement plusieurs bus.",
+     "L'article mentionne que le conducteur a admis qu'il roulait à une vitesse excessive et a perdu le contrôle, mais la formulation doit rester prudente ou attribué",
+     "Le nom du Premier ministre n'est pas présent dans les articles fournis."
+    ]
    },
    "verifie": true,
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [],
-   "ecrans_illustres": 16,
-   "ecrans_total": 16,
+   "ecrans_illustres": 18,
+   "ecrans_total": 18,
    "format": "buzz",
    "voix": "qwen-bernard",
-   "lieu": "Warraq, Gizeh, Égypte",
+   "lieu": "Warraq, Giza Governorate, Égypte",
    "humeur": "tension",
    "categorie": "faits_divers",
    "texte": [
     "Flammes dévorant le camion, un mur de feu infernal.",
-    "Mercredi 25 novembre 2026, la route du Caire à Warraq près de Gizeh brûle.",
-    "Le camion chargé de produits pétroliers bascule sur l’axe très fréquenté.",
-    "Un conducteur de voiture, accusé d’avoir percuté le poids lourd, aurait perdu le contrôle.",
-    "Le parquet a arrêté le conducteur, qui a admis avoir roulé à vitesse excessive.",
-    "Le carburant se répand et s’enflamme en quelques secondes, projetant un jet de flammes.",
-    "Le brasier atteint immédiatement plusieurs bus bondés et plus de deux douzaines de voitures et de motos.",
+    "Mercredi 25 novembre 2026, le périphérique du Caire à Warraq s’embrase.",
+    "Le poids lourd chargé de produits pétroliers bascule brutalement.",
+    "Selon les procureurs, le conducteur a admis qu'il roulait à une vitesse excessive avant de perdre le contrôle.",
+    "Le carburant se répand, s’enflamme en quelques secondes.",
+    "Le brasier atteint immédiatement plusieurs véhicules, dont des transports en commun bondés.",
+    "Plus de deux douzaines de voitures et motos sont consumées.",
     "Une colonne épaisse de fumée noire s’élève au-dessus du quartier.",
-    "Le président Abdel Fattah al-Sissi a présenté ses condoléances aux familles des victimes.",
-    "Le bilan grimpe à 31 morts, selon le ministère de la Santé.",
-    "Le Premier ministre Mostafa Madbouly a ordonné l’ouverture d’une enquête approfondie sur la sécurité du transport de produits pétroliers.",
-    "21 personnes sont blessées, dont 4 en état critique.",
-    "40 ambulances sont dépêchées, les secours extraient les victimes des véhicules en feu.",
+    "40 ambulances sont dépêchées, des blessés transportés.",
+    "le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence",
+    "le procureur général a ouvert une instruction judiciaire",
+    "des analyses ADN sont en cours pour identifier les victimes",
+    "Le bilan grimpe à 31 morts, 21 blessés.",
+    "Un porte-parole du gouvernement a déclaré que le Premier ministre exige des investigations approfondies.",
     "Un bulldozer retire l’épave calcinée d’une voiture coincée.",
-    "Le ministère élève son niveau d’alerte au maximum et ouvre une enquête.",
-    "Le ministre de la Santé, Khaled Abdel Ghaffar, se rend sur place, la circulation est progressivement rétablie.",
+    "Le périphérique du Caire est rouvert progressivement, la circulation reprend.",
+    "Le parquet arrête le conducteur suspecté d’avoir percuté le camion.",
+    "Le ministre de la Santé, Khaled Abdel Ghaffar, se rend sur place.",
     "Et toi, comment réagirais-tu face à une telle tragédie ? Dis-le en commentaire !"
    ],
    "famille": "incendie_explosion",
@@ -117,13 +122,13 @@
     "montres": 13
    },
    "temoins": {
-    "images": 84,
-    "vu": "de nuit, éclairage public allumé ; immeubles moyens autour ; citerne noir calcine dégâts tout (suspendu) ; camion renverse dégâts tout (travers) ; 3 × voiture blanc calcine, intact dégâts tout ; ambulance jaune intact ; camionnette blanc intact ; bulldozer jaune intact (voie droite) ; feu grand (plusieurs vehicules), flammes d'environ 15 m ; fumée noire epaisse ; flaque de carburant au sol ; débris sur la chaussée ; repères visibles : « Brut. », « GIZA GOVERNORATE, IMBABA, EGYPT NOVEMBER 25 », « OBTAINED VIA X », « REUTERS » ; pendant :  ; apres : bus calcine, camion calcine, camion renverse, camionnette calcine, citerne calcine"
+    "images": 114,
+    "vu": "de nuit, éclairage public allumé ; immeubles moyens autour ; 2 × voiture calcine, en feu, intact dégâts tout ; bulldozer jaune intact ; 3 × police intact ; ambulance jaune intact ; pompiers rouge intact (voie droite) ; camionnette blanc intact ; citerne noir calcine dégâts tout ; camion rouge calcine, intact, renverse dégâts tout (voie droite) ; moto intact ; bus calcine dégâts tout (voie centre) ; feu grand (plusieurs vehicules), flammes d'environ 15 m ; fumée noire epaisse ; débris sur la chaussée ; foule sur place (dizaines) ; repères visibles : « Brut. », « GIZA GOVERNORATE, IMBABA, EGYPT », « REUTERS », « Giza, EGYPT » ; pendant : voiture calcine, voiture en feu ; apres : bus calcine, camion calcine, camion renverse, camionnette calcine, citerne calcine"
    },
    "conflits": [],
    "gabarit": "accident_route",
    "essai": false,
-   "cree_le": "2026-11-30T11:32:10+01:00",
+   "cree_le": "2026-11-30T12:19:37+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 0,
@@ -132,32 +137,22 @@
      "restant_minute": "0"
     },
     "groq": {
-     "appels": 14,
-     "refus": 14,
-     "erreurs": 7,
-     "restant_demandes": "999",
+     "appels": 16,
+     "refus": 26,
+     "erreurs": 8,
+     "restant_demandes": "996",
      "limite_demandes": "1000",
-     "restant_mots": "7344"
+     "restant_mots": "1734"
     },
     "gemini": {
-     "appels": 47,
-     "refus": 1,
-     "erreurs": 20
-    },
-    "github": {
-     "appels": 0,
-     "refus": 0,
-     "erreurs": 0
-    },
-    "openrouter": {
-     "appels": 8,
-     "refus": 7,
-     "erreurs": 0
+     "appels": 66,
+     "refus": 4,
+     "erreurs": 4
     }
    },
-   "fabrication_s": 3837,
+   "fabrication_s": 1630,
    "controles": {
-    "note": 90,
+    "note": 100,
     "lignes": [
      {
       "niveau": "texte",
@@ -165,46 +160,36 @@
       "gravite": "moyen",
       "probleme": "texte trop court (environ 58 s, il faut plus d'1 minute)",
       "corrige": true,
-      "essais": 5,
+      "essais": 18,
       "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 18,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 5,
-      "prises": 6,
-      "solution": "phrase simplifiée puis refaite"
      }
     ],
     "sautes": [],
     "corriges": 1,
-    "restants": 1,
-    "graves_restants": 1
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 800,
    "durees": {
-    "texte": 162,
-    "voix": 668,
-    "images": 785,
-    "montage": 658,
-    "controle_final": 2182,
-    "regles": 11,
-    "chef": 19,
-    "rangement": 10
+    "texte": 546,
+    "voix": 573,
+    "images": 639,
+    "montage": 313,
+    "controle_final": 103,
+    "regles": 1,
+    "chef": 5,
+    "rangement": 11
    },
    "refaite": {
-    "de": "20261127-190259-1-r16",
+    "de": "20261127-190259-1-r17",
     "etape": "tout",
-    "remarque": "r17 : personnes qui périssent = morts, redite remplacée par des faits, phrases collées séparées"
+    "remarque": "r18 : épave calcinée ne rallume plus le feu, feu éteint quand la circulation est rétablie, voix jugée au son"
    },
-   "statut": "a_verifier",
-   "refaite_de": "20261127-190259-1-r16",
-   "apercu": "donnees/storyboards/20261127-190259-1-r17.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261127-190259-1-r17",
+   "apercu": "donnees/storyboards/20261127-190259-1-r18.json"
   },
   {
    "id": "20261127-124839-1",

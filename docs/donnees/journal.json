@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-30T12:19:38+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Camion-citerne en feu : 31 morts » refaite (tout) : note 100/100, corrige : « r18 : épave calcinée ne rallume plus le feu, feu éteint quand la circulation est rétablie, voix jugée au son » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-11-30T11:51:40+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T11:25:49+01:00",
    "niveau": "info",
    "texte": "🗑️ « Fascistes en Espagne : un hommage choc à Franco » supprimée."
-  },
-  {
-   "date": "2026-11-25T11:25:48+01:00",
-   "niveau": "info",
-   "texte": "🗑️ « Macron et l'A320 : un futur qui décolle » supprimée."
   }
  ]
 }
