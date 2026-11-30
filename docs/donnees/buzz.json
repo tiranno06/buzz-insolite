@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-30T16:48:20+01:00",
+ "maj": "2026-11-30T17:08:31+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:19+01:00"
+   "le": "2026-11-30T17:06:15+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:23+01:00"
+   "le": "2026-11-30T17:06:19+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:26+01:00"
+   "le": "2026-11-30T17:06:22+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:30+01:00"
+   "le": "2026-11-30T17:06:25+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:33+01:00"
+   "le": "2026-11-30T17:06:28+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T16:46:35+01:00"
+   "le": "2026-11-30T17:06:31+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:38+01:00"
+   "le": "2026-11-30T17:06:34+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:41+01:00"
+   "le": "2026-11-30T17:06:38+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:44+01:00"
+   "le": "2026-11-30T17:06:42+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:48+01:00"
+   "le": "2026-11-30T17:06:45+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:51+01:00"
+   "le": "2026-11-30T17:06:49+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:54+01:00"
+   "le": "2026-11-30T17:06:52+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:46:57+01:00"
+   "le": "2026-11-30T17:06:55+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T16:47:00+01:00"
+   "le": "2026-11-30T17:06:59+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:04+01:00"
+   "le": "2026-11-30T17:07:02+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:07+01:00"
+   "le": "2026-11-30T17:07:06+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:10+01:00"
+   "le": "2026-11-30T17:07:09+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:13+01:00"
+   "le": "2026-11-30T17:07:12+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:17+01:00"
+   "le": "2026-11-30T17:07:16+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:21+01:00"
+   "le": "2026-11-30T17:07:20+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:24+01:00"
+   "le": "2026-11-30T17:07:24+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:27+01:00"
+   "le": "2026-11-30T17:07:30+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:30+01:00"
+   "le": "2026-11-30T17:07:36+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:33+01:00"
+   "le": "2026-11-30T17:07:42+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:36+01:00"
+   "le": "2026-11-30T17:07:45+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:39+01:00"
+   "le": "2026-11-30T17:07:49+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:43+01:00"
+   "le": "2026-11-30T17:07:52+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T16:47:46+01:00"
+   "le": "2026-11-30T17:07:56+01:00"
   }
  },
  "lues": 809,
@@ -2977,6 +2977,76 @@
    "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
+   "titre": "Espagne : le PP remporte les législatives anticipées",
+   "resume": "Le Parti Populaire a obtenu la majorité absolue aux législatives anticipées, devançant le PSOE. Le résultat confirme une droite renforcée avec le soutien de Vox.",
+   "mots_cles": [
+    "E",
+    "s",
+    "p",
+    "a",
+    "g",
+    "n"
+   ],
+   "mots_cles_en": [
+    "S",
+    "p",
+    "a",
+    "i",
+    "n",
+    ","
+   ],
+   "hashtags": [
+    "spainelections",
+    "ppmajority",
+    "vox"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 1100000,
+     "jaime": 150900,
+     "commentaires": 3679,
+     "partages": 11500,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    },
+    {
+     "id": "7713711371636067623",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7713711371636067623",
+     "vues": 1100000,
+     "jaime": 72600,
+     "commentaires": 2492,
+     "partages": 5644,
+     "date": 1795988380,
+     "texte": "Législatives anticipées en Espagne: la droite obtient la majorité absolue avec l'extrême droite, après dépouillement de près de 75% des bulletins",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713711371636067623?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f98e264b1c",
+   "score": 130,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 2200000,
+   "jaime": 223500,
+   "commentaires": 6171,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
    "titre": "Femme condamnée pour pleurer sur banc",
    "resume": "Une femme a été sanctionnée pour avoir pleuré sur un banc de parc.",
    "mots_cles": [
@@ -4329,6 +4399,62 @@
    "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
+   "titre": "Danois 112 ans rattrapé par passé nazi",
+   "resume": "Une célébrité danoise de 112 ans est confrontée à son passé nazi alors qu’elle s’apprêtait à lancer une émission de télé‑réalité. Le scandale relance le débat sur la mémoire historique.",
+   "mots_cles": [
+    "D",
+    "a",
+    "n",
+    "o",
+    "i",
+    "s"
+   ],
+   "mots_cles_en": [
+    "D",
+    "a",
+    "n",
+    "i",
+    "s",
+    "h"
+   ],
+   "hashtags": [
+    "danishcelebrity",
+    "nazipast",
+    "realitytv"
+   ],
+   "insolite": 8,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713670831854898454",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
+     "vues": 2000000,
+     "jaime": 213300,
+     "commentaires": 1498,
+     "partages": 8751,
+     "date": 1795978921,
+     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "ae4a93dbf8",
+   "score": 60,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 2000000,
+   "jaime": 213300,
+   "commentaires": 1498,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
    "titre": "Femen manifestent devant le Sénat pour les victimes de violences",
    "resume": "Des militantes de Femen ont occupé le devant du Sénat à Paris le 25 novembre, réclamant l’adoption d’une loi contre les violences faites aux femmes et aux enfants.",
    "mots_cles": [
@@ -4829,6 +4955,62 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
+   "titre": "Marine Musique : nouveau single et technique sommeil",
+   "resume": "Marine partage sa méthode pour s’endormir et annonce la sortie de son album « Le feu, le brasier, le magma ». Elle part en tournée avec un concert au Zénith de Paris le 7 mars.",
+   "mots_cles": [
+    "M",
+    "a",
+    "r",
+    "i",
+    "n",
+    "e"
+   ],
+   "mots_cles_en": [
+    "M",
+    "a",
+    "r",
+    "i",
+    "n",
+    "e"
+   ],
+   "hashtags": [
+    "marinesong",
+    "sleeptechnique",
+    "newalbum"
+   ],
+   "insolite": 3,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829085390572822",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
+     "vues": 2700000,
+     "jaime": 226200,
+     "commentaires": 1369,
+     "partages": 16800,
+     "date": 1795856400,
+     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "67f50041dc",
+   "score": 32,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 2700000,
+   "jaime": 226200,
+   "commentaires": 1369,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
    "titre": "TAS sacrifie le titre AFCON au Sénégal",
    "resume": "Le Tribunal Arbitral du Sport a confirmé le Sénégal champion de la Coupe d’Afrique des Nations 2025 après la décision de la CAF. Le titre avait été initialement retiré puis réattribué.",
    "mots_cles": [
@@ -5115,6 +5297,62 @@
    "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
+   "titre": "Cricket à moto : exploit viral au Pakistan",
+   "resume": "Mehran Khan a attrapé une balle de cricket en roulant à moto, vidéo devenue virale. Il a reçu une prime de 10 000 roupies pakistanaises pour cet exploit.",
+   "mots_cles": [
+    "P",
+    "a",
+    "k",
+    "i",
+    "s",
+    "t"
+   ],
+   "mots_cles_en": [
+    "P",
+    "a",
+    "k",
+    "i",
+    "s",
+    "t"
+   ],
+   "hashtags": [
+    "cricketmotorcycle",
+    "viralstunt",
+    "pakistan"
+   ],
+   "insolite": 6,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713550824063929613",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
+     "vues": 1200000,
+     "jaime": 85200,
+     "commentaires": 665,
+     "partages": 3311,
+     "date": 1795951069,
+     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "535c4f7a5e",
+   "score": 24,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 1200000,
+   "jaime": 85200,
+   "commentaires": 665,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
    "titre": "Obama aide banque alimentaire à Chicago",
    "resume": "Barack et Michelle Obama ont surpris les travailleurs d'une banque alimentaire à Chicago, aidant à emballer des produits frais pour la distribution.",
    "mots_cles": [
@@ -5394,6 +5632,65 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
+   "titre": "Paris 9AM : gradins comme sièges de café",
+   "resume": "Le coffee shop 9AM, installé dans le 2ᵉ arrondissement, attire l’attention avec ses gradins servant d’assises. Le concept suscite à la fois curiosité et critiques sur les réseaux.",
+   "mots_cles": [
+    "P",
+    "a",
+    "r",
+    "i",
+    "s",
+    ","
+   ],
+   "mots_cles_en": [
+    "P",
+    "a",
+    "r",
+    "i",
+    "s",
+    ","
+   ],
+   "hashtags": [
+    "pariscafé",
+    "bleacherseating",
+    "9amcoffee"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7712906369782877473",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7712906369782877473",
+     "vues": 1300000,
+     "jaime": 161000,
+     "commentaires": 531,
+     "partages": 7403,
+     "date": 1795800947,
+     "texte": "Depuis son ouverture début novembre dans le IIe arrondissement de Paris, le coffee shop 9AM agite les réseaux sociaux. En cause, des gradins qui font office d’assises et qui agacent autant qu’ils intriguent.  !! paris,café,consommation,macha,réseaux sociaux,humour #sinformersurtiktok #leparisien",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712906369782877473?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "dc8008daf0",
+   "score": 16,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 1300000,
+   "jaime": 161000,
+   "commentaires": 531,
+   "hashtags_viraux": [
+    "sinformersurtiktok",
+    "leparisien"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
    "titre": "Le coffee shop 9AM agite Paris avec ses gradins",
    "resume": "Le nouveau café 9AM du 2ᵉ arrondissement propose des gradins comme sièges, suscitant curiosité et débats sur les réseaux sociaux depuis son ouverture début novembre.",
    "mots_cles": [
@@ -5448,6 +5745,118 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T16:48:20+01:00"
+  },
+  {
+   "titre": "Photos d’élèves volées circulent sur Discord",
+   "resume": "Six étudiantes du lycée Flora Tristan ont découvert que leurs photos privées étaient diffusées sur un serveur Discord à caractère pornographique. L’affaire soulève des questions sur la protection des données personnelles.",
+   "mots_cles": [
+    "p",
+    "h",
+    "o",
+    "t",
+    "o",
+    "s"
+   ],
+   "mots_cles_en": [
+    "s",
+    "t",
+    "o",
+    "l",
+    "e",
+    "n"
+   ],
+   "hashtags": [
+    "photoleak",
+    "discord",
+    "privacybreach"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "Noisy-le-Grand",
+   "videos": [
+    {
+     "id": "7713177915671776551",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7713177915671776551",
+     "vues": 1100000,
+     "jaime": 68500,
+     "commentaires": 691,
+     "partages": 17200,
+     "date": 1795864172,
+     "texte": "À Noisy-le-Grand (Seine-Saint-Denis), six élèves du lycée Flora Tristan ont découvert que des photos d'elles, volées sur leurs réseaux sociaux, circulaient à leur insu sur un serveur Discord à caractère p0rn0graphique. Cette plateforme de partage de contenus amateurs soulève de graves questions quant au consentement et à l'âge des jeunes femmes qui s'y retrouvent diffusées par des membres anonymes",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713177915671776551?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3695975488",
+   "score": 14,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 1100000,
+   "jaime": 68500,
+   "commentaires": 691,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
+   "titre": "Femen protestent devant le Sénat pour les femmes",
+   "resume": "Des militantes de Femen ont manifesté devant le Sénat français le 25 novembre, dénonçant les violences faites aux femmes. Elles réclament l’adoption d’une loi renforçant la protection des victimes.",
+   "mots_cles": [
+    "F",
+    "e",
+    "m",
+    "e",
+    "n",
+    ","
+   ],
+   "mots_cles_en": [
+    "F",
+    "e",
+    "m",
+    "e",
+    "n",
+    ","
+   ],
+   "hashtags": [
+    "femen",
+    "womenrights",
+    "senateprotest"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713283458151370006",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7713283458151370006",
+     "vues": 1200000,
+     "jaime": 35900,
+     "commentaires": 739,
+     "partages": 19400,
+     "date": 1795888759,
+     "texte": "🟣 \"Aux femmes assassinées, la patrie indifférente ! Aux enfants vi*lés, la patrie indifférente !\" : à l'occasion de la journée internationale de lutte contre les violences faites aux femmes du 25 novembre, des Femen se sont mobilisés ce samedi devant le Sénat pour exiger l'adoption de la loi intégrale contre les violences sexuelles et sexistes, qui doit être examinée prochainement par la chambre h",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713283458151370006?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "fb96eab984",
+   "score": 13,
+   "derniere_vue": 1796054900.1901388,
+   "vues": 1200000,
+   "jaime": 35900,
+   "commentaires": 739,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
    "titre": "Voiture s'écrase sur l'escalier du ciel à Tianmen",
