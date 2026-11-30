@@ -75,6 +75,7 @@ REGLES = [
     ("P9", "Un bâtiment s'effondre, un véhicule se renverse : l'action est convertie si elle est donnée à l'autre."),
     ("P10", "L'altitude d'un objet au sol est toujours 0 ; un avion ou un hélicoptère qui vole est au-dessus de 15 m."),
     ("P11", "Un objet ne se percute pas lui-même ; une cible doit exister dans la scène."),
+    ("P12", "Un avion ne roule que sur une piste (aéroport) ; ailleurs il est EN VOL (60 m au moins) et « avancer » devient « voler »."),
     ("C1", "Rien n'agit après sa destruction : un objet explosé, coulé ou effondré ne roule plus, ne freine plus, ne percute plus."),
     ("C2", "Un objet renversé ne roule plus (il peut encore fuir, brûler ou exploser)."),
     ("C3", "Une cause avant sa conséquence : un choc raconté après que sa cible a brûlé, fui, s'est renversée ou a été détruite est remis juste avant."),
@@ -157,6 +158,20 @@ def appliquer(sc, journal=print, texte="", phrases=None):
         t = o.get("type")
         if t not in AERIENS + VOLANTS + AQUATIQUES and float(o.get("altitude") or 0) != 0:
             note("P10", f"{t} posé au sol (altitude {o.get('altitude')})"); o["altitude"] = 0
+    # P12 (séisme de LA du 30/11 : le « vol Delta » qui interrompt son atterrissage roulait sur une rue de la ville)
+    if sc.get("decor") not in ("aeroport", "piste"):
+        for o in objets:
+            if o.get("type") != "avion":
+                continue
+            les_siennes = [a for a in actions if a["objet"] == o["id"]]
+            if any(a["faire"] in ("tomber", "se_coucher", "exploser", "bruler", "heurter") for a in les_siennes):
+                continue                                                 # avion accidenté : laissé tel quel
+            if float(o.get("altitude") or 0) < 60:
+                note("P12", f"{o['id']} : avion hors aéroport mis en vol"); o["altitude"] = 60
+            for a in les_siennes:
+                if a["faire"] == "avancer":
+                    a["faire"] = "voler"; a["altitude"] = max(60.0, float(a.get("altitude") or 0))
+                    note("P12", f"{o['id']} « avancer » → « voler »")
     for a in actions:
         if a.get("faire") == "voler" and a.get("altitude") is not None and float(a["altitude"]) < 15:
             a["altitude"] = 15

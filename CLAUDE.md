@@ -1278,3 +1278,11 @@ par défaut) ; 2) « 5 MAGNITUDE » → « MAGNITUDE 5 » (`gabarits.chiffre_et_
 catégorie, alerte… ; `realisateur._ordre_unite` pour toute étiquette) ; 3) « …ni de gros dégât La maire Karen Bass assure… »
 recollé APRÈS `corriger_texte` (par la vérification des sources) → `decouper` relance `_phrases_collees` avant de couper.
 Tests : `TestSeismeLosAngeles`, `TestSeismeLosAngelesTexte`.
+- **Vidéo finie du séisme (30/11, 67 s, 50/100, « à vérifier »)** → règles : 1) « une raffinerie a craché des flammes » jamais
+  montré (« le feu est montré » manquant) → un FEU raconté pendant une catastrophe naturelle brûle sur un bâtiment à l'écart, à
+  sa phrase (`gabarits.FEU_SECONDAIRE`, `site_en_feu` : entrepôt pour raffinerie / usine, maison, sinon immeuble ; jamais si
+  « aucun incendie ») ; 2) le « vol Delta » qui interrompt son atterrissage roulait dans une rue → règle P12 (`physique`) : hors
+  aéroport / piste, un avion est EN VOL (60 m au moins), « avancer » devient « voler » (avion accidenté laissé tel quel) ;
+  3) « texte un peu court (55 s) » resté GRAVE alors que le contrôle final avait ajouté 2 phrases (vidéo de 67 s) → à l'étape
+  règles, la durée RÉELLE (≥ 61 s) clôt les problèmes de texte trop court. 43 → 44 règles de reconstitution.
+  Tests : `TestSeismeLosAngelesFini`.

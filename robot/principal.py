@@ -587,6 +587,12 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         for l in B.lignes:
             if not l["corrige"] and l.get("ecran") is not None and l["ecran"] not in uids:
                 l.update(corrige=True, solution="phrase retirée")
+        # (séisme de LA du 30/11 : « texte un peu court (55 s) » restait ouvert et GRAVE alors que le contrôle final avait
+        # ajouté 2 phrases de faits : vidéo de 67 s) : la durée RÉELLE de la vidéo finie tranche
+        if float(E.get("duree") or 0) >= 61:
+            for l in B.lignes:
+                if not l["corrige"] and l["niveau"] == "texte" and re.search(r"\bcourt\b", l["probleme"]):
+                    l.update(corrige=True, solution=f"vidéo finie de {float(E['duree']):.0f} s")
         E["regles"] = [x["message"] for x in pbs]
         for x in pbs:
             B.ouvrir("regles", x["message"], None if x.get("ecran") is None else controle.uid(script, x["ecran"]), "grave")

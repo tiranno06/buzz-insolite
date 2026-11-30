@@ -877,6 +877,41 @@ class TestSeismeLosAngeles(unittest.TestCase):
         self.assertEqual(realisateur._ordre_unite("21 BLESSÉS"), "21 BLESSÉS")
 
 
+class TestSeismeLosAngelesFini(unittest.TestCase):
+    """Vidéo finie du séisme de LA (30/11, 50/100) : feu de raffinerie jamais montré, avion Delta qui roulait en ville."""
+
+    def test_feu_raconte_pendant_un_seisme_montre(self):
+        from robot import gabarits
+        s = {"phrases": [{"ecrit": t, "voix": t} for t in [
+            "9h30, la terre gronde.", "Los Angeles tremble sous un séisme de magnitude cinq.",
+            "Une raffinerie du groupe Chevron a craché des flammes.", "Pas de gros dégât.", "Et toi ?"]]}
+        f = {"type": "seisme", "acteurs": [], "deroule": []}
+        gabarits._naturel(f, s)
+        site = next(a for a in f["acteurs"] if a["id"] == "site_en_feu")
+        self.assertEqual(site["type"], "entrepot")
+        self.assertIn(dict(phrase=2, qui="site_en_feu", action="bruler"), f["deroule"])
+
+    def test_pas_de_feu_invente(self):
+        from robot import gabarits
+        s = {"phrases": [{"ecrit": t, "voix": t} for t in [
+            "Accroche.", "Un séisme frappe la ville.", "Aucun incendie n'a été signalé.", "Et toi ?"]]}
+        f = {"type": "seisme", "acteurs": [], "deroule": []}
+        gabarits._naturel(f, s)
+        self.assertFalse(any(d["action"] == "bruler" for d in f["deroule"]))
+
+    def test_avion_hors_aeroport_en_vol(self):
+        from robot import physique
+        sc = {"type": "3d", "decor": "ville", "objets": [{"id": "avion_delta", "type": "avion"}],
+              "actions": [{"objet": "avion_delta", "faire": "avancer", "phrase": 4, "duree": 2.2, "vers_position": 0}]}
+        physique.appliquer(sc, journal=lambda *a: None)
+        self.assertGreaterEqual(sc["objets"][0]["altitude"], 60)
+        self.assertEqual(sc["actions"][0]["faire"], "voler")
+        sc2 = {"type": "3d", "decor": "aeroport", "objets": [{"id": "a", "type": "avion"}],
+               "actions": [{"objet": "a", "faire": "avancer", "phrase": 1, "vers_position": 0}]}
+        physique.appliquer(sc2, journal=lambda *a: None)
+        self.assertEqual(sc2["actions"][0]["faire"], "avancer")           # sur la piste, il roule
+
+
 class TestSeismeLosAngelesTexte(unittest.TestCase):
     def test_phrase_collee_par_une_majuscule_separee_a_la_fin(self):
         t = ("12h30, les pompiers de Los Angeles ne rapportent pas de blessé ni de gros dégât La maire Karen Bass assure "

@@ -266,7 +266,19 @@ def _naturel(f, script):
         tombe = _phrase_si(script, r"arbres?\b[^.]{0,30}(?:tomb|d[ée]racin|arrach|abattu)")   # (30/11) seulement si c'est dit
         if tombe is not None:
             d.append(dict(phrase=tombe, qui="arbre_tombe", action="tomber"))
+    # (séisme de LA du 30/11 : « une raffinerie a craché des flammes » jamais montré) : un FEU raconté pendant une
+    # catastrophe naturelle (raffinerie, usine, maison…) est montré sur un bâtiment à l'écart, à sa phrase
+    feu = None if typ == "feu_foret" else _phrase_si(script, FEU_SECONDAIRE)
+    if feu is not None and not re.search(r"\b(?:sans|aucun|pas d['e]) ?(?:feu|incendie|flamme)", script["phrases"][feu]["ecrit"].lower()):
+        t_feu = script["phrases"][feu]["ecrit"].lower()
+        type_ = "entrepot" if re.search(r"raffiner|usine|entrep[ôo]t|d[ée]p[ôo]t|industri|centrale|cuve", t_feu) else \
+                "maison" if re.search(r"maison|pavillon|villa", t_feu) else "immeuble"
+        a.append(dict(id="site_en_feu", type=type_, role="", position=70, z=-46))
+        d.append(dict(phrase=feu, qui="site_en_feu", action="bruler"))
     f["acteurs"], f["deroule"] = a, d
+
+
+FEU_SECONDAIRE = r"flamm|incendi|en feu|br[ûu]l[eé]|\bfeu\b|embras"
 
 
 def _completer(f, script):
