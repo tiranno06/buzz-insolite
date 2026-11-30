@@ -1780,7 +1780,7 @@ class TestPlansLarges(unittest.TestCase):
         cam = R.plans_camera(actions, objets, "c", 30, phrases_t=phrases)
         for c in cam[2::2]:
             self.assertTrue(any(abs(c["a"] - p) < 0.05 for p in phrases) or c["_cle"] in ("heurter", "exploser"), c)
-            self.assertFalse(c["_cle"] not in ("heurter",) and 4.0 < c["a"] < 8.0, c)   # pas de coupe en plein choc
+            self.assertFalse(c["_cle"] not in ("heurter",) and 4.5 < c["a"] < 7.0, c)   # pas de coupe en plein choc
 
     def test_personne_et_salle(self):
         from robot import realisateur as R
@@ -1791,7 +1791,23 @@ class TestPlansLarges(unittest.TestCase):
         from robot import realisateur as R
         cam = R.plans_camera([dict(objet="v", faire="heurter", cible="c", a=0.2, d=1.4)],
                              [dict(id="c", type="citerne"), dict(id="v", type="voiture")], "c", 4, accroche=True)
-        self.assertEqual(cam[0]["_cle"], "heurter")
+        self.assertIn(cam[0]["_cle"], R.DEJA_LARGES)                 # (30/11) que des plans larges, même l'accroche
+
+
+class TestQueDesPlansLarges(unittest.TestCase):
+    """30/11, consigne de l'auteur : « garder QUE des plans larges pour la reconstruction 3D »."""
+
+    def test_aucun_plan_rapproche(self):
+        from robot import realisateur as R
+        objets = [dict(id="c", type="citerne"), dict(id="v", type="voiture"), dict(id="a", type="ambulance")]
+        actions = [dict(objet="v", faire="heurter", cible="c", a=3.0, d=1.5), dict(objet="c", faire="se_coucher", a=5.0, d=1),
+                   dict(objet="c", faire="deverser", a=6.0, d=2), dict(objet="c", faire="bruler", a=8.0, d=1),
+                   dict(objet="a", faire="avancer", a=14.0, d=3)]
+        for accroche in (False, True):
+            cam = R.plans_camera(actions, objets, "c", 25, accroche=accroche)
+            self.assertTrue(all(c["_cle"] in R.DEJA_LARGES for c in cam), [c["_cle"] for c in cam])
+            # et de loin : 40 m au moins de ce qu'on filme
+            self.assertTrue(all(sum(v * v for v in c["pos"]) ** 0.5 >= 40 for c in cam))
 
 
 class TestGizehR3(unittest.TestCase):

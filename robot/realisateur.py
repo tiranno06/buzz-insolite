@@ -405,6 +405,11 @@ PETITS = {"personne": 0.45, "chat": 0.25, "poussin": 0.25, "oiseau": 0.3, "poiss
 CADRES = {"large": "large", "cote": "heurter", "face": "se_coucher", "dessus": "deverser", "suivi": "avancer", "maquette": "maquette",
           "interieur": "interieur"}
 PLANS_PLUS = {"maquette": ([-48, 52, 48], [-40, 44, 40]), "interieur": ([1.2, 2.1, 0], [1.2, 2.1, 0])}
+# (30/11, CONSIGNE DE L'AUTEUR : « garder QUE des plans larges pour la reconstruction 3D ») : tout plan devient un plan large
+# (large, vu d'en haut, ou les grands plans de catastrophe / maquette), choc, explosion et accroche compris ; les côtés
+# changent d'un plan à l'autre (COTES) pour que la scène vive quand même
+PLANS_LARGES_SEULEMENT = True
+DEJA_LARGES = ("large", "haut", "maquette", "trembler", "inonder", "effondrer", "tempete", "exploser")
 
 
 def plans_camera(actions, objets, principal, duree, cadres=None, dense=False, accroche=False, phrases_t=None, decor=None):
@@ -553,10 +558,14 @@ def _cam(coupes, types, duree, dense=False, feux=None, principal=None, accroche=
     coeur = principal or coupes[0][2]
     coupes = [(d, "large" if c == "interieur" else c,
                coeur if str(s_).startswith(("bouchon", "circulation", "trafic")) else s_) for d, c, s_ in coupes]
+    if PLANS_LARGES_SEULEMENT:                          # (30/11) que des plans larges : rapprochés → large / vu d'en haut
+        coupes = [(d, c if c in DEJA_LARGES else ("haut" if c in ("deverser", "bruler") else "large"), s_) for d, c, s_ in coupes]
     coupes = _plans_larges(sorted(coupes, key=lambda c: c[0]), principal or coupes[0][2], accroche)
     if feux:                                            # une fois le feu pris, les plans larges restent centrés sur lui
         brasier = min(feux, key=feux.get)               # (Le Caire, 27/11 : plan large sur la police, feu hors de l'image)
-        coupes = [(d, c, brasier if c in ("large", "haut") and d >= feux[brasier] else s_) for d, c, s_ in coupes]
+        # (30/11, plans larges seulement) un plan large sur les secours ou un engin qui ARRIVE reste centré sur eux
+        coupes = [(d, c, brasier if c in ("large", "haut") and d >= feux[brasier]
+                   and types.get(s_) not in SECOURS_3D + ("bulldozer",) else s_) for d, c, s_ in coupes]
     # jamais plus de 6 s sur le même plan (Gizeh r2, 27/11 : 16 s figées) : on varie l'angle sur ce qu'on filmait
     variantes, plein, k = ("large", "haut", "large"), [], 0   # (large, vu d'en haut : jamais un rapproché de remplissage)
     for i, (d, c, s_) in enumerate(coupes):

@@ -9,6 +9,11 @@ d'oublié) ; cartes, chiffres, échelles, avant / après ne sont que des COMPLÉ
 Toute nouvelle famille de sujet, tout nouveau décor ou objet sert ce but ; chaque défaut vu sur une vraie vidéo devient une règle.
 **CONSIGNE PERMANENTE DE L'AUTEUR (28/11, après la r7) : JAMAIS de plan serré (plan MOYEN au minimum) et JAMAIS de
 micro-changements de plan.** Code du cadreur (`realisateur._plans_stables`, `_sur_la_parole`, `scenes3d.correctionDuPlan`).
+**CONSIGNE PERMANENTE DE L'AUTEUR (30/11) : QUE des plans LARGES pour la reconstitution 3D**, choc, explosion et accroche
+compris : `realisateur.PLANS_LARGES_SEULEMENT` (vrai) → tout plan devient « large » ou « haut » (vu d'en haut ; feu et fuite),
+seuls les grands plans de catastrophe / maquette / explosion restent (`DEJA_LARGES`), 40 m au moins de ce qu'on filme ; les
+côtés changent d'un plan à l'autre (`COTES`) ; un plan large sur les secours ou le bulldozer reste centré sur eux (jamais
+recentré sur le brasier). Tests : `TestQueDesPlansLarges`.
 
 Robot de vidéos TikTok « Buzz et insolite » : il repère les actualités du monde entier qui buzzent sur TikTok, écrit
 une vidéo ORIGINALE sur le sujet (articles de presse + vraies images libres de droits + voix de synthèse) et la publie par Buffer.
