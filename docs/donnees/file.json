@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261130-135134-1-r2",
-   "tag": "v-20261130-135134-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261130-135134-1-r2/buzz-20261130-135134-1-r2.mp4",
+   "id": "20261130-135134-1-r3",
+   "tag": "v-20261130-135134-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261130-135134-1-r3/buzz-20261130-135134-1-r3.mp4",
    "titre": "Séisme 5.0 à Los Angeles",
    "accroche": "SÉISME 5.0 À LOS",
    "sujet_id": "0e20f9d396",
@@ -25,7 +25,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 62.4,
+   "duree": 61.6,
    "sources": [
     {
      "media": "letemps.ch",
@@ -123,13 +123,13 @@
     "montres": 3
    },
    "temoins": {
-    "images": 37,
-    "vu": "en plein jour ; ville ; immeubles bas autour ; débris sur la chaussée ; repères visibles : « Terminal 7 », « Nov. 28, 2026 », « Credit: Airline Videos Live Nov. 28, 2026 », « Manhattan Beach, California » ; pendant :  ; apres : "
+    "images": 43,
+    "vu": "en plein jour ; ville ; immeubles bas autour ; 4 × voiture bleu intact (bas cote) ; bus blanc intact ; débris sur la chaussée ; repères visibles : « Terminal 7 », « Credit: Airline Videos Live Nov. 28, 2026 », « Manhattan Beach, California », « BOCCATO'S GROCERIES » ; pendant :  ; apres : "
    },
    "conflits": [],
    "gabarit": "seisme",
    "essai": false,
-   "cree_le": "2026-11-30T16:11:30+01:00",
+   "cree_le": "2026-11-30T16:42:23+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 0,
@@ -138,80 +138,25 @@
      "restant_minute": "0"
     },
     "groq": {
-     "appels": 8,
-     "refus": 28,
-     "erreurs": 7,
-     "restant_demandes": "992",
+     "appels": 2,
+     "refus": 2,
+     "erreurs": 6,
+     "restant_demandes": "998",
      "limite_demandes": "1000",
-     "restant_mots": "8000"
+     "restant_mots": "3998"
     },
     "gemini": {
-     "appels": 48,
-     "refus": 1,
-     "erreurs": 4
+     "appels": 31,
+     "refus": 2,
+     "erreurs": 5
     }
    },
-   "fabrication_s": 1297,
+   "fabrication_s": 732,
    "controles": {
     "note": 100,
-    "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 58 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 58 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 58 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 58 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 58 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "texte un peu court (environ 58 s)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "vidéo finie de 62 s"
-     }
-    ],
+    "lignes": [],
     "sautes": [],
-    "corriges": 6,
+    "corriges": 0,
     "restants": 0,
     "graves_restants": 0
    },
@@ -219,23 +164,22 @@
    "preuves": [],
    "couverture_ms": 800,
    "durees": {
-    "texte": 364,
-    "images": 271,
-    "voix": 404,
-    "montage": 445,
-    "controle_final": 59,
+    "voix": 131,
+    "images": 223,
+    "montage": 417,
+    "controle_final": 68,
     "regles": 1,
     "chef": 5,
-    "rangement": 6
+    "rangement": 7
    },
    "refaite": {
-    "de": "20261130-135134-1-r1",
-    "etape": "texte",
-    "remarque": "Épicentre : au sud-ouest de Manhattan Beach, en mer (pas sous la ville) ; virgules décimales ; phrase d'accroche séparée"
+    "de": "20261130-135134-1-r2",
+    "etape": "images",
+    "remarque": "L'avion Delta reste en vol (il ne se pose jamais dans la rue)"
    },
    "statut": "nouvelle",
-   "refaite_de": "20261130-135134-1-r1",
-   "apercu": "donnees/storyboards/20261130-135134-1-r2.json"
+   "refaite_de": "20261130-135134-1-r2",
+   "apercu": "donnees/storyboards/20261130-135134-1-r3.json"
   },
   {
    "id": "20261127-190259-1-r18",
