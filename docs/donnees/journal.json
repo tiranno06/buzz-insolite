@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-30T10:44:36+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 82 sujet(s) au-dessus des seuils — en tête : « Séisme 5.0 frappe Los Angeles »"
+  },
+  {
    "date": "2026-11-30T10:15:39+01:00",
    "niveau": "info",
    "texte": "🔁 « Camion-citerne en feu à Gizeh » refaite (tout) : note 75/100, corrige : « r16 : voix refaite sans redessiner, partie du bilan ≠ contradiction, date du jour donnée aux IA, carte de jour acceptée (IA remises à zéro) » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T09:59:33+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 37 sujet(s) au-dessus des seuils — en tête : « Maresées exceptionnelles menacent l'Oregon et la Californie »"
-  },
-  {
-   "date": "2026-11-25T09:07:59+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Macron sauveur en urgence » refaite (controle) : note 35/100 — l'ancienne version est remplacée"
   }
  ]
 }

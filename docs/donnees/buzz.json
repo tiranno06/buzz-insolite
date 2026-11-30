@@ -1,149 +1,149 @@
 {
- "maj": "2026-11-30T08:43:39+01:00",
+ "maj": "2026-11-30T10:44:34+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:24+01:00"
+   "le": "2026-11-30T10:42:35+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:28+01:00"
+   "le": "2026-11-30T10:42:38+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:36+01:00"
+   "le": "2026-11-30T10:42:42+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:39+01:00"
+   "le": "2026-11-30T10:42:45+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:42+01:00"
+   "le": "2026-11-30T10:42:48+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T08:41:46+01:00"
+   "le": "2026-11-30T10:42:51+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:49+01:00"
+   "le": "2026-11-30T10:42:54+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:53+01:00"
+   "le": "2026-11-30T10:42:57+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:41:58+01:00"
+   "le": "2026-11-30T10:43:00+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:01+01:00"
+   "le": "2026-11-30T10:43:03+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:05+01:00"
+   "le": "2026-11-30T10:43:06+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:08+01:00"
+   "le": "2026-11-30T10:43:09+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:11+01:00"
+   "le": "2026-11-30T10:43:12+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T08:42:15+01:00"
+   "le": "2026-11-30T10:43:15+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:18+01:00"
+   "le": "2026-11-30T10:43:19+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:22+01:00"
+   "le": "2026-11-30T10:43:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:26+01:00"
+   "le": "2026-11-30T10:43:25+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:29+01:00"
+   "le": "2026-11-30T10:43:29+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:33+01:00"
+   "le": "2026-11-30T10:43:32+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:38+01:00"
+   "le": "2026-11-30T10:43:35+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:41+01:00"
+   "le": "2026-11-30T10:43:38+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:45+01:00"
+   "le": "2026-11-30T10:43:42+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:49+01:00"
+   "le": "2026-11-30T10:43:45+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:54+01:00"
+   "le": "2026-11-30T10:43:48+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:42:57+01:00"
+   "le": "2026-11-30T10:43:51+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:43:01+01:00"
+   "le": "2026-11-30T10:43:54+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:43:05+01:00"
+   "le": "2026-11-30T10:43:57+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T08:43:08+01:00"
+   "le": "2026-11-30T10:44:00+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 2,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -1394,82 +1394,6 @@
    "reserve_le": "2026-11-27T12:45:19+01:00"
   },
   {
-   "titre": "GTA 6 : caméraman viral et hommage à l’orque",
-   "resume": "Un caméraman a réalisé une séquence qui a rapidement fait le tour du web, tandis que les développeurs de GTA 6 ont intégré un hommage à l’orque Tokitae dans le jeu. Les deux vidéos ont généré de nombreux commentaires parmi les joueurs.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    "6",
-    ",",
-    " "
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    "6",
-    ",",
-    " "
-   ],
-   "hashtags": [
-    "gta6",
-    "gaming",
-    "viral",
-    "orca"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712092395827137806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712092395827137806",
-     "vues": 6900000,
-     "jaime": 886800,
-     "commentaires": 8105,
-     "partages": 140200,
-     "date": 1795611455,
-     "texte": "The cameraman deserves an Oscar 👏😭 🎥 @GTAboy AWAL  #gta6 #gaming #viral #rockstargames #gta",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712092395827137806?description=1&music_info=1"
-    },
-    {
-     "id": "7712145580939693325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712145580939693325",
-     "vues": 1600000,
-     "jaime": 260600,
-     "commentaires": 904,
-     "partages": 9077,
-     "date": 1795623836,
-     "texte": "Players have spotted what appears to be a tribute to Tokitae, also known as Lolita, in GTA 6's Vice City Oceanarium, which features a captive orca and a side mission to free it. The real-life whale was captured off Washington state in 1970 and spent 53 years at Miami Seaquarium before dying in August 2023, aged 57. The Easter egg comes as GTA 6 enjoys a record-breaking launch following years of an",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712145580939693325?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "4e7217c157",
-   "score": 576,
-   "derniere_vue": 1795681459.0605276,
-   "vues": 8500000,
-   "jaime": 1147400,
-   "commentaires": 9009,
-   "hashtags_viraux": [
-    "gta6",
-    "gaming",
-    "viral",
-    "rockstargames",
-    "gta"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T09:24:28+01:00"
-  },
-  {
    "titre": "Escalator accéléré force étudiants à sauter à Dhaka",
    "resume": "Un escalier roulant de l'Université BRAC à Dhaka s'est mis à fonctionner à grande vitesse, obligeant les étudiants à sauter pour éviter d'être emportés. L'incident a été filmé en décembre 2025 et a suscité l'inquiétude.",
    "mots_cles": [
@@ -2166,6 +2090,56 @@
    "vu_le": "2026-11-27T08:15:09+01:00"
   },
   {
+   "titre": "Résidence senior : les aînés jouent à GTA",
+   "resume": "Des résidents d'une maison de retraite ont été filmés en train de jouer à Grand Theft Auto, montrant que les jeux vidéo attirent aussi les plus âgés. La vidéo a rapidement fait le buzz sur les réseaux.",
+   "mots_cles": [
+    "seniors GTA",
+    "jeux vidéo seniors",
+    "résidence senior"
+   ],
+   "mots_cles_en": [
+    "senior GTA",
+    "elderly video games",
+    "senior residence"
+   ],
+   "hashtags": [
+    "seniors",
+    "gta",
+    "gaming"
+   ],
+   "insolite": 7,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712936506985319719",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
+     "vues": 5000000,
+     "jaime": 518600,
+     "commentaires": 3051,
+     "partages": 202900,
+     "date": 1795807974,
+     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6f40f3e14e",
+   "score": 272,
+   "derniere_vue": 1796031863.9311597,
+   "vues": 5000000,
+   "jaime": 518600,
+   "commentaires": 3051,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T08:01:39+01:00"
+  },
+  {
    "titre": "Navire flottant illusion optique aux Émirats",
    "resume": "Un cargo semble flotter au-dessus de l'eau près d'Ajman, aux Émirats arabes unis, à cause d'un mirage supérieur. Ce phénomène rare est dû à une déformation de la lumière par les différences de température.",
    "mots_cles": [
@@ -2217,6 +2191,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Célébrité danoise de 112 ans rattrapée par passé nazi",
+   "resume": "Une star danoise âgée de 112 ans a vu son passé nazi révélé alors qu'elle s'apprêtait à lancer une émission de télé‑réalité, provoquant un tollé médiatique.",
+   "mots_cles": [
+    "célébrité danoise",
+    "112 ans",
+    "passé nazi"
+   ],
+   "mots_cles_en": [
+    "Danish celebrity",
+    "112 years",
+    "Nazi past"
+   ],
+   "hashtags": [
+    "danemark",
+    "nazi",
+    "téléréalité"
+   ],
+   "insolite": 7,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713670831854898454",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
+     "vues": 1700000,
+     "jaime": 178800,
+     "commentaires": 1268,
+     "partages": 7437,
+     "date": 1795978921,
+     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "9a6e8a78d0",
+   "score": 255,
+   "derniere_vue": 1796031863.9311597,
+   "vues": 1700000,
+   "jaime": 178800,
+   "commentaires": 1268,
+   "hashtags_viraux": [],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
    "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
@@ -2502,56 +2526,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Enfant de trois ans court chez sa grand‑mère en Idaho",
-   "resume": "Un petit garçon de trois ans, interdit de rendre visite à sa grand‑mère, s'échappe de son domicile et parcourt près d'un kilomètre pour la rejoindre. Le trajet a été capturé par des caméras de surveillance.",
-   "mots_cles": [
-    "enfant",
-    "Idaho",
-    "fuite"
-   ],
-   "mots_cles_en": [
-    "child",
-    "Idaho",
-    "runaway"
-   ],
-   "hashtags": [
-    "enfant",
-    "idaho",
-    "fuite"
-   ],
-   "insolite": 3,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712881549607226638",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712881549607226638",
-     "vues": 2600000,
-     "jaime": 299100,
-     "commentaires": 2364,
-     "partages": 10800,
-     "date": 1795795213,
-     "texte": "This is the moment a three-year-old boy in Idaho set off on his own after being told he couldn’t visit his grandma, sneaking out of his home and running half a mile to her house. The little boy’s journey was captured on security cameras at both homes, with his grandmother alerting his mother once he arrived safely. She hopes the incident serves as a reminder of how quickly young children can wande",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712881549607226638?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e4be1910f6",
-   "score": 216,
-   "derniere_vue": 1795901882.503596,
-   "vues": 2600000,
-   "jaime": 299100,
-   "commentaires": 2364,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
    "titre": "Escalateur de l'Université BRAC s'emballe",
@@ -3049,6 +3023,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T08:43:39+01:00"
+  },
+  {
+   "titre": "Marine sort son album 'Le feu, le brasier, le magma'",
+   "resume": "La chanteuse Marine annonce la sortie de son nouvel album et une tournée en France, dont un concert au Zénith de Paris le 7 mars. Un nouveau single accompagne la sortie.",
+   "mots_cles": [
+    "Marine album",
+    "Le feu le brasier le magma",
+    "tournée Zénith Paris"
+   ],
+   "mots_cles_en": [
+    "Marine album",
+    "The fire the magma",
+    "Paris Zenith tour"
+   ],
+   "hashtags": [
+    "marine",
+    "album",
+    "concert"
+   ],
+   "insolite": 3,
+   "categorie": "culture",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7712829085390572822",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
+     "vues": 2600000,
+     "jaime": 219400,
+     "commentaires": 1311,
+     "partages": 16300,
+     "date": 1795856400,
+     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "dc7e858cde",
+   "score": 137,
+   "derniere_vue": 1796031863.9311597,
+   "vues": 2600000,
+   "jaime": 219400,
+   "commentaires": 1311,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
    "titre": "Accident de camion-citerne à Gizeh, incendie meurtrier",
@@ -4136,62 +4160,6 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
-   "titre": "Résidence senior : les aînés jouent à GTA",
-   "resume": "Une équipe de tournage a infiltré une résidence pour seniors où plusieurs résidents s'adonnent à des parties endiablées de Grand Theft Auto, montrant que les jeux vidéo ne connaissent pas d'âge. La vidéo a rapidement fait le buzz pour son côté inattendu.",
-   "mots_cles": [
-    "s",
-    "e",
-    "n",
-    "i",
-    "o",
-    "r"
-   ],
-   "mots_cles_en": [
-    "s",
-    "e",
-    "n",
-    "i",
-    "o",
-    "r"
-   ],
-   "hashtags": [
-    "seniors",
-    "gta",
-    "gaming"
-   ],
-   "insolite": 6,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 4900000,
-     "jaime": 511500,
-     "commentaires": 2992,
-     "partages": 200400,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "6f40f3e14e",
-   "score": 69,
-   "derniere_vue": 1796010239.3132837,
-   "vues": 4900000,
-   "jaime": 511500,
-   "commentaires": 2992,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T08:01:39+01:00"
-  },
-  {
    "titre": "Ms. Rachel profane, critique le silence sur Gaza",
    "resume": "L'animatrice pour enfants Ms. Rachel a publié une vidéo où elle utilise un langage grossier pour dénoncer le silence des célébrités face à la guerre en Israël‑Palestine. La prise de parole a suscité un débat sur le rôle des influenceurs.",
    "mots_cles": [
@@ -4594,6 +4562,56 @@
    "vu_le": "2026-11-26T13:26:29+01:00"
   },
   {
+   "titre": "Enfant de trois ans court chez sa grand-mère en Idaho",
+   "resume": "Un petit garçon de trois ans a quitté sa maison en secret pour se rendre à la maison de sa grand-mère, parcourant près d'un kilomètre. Le trajet a été enregistré par les caméras de sécurité des deux domiciles.",
+   "mots_cles": [
+    "enfant Idaho",
+    "course grand-mère",
+    "caméras sécurité"
+   ],
+   "mots_cles_en": [
+    "Idaho child",
+    "grandmother run",
+    "security cameras"
+   ],
+   "hashtags": [
+    "enfant",
+    "idaho",
+    "sécurité"
+   ],
+   "insolite": 5,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712881549607226638",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712881549607226638",
+     "vues": 3200000,
+     "jaime": 347600,
+     "commentaires": 2690,
+     "partages": 12600,
+     "date": 1795795213,
+     "texte": "This is the moment a three-year-old boy in Idaho set off on his own after being told he couldn’t visit his grandma, sneaking out of his home and running half a mile to her house. The little boy’s journey was captured on security cameras at both homes, with his grandmother alerting his mother once he arrived safely. She hopes the incident serves as a reminder of how quickly young children can wande",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712881549607226638?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e4be1910f6",
+   "score": 40,
+   "derniere_vue": 1796031863.9311597,
+   "vues": 3200000,
+   "jaime": 347600,
+   "commentaires": 2690,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
    "titre": "Phénomène météorologique capturé",
    "resume": "Un phénomène météorologique a été filmé par un réalisateur brésilien.",
    "mots_cles": [
@@ -4751,56 +4769,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Marine lance son album « Le feu »",
-   "resume": "La chanteuse Marine dévoile son nouvel album « Le feu, le brasier, le magma » disponible depuis le 27 novembre, avec une tournée nationale incluant un concert au Zénith de Paris le 7 mars. Une vidéo promotionnelle a été publiée sur la chaîne Konbini.",
-   "mots_cles": [
-    "Marine",
-    "Le feu",
-    "Zénith Paris"
-   ],
-   "mots_cles_en": [
-    "Marine",
-    "The Fire",
-    "Paris Zenith"
-   ],
-   "hashtags": [
-    "marine",
-    "lefeu",
-    "concert"
-   ],
-   "insolite": 2,
-   "categorie": "culture",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7712829085390572822",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
-     "vues": 2400000,
-     "jaime": 202500,
-     "commentaires": 1207,
-     "partages": 14900,
-     "date": 1795856400,
-     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "d0ce4f5c36",
-   "score": 37,
-   "derniere_vue": 1795988940.625667,
-   "vues": 2400000,
-   "jaime": 202500,
-   "commentaires": 1207,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:49:08+01:00"
   },
   {
    "titre": "Saisie de près de 2 000 plantes à Grenade",
@@ -5096,6 +5064,60 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
+   "titre": "GTA 6 rend hommage à la fille d'un développeur",
+   "resume": "Le nouveau GTA 6 comporte un mémorial virtuel dédié à la petite fille décédée d'un des développeurs de Rockstar, offrant un clin d'œil émouvant aux équipes du jeu.",
+   "mots_cles": [
+    "GTA 6 mémorial",
+    "Rockstar hommage",
+    "fille développeur"
+   ],
+   "mots_cles_en": [
+    "GTA 6 memorial",
+    "Rockstar tribute",
+    "developer's daughter"
+   ],
+   "hashtags": [
+    "gta6",
+    "memorial",
+    "rockstar"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829464136191246",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
+     "vues": 1800000,
+     "jaime": 151200,
+     "commentaires": 444,
+     "partages": 10500,
+     "date": 1795783110,
+     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "24495e8cbf",
+   "score": 28,
+   "derniere_vue": 1796031863.9311597,
+   "vues": 1800000,
+   "jaime": 151200,
+   "commentaires": 444,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": {
+    "recherche": "rockstar games",
+    "pays": "FR",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T12:13:49+01:00"
+  },
+  {
    "titre": "Décès d'un adolescent pousse à la campagne défibrillateurs",
    "resume": "Le décès mystérieux de Jack Thomas, 15 ans, en 2012 relance la campagne pour installer des défibrillateurs publics. Sa famille réclame un dépistage cardiaque obligatoire pour les jeunes.",
    "mots_cles": [
@@ -5377,63 +5399,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T16:45:48+01:00"
-  },
-  {
-   "titre": "GTA 6 rend hommage à la fille d'un développeur",
-   "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié à Evelyn, la petite fille décédée d’un des développeurs. Cette initiative émouvante rend hommage aux pertes personnelles au sein du studio.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "hashtags": [
-    "gta6",
-    "memorial",
-    "rockstar",
-    "hommage"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712829464136191246",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
-     "vues": 1700000,
-     "jaime": 148600,
-     "commentaires": 439,
-     "partages": 10400,
-     "date": 1795783110,
-     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "24495e8cbf",
-   "score": 20,
-   "derniere_vue": 1796017336.9801269,
-   "vues": 1700000,
-   "jaime": 148600,
-   "commentaires": 439,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T12:13:49+01:00"
   },
   {
    "titre": "Livreur DHL jette PS5 au Mexique",
