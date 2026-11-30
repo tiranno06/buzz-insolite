@@ -906,6 +906,10 @@ class TestSeismeLosAngelesFini(unittest.TestCase):
         physique.appliquer(sc, journal=lambda *a: None)
         self.assertGreaterEqual(sc["objets"][0]["altitude"], 60)
         self.assertEqual(sc["actions"][0]["faire"], "voler")
+        sc3 = {"type": "3d", "decor": "ville", "objets": [{"id": "avion", "type": "avion", "altitude": 60}],
+               "actions": [{"objet": "avion", "faire": "voler", "phrase": 3, "vers_position": -20}]}
+        physique.appliquer(sc3, journal=lambda *a: None)
+        self.assertGreaterEqual(sc3["actions"][0]["altitude"], 60)        # r2 : jamais posé dans la rue
         sc2 = {"type": "3d", "decor": "aeroport", "objets": [{"id": "a", "type": "avion"}],
                "actions": [{"objet": "a", "faire": "avancer", "phrase": 1, "vers_position": 0}]}
         physique.appliquer(sc2, journal=lambda *a: None)

@@ -1293,3 +1293,6 @@ Tests : `TestSeismeLosAngeles`, `TestSeismeLosAngelesTexte`.
   virgule décimale, milliers « 6.000 » et heures intacts ; 3) rédacteur en chef (grave) : « l'épicentre se situe en mer, sous
   Manhattan Beach » alors que les articles disaient « au sud-ouest de Manhattan Beach » → `CONSIGNE_VERIF` contrôle aussi la
   POSITION exacte des lieux. Tests : `TestSeismeLosAngelesR1`.
+- **Séisme de LA r2 (30/11, 62 s, 100/100)** : texte propre (virgules, accroche séparée, épicentre exact). Défaut : l'action
+  « voler » de l'avion SANS altitude visait l'altitude 0 → l'avion descendait se poser dans la rue → P12 : un avion hors
+  aéroport qui vole garde 60 m au moins ; `CONSIGNE_3D` : un avion / hélico / oiseau en vol n'est jamais « flotte ».

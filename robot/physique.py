@@ -172,6 +172,10 @@ def appliquer(sc, journal=print, texte="", phrases=None):
                 if a["faire"] == "avancer":
                     a["faire"] = "voler"; a["altitude"] = max(60.0, float(a.get("altitude") or 0))
                     note("P12", f"{o['id']} « avancer » → « voler »")
+                elif a["faire"] == "voler" and float(a.get("altitude") or 0) < 60:
+                    # (séisme de LA r2 du 30/11 : « voler » sans altitude = vers l'altitude 0 → l'avion se posait dans la rue)
+                    a["altitude"] = max(60.0, float(o.get("altitude") or 0))
+                    note("P12", f"{o['id']} reste en vol ({a['altitude']:.0f} m)")
     for a in actions:
         if a.get("faire") == "voler" and a.get("altitude") is not None and float(a["altitude"]) < 15:
             a["altitude"] = 15

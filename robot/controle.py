@@ -585,7 +585,8 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
 
 CONSIGNE_3D = """Tu contrôles une RECONSTITUTION 3D animée (style maquette) d'un fait divers, pour une vidéo TikTok. Pour chaque
 image on te donne la phrase dite à ce moment. Signale seulement les VRAIS défauts visibles :
-- "flotte" : un véhicule, un bâtiment ou une personne en l'air alors qu'il devrait être au sol ;
+- "flotte" : un véhicule, un bâtiment ou une personne en l'air alors qu'il devrait être au sol (un AVION, un hélicoptère ou un
+  oiseau EN VOL au-dessus de la ville est normal : ce n'est jamais « flotte ») ;
 - "camera" : la caméra est dans un mur, un objet ou le sol, ou l'image est presque entièrement bouchée par un objet / de la fumée ;
 - "vide" : l'image ne montre presque rien (ciel vide, sol vide, noir) ;
 - "incoherent" : ce qu'on voit contredit la phrase (ex. un choc alors que la phrase parle des secours, un véhicule intact alors
