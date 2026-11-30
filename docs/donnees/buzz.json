@@ -1,148 +1,148 @@
 {
- "maj": "2026-11-30T21:10:47+01:00",
+ "maj": "2026-11-30T23:11:58+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:29+01:00"
+   "le": "2026-11-30T23:09:41+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:33+01:00"
+   "le": "2026-11-30T23:09:45+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:37+01:00"
+   "le": "2026-11-30T23:09:49+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:40+01:00"
+   "le": "2026-11-30T23:09:52+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:44+01:00"
+   "le": "2026-11-30T23:09:56+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T21:08:47+01:00"
+   "le": "2026-11-30T23:09:58+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:51+01:00"
+   "le": "2026-11-30T23:10:03+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:55+01:00"
+   "le": "2026-11-30T23:10:06+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:08:59+01:00"
+   "le": "2026-11-30T23:10:10+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:02+01:00"
+   "le": "2026-11-30T23:10:14+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:07+01:00"
+   "le": "2026-11-30T23:10:17+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:11+01:00"
+   "le": "2026-11-30T23:10:21+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:14+01:00"
+   "le": "2026-11-30T23:10:25+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T21:09:18+01:00"
+   "le": "2026-11-30T23:10:29+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:21+01:00"
+   "le": "2026-11-30T23:10:32+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:25+01:00"
+   "le": "2026-11-30T23:10:35+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:29+01:00"
+   "le": "2026-11-30T23:10:39+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:33+01:00"
+   "le": "2026-11-30T23:10:43+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:37+01:00"
+   "le": "2026-11-30T23:10:47+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:41+01:00"
+   "le": "2026-11-30T23:10:50+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:44+01:00"
+   "le": "2026-11-30T23:10:54+01:00"
   },
   "cbsnews": {
    "ok": true,
-   "videos": 30,
-   "le": "2026-11-30T21:09:48+01:00"
+   "videos": 29,
+   "le": "2026-11-30T23:10:58+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:51+01:00"
+   "le": "2026-11-30T23:11:02+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:55+01:00"
+   "le": "2026-11-30T23:11:05+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:09:58+01:00"
+   "le": "2026-11-30T23:11:08+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:10:02+01:00"
+   "le": "2026-11-30T23:11:13+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:10:05+01:00"
+   "le": "2026-11-30T23:11:16+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T21:10:09+01:00"
+   "le": "2026-11-30T23:11:20+01:00"
   }
  },
- "lues": 809,
+ "lues": 808,
  "retenues": 1,
  "sujets": [
   {
@@ -1338,60 +1338,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T02:13:07+01:00"
-  },
-  {
-   "titre": "Enfant évite de justesse un train à Riga",
-   "resume": "Des images de vidéosurveillance montrent un écolier qui a sauté hors des rails juste avant le passage d'un train à la gare de Riga, en Lettonie, le 26 novembre. Aucun blessé n'est signalé.",
-   "mots_cles": [
-    "enfant train Riga",
-    "incident ferroviaire Lettonie",
-    "sécurité rail"
-   ],
-   "mots_cles_en": [
-    "child train Riga",
-    "Latvia railway incident",
-    "rail safety"
-   ],
-   "hashtags": [
-    "latvia",
-    "train",
-    "incident"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713892063372119326",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 1800000,
-     "jaime": 143700,
-     "commentaires": 2048,
-     "partages": 7261,
-     "date": 1796030470,
-     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "8fb5d012e8",
-   "score": 435,
-   "derniere_vue": 1796069434.096989,
-   "vues": 1800000,
-   "jaime": 143700,
-   "commentaires": 2048,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": {
-    "recherche": "weather warnings scotland",
-    "pays": "GB",
-    "trafic": "5000+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -3896,6 +3842,62 @@
    "vu_le": "2026-11-28T00:43:42+01:00"
   },
   {
+   "titre": "Enfant évite de justesse le train à Riga",
+   "resume": "Des images de vidéosurveillance montrent un écolier qui a sauté hors des rails pour éviter un train à la gare de Riga, Lettonie. L’incident a été largement partagé sur les réseaux.",
+   "mots_cles": [
+    "e",
+    "n",
+    "f",
+    "a",
+    "n",
+    "t"
+   ],
+   "mots_cles_en": [
+    "c",
+    "h",
+    "i",
+    "l",
+    "d",
+    " "
+   ],
+   "hashtags": [
+    "riga",
+    "train",
+    "sécurité"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 2200000,
+     "jaime": 183200,
+     "commentaires": 2455,
+     "partages": 9427,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "8fb5d012e8",
+   "score": 79,
+   "derniere_vue": 1796076705.5142522,
+   "vues": 2200000,
+   "jaime": 183200,
+   "commentaires": 2455,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
    "titre": "GTA 6 rend hommage aux proches décédés des développeurs",
    "resume": "Rockstar Games a intégré dans GTA 6 un mémorial dédié aux proches décédés de ses développeurs, dont la petite fille d'un collaborateur. Cette initiative émouvante a été dévoilée dans les médias du jeu vidéo.",
    "mots_cles": [
@@ -4285,6 +4287,62 @@
    "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
+   "titre": "Séisme magnitude 5, Manhattan Beach, Californie",
+   "resume": "Un séisme de magnitude 5,0 a secoué Manhattan Beach, provoquant des secousses dans plusieurs foyers. Aucun dommage majeur n’a été signalé immédiatement.",
+   "mots_cles": [
+    "s",
+    "é",
+    "i",
+    "s",
+    "m",
+    "e"
+   ],
+   "mots_cles_en": [
+    "C",
+    "a",
+    "l",
+    "i",
+    "f",
+    "o"
+   ],
+   "hashtags": [
+    "séisme",
+    "californie",
+    "nature"
+   ],
+   "insolite": 4,
+   "categorie": "nature",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713651878193614094",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713651878193614094",
+     "vues": 2500000,
+     "jaime": 301600,
+     "commentaires": 1377,
+     "partages": 2044,
+     "date": 1795974566,
+     "texte": "A mother was playing with her baby when a magnitude 5.0 earthquake struck Manhattan Beach, California, suddenly shaking the home and interrupting the sweet moment. The earthquake rattled communities throughout Southern California, prompting residents to react as buildings and homes shook. The tremor was followed by aftershocks, according to reports.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6e782af1b8",
+   "score": 56,
+   "derniere_vue": 1796076705.5142522,
+   "vues": 2500000,
+   "jaime": 301600,
+   "commentaires": 1377,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T23:11:58+01:00"
+  },
+  {
    "titre": "Femen manifestent devant le Sénat pour les victimes de violences",
    "resume": "Des militantes de Femen ont occupé le devant du Sénat à Paris le 25 novembre, réclamant l’adoption d’une loi contre les violences faites aux femmes et aux enfants.",
    "mots_cles": [
@@ -4392,6 +4450,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T02:13:07+01:00"
+  },
+  {
+   "titre": "Rupiah indonésien atteint un record historique",
+   "resume": "Le taux de change de la roupie indonésienne a chuté à 18 400 per dollar, un niveau jamais atteint. Cette dépréciation reflète les incertitudes financières mondiales.",
+   "mots_cles": [
+    "r",
+    "u",
+    "p",
+    "i",
+    "a",
+    "h"
+   ],
+   "mots_cles_en": [
+    "r",
+    "u",
+    "p",
+    "i",
+    "a",
+    "h"
+   ],
+   "hashtags": [
+    "rupiah",
+    "indonésie",
+    "économie"
+   ],
+   "insolite": 5,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713908843624795405",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
+     "vues": 1200000,
+     "jaime": 125400,
+     "commentaires": 1329,
+     "partages": 18900,
+     "date": 1796034376,
+     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "da9ec7d318",
+   "score": 49,
+   "derniere_vue": 1796076705.5142522,
+   "vues": 1200000,
+   "jaime": 125400,
+   "commentaires": 1329,
+   "hashtags_viraux": [
+    "indonesi"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T23:11:58+01:00"
   },
   {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
@@ -4783,6 +4899,68 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Zeeshan Ali revient de la station spatiale chinoise",
+   "resume": "Le premier Pakistanais en orbite, Zeeshan Ali, a terminé une mission de cinq jours à bord de la station Tiangong avant de revenir sur Terre le 30 novembre. Son vol marque une étape pour le Pakistan et la Chine.",
+   "mots_cles": [
+    "Z",
+    "e",
+    "e",
+    "s",
+    "h",
+    "a"
+   ],
+   "mots_cles_en": [
+    "Z",
+    "e",
+    "e",
+    "s",
+    "h",
+    "a"
+   ],
+   "hashtags": [
+    "space",
+    "pakistan",
+    "china"
+   ],
+   "insolite": 6,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1000000,
+     "jaime": 67500,
+     "commentaires": 1196,
+     "partages": 3005,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "2e44ecd2fd",
+   "score": 34,
+   "derniere_vue": 1796076705.5142522,
+   "vues": 1000000,
+   "jaime": 67500,
+   "commentaires": 1196,
+   "hashtags_viraux": [
+    "zeeshanali",
+    "astronaut",
+    "pakistan",
+    "tiangongspacestation",
+    "china"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T23:11:58+01:00"
   },
   {
    "titre": "Survivante d’avion crash raconte son histoire",
@@ -5465,8 +5643,8 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Photos d’élèves volées circulent sur Discord",
-   "resume": "Six étudiantes du lycée Flora Tristan ont découvert que leurs photos privées étaient diffusées sur un serveur Discord à caractère pornographique. L’affaire soulève des questions sur la protection des données personnelles.",
+   "titre": "Fuites de photos d’élèves sur Discord à Noisy-le-Grand",
+   "resume": "Six lycéennes ont découvert que leurs photos privées circulaient sur un serveur Discord à caractère pornographique. L’affaire soulève des questions sur la protection des données des mineurs.",
    "mots_cles": [
     "p",
     "h",
@@ -5478,15 +5656,15 @@
    "mots_cles_en": [
     "s",
     "t",
-    "o",
-    "l",
+    "u",
+    "d",
     "e",
     "n"
    ],
    "hashtags": [
-    "photoleak",
+    "privacy",
     "discord",
-    "privacybreach"
+    "noisylegrand"
    ],
    "insolite": 7,
    "categorie": "societe",
@@ -5496,10 +5674,10 @@
      "id": "7713177915671776551",
      "compte": "leparisien",
      "url": "https://www.tiktok.com/@leparisien/video/7713177915671776551",
-     "vues": 1100000,
-     "jaime": 68500,
-     "commentaires": 691,
-     "partages": 17200,
+     "vues": 1200000,
+     "jaime": 71100,
+     "commentaires": 692,
+     "partages": 17500,
      "date": 1795864172,
      "texte": "À Noisy-le-Grand (Seine-Saint-Denis), six élèves du lycée Flora Tristan ont découvert que des photos d'elles, volées sur leurs réseaux sociaux, circulaient à leur insu sur un serveur Discord à caractère p0rn0graphique. Cette plateforme de partage de contenus amateurs soulève de graves questions quant au consentement et à l'âge des jeunes femmes qui s'y retrouvent diffusées par des membres anonymes",
      "sous_seuils": true,
@@ -5508,17 +5686,73 @@
     }
    ],
    "sous_seuils": true,
-   "id": "3695975488",
+   "id": "f91870861f",
    "score": 14,
-   "derniere_vue": 1796054900.1901388,
-   "vues": 1100000,
-   "jaime": 68500,
-   "commentaires": 691,
+   "derniere_vue": 1796076705.5142522,
+   "vues": 1200000,
+   "jaime": 71100,
+   "commentaires": 692,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-30T17:08:31+01:00"
+   "vu_le": "2026-11-30T23:11:58+01:00"
+  },
+  {
+   "titre": "Mika annonce sa tournée française 2027",
+   "resume": "Le chanteur Mika a publié les dates de sa tournée 2027, passant par 11 villes françaises dont Paris, Lyon et Bordeaux. Les concerts débuteront en octobre 2027.",
+   "mots_cles": [
+    "M",
+    "i",
+    "k",
+    "a",
+    " ",
+    "t"
+   ],
+   "mots_cles_en": [
+    "M",
+    "i",
+    "k",
+    "a",
+    " ",
+    "t"
+   ],
+   "hashtags": [
+    "mika",
+    "tournée",
+    "concert"
+   ],
+   "insolite": 3,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713251301760437543",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713251301760437543",
+     "vues": 1100000,
+     "jaime": 102500,
+     "commentaires": 359,
+     "partages": 8073,
+     "date": 1795881269,
+     "texte": "En France, la tournée 2027 de Mika passera par 11 villes : • Dijon, où il démarre le 10 octobre. • Châteauroux, le 12 octobre. • Paris, les 14 et 15 octobre. • Nantes, le 26 octobre. • Amnéville, le 31 octobre. • Bordeaux, le 2 novembre. • Pau, le 4 novembre. • Montpellier, le 10 novembre. • Lyon, le 11 novembre. • Lille, le 25 novembre. • Et enfin Brest, le 27 novembre. Les billets seront en vent",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713251301760437543?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "51293d9636",
+   "score": 13,
+   "derniere_vue": 1796076705.5142522,
+   "vues": 1100000,
+   "jaime": 102500,
+   "commentaires": 359,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T23:11:58+01:00"
   },
   {
    "titre": "Femen protestent devant le Sénat pour les femmes",
