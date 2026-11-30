@@ -1,145 +1,145 @@
 {
- "maj": "2026-11-30T03:00:53+01:00",
+ "maj": "2026-11-30T04:44:09+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:18+01:00"
+   "le": "2026-11-30T04:41:34+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:23+01:00"
+   "le": "2026-11-30T04:41:40+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:28+01:00"
+   "le": "2026-11-30T04:41:44+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:32+01:00"
+   "le": "2026-11-30T04:41:49+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:37+01:00"
+   "le": "2026-11-30T04:41:53+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T02:58:40+01:00"
+   "le": "2026-11-30T04:41:56+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:43+01:00"
+   "le": "2026-11-30T04:42:01+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:48+01:00"
+   "le": "2026-11-30T04:42:05+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:52+01:00"
+   "le": "2026-11-30T04:42:09+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:58:55+01:00"
+   "le": "2026-11-30T04:42:13+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:00+01:00"
+   "le": "2026-11-30T04:42:18+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:05+01:00"
+   "le": "2026-11-30T04:42:23+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:09+01:00"
+   "le": "2026-11-30T04:42:29+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T02:59:13+01:00"
+   "le": "2026-11-30T04:42:33+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:17+01:00"
+   "le": "2026-11-30T04:42:38+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:23+01:00"
+   "le": "2026-11-30T04:42:42+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:27+01:00"
+   "le": "2026-11-30T04:42:46+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:32+01:00"
+   "le": "2026-11-30T04:42:51+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:37+01:00"
+   "le": "2026-11-30T04:42:55+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:42+01:00"
+   "le": "2026-11-30T04:42:59+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:47+01:00"
+   "le": "2026-11-30T04:43:04+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:52+01:00"
+   "le": "2026-11-30T04:43:08+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T02:59:56+01:00"
+   "le": "2026-11-30T04:43:13+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T03:00:00+01:00"
+   "le": "2026-11-30T04:43:17+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T03:00:05+01:00"
+   "le": "2026-11-30T04:43:21+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T03:00:08+01:00"
+   "le": "2026-11-30T04:43:27+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T03:00:12+01:00"
+   "le": "2026-11-30T04:43:31+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T03:00:17+01:00"
+   "le": "2026-11-30T04:43:34+01:00"
   }
  },
  "lues": 809,
@@ -294,97 +294,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Séisme magnitude 5 secoue l'aéroport de LAX",
-   "resume": "Un séisme de magnitude 5,0 a secoué la côte de Los Angeles, provoquant des secousses à l'aéroport international LAX. Les contrôleurs aériens ont interrompu les atterrissages et ordonné des procédures d’évacuation.",
-   "mots_cles": [
-    "séisme Los Angeles",
-    "LAX",
-    "tremblements"
-   ],
-   "mots_cles_en": [
-    "Los Angeles earthquake",
-    "LAX",
-    "aftershocks"
-   ],
-   "hashtags": [
-    "losangeles",
-    "earthquake",
-    "lax"
-   ],
-   "insolite": 4,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713298224114715935",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 23300000,
-     "jaime": 2500000,
-     "commentaires": 31900,
-     "partages": 229800,
-     "date": 1795892220,
-     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
-    },
-    {
-     "id": "7713314391579462925",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 5000000,
-     "jaime": 362600,
-     "commentaires": 3172,
-     "partages": 20600,
-     "date": 1795895954,
-     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
-    },
-    {
-     "id": "7713365098818981134",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 4400000,
-     "jaime": 215400,
-     "commentaires": 2000,
-     "partages": 8436,
-     "date": 1795907777,
-     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
-    },
-    {
-     "id": "7713284591586381086",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
-     "vues": 1700000,
-     "jaime": 90400,
-     "commentaires": 2946,
-     "partages": 16000,
-     "date": 1795889030,
-     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "57f8d433f5",
-   "score": 9624,
-   "derniere_vue": 1795988940.625667,
-   "vues": 34400000,
-   "jaime": 3168400,
-   "commentaires": 40018,
-   "hashtags_viraux": [],
-   "medias": 13,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
    "titre": "Mirage : statue et navire flottants",
@@ -708,6 +617,117 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
+  },
+  {
+   "titre": "Séisme magnitude 5,0 secoue l'aéroport LAX",
+   "resume": "Un séisme de magnitude 5,0 a été ressenti à Los Angeles, provoquant l'arrêt d'atterrissages à l'aéroport international LAX et plusieurs aftershocks. Aucun dommage majeur n'a été signalé, mais les contrôleurs ont demandé aux pilotes de faire des détours.",
+   "mots_cles": [
+    "s",
+    "é",
+    "i",
+    "s",
+    "m",
+    "e"
+   ],
+   "mots_cles_en": [
+    "e",
+    "a",
+    "r",
+    "t",
+    "h",
+    "q"
+   ],
+   "hashtags": [
+    "earthquake",
+    "lax",
+    "losangeles"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713298224114715935",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
+     "vues": 24300000,
+     "jaime": 2600000,
+     "commentaires": 33000,
+     "partages": 237200,
+     "date": 1795892220,
+     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
+    },
+    {
+     "id": "7713314391579462925",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
+     "vues": 6500000,
+     "jaime": 476000,
+     "commentaires": 3451,
+     "partages": 22500,
+     "date": 1795895954,
+     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
+    },
+    {
+     "id": "7713365098818981134",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
+     "vues": 4600000,
+     "jaime": 222500,
+     "commentaires": 2055,
+     "partages": 8753,
+     "date": 1795907777,
+     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
+    },
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1700000,
+     "jaime": 158100,
+     "commentaires": 1528,
+     "partages": 6396,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
+    },
+    {
+     "id": "7713651878193614094",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713651878193614094",
+     "vues": 1700000,
+     "jaime": 197700,
+     "commentaires": 624,
+     "partages": 1126,
+     "date": 1795974566,
+     "texte": "A mother was playing with her baby when a magnitude 5.0 earthquake struck Manhattan Beach, California, suddenly shaking the home and interrupting the sweet moment. The earthquake rattled communities throughout Southern California, prompting residents to react as buildings and homes shook. The tremor was followed by aftershocks, according to reports.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "57f8d433f5",
+   "score": 2598,
+   "derniere_vue": 1796010239.3132837,
+   "vues": 38800000,
+   "jaime": 3654300,
+   "commentaires": 40658,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
    "titre": "Séisme de magnitude 5,0 perturbe les décollages à LAX",
@@ -1108,58 +1128,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
-  },
-  {
-   "titre": "Afghanistan : les femmes privées de nom officiel",
-   "resume": "Un nouveau décret impose aux femmes afghanes des surnoms au lieu de leurs prénoms. Cette mesure suscite de vives critiques au niveau international.",
-   "mots_cles": [
-    "Afghanistan",
-    "décret",
-    "femmes",
-    "surnoms"
-   ],
-   "mots_cles_en": [
-    "Afghanistan",
-    "decree",
-    "women",
-    "nicknames"
-   ],
-   "hashtags": [
-    "afghanistan",
-    "droitsfemmes",
-    "decret"
-   ],
-   "insolite": 8,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711838616284040470",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7711838616284040470",
-     "vues": 2900000,
-     "jaime": 520300,
-     "commentaires": 5624,
-     "partages": 57100,
-     "date": 1795552321,
-     "texte": "Dans cette région d’Afghanistan, les femmes n’ont désormais plus de nom, un nouveau décret leur impose des surnoms.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711838616284040470?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "4a8bdd2107",
-   "score": 693,
-   "derniere_vue": 1795658494.9964848,
-   "vues": 2900000,
-   "jaime": 520300,
-   "commentaires": 5624,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T03:01:44+01:00",
-   "deja_remis": true
   },
   {
    "titre": "Octogénaire place autocollant anti-gouvernemental sur bouclier",
@@ -1597,72 +1565,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T02:13:07+01:00"
-  },
-  {
-   "titre": "Vent violent fait vaciller un pont suspendu en Patagonie",
-   "resume": "Un touriste allemand a lutté pour garder l'équilibre sur un pont suspendu sous des rafales puissantes au Chili. La vidéo montre la scène avec un sac de 40 livres.",
-   "mots_cles": [
-    "Patagonie",
-    "vent violent",
-    "pont suspendu",
-    "touriste allemand"
-   ],
-   "mots_cles_en": [
-    "Patagonia",
-    "strong winds",
-    "suspension bridge",
-    "German tourist"
-   ],
-   "hashtags": [
-    "patagonia",
-    "ventviolent",
-    "pont"
-   ],
-   "insolite": 6,
-   "categorie": "nature",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712157175216344350",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7712157175216344350",
-     "vues": 2600000,
-     "jaime": 107800,
-     "commentaires": 2680,
-     "partages": 24000,
-     "date": 1795626527,
-     "texte": "Terrifying footage shows a German tourist fighting to stay on his feet as powerful winds violently toss a suspension bridge in Chile’s Patagonia region. Henry Thomas spreads his legs for balance and clings to the cable handrails while carrying a 40-pound backpack. His girlfriend had crossed safely just moments earlier. The frightening encounter unfolds during a seven-day trek through Torres del Pa",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712157175216344350?description=1&music_info=1"
-    },
-    {
-     "id": "7712182765873040663",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712182765873040663",
-     "vues": 1300000,
-     "jaime": 61600,
-     "commentaires": 779,
-     "partages": 11800,
-     "date": 1795632482,
-     "texte": "L'IMAGE DU JOUR - 😱 Grosse frayeur pour un randonneur allemand en Patagonie, au Chili. Alors qu'il traversait une passerelle suspendue, de violentes rafales de vent ont fait dangereusement osciller le pont. Avec un sac de 18 kilos sur le dos, le touriste s'est agrippé aux câbles pour tenter de garder son équilibre. Une scène vertigineuse filmée par un autre randonneur.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712182765873040663?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "cfef8a366b",
-   "score": 429,
-   "derniere_vue": 1795658494.9964848,
-   "vues": 3900000,
-   "jaime": 169400,
-   "commentaires": 3459,
-   "hashtags_viraux": [],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T03:01:44+01:00"
   },
   {
    "titre": "Le caméraman de GTA 6 acclamé comme Oscar",
@@ -2309,57 +2211,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T08:15:09+01:00"
-  },
-  {
-   "titre": "Étude : les jeunes britanniques ont moins de relations sexuelles",
-   "resume": "Le National Survey of Sexual Attitudes and Lifestyles révèle une baisse des rapports sexuels chez les adolescents et jeunes adultes au Royaume-Uni. La consommation de pornographie et le sexting restent élevés.",
-   "mots_cles": [
-    "Étude sexuelle",
-    "Jeunes britanniques",
-    "pornographie",
-    "sexting"
-   ],
-   "mots_cles_en": [
-    "sexual study",
-    "British youth",
-    "pornography",
-    "sexting"
-   ],
-   "hashtags": [
-    "sexualite",
-    "jeunes"
-   ],
-   "insolite": 5,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712064128998821142",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712064128998821142",
-     "vues": 2300000,
-     "jaime": 144700,
-     "commentaires": 3451,
-     "partages": 78600,
-     "date": 1795604839,
-     "texte": "British people, particularly teens and young adults, are having less or no sex compared to past generations, but lots are watching porn and sexting, a major study indicated. It is the first time The National Survey of Sexual Attitudes and Lifestyles' (Natsal) research into general public sex lives has asked about online behaviours. The latest results were published in The Lancet and were based on ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712064128998821142?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7821d346e4",
-   "score": 280,
-   "derniere_vue": 1795658494.9964848,
-   "vues": 2300000,
-   "jaime": 144700,
-   "commentaires": 3451,
-   "hashtags_viraux": [],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T03:01:44+01:00"
   },
   {
    "titre": "Navire flottant illusion optique aux Émirats",
@@ -3746,62 +3597,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Nouvelles drogues vendues dans les stations-service américaines",
-   "resume": "Des produits contenant des substances hallucinogènes sont commercialisés dans les stations-service et boutiques de vape aux États-Unis. Le New York Times a acheté et testé 28 échantillons.",
-   "mots_cles": [
-    "drogues de rue",
-    "stations-service",
-    "vape",
-    "substances hallucinogènes"
-   ],
-   "mots_cles_en": [
-    "street drugs",
-    "gas stations",
-    "vape",
-    "hallucinogens"
-   ],
-   "hashtags": [
-    "drogues",
-    "gasstations",
-    "vape"
-   ],
-   "insolite": 7,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7711424511110843661",
-     "compte": "nytimes",
-     "url": "https://www.tiktok.com/@nytimes/video/7711424511110843661",
-     "vues": 1700000,
-     "jaime": 159700,
-     "commentaires": 1928,
-     "partages": 23600,
-     "date": 1795455960,
-     "texte": "A new generation of drugs is for sale inside gas station convenience stores and smoke shops across the country. It can be difficult to know what’s actually inside these items. To better understand this phenomenon, The New York Times purchased and lab-tested 28 products. #gasstation #vape #hallucinogens Correction: This video contains an inaccurate illustration referring to the molecule mitragynine",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7711424511110843661?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "d1cd721a38",
-   "score": 96,
-   "derniere_vue": 1795658494.9964848,
-   "vues": 1700000,
-   "jaime": 159700,
-   "commentaires": 1928,
-   "hashtags_viraux": [
-    "gasstation",
-    "vape",
-    "hallucinogens"
-   ],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T03:01:44+01:00"
-  },
-  {
    "titre": "Obamas aident à l'emballage de denrées",
    "resume": "Barack et Michelle Obama ont surpris les travailleurs d'une banque alimentaire à Chicago en participant à l'emballage de produits frais. Cette action visait à distribuer des denrées à des familles locales avant la Thanksgiving.",
    "mots_cles": [
@@ -4226,63 +4021,6 @@
    "vu_le": "2026-11-28T00:43:42+01:00"
   },
   {
-   "titre": "Résidence senior : les aînés jouent à GTA",
-   "resume": "Des résidents d’une maison de retraite ont été filmés en train de jouer intensément à Grand Theft Auto, montrant que les jeux vidéo attirent aussi les plus âgés. La vidéo a rapidement fait le buzz sur les réseaux.",
-   "mots_cles": [
-    "s",
-    "e",
-    "n",
-    "i",
-    "o",
-    "r"
-   ],
-   "mots_cles_en": [
-    "s",
-    "e",
-    "n",
-    "i",
-    "o",
-    "r"
-   ],
-   "hashtags": [
-    "senior",
-    "gta",
-    "jeuxvideo",
-    "retirement"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 3800000,
-     "jaime": 404400,
-     "commentaires": 2508,
-     "partages": 164800,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "6f40f3e14e",
-   "score": 71,
-   "derniere_vue": 1795943476.972232,
-   "vues": 3800000,
-   "jaime": 404400,
-   "commentaires": 2508,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T08:01:39+01:00"
-  },
-  {
    "titre": "Incendie de camion-citerne en Égypte fait 31 morts",
    "resume": "Un camion-citerne transportant des produits pétroliers s'est renversé dans le gouvernorat de Gizeh, en Égypte. L'incendie qui a suivi a causé au moins 31 morts et 21 blessés.",
    "mots_cles": [
@@ -4337,6 +4075,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T20:06:45+01:00"
+  },
+  {
+   "titre": "Résidence senior : les aînés jouent à GTA",
+   "resume": "Une équipe de tournage a infiltré une résidence pour seniors où plusieurs résidents s'adonnent à des parties endiablées de Grand Theft Auto, montrant que les jeux vidéo ne connaissent pas d'âge. La vidéo a rapidement fait le buzz pour son côté inattendu.",
+   "mots_cles": [
+    "s",
+    "e",
+    "n",
+    "i",
+    "o",
+    "r"
+   ],
+   "mots_cles_en": [
+    "s",
+    "e",
+    "n",
+    "i",
+    "o",
+    "r"
+   ],
+   "hashtags": [
+    "seniors",
+    "gta",
+    "gaming"
+   ],
+   "insolite": 6,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712936506985319719",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
+     "vues": 4900000,
+     "jaime": 511500,
+     "commentaires": 2992,
+     "partages": 200400,
+     "date": 1795807974,
+     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6f40f3e14e",
+   "score": 69,
+   "derniere_vue": 1796010239.3132837,
+   "vues": 4900000,
+   "jaime": 511500,
+   "commentaires": 2992,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-28T08:01:39+01:00"
   },
   {
    "titre": "Ms. Rachel profane, critique le silence sur Gaza",
