@@ -1,149 +1,149 @@
 {
- "maj": "2026-11-30T12:45:55+01:00",
+ "maj": "2026-11-30T14:47:02+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:43:49+01:00"
+   "le": "2026-11-30T14:44:59+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:43:53+01:00"
+   "le": "2026-11-30T14:45:03+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:43:56+01:00"
+   "le": "2026-11-30T14:45:06+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:01+01:00"
+   "le": "2026-11-30T14:45:09+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:04+01:00"
+   "le": "2026-11-30T14:45:13+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T12:44:07+01:00"
+   "le": "2026-11-30T14:45:16+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:10+01:00"
+   "le": "2026-11-30T14:45:19+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:13+01:00"
+   "le": "2026-11-30T14:45:22+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:17+01:00"
+   "le": "2026-11-30T14:45:25+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:20+01:00"
+   "le": "2026-11-30T14:45:28+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:23+01:00"
+   "le": "2026-11-30T14:45:32+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:26+01:00"
+   "le": "2026-11-30T14:45:35+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:29+01:00"
+   "le": "2026-11-30T14:45:38+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T12:44:33+01:00"
+   "le": "2026-11-30T14:45:41+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:36+01:00"
+   "le": "2026-11-30T14:45:45+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:40+01:00"
+   "le": "2026-11-30T14:45:48+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:43+01:00"
+   "le": "2026-11-30T14:45:51+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:46+01:00"
+   "le": "2026-11-30T14:45:55+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:50+01:00"
+   "le": "2026-11-30T14:45:58+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:55+01:00"
+   "le": "2026-11-30T14:46:01+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:44:59+01:00"
+   "le": "2026-11-30T14:46:04+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:02+01:00"
+   "le": "2026-11-30T14:46:08+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:06+01:00"
+   "le": "2026-11-30T14:46:11+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:10+01:00"
+   "le": "2026-11-30T14:46:14+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:13+01:00"
+   "le": "2026-11-30T14:46:17+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:17+01:00"
+   "le": "2026-11-30T14:46:20+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:20+01:00"
+   "le": "2026-11-30T14:46:23+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T12:45:24+01:00"
+   "le": "2026-11-30T14:46:26+01:00"
   }
  },
  "lues": 809,
- "retenues": 2,
+ "retenues": 1,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -294,15 +294,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
+    },
+    {
+     "id": "7713381885413494030",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713381885413494030",
+     "vues": 1500000,
+     "jaime": 66300,
+     "commentaires": 546,
+     "partages": 6009,
+     "date": 1795911694,
+     "texte": "A preliminary 5.0-magnitude earthquake and multiple aftershocks rocked Southern California on Saturday morning, according to the U.S. Geological Survey. Security camera footage shows the impact of the earthquake at a grocery store near Los Angeles. #earthquake #losangeles #la #california #socal ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713381885413494030?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "0e20f9d396",
    "score": 16481,
    "derniere_vue": 1795989437.0978942,
-   "vues": 52400000,
-   "jaime": 4223100,
-   "commentaires": 51066,
+   "vues": 53900000,
+   "jaime": 4289400,
+   "commentaires": 51612,
    "hashtags_viraux": [],
    "medias": 16,
    "tendance": null,
@@ -932,96 +946,6 @@
    "vu_le": "2026-11-26T15:24:57+01:00",
    "reserve_le": "2026-11-26T16:28:38+01:00",
    "video_id": "20261126-163041-1"
-  },
-  {
-   "titre": "GTA 6 : buzz autour du jeu",
-   "resume": "Des vidéos virales autour de GTA 6 circulent, dont un caméraman salué comme Oscar et un hommage à l’orque Tokitae dans le jeu. Certains joueurs refusent même d’y jouer.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
-   ],
-   "hashtags": [
-    "gta6",
-    "viral",
-    "gaming"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712092395827137806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712092395827137806",
-     "vues": 7800000,
-     "jaime": 1000000,
-     "commentaires": 9106,
-     "partages": 152900,
-     "date": 1795611455,
-     "texte": "The cameraman deserves an Oscar 👏😭 🎥 @GTAboy AWAL  #gta6 #gaming #viral #rockstargames #gta",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712092395827137806?description=1&music_info=1"
-    },
-    {
-     "id": "7712145580939693325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712145580939693325",
-     "vues": 1800000,
-     "jaime": 295100,
-     "commentaires": 964,
-     "partages": 10700,
-     "date": 1795623836,
-     "texte": "Players have spotted what appears to be a tribute to Tokitae, also known as Lolita, in GTA 6's Vice City Oceanarium, which features a captive orca and a side mission to free it. The real-life whale was captured off Washington state in 1970 and spent 53 years at Miami Seaquarium before dying in August 2023, aged 57. The Easter egg comes as GTA 6 enjoys a record-breaking launch following years of an",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712145580939693325?description=1&music_info=1"
-    },
-    {
-     "id": "7712224897614859542",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7712224897614859542",
-     "vues": 1300000,
-     "jaime": 158000,
-     "commentaires": 1648,
-     "partages": 9001,
-     "date": 1795642261,
-     "texte": "Il refuse de jouer à GTA VI @petitnuagetv",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712224897614859542?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "e92f072db0",
-   "score": 866,
-   "derniere_vue": 1795695977.3247025,
-   "vues": 10900000,
-   "jaime": 1453100,
-   "commentaires": 11718,
-   "hashtags_viraux": [
-    "gta6",
-    "gaming",
-    "viral",
-    "rockstargames",
-    "gta"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-26T13:26:29+01:00",
-   "reserve_le": "2026-11-27T02:21:36+01:00"
   },
   {
    "titre": "Parade Thanksgiving de Macy's reportée",
@@ -4359,62 +4283,6 @@
    "vu_le": "2026-11-28T06:00:55+01:00"
   },
   {
-   "titre": "Activiste juif confronte ancien chef du Mossad",
-   "resume": "Un activiste juif a interpellé David Barnea, ex‑chef du Mossad, au parlement allemand, le liant aux attaques au Liban 2024. L’incident a eu lieu lors d’un petit déjeuner parlementaire.",
-   "mots_cles": [
-    "a",
-    "c",
-    "t",
-    "i",
-    "v",
-    "i"
-   ],
-   "mots_cles_en": [
-    "a",
-    "c",
-    "t",
-    "i",
-    "v",
-    "i"
-   ],
-   "hashtags": [
-    "mossad",
-    "activiste",
-    "germany"
-   ],
-   "insolite": 6,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712145596550843678",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7712145596550843678",
-     "vues": 1200000,
-     "jaime": 180200,
-     "commentaires": 3976,
-     "partages": 9154,
-     "date": 1795627800,
-     "texte": "A Jewish activist has confronted former Mossad chief David Barnea in Germany’s parliament, accusing him of responsibility for the 2024 Lebanon pager attacks. Barnea was attending a closed-door parliamentary breakfast with German lawmakers titled ‘Behind the Scenes of Mossad’.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712145596550843678?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "5345ed4c86",
-   "score": 43,
-   "derniere_vue": 1795695977.3247025,
-   "vues": 1200000,
-   "jaime": 180200,
-   "commentaires": 3976,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-26T13:26:29+01:00"
-  },
-  {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
    "resume": "Un garçon de trois ans a quitté clandestinement son domicile pour parcourir un demi-mile jusqu'à la maison de sa grand-mère en Idaho. Les caméras de sécurité ont capturé toute la fugue.",
    "mots_cles": [
@@ -4749,66 +4617,60 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Poundland menace de 11 000 emplois",
-   "resume": "La chaîne de magasins Poundland risque de perdre 11 000 postes après l'absence d'acheteur. La situation inquiète le commerce de proximité.",
+   "titre": "Marine partage technique d'endormissement sur YouTube",
+   "resume": "La youtubeuse Marine a présenté une méthode pour s’endormir rapidement dans une vidéo de Konbini. Elle explique son rituel incluant respiration et visualisation, suscitant l’intérêt de ses abonnés.",
    "mots_cles": [
-    "P",
-    "o",
-    "u",
+    "M",
+    "a",
+    "r",
+    "i",
     "n",
-    "d",
-    "l"
+    "e"
    ],
    "mots_cles_en": [
-    "P",
-    "o",
-    "u",
+    "M",
+    "a",
+    "r",
+    "i",
     "n",
-    "d",
-    "l"
+    "e"
    ],
    "hashtags": [
-    "poundland",
-    "emplois",
-    "commerce"
+    "sleep",
+    "technique",
+    "youtube"
    ],
-   "insolite": 3,
-   "categorie": "economie",
+   "insolite": 4,
+   "categorie": "sante",
    "ville_france": "",
    "videos": [
     {
-     "id": "7712143724171578646",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712143724171578646",
-     "vues": 1300000,
-     "jaime": 118600,
-     "commentaires": 1625,
-     "partages": 14500,
-     "date": 1795623364,
-     "texte": "11,000 jobs are at risk, after its owners failed to find a buyer to keep it in business. #Poundland #HighStreet #Shopping #BreakingNews #BBCNews",
+     "id": "7712829085390572822",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
+     "vues": 2700000,
+     "jaime": 223800,
+     "commentaires": 1353,
+     "partages": 16700,
+     "date": 1795856400,
+     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712143724171578646?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "c935fb3763",
-   "score": 32,
-   "derniere_vue": 1795695977.3247025,
-   "vues": 1300000,
-   "jaime": 118600,
-   "commentaires": 1625,
-   "hashtags_viraux": [
-    "poundland",
-    "highstreet",
-    "shopping",
-    "breakingnews",
-    "bbcnews"
-   ],
+   "id": "af468d7363",
+   "score": 34,
+   "derniere_vue": 1796046407.9837976,
+   "vues": 2700000,
+   "jaime": 223800,
+   "commentaires": 1353,
+   "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-26T13:26:29+01:00"
+   "vu_le": "2026-11-30T14:47:02+01:00"
   },
   {
    "titre": "TAS sacrifie le titre AFCON au Sénégal",
@@ -5097,6 +4959,62 @@
    "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
+   "titre": "Cricket : balle attrapée à moto, vidéo virale",
+   "resume": "Mehran Khan a capturé une balle de cricket en plein vol tout en étant passager d’une moto au Pakistan. La prouesse a rapidement fait le tour des réseaux sociaux.",
+   "mots_cles": [
+    "c",
+    "r",
+    "i",
+    "c",
+    "k",
+    "e"
+   ],
+   "mots_cles_en": [
+    "c",
+    "r",
+    "i",
+    "c",
+    "k",
+    "e"
+   ],
+   "hashtags": [
+    "cricket",
+    "motorcycle",
+    "viral"
+   ],
+   "insolite": 6,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713550824063929613",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
+     "vues": 1200000,
+     "jaime": 82700,
+     "commentaires": 649,
+     "partages": 3130,
+     "date": 1795951069,
+     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1ff78d6061",
+   "score": 25,
+   "derniere_vue": 1796046407.9837976,
+   "vues": 1200000,
+   "jaime": 82700,
+   "commentaires": 649,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T14:47:02+01:00"
+  },
+  {
    "titre": "Obama aide banque alimentaire à Chicago",
    "resume": "Barack et Michelle Obama ont surpris les travailleurs d'une banque alimentaire à Chicago, aidant à emballer des produits frais pour la distribution.",
    "mots_cles": [
@@ -5374,6 +5292,67 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Voiture s'écrase sur l'escalier du ciel à Tianmen",
+   "resume": "Une voiture a perdu le contrôle en tentant de gravir la fameuse « Escalier du Ciel » de la montagne Tianmen en Chine, percutant la rambarde. L’incident a entraîné la fermeture temporaire de la voie pour sécuriser les visiteurs.",
+   "mots_cles": [
+    "v",
+    "o",
+    "i",
+    "t",
+    "u",
+    "r"
+   ],
+   "mots_cles_en": [
+    "c",
+    "a",
+    "r",
+    " ",
+    "T",
+    "i"
+   ],
+   "hashtags": [
+    "tianmen",
+    "carcrash",
+    "escalier"
+   ],
+   "insolite": 7,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712874437300817182",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7712874437300817182",
+     "vues": 1400000,
+     "jaime": 40300,
+     "commentaires": 626,
+     "partages": 933,
+     "date": 1795793568,
+     "texte": "A car’s attempt to climb the famous ‘Heaven’s Stairway’ at Tianmen Mountain in China’s Hunan Province ended in a crash after it slipped backward and struck a guardrail during a challenge on November 12, 2025. The 999-step staircase was temporarily closed following the incident, with Chery Automobile issuing an apology and pledging to cover the damage and compensation. #china #viral #car #driving #",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712874437300817182?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "021fd2938d",
+   "score": 13,
+   "derniere_vue": 1796046407.9837976,
+   "vues": 1400000,
+   "jaime": 40300,
+   "commentaires": 626,
+   "hashtags_viraux": [
+    "china",
+    "viral",
+    "car",
+    "driving"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T14:47:02+01:00"
   },
   {
    "titre": "R N B O I rend hommage à Céline Dion",
