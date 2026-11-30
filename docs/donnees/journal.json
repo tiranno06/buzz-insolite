@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-11-30T16:48:21+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 85 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-11-30T16:42:23+01:00",
    "niveau": "info",
    "texte": "🔁 « Séisme 5.0 à Los Angeles » refaite (images) : note 100/100, corrige : « L'avion Delta reste en vol (il ne se pose jamais dans la rue) » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T12:43:46+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 50 sujet(s) au-dessus des seuils — en tête : « Maresées exceptionnelles menacent l'Oregon et la Californie »"
-  },
-  {
-   "date": "2026-11-25T12:22:05+01:00",
-   "niveau": "info",
-   "texte": "🧪 Essai de la nuit : tout fonctionne"
   }
  ]
 }

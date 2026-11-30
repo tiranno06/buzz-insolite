@@ -1,149 +1,149 @@
 {
- "maj": "2026-11-30T14:47:02+01:00",
+ "maj": "2026-11-30T16:48:20+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:44:59+01:00"
+   "le": "2026-11-30T16:46:19+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:03+01:00"
+   "le": "2026-11-30T16:46:23+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:06+01:00"
+   "le": "2026-11-30T16:46:26+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:09+01:00"
+   "le": "2026-11-30T16:46:30+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:13+01:00"
+   "le": "2026-11-30T16:46:33+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-11-30T14:45:16+01:00"
+   "le": "2026-11-30T16:46:35+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:19+01:00"
+   "le": "2026-11-30T16:46:38+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:22+01:00"
+   "le": "2026-11-30T16:46:41+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:25+01:00"
+   "le": "2026-11-30T16:46:44+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:28+01:00"
+   "le": "2026-11-30T16:46:48+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:32+01:00"
+   "le": "2026-11-30T16:46:51+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:35+01:00"
+   "le": "2026-11-30T16:46:54+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:38+01:00"
+   "le": "2026-11-30T16:46:57+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-11-30T14:45:41+01:00"
+   "le": "2026-11-30T16:47:00+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:45+01:00"
+   "le": "2026-11-30T16:47:04+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:48+01:00"
+   "le": "2026-11-30T16:47:07+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:51+01:00"
+   "le": "2026-11-30T16:47:10+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:55+01:00"
+   "le": "2026-11-30T16:47:13+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:45:58+01:00"
+   "le": "2026-11-30T16:47:17+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:01+01:00"
+   "le": "2026-11-30T16:47:21+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:04+01:00"
+   "le": "2026-11-30T16:47:24+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:08+01:00"
+   "le": "2026-11-30T16:47:27+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:11+01:00"
+   "le": "2026-11-30T16:47:30+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:14+01:00"
+   "le": "2026-11-30T16:47:33+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:17+01:00"
+   "le": "2026-11-30T16:47:36+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:20+01:00"
+   "le": "2026-11-30T16:47:39+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:23+01:00"
+   "le": "2026-11-30T16:47:43+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-11-30T14:46:26+01:00"
+   "le": "2026-11-30T16:47:46+01:00"
   }
  },
  "lues": 809,
- "retenues": 1,
+ "retenues": 0,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -743,15 +743,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
+    },
+    {
+     "id": "7713381885413494030",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713381885413494030",
+     "vues": 1500000,
+     "jaime": 66500,
+     "commentaires": 548,
+     "partages": 6015,
+     "date": 1795911694,
+     "texte": "A preliminary 5.0-magnitude earthquake and multiple aftershocks rocked Southern California on Saturday morning, according to the U.S. Geological Survey. Security camera footage shows the impact of the earthquake at a grocery store near Los Angeles. #earthquake #losangeles #la #california #socal ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713381885413494030?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "57f8d433f5",
    "score": 2598,
    "derniere_vue": 1796010239.3132837,
-   "vues": 38800000,
-   "jaime": 3654300,
-   "commentaires": 40658,
+   "vues": 40300000,
+   "jaime": 3720800,
+   "commentaires": 41206,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
@@ -855,97 +869,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T03:00:53+01:00"
-  },
-  {
-   "titre": "GTA VI : nouvelles révélations et controverses",
-   "resume": "Des séquences inédites du prochain GTA VI circulent sur les réseaux, suscitant l'enthousiasme et des débats. Un joueur refuse même d’y jouer, tandis qu’un hommage à une orque disparue apparaît dans le jeu.",
-   "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "V",
-    "I"
-   ],
-   "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "V",
-    "I"
-   ],
-   "hashtags": [
-    "gtavi",
-    "gaming",
-    "viral"
-   ],
-   "insolite": 6,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712092395827137806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712092395827137806",
-     "vues": 8300000,
-     "jaime": 1100000,
-     "commentaires": 9707,
-     "partages": 162800,
-     "date": 1795611455,
-     "texte": "The cameraman deserves an Oscar 👏😭 🎥 @GTAboy AWAL  #gta6 #gaming #viral #rockstargames #gta",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712092395827137806?description=1&music_info=1"
-    },
-    {
-     "id": "7712145580939693325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712145580939693325",
-     "vues": 1900000,
-     "jaime": 315200,
-     "commentaires": 1035,
-     "partages": 11700,
-     "date": 1795623836,
-     "texte": "Players have spotted what appears to be a tribute to Tokitae, also known as Lolita, in GTA 6's Vice City Oceanarium, which features a captive orca and a side mission to free it. The real-life whale was captured off Washington state in 1970 and spent 53 years at Miami Seaquarium before dying in August 2023, aged 57. The Easter egg comes as GTA 6 enjoys a record-breaking launch following years of an",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712145580939693325?description=1&music_info=1"
-    },
-    {
-     "id": "7712224897614859542",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7712224897614859542",
-     "vues": 1400000,
-     "jaime": 174700,
-     "commentaires": 1775,
-     "partages": 9624,
-     "date": 1795642261,
-     "texte": "Il refuse de jouer à GTA VI @petitnuagetv",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712224897614859542?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "5e732d15c7",
-   "score": 875,
-   "derniere_vue": 1795703084.609837,
-   "vues": 11600000,
-   "jaime": 1589900,
-   "commentaires": 12517,
-   "hashtags_viraux": [
-    "gta6",
-    "gaming",
-    "viral",
-    "rockstargames",
-    "gta"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-11-26T15:24:57+01:00",
-   "reserve_le": "2026-11-26T16:28:38+01:00",
-   "video_id": "20261126-163041-1"
   },
   {
    "titre": "Parade Thanksgiving de Macy's reportée",
@@ -1296,6 +1219,73 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T18:05:37+01:00"
+  },
+  {
+   "titre": "Législatives espagnoles 2026 : la droite remporte la majorité",
+   "resume": "Le Parti Populaire arrive en tête des législatives anticipées avec 132 députés, obtenant la majorité absolue avec le soutien de l’extrême droite, selon les premiers dépouillements.",
+   "mots_cles": [
+    "élections Espagne",
+    "législatives 2026",
+    "Parti Populaire",
+    "majorité absolue"
+   ],
+   "mots_cles_en": [
+    "Spain elections",
+    "2026 legislative",
+    "People's Party",
+    "absolute majority"
+   ],
+   "hashtags": [
+    "espagne",
+    "élections",
+    "législatives",
+    "droite"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 1100000,
+     "jaime": 144700,
+     "commentaires": 3572,
+     "partages": 11100,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    },
+    {
+     "id": "7713711371636067623",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7713711371636067623",
+     "vues": 1100000,
+     "jaime": 72500,
+     "commentaires": 2498,
+     "partages": 5638,
+     "date": 1795988380,
+     "texte": "Législatives anticipées en Espagne: la droite obtient la majorité absolue avec l'extrême droite, après dépouillement de près de 75% des bulletins",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713711371636067623?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "b511283fba",
+   "score": 531,
+   "derniere_vue": 1796053686.96766,
+   "vues": 2200000,
+   "jaime": 217200,
+   "commentaires": 6070,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
    "titre": "Famille réclame maintien du cannabis médical au Royaume-Uni",
@@ -2041,56 +2031,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Célébrité danoise de 112 ans rattrapée par passé nazi",
-   "resume": "Une star danoise âgée de 112 ans a vu son passé nazi révélé alors qu'elle s'apprêtait à lancer une émission de télé‑réalité, provoquant un tollé médiatique.",
-   "mots_cles": [
-    "célébrité danoise",
-    "112 ans",
-    "passé nazi"
-   ],
-   "mots_cles_en": [
-    "Danish celebrity",
-    "112 years",
-    "Nazi past"
-   ],
-   "hashtags": [
-    "danemark",
-    "nazi",
-    "téléréalité"
-   ],
-   "insolite": 7,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713670831854898454",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
-     "vues": 1700000,
-     "jaime": 178800,
-     "commentaires": 1268,
-     "partages": 7437,
-     "date": 1795978921,
-     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "9a6e8a78d0",
-   "score": 255,
-   "derniere_vue": 1796031863.9311597,
-   "vues": 1700000,
-   "jaime": 178800,
-   "commentaires": 1268,
-   "hashtags_viraux": [],
-   "medias": null,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T10:44:34+01:00"
-  },
-  {
    "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
    "resume": "Un escalateur de l'université BRAC a soudainement augmenté de vitesse, forçant les étudiants à sauter pour éviter d'être emportés. L'incident, filmé en décembre 2025, a circulé largement en ligne.",
    "mots_cles": [
@@ -2207,6 +2147,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
+  },
+  {
+   "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
+   "resume": "Une star danoise de 112 ans a vu son passé nazi remis au jour alors qu’elle s’apprêtait à lancer une émission de télé‑réalité, provoquant polémique.",
+   "mots_cles": [
+    "célébrité danoise",
+    "112 ans",
+    "passé nazi",
+    "téléréalité"
+   ],
+   "mots_cles_en": [
+    "Danish celebrity",
+    "112 years old",
+    "Nazi past",
+    "reality TV"
+   ],
+   "hashtags": [
+    "danemark",
+    "célébrité",
+    "nazi",
+    "téléréalité"
+   ],
+   "insolite": 7,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713670831854898454",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
+     "vues": 2000000,
+     "jaime": 211500,
+     "commentaires": 1482,
+     "partages": 8702,
+     "date": 1795978921,
+     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "9a6e8a78d0",
+   "score": 236,
+   "derniere_vue": 1796053686.96766,
+   "vues": 2000000,
+   "jaime": 211500,
+   "commentaires": 1482,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
    "titre": "Mémorial émouvant dans GTA 6",
@@ -2766,35 +2759,38 @@
    "vu_le": "2026-11-26T17:23:54+01:00"
   },
   {
-   "titre": "Survivante d'un crash d'avion raconte son histoire",
-   "resume": "Laura Weibel, unique survivante d'un crash aérien, raconte son expérience dans un livre dont les droits sont reversés aux associations d'aide aux brûlés. Son témoignage a été partagé sur les réseaux.",
+   "titre": "Survivante d’un crash d’avion raconte son histoire",
+   "resume": "Laura Weibel, unique survivante d’un accident aérien, partage son témoignage et a publié un livre dont les bénéfices seront reversés à des associations pour les brûlés.",
    "mots_cles": [
     "survivante crash avion",
-    "témoignage",
-    "livre caritatif"
+    "témoignage livre",
+    "Laura Weibel",
+    "associations brûlés"
    ],
    "mots_cles_en": [
     "plane crash survivor",
-    "testimony",
-    "charity book"
+    "testimony book",
+    "Laura Weibel",
+    "charity for burn victims"
    ],
    "hashtags": [
-    "planecrash",
-    "survivor",
-    "charity"
+    "survivante",
+    "avion",
+    "témoignage",
+    "charité"
    ],
    "insolite": 4,
-   "categorie": "societe",
+   "categorie": "people",
    "ville_france": "",
    "videos": [
     {
      "id": "7713337881426693398",
      "compte": "brutofficiel",
      "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
-     "vues": 2100000,
-     "jaime": 204200,
-     "commentaires": 462,
-     "partages": 1977,
+     "vues": 2200000,
+     "jaime": 215600,
+     "commentaires": 491,
+     "partages": 2109,
      "date": 1795901401,
      "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
      "sous_seuils": true,
@@ -2804,13 +2800,13 @@
    ],
    "sous_seuils": true,
    "id": "59ca730ba1",
-   "score": 153,
-   "derniere_vue": 1796024610.559621,
-   "vues": 2100000,
-   "jaime": 204200,
-   "commentaires": 462,
+   "score": 138,
+   "derniere_vue": 1796053686.96766,
+   "vues": 2200000,
+   "jaime": 215600,
+   "commentaires": 491,
    "hashtags_viraux": [],
-   "medias": 6,
+   "medias": 8,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T08:43:39+01:00"
@@ -3087,6 +3083,116 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
+  },
+  {
+   "titre": "Marine partage sa technique d’endormissement et son nouvel album",
+   "resume": "Marine, connue sur YouTube, dévoile sa méthode pour s’endormir et annonce la sortie de son album « Le feu, le brasier, le magma » le 27 novembre, avec une tournée incluant le Zénith de Paris.",
+   "mots_cles": [
+    "Marine sommeil",
+    "nouvel album",
+    "tournée Paris",
+    "Zénith"
+   ],
+   "mots_cles_en": [
+    "Marine sleep technique",
+    "new album",
+    "Paris tour",
+    "Zenith"
+   ],
+   "hashtags": [
+    "musique",
+    "album",
+    "sommeil",
+    "zenith"
+   ],
+   "insolite": 2,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712829085390572822",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
+     "vues": 2700000,
+     "jaime": 225800,
+     "commentaires": 1368,
+     "partages": 16800,
+     "date": 1795856400,
+     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "09f6e28ca1",
+   "score": 126,
+   "derniere_vue": 1796053686.96766,
+   "vues": 2700000,
+   "jaime": 225800,
+   "commentaires": 1368,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T16:48:20+01:00"
+  },
+  {
+   "titre": "Vortex polaire : perturbations météo prévues en France",
+   "resume": "Un vortex polaire se forme et devrait entraîner des conditions météorologiques extrêmes en France, avec températures très basses et vents forts, selon les experts.",
+   "mots_cles": [
+    "vortex polaire",
+    "météo France",
+    "froid extrême",
+    "perturbations climatiques"
+   ],
+   "mots_cles_en": [
+    "polar vortex",
+    "France weather",
+    "extreme cold",
+    "climate disruption"
+   ],
+   "hashtags": [
+    "vortex",
+    "polar",
+    "météo",
+    "france"
+   ],
+   "insolite": 7,
+   "categorie": "nature",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713281201921920295",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713281201921920295",
+     "vues": 1100000,
+     "jaime": 143000,
+     "commentaires": 1446,
+     "partages": 13200,
+     "date": 1795888232,
+     "texte": "Un vortex polaire va perturber la France, explications ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713281201921920295?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "621e6e8369",
+   "score": 122,
+   "derniere_vue": 1796053686.96766,
+   "vues": 1100000,
+   "jaime": 143000,
+   "commentaires": 1446,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": {
+    "recherche": "temps",
+    "pays": "FR",
+    "trafic": "1000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
    "titre": "Sénatrice australienne amène bébé à la Chambre",
@@ -3467,6 +3573,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Cricket sur moto : un Pakistanais capte la balle en plein vol",
+   "resume": "Mehran Khan, de Swat au Pakistan, a attrapé une balle de cricket lancée à pleine vitesse tout en étant passager d’une moto, vidéo qui lui a valu un prix de 10 000 roupies.",
+   "mots_cles": [
+    "cricket moto",
+    "vidéo virale",
+    "Swat Pakistan",
+    "prix 10 000 roupies"
+   ],
+   "mots_cles_en": [
+    "cricket motorcycle",
+    "viral video",
+    "Swat Pakistan",
+    "prize 10k rupees"
+   ],
+   "hashtags": [
+    "cricket",
+    "moto",
+    "viral",
+    "pakistan"
+   ],
+   "insolite": 6,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713550824063929613",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
+     "vues": 1200000,
+     "jaime": 84900,
+     "commentaires": 663,
+     "partages": 3289,
+     "date": 1795951069,
+     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "98d1c216bc",
+   "score": 97,
+   "derniere_vue": 1796053686.96766,
+   "vues": 1200000,
+   "jaime": 84900,
+   "commentaires": 663,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
    "titre": "Obamas aident à l'emballage de denrées",
@@ -4170,6 +4329,59 @@
    "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
+   "titre": "Femen manifestent devant le Sénat pour les victimes de violences",
+   "resume": "Des militantes de Femen ont occupé le devant du Sénat à Paris le 25 novembre, réclamant l’adoption d’une loi contre les violences faites aux femmes et aux enfants.",
+   "mots_cles": [
+    "Femen",
+    "proteste Sénat",
+    "violences femmes",
+    "loi 25 novembre"
+   ],
+   "mots_cles_en": [
+    "Femen",
+    "Senate protest",
+    "violence against women",
+    "law November 25"
+   ],
+   "hashtags": [
+    "femen",
+    "violences",
+    "sénat",
+    "france"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713283458151370006",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7713283458151370006",
+     "vues": 1100000,
+     "jaime": 34900,
+     "commentaires": 729,
+     "partages": 19200,
+     "date": 1795888759,
+     "texte": "🟣 \"Aux femmes assassinées, la patrie indifférente ! Aux enfants vi*lés, la patrie indifférente !\" : à l'occasion de la journée internationale de lutte contre les violences faites aux femmes du 25 novembre, des Femen se sont mobilisés ce samedi devant le Sénat pour exiger l'adoption de la loi intégrale contre les violences sexuelles et sexistes, qui doit être examinée prochainement par la chambre h",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713283458151370006?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6a00d5f139",
+   "score": 55,
+   "derniere_vue": 1796053686.96766,
+   "vues": 1100000,
+   "jaime": 34900,
+   "commentaires": 729,
+   "hashtags_viraux": [],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T16:48:20+01:00"
+  },
+  {
    "titre": "Victoire juridique pour le gel des loyers à New York",
    "resume": "Un juge de Manhattan a rejeté la contestation des propriétaires contre le gel des loyers, maintenant la mesure qui bloque les augmentations pour environ un million de logements stabilisés.",
    "mots_cles": [
@@ -4617,62 +4829,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Marine partage technique d'endormissement sur YouTube",
-   "resume": "La youtubeuse Marine a présenté une méthode pour s’endormir rapidement dans une vidéo de Konbini. Elle explique son rituel incluant respiration et visualisation, suscitant l’intérêt de ses abonnés.",
-   "mots_cles": [
-    "M",
-    "a",
-    "r",
-    "i",
-    "n",
-    "e"
-   ],
-   "mots_cles_en": [
-    "M",
-    "a",
-    "r",
-    "i",
-    "n",
-    "e"
-   ],
-   "hashtags": [
-    "sleep",
-    "technique",
-    "youtube"
-   ],
-   "insolite": 4,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712829085390572822",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
-     "vues": 2700000,
-     "jaime": 223800,
-     "commentaires": 1353,
-     "partages": 16700,
-     "date": 1795856400,
-     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "af468d7363",
-   "score": 34,
-   "derniere_vue": 1796046407.9837976,
-   "vues": 2700000,
-   "jaime": 223800,
-   "commentaires": 1353,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T14:47:02+01:00"
-  },
-  {
    "titre": "TAS sacrifie le titre AFCON au Sénégal",
    "resume": "Le Tribunal Arbitral du Sport a confirmé le Sénégal champion de la Coupe d’Afrique des Nations 2025 après la décision de la CAF. Le titre avait été initialement retiré puis réattribué.",
    "mots_cles": [
@@ -4959,62 +5115,6 @@
    "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
-   "titre": "Cricket : balle attrapée à moto, vidéo virale",
-   "resume": "Mehran Khan a capturé une balle de cricket en plein vol tout en étant passager d’une moto au Pakistan. La prouesse a rapidement fait le tour des réseaux sociaux.",
-   "mots_cles": [
-    "c",
-    "r",
-    "i",
-    "c",
-    "k",
-    "e"
-   ],
-   "mots_cles_en": [
-    "c",
-    "r",
-    "i",
-    "c",
-    "k",
-    "e"
-   ],
-   "hashtags": [
-    "cricket",
-    "motorcycle",
-    "viral"
-   ],
-   "insolite": 6,
-   "categorie": "sport",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713550824063929613",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
-     "vues": 1200000,
-     "jaime": 82700,
-     "commentaires": 649,
-     "partages": 3130,
-     "date": 1795951069,
-     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "1ff78d6061",
-   "score": 25,
-   "derniere_vue": 1796046407.9837976,
-   "vues": 1200000,
-   "jaime": 82700,
-   "commentaires": 649,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T14:47:02+01:00"
-  },
-  {
    "titre": "Obama aide banque alimentaire à Chicago",
    "resume": "Barack et Michelle Obama ont surpris les travailleurs d'une banque alimentaire à Chicago, aidant à emballer des produits frais pour la distribution.",
    "mots_cles": [
@@ -5292,6 +5392,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Le coffee shop 9AM agite Paris avec ses gradins",
+   "resume": "Le nouveau café 9AM du 2ᵉ arrondissement propose des gradins comme sièges, suscitant curiosité et débats sur les réseaux sociaux depuis son ouverture début novembre.",
+   "mots_cles": [
+    "coffee shop Paris",
+    "9AM gradins",
+    "réseaux sociaux",
+    "design café"
+   ],
+   "mots_cles_en": [
+    "Paris coffee shop",
+    "9AM benches",
+    "social media",
+    "café design"
+   ],
+   "hashtags": [
+    "paris",
+    "café",
+    "9am",
+    "design"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7712906369782877473",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7712906369782877473",
+     "vues": 1300000,
+     "jaime": 161000,
+     "commentaires": 531,
+     "partages": 7401,
+     "date": 1795800947,
+     "texte": "Depuis son ouverture début novembre dans le IIe arrondissement de Paris, le coffee shop 9AM agite les réseaux sociaux. En cause, des gradins qui font office d’assises et qui agacent autant qu’ils intriguent.  !! paris,café,consommation,macha,réseaux sociaux,humour #sinformersurtiktok #leparisien",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7712906369782877473?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "15b5907130",
+   "score": 16,
+   "derniere_vue": 1796053686.96766,
+   "vues": 1300000,
+   "jaime": 161000,
+   "commentaires": 531,
+   "hashtags_viraux": [
+    "sinformersurtiktok",
+    "leparisien"
+   ],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
    "titre": "Voiture s'écrase sur l'escalier du ciel à Tianmen",
