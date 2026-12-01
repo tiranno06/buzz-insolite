@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-01T08:18:52+01:00",
+ "maj": "2026-12-01T10:18:32+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:14:57+01:00"
+   "le": "2026-12-01T10:14:49+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:01+01:00"
+   "le": "2026-12-01T10:14:53+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:05+01:00"
+   "le": "2026-12-01T10:14:56+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:09+01:00"
+   "le": "2026-12-01T10:15:00+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:13+01:00"
+   "le": "2026-12-01T10:15:03+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T08:15:16+01:00"
+   "le": "2026-12-01T10:15:06+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:19+01:00"
+   "le": "2026-12-01T10:15:11+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:25+01:00"
+   "le": "2026-12-01T10:15:14+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:28+01:00"
+   "le": "2026-12-01T10:15:18+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:32+01:00"
+   "le": "2026-12-01T10:15:22+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:36+01:00"
+   "le": "2026-12-01T10:15:26+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:39+01:00"
+   "le": "2026-12-01T10:15:30+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:44+01:00"
+   "le": "2026-12-01T10:15:33+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T08:15:47+01:00"
+   "le": "2026-12-01T10:15:37+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:52+01:00"
+   "le": "2026-12-01T10:15:41+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:55+01:00"
+   "le": "2026-12-01T10:15:45+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:15:59+01:00"
+   "le": "2026-12-01T10:15:49+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:03+01:00"
+   "le": "2026-12-01T10:15:53+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:07+01:00"
+   "le": "2026-12-01T10:15:57+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:10+01:00"
+   "le": "2026-12-01T10:16:00+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:14+01:00"
+   "le": "2026-12-01T10:16:04+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:18+01:00"
+   "le": "2026-12-01T10:16:08+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:22+01:00"
+   "le": "2026-12-01T10:16:11+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:25+01:00"
+   "le": "2026-12-01T10:16:15+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:28+01:00"
+   "le": "2026-12-01T10:16:19+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:33+01:00"
+   "le": "2026-12-01T10:16:22+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:37+01:00"
+   "le": "2026-12-01T10:16:25+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T08:16:41+01:00"
+   "le": "2026-12-01T10:16:29+01:00"
   }
  },
  "lues": 809,
@@ -1297,28 +1297,28 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "USA : sapin de Noël holographique à la Maison-Blanche",
-   "resume": "Melania Trump dévoile un sapin holographique aux décorations futuristes dans la *Red Room* de la Maison-Blanche, symbolisant l’innovation américaine. Les ornements portent des messages liés à l’éducation et à l’avenir.",
+   "titre": "Arbre de Noël holographique à la Maison-Blanche",
+   "resume": "Melania Trump dévoile un arbre de Noël holographique dans la salle Rouge de la Maison-Blanche, symbolisant l’innovation américaine. Les décorations incluent des messages sur l’adoption et l’avenir des enfants.",
    "mots_cles": [
-    "sapin holographique",
     "Maison-Blanche",
     "Melania Trump",
+    "arbre holographique",
     "Noël 2026",
     "innovation"
    ],
    "mots_cles_en": [
-    "holographic Christmas tree",
     "White House",
     "Melania Trump",
-    "2026 holiday",
+    "holographic tree",
+    "Christmas 2026",
     "innovation"
    ],
    "hashtags": [
-    "sapinholographique",
-    "maisonblanche",
-    "noël2026",
+    "noëlholographique",
+    "maisonblanche2026",
     "melaniatrump",
-    "technoël"
+    "technoël",
+    "innovationusa"
    ],
    "insolite": 7,
    "categorie": "culture",
@@ -1328,10 +1328,10 @@
      "id": "7714060192509381918",
      "compte": "cbsnews",
      "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
-     "vues": 2100000,
-     "jaime": 124200,
-     "commentaires": 3830,
-     "partages": 5334,
+     "vues": 2400000,
+     "jaime": 139900,
+     "commentaires": 3995,
+     "partages": 5780,
      "date": 1796069610,
      "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
      "sous_seuils": true,
@@ -1340,12 +1340,12 @@
     }
    ],
    "sous_seuils": true,
-   "id": "d4a1919113",
-   "score": 498,
-   "derniere_vue": 1796109518.482825,
-   "vues": 2100000,
-   "jaime": 124200,
-   "commentaires": 3830,
+   "id": "411dd922db",
+   "score": 504,
+   "derniere_vue": 1796116696.778827,
+   "vues": 2400000,
+   "jaime": 139900,
+   "commentaires": 3995,
    "hashtags_viraux": [
     "christmas",
     "christmastree",
@@ -1353,14 +1353,14 @@
     "trump",
     "whitehouse"
    ],
-   "medias": 9,
+   "medias": 13,
    "tendance": {
-    "recherche": "smic",
+    "recherche": "chine",
     "pays": "FR",
     "trafic": "500+"
    },
    "statut": "nouveau",
-   "vu_le": "2026-12-01T08:18:52+01:00"
+   "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -1519,62 +1519,6 @@
    "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
-   "titre": "Enfant évite de justesse un train en Lettonie",
-   "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train, capturé par les caméras de surveillance. Les images, diffusées par les chemins de fer lettons, montrent sa réaction désespérée.",
-   "mots_cles": [
-    "accident ferroviaire",
-    "enfant",
-    "Lettonie",
-    "Riga",
-    "caméras surveillance"
-   ],
-   "mots_cles_en": [
-    "train accident",
-    "child",
-    "Latvia",
-    "Riga",
-    "CCTV footage"
-   ],
-   "hashtags": [
-    "accidentferroviaire",
-    "enfanthéroïque",
-    "lettonie",
-    "riga",
-    "trainévite"
-   ],
-   "insolite": 8,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713892063372119326",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 3500000,
-     "jaime": 307300,
-     "commentaires": 3594,
-     "partages": 16300,
-     "date": 1796030470,
-     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c1f9082f56",
-   "score": 388,
-   "derniere_vue": 1796109518.482825,
-   "vues": 3500000,
-   "jaime": 307300,
-   "commentaires": 3594,
-   "hashtags_viraux": [],
-   "medias": null,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
    "titre": "Saisie massive de cannabis à Grenade, Espagne",
    "resume": "Les forces de l'ordre espagnoles ont découvert près de deux mille plants de cannabis dans une installation souterraine dissimulée sous une aire de jeux à Grenade. La découverte a été relayée par plusieurs médias.",
    "mots_cles": [
@@ -1643,6 +1587,122 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "Enfant évite de justesse un train en Lettonie",
+   "resume": "Un enfant traverse des voies ferrées à Riga et esquive un train de justesse, capturé par des caméras de surveillance. Les images montrent sa réaction rapide pour éviter l’accident.",
+   "mots_cles": [
+    "accident ferroviaire",
+    "Riga",
+    "enfant",
+    "caméra surveillance",
+    "Lettonie"
+   ],
+   "mots_cles_en": [
+    "train accident",
+    "Riga child",
+    "railway crossing",
+    "Latvia",
+    "near miss"
+   ],
+   "hashtags": [
+    "accidentferroviaire",
+    "rigalettonie",
+    "enfanthéroïque",
+    "camérasurveillance",
+    "trainévite"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 3600000,
+     "jaime": 319600,
+     "commentaires": 3680,
+     "partages": 16900,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c1f9082f56",
+   "score": 376,
+   "derniere_vue": 1796116696.778827,
+   "vues": 3600000,
+   "jaime": 319600,
+   "commentaires": 3680,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T01:14:13+01:00"
+  },
+  {
+   "titre": "Fan de Harry Styles tombe lors de concert en Australie",
+   "resume": "Une spectatrice chute d’une rambarde lors d’un concert de Harry Styles en Australie et est hospitalisée dans un état stable. L’incident rappelle les risques liés à la foule lors des événements musicaux.",
+   "mots_cles": [
+    "Harry Styles",
+    "accident concert",
+    "Australie",
+    "fan",
+    "hôpital"
+   ],
+   "mots_cles_en": [
+    "Harry Styles",
+    "concert fall",
+    "Australia",
+    "fan accident",
+    "hospital"
+   ],
+   "hashtags": [
+    "harrystylesaccident",
+    "concertdanger",
+    "fanblessée",
+    "australiespectacle",
+    "hôpital"
+   ],
+   "insolite": 4,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713927532965399822",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7713927532965399822",
+     "vues": 2400000,
+     "jaime": 223300,
+     "commentaires": 1938,
+     "partages": 18600,
+     "date": 1796038723,
+     "texte": "A fan is in stable condition in hospital after falling over a railing at a Harry Styles show in Australia.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713927532965399822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "8ef40a0b92",
+   "score": 358,
+   "derniere_vue": 1796116696.778827,
+   "vues": 2400000,
+   "jaime": 223300,
+   "commentaires": 1938,
+   "hashtags_viraux": [],
+   "medias": 18,
+   "tendance": {
+    "recherche": "concerts",
+    "pays": "US",
+    "trafic": "100+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
    "titre": "Résidents seniors s'adonnent à GTA en résidence",
@@ -1899,64 +1959,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-11-30T19:09:55+01:00"
-  },
-  {
-   "titre": "Fan de Harry Styles blessé lors de concert",
-   "resume": "Une spectatrice tombe d'une rambarde lors d'un concert de Harry Styles en Australie et est hospitalisée dans un état stable. L'incident rappelle les risques liés à la foule lors des événements musicaux.",
-   "mots_cles": [
-    "Harry Styles",
-    "concert",
-    "accident",
-    "Australie",
-    "fan",
-    "hôpital"
-   ],
-   "mots_cles_en": [
-    "Harry Styles",
-    "concert",
-    "accident",
-    "Australia",
-    "fan",
-    "hospital"
-   ],
-   "hashtags": [
-    "harrystyles",
-    "concert",
-    "accidentfan",
-    "australie",
-    "spectateur"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713927532965399822",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713927532965399822",
-     "vues": 2100000,
-     "jaime": 186000,
-     "commentaires": 1681,
-     "partages": 15000,
-     "date": 1796038723,
-     "texte": "A fan is in stable condition in hospital after falling over a railing at a Harry Styles show in Australia.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713927532965399822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "fa22e0bed6",
-   "score": 272,
-   "derniere_vue": 1796091315.307047,
-   "vues": 2100000,
-   "jaime": 186000,
-   "commentaires": 1681,
-   "hashtags_viraux": [],
-   "medias": 18,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
    "titre": "Résidence senior : les aînés jouent à GTA",
@@ -2754,66 +2756,6 @@
    "vu_le": "2026-11-27T14:03:04+01:00"
   },
   {
-   "titre": "Rupiah indonésienne chute à un record historique",
-   "resume": "La monnaie indonésienne a atteint un plus bas historique face au dollar, à Rp18 400 par USD. Cette dépréciation s’explique par l’incertitude financière mondiale et la hausse des taux américains.",
-   "mots_cles": [
-    "rupiah",
-    "Indonésie",
-    "monnaie",
-    "record",
-    "dollar",
-    "économie"
-   ],
-   "mots_cles_en": [
-    "rupiah",
-    "Indonesia",
-    "currency",
-    "record",
-    "dollar",
-    "economy"
-   ],
-   "hashtags": [
-    "économieindonésie",
-    "rupiah",
-    "monnaie",
-    "crisefinancière",
-    "dollar"
-   ],
-   "insolite": 2,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713908843624795405",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
-     "vues": 1900000,
-     "jaime": 203700,
-     "commentaires": 2185,
-     "partages": 29400,
-     "date": 1796034376,
-     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "74f4e5f88a",
-   "score": 197,
-   "derniere_vue": 1796105785.692922,
-   "vues": 1900000,
-   "jaime": 203700,
-   "commentaires": 2185,
-   "hashtags_viraux": [
-    "indonesi"
-   ],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T05:15:52+01:00"
-  },
-  {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
    "resume": "Laura Weibel, seule survivante d'un crash aérien, partage son récit poignant. Les droits d'auteur de son livre seront reversés aux associations pour grands brûlés.",
    "mots_cles": [
@@ -2865,6 +2807,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Rupiah indonésienne chute à un record historique",
+   "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar (Rp18 400), sous l’effet de l’incertitude financière mondiale et de la hausse des taux américains. Les économistes alertent sur les conséquences pour l’inflation locale.",
+   "mots_cles": [
+    "rupiah",
+    "Indonésie",
+    "crise monétaire",
+    "dollar",
+    "inflation"
+   ],
+   "mots_cles_en": [
+    "Indonesian rupiah",
+    "currency crash",
+    "economic crisis",
+    "US dollar",
+    "inflation"
+   ],
+   "hashtags": [
+    "crisemonétaire",
+    "rupiahchute",
+    "indonésieéconomie",
+    "dollarfort",
+    "inflation"
+   ],
+   "insolite": 2,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713908843624795405",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
+     "vues": 1900000,
+     "jaime": 212100,
+     "commentaires": 2296,
+     "partages": 30600,
+     "date": 1796034376,
+     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "74f4e5f88a",
+   "score": 181,
+   "derniere_vue": 1796116696.778827,
+   "vues": 1900000,
+   "jaime": 212100,
+   "commentaires": 2296,
+   "hashtags_viraux": [
+    "indonesi"
+   ],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
    "titre": "Homme et chien s’échappent indemnes en Oregon",
@@ -4370,6 +4370,62 @@
    "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
+   "titre": "Danseur mystère éblouit Jason Derulo sur scène",
+   "resume": "Un spectateur en costume élégant rejoint Jason Derulo sur scène à Doha pour un duel de danse improvisé, surprenant le chanteur. La vidéo virale montre ses mouvements impressionnants et son audace.",
+   "mots_cles": [
+    "Jason Derulo",
+    "danseur mystère",
+    "concert Doha",
+    "improvisation",
+    "spectacle"
+   ],
+   "mots_cles_en": [
+    "Jason Derulo",
+    "mystery dancer",
+    "Doha concert",
+    "improv dance",
+    "surprise performance"
+   ],
+   "hashtags": [
+    "danseurmystère",
+    "jasonderuloshock",
+    "concertdoha",
+    "dansevirale",
+    "spectacle"
+   ],
+   "insolite": 9,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714008263179767053",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714008263179767053",
+     "vues": 1700000,
+     "jaime": 209100,
+     "commentaires": 1229,
+     "partages": 11200,
+     "date": 1796057525,
+     "texte": "Jason Derulo thought he was bringing a fan on stage for a dance-off, but wasn’t quite ready for what happened next 😂 The singer was left amazed when a sharply dressed concertgoer joined him for a routine in Doha, matching his moves before taking over with an impressive solo. The mystery dancer, jokingly dubbed ‘Dan from accounting’ by fans, has since been identified as Christopher Urteaga, who sai",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714008263179767053?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "47c652e1cd",
+   "score": 66,
+   "derniere_vue": 1796116696.778827,
+   "vues": 1700000,
+   "jaime": 209100,
+   "commentaires": 1229,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T10:18:32+01:00"
+  },
+  {
    "titre": "Mamies et papis jouent à GTA",
    "resume": "Des résidents d’une maison de retraite ont été filmés en train de jouer à Grand Theft Auto. La vidéo montre des seniors très investis dans le jeu vidéo.",
    "mots_cles": [
@@ -4707,6 +4763,62 @@
    "vu_le": "2026-11-30T23:11:58+01:00"
   },
   {
+   "titre": "Adolescent agressé par deux chiens non tenus en laisse",
+   "resume": "Un garçon de 12 ans est violemment attaqué par deux chiens en liberté près de Paris, nécessitant une hospitalisation prolongée. Son père appelle à une meilleure responsabilité des propriétaires d’animaux.",
+   "mots_cles": [
+    "agression chien",
+    "adolescent",
+    "Noisy-le-Grand",
+    "hôpital",
+    "loi animaux"
+   ],
+   "mots_cles_en": [
+    "dog attack",
+    "teenager",
+    "France",
+    "hospitalization",
+    "animal law"
+   ],
+   "hashtags": [
+    "agressionchien",
+    "adolescentblessé",
+    "noisylegrand",
+    "loianimaux",
+    "urgencevétérinaire"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "Île-de-France",
+   "videos": [
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 1400000,
+     "jaime": 125100,
+     "commentaires": 3570,
+     "partages": 19800,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3b278a3844",
+   "score": 55,
+   "derniere_vue": 1796116696.778827,
+   "vues": 1400000,
+   "jaime": 125100,
+   "commentaires": 3570,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T10:18:32+01:00"
+  },
+  {
    "titre": "Femen manifestent devant le Sénat pour les victimes de violences",
    "resume": "Des militantes de Femen ont occupé le devant du Sénat à Paris le 25 novembre, réclamant l’adoption d’une loi contre les violences faites aux femmes et aux enfants.",
    "mots_cles": [
@@ -4816,41 +4928,41 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
-   "titre": "Danoise de 112 ans révélée collabo nazie avant télé-réalité",
-   "resume": "Une célébrité danoise de 112 ans, sur le point de lancer une émission de télé-réalité, est exposée pour son passé lié au régime nazi. Une révélation qui choque le pays.",
+   "titre": "Célébrité danoise de 112 ans révélée collabo nazie",
+   "resume": "Une star danoise de 112 ans, sur le point de lancer une télé-réalité, est accusée d’avoir collaboré avec les nazis pendant la Seconde Guerre mondiale. Son passé refait surface et suscite un scandale médiatique.",
    "mots_cles": [
     "collaboration nazie",
-    "Danoise 112 ans",
+    "Danoise",
     "télé-réalité",
-    "scandale",
-    "Danemark"
+    "Seconde Guerre mondiale",
+    "scandale"
    ],
    "mots_cles_en": [
     "Nazi collaborator",
-    "112-year-old Danish",
+    "Danish celebrity",
     "reality TV",
-    "scandal",
-    "Denmark"
+    "WWII",
+    "scandal"
    ],
    "hashtags": [
     "collabonazie",
     "danoise112ans",
-    "scandaletéléréalité",
-    "danemark",
-    "histoireoubliée"
+    "scandalemédiatique",
+    "guerremondiale",
+    "téléréalité"
    ],
-   "insolite": 9,
-   "categorie": "societe",
+   "insolite": 10,
+   "categorie": "insolite",
    "ville_france": "",
    "videos": [
     {
      "id": "7713670831854898454",
      "compte": "brutofficiel",
      "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
-     "vues": 2400000,
-     "jaime": 258200,
-     "commentaires": 1745,
-     "partages": 10500,
+     "vues": 2500000,
+     "jaime": 261300,
+     "commentaires": 1767,
+     "partages": 10600,
      "date": 1795978921,
      "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
      "sous_seuils": true,
@@ -4859,17 +4971,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "61c3ce1a69",
-   "score": 51,
-   "derniere_vue": 1796109518.482825,
-   "vues": 2400000,
-   "jaime": 258200,
-   "commentaires": 1745,
+   "id": "98d214c080",
+   "score": 52,
+   "derniere_vue": 1796116696.778827,
+   "vues": 2500000,
+   "jaime": 261300,
+   "commentaires": 1767,
    "hashtags_viraux": [],
    "medias": 1,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T08:18:52+01:00"
+   "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
@@ -5657,6 +5769,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T16:45:48+01:00"
+  },
+  {
+   "titre": "Homme pakistanais gagne 10 000 roupies pour coup de cricket",
+   "resume": "Mehran Khan, 27 ans, reçoit une récompense après avoir attrapé un ballon de cricket en équilibre sur une moto en mouvement. Sa vidéo virale lui vaut une reconnaissance locale et financière.",
+   "mots_cles": [
+    "cricket Pakistan",
+    "récompense",
+    "Swat",
+    "moto",
+    "sport extrême"
+   ],
+   "mots_cles_en": [
+    "cricket catch",
+    "Pakistan reward",
+    "Swat motorcycle",
+    "extreme sport",
+    "viral video"
+   ],
+   "hashtags": [
+    "coupdecricket",
+    "pakistanhéroïque",
+    "swatvirale",
+    "sportextrême",
+    "récompense"
+   ],
+   "insolite": 7,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713550824063929613",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
+     "vues": 1300000,
+     "jaime": 91500,
+     "commentaires": 715,
+     "partages": 3595,
+     "date": 1795951069,
+     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "5e4b15d88a",
+   "score": 19,
+   "derniere_vue": 1796116696.778827,
+   "vues": 1300000,
+   "jaime": 91500,
+   "commentaires": 715,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
    "titre": "GTA 6 rend hommage à la fille d'un développeur",
