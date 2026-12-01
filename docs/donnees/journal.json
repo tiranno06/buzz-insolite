@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-01T22:24:48+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 113 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-12-01T22:01:21+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-11-25T16:28:39+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-11-25T16:28:35+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."
   }

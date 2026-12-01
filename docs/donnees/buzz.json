@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-01T20:23:28+01:00",
+ "maj": "2026-12-01T22:24:44+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:09+01:00"
+   "le": "2026-12-01T22:21:18+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:12+01:00"
+   "le": "2026-12-01T22:21:21+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:16+01:00"
+   "le": "2026-12-01T22:21:25+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:19+01:00"
+   "le": "2026-12-01T22:21:29+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:23+01:00"
+   "le": "2026-12-01T22:21:33+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T20:20:26+01:00"
+   "le": "2026-12-01T22:21:36+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:30+01:00"
+   "le": "2026-12-01T22:21:39+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:33+01:00"
+   "le": "2026-12-01T22:21:43+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:37+01:00"
+   "le": "2026-12-01T22:21:46+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:40+01:00"
+   "le": "2026-12-01T22:21:50+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:44+01:00"
+   "le": "2026-12-01T22:21:54+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:47+01:00"
+   "le": "2026-12-01T22:21:57+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:51+01:00"
+   "le": "2026-12-01T22:22:01+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T20:20:54+01:00"
+   "le": "2026-12-01T22:22:04+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:20:57+01:00"
+   "le": "2026-12-01T22:22:08+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:01+01:00"
+   "le": "2026-12-01T22:22:11+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:05+01:00"
+   "le": "2026-12-01T22:22:15+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:08+01:00"
+   "le": "2026-12-01T22:22:21+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:12+01:00"
+   "le": "2026-12-01T22:22:25+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:16+01:00"
+   "le": "2026-12-01T22:22:29+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:19+01:00"
+   "le": "2026-12-01T22:22:32+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:23+01:00"
+   "le": "2026-12-01T22:22:36+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:27+01:00"
+   "le": "2026-12-01T22:22:40+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:30+01:00"
+   "le": "2026-12-01T22:22:43+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:34+01:00"
+   "le": "2026-12-01T22:22:46+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:37+01:00"
+   "le": "2026-12-01T22:22:50+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:41+01:00"
+   "le": "2026-12-01T22:22:53+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T20:21:44+01:00"
+   "le": "2026-12-01T22:22:57+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 4,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -913,6 +913,95 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
+   "titre": "Mort de l’acteur Michael Caine à 93 ans",
+   "resume": "Michael Caine, légende du cinéma britannique, meurt paisiblement entouré de sa famille. L’acteur, double Oscar, a marqué l’histoire du 7e art pendant huit décennies.",
+   "mots_cles": [
+    "Michael Caine",
+    "mort",
+    "acteur",
+    "Oscar",
+    "cinéma"
+   ],
+   "mots_cles_en": [
+    "Michael Caine",
+    "death",
+    "actor",
+    "Oscar",
+    "movies"
+   ],
+   "hashtags": [
+    "michaelcaine",
+    "cinema",
+    "mort",
+    "hommage",
+    "acteur"
+   ],
+   "insolite": 0,
+   "categorie": "people",
+   "ville_france": "Londres",
+   "videos": [
+    {
+     "id": "7714041899736206614",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
+     "vues": 1300000,
+     "jaime": 192300,
+     "commentaires": 1996,
+     "partages": 12300,
+     "date": 1796065321,
+     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
+    },
+    {
+     "id": "7714399647992745230",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
+     "vues": 1300000,
+     "jaime": 222200,
+     "commentaires": 1454,
+     "partages": 17800,
+     "date": 1796148653,
+     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
+    },
+    {
+     "id": "7714385182861577485",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
+     "vues": 1200000,
+     "jaime": 217000,
+     "commentaires": 2282,
+     "partages": 28700,
+     "date": 1796145279,
+     "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "0233504fc1",
+   "score": 1408,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 3800000,
+   "jaime": 631500,
+   "commentaires": 5732,
+   "hashtags_viraux": [
+    "news",
+    "michaelcaine",
+    "celebrity",
+    "movies"
+   ],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
    "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
    "mots_cles": [
@@ -1229,6 +1318,67 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, soit 5 de moins qu’en 2023. Les socialistes de Pedro Sánchez, au pouvoir depuis 2018, arrivent en deuxième position.",
+   "mots_cles": [
+    "législatives",
+    "Espagne",
+    "Parti populaire",
+    "Feijóo",
+    "Sánchez",
+    "Vox"
+   ],
+   "mots_cles_en": [
+    "Spanish",
+    "elections",
+    "People's Party",
+    "Feijóo",
+    "Sánchez",
+    "Vox"
+   ],
+   "hashtags": [
+    "espagne",
+    "politique",
+    "legislatives2026",
+    "feijoo",
+    "sanchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2200000,
+     "jaime": 299300,
+     "commentaires": 7565,
+     "partages": 21500,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 528,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 2200000,
+   "jaime": 299300,
+   "commentaires": 7565,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": {
+    "recherche": "ester exposito",
+    "pays": "FR",
+    "trafic": "2000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "France : attaque de chiens sur enfant hospitalisé",
    "resume": "Un garçon de 12 ans a été gravement blessé par deux chiens non tenus en laisse et hospitalisé pendant plus d’un mois. Son père appelle à plus de responsabilité des propriétaires d’animaux.",
    "mots_cles": [
@@ -1296,6 +1446,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "Agression grave d’un enfant par deux chiens",
+   "resume": "Un garçon de 12 ans a été violemment attaqué par deux chiens non tenus en laisse, nécessitant une hospitalisation prolongée. Son père appelle à une meilleure responsabilisation des propriétaires d’animaux.",
+   "mots_cles": [
+    "agression",
+    "chiens",
+    "enfant",
+    "hospitalisation",
+    "responsabilité"
+   ],
+   "mots_cles_en": [
+    "dog",
+    "attack",
+    "child",
+    "hospitalization",
+    "responsibility"
+   ],
+   "hashtags": [
+    "chiensdangereux",
+    "agression",
+    "enfant",
+    "responsabilite",
+    "animaux"
+   ],
+   "insolite": 5,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 2700000,
+     "jaime": 230100,
+     "commentaires": 6206,
+     "partages": 37100,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "52b4b6bd8b",
+   "score": 517,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 2700000,
+   "jaime": 230100,
+   "commentaires": 6206,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T12:19:08+01:00"
   },
   {
    "titre": "Agression canine : un enfant de 12 ans hospitalisé",
@@ -1630,61 +1835,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Espagne : le Parti populaire devance les socialistes",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes de Pedro Sánchez. Vox, parti d’extrême droite, confirme sa montée en puissance.",
-   "mots_cles": [
-    "élections espagnoles",
-    "Parti populaire",
-    "Vox",
-    "Pedro Sánchez",
-    "législatives"
-   ],
-   "mots_cles_en": [
-    "spanish elections",
-    "People's Party",
-    "Vox party",
-    "Pedro Sánchez",
-    "general election"
-   ],
-   "hashtags": [
-    "électionsespagne",
-    "politique",
-    "feijóo",
-    "vox",
-    "sánchez"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2200000,
-     "jaime": 294400,
-     "commentaires": 7476,
-     "partages": 21200,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "f1c6ae057f",
-   "score": 365,
-   "derniere_vue": 1796152997.316482,
-   "vues": 2200000,
-   "jaime": 294400,
-   "commentaires": 7476,
-   "hashtags_viraux": [],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "États-Unis : séisme secoue la Californie",
@@ -2134,6 +2284,62 @@
    "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
+   "titre": "Étude : l’âge idéal pour se marier",
+   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont le moins de risques de divorce. Les chercheurs soulignent l’importance du timing dans la stabilité conjugale.",
+   "mots_cles": [
+    "mariage",
+    "divorce",
+    "étude",
+    "âge",
+    "stabilité"
+   ],
+   "mots_cles_en": [
+    "marriage",
+    "divorce",
+    "study",
+    "age",
+    "stability"
+   ],
+   "hashtags": [
+    "mariage",
+    "couple",
+    "etude",
+    "divorce",
+    "conseils"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714282415723711758",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
+     "vues": 1700000,
+     "jaime": 172200,
+     "commentaires": 2764,
+     "partages": 48600,
+     "date": 1796121420,
+     "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714282415723711758?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "55b63a1ca9",
+   "score": 287,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 1700000,
+   "jaime": 172200,
+   "commentaires": 2764,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Qatar : danseur surprise lors d’un concert de Jason Derulo",
    "resume": "Un spectateur en costume rejoint Jason Derulo sur scène pour un duel de danse improvisé, stupéfiant le chanteur. La vidéo devient virale pour son côté inattendu et talentueux.",
    "mots_cles": [
@@ -2254,6 +2460,61 @@
    "vu_le": "2026-11-28T08:01:39+01:00"
   },
   {
+   "titre": "Enfant en rémission retrouve ses cheveux au vent",
+   "resume": "Lewie, 5 ans, retrouve la joie de sentir le vent dans ses cheveux après une chimiothérapie pour leucémie aiguë lymphoblastique. Sa mère partage une vidéo émouvante de ce moment.",
+   "mots_cles": [
+    "enfant",
+    "cheveux",
+    "leucémie",
+    "rémission",
+    "émotion"
+   ],
+   "mots_cles_en": [
+    "child",
+    "hair",
+    "leukemia",
+    "remission",
+    "emotion"
+   ],
+   "hashtags": [
+    "espoir",
+    "sante",
+    "enfant",
+    "remission",
+    "emotion"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 1200000,
+     "jaime": 324700,
+     "commentaires": 5267,
+     "partages": 15900,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "8dcce12183",
+   "score": 271,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 1200000,
+   "jaime": 324700,
+   "commentaires": 5267,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Navire flottant illusion optique aux Émirats",
    "resume": "Un cargo semble flotter au-dessus de l'eau près d'Ajman, aux Émirats arabes unis, à cause d'un mirage supérieur. Ce phénomène rare est dû à une déformation de la lumière par les différences de température.",
    "mots_cles": [
@@ -2305,6 +2566,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Vol de lunettes intelligentes filmé par accident",
+   "resume": "Un suspect volé des lunettes Ray-Ban Meta en échangeant une paire contre un faux, sans savoir qu’il était filmé. La police canadienne a récupéré les preuves grâce à ce tournage involontaire.",
+   "mots_cles": [
+    "vol",
+    "lunettes",
+    "caméra",
+    "preuves",
+    "Canada"
+   ],
+   "mots_cles_en": [
+    "theft",
+    "glasses",
+    "camera",
+    "evidence",
+    "Canada"
+   ],
+   "hashtags": [
+    "vol",
+    "technologie",
+    "preuves",
+    "canada",
+    "lunettes"
+   ],
+   "insolite": 7,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714333999648296223",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714333999648296223",
+     "vues": 1100000,
+     "jaime": 115500,
+     "commentaires": 1462,
+     "partages": 1810,
+     "date": 1796133369,
+     "texte": "Home security footage captured the moment a police officer forcibly removed a North Carolina woman from her home after she allegedly flashed her headlights to alert other drivers to police presence in the area. The footage shows Hailey Brown standing outside her front door in Lowell when an officer approached her aggressively, before wrestling her to the ground and escorting her to a patrol vehicl",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714333999648296223?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "669a4a4795",
+   "score": 267,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 1100000,
+   "jaime": 115500,
+   "commentaires": 1462,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
@@ -2820,6 +3137,62 @@
    "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
+   "titre": "Violence policière lors d’une manifestation",
+   "resume": "Un policier frappe un manifestant avec une matraque par derrière, filmé lors d’une manifestation. L’incident relance le débat sur l’usage de la force par les forces de l’ordre.",
+   "mots_cles": [
+    "violence",
+    "police",
+    "manifestation",
+    "matraque",
+    "usage de la force"
+   ],
+   "mots_cles_en": [
+    "police",
+    "violence",
+    "protest",
+    "baton",
+    "force"
+   ],
+   "hashtags": [
+    "violencepoliciere",
+    "manifestation",
+    "justice",
+    "droitshumains",
+    "police"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714195910363745558",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714195910363745558",
+     "vues": 1500000,
+     "jaime": 148600,
+     "commentaires": 376,
+     "partages": 33900,
+     "date": 1796101203,
+     "texte": "Les championnats du monde d'Excel sont ouverts.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714195910363745558?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d2d994f823",
+   "score": 197,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 1500000,
+   "jaime": 148600,
+   "commentaires": 376,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
    "resume": "Laura Weibel, seule survivante d'un crash aérien, partage son récit poignant. Les droits d'auteur de son livre seront reversés aux associations pour grands brûlés.",
    "mots_cles": [
@@ -3043,6 +3416,78 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "Pakistanais premier astronaute à bord de la station chinoise",
+   "resume": "Zeeshan Ali, premier Pakistais dans l’espace, revient après 5 jours à bord de la station Tiangong. Cette mission marque un tournant pour la coopération spatiale sino-pakistanaise.",
+   "mots_cles": [
+    "astronaute",
+    "Pakistan",
+    "station spatiale",
+    "Chine",
+    "Tiangong"
+   ],
+   "mots_cles_en": [
+    "astronaut",
+    "Pakistan",
+    "space station",
+    "China",
+    "Tiangong"
+   ],
+   "hashtags": [
+    "espace",
+    "pakistan",
+    "astronaute",
+    "chine",
+    "tiangong"
+   ],
+   "insolite": 10,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714006189918457110",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714006189918457110",
+     "vues": 1700000,
+     "jaime": 142500,
+     "commentaires": 316,
+     "partages": 15000,
+     "date": 1796065920,
+     "texte": "Ovsie nous dit tout ce qui est IN & OUT 🔥🔥🔥 #ovsie | IN & out",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714006189918457110?description=1&music_info=1"
+    },
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1200000,
+     "jaime": 78300,
+     "commentaires": 1393,
+     "partages": 3380,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a8ae03436e",
+   "score": 172,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 2900000,
+   "jaime": 220800,
+   "commentaires": 1709,
+   "hashtags_viraux": [
+    "ovsie"
+   ],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "France : policier frappe manifestant par derrière",
    "resume": "Une vidéo montre un policier assénant un coup de matraque sur un manifestant par derrière, suscitant une vive polémique. Les images circulent largement sur les réseaux sociaux.",
    "mots_cles": [
@@ -3255,70 +3700,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
-  },
-  {
-   "titre": "Astronaute pakistanais revient de la station spatiale",
-   "resume": "Zeeshan Ali, premier Pakistais dans l'espace et premier étranger à bord de la station chinoise Tiangong, revient sur Terre après une mission de cinq jours. Cet événement marque une collaboration spatiale historique entre les deux pays.",
-   "mots_cles": [
-    "Pakistan",
-    "Zeeshan Ali",
-    "espace",
-    "Tiangong",
-    "Chine",
-    "astronaute"
-   ],
-   "mots_cles_en": [
-    "Pakistan",
-    "Zeeshan Ali",
-    "space",
-    "Tiangong",
-    "China",
-    "astronaut"
-   ],
-   "hashtags": [
-    "pakistan",
-    "espace",
-    "astronaute",
-    "tiangong",
-    "chine"
-   ],
-   "insolite": 8,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713881171284856077",
-     "compte": "reuters",
-     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
-     "vues": 1200000,
-     "jaime": 78300,
-     "commentaires": 1393,
-     "partages": 3380,
-     "date": 1796027935,
-     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "1c53d69181",
-   "score": 143,
-   "derniere_vue": 1796091315.307047,
-   "vues": 1200000,
-   "jaime": 78300,
-   "commentaires": 1393,
-   "hashtags_viraux": [
-    "zeeshanali",
-    "astronaut",
-    "pakistan",
-    "tiangongspacestation",
-    "china"
-   ],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T03:15:27+01:00"
   },
   {
    "titre": "Marine sort son album 'Le feu, le brasier, le magma'",
@@ -3690,6 +4071,86 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T16:21:23+01:00"
+  },
+  {
+   "titre": "Championnats du monde d’Excel en cours",
+   "resume": "Les championnats mondiaux d’Excel, compétition de maîtrise des tableurs, sont ouverts aux participants du monde entier. Cet événement met en lumière les compétences techniques en bureautique.",
+   "mots_cles": [
+    "Excel",
+    "championnat",
+    "compétition",
+    "bureautique",
+    "mondial"
+   ],
+   "mots_cles_en": [
+    "Excel",
+    "championship",
+    "competition",
+    "spreadsheet",
+    "world"
+   ],
+   "hashtags": [
+    "excel",
+    "competition",
+    "tech",
+    "bureautique",
+    "championnat"
+   ],
+   "insolite": 2,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1500000,
+     "jaime": 99800,
+     "commentaires": 1839,
+     "partages": 4338,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    },
+    {
+     "id": "7714080040186694934",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7714080040186694934",
+     "vues": 1100000,
+     "jaime": 36700,
+     "commentaires": 304,
+     "partages": 5335,
+     "date": 1796074210,
+     "texte": "A young girl was rushing to catch a train when she fell, according to Latvian railway company Latvijas dzelzceļš. She walked away safely after the incident. #Latvia #Train #Railway #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714080040186694934?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "47ac5e3fb0",
+   "score": 132,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 2600000,
+   "jaime": 136500,
+   "commentaires": 2143,
+   "hashtags_viraux": [
+    "zeeshanali",
+    "astronaut",
+    "pakistan",
+    "tiangongspacestation",
+    "china"
+   ],
+   "medias": 10,
+   "tendance": {
+    "recherche": "chess",
+    "pays": "FR",
+    "trafic": "200+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Femme condamnée pour pleurer sur banc",
@@ -4392,6 +4853,66 @@
    "vu_le": "2026-11-30T21:10:47+01:00"
   },
   {
+   "titre": "Femme expulsée de chez elle par la police",
+   "resume": "Une habitante du North Carolina est violemment expulsée de sa maison par un policier après avoir clignoté ses phares pour alerter d’une présence policière. La vidéo choque les réseaux sociaux.",
+   "mots_cles": [
+    "expulsion",
+    "police",
+    "violence",
+    "Etats-Unis",
+    "manifestation"
+   ],
+   "mots_cles_en": [
+    "eviction",
+    "police",
+    "violence",
+    "USA",
+    "protest"
+   ],
+   "hashtags": [
+    "violencepoliciere",
+    "etatsunis",
+    "justice",
+    "expulsion",
+    "police"
+   ],
+   "insolite": 8,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713969149977906471",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7713969149977906471",
+     "vues": 1200000,
+     "jaime": 52400,
+     "commentaires": 204,
+     "partages": 6598,
+     "date": 1796048408,
+     "texte": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le rendre heureux 👀👀 | Curration #kardashian #saint #squishy ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713969149977906471?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d674f6a03f",
+   "score": 87,
+   "derniere_vue": 1796160271.0521874,
+   "vues": 1200000,
+   "jaime": 52400,
+   "commentaires": 204,
+   "hashtags_viraux": [
+    "kardashian",
+    "saint",
+    "squishy"
+   ],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Décès du catcheur Jermaine Haley à 38 ans",
    "resume": "Le catcheur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans des suites de complications médicales. Sa mort survient après une blessure subie lors d’un événement WWE en Arabie Saoudite.",
    "mots_cles": [
@@ -4447,67 +4968,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T02:55:08+01:00"
-  },
-  {
-   "titre": "Championnats du monde d'Excel ouverts",
-   "resume": "Les championnats du monde d’Excel, compétition dédiée aux experts en tableurs, ont officiellement commencé. Des milliers de participants s’affrontent pour décrocher le titre.",
-   "mots_cles": [
-    "Excel",
-    "championnats",
-    "mondiaux",
-    "tableur",
-    "compétition"
-   ],
-   "mots_cles_en": [
-    "Excel",
-    "world championships",
-    "competition",
-    "spreadsheet",
-    "tech"
-   ],
-   "hashtags": [
-    "excel",
-    "championnats",
-    "mondiaux",
-    "tech",
-    "competition"
-   ],
-   "insolite": 2,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714080040186694934",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7714080040186694934",
-     "vues": 1100000,
-     "jaime": 36700,
-     "commentaires": 304,
-     "partages": 5335,
-     "date": 1796074210,
-     "texte": "A young girl was rushing to catch a train when she fell, according to Latvian railway company Latvijas dzelzceļš. She walked away safely after the incident. #Latvia #Train #Railway #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714080040186694934?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "90c02262ef",
-   "score": 86,
-   "derniere_vue": 1796145748.6585119,
-   "vues": 1100000,
-   "jaime": 36700,
-   "commentaires": 304,
-   "hashtags_viraux": [
-    "latvia",
-    "train",
-    "railway",
-    "bbcnews"
-   ],
-   "medias": 10,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T18:22:40+01:00"
   },
   {
    "titre": "GTA VI relance des tubes des années 80-90",
@@ -5073,62 +5533,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
-  },
-  {
-   "titre": "Agression grave d’un enfant par deux chiens",
-   "resume": "Un garçon de 12 ans est violemment attaqué par deux chiens non tenus en laisse en France, restant hospitalisé un mois. Son père alerte sur la nécessité de mieux responsabiliser les propriétaires d’animaux.",
-   "mots_cles": [
-    "agression",
-    "chiens",
-    "enfant",
-    "France",
-    "hospitalisation"
-   ],
-   "mots_cles_en": [
-    "attack",
-    "dogs",
-    "child",
-    "France",
-    "hospital"
-   ],
-   "hashtags": [
-    "agression",
-    "chiens",
-    "enfant",
-    "sécurité",
-    "france"
-   ],
-   "insolite": 6,
-   "categorie": "faits_divers",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714079720601619751",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
-     "vues": 1700000,
-     "jaime": 147700,
-     "commentaires": 4258,
-     "partages": 23600,
-     "date": 1796074136,
-     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "52b4b6bd8b",
-   "score": 62,
-   "derniere_vue": 1796123937.7305377,
-   "vues": 1700000,
-   "jaime": 147700,
-   "commentaires": 4258,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T12:19:08+01:00"
   },
   {
    "titre": "Danois 112 ans rattrapé par passé nazi",
