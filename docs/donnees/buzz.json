@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-01T03:15:27+01:00",
+ "maj": "2026-12-01T05:15:52+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:11:32+01:00"
+   "le": "2026-12-01T05:12:27+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:11:37+01:00"
+   "le": "2026-12-01T05:12:31+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:11:41+01:00"
+   "le": "2026-12-01T05:12:35+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:11:46+01:00"
+   "le": "2026-12-01T05:12:38+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:11:50+01:00"
+   "le": "2026-12-01T05:12:42+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T03:11:53+01:00"
+   "le": "2026-12-01T05:12:45+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:11:57+01:00"
+   "le": "2026-12-01T05:12:49+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:02+01:00"
+   "le": "2026-12-01T05:12:53+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:07+01:00"
+   "le": "2026-12-01T05:12:56+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:12+01:00"
+   "le": "2026-12-01T05:13:00+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:17+01:00"
+   "le": "2026-12-01T05:13:04+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:22+01:00"
+   "le": "2026-12-01T05:13:08+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:27+01:00"
+   "le": "2026-12-01T05:13:11+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T03:12:32+01:00"
+   "le": "2026-12-01T05:13:15+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:37+01:00"
+   "le": "2026-12-01T05:13:19+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:42+01:00"
+   "le": "2026-12-01T05:13:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:48+01:00"
+   "le": "2026-12-01T05:13:26+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:53+01:00"
+   "le": "2026-12-01T05:13:30+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:12:57+01:00"
+   "le": "2026-12-01T05:13:34+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:03+01:00"
+   "le": "2026-12-01T05:13:37+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:07+01:00"
+   "le": "2026-12-01T05:13:41+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:12+01:00"
+   "le": "2026-12-01T05:13:45+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:16+01:00"
+   "le": "2026-12-01T05:13:48+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:21+01:00"
+   "le": "2026-12-01T05:13:52+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:25+01:00"
+   "le": "2026-12-01T05:13:55+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:30+01:00"
+   "le": "2026-12-01T05:13:59+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:34+01:00"
+   "le": "2026-12-01T05:14:02+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T03:13:38+01:00"
+   "le": "2026-12-01T05:14:06+01:00"
   }
  },
  "lues": 809,
@@ -1437,6 +1437,62 @@
    "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
+   "titre": "Enfant évite de justesse un train en Lettonie",
+   "resume": "Un enfant traverse les voies ferrées à Riga et esquive un train au dernier moment, capturé par des caméras de surveillance. Les images montrent sa réaction de peur et la rapidité de son mouvement.",
+   "mots_cles": [
+    "accident",
+    "train",
+    "Lettonie",
+    "enfant",
+    "Riga"
+   ],
+   "mots_cles_en": [
+    "train",
+    "accident",
+    "Latvia",
+    "child",
+    "Riga"
+   ],
+   "hashtags": [
+    "lettonie",
+    "accidentferroviaire",
+    "enfant",
+    "vigilance",
+    "riga"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 3200000,
+     "jaime": 279800,
+     "commentaires": 3318,
+     "partages": 14800,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c1f9082f56",
+   "score": 393,
+   "derniere_vue": 1796098540.7632368,
+   "vues": 3200000,
+   "jaime": 279800,
+   "commentaires": 3318,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T01:14:13+01:00"
+  },
+  {
    "titre": "Saisie massive de cannabis à Grenade, Espagne",
    "resume": "Les forces de l'ordre espagnoles ont découvert près de deux mille plants de cannabis dans une installation souterraine dissimulée sous une aire de jeux à Grenade. La découverte a été relayée par plusieurs médias.",
    "mots_cles": [
@@ -1507,62 +1563,66 @@
    "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
-   "titre": "Enfant évite de justesse un train en Lettonie",
-   "resume": "Un enfant traverse des voies ferrées à Riga et esquive un train au dernier moment, capturé par des caméras de surveillance. L'incident a provoqué une vague d'émotion sur les réseaux sociaux.",
+   "titre": "Arbre de Noël holographique à la Maison-Blanche",
+   "resume": "Melania Trump dévoile un arbre de Noël holographique à la Maison-Blanche, symbolisant l’innovation américaine. Les décorations incluent des messages liés à l’adoption et à l’éducation.",
    "mots_cles": [
-    "accident",
-    "train",
-    "Lettonie",
-    "Riga",
-    "enfant",
-    "voies ferrées"
+    "Maison-Blanche",
+    "hologramme",
+    "Noël",
+    "Melania Trump",
+    "décorations"
    ],
    "mots_cles_en": [
-    "accident",
-    "train",
-    "Latvia",
-    "Riga",
-    "child",
-    "railway"
+    "White House",
+    "hologram",
+    "Christmas",
+    "Melania Trump",
+    "decorations"
    ],
    "hashtags": [
-    "accidentferroviaire",
-    "lettonie",
-    "enfantdanger",
-    "voiesferrees",
-    "survie"
+    "maisonblanche",
+    "noël2026",
+    "hologramme",
+    "melaniatrump",
+    "décorations"
    ],
-   "insolite": 8,
-   "categorie": "faits_divers",
+   "insolite": 6,
+   "categorie": "culture",
    "ville_france": "",
    "videos": [
     {
-     "id": "7713892063372119326",
+     "id": "7714060192509381918",
      "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 2800000,
-     "jaime": 246400,
-     "commentaires": 3060,
-     "partages": 12800,
-     "date": 1796030470,
-     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
+     "vues": 1800000,
+     "jaime": 100800,
+     "commentaires": 3410,
+     "partages": 4531,
+     "date": 1796069610,
+     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "c1f9082f56",
-   "score": 373,
-   "derniere_vue": 1796091315.307047,
-   "vues": 2800000,
-   "jaime": 246400,
-   "commentaires": 3060,
-   "hashtags_viraux": [],
-   "medias": 5,
+   "id": "411dd922db",
+   "score": 342,
+   "derniere_vue": 1796098540.7632368,
+   "vues": 1800000,
+   "jaime": 100800,
+   "commentaires": 3410,
+   "hashtags_viraux": [
+    "christmas",
+    "christmastree",
+    "melaniatrump",
+    "trump",
+    "whitehouse"
+   ],
+   "medias": 19,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
+   "vu_le": "2026-12-01T03:15:27+01:00"
   },
   {
    "titre": "Résidents seniors s'adonnent à GTA en résidence",
@@ -1663,70 +1723,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Arbre de Noël holographique à la Maison-Blanche",
-   "resume": "Melania Trump dévoile un arbre de Noël holographique dans la salle Rouge de la Maison-Blanche, symbolisant l'innovation américaine. Les décorations incluent des messages liés à des programmes sociaux.",
-   "mots_cles": [
-    "Maison-Blanche",
-    "Melania Trump",
-    "arbre holographique",
-    "Noël",
-    "innovation",
-    "décorations"
-   ],
-   "mots_cles_en": [
-    "White House",
-    "Melania Trump",
-    "holographic tree",
-    "Christmas",
-    "innovation",
-    "decorations"
-   ],
-   "hashtags": [
-    "maisonblanche",
-    "melaniatrump",
-    "noëlholographique",
-    "innovation",
-    "usa"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714060192509381918",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
-     "vues": 1400000,
-     "jaime": 78300,
-     "commentaires": 2873,
-     "partages": 3635,
-     "date": 1796069610,
-     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "411dd922db",
-   "score": 326,
-   "derniere_vue": 1796091315.307047,
-   "vues": 1400000,
-   "jaime": 78300,
-   "commentaires": 2873,
-   "hashtags_viraux": [
-    "christmas",
-    "christmastree",
-    "melaniatrump",
-    "trump",
-    "whitehouse"
-   ],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T03:15:27+01:00"
   },
   {
    "titre": "Jermaine Haley, star WWE, décède à 38 ans",
@@ -2502,6 +2498,64 @@
    "vu_le": "2026-11-28T02:44:21+01:00"
   },
   {
+   "titre": "Rupiah indonésienne chute à un record historique",
+   "resume": "La monnaie indonésienne atteint un plus bas face au dollar (Rp18 400/$), sous l’effet de l’incertitude financière mondiale et des taux américains élevés. Les économistes alertent sur les conséquences pour les importations.",
+   "mots_cles": [
+    "Indonésie",
+    "rupiah",
+    "monnaie",
+    "chute",
+    "dollar"
+   ],
+   "mots_cles_en": [
+    "Indonesia",
+    "rupiah",
+    "currency",
+    "decline",
+    "dollar"
+   ],
+   "hashtags": [
+    "indonésie",
+    "rupiah",
+    "économie",
+    "monnaie",
+    "chute"
+   ],
+   "insolite": 2,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713908843624795405",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
+     "vues": 1800000,
+     "jaime": 194700,
+     "commentaires": 2037,
+     "partages": 28000,
+     "date": 1796034376,
+     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "74f4e5f88a",
+   "score": 202,
+   "derniere_vue": 1796098540.7632368,
+   "vues": 1800000,
+   "jaime": 194700,
+   "commentaires": 2037,
+   "hashtags_viraux": [
+    "indonesi"
+   ],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T05:15:52+01:00"
+  },
+  {
    "titre": "Or : pourquoi le cours chute brutalement",
    "resume": "HugoDécrypte analyse les raisons de la forte baisse du prix de l’or en fin d’année 2026. Les facteurs incluent la hausse des taux d’intérêt et la diminution de la demande d’actifs refuges.",
    "mots_cles": [
@@ -2549,66 +2603,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T14:03:04+01:00"
-  },
-  {
-   "titre": "Rupiah indonésien chute à un record historique",
-   "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar américain, à 18 400 rupiahs pour 1 dollar. Cette dépréciation s'explique par l'incertitude financière mondiale et la hausse des taux américains.",
-   "mots_cles": [
-    "Indonésie",
-    "rupiah",
-    "monnaie",
-    "record",
-    "dollar",
-    "économie"
-   ],
-   "mots_cles_en": [
-    "Indonesia",
-    "rupiah",
-    "currency",
-    "record",
-    "dollar",
-    "economy"
-   ],
-   "hashtags": [
-    "indonesie",
-    "rupiah",
-    "monnaie",
-    "recordhistorique",
-    "économie"
-   ],
-   "insolite": 2,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713908843624795405",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
-     "vues": 1600000,
-     "jaime": 179500,
-     "commentaires": 1877,
-     "partages": 26000,
-     "date": 1796034376,
-     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "5966125b9a",
-   "score": 198,
-   "derniere_vue": 1796091315.307047,
-   "vues": 1600000,
-   "jaime": 179500,
-   "commentaires": 1877,
-   "hashtags_viraux": [
-    "indonesi"
-   ],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
@@ -2719,62 +2713,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T18:05:37+01:00"
-  },
-  {
-   "titre": "80 ans proteste en Albanie, autocollant sur bouclier",
-   "resume": "Une femme de 80 ans, surnommée « Mère de la Révolution », a collé un sticker anti‑gouvernemental sur le bouclier d’un policier à Tirana. Elle participe aux manifestations étudiantes contre le gouvernement.",
-   "mots_cles": [
-    "A",
-    "l",
-    "b",
-    "a",
-    "n",
-    "i"
-   ],
-   "mots_cles_en": [
-    "A",
-    "l",
-    "b",
-    "a",
-    "n",
-    "i"
-   ],
-   "hashtags": [
-    "albanie",
-    "protest",
-    "sticker"
-   ],
-   "insolite": 7,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712518579266014494",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7712518579266014494",
-     "vues": 3500000,
-     "jaime": 345800,
-     "commentaires": 1808,
-     "partages": 10600,
-     "date": 1795710676,
-     "texte": "An 80-year-old protester walks right up to Albanian riot police and places an anti-government sticker on an officer’s shield. Known as the “Mother of the Revolution,” the woman joins student-led demonstrations in Tirana as protesters mark nearly 200 consecutive day of anti-government rallies. The sticker carries a message directed at Socialist Prime Minister Edi Rama.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712518579266014494?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a3684acb65",
-   "score": 160,
-   "derniere_vue": 1795749233.1025193,
-   "vues": 3500000,
-   "jaime": 345800,
-   "commentaires": 1808,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T04:14:05+01:00"
   },
   {
    "titre": "Astronaute pakistanais revient de la station spatiale",
@@ -2889,6 +2827,68 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T10:44:34+01:00"
+  },
+  {
+   "titre": "Astronaute pakistanais Zeeshan Ali rentre de l’espace",
+   "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, revient sur Terre après 5 jours. La mission est célébrée comme un symbole de coopération sino-pakistanaise.",
+   "mots_cles": [
+    "espace",
+    "Pakistan",
+    "astronaute",
+    "Tiangong",
+    "Chine"
+   ],
+   "mots_cles_en": [
+    "space",
+    "Pakistan",
+    "astronaut",
+    "Tiangong",
+    "China"
+   ],
+   "hashtags": [
+    "espace",
+    "pakistan",
+    "astronaute",
+    "tiangong",
+    "chine"
+   ],
+   "insolite": 8,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1200000,
+     "jaime": 82900,
+     "commentaires": 1457,
+     "partages": 3546,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f0459978de",
+   "score": 135,
+   "derniere_vue": 1796098540.7632368,
+   "vues": 1200000,
+   "jaime": 82900,
+   "commentaires": 1457,
+   "hashtags_viraux": [
+    "zeeshanali",
+    "astronaut",
+    "pakistan",
+    "tiangongspacestation",
+    "china"
+   ],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
    "titre": "Femme condamnée pour pleurer sur banc",
@@ -3812,6 +3812,66 @@
    "vu_le": "2026-11-29T02:55:08+01:00"
   },
   {
+   "titre": "Cyberharcèlement : photos d’élèves diffusées en ligne",
+   "resume": "Six lycéennes de Noisy-le-Grand découvrent que des photos volées sur leurs réseaux circulent sur un serveur Discord à caractère pornographique. L’affaire soulève des questions sur la protection des mineurs en ligne.",
+   "mots_cles": [
+    "cyberharcèlement",
+    "Noisy-le-Grand",
+    "réseaux sociaux",
+    "Discord",
+    "mineurs"
+   ],
+   "mots_cles_en": [
+    "cyberbullying",
+    "Noisy-le-Grand",
+    "social media",
+    "Discord",
+    "minors"
+   ],
+   "hashtags": [
+    "cyberharcèlement",
+    "noisylegrand",
+    "réseauxsociaux",
+    "discord",
+    "mineurs"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "Noisy-le-Grand",
+   "videos": [
+    {
+     "id": "7713177915671776551",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7713177915671776551",
+     "vues": 1200000,
+     "jaime": 71400,
+     "commentaires": 699,
+     "partages": 17600,
+     "date": 1795864172,
+     "texte": "À Noisy-le-Grand (Seine-Saint-Denis), six élèves du lycée Flora Tristan ont découvert que des photos d'elles, volées sur leurs réseaux sociaux, circulaient à leur insu sur un serveur Discord à caractère p0rn0graphique. Cette plateforme de partage de contenus amateurs soulève de graves questions quant au consentement et à l'âge des jeunes femmes qui s'y retrouvent diffusées par des membres anonymes",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713177915671776551?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4b378c053e",
+   "score": 81,
+   "derniere_vue": 1796098540.7632368,
+   "vues": 1200000,
+   "jaime": 71400,
+   "commentaires": 699,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": {
+    "recherche": "myles straw",
+    "pays": "US",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T05:15:52+01:00"
+  },
+  {
    "titre": "Tanker pétrolier renversé à Gizeh",
    "resume": "Un camion-citerne a renversé, provoquant un incendie mortel à Gizeh.",
    "mots_cles": [
@@ -4419,29 +4479,27 @@
   },
   {
    "titre": "Célébrité danoise de 112 ans liée au nazisme",
-   "resume": "Une star danoise centenaire, sur le point de lancer une télé-réalité, est rattrapée par son passé controversé lié au régime nazi. Cette révélation relance le débat sur la mémoire historique.",
+   "resume": "Une star danoise centenaire, sur le point de lancer une télé-réalité, est accusée d’avoir un passé lié au régime nazi. L’affaire relance le débat sur la mémoire historique dans les médias.",
    "mots_cles": [
     "Danois",
     "nazisme",
     "célébrité",
     "télé-réalité",
-    "passé",
-    "controverses"
+    "112 ans"
    ],
    "mots_cles_en": [
     "Denmark",
     "Nazi",
     "celebrity",
     "reality show",
-    "past",
-    "controversy"
+    "112"
    ],
    "hashtags": [
     "danemark",
     "nazisme",
-    "célébrité112ans",
-    "passénazi",
-    "téléréalité"
+    "célébrité",
+    "téléréalité",
+    "histoire"
    ],
    "insolite": 7,
    "categorie": "societe",
@@ -4452,9 +4510,9 @@
      "compte": "brutofficiel",
      "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
      "vues": 2400000,
-     "jaime": 252600,
-     "commentaires": 1708,
-     "partages": 10300,
+     "jaime": 254000,
+     "commentaires": 1716,
+     "partages": 10400,
      "date": 1795978921,
      "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
      "sous_seuils": true,
@@ -4464,72 +4522,16 @@
    ],
    "sous_seuils": true,
    "id": "c79260ffb9",
-   "score": 53,
-   "derniere_vue": 1796091315.307047,
+   "score": 51,
+   "derniere_vue": 1796098540.7632368,
    "vues": 2400000,
-   "jaime": 252600,
-   "commentaires": 1708,
+   "jaime": 254000,
+   "commentaires": 1716,
    "hashtags_viraux": [],
    "medias": 1,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
-   "titre": "Victoire juridique pour le gel des loyers à New York",
-   "resume": "Un juge de Manhattan a rejeté la contestation des propriétaires contre le gel des loyers, maintenant la mesure qui bloque les augmentations pour environ un million de logements stabilisés.",
-   "mots_cles": [
-    "g",
-    "e",
-    "l",
-    " ",
-    "d",
-    "e"
-   ],
-   "mots_cles_en": [
-    "r",
-    "e",
-    "n",
-    "t",
-    " ",
-    "f"
-   ],
-   "hashtags": [
-    "rentfreeze",
-    "newyork",
-    "court"
-   ],
-   "insolite": 4,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712438848134974734",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712438848134974734",
-     "vues": 1300000,
-     "jaime": 234500,
-     "commentaires": 3998,
-     "partages": 4366,
-     "date": 1795692211,
-     "texte": "New York Mayor Zohran Mamdani has won a major legal victory after a judge rejected a challenge from landlords seeking to overturn his rent freeze for around one million rent-stabilized homes. A Manhattan judge ruled that the measure, which prevents rent increases on eligible one- and two-year leases, had a ‘rational basis’ and could remain in place. Celebrating the decision, Mamdani said it was a ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712438848134974734?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "9a05e0fbfe",
-   "score": 53,
-   "derniere_vue": 1795749233.1025193,
-   "vues": 1300000,
-   "jaime": 234500,
-   "commentaires": 3998,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T02:13:07+01:00"
   },
   {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
@@ -5657,64 +5659,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T23:11:58+01:00"
-  },
-  {
-   "titre": "Photos d'élèves diffusées sur serveur pornographique",
-   "resume": "Six lycéennes de Noisy-le-Grand découvrent que leurs photos, volées sur leurs réseaux sociaux, circulent sur un serveur Discord à caractère pornographique. Ce cas soulève des questions sur la protection des mineurs en ligne.",
-   "mots_cles": [
-    "Noisy-le-Grand",
-    "réseaux sociaux",
-    "photos",
-    "serveur pornographique",
-    "mineurs",
-    "cyberharcèlement"
-   ],
-   "mots_cles_en": [
-    "Noisy-le-Grand",
-    "social media",
-    "photos",
-    "pornographic server",
-    "minors",
-    "cyberbullying"
-   ],
-   "hashtags": [
-    "noisylegrand",
-    "réseauxsociaux",
-    "photosvolées",
-    "mineurs",
-    "cyberharcèlement"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "Noisy-le-Grand, Île-de-France",
-   "videos": [
-    {
-     "id": "7713177915671776551",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7713177915671776551",
-     "vues": 1200000,
-     "jaime": 71300,
-     "commentaires": 696,
-     "partages": 17600,
-     "date": 1795864172,
-     "texte": "À Noisy-le-Grand (Seine-Saint-Denis), six élèves du lycée Flora Tristan ont découvert que des photos d'elles, volées sur leurs réseaux sociaux, circulaient à leur insu sur un serveur Discord à caractère p0rn0graphique. Cette plateforme de partage de contenus amateurs soulève de graves questions quant au consentement et à l'âge des jeunes femmes qui s'y retrouvent diffusées par des membres anonymes",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713177915671776551?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "53050b3325",
-   "score": 13,
-   "derniere_vue": 1796091315.307047,
-   "vues": 1200000,
-   "jaime": 71300,
-   "commentaires": 696,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T03:15:27+01:00"
   },
   {
    "titre": "Mika annonce sa tournée française 2027",
