@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-01T07:16:38+01:00",
+ "maj": "2026-12-01T08:18:52+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:15+01:00"
+   "le": "2026-12-01T08:14:57+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:19+01:00"
+   "le": "2026-12-01T08:15:01+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:22+01:00"
+   "le": "2026-12-01T08:15:05+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:26+01:00"
+   "le": "2026-12-01T08:15:09+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:29+01:00"
+   "le": "2026-12-01T08:15:13+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T07:13:32+01:00"
+   "le": "2026-12-01T08:15:16+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:35+01:00"
+   "le": "2026-12-01T08:15:19+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:38+01:00"
+   "le": "2026-12-01T08:15:25+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:42+01:00"
+   "le": "2026-12-01T08:15:28+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:45+01:00"
+   "le": "2026-12-01T08:15:32+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:49+01:00"
+   "le": "2026-12-01T08:15:36+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:52+01:00"
+   "le": "2026-12-01T08:15:39+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:13:56+01:00"
+   "le": "2026-12-01T08:15:44+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T07:13:59+01:00"
+   "le": "2026-12-01T08:15:47+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:02+01:00"
+   "le": "2026-12-01T08:15:52+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:05+01:00"
+   "le": "2026-12-01T08:15:55+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:08+01:00"
+   "le": "2026-12-01T08:15:59+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:12+01:00"
+   "le": "2026-12-01T08:16:03+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:16+01:00"
+   "le": "2026-12-01T08:16:07+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:19+01:00"
+   "le": "2026-12-01T08:16:10+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:23+01:00"
+   "le": "2026-12-01T08:16:14+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:27+01:00"
+   "le": "2026-12-01T08:16:18+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:31+01:00"
+   "le": "2026-12-01T08:16:22+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:34+01:00"
+   "le": "2026-12-01T08:16:25+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:37+01:00"
+   "le": "2026-12-01T08:16:28+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:41+01:00"
+   "le": "2026-12-01T08:16:33+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:44+01:00"
+   "le": "2026-12-01T08:16:37+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T07:14:47+01:00"
+   "le": "2026-12-01T08:16:41+01:00"
   }
  },
  "lues": 809,
@@ -1174,68 +1174,6 @@
    "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
-   "titre": "Enfant évite de justesse un train en Lettonie",
-   "resume": "Un enfant a frôlé la catastrophe en traversant des voies ferrées à Riga, sautant au dernier moment devant un train. Les images de surveillance montrent l'instant critique où il échappe de peu à la collision.",
-   "mots_cles": [
-    "accident",
-    "train",
-    "Lettonie",
-    "Riga",
-    "enfant",
-    "voies ferrées"
-   ],
-   "mots_cles_en": [
-    "train",
-    "accident",
-    "Latvia",
-    "Riga",
-    "child",
-    "railway"
-   ],
-   "hashtags": [
-    "accidentferroviaire",
-    "lettonie",
-    "enfant",
-    "urgencelife",
-    "railwaycrossing"
-   ],
-   "insolite": 8,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713892063372119326",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 3400000,
-     "jaime": 299100,
-     "commentaires": 3519,
-     "partages": 15900,
-     "date": 1796030470,
-     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c1f9082f56",
-   "score": 585,
-   "derniere_vue": 1796105785.692922,
-   "vues": 3400000,
-   "jaime": 299100,
-   "commentaires": 3519,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": {
-    "recherche": "côtes-d'armor",
-    "pays": "FR",
-    "trafic": "100+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
    "titre": "Escalator accéléré force étudiants à sauter à Dhaka",
    "resume": "Un escalier roulant de l'Université BRAC à Dhaka s'est mis à fonctionner à grande vitesse, obligeant les étudiants à sauter pour éviter d'être emportés. L'incident a été filmé en décembre 2025 et a suscité l'inquiétude.",
    "mots_cles": [
@@ -1357,6 +1295,72 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T16:48:20+01:00"
+  },
+  {
+   "titre": "USA : sapin de Noël holographique à la Maison-Blanche",
+   "resume": "Melania Trump dévoile un sapin holographique aux décorations futuristes dans la *Red Room* de la Maison-Blanche, symbolisant l’innovation américaine. Les ornements portent des messages liés à l’éducation et à l’avenir.",
+   "mots_cles": [
+    "sapin holographique",
+    "Maison-Blanche",
+    "Melania Trump",
+    "Noël 2026",
+    "innovation"
+   ],
+   "mots_cles_en": [
+    "holographic Christmas tree",
+    "White House",
+    "Melania Trump",
+    "2026 holiday",
+    "innovation"
+   ],
+   "hashtags": [
+    "sapinholographique",
+    "maisonblanche",
+    "noël2026",
+    "melaniatrump",
+    "technoël"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714060192509381918",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
+     "vues": 2100000,
+     "jaime": 124200,
+     "commentaires": 3830,
+     "partages": 5334,
+     "date": 1796069610,
+     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d4a1919113",
+   "score": 498,
+   "derniere_vue": 1796109518.482825,
+   "vues": 2100000,
+   "jaime": 124200,
+   "commentaires": 3830,
+   "hashtags_viraux": [
+    "christmas",
+    "christmastree",
+    "melaniatrump",
+    "trump",
+    "whitehouse"
+   ],
+   "medias": 9,
+   "tendance": {
+    "recherche": "smic",
+    "pays": "FR",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -1513,6 +1517,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
+  },
+  {
+   "titre": "Enfant évite de justesse un train en Lettonie",
+   "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train, capturé par les caméras de surveillance. Les images, diffusées par les chemins de fer lettons, montrent sa réaction désespérée.",
+   "mots_cles": [
+    "accident ferroviaire",
+    "enfant",
+    "Lettonie",
+    "Riga",
+    "caméras surveillance"
+   ],
+   "mots_cles_en": [
+    "train accident",
+    "child",
+    "Latvia",
+    "Riga",
+    "CCTV footage"
+   ],
+   "hashtags": [
+    "accidentferroviaire",
+    "enfanthéroïque",
+    "lettonie",
+    "riga",
+    "trainévite"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 3500000,
+     "jaime": 307300,
+     "commentaires": 3594,
+     "partages": 16300,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c1f9082f56",
+   "score": 388,
+   "derniere_vue": 1796109518.482825,
+   "vues": 3500000,
+   "jaime": 307300,
+   "commentaires": 3594,
+   "hashtags_viraux": [],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
    "titre": "Saisie massive de cannabis à Grenade, Espagne",
@@ -1685,70 +1745,6 @@
    "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
-   "titre": "Arbre de Noël holographique à la Maison-Blanche",
-   "resume": "Melania Trump a dévoilé un arbre de Noël holographique dans la Red Room de la Maison-Blanche, symbolisant l’innovation américaine. Les décorations incluent des messages liés à des programmes sociaux et éducatifs.",
-   "mots_cles": [
-    "Maison-Blanche",
-    "hologramme",
-    "Noël",
-    "Melania Trump",
-    "innovation",
-    "décorations"
-   ],
-   "mots_cles_en": [
-    "White House",
-    "hologram",
-    "Christmas",
-    "Melania Trump",
-    "innovation",
-    "decorations"
-   ],
-   "hashtags": [
-    "maisonblanche",
-    "noël2026",
-    "hologramme",
-    "melaniatrump",
-    "innovationusa"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714060192509381918",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
-     "vues": 2000000,
-     "jaime": 116400,
-     "commentaires": 3693,
-     "partages": 5085,
-     "date": 1796069610,
-     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "411dd922db",
-   "score": 327,
-   "derniere_vue": 1796105785.692922,
-   "vues": 2000000,
-   "jaime": 116400,
-   "commentaires": 3693,
-   "hashtags_viraux": [
-    "christmas",
-    "christmastree",
-    "melaniatrump",
-    "trump",
-    "whitehouse"
-   ],
-   "medias": 18,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T03:15:27+01:00"
-  },
-  {
    "titre": "Jermaine Haley, star WWE, décède à 38 ans",
    "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans suite à des complications médicales. Sa mort survient après une blessure subie lors d’un événement WWE en Arabie Saoudite.",
    "mots_cles": [
@@ -1903,63 +1899,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-11-30T19:09:55+01:00"
-  },
-  {
-   "titre": "Table s'effondre lors du Thanksgiving au New Jersey",
-   "resume": "Lors d'un repas de Thanksgiving, la table d'une famille du New Jersey s'est brisée sous le poids de la nourriture. Aucun blessé grave n'a été signalé.",
-   "mots_cles": [
-    "T",
-    "h",
-    "a",
-    "n",
-    "k",
-    "s"
-   ],
-   "mots_cles_en": [
-    "T",
-    "h",
-    "a",
-    "n",
-    "k",
-    "s"
-   ],
-   "hashtags": [
-    "thanksgiving",
-    "newjersey",
-    "effondrement",
-    "table"
-   ],
-   "insolite": 3,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712546664501808415",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7712546664501808415",
-     "vues": 2500000,
-     "jaime": 87400,
-     "commentaires": 2260,
-     "partages": 14500,
-     "date": 1795719600,
-     "texte": "Here’s hoping your table can handle the Thanksgiving feast today! Last Thanksgiving, a New Jersey family was wrapping up a holiday speech when their table suddenly gave way under the weight of all the food. Fortunately, the family managed to salvage enough food to carry on with their celebration. But the video has been pointed to as a host’s (and their guests’) worst nightmare.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712546664501808415?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "9cace5378c",
-   "score": 289,
-   "derniere_vue": 1795763702.5509403,
-   "vues": 2500000,
-   "jaime": 87400,
-   "commentaires": 2260,
-   "hashtags_viraux": [],
-   "medias": null,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T08:15:09+01:00"
   },
   {
    "titre": "Fan de Harry Styles blessé lors de concert",
@@ -2226,15 +2165,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714008263179767053?description=1&music_info=1"
+    },
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1300000,
+     "jaime": 88400,
+     "commentaires": 1561,
+     "partages": 3723,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "0c203b295f",
    "score": 251,
    "derniere_vue": 1796105785.692922,
-   "vues": 1500000,
-   "jaime": 178900,
-   "commentaires": 1079,
+   "vues": 2800000,
+   "jaime": 267300,
+   "commentaires": 2640,
    "hashtags_viraux": [],
    "medias": 5,
    "tendance": null,
@@ -2350,6 +2303,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T10:44:34+01:00"
+  },
+  {
+   "titre": "Pakistan : motard attrape balle de cricket en mouvement",
+   "resume": "Mehran Khan, 27 ans, reçoit 10 000 roupies après qu’une vidéo le montre attraper une balle de cricket *en moto*, lors d’un match local. Une performance virale qui lui vaut une récompense.",
+   "mots_cles": [
+    "cricket",
+    "Pakistan",
+    "motard",
+    "récompense",
+    "performance virale"
+   ],
+   "mots_cles_en": [
+    "cricket",
+    "Pakistan",
+    "motorcycle",
+    "award",
+    "viral stunt"
+   ],
+   "hashtags": [
+    "cricketpakistan",
+    "motardhéroïque",
+    "performancevirale",
+    "récompense",
+    "swatpremier"
+   ],
+   "insolite": 8,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 1200000,
+     "jaime": 97300,
+     "commentaires": 2718,
+     "partages": 15300,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3fd2b80b10",
+   "score": 232,
+   "derniere_vue": 1796109518.482825,
+   "vues": 1200000,
+   "jaime": 97300,
+   "commentaires": 2718,
+   "hashtags_viraux": [],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
    "titre": "Mémorial émouvant dans GTA 6",
@@ -2636,6 +2645,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T02:44:21+01:00"
+  },
+  {
+   "titre": "Indonésie : la roupie s’effondre à un record",
+   "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar (Rp18 400/$), sous l’effet de l’incertitude financière mondiale et des taux américains. Une crise qui pèse sur l’économie locale.",
+   "mots_cles": [
+    "roupie indonésienne",
+    "record historique",
+    "dollar",
+    "crise économique",
+    "Indonésie"
+   ],
+   "mots_cles_en": [
+    "Indonesian rupiah",
+    "record low",
+    "US dollar",
+    "economic crisis",
+    "Indonesia"
+   ],
+   "hashtags": [
+    "roupieeffondrée",
+    "indonésiecrise",
+    "dollarrecord",
+    "économiemondiale",
+    "tauxus"
+   ],
+   "insolite": 4,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713908843624795405",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
+     "vues": 1900000,
+     "jaime": 206800,
+     "commentaires": 2216,
+     "partages": 29900,
+     "date": 1796034376,
+     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d68c7921e7",
+   "score": 206,
+   "derniere_vue": 1796109518.482825,
+   "vues": 1900000,
+   "jaime": 206800,
+   "commentaires": 2216,
+   "hashtags_viraux": [
+    "indonesi"
+   ],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
    "titre": "Or : pourquoi le cours chute brutalement",
@@ -3013,15 +3080,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    },
+    {
+     "id": "7713550824063929613",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7713550824063929613",
+     "vues": 1300000,
+     "jaime": 90900,
+     "commentaires": 710,
+     "partages": 3564,
+     "date": 1795951069,
+     "texte": "A 27-year-old man from Swat, Pakistan, has received a cash prize of 10,000 Pakistani rupees ($36.17) after a video of him catching a cricket ball while riding pillion on a moving motorcycle went viral.  Mehran Khan was returning home from work with a friend when a powerful shot during a Swat Premier League match sent the ball towards the road. Swat league chairman Mohammad Owais confirmed that Kha",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713550824063929613?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "cee3416b30",
    "score": 135,
    "derniere_vue": 1796105785.692922,
-   "vues": 1300000,
-   "jaime": 86700,
-   "commentaires": 1527,
+   "vues": 2600000,
+   "jaime": 177600,
+   "commentaires": 2237,
    "hashtags_viraux": [
     "zeeshanali",
     "astronaut",
@@ -3472,69 +3553,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Cannabis médical menacent patients épileptiques au Royaume-Uni",
-   "resume": "Une mère réclame au Premier ministre britannique la continuité de l'accès au cannabis médical pour son fils épileptique. Le médicament risque de devenir indisponible au Royaume-Uni.",
-   "mots_cles": [
-    "c",
-    "a",
-    "n",
-    "n",
-    "a",
-    "b"
-   ],
-   "mots_cles_en": [
-    "m",
-    "e",
-    "d",
-    "i",
-    "c",
-    "a"
-   ],
-   "hashtags": [
-    "cannabis",
-    "épilepsie",
-    "royaumeuni",
-    "santé"
-   ],
-   "insolite": 6,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712572550936677654",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712572550936677654",
-     "vues": 2200000,
-     "jaime": 283700,
-     "commentaires": 2848,
-     "partages": 19500,
-     "date": 1795723209,
-     "texte": "Joanne said her 17-year-old son Ben will die without an epilepsy medicine which is set to become inaccessible in the UK. She's calling on the prime minister to ensure medical cannabis will continue to be available. #MedicalCannabis #Health #Bedica #Bedrolite #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712572550936677654?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "977a083147",
-   "score": 104,
-   "derniere_vue": 1795763702.5509403,
-   "vues": 2200000,
-   "jaime": 283700,
-   "commentaires": 2848,
-   "hashtags_viraux": [
-    "medicalcannabis",
-    "health",
-    "bedica",
-    "bedrolite",
-    "bbcnews"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T08:15:09+01:00"
   },
   {
    "titre": "Cricket : joueur pakistanais récompensé pour exploit",
@@ -4296,6 +4314,62 @@
    "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
+   "titre": "France : attaque de chiens sur enfant de 12 ans",
+   "resume": "Un garçon de 12 ans est gravement blessé par deux chiens non tenus en laisse, nécessitant une hospitalisation prolongée. Son père alerte sur la nécessité de responsabiliser les propriétaires d’animaux.",
+   "mots_cles": [
+    "attaque chiens",
+    "enfant blessé",
+    "responsabilité propriétaires",
+    "hospitalisation",
+    "France"
+   ],
+   "mots_cles_en": [
+    "dog attack",
+    "injured child",
+    "owner responsibility",
+    "hospitalization",
+    "France"
+   ],
+   "hashtags": [
+    "attaquechiens",
+    "enfantblessé",
+    "responsabilitéanimaux",
+    "france",
+    "urgencevétérinaire"
+   ],
+   "insolite": 6,
+   "categorie": "faits_divers",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7713281201921920295",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713281201921920295",
+     "vues": 1200000,
+     "jaime": 154800,
+     "commentaires": 1581,
+     "partages": 13900,
+     "date": 1795888232,
+     "texte": "Un vortex polaire va perturber la France, explications ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713281201921920295?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4e742edfb7",
+   "score": 69,
+   "derniere_vue": 1796109518.482825,
+   "vues": 1200000,
+   "jaime": 154800,
+   "commentaires": 1581,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T08:18:52+01:00"
+  },
+  {
    "titre": "Mamies et papis jouent à GTA",
    "resume": "Des résidents d’une maison de retraite ont été filmés en train de jouer à Grand Theft Auto. La vidéo montre des seniors très investis dans le jeu vidéo.",
    "mots_cles": [
@@ -4740,6 +4814,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
+  },
+  {
+   "titre": "Danoise de 112 ans révélée collabo nazie avant télé-réalité",
+   "resume": "Une célébrité danoise de 112 ans, sur le point de lancer une émission de télé-réalité, est exposée pour son passé lié au régime nazi. Une révélation qui choque le pays.",
+   "mots_cles": [
+    "collaboration nazie",
+    "Danoise 112 ans",
+    "télé-réalité",
+    "scandale",
+    "Danemark"
+   ],
+   "mots_cles_en": [
+    "Nazi collaborator",
+    "112-year-old Danish",
+    "reality TV",
+    "scandal",
+    "Denmark"
+   ],
+   "hashtags": [
+    "collabonazie",
+    "danoise112ans",
+    "scandaletéléréalité",
+    "danemark",
+    "histoireoubliée"
+   ],
+   "insolite": 9,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713670831854898454",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
+     "vues": 2400000,
+     "jaime": 258200,
+     "commentaires": 1745,
+     "partages": 10500,
+     "date": 1795978921,
+     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "61c3ce1a69",
+   "score": 51,
+   "derniere_vue": 1796109518.482825,
+   "vues": 2400000,
+   "jaime": 258200,
+   "commentaires": 1745,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
