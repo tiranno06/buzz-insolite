@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-01T22:01:21+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
+  },
+  {
    "date": "2026-12-01T20:23:31+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 107 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T16:28:35+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-11-25T16:14:45+01:00",
-   "niveau": "info",
-   "texte": "✅ « Arrestation choquante à Seattle » ajoutée à la file de publication."
   }
  ]
 }
