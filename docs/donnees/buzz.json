@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-01T12:19:08+01:00",
+ "maj": "2026-12-01T14:19:55+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:15:38+01:00"
+   "le": "2026-12-01T14:16:36+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:15:41+01:00"
+   "le": "2026-12-01T14:16:39+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:15:45+01:00"
+   "le": "2026-12-01T14:16:43+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:15:48+01:00"
+   "le": "2026-12-01T14:16:46+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:15:51+01:00"
+   "le": "2026-12-01T14:16:50+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T12:15:54+01:00"
+   "le": "2026-12-01T14:16:53+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:15:57+01:00"
+   "le": "2026-12-01T14:16:56+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:00+01:00"
+   "le": "2026-12-01T14:17:00+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:04+01:00"
+   "le": "2026-12-01T14:17:03+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:07+01:00"
+   "le": "2026-12-01T14:17:07+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:10+01:00"
+   "le": "2026-12-01T14:17:10+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:14+01:00"
+   "le": "2026-12-01T14:17:14+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:17+01:00"
+   "le": "2026-12-01T14:17:17+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T12:16:20+01:00"
+   "le": "2026-12-01T14:17:21+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:23+01:00"
+   "le": "2026-12-01T14:17:24+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:26+01:00"
+   "le": "2026-12-01T14:17:28+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:29+01:00"
+   "le": "2026-12-01T14:17:31+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:33+01:00"
+   "le": "2026-12-01T14:17:35+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:36+01:00"
+   "le": "2026-12-01T14:17:38+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:39+01:00"
+   "le": "2026-12-01T14:17:42+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:43+01:00"
+   "le": "2026-12-01T14:17:45+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:46+01:00"
+   "le": "2026-12-01T14:17:49+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:49+01:00"
+   "le": "2026-12-01T14:17:52+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:52+01:00"
+   "le": "2026-12-01T14:17:55+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:55+01:00"
+   "le": "2026-12-01T14:17:59+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:16:58+01:00"
+   "le": "2026-12-01T14:18:02+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:17:02+01:00"
+   "le": "2026-12-01T14:18:06+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T12:17:05+01:00"
+   "le": "2026-12-01T14:18:09+01:00"
   }
  },
  "lues": 809,
@@ -1435,6 +1435,82 @@
    "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
+   "titre": "États-Unis : séisme secoue la Californie",
+   "resume": "Un séisme de magnitude 5.0 a frappé le sud de la Californie, provoquant des secousses dans les bâtiments et des perturbations à l'aéroport de Los Angeles. Aucun dégât majeur n'a été signalé pour l'instant.",
+   "mots_cles": [
+    "séisme",
+    "Californie",
+    "Los Angeles",
+    "magnitude 5.0",
+    "perturbations"
+   ],
+   "mots_cles_en": [
+    "earthquake",
+    "California",
+    "Los Angeles",
+    "magnitude 5.0",
+    "disruptions"
+   ],
+   "hashtags": [
+    "seismecalifornie",
+    "losangeles",
+    "magnitude5",
+    "secousses",
+    "usa"
+   ],
+   "insolite": 6,
+   "categorie": "nature",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714004757639105806",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714004757639105806",
+     "vues": 1800000,
+     "jaime": 180800,
+     "commentaires": 1823,
+     "partages": 3639,
+     "date": 1796056706,
+     "texte": "A quiet moment between a mother and her baby turned frightening when a 5.0-magnitude earthquake struck Southern California on Saturday morning. The tremor rattled buildings, set off car alarms and even forced a plane to abort its landing at Los Angeles International Airport, although no major damage was reported. 🎥 @Kelsey  #california #earthquake #news #hardnews #usa ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714004757639105806?description=1&music_info=1"
+    },
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1800000,
+     "jaime": 171700,
+     "commentaires": 1597,
+     "partages": 6723,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "380a9d260f",
+   "score": 381,
+   "derniere_vue": 1796131184.119522,
+   "vues": 3600000,
+   "jaime": 352500,
+   "commentaires": 3420,
+   "hashtags_viraux": [
+    "california",
+    "earthquake",
+    "news",
+    "hardnews",
+    "usa"
+   ],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
+  },
+  {
    "titre": "Saisie massive de cannabis à Grenade, Espagne",
    "resume": "Les forces de l'ordre espagnoles ont découvert près de deux mille plants de cannabis dans une installation souterraine dissimulée sous une aire de jeux à Grenade. La découverte a été relayée par plusieurs médias.",
    "mots_cles": [
@@ -1503,82 +1579,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Séisme secoue la Californie sans dégâts majeurs",
-   "resume": "Un tremblement de terre de magnitude 5,0 frappe le sud de la Californie, provoquant des secousses et des alertes. Aucune victime ni dommage structurel n’est signalé, mais les autorités restent en alerte.",
-   "mots_cles": [
-    "séisme",
-    "Californie",
-    "LosAngeles",
-    "tremblement",
-    "terre"
-   ],
-   "mots_cles_en": [
-    "earthquake",
-    "California",
-    "LosAngeles",
-    "tremor",
-    "quake"
-   ],
-   "hashtags": [
-    "séisme",
-    "californie",
-    "terre",
-    "urgence",
-    "actualité"
-   ],
-   "insolite": 4,
-   "categorie": "nature",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714004757639105806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714004757639105806",
-     "vues": 1800000,
-     "jaime": 175400,
-     "commentaires": 1767,
-     "partages": 3516,
-     "date": 1796056706,
-     "texte": "A quiet moment between a mother and her baby turned frightening when a 5.0-magnitude earthquake struck Southern California on Saturday morning. The tremor rattled buildings, set off car alarms and even forced a plane to abort its landing at Los Angeles International Airport, although no major damage was reported. 🎥 @Kelsey  #california #earthquake #news #hardnews #usa ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714004757639105806?description=1&music_info=1"
-    },
-    {
-     "id": "7713317854027746593",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
-     "vues": 1800000,
-     "jaime": 171100,
-     "commentaires": 1594,
-     "partages": 6716,
-     "date": 1795896763,
-     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "ef40fd544c",
-   "score": 375,
-   "derniere_vue": 1796123937.7305377,
-   "vues": 3600000,
-   "jaime": 346500,
-   "commentaires": 3361,
-   "hashtags_viraux": [
-    "california",
-    "earthquake",
-    "news",
-    "hardnews",
-    "usa"
-   ],
-   "medias": 15,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T12:19:08+01:00"
   },
   {
    "titre": "Enfant évite de justesse un train en Lettonie",
@@ -2703,55 +2703,6 @@
    "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
-   "titre": "Or : pourquoi le cours chute brutalement",
-   "resume": "HugoDécrypte analyse les raisons de la forte baisse du prix de l’or en fin d’année 2026. Les facteurs incluent la hausse des taux d’intérêt et la diminution de la demande d’actifs refuges.",
-   "mots_cles": [
-    "or",
-    "cours",
-    "baisse"
-   ],
-   "mots_cles_en": [
-    "gold",
-    "price",
-    "drop"
-   ],
-   "hashtags": [
-    "cours",
-    "baisse"
-   ],
-   "insolite": 5,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712432953673927969",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7712432953673927969",
-     "vues": 2200000,
-     "jaime": 213700,
-     "commentaires": 826,
-     "partages": 24600,
-     "date": 1795690736,
-     "texte": "(25/11) 🚨Comment expliquer la chute du cours de l’or ? ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712432953673927969?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "5455324be8",
-   "score": 201,
-   "derniere_vue": 1795784574.4820123,
-   "vues": 2200000,
-   "jaime": 213700,
-   "commentaires": 826,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T14:03:04+01:00"
-  },
-  {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
    "resume": "Laura Weibel, seule survivante d'un crash aérien, partage son récit poignant. Les droits d'auteur de son livre seront reversés aux associations pour grands brûlés.",
    "mots_cles": [
@@ -2803,6 +2754,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "États-Unis : lotissement pour sans-abri scolaires",
+   "resume": "Le district scolaire de Cincinnati a ouvert un « safe sleep lot » pour les familles sans-abri vivant dans des véhicules, offrant un abri sécurisé et des ressources aux élèves en difficulté.",
+   "mots_cles": [
+    "sans-abri",
+    "écoles",
+    "Cincinnati",
+    "logement",
+    "ressources"
+   ],
+   "mots_cles_en": [
+    "homeless",
+    "students",
+    "Cincinnati",
+    "shelter",
+    "resources"
+   ],
+   "hashtags": [
+    "sansabriecoles",
+    "cincinnati",
+    "logement",
+    "ressources",
+    "usa"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714105799735266573",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714105799735266573",
+     "vues": 1000000,
+     "jaime": 187100,
+     "commentaires": 3808,
+     "partages": 15400,
+     "date": 1796080248,
+     "texte": "In the last ten years, the Cincinnati Public School district has seen its population of homeless students skyrocket. To support these kids and their families, the district opened a first-of-its-kind “safe sleep lot,” where families living in their vehicles can stay safely and access resources as a first step to finding more secure housing.  The lot, which has served over 300 people since it opened",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714105799735266573?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "29b771c8ef",
+   "score": 189,
+   "derniere_vue": 1796131184.119522,
+   "vues": 1000000,
+   "jaime": 187100,
+   "commentaires": 3808,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
    "titre": "Rupiah indonésienne chute à un record historique",
@@ -2918,6 +2925,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-27T18:05:37+01:00"
+  },
+  {
+   "titre": "Danemark : émission TV critiquée pour harcèlement",
+   "resume": "Une émission de télé-réalité danoise a été annulée après qu'un participant, Rasmus Wallbridge, ait été victime d'une manipulation collective. Le concept, inspiré du *Truman Show*, a provoqué une polémique internationale.",
+   "mots_cles": [
+    "télé-réalité",
+    "harcèlement",
+    "Danemark",
+    "Truman Show",
+    "polémique"
+   ],
+   "mots_cles_en": [
+    "reality TV",
+    "bullying",
+    "Denmark",
+    "Truman Show",
+    "controversy"
+   ],
+   "hashtags": [
+    "telerealiteharcèlement",
+    "danemark",
+    "trumanshow",
+    "polémique"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714065795143191838",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7714065795143191838",
+     "vues": 1100000,
+     "jaime": 100100,
+     "commentaires": 746,
+     "partages": 6894,
+     "date": 1796070912,
+     "texte": "A reality TV show in Denmark sparked an international debate about bullying after its protagonist Rasmus Wallbridge was tricked by a cast of roughly 150 people into thinking he was directing his dream movie. The backlash towards this real-life \"Truman Show\" experience led the show to be pulled.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714065795143191838?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "df77460481",
+   "score": 144,
+   "derniere_vue": 1796131184.119522,
+   "vues": 1100000,
+   "jaime": 100100,
+   "commentaires": 746,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
    "titre": "Astronaute pakistanais revient de la station spatiale",
@@ -3392,6 +3454,68 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
+   "titre": "Pakistan : premier astronaute en orbite revient",
+   "resume": "Zeeshan Ali, premier Pakistais dans l'espace et premier étranger à bord de la station spatiale chinoise Tiangong, est rentré sain et sauf après une mission de cinq jours. Ce vol marque une collaboration historique entre les deux pays.",
+   "mots_cles": [
+    "astronaute",
+    "Pakistan",
+    "station spatiale",
+    "Chine",
+    "Tiangong"
+   ],
+   "mots_cles_en": [
+    "astronaut",
+    "Pakistan",
+    "space station",
+    "China",
+    "Tiangong"
+   ],
+   "hashtags": [
+    "astronautepakistan",
+    "zeeshanali",
+    "stationspatiale",
+    "chine",
+    "espace"
+   ],
+   "insolite": 8,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1400000,
+     "jaime": 94100,
+     "commentaires": 1694,
+     "partages": 3982,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "0260cca027",
+   "score": 120,
+   "derniere_vue": 1796131184.119522,
+   "vues": 1400000,
+   "jaime": 94100,
+   "commentaires": 1694,
+   "hashtags_viraux": [
+    "zeeshanali",
+    "astronaut",
+    "pakistan",
+    "tiangongspacestation",
+    "china"
+   ],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
+  },
+  {
    "titre": "Chauffage au fioul remplacé par coquilles de noix",
    "resume": "Une famille a remplacé son chauffage au fioul par des coquilles de noix pour faire des économies. Cette solution alternative et insolite a attiré l'attention des médias et du public.",
    "mots_cles": [
@@ -3549,6 +3673,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "France : phénomène météo rare à Paris",
+   "resume": "Un phénomène météorologique inhabituel frappe Paris ce soir, avec des conditions atmosphériques exceptionnelles. Les autorités surveillent la situation pour éviter tout risque.",
+   "mots_cles": [
+    "météo",
+    "phénomène rare",
+    "Paris",
+    "vigilance",
+    "atmosphère"
+   ],
+   "mots_cles_en": [
+    "weather",
+    "rare phenomenon",
+    "Paris",
+    "alert",
+    "atmospheric"
+   ],
+   "hashtags": [
+    "phenomenemetereparis",
+    "meteorare",
+    "vigilance",
+    "paris",
+    "meteo"
+   ],
+   "insolite": 8,
+   "categorie": "nature",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7713743685631888679",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713743685631888679",
+     "vues": 1100000,
+     "jaime": 158100,
+     "commentaires": 467,
+     "partages": 14700,
+     "date": 1795995921,
+     "texte": "Un phénomène météo d’une intensité assez rare ce soir à Paris. ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713743685631888679?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "0ff44eb6aa",
+   "score": 99,
+   "derniere_vue": 1796131184.119522,
+   "vues": 1100000,
+   "jaime": 158100,
+   "commentaires": 467,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
    "titre": "Cricket : joueur pakistanais récompensé pour exploit",
@@ -3873,56 +4053,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T10:02:28+01:00"
-  },
-  {
-   "titre": "Patagonie : randonneur accroché à un pont venté",
-   "resume": "Un randonneur allemand a dû s’agripper aux câbles d’une passerelle suspendue en Patagonie, au Chili, à cause de violentes rafales de vent. Il portait un sac de 18 kg et a réussi à se sécuriser.",
-   "mots_cles": [
-    "Patagonie",
-    "pont suspendu",
-    "vent"
-   ],
-   "mots_cles_en": [
-    "Patagonia",
-    "suspended bridge",
-    "wind"
-   ],
-   "hashtags": [
-    "patagonie",
-    "pont",
-    "vent"
-   ],
-   "insolite": 6,
-   "categorie": "nature",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712182765873040663",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712182765873040663",
-     "vues": 1600000,
-     "jaime": 75200,
-     "commentaires": 929,
-     "partages": 13700,
-     "date": 1795632482,
-     "texte": "L'IMAGE DU JOUR - 😱 Grosse frayeur pour un randonneur allemand en Patagonie, au Chili. Alors qu'il traversait une passerelle suspendue, de violentes rafales de vent ont fait dangereusement osciller le pont. Avec un sac de 18 kilos sur le dos, le touriste s'est agrippé aux câbles pour tenter de garder son équilibre. Une scène vertigineuse filmée par un autre randonneur.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712182765873040663?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "b3da5712fd",
-   "score": 90,
-   "derniere_vue": 1795784574.4820123,
-   "vues": 1600000,
-   "jaime": 75200,
-   "commentaires": 929,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T14:03:04+01:00"
   },
   {
    "titre": "Cricket sur moto viral au Pakistan",
@@ -4350,15 +4480,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7713281201921920295?description=1&music_info=1"
+    },
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 2000000,
+     "jaime": 173400,
+     "commentaires": 4904,
+     "partages": 27900,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "4e742edfb7",
    "score": 69,
    "derniere_vue": 1796109518.482825,
-   "vues": 1200000,
-   "jaime": 154800,
-   "commentaires": 1581,
+   "vues": 3200000,
+   "jaime": 328200,
+   "commentaires": 6485,
    "hashtags_viraux": [],
    "medias": 6,
    "tendance": null,
@@ -5034,6 +5178,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
+  },
+  {
+   "titre": "Espagne : culture illégale cachée sous un parc",
+   "resume": "Des autorités espagnoles ont découvert un vaste réseau de culture de cannabis dissimulé sous un terrain jouxtant un parc à Las Gabias. Cinq personnes ont été arrêtées dans cette opération clandestine.",
+   "mots_cles": [
+    "cannabis",
+    "culture clandestine",
+    "Espagne",
+    "parc",
+    "arrestations"
+   ],
+   "mots_cles_en": [
+    "marijuana",
+    "hidden",
+    "garden",
+    "Spain",
+    "arrests"
+   ],
+   "hashtags": [
+    "cultureclandestineespagne",
+    "cannabisillégal",
+    "parcsecret",
+    "arrestations",
+    "espagne"
+   ],
+   "insolite": 9,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714051062071610654",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7714051062071610654",
+     "vues": 1300000,
+     "jaime": 112500,
+     "commentaires": 1355,
+     "partages": 26000,
+     "date": 1796076000,
+     "texte": "A massive marijuana operation discovered just feet below a children’s playground in southern Spain. Authorities uncovered the secret plantation at a home in Las Gabias, where growers allegedly used artificial grass and children’s toys to disguise the facility. Spain’s Civil Guard reports five arrests and the seizure of nearly 2,500 cannabis plants across three plantations.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714051062071610654?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "98f35156f0",
+   "score": 47,
+   "derniere_vue": 1796131184.119522,
+   "vues": 1300000,
+   "jaime": 112500,
+   "commentaires": 1355,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
