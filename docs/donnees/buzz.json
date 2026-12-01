@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-01T14:19:55+01:00",
+ "maj": "2026-12-01T16:21:23+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:16:36+01:00"
+   "le": "2026-12-01T16:18:05+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:16:39+01:00"
+   "le": "2026-12-01T16:18:09+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:16:43+01:00"
+   "le": "2026-12-01T16:18:12+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:16:46+01:00"
+   "le": "2026-12-01T16:18:16+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:16:50+01:00"
+   "le": "2026-12-01T16:18:19+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T14:16:53+01:00"
+   "le": "2026-12-01T16:18:22+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:16:56+01:00"
+   "le": "2026-12-01T16:18:26+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:00+01:00"
+   "le": "2026-12-01T16:18:30+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:03+01:00"
+   "le": "2026-12-01T16:18:33+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:07+01:00"
+   "le": "2026-12-01T16:18:36+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:10+01:00"
+   "le": "2026-12-01T16:18:40+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:14+01:00"
+   "le": "2026-12-01T16:18:43+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:17+01:00"
+   "le": "2026-12-01T16:18:46+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T14:17:21+01:00"
+   "le": "2026-12-01T16:18:49+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:24+01:00"
+   "le": "2026-12-01T16:18:53+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:28+01:00"
+   "le": "2026-12-01T16:18:56+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:31+01:00"
+   "le": "2026-12-01T16:19:01+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:35+01:00"
+   "le": "2026-12-01T16:19:05+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:38+01:00"
+   "le": "2026-12-01T16:19:08+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:42+01:00"
+   "le": "2026-12-01T16:19:12+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:45+01:00"
+   "le": "2026-12-01T16:19:15+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:49+01:00"
+   "le": "2026-12-01T16:19:19+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:52+01:00"
+   "le": "2026-12-01T16:19:22+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:55+01:00"
+   "le": "2026-12-01T16:19:25+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:17:59+01:00"
+   "le": "2026-12-01T16:19:28+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:18:02+01:00"
+   "le": "2026-12-01T16:19:32+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:18:06+01:00"
+   "le": "2026-12-01T16:19:35+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T14:18:09+01:00"
+   "le": "2026-12-01T16:19:39+01:00"
   }
  },
  "lues": 809,
- "retenues": 1,
+ "retenues": 2,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -1224,6 +1224,72 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
+   "titre": "États-Unis : arbre de Noël holographique à la Maison-Blanche",
+   "resume": "Melania Trump dévoile un arbre de Noël holographique dans la Maison-Blanche, symbolisant l’innovation américaine. Les décorations mettent en avant des messages de soutien aux enfants.",
+   "mots_cles": [
+    "Maison-Blanche",
+    "arbre holographique",
+    "Melania Trump",
+    "Noël",
+    "innovation"
+   ],
+   "mots_cles_en": [
+    "White House",
+    "holographic tree",
+    "Melania Trump",
+    "Christmas",
+    "innovation"
+   ],
+   "hashtags": [
+    "maisonblanche",
+    "noël2026",
+    "hologramme",
+    "trump",
+    "innovation"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714060192509381918",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
+     "vues": 3000000,
+     "jaime": 185000,
+     "commentaires": 4787,
+     "partages": 7205,
+     "date": 1796069610,
+     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "19aa5ff913",
+   "score": 489,
+   "derniere_vue": 1796138472.2462618,
+   "vues": 3000000,
+   "jaime": 185000,
+   "commentaires": 4787,
+   "hashtags_viraux": [
+    "christmas",
+    "christmastree",
+    "melaniatrump",
+    "trump",
+    "whitehouse"
+   ],
+   "medias": 15,
+   "tendance": {
+    "recherche": "act",
+    "pays": "US",
+    "trafic": "200+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T16:21:23+01:00"
+  },
+  {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
    "resume": "Les forces de l'ordre espagnoles ont confisqué près de deux mille plants de cannabis dans une plantation de 180 m² à Grenade, découverte sous une aire de jeux. L'opération a conduit à plusieurs arrestations.",
    "mots_cles": [
@@ -1435,82 +1501,6 @@
    "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
-   "titre": "États-Unis : séisme secoue la Californie",
-   "resume": "Un séisme de magnitude 5.0 a frappé le sud de la Californie, provoquant des secousses dans les bâtiments et des perturbations à l'aéroport de Los Angeles. Aucun dégât majeur n'a été signalé pour l'instant.",
-   "mots_cles": [
-    "séisme",
-    "Californie",
-    "Los Angeles",
-    "magnitude 5.0",
-    "perturbations"
-   ],
-   "mots_cles_en": [
-    "earthquake",
-    "California",
-    "Los Angeles",
-    "magnitude 5.0",
-    "disruptions"
-   ],
-   "hashtags": [
-    "seismecalifornie",
-    "losangeles",
-    "magnitude5",
-    "secousses",
-    "usa"
-   ],
-   "insolite": 6,
-   "categorie": "nature",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714004757639105806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714004757639105806",
-     "vues": 1800000,
-     "jaime": 180800,
-     "commentaires": 1823,
-     "partages": 3639,
-     "date": 1796056706,
-     "texte": "A quiet moment between a mother and her baby turned frightening when a 5.0-magnitude earthquake struck Southern California on Saturday morning. The tremor rattled buildings, set off car alarms and even forced a plane to abort its landing at Los Angeles International Airport, although no major damage was reported. 🎥 @Kelsey  #california #earthquake #news #hardnews #usa ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714004757639105806?description=1&music_info=1"
-    },
-    {
-     "id": "7713317854027746593",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
-     "vues": 1800000,
-     "jaime": 171700,
-     "commentaires": 1597,
-     "partages": 6723,
-     "date": 1795896763,
-     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "380a9d260f",
-   "score": 381,
-   "derniere_vue": 1796131184.119522,
-   "vues": 3600000,
-   "jaime": 352500,
-   "commentaires": 3420,
-   "hashtags_viraux": [
-    "california",
-    "earthquake",
-    "news",
-    "hardnews",
-    "usa"
-   ],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T14:19:55+01:00"
-  },
-  {
    "titre": "Saisie massive de cannabis à Grenade, Espagne",
    "resume": "Les forces de l'ordre espagnoles ont découvert près de deux mille plants de cannabis dans une installation souterraine dissimulée sous une aire de jeux à Grenade. La découverte a été relayée par plusieurs médias.",
    "mots_cles": [
@@ -1581,60 +1571,79 @@
    "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
-   "titre": "Enfant évite de justesse un train en Lettonie",
-   "resume": "Un enfant traverse les voies ferrées à Riga et esquive un train de justesse, capturé par des caméras de surveillance. L’incident a choqué les internautes et relance les débats sur la sécurité aux passages à niveau.",
+   "titre": "États-Unis : séisme secoue la Californie",
+   "resume": "Un séisme de magnitude 5,0 a frappé le sud de la Californie, provoquant des secousses et des perturbations. Aucun dégât majeur n’a été signalé, mais les autorités restent en alerte.",
    "mots_cles": [
-    "accident",
-    "train",
-    "Lettonie",
-    "Riga",
-    "enfant"
+    "séisme",
+    "Californie",
+    "Los Angeles",
+    "magnitude 5",
+    "secousses"
    ],
    "mots_cles_en": [
-    "train",
-    "accident",
-    "Latvia",
-    "Riga",
-    "child"
+    "earthquake",
+    "California",
+    "Los Angeles",
+    "magnitude 5"
    ],
    "hashtags": [
-    "accidenttrain",
-    "lettonie",
-    "vigilance",
-    "insolite",
-    "sécurité"
+    "séismecalifornie",
+    "losangeles",
+    "magnitude5",
+    "secousses",
+    "urgence"
    ],
-   "insolite": 8,
-   "categorie": "faits_divers",
+   "insolite": 5,
+   "categorie": "nature",
    "ville_france": "",
    "videos": [
     {
-     "id": "7713892063372119326",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 3700000,
-     "jaime": 328200,
-     "commentaires": 3776,
-     "partages": 17400,
-     "date": 1796030470,
-     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "id": "7714004757639105806",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714004757639105806",
+     "vues": 1900000,
+     "jaime": 185500,
+     "commentaires": 1866,
+     "partages": 3782,
+     "date": 1796056706,
+     "texte": "A quiet moment between a mother and her baby turned frightening when a 5.0-magnitude earthquake struck Southern California on Saturday morning. The tremor rattled buildings, set off car alarms and even forced a plane to abort its landing at Los Angeles International Airport, although no major damage was reported. 🎥 @Kelsey  #california #earthquake #news #hardnews #usa ",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7714004757639105806?description=1&music_info=1"
+    },
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1800000,
+     "jaime": 172300,
+     "commentaires": 1608,
+     "partages": 6738,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "c1f9082f56",
-   "score": 366,
-   "derniere_vue": 1796123937.7305377,
+   "id": "380a9d260f",
+   "score": 361,
+   "derniere_vue": 1796138472.2462618,
    "vues": 3700000,
-   "jaime": 328200,
-   "commentaires": 3776,
-   "hashtags_viraux": [],
-   "medias": 5,
+   "jaime": 357800,
+   "commentaires": 3474,
+   "hashtags_viraux": [
+    "california",
+    "earthquake",
+    "news",
+    "hardnews",
+    "usa"
+   ],
+   "medias": 17,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
+   "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
    "titre": "Fan de Harry Styles tombe lors de concert en Australie",
@@ -1695,6 +1704,62 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-01T10:18:32+01:00"
+  },
+  {
+   "titre": "Lettonie : enfant évite de justesse un train",
+   "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train. Les images de surveillance montrent sa réaction désespérée pour éviter l’accident.",
+   "mots_cles": [
+    "accident",
+    "train",
+    "Riga",
+    "Lettonie",
+    "enfant"
+   ],
+   "mots_cles_en": [
+    "train accident",
+    "Riga",
+    "Latvia",
+    "child",
+    "near miss"
+   ],
+   "hashtags": [
+    "accidenttrain",
+    "riga",
+    "lettonie",
+    "enfant",
+    "urgence"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713892063372119326",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
+     "vues": 3900000,
+     "jaime": 351400,
+     "commentaires": 4034,
+     "partages": 18500,
+     "date": 1796030470,
+     "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713892063372119326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c1f9082f56",
+   "score": 350,
+   "derniere_vue": 1796138472.2462618,
+   "vues": 3900000,
+   "jaime": 351400,
+   "commentaires": 4034,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
    "titre": "Résidents seniors s'adonnent à GTA en résidence",
@@ -1897,68 +1962,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Arbre de Noël holographique à la Maison-Blanche",
-   "resume": "Melania Trump inaugure un arbre de Noël holographique dans la Red Room, symbolisant l’innovation américaine. Les décorations incluent des messages pour promouvoir des initiatives sociales et éducatives.",
-   "mots_cles": [
-    "Maison-Blanche",
-    "hologramme",
-    "Noël",
-    "Trump",
-    "décoration"
-   ],
-   "mots_cles_en": [
-    "WhiteHouse",
-    "hologram",
-    "Christmas",
-    "Trump",
-    "decor"
-   ],
-   "hashtags": [
-    "maisonblanche",
-    "noël2026",
-    "hologramme",
-    "usa",
-    "culture"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714060192509381918",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
-     "vues": 2500000,
-     "jaime": 154300,
-     "commentaires": 4182,
-     "partages": 6264,
-     "date": 1796069610,
-     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "411dd922db",
-   "score": 311,
-   "derniere_vue": 1796123937.7305377,
-   "vues": 2500000,
-   "jaime": 154300,
-   "commentaires": 4182,
-   "hashtags_viraux": [
-    "christmas",
-    "christmastree",
-    "melaniatrump",
-    "trump",
-    "whitehouse"
-   ],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T10:18:32+01:00"
-  },
-  {
    "titre": "Robot chien déployé par le Salvador à Haïti",
    "resume": "Le président Nayib Bukele a publié une vidéo montrant un robot chien utilisé lors d'un raid au Haïti, après l'enlèvement présumé de techniciens salvadoriens. Le dispositif suscite des débats sur l'usage militaire de la robotique.",
    "mots_cles": [
@@ -2013,6 +2016,76 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
+   "titre": "Qatar : danseur surprise lors d’un concert de Jason Derulo",
+   "resume": "Un spectateur en costume rejoint Jason Derulo sur scène pour un duel de danse improvisé, stupéfiant le chanteur. La vidéo devient virale pour son côté inattendu et talentueux.",
+   "mots_cles": [
+    "Jason Derulo",
+    "concert",
+    "danse",
+    "Qatar",
+    "surprise"
+   ],
+   "mots_cles_en": [
+    "Jason Derulo",
+    "concert",
+    "dance",
+    "Qatar",
+    "surprise"
+   ],
+   "hashtags": [
+    "jasonderulo",
+    "concert",
+    "danse",
+    "qatar",
+    "surprise"
+   ],
+   "insolite": 10,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714008263179767053",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714008263179767053",
+     "vues": 2200000,
+     "jaime": 269400,
+     "commentaires": 1605,
+     "partages": 14700,
+     "date": 1796057525,
+     "texte": "Jason Derulo thought he was bringing a fan on stage for a dance-off, but wasn’t quite ready for what happened next 😂 The singer was left amazed when a sharply dressed concertgoer joined him for a routine in Doha, matching his moves before taking over with an impressive solo. The mystery dancer, jokingly dubbed ‘Dan from accounting’ by fans, has since been identified as Christopher Urteaga, who sai",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714008263179767053?description=1&music_info=1"
+    },
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1300000,
+     "jaime": 88400,
+     "commentaires": 1561,
+     "partages": 3723,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "af93c59923",
+   "score": 283,
+   "derniere_vue": 1796138472.2462618,
+   "vues": 3500000,
+   "jaime": 357800,
+   "commentaires": 3166,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
    "titre": "Résidence senior : les aînés jouent à GTA",
@@ -2177,78 +2250,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
-  },
-  {
-   "titre": "Danseur surprise lors concert de Jason Derulo",
-   "resume": "Un spectateur en costume a impressionné Jason Derulo en rejoignant sa performance sur scène à Doha. Le chanteur, surpris, a laissé place à ce danseur improvisé pour un solo spectaculaire.",
-   "mots_cles": [
-    "concert",
-    "Jason Derulo",
-    "danseur",
-    "Doha",
-    "surprise",
-    "spectacle"
-   ],
-   "mots_cles_en": [
-    "concert",
-    "Jason Derulo",
-    "dancer",
-    "Doha",
-    "surprise",
-    "performance"
-   ],
-   "hashtags": [
-    "concertsurprise",
-    "jasonderulo",
-    "danse",
-    "doha",
-    "spectacle"
-   ],
-   "insolite": 7,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714008263179767053",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714008263179767053",
-     "vues": 1500000,
-     "jaime": 178900,
-     "commentaires": 1079,
-     "partages": 9384,
-     "date": 1796057525,
-     "texte": "Jason Derulo thought he was bringing a fan on stage for a dance-off, but wasn’t quite ready for what happened next 😂 The singer was left amazed when a sharply dressed concertgoer joined him for a routine in Doha, matching his moves before taking over with an impressive solo. The mystery dancer, jokingly dubbed ‘Dan from accounting’ by fans, has since been identified as Christopher Urteaga, who sai",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714008263179767053?description=1&music_info=1"
-    },
-    {
-     "id": "7713881171284856077",
-     "compte": "reuters",
-     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
-     "vues": 1300000,
-     "jaime": 88400,
-     "commentaires": 1561,
-     "partages": 3723,
-     "date": 1796027935,
-     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0c203b295f",
-   "score": 251,
-   "derniere_vue": 1796105785.692922,
-   "vues": 2800000,
-   "jaime": 267300,
-   "commentaires": 2640,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T07:16:38+01:00"
   },
   {
    "titre": "Escalator saccadé à l'université bangladaise",
@@ -3096,6 +3097,62 @@
    "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
+   "titre": "France : violences policières lors d’une manifestation",
+   "resume": "Une vidéo montre un policier frappant un manifestant avec une matraque par derrière. L’incident relance le débat sur les violences lors des rassemblements en France.",
+   "mots_cles": [
+    "violences policières",
+    "manifestation",
+    "matraque",
+    "France",
+    "débat"
+   ],
+   "mots_cles_en": [
+    "police violence",
+    "protest",
+    "baton",
+    "France",
+    "debate"
+   ],
+   "hashtags": [
+    "violencespolicières",
+    "manifestation",
+    "france",
+    "débat",
+    "justice"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "France (ville non précisée)",
+   "videos": [
+    {
+     "id": "7714041899736206614",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
+     "vues": 1100000,
+     "jaime": 157200,
+     "commentaires": 1691,
+     "partages": 10100,
+     "date": 1796065321,
+     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4936c9c813",
+   "score": 135,
+   "derniere_vue": 1796138472.2462618,
+   "vues": 1100000,
+   "jaime": 157200,
+   "commentaires": 1691,
+   "hashtags_viraux": [],
+   "medias": 21,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T16:21:23+01:00"
+  },
+  {
    "titre": "Premier Pakistais dans l’espace revient sur Terre",
    "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, est rentré sain et sauf après une mission de cinq jours. Ce vol marque une collaboration historique entre les deux pays.",
    "mots_cles": [
@@ -3234,6 +3291,75 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T05:15:52+01:00"
+  },
+  {
+   "titre": "France : vortex polaire à venir",
+   "resume": "Un vortex polaire va traverser la France, perturbant les conditions météorologiques. Les autorités appellent à la vigilance face aux températures extrêmes annoncées.",
+   "mots_cles": [
+    "vortex polaire",
+    "météo",
+    "France",
+    "températures",
+    "vigilance"
+   ],
+   "mots_cles_en": [
+    "polar vortex",
+    "France",
+    "weather",
+    "extreme temperatures"
+   ],
+   "hashtags": [
+    "vortexpolaire",
+    "météofrance",
+    "vigilance",
+    "froid",
+    "climat"
+   ],
+   "insolite": 4,
+   "categorie": "nature",
+   "ville_france": "France entière",
+   "videos": [
+    {
+     "id": "7714065795143191838",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7714065795143191838",
+     "vues": 1200000,
+     "jaime": 115700,
+     "commentaires": 844,
+     "partages": 8032,
+     "date": 1796070912,
+     "texte": "A reality TV show in Denmark sparked an international debate about bullying after its protagonist Rasmus Wallbridge was tricked by a cast of roughly 150 people into thinking he was directing his dream movie. The backlash towards this real-life \"Truman Show\" experience led the show to be pulled.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714065795143191838?description=1&music_info=1"
+    },
+    {
+     "id": "7713281201921920295",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713281201921920295",
+     "vues": 1100000,
+     "jaime": 143000,
+     "commentaires": 1446,
+     "partages": 13200,
+     "date": 1795888232,
+     "texte": "Un vortex polaire va perturber la France, explications ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713281201921920295?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "589aca6e5d",
+   "score": 133,
+   "derniere_vue": 1796138472.2462618,
+   "vues": 2300000,
+   "jaime": 258700,
+   "commentaires": 2290,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
    "titre": "Femme condamnée pour pleurer sur banc",
@@ -3393,63 +3519,6 @@
    "hashtags_viraux": [],
    "medias": 3,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T16:48:20+01:00"
-  },
-  {
-   "titre": "Vortex polaire : perturbations météo prévues en France",
-   "resume": "Un vortex polaire se forme et devrait entraîner des conditions météorologiques extrêmes en France, avec températures très basses et vents forts, selon les experts.",
-   "mots_cles": [
-    "vortex polaire",
-    "météo France",
-    "froid extrême",
-    "perturbations climatiques"
-   ],
-   "mots_cles_en": [
-    "polar vortex",
-    "France weather",
-    "extreme cold",
-    "climate disruption"
-   ],
-   "hashtags": [
-    "vortex",
-    "polar",
-    "météo",
-    "france"
-   ],
-   "insolite": 7,
-   "categorie": "nature",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713281201921920295",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713281201921920295",
-     "vues": 1100000,
-     "jaime": 143000,
-     "commentaires": 1446,
-     "partages": 13200,
-     "date": 1795888232,
-     "texte": "Un vortex polaire va perturber la France, explications ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713281201921920295?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "621e6e8369",
-   "score": 122,
-   "derniere_vue": 1796053686.96766,
-   "vues": 1100000,
-   "jaime": 143000,
-   "commentaires": 1446,
-   "hashtags_viraux": [],
-   "medias": 15,
-   "tendance": {
-    "recherche": "temps",
-    "pays": "FR",
-    "trafic": "1000+"
-   },
    "statut": "nouveau",
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
@@ -6305,6 +6374,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T23:11:58+01:00"
+  },
+  {
+   "titre": "Danemark : polémique sur émission de télé-réalité",
+   "resume": "Une émission danoise imitant *The Truman Show* suscite une vague de critiques pour son scénario de manipulation. Le programme a été retiré après des accusations de harcèlement psychologique.",
+   "mots_cles": [
+    "télé-réalité",
+    "Danemark",
+    "manipulation",
+    "polémique",
+    "Truman Show"
+   ],
+   "mots_cles_en": [
+    "reality TV",
+    "Denmark",
+    "manipulation",
+    "controversy",
+    "Truman Show"
+   ],
+   "hashtags": [
+    "téléréalité",
+    "danemark",
+    "manipulation",
+    "polémique",
+    "trumanshow"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713251301760437543",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713251301760437543",
+     "vues": 1200000,
+     "jaime": 107400,
+     "commentaires": 383,
+     "partages": 8436,
+     "date": 1795881269,
+     "texte": "En France, la tournée 2027 de Mika passera par 11 villes : • Dijon, où il démarre le 10 octobre. • Châteauroux, le 12 octobre. • Paris, les 14 et 15 octobre. • Nantes, le 26 octobre. • Amnéville, le 31 octobre. • Bordeaux, le 2 novembre. • Pau, le 4 novembre. • Montpellier, le 10 novembre. • Lyon, le 11 novembre. • Lille, le 25 novembre. • Et enfin Brest, le 27 novembre. Les billets seront en vent",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713251301760437543?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "fc25a883dc",
+   "score": 13,
+   "derniere_vue": 1796138472.2462618,
+   "vues": 1200000,
+   "jaime": 107400,
+   "commentaires": 383,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
    "titre": "Mika annonce sa tournée française 2027",

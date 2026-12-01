@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-01T16:21:24+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 104 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-12-01T14:19:58+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 102 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T16:14:03+01:00",
    "niveau": "info",
    "texte": "✅ « Arrestation choquante à Seattle » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-11-25T16:13:56+01:00",
-   "niveau": "info",
-   "texte": "✅ « Marées géantes menacent Oregon et Californie » ajoutée à la file de publication."
   }
  ]
 }
