@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-01T19:21:36+01:00",
+   "niveau": "erreur",
+   "texte": "🧪 Essai de la nuit : en panne : Recadrage et agrandissement (OpenCV), IA qui voit"
+  },
+  {
    "date": "2026-12-01T18:22:43+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 105 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-11-25T16:14:08+01:00",
-   "niveau": "info",
-   "texte": "🚀 « CAN 2025 : Sénégal récupère le titre » envoyée sur TikTok"
-  },
-  {
-   "date": "2026-11-25T16:14:04+01:00",
    "niveau": "info",
    "texte": "🚀 « CAN 2025 : Sénégal récupère le titre » envoyée sur TikTok"
   }
