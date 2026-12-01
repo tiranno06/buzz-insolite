@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-01T18:22:40+01:00",
+ "maj": "2026-12-01T20:23:28+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:08+01:00"
+   "le": "2026-12-01T20:20:09+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:12+01:00"
+   "le": "2026-12-01T20:20:12+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:15+01:00"
+   "le": "2026-12-01T20:20:16+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:19+01:00"
+   "le": "2026-12-01T20:20:19+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:22+01:00"
+   "le": "2026-12-01T20:20:23+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T18:19:26+01:00"
+   "le": "2026-12-01T20:20:26+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:31+01:00"
+   "le": "2026-12-01T20:20:30+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:35+01:00"
+   "le": "2026-12-01T20:20:33+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:39+01:00"
+   "le": "2026-12-01T20:20:37+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:42+01:00"
+   "le": "2026-12-01T20:20:40+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:47+01:00"
+   "le": "2026-12-01T20:20:44+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:51+01:00"
+   "le": "2026-12-01T20:20:47+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:19:54+01:00"
+   "le": "2026-12-01T20:20:51+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T18:19:57+01:00"
+   "le": "2026-12-01T20:20:54+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:01+01:00"
+   "le": "2026-12-01T20:20:57+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:05+01:00"
+   "le": "2026-12-01T20:21:01+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:08+01:00"
+   "le": "2026-12-01T20:21:05+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:12+01:00"
+   "le": "2026-12-01T20:21:08+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:17+01:00"
+   "le": "2026-12-01T20:21:12+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:20+01:00"
+   "le": "2026-12-01T20:21:16+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:24+01:00"
+   "le": "2026-12-01T20:21:19+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:29+01:00"
+   "le": "2026-12-01T20:21:23+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:33+01:00"
+   "le": "2026-12-01T20:21:27+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:36+01:00"
+   "le": "2026-12-01T20:21:30+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:41+01:00"
+   "le": "2026-12-01T20:21:34+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:45+01:00"
+   "le": "2026-12-01T20:21:37+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:48+01:00"
+   "le": "2026-12-01T20:21:41+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T18:20:52+01:00"
+   "le": "2026-12-01T20:21:44+01:00"
   }
  },
  "lues": 809,
@@ -1031,11 +1031,11 @@
    "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
-   "titre": "États-Unis : sapin holographique à la Maison-Blanche",
-   "resume": "Melania Trump a dévoilé un sapin de Noël holographique dans la salle Rouge de la Maison-Blanche, symbolisant l’innovation américaine. Le sapin est décoré d’ornements et de rubans aux messages sociaux.",
+   "titre": "Arbre holographique à la Maison-Blanche pour Noël",
+   "resume": "Melania Trump dévoile un arbre holographique décoré aux couleurs des valeurs américaines, symbolisant l’innovation. L’événement s’inscrit dans les décorations de fin d’année 2026.",
    "mots_cles": [
     "Maison-Blanche",
-    "sapin holographique",
+    "arbre holographique",
     "Melania Trump",
     "Noël",
     "innovation"
@@ -1049,23 +1049,23 @@
    ],
    "hashtags": [
     "maisonblanche",
-    "noel",
+    "noël",
     "hologramme",
-    "melaniatrump",
+    "trump",
     "innovation"
    ],
    "insolite": 7,
-   "categorie": "culture",
+   "categorie": "insolite",
    "ville_france": "",
    "videos": [
     {
      "id": "7714060192509381918",
      "compte": "cbsnews",
      "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
-     "vues": 3200000,
-     "jaime": 203400,
-     "commentaires": 5145,
-     "partages": 7698,
+     "vues": 3400000,
+     "jaime": 219400,
+     "commentaires": 5468,
+     "partages": 8093,
      "date": 1796069610,
      "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
      "indisponible": false,
@@ -1073,12 +1073,12 @@
     }
    ],
    "sous_seuils": false,
-   "id": "2de1c56302",
+   "id": "8fab69b986",
    "score": 653,
-   "derniere_vue": 1796145748.6585119,
-   "vues": 3200000,
-   "jaime": 203400,
-   "commentaires": 5145,
+   "derniere_vue": 1796152997.316482,
+   "vues": 3400000,
+   "jaime": 219400,
+   "commentaires": 5468,
    "hashtags_viraux": [
     "christmas",
     "christmastree",
@@ -1086,10 +1086,10 @@
     "trump",
     "whitehouse"
    ],
-   "medias": 15,
+   "medias": 16,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T18:22:40+01:00"
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Mirage makes cargo vessel appear floating",
@@ -1296,6 +1296,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "Agression canine : un enfant de 12 ans hospitalisé",
+   "resume": "Un garçon de 12 ans a été violemment attaqué par deux chiens non tenus en laisse, nécessitant une hospitalisation prolongée. Son père alerte sur la nécessité de responsabiliser les propriétaires d’animaux.",
+   "mots_cles": [
+    "agression chien",
+    "hospitalisation",
+    "responsabilité propriétaires",
+    "accident animal"
+   ],
+   "mots_cles_en": [
+    "dog attack",
+    "hospitalization",
+    "dog owner responsibility",
+    "animal accident"
+   ],
+   "hashtags": [
+    "agressioncanine",
+    "sécurité",
+    "animaux",
+    "accident",
+    "enfant"
+   ],
+   "insolite": 4,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 2500000,
+     "jaime": 219100,
+     "commentaires": 5951,
+     "partages": 35000,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "56413fa1b6",
+   "score": 497,
+   "derniere_vue": 1796152997.316482,
+   "vues": 2500000,
+   "jaime": 219100,
+   "commentaires": 5951,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -1577,6 +1630,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "Espagne : le Parti populaire devance les socialistes",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes de Pedro Sánchez. Vox, parti d’extrême droite, confirme sa montée en puissance.",
+   "mots_cles": [
+    "élections espagnoles",
+    "Parti populaire",
+    "Vox",
+    "Pedro Sánchez",
+    "législatives"
+   ],
+   "mots_cles_en": [
+    "spanish elections",
+    "People's Party",
+    "Vox party",
+    "Pedro Sánchez",
+    "general election"
+   ],
+   "hashtags": [
+    "électionsespagne",
+    "politique",
+    "feijóo",
+    "vox",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2200000,
+     "jaime": 294400,
+     "commentaires": 7476,
+     "partages": 21200,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "f1c6ae057f",
+   "score": 365,
+   "derniere_vue": 1796152997.316482,
+   "vues": 2200000,
+   "jaime": 294400,
+   "commentaires": 7476,
+   "hashtags_viraux": [],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "États-Unis : séisme secoue la Californie",
@@ -2879,6 +2987,62 @@
    "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
+   "titre": "Cincinnati : abri de nuit pour élèves sans domicile",
+   "resume": "Le district scolaire de Cincinnati ouvre un « safe sleep lot » pour les familles vivant dans des véhicules. Une première aux États-Unis pour soutenir les élèves sans-abri.",
+   "mots_cles": [
+    "sans-abri élèves",
+    "Cincinnati",
+    "safe sleep lot",
+    "éducation",
+    "précarité"
+   ],
+   "mots_cles_en": [
+    "homeless students",
+    "Cincinnati",
+    "safe sleep lot",
+    "education",
+    "homelessness"
+   ],
+   "hashtags": [
+    "sansabri",
+    "éducation",
+    "cincinnati",
+    "précarité",
+    "solidarité"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714105799735266573",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714105799735266573",
+     "vues": 1200000,
+     "jaime": 215700,
+     "commentaires": 4459,
+     "partages": 17600,
+     "date": 1796080248,
+     "texte": "In the last ten years, the Cincinnati Public School district has seen its population of homeless students skyrocket. To support these kids and their families, the district opened a first-of-its-kind “safe sleep lot,” where families living in their vehicles can stay safely and access resources as a first step to finding more secure housing.  The lot, which has served over 300 people since it opened",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714105799735266573?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7352fffa2b",
+   "score": 173,
+   "derniere_vue": 1796152997.316482,
+   "vues": 1200000,
+   "jaime": 215700,
+   "commentaires": 4459,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
    "titre": "France : policier frappe manifestant par derrière",
    "resume": "Une vidéo montre un policier assénant un coup de matraque sur un manifestant par derrière, suscitant une vive polémique. Les images circulent largement sur les réseaux sociaux.",
    "mots_cles": [
@@ -2935,29 +3099,104 @@
    "vu_le": "2026-12-01T18:22:40+01:00"
   },
   {
-   "titre": "Danemark : émission TV critiquée pour harcèlement",
-   "resume": "Une émission de télé-réalité danoise a été annulée après qu'un participant, Rasmus Wallbridge, ait été victime d'une manipulation collective. Le concept, inspiré du *Truman Show*, a provoqué une polémique internationale.",
+   "titre": "Séisme en Californie : alerte et dégâts mineurs",
+   "resume": "Un séisme de magnitude 5.0 secoue le sud de la Californie, provoquant des perturbations mineures. Les autorités restent en alerte pour évaluer les conséquences.",
    "mots_cles": [
-    "télé-réalité",
-    "harcèlement",
-    "Danemark",
-    "Truman Show",
-    "polémique"
+    "séisme Californie",
+    "magnitude 5.0",
+    "Los Angeles",
+    "dégâts mineurs",
+    "alerte"
    ],
    "mots_cles_en": [
-    "reality TV",
-    "bullying",
-    "Denmark",
-    "Truman Show",
-    "controversy"
+    "california earthquake",
+    "magnitude 5.0",
+    "Los Angeles",
+    "minor damage",
+    "alert"
    ],
    "hashtags": [
-    "telerealiteharcèlement",
-    "danemark",
-    "trumanshow",
-    "polémique"
+    "séisme",
+    "californie",
+    "losangeles",
+    "alerte",
+    "terremot"
    ],
-   "insolite": 7,
+   "insolite": 5,
+   "categorie": "nature",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1800000,
+     "jaime": 174000,
+     "commentaires": 1614,
+     "partages": 6777,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
+    },
+    {
+     "id": "7713587752813513998",
+     "compte": "nytimes",
+     "url": "https://www.tiktok.com/@nytimes/video/7713587752813513998",
+     "vues": 1000000,
+     "jaime": 50200,
+     "commentaires": 84,
+     "partages": 785,
+     "date": 1795959665,
+     "texte": "A 5.0 magnitude earthquake shook Southern California on Saturday morning, rattling buildings, triggering car alarms and forcing at least one plane to abort its landing at Los Angeles International Airport. The authorities responded to a few downed power lines, but no major damage was reported. Dozens of aftershocks followed. #earthquake #LA #California",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713587752813513998?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "858f4c3ae7",
+   "score": 166,
+   "derniere_vue": 1796152997.316482,
+   "vues": 2800000,
+   "jaime": 224200,
+   "commentaires": 1698,
+   "hashtags_viraux": [
+    "earthquake",
+    "la",
+    "california"
+   ],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "Danemark : polémique après émission sur le harcèlement",
+   "resume": "Une émission de télé-réalité danoise, inspirée du *Truman Show*, est critiquée pour avoir manipulé un participant. Le programme est retiré après une vague de protestations internationales.",
+   "mots_cles": [
+    "télé-réalité Danemark",
+    "harcèlement",
+    "Truman Show",
+    "polémique",
+    "manipulation"
+   ],
+   "mots_cles_en": [
+    "danish reality TV",
+    "bullying",
+    "Truman Show",
+    "controversy",
+    "manipulation"
+   ],
+   "hashtags": [
+    "téléréalité",
+    "harcèlement",
+    "danemark",
+    "polémique",
+    "manipulation"
+   ],
+   "insolite": 6,
    "categorie": "societe",
    "ville_france": "",
    "videos": [
@@ -2965,10 +3204,10 @@
      "id": "7714065795143191838",
      "compte": "abcnews",
      "url": "https://www.tiktok.com/@abcnews/video/7714065795143191838",
-     "vues": 1100000,
-     "jaime": 100100,
-     "commentaires": 746,
-     "partages": 6894,
+     "vues": 1500000,
+     "jaime": 147800,
+     "commentaires": 986,
+     "partages": 10100,
      "date": 1796070912,
      "texte": "A reality TV show in Denmark sparked an international debate about bullying after its protagonist Rasmus Wallbridge was tricked by a cast of roughly 150 people into thinking he was directing his dream movie. The backlash towards this real-life \"Truman Show\" experience led the show to be pulled.",
      "sous_seuils": true,
@@ -2988,20 +3227,34 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
+    },
+    {
+     "id": "7713251301760437543",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713251301760437543",
+     "vues": 1200000,
+     "jaime": 107400,
+     "commentaires": 383,
+     "partages": 8436,
+     "date": 1795881269,
+     "texte": "En France, la tournée 2027 de Mika passera par 11 villes : • Dijon, où il démarre le 10 octobre. • Châteauroux, le 12 octobre. • Paris, les 14 et 15 octobre. • Nantes, le 26 octobre. • Amnéville, le 31 octobre. • Bordeaux, le 2 novembre. • Pau, le 4 novembre. • Montpellier, le 10 novembre. • Lyon, le 11 novembre. • Lille, le 25 novembre. • Et enfin Brest, le 27 novembre. Les billets seront en vent",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713251301760437543?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "df77460481",
-   "score": 144,
-   "derniere_vue": 1796131184.119522,
-   "vues": 2300000,
-   "jaime": 270000,
-   "commentaires": 2543,
+   "id": "f799c32b43",
+   "score": 157,
+   "derniere_vue": 1796152997.316482,
+   "vues": 3900000,
+   "jaime": 425100,
+   "commentaires": 3166,
    "hashtags_viraux": [],
-   "medias": 4,
+   "medias": 5,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T14:19:55+01:00"
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Astronaute pakistanais revient de la station spatiale",
@@ -3314,6 +3567,62 @@
    "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
+   "titre": "Violence policière : coup de matraque sur manifestant",
+   "resume": "Une vidéo montre un policier frappant un manifestant par derrière avec une matraque. L’incident relance le débat sur les violences policières en France.",
+   "mots_cles": [
+    "violence policière",
+    "matraque",
+    "manifestation",
+    "France",
+    "débat"
+   ],
+   "mots_cles_en": [
+    "police violence",
+    "baton",
+    "protest",
+    "France",
+    "debate"
+   ],
+   "hashtags": [
+    "violencepolicière",
+    "manifestation",
+    "justice",
+    "france",
+    "débat"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "France (national)",
+   "videos": [
+    {
+     "id": "7714041899736206614",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
+     "vues": 1200000,
+     "jaime": 181200,
+     "commentaires": 1905,
+     "partages": 11500,
+     "date": 1796065321,
+     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "cda7f547bf",
+   "score": 133,
+   "derniere_vue": 1796152997.316482,
+   "vues": 1200000,
+   "jaime": 181200,
+   "commentaires": 1905,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
    "titre": "France : vortex polaire à venir",
    "resume": "Un vortex polaire va traverser la France, perturbant les conditions météorologiques. Les autorités appellent à la vigilance face aux températures extrêmes annoncées.",
    "mots_cles": [
@@ -3604,62 +3913,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T14:19:55+01:00"
-  },
-  {
-   "titre": "Chauffage au fioul remplacé par coquilles de noix",
-   "resume": "Une famille a remplacé son chauffage au fioul par des coquilles de noix pour faire des économies. Cette solution alternative et insolite a attiré l'attention des médias et du public.",
-   "mots_cles": [
-    "chauffage",
-    "coquilles de noix",
-    "économie",
-    "énergie",
-    "alternative"
-   ],
-   "mots_cles_en": [
-    "heating",
-    "walnut shells",
-    "savings",
-    "energy",
-    "alternative"
-   ],
-   "hashtags": [
-    "chauffage",
-    "économie",
-    "insolite",
-    "énergie",
-    "astuce"
-   ],
-   "insolite": 9,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712482578602675459",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712482578602675459",
-     "vues": 1300000,
-     "jaime": 91700,
-     "commentaires": 503,
-     "partages": 8848,
-     "date": 1795702289,
-     "texte": "💡 Pour faire des économies sur le chauffage, ils ont remplacé le fioul par... des coquilles de noix ! Regardez ⤴️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712482578602675459?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "2c324bd142",
-   "score": 114,
-   "derniere_vue": 1795806393.1412482,
-   "vues": 1300000,
-   "jaime": 91700,
-   "commentaires": 503,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
@@ -3980,62 +4233,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Obamas aident à l'emballage de denrées",
-   "resume": "Barack et Michelle Obama ont surpris les travailleurs d'une banque alimentaire à Chicago en participant à l'emballage de produits frais. Cette action visait à distribuer des denrées à des familles locales avant la Thanksgiving.",
-   "mots_cles": [
-    "Barack Obama",
-    "Michelle Obama",
-    "banque alimentaire",
-    "Chicago",
-    "solidarité"
-   ],
-   "mots_cles_en": [
-    "Barack Obama",
-    "Michelle Obama",
-    "food bank",
-    "Chicago",
-    "charity"
-   ],
-   "hashtags": [
-    "obama",
-    "solidarité",
-    "chicago",
-    "people",
-    "action"
-   ],
-   "insolite": 3,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712515668389661965",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712515668389661965",
-     "vues": 957000,
-     "jaime": 120500,
-     "commentaires": 4723,
-     "partages": 5943,
-     "date": 1795710008,
-     "texte": "Former President Barack Obama and former first lady Michelle Obama surprised workers at Dion’s Chicago Dream, a food bank on Chicago’s South Side, on Wednesday, helping pack fresh produce to be distributed to thousands of local families ahead of Thanksgiving.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712515668389661965?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e8f2f69898",
-   "score": 93,
-   "derniere_vue": 1795806393.1412482,
-   "vues": 957000,
-   "jaime": 120500,
-   "commentaires": 4723,
-   "hashtags_viraux": [],
-   "medias": 6,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T20:06:45+01:00"
-  },
-  {
    "titre": "Mouton handicapé apprend à se déplacer",
    "resume": "Un mouton de Dartmouth, Massachusetts, atteint de Cache Valley virus, apprend à utiliser un fauteuil roulant motorisé.",
    "mots_cles": [
@@ -4311,6 +4508,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "GTA VI relance des tubes des années 80-90",
+   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des titres cultes comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral lié aux jeux vidéo.",
+   "mots_cles": [
+    "GTA VI",
+    "tubes rétro",
+    "Sylvie Vartan",
+    "musique",
+    "phénomène viral"
+   ],
+   "mots_cles_en": [
+    "GTA VI",
+    "retro hits",
+    "Sylvie Vartan",
+    "music",
+    "viral trend"
+   ],
+   "hashtags": [
+    "gtavi",
+    "musique",
+    "rétro",
+    "viral",
+    "années80"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 970800,
+     "jaime": 59500,
+     "commentaires": 383,
+     "partages": 1703,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "641550c3b8",
+   "score": 85,
+   "derniere_vue": 1796152997.316482,
+   "vues": 970800,
+   "jaime": 59500,
+   "commentaires": 383,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 10,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Pakistais reçoit prime pour attraper balle en moto",
@@ -4593,62 +4848,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
-  },
-  {
-   "titre": "Incendie de camion-citerne en Égypte fait 31 morts",
-   "resume": "Un camion-citerne transportant des produits pétroliers s'est renversé dans le gouvernorat de Gizeh, en Égypte. L'incendie qui a suivi a causé au moins 31 morts et 21 blessés.",
-   "mots_cles": [
-    "Égypte",
-    "incendie",
-    "camion-citerne",
-    "Gizeh",
-    "accident"
-   ],
-   "mots_cles_en": [
-    "Egypt",
-    "fire",
-    "tanker truck",
-    "Giza",
-    "accident"
-   ],
-   "hashtags": [
-    "égypte",
-    "incendie",
-    "accident",
-    "gizeh",
-    "drame"
-   ],
-   "insolite": 0,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712401423127858471",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7712401423127858471",
-     "vues": 1100000,
-     "jaime": 114900,
-     "commentaires": 701,
-     "partages": 9003,
-     "date": 1795683391,
-     "texte": "Un camion-citerne transportant des produits pétroliers s'est renversé mercredi dans le gouvernorat de Gizeh, en Égypte, provoquant un violent incendie qui a fait au moins 31 morts et 21 blessés, selon les autorités égyptiennes. Le ministère égyptien du Pétrole avait indiqué plus tôt que le camion-citerne, exploité par une entreprise privée, avait fait une sortie de route et s’était écrasé avant d’",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712401423127858471?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "453c96284f",
-   "score": 71,
-   "derniere_vue": 1795806393.1412482,
-   "vues": 1100000,
-   "jaime": 114900,
-   "commentaires": 701,
-   "hashtags_viraux": [],
-   "medias": 21,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T20:06:45+01:00"
   },
   {
    "titre": "Danseur mystère éblouit Jason Derulo sur scène",
@@ -6446,62 +6645,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T23:11:58+01:00"
-  },
-  {
-   "titre": "Danemark : polémique sur émission de télé-réalité",
-   "resume": "Une émission danoise imitant *The Truman Show* suscite une vague de critiques pour son scénario de manipulation. Le programme a été retiré après des accusations de harcèlement psychologique.",
-   "mots_cles": [
-    "télé-réalité",
-    "Danemark",
-    "manipulation",
-    "polémique",
-    "Truman Show"
-   ],
-   "mots_cles_en": [
-    "reality TV",
-    "Denmark",
-    "manipulation",
-    "controversy",
-    "Truman Show"
-   ],
-   "hashtags": [
-    "téléréalité",
-    "danemark",
-    "manipulation",
-    "polémique",
-    "trumanshow"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713251301760437543",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713251301760437543",
-     "vues": 1200000,
-     "jaime": 107400,
-     "commentaires": 383,
-     "partages": 8436,
-     "date": 1795881269,
-     "texte": "En France, la tournée 2027 de Mika passera par 11 villes : • Dijon, où il démarre le 10 octobre. • Châteauroux, le 12 octobre. • Paris, les 14 et 15 octobre. • Nantes, le 26 octobre. • Amnéville, le 31 octobre. • Bordeaux, le 2 novembre. • Pau, le 4 novembre. • Montpellier, le 10 novembre. • Lyon, le 11 novembre. • Lille, le 25 novembre. • Et enfin Brest, le 27 novembre. Les billets seront en vent",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713251301760437543?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "fc25a883dc",
-   "score": 13,
-   "derniere_vue": 1796138472.2462618,
-   "vues": 1200000,
-   "jaime": 107400,
-   "commentaires": 383,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
    "titre": "Mika annonce sa tournée française 2027",
