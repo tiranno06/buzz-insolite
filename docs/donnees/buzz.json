@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-01T22:24:44+01:00",
+ "maj": "2026-12-02T00:25:40+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:18+01:00"
+   "le": "2026-12-02T00:22:14+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:21+01:00"
+   "le": "2026-12-02T00:22:18+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:25+01:00"
+   "le": "2026-12-02T00:22:21+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:29+01:00"
+   "le": "2026-12-02T00:22:25+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:33+01:00"
+   "le": "2026-12-02T00:22:28+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T22:21:36+01:00"
+   "le": "2026-12-02T00:22:31+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:39+01:00"
+   "le": "2026-12-02T00:22:34+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:43+01:00"
+   "le": "2026-12-02T00:22:38+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:46+01:00"
+   "le": "2026-12-02T00:22:41+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:50+01:00"
+   "le": "2026-12-02T00:22:45+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:54+01:00"
+   "le": "2026-12-02T00:22:48+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:21:57+01:00"
+   "le": "2026-12-02T00:22:52+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:01+01:00"
+   "le": "2026-12-02T00:22:55+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T22:22:04+01:00"
+   "le": "2026-12-02T00:22:58+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:08+01:00"
+   "le": "2026-12-02T00:23:02+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:11+01:00"
+   "le": "2026-12-02T00:23:05+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:15+01:00"
+   "le": "2026-12-02T00:23:09+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:21+01:00"
+   "le": "2026-12-02T00:23:13+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:25+01:00"
+   "le": "2026-12-02T00:23:17+01:00"
   },
   "washingtonpost": {
    "ok": true,
-   "videos": 30,
-   "le": "2026-12-01T22:22:29+01:00"
+   "videos": 15,
+   "le": "2026-12-02T00:23:20+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:32+01:00"
+   "le": "2026-12-02T00:23:23+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:36+01:00"
+   "le": "2026-12-02T00:23:27+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:40+01:00"
+   "le": "2026-12-02T00:23:30+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:43+01:00"
+   "le": "2026-12-02T00:23:34+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:46+01:00"
+   "le": "2026-12-02T00:23:37+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:50+01:00"
+   "le": "2026-12-02T00:23:41+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:53+01:00"
+   "le": "2026-12-02T00:23:44+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T22:22:57+01:00"
+   "le": "2026-12-02T00:23:48+01:00"
   }
  },
- "lues": 809,
- "retenues": 4,
+ "lues": 794,
+ "retenues": 3,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -913,91 +913,79 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
-   "titre": "Mort de l’acteur Michael Caine à 93 ans",
-   "resume": "Michael Caine, légende du cinéma britannique, meurt paisiblement entouré de sa famille. L’acteur, double Oscar, a marqué l’histoire du 7e art pendant huit décennies.",
+   "titre": "Mort de l'acteur Michael Caine à 93 ans",
+   "resume": "L'acteur britannique Michael Caine, double lauréat des Oscars, est décédé à 93 ans après une carrière de huit décennies. Il a marqué le cinéma avec plus de 130 films.",
    "mots_cles": [
     "Michael Caine",
-    "mort",
-    "acteur",
-    "Oscar",
-    "cinéma"
+    "mort acteur",
+    "Oscars",
+    "cinéma britannique"
    ],
    "mots_cles_en": [
-    "Michael Caine",
-    "death",
-    "actor",
-    "Oscar",
-    "movies"
+    "Michael Caine death",
+    "Oscar winner",
+    "British actor",
+    "film career"
    ],
    "hashtags": [
-    "michaelcaine",
-    "cinema",
-    "mort",
+    "cinéma",
     "hommage",
-    "acteur"
+    "michaelcaine",
+    "acteur",
+    "mort"
    ],
-   "insolite": 0,
+   "insolite": 2,
    "categorie": "people",
-   "ville_france": "Londres",
+   "ville_france": "",
    "videos": [
-    {
-     "id": "7714041899736206614",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
-     "vues": 1300000,
-     "jaime": 192300,
-     "commentaires": 1996,
-     "partages": 12300,
-     "date": 1796065321,
-     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
-    },
-    {
-     "id": "7714399647992745230",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
-     "vues": 1300000,
-     "jaime": 222200,
-     "commentaires": 1454,
-     "partages": 17800,
-     "date": 1796148653,
-     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
-    },
     {
      "id": "7714385182861577485",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
-     "vues": 1200000,
-     "jaime": 217000,
-     "commentaires": 2282,
-     "partages": 28700,
+     "vues": 1600000,
+     "jaime": 276400,
+     "commentaires": 2726,
+     "partages": 34900,
      "date": 1796145279,
      "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
+    },
+    {
+     "id": "7714399647992745230",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
+     "vues": 1600000,
+     "jaime": 284400,
+     "commentaires": 1801,
+     "partages": 22100,
+     "date": 1796148653,
+     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "0233504fc1",
-   "score": 1408,
-   "derniere_vue": 1796160271.0521874,
-   "vues": 3800000,
-   "jaime": 631500,
-   "commentaires": 5732,
+   "score": 1464,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 3200000,
+   "jaime": 560800,
+   "commentaires": 4527,
    "hashtags_viraux": [
     "news",
     "michaelcaine",
     "celebrity",
     "movies"
    ],
-   "medias": 18,
-   "tendance": null,
+   "medias": 17,
+   "tendance": {
+    "recherche": "nathan fielder",
+    "pays": "FR",
+    "trafic": "200+"
+   },
    "statut": "nouveau",
    "vu_le": "2026-12-01T22:24:44+01:00"
   },
@@ -1972,6 +1960,59 @@
    "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
+   "titre": "Royaume-Uni : enfant retrouve ses cheveux après traitement",
+   "resume": "Lewie, 5 ans, retrouve ses cheveux après un traitement contre une leucémie lymphoblastique aiguë, filmé en train de profiter du vent. Sa mère partage ce moment émouvant depuis mars 2026.",
+   "mots_cles": [
+    "reprise cheveux",
+    "leucémie pédiatrique",
+    "guérison enfant",
+    "cancer"
+   ],
+   "mots_cles_en": [
+    "hair regrowth",
+    "childhood leukemia",
+    "recovery",
+    "cancer"
+   ],
+   "hashtags": [
+    "espoir",
+    "santé",
+    "enfants",
+    "guérison",
+    "émouvant"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 1900000,
+     "jaime": 511400,
+     "commentaires": 7281,
+     "partages": 25200,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "8a3249ce9e",
+   "score": 350,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 1900000,
+   "jaime": 511400,
+   "commentaires": 7281,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T00:25:40+01:00"
+  },
+  {
    "titre": "Lettonie : enfant évite de justesse un train",
    "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train. Les images de surveillance montrent sa réaction désespérée pour éviter l’accident.",
    "mots_cles": [
@@ -2284,6 +2325,60 @@
    "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
+   "titre": "États-Unis : âge idéal pour éviter le divorce",
+   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont moins de risques de divorce. Les chercheurs soulignent l'importance de la maturité relationnelle.",
+   "mots_cles": [
+    "âge mariage",
+    "divorce",
+    "études sociologiques",
+    "couple"
+   ],
+   "mots_cles_en": [
+    "marriage age",
+    "divorce risk",
+    "sociological study",
+    "relationship"
+   ],
+   "hashtags": [
+    "amour",
+    "statistiques",
+    "couple",
+    "mariage",
+    "societe"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714282415723711758",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
+     "vues": 2000000,
+     "jaime": 202800,
+     "commentaires": 3236,
+     "partages": 57200,
+     "date": 1796121420,
+     "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714282415723711758?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a01e4f30bd",
+   "score": 299,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 2000000,
+   "jaime": 202800,
+   "commentaires": 3236,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T00:25:40+01:00"
+  },
+  {
    "titre": "Étude : l’âge idéal pour se marier",
    "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont le moins de risques de divorce. Les chercheurs soulignent l’importance du timing dans la stabilité conjugale.",
    "mots_cles": [
@@ -2410,6 +2505,78 @@
    "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
+   "titre": "Canada : vol filmé par accident avec des lunettes connectées",
+   "resume": "Un suspect aurait involontairement enregistré son propre vol de lunettes intelligentes Ray-Ban Meta en magasin. La police enquête sur cette affaire insolite.",
+   "mots_cles": [
+    "vol filmé",
+    "lunettes connectées",
+    "Ray-Ban Meta",
+    "enquête police"
+   ],
+   "mots_cles_en": [
+    "filmed theft",
+    "smart glasses",
+    "Ray-Ban Meta",
+    "police investigation"
+   ],
+   "hashtags": [
+    "vol",
+    "technologie",
+    "police",
+    "insolite",
+    "lunettes"
+   ],
+   "insolite": 7,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714317614943603981",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714317614943603981",
+     "vues": 1200000,
+     "jaime": 56500,
+     "commentaires": 507,
+     "partages": 2868,
+     "date": 1796129550,
+     "texte": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstown, Canada, may have accidentally recorded himself during the theft. South Simcoe Police said the man allegedly swapped a genuine pair for a counterfeit one while pretending to try them on November 11. However, he inadvertently activated the glasses’ recording feature, sending footage of himself to a device pr",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714317614943603981?description=1&music_info=1"
+    },
+    {
+     "id": "7714333999648296223",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714333999648296223",
+     "vues": 1100000,
+     "jaime": 115500,
+     "commentaires": 1462,
+     "partages": 1810,
+     "date": 1796133369,
+     "texte": "Home security footage captured the moment a police officer forcibly removed a North Carolina woman from her home after she allegedly flashed her headlights to alert other drivers to police presence in the area. The footage shows Hailey Brown standing outside her front door in Lowell when an officer approached her aggressively, before wrestling her to the ground and escorting her to a patrol vehicl",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714333999648296223?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "298a5d6525",
+   "score": 274,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 2300000,
+   "jaime": 172000,
+   "commentaires": 1969,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": {
+    "recherche": "theft",
+    "pays": "GB",
+    "trafic": "2000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T00:25:40+01:00"
+  },
+  {
    "titre": "Résidence senior : les aînés jouent à GTA",
    "resume": "Des résidents d'une maison de retraite ont été filmés en train de jouer à Grand Theft Auto, montrant que les jeux vidéo attirent aussi les plus âgés. La vidéo a rapidement fait le buzz sur les réseaux.",
    "mots_cles": [
@@ -2458,61 +2625,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T08:01:39+01:00"
-  },
-  {
-   "titre": "Enfant en rémission retrouve ses cheveux au vent",
-   "resume": "Lewie, 5 ans, retrouve la joie de sentir le vent dans ses cheveux après une chimiothérapie pour leucémie aiguë lymphoblastique. Sa mère partage une vidéo émouvante de ce moment.",
-   "mots_cles": [
-    "enfant",
-    "cheveux",
-    "leucémie",
-    "rémission",
-    "émotion"
-   ],
-   "mots_cles_en": [
-    "child",
-    "hair",
-    "leukemia",
-    "remission",
-    "emotion"
-   ],
-   "hashtags": [
-    "espoir",
-    "sante",
-    "enfant",
-    "remission",
-    "emotion"
-   ],
-   "insolite": 8,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714354850531757325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
-     "vues": 1200000,
-     "jaime": 324700,
-     "commentaires": 5267,
-     "partages": 15900,
-     "date": 1796138219,
-     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "8dcce12183",
-   "score": 271,
-   "derniere_vue": 1796160271.0521874,
-   "vues": 1200000,
-   "jaime": 324700,
-   "commentaires": 5267,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Navire flottant illusion optique aux Émirats",
@@ -2566,62 +2678,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Vol de lunettes intelligentes filmé par accident",
-   "resume": "Un suspect volé des lunettes Ray-Ban Meta en échangeant une paire contre un faux, sans savoir qu’il était filmé. La police canadienne a récupéré les preuves grâce à ce tournage involontaire.",
-   "mots_cles": [
-    "vol",
-    "lunettes",
-    "caméra",
-    "preuves",
-    "Canada"
-   ],
-   "mots_cles_en": [
-    "theft",
-    "glasses",
-    "camera",
-    "evidence",
-    "Canada"
-   ],
-   "hashtags": [
-    "vol",
-    "technologie",
-    "preuves",
-    "canada",
-    "lunettes"
-   ],
-   "insolite": 7,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714333999648296223",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714333999648296223",
-     "vues": 1100000,
-     "jaime": 115500,
-     "commentaires": 1462,
-     "partages": 1810,
-     "date": 1796133369,
-     "texte": "Home security footage captured the moment a police officer forcibly removed a North Carolina woman from her home after she allegedly flashed her headlights to alert other drivers to police presence in the area. The footage shows Hailey Brown standing outside her front door in Lowell when an officer approached her aggressively, before wrestling her to the ground and escorting her to a patrol vehicl",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714333999648296223?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "669a4a4795",
-   "score": 267,
-   "derniere_vue": 1796160271.0521874,
-   "vues": 1100000,
-   "jaime": 115500,
-   "commentaires": 1462,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
@@ -3702,6 +3758,60 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "France : violences policières lors d'une manifestation",
+   "resume": "Une vidéo montre un policier frappant un manifestant avec une matraque par derrière. L'incident relance le débat sur l'usage de la force lors des rassemblements.",
+   "mots_cles": [
+    "violences policières",
+    "manifestation",
+    "matraque",
+    "droit public"
+   ],
+   "mots_cles_en": [
+    "police violence",
+    "protest",
+    "baton",
+    "public order"
+   ],
+   "hashtags": [
+    "police",
+    "manifestation",
+    "violences",
+    "justice",
+    "france"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7714041899736206614",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
+     "vues": 1300000,
+     "jaime": 198000,
+     "commentaires": 2051,
+     "partages": 12700,
+     "date": 1796065321,
+     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4936c9c813",
+   "score": 139,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 1300000,
+   "jaime": 198000,
+   "commentaires": 2051,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T16:21:23+01:00"
+  },
+  {
    "titre": "Marine sort son album 'Le feu, le brasier, le magma'",
    "resume": "La chanteuse Marine annonce la sortie de son nouvel album et une tournée en France, dont un concert au Zénith de Paris le 7 mars. Un nouveau single accompagne la sortie.",
    "mots_cles": [
@@ -3750,62 +3860,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T10:44:34+01:00"
-  },
-  {
-   "titre": "France : violences policières lors d’une manifestation",
-   "resume": "Une vidéo montre un policier frappant un manifestant avec une matraque par derrière. L’incident relance le débat sur les violences lors des rassemblements en France.",
-   "mots_cles": [
-    "violences policières",
-    "manifestation",
-    "matraque",
-    "France",
-    "débat"
-   ],
-   "mots_cles_en": [
-    "police violence",
-    "protest",
-    "baton",
-    "France",
-    "debate"
-   ],
-   "hashtags": [
-    "violencespolicières",
-    "manifestation",
-    "france",
-    "débat",
-    "justice"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "France (ville non précisée)",
-   "videos": [
-    {
-     "id": "7714041899736206614",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
-     "vues": 1100000,
-     "jaime": 157200,
-     "commentaires": 1691,
-     "partages": 10100,
-     "date": 1796065321,
-     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4936c9c813",
-   "score": 135,
-   "derniere_vue": 1796138472.2462618,
-   "vues": 1100000,
-   "jaime": 157200,
-   "commentaires": 1691,
-   "hashtags_viraux": [],
-   "medias": 21,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
    "titre": "Premier Pakistais dans l’espace revient sur Terre",
@@ -4694,6 +4748,60 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
+   "titre": "États-Unis : grippe en forte hausse avec 3 400 morts",
+   "resume": "16 États américains signalent une activité grippale élevée, avec 4,6 millions de cas estimés et 3 400 décès cette saison. Les autorités appellent à la vaccination.",
+   "mots_cles": [
+    "grippe 2026",
+    "CDC",
+    "épidémie",
+    "vaccination"
+   ],
+   "mots_cles_en": [
+    "flu outbreak",
+    "CDC",
+    "epidemic",
+    "vaccination"
+   ],
+   "hashtags": [
+    "santé",
+    "grippe",
+    "cdc",
+    "épidémie",
+    "prévention"
+   ],
+   "insolite": 3,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714157216856591629",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7714157216856591629",
+     "vues": 972500,
+     "jaime": 73900,
+     "commentaires": 1974,
+     "partages": 14900,
+     "date": 1796092202,
+     "texte": "Flu cases are surging across the U.S., with 16 states reporting high or very high activity. The CDC estimates at least 4.6 million illnesses and 3,400 deaths so far this season.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714157216856591629?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "cedd7acac8",
+   "score": 92,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 972500,
+   "jaime": 73900,
+   "commentaires": 1974,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T00:25:40+01:00"
+  },
+  {
    "titre": "Mouton handicapé apprend à se déplacer",
    "resume": "Un mouton de Dartmouth, Massachusetts, atteint de Cache Valley virus, apprend à utiliser un fauteuil roulant motorisé.",
    "mots_cles": [
@@ -5026,6 +5134,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "France : renaissance virale des tubes grâce à GTA VI",
+   "resume": "La sortie de *GTA VI* relance les écoutes de titres des années 80-90, comme *Danse ta vie* de Sylvie Vartan. Un phénomène de nostalgie musicale expliqué par les joueurs.",
+   "mots_cles": [
+    "GTA VI",
+    "nostalgie musicale",
+    "Sylvie Vartan",
+    "streaming"
+   ],
+   "mots_cles_en": [
+    "GTA VI",
+    "music nostalgia",
+    "Sylvie Vartan",
+    "streaming"
+   ],
+   "hashtags": [
+    "gta",
+    "musique",
+    "nostalgie",
+    "jeuxvideo",
+    "tendances"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 1100000,
+     "jaime": 65500,
+     "commentaires": 408,
+     "partages": 1864,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "30ef9f2a40",
+   "score": 83,
+   "derniere_vue": 1796167528.6924467,
+   "vues": 1100000,
+   "jaime": 65500,
+   "commentaires": 408,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T00:25:40+01:00"
   },
   {
    "titre": "Pakistais reçoit prime pour attraper balle en moto",
