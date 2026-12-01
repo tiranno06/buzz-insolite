@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-01T10:18:32+01:00",
+ "maj": "2026-12-01T12:19:08+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:14:49+01:00"
+   "le": "2026-12-01T12:15:38+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:14:53+01:00"
+   "le": "2026-12-01T12:15:41+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:14:56+01:00"
+   "le": "2026-12-01T12:15:45+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:00+01:00"
+   "le": "2026-12-01T12:15:48+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:03+01:00"
+   "le": "2026-12-01T12:15:51+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-01T10:15:06+01:00"
+   "le": "2026-12-01T12:15:54+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:11+01:00"
+   "le": "2026-12-01T12:15:57+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:14+01:00"
+   "le": "2026-12-01T12:16:00+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:18+01:00"
+   "le": "2026-12-01T12:16:04+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:22+01:00"
+   "le": "2026-12-01T12:16:07+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:26+01:00"
+   "le": "2026-12-01T12:16:10+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:30+01:00"
+   "le": "2026-12-01T12:16:14+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:33+01:00"
+   "le": "2026-12-01T12:16:17+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-01T10:15:37+01:00"
+   "le": "2026-12-01T12:16:20+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:41+01:00"
+   "le": "2026-12-01T12:16:23+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:45+01:00"
+   "le": "2026-12-01T12:16:26+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:49+01:00"
+   "le": "2026-12-01T12:16:29+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:53+01:00"
+   "le": "2026-12-01T12:16:33+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:15:57+01:00"
+   "le": "2026-12-01T12:16:36+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:00+01:00"
+   "le": "2026-12-01T12:16:39+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:04+01:00"
+   "le": "2026-12-01T12:16:43+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:08+01:00"
+   "le": "2026-12-01T12:16:46+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:11+01:00"
+   "le": "2026-12-01T12:16:49+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:15+01:00"
+   "le": "2026-12-01T12:16:52+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:19+01:00"
+   "le": "2026-12-01T12:16:55+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:22+01:00"
+   "le": "2026-12-01T12:16:58+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:25+01:00"
+   "le": "2026-12-01T12:17:02+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-01T10:16:29+01:00"
+   "le": "2026-12-01T12:17:05+01:00"
   }
  },
  "lues": 809,
@@ -913,79 +913,6 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
-   "titre": "Espagne : droite et extrême droite dominent",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes. Cette victoire marque un tournant politique en Espagne, avec une alliance renforcée entre droite et extrême droite.",
-   "mots_cles": [
-    "législatives",
-    "Espagne",
-    "Feijóo",
-    "Sánchez",
-    "droite",
-    "extrême droite"
-   ],
-   "mots_cles_en": [
-    "Spanish",
-    "elections",
-    "Feijóo",
-    "PP",
-    "Vox",
-    "right-wing"
-   ],
-   "hashtags": [
-    "espagnepolitique",
-    "feijóo",
-    "sánchez",
-    "législatives2026",
-    "droiteextrême"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 1900000,
-     "jaime": 255700,
-     "commentaires": 6386,
-     "partages": 18800,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    },
-    {
-     "id": "7713908843624795405",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
-     "vues": 1900000,
-     "jaime": 203700,
-     "commentaires": 2185,
-     "partages": 29400,
-     "date": 1796034376,
-     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "ad2757ee4e",
-   "score": 1111,
-   "derniere_vue": 1796105785.692922,
-   "vues": 3800000,
-   "jaime": 459400,
-   "commentaires": 8571,
-   "hashtags_viraux": [
-    "indonesi"
-   ],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
    "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
    "mots_cles": [
@@ -1297,72 +1224,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Arbre de Noël holographique à la Maison-Blanche",
-   "resume": "Melania Trump dévoile un arbre de Noël holographique dans la salle Rouge de la Maison-Blanche, symbolisant l’innovation américaine. Les décorations incluent des messages sur l’adoption et l’avenir des enfants.",
-   "mots_cles": [
-    "Maison-Blanche",
-    "Melania Trump",
-    "arbre holographique",
-    "Noël 2026",
-    "innovation"
-   ],
-   "mots_cles_en": [
-    "White House",
-    "Melania Trump",
-    "holographic tree",
-    "Christmas 2026",
-    "innovation"
-   ],
-   "hashtags": [
-    "noëlholographique",
-    "maisonblanche2026",
-    "melaniatrump",
-    "technoël",
-    "innovationusa"
-   ],
-   "insolite": 7,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714060192509381918",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
-     "vues": 2400000,
-     "jaime": 139900,
-     "commentaires": 3995,
-     "partages": 5780,
-     "date": 1796069610,
-     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "411dd922db",
-   "score": 504,
-   "derniere_vue": 1796116696.778827,
-   "vues": 2400000,
-   "jaime": 139900,
-   "commentaires": 3995,
-   "hashtags_viraux": [
-    "christmas",
-    "christmastree",
-    "melaniatrump",
-    "trump",
-    "whitehouse"
-   ],
-   "medias": 13,
-   "tendance": {
-    "recherche": "chine",
-    "pays": "FR",
-    "trafic": "500+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T10:18:32+01:00"
-  },
-  {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
    "resume": "Les forces de l'ordre espagnoles ont confisqué près de deux mille plants de cannabis dans une plantation de 180 m² à Grenade, découverte sous une aire de jeux. L'opération a conduit à plusieurs arrestations.",
    "mots_cles": [
@@ -1445,6 +1306,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T10:02:28+01:00"
+  },
+  {
+   "titre": "Espagne : droite et extrême droite dominent",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes. Vox, parti d’extrême droite, renforce son influence dans ce scrutin historique.",
+   "mots_cles": [
+    "législatives",
+    "Espagne",
+    "Feijóo",
+    "Vox",
+    "droite"
+   ],
+   "mots_cles_en": [
+    "elections",
+    "Spain",
+    "Feijóo",
+    "Vox",
+    "right-wing"
+   ],
+   "hashtags": [
+    "législativesespagne",
+    "feijóo",
+    "vox",
+    "politique",
+    "espagne"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2000000,
+     "jaime": 274500,
+     "commentaires": 6876,
+     "partages": 20000,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "ad2757ee4e",
+   "score": 405,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 2000000,
+   "jaime": 274500,
+   "commentaires": 6876,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
    "titre": "Grenada : saisie de plantes et bunker de cannabis",
@@ -1589,28 +1505,104 @@
    "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
-   "titre": "Enfant évite de justesse un train en Lettonie",
-   "resume": "Un enfant traverse des voies ferrées à Riga et esquive un train de justesse, capturé par des caméras de surveillance. Les images montrent sa réaction rapide pour éviter l’accident.",
+   "titre": "Séisme secoue la Californie sans dégâts majeurs",
+   "resume": "Un tremblement de terre de magnitude 5,0 frappe le sud de la Californie, provoquant des secousses et des alertes. Aucune victime ni dommage structurel n’est signalé, mais les autorités restent en alerte.",
    "mots_cles": [
-    "accident ferroviaire",
-    "Riga",
-    "enfant",
-    "caméra surveillance",
-    "Lettonie"
+    "séisme",
+    "Californie",
+    "LosAngeles",
+    "tremblement",
+    "terre"
    ],
    "mots_cles_en": [
-    "train accident",
-    "Riga child",
-    "railway crossing",
-    "Latvia",
-    "near miss"
+    "earthquake",
+    "California",
+    "LosAngeles",
+    "tremor",
+    "quake"
    ],
    "hashtags": [
-    "accidentferroviaire",
-    "rigalettonie",
-    "enfanthéroïque",
-    "camérasurveillance",
-    "trainévite"
+    "séisme",
+    "californie",
+    "terre",
+    "urgence",
+    "actualité"
+   ],
+   "insolite": 4,
+   "categorie": "nature",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714004757639105806",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714004757639105806",
+     "vues": 1800000,
+     "jaime": 175400,
+     "commentaires": 1767,
+     "partages": 3516,
+     "date": 1796056706,
+     "texte": "A quiet moment between a mother and her baby turned frightening when a 5.0-magnitude earthquake struck Southern California on Saturday morning. The tremor rattled buildings, set off car alarms and even forced a plane to abort its landing at Los Angeles International Airport, although no major damage was reported. 🎥 @Kelsey  #california #earthquake #news #hardnews #usa ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714004757639105806?description=1&music_info=1"
+    },
+    {
+     "id": "7713317854027746593",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "vues": 1800000,
+     "jaime": 171100,
+     "commentaires": 1594,
+     "partages": 6716,
+     "date": 1795896763,
+     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "ef40fd544c",
+   "score": 375,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 3600000,
+   "jaime": 346500,
+   "commentaires": 3361,
+   "hashtags_viraux": [
+    "california",
+    "earthquake",
+    "news",
+    "hardnews",
+    "usa"
+   ],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T12:19:08+01:00"
+  },
+  {
+   "titre": "Enfant évite de justesse un train en Lettonie",
+   "resume": "Un enfant traverse les voies ferrées à Riga et esquive un train de justesse, capturé par des caméras de surveillance. L’incident a choqué les internautes et relance les débats sur la sécurité aux passages à niveau.",
+   "mots_cles": [
+    "accident",
+    "train",
+    "Lettonie",
+    "Riga",
+    "enfant"
+   ],
+   "mots_cles_en": [
+    "train",
+    "accident",
+    "Latvia",
+    "Riga",
+    "child"
+   ],
+   "hashtags": [
+    "accidenttrain",
+    "lettonie",
+    "vigilance",
+    "insolite",
+    "sécurité"
    ],
    "insolite": 8,
    "categorie": "faits_divers",
@@ -1620,10 +1612,10 @@
      "id": "7713892063372119326",
      "compte": "cbsnews",
      "url": "https://www.tiktok.com/@cbsnews/video/7713892063372119326",
-     "vues": 3600000,
-     "jaime": 319600,
-     "commentaires": 3680,
-     "partages": 16900,
+     "vues": 3700000,
+     "jaime": 328200,
+     "commentaires": 3776,
+     "partages": 17400,
      "date": 1796030470,
      "texte": "CCTV footage captured the terrifying moment a schoolchild narrowly avoided being struck by a train at a railway crossing in Riga, Latvia on Thursday, November 26. Video released by Latvian Railway shows the child crossing the tracks and jumping out of the train’s path at a train station.",
      "sous_seuils": true,
@@ -1633,13 +1625,13 @@
    ],
    "sous_seuils": true,
    "id": "c1f9082f56",
-   "score": 376,
-   "derniere_vue": 1796116696.778827,
-   "vues": 3600000,
-   "jaime": 319600,
-   "commentaires": 3680,
+   "score": 366,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 3700000,
+   "jaime": 328200,
+   "commentaires": 3776,
    "hashtags_viraux": [],
-   "medias": 7,
+   "medias": 5,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
@@ -1903,6 +1895,68 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T16:35:34+01:00"
+  },
+  {
+   "titre": "Arbre de Noël holographique à la Maison-Blanche",
+   "resume": "Melania Trump inaugure un arbre de Noël holographique dans la Red Room, symbolisant l’innovation américaine. Les décorations incluent des messages pour promouvoir des initiatives sociales et éducatives.",
+   "mots_cles": [
+    "Maison-Blanche",
+    "hologramme",
+    "Noël",
+    "Trump",
+    "décoration"
+   ],
+   "mots_cles_en": [
+    "WhiteHouse",
+    "hologram",
+    "Christmas",
+    "Trump",
+    "decor"
+   ],
+   "hashtags": [
+    "maisonblanche",
+    "noël2026",
+    "hologramme",
+    "usa",
+    "culture"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714060192509381918",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714060192509381918",
+     "vues": 2500000,
+     "jaime": 154300,
+     "commentaires": 4182,
+     "partages": 6264,
+     "date": 1796069610,
+     "texte": "First lady Melania Trump unveiled a hologram Christmas tree in the White House’s Red Room as part of the 2026 holiday decorations. She says it represents “America’s innovative spirit,” as the tree is decorated with BE BEST ornaments and gifts with Fostering the Future Together ribbon surrounding it, two of her key initiatives. #christmas #christmastree #melaniatrump #trump #whitehouse ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714060192509381918?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "411dd922db",
+   "score": 311,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 2500000,
+   "jaime": 154300,
+   "commentaires": 4182,
+   "hashtags_viraux": [
+    "christmas",
+    "christmastree",
+    "melaniatrump",
+    "trump",
+    "whitehouse"
+   ],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
    "titre": "Robot chien déployé par le Salvador à Haïti",
@@ -2530,64 +2584,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Célébrité danoise de 112 ans liée au nazisme",
-   "resume": "Une star danoise centenaire, sur le point de lancer une télé-réalité, est accusée d’avoir collaboré avec le régime nazi pendant la Seconde Guerre mondiale. Son passé refait surface et suscite un scandale médiatique.",
-   "mots_cles": [
-    "nazisme",
-    "Danoise",
-    "112 ans",
-    "télé-réalité",
-    "collaboration",
-    "scandale"
-   ],
-   "mots_cles_en": [
-    "Nazi",
-    "Denmark",
-    "112-year-old",
-    "reality TV",
-    "collaboration",
-    "scandal"
-   ],
-   "hashtags": [
-    "naziscandale",
-    "danemark",
-    "vieillesse",
-    "téléréalité",
-    "histoireocculte"
-   ],
-   "insolite": 9,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713670831854898454",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
-     "vues": 2400000,
-     "jaime": 256100,
-     "commentaires": 1734,
-     "partages": 10400,
-     "date": 1795978921,
-     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c79260ffb9",
-   "score": 208,
-   "derniere_vue": 1796105785.692922,
-   "vues": 2400000,
-   "jaime": 256100,
-   "commentaires": 1734,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
    "titre": "Escalateur de l'Université BRAC s'emballe",
    "resume": "Des étudiants de l'Université BRAC au Bangladesh ont dû sauter lorsqu'un escalier mécanique a commencé à accélérer brutalement. La scène a été filmée et diffusée en ligne, suscitant l'inquiétude sur la sécurité des installations.",
    "mots_cles": [
@@ -2810,27 +2806,27 @@
   },
   {
    "titre": "Rupiah indonésienne chute à un record historique",
-   "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar (Rp18 400), sous l’effet de l’incertitude financière mondiale et de la hausse des taux américains. Les économistes alertent sur les conséquences pour l’inflation locale.",
+   "resume": "La monnaie indonésienne atteint un plus bas face au dollar (Rp18 400), sous l’effet de l’incertitude financière mondiale et des taux américains. Les économistes alertent sur les conséquences pour l’inflation locale.",
    "mots_cles": [
-    "rupiah",
     "Indonésie",
-    "crise monétaire",
-    "dollar",
-    "inflation"
+    "rupiah",
+    "monnaie",
+    "crise",
+    "économie"
    ],
    "mots_cles_en": [
-    "Indonesian rupiah",
-    "currency crash",
-    "economic crisis",
-    "US dollar",
-    "inflation"
+    "Indonesia",
+    "rupiah",
+    "currency",
+    "crisis",
+    "economy"
    ],
    "hashtags": [
-    "crisemonétaire",
-    "rupiahchute",
-    "indonésieéconomie",
-    "dollarfort",
-    "inflation"
+    "indonesie",
+    "monnaie",
+    "économie",
+    "crise",
+    "finance"
    ],
    "insolite": 2,
    "categorie": "economie",
@@ -2840,10 +2836,10 @@
      "id": "7713908843624795405",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
-     "vues": 1900000,
-     "jaime": 212100,
-     "commentaires": 2296,
-     "partages": 30600,
+     "vues": 2000000,
+     "jaime": 215800,
+     "commentaires": 2338,
+     "partages": 31200,
      "date": 1796034376,
      "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
      "sous_seuils": true,
@@ -2853,15 +2849,15 @@
    ],
    "sous_seuils": true,
    "id": "74f4e5f88a",
-   "score": 181,
-   "derniere_vue": 1796116696.778827,
-   "vues": 1900000,
-   "jaime": 212100,
-   "commentaires": 2296,
+   "score": 178,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 2000000,
+   "jaime": 215800,
+   "commentaires": 2338,
    "hashtags_viraux": [
     "indonesi"
    ],
-   "medias": 3,
+   "medias": 8,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T05:15:52+01:00"
@@ -4595,60 +4591,60 @@
    "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
-   "titre": "New Jersey : table cède sous le repas",
-   "resume": "Une famille du New Jersey a vu sa table se briser sous le poids du repas de Thanksgiving. Malgré le désastre, ils ont pu sauver une partie de la nourriture.",
+   "titre": "Agression grave d’un enfant par deux chiens",
+   "resume": "Un garçon de 12 ans est violemment attaqué par deux chiens non tenus en laisse en France, restant hospitalisé un mois. Son père alerte sur la nécessité de mieux responsabiliser les propriétaires d’animaux.",
    "mots_cles": [
-    "N",
-    "e",
-    "w",
-    " ",
-    "J",
-    "e"
+    "agression",
+    "chiens",
+    "enfant",
+    "France",
+    "hospitalisation"
    ],
    "mots_cles_en": [
-    "N",
-    "e",
-    "w",
-    " ",
-    "J",
-    "e"
+    "attack",
+    "dogs",
+    "child",
+    "France",
+    "hospital"
    ],
    "hashtags": [
-    "newjersey",
-    "thanksgiving",
-    "incident"
+    "agression",
+    "chiens",
+    "enfant",
+    "sécurité",
+    "france"
    ],
-   "insolite": 3,
+   "insolite": 6,
    "categorie": "faits_divers",
-   "ville_france": "",
+   "ville_france": "France",
    "videos": [
     {
-     "id": "7712546664501808415",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7712546664501808415",
-     "vues": 2600000,
-     "jaime": 90700,
-     "commentaires": 2404,
-     "partages": 15000,
-     "date": 1795719600,
-     "texte": "Here’s hoping your table can handle the Thanksgiving feast today! Last Thanksgiving, a New Jersey family was wrapping up a holiday speech when their table suddenly gave way under the weight of all the food. Fortunately, the family managed to salvage enough food to carry on with their celebration. But the video has been pointed to as a host’s (and their guests’) worst nightmare.",
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 1700000,
+     "jaime": 147700,
+     "commentaires": 4258,
+     "partages": 23600,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712546664501808415?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "fe92ee2314",
+   "id": "52b4b6bd8b",
    "score": 62,
-   "derniere_vue": 1795777299.9896908,
-   "vues": 2600000,
-   "jaime": 90700,
-   "commentaires": 2404,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 1700000,
+   "jaime": 147700,
+   "commentaires": 4258,
    "hashtags_viraux": [],
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-27T12:01:52+01:00"
+   "vu_le": "2026-12-01T12:19:08+01:00"
   },
   {
    "titre": "Danois 112 ans rattrapé par passé nazi",
@@ -4984,6 +4980,62 @@
    "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
+   "titre": "Célébrité danoise de 112 ans liée au nazisme",
+   "resume": "Une star danoise centenaire, sur le point de lancer une télé-réalité, est rattrapée par son passé collaborateur avec les nazis. L’affaire relance les débats sur la mémoire historique et la célébrité.",
+   "mots_cles": [
+    "Danois",
+    "nazisme",
+    "célébrité",
+    "télé-réalité",
+    "collaboration"
+   ],
+   "mots_cles_en": [
+    "Denmark",
+    "Nazi",
+    "celebrity",
+    "realityshow",
+    "collaboration"
+   ],
+   "hashtags": [
+    "danemark",
+    "nazisme",
+    "célébrité",
+    "histoire",
+    "scandale"
+   ],
+   "insolite": 9,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713670831854898454",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
+     "vues": 2500000,
+     "jaime": 264400,
+     "commentaires": 1783,
+     "partages": 10700,
+     "date": 1795978921,
+     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c79260ffb9",
+   "score": 49,
+   "derniere_vue": 1796123937.7305377,
+   "vues": 2500000,
+   "jaime": 264400,
+   "commentaires": 1783,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T01:14:13+01:00"
+  },
+  {
    "titre": "Explosion d'une maison à Owatonna, Minnesota",
    "resume": "Une caméra de voisinage a capturé l'explosion d'une maison le jour de Thanksgiving à Owatonna, Minnesota. Aucun blessé n'a été signalé et le propriétaire était absent.",
    "mots_cles": [
@@ -5146,62 +5198,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
-   "titre": "Jamie Beaton : 13 diplômes à 31 ans",
-   "resume": "Jamie Beaton a obtenu treize diplômes dans des universités prestigieuses avant ses 31 ans. Il explique sa motivation à poursuivre sans cesse de nouveaux études.",
-   "mots_cles": [
-    "J",
-    "a",
-    "m",
-    "i",
-    "e",
-    " "
-   ],
-   "mots_cles_en": [
-    "J",
-    "a",
-    "m",
-    "i",
-    "e",
-    " "
-   ],
-   "hashtags": [
-    "education",
-    "prodigy",
-    "academia"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712487786397306126",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7712487786397306126",
-     "vues": 1300000,
-     "jaime": 137900,
-     "commentaires": 2161,
-     "partages": 13900,
-     "date": 1795703524,
-     "texte": "At just 31 years old, Jamie Beaton has earned 13 degrees from some of the world's most prestigious universities. CNN's Antoinette Radford asked him what keeps him going back for more.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712487786397306126?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e5fa6696f5",
-   "score": 38,
-   "derniere_vue": 1795777299.9896908,
-   "vues": 1300000,
-   "jaime": 137900,
-   "commentaires": 2161,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
    "titre": "Astuce endormissement par Marine Musique",
@@ -5603,62 +5599,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T06:42:24+01:00"
-  },
-  {
-   "titre": "Neuralink autorisé pour essai clinique aux USA",
-   "resume": "Les régulateurs américains ont donné le feu vert à Neuralink pour lancer un essai clinique majeur sur son implant cérébral. L’étude cible des patients paralysés par la SLA.",
-   "mots_cles": [
-    "N",
-    "e",
-    "u",
-    "r",
-    "a",
-    "l"
-   ],
-   "mots_cles_en": [
-    "N",
-    "e",
-    "u",
-    "r",
-    "a",
-    "l"
-   ],
-   "hashtags": [
-    "neuralink",
-    "biotech",
-    "clinicaltrial"
-   ],
-   "insolite": 8,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712449014775483662",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712449014775483662",
-     "vues": 940500,
-     "jaime": 86600,
-     "commentaires": 4615,
-     "partages": 13900,
-     "date": 1795694540,
-     "texte": "Neuralink has received the green light from US regulators to begin a major clinical trial of its brain implant, which is designed to let people control digital devices using their thoughts. The study will focus on people with severe paralysis caused by ALS, assessing how effectively the implant works as well as its long-term safety. The approval marks a significant step towards potential wider use",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712449014775483662?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "010595f36a",
-   "score": 27,
-   "derniere_vue": 1795777299.9896908,
-   "vues": 940500,
-   "jaime": 86600,
-   "commentaires": 4615,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-27T12:01:52+01:00"
   },
   {
    "titre": "Obama aide banque alimentaire à Chicago",

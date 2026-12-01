@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-01T12:19:10+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 99 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-12-01T10:18:37+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 100 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T16:10:14+01:00",
    "niveau": "info",
    "texte": "🔁 « CAN 2025 : Sénégal récupère le titre » refaite (controle) : note 90/100, corrige : « regard de l'IA sur la vidéo finie à refaire (IA saturée) » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T15:57:26+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Sénégal récupère le titre » refaite (controle) : note 90/100, corrige : « problème de voix d'une phrase déjà retirée » — l'ancienne version est remplacée"
   }
  ]
 }
