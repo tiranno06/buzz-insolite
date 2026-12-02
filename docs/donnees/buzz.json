@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-02T07:09:49+01:00",
+ "maj": "2026-12-02T09:09:50+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:08+01:00"
+   "le": "2026-12-02T09:06:34+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:12+01:00"
+   "le": "2026-12-02T09:06:38+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:16+01:00"
+   "le": "2026-12-02T09:06:41+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:19+01:00"
+   "le": "2026-12-02T09:06:44+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:24+01:00"
+   "le": "2026-12-02T09:06:47+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T07:06:28+01:00"
+   "le": "2026-12-02T09:06:50+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:32+01:00"
+   "le": "2026-12-02T09:06:54+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:35+01:00"
+   "le": "2026-12-02T09:06:57+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:39+01:00"
+   "le": "2026-12-02T09:07:00+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:43+01:00"
+   "le": "2026-12-02T09:07:03+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:47+01:00"
+   "le": "2026-12-02T09:07:07+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:50+01:00"
+   "le": "2026-12-02T09:07:10+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:06:54+01:00"
+   "le": "2026-12-02T09:07:13+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T07:06:57+01:00"
+   "le": "2026-12-02T09:07:16+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:01+01:00"
+   "le": "2026-12-02T09:07:19+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:05+01:00"
+   "le": "2026-12-02T09:07:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:08+01:00"
+   "le": "2026-12-02T09:07:25+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:13+01:00"
+   "le": "2026-12-02T09:07:29+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:18+01:00"
+   "le": "2026-12-02T09:07:32+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:21+01:00"
+   "le": "2026-12-02T09:07:35+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:25+01:00"
+   "le": "2026-12-02T09:07:39+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:29+01:00"
+   "le": "2026-12-02T09:07:43+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:33+01:00"
+   "le": "2026-12-02T09:07:46+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:36+01:00"
+   "le": "2026-12-02T09:07:49+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:40+01:00"
+   "le": "2026-12-02T09:07:53+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:44+01:00"
+   "le": "2026-12-02T09:07:56+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:47+01:00"
+   "le": "2026-12-02T09:07:59+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T07:07:51+01:00"
+   "le": "2026-12-02T09:08:02+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 5,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -1036,6 +1036,61 @@
    "vu_le": "2026-11-30T21:10:47+01:00"
   },
   {
+   "titre": "Mort de Warren Buffett, légende de la finance",
+   "resume": "Warren Buffett, surnommé l’*Oracle d’Omaha*, est décédé à 96 ans, laissant derrière lui un héritage financier et philanthropique colossal. Son influence sur les marchés reste majeure.",
+   "mots_cles": [
+    "Warren Buffett",
+    "mort milliardaire",
+    "finance mondiale",
+    "philanthropie",
+    "Oracle d’Omaha"
+   ],
+   "mots_cles_en": [
+    "Warren_Buffett_death",
+    "billionaire_legacy",
+    "financial_market",
+    "philanthropy",
+    "Oracle_of_Omaha"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "finance",
+    "billionaire",
+    "philanthropie",
+    "marchésfinanciers"
+   ],
+   "insolite": 2,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714484861205073182",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
+     "vues": 2300000,
+     "jaime": 209800,
+     "commentaires": 5191,
+     "partages": 31700,
+     "date": 1796168486,
+     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "7776e2c89b",
+   "score": 836,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 2300000,
+   "jaime": 209800,
+   "commentaires": 5191,
+   "hashtags_viraux": [],
+   "medias": 21,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
    "titre": "Christ the Redeemer: aerial view above clouds",
    "resume": "A helicopter filmed Christ the Redeemer floating above a sea of clouds in Rio de Janeiro. The iconic statue remains a symbol of Christianity.",
    "mots_cles": [
@@ -1220,6 +1275,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
+  },
+  {
+   "titre": "Enfant agressé par chiens non tenus en laisse",
+   "resume": "Un garçon de 12 ans a été gravement blessé par deux chiens en liberté, nécessitant une hospitalisation prolongée. Son père appelle à une meilleure responsabilité des propriétaires.",
+   "mots_cles": [
+    "agression chien",
+    "enfant blessé",
+    "lois sur chiens",
+    "responsabilité propriétaires"
+   ],
+   "mots_cles_en": [
+    "dog_attack",
+    "child_injured",
+    "dog_laws",
+    "owner_responsibility"
+   ],
+   "hashtags": [
+    "chiendanger",
+    "enfantmalheureux",
+    "loisanimaux",
+    "responsabilitépropriétaire",
+    "sécuritéenfants"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 2800000,
+     "jaime": 243900,
+     "commentaires": 6461,
+     "partages": 39700,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b27b4f17f2",
+   "score": 603,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 2800000,
+   "jaime": 243900,
+   "commentaires": 6461,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": {
+    "recherche": "chien errant",
+    "pays": "FR",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Législatives espagnoles 2026 : la droite remporte la majorité",
@@ -1464,60 +1576,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
-  },
-  {
-   "titre": "Mort de Warren Buffett, l'Oracle d'Omaha",
-   "resume": "Warren Buffett, investisseur légendaire et philanthrope, est décédé à 96 ans. Son héritage financier et ses dons caritatifs ont marqué l’histoire économique mondiale.",
-   "mots_cles": [
-    "mort Warren Buffett",
-    "investissement",
-    "philanthropie",
-    "Oracle d'Omaha"
-   ],
-   "mots_cles_en": [
-    "Warren Buffett death",
-    "investor",
-    "philanthropy",
-    "Oracle of Omaha"
-   ],
-   "hashtags": [
-    "buffett",
-    "economie",
-    "mort",
-    "investissement",
-    "business"
-   ],
-   "insolite": 3,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714484861205073182",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
-     "vues": 2000000,
-     "jaime": 173200,
-     "commentaires": 4411,
-     "partages": 27500,
-     "date": 1796168486,
-     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "909f26ab13",
-   "score": 447,
-   "derniere_vue": 1796191775.7413604,
-   "vues": 2000000,
-   "jaime": 173200,
-   "commentaires": 4411,
-   "hashtags_viraux": [],
-   "medias": 20,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
    "titre": "Agression mortelle par chiens non tenus",
@@ -2249,61 +2307,6 @@
    "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent proches, compliquant la formation d’une majorité claire.",
-   "mots_cles": [
-    "législatives espagnoles",
-    "Parti populaire",
-    "Feijóo",
-    "Sánchez",
-    "élections 2026"
-   ],
-   "mots_cles_en": [
-    "Spanish elections",
-    "People's Party",
-    "Feijóo",
-    "Sánchez",
-    "legislative vote 2026"
-   ],
-   "hashtags": [
-    "espagne",
-    "politique",
-    "elections2026",
-    "feijoo",
-    "sanchez"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2300000,
-     "jaime": 304900,
-     "commentaires": 7768,
-     "partages": 21800,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 313,
-   "derniere_vue": 1796191775.7413604,
-   "vues": 2300000,
-   "jaime": 304900,
-   "commentaires": 7768,
-   "hashtags_viraux": [],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "Des seniors s’éclatent à jouer à GTA",
    "resume": "Une équipe de tournage a infiltré une résidence pour personnes âgées où les résidents jouent intensément à Grand Theft Auto. Les images montrent des joueurs très concentrés et des réactions inattendues.",
    "mots_cles": [
@@ -2354,58 +2357,59 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Âge idéal pour éviter le divorce selon étude",
-   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont moins de risques de divorce. Les chercheurs soulignent l’importance de la maturité relationnelle et financière.",
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox progresse, compliquant la formation d’une majorité claire.",
    "mots_cles": [
-    "divorce",
-    "âge mariage",
-    "étude sociologique",
-    "couple stable"
+    "législatives espagnoles",
+    "Parti populaire",
+    "Vox",
+    "Alberto Núñez Feijóo",
+    "Pedro Sánchez"
    ],
    "mots_cles_en": [
-    "divorce risk",
-    "marriage age",
-    "sociological study",
-    "stable relationship"
+    "Spanish_elections",
+    "People's_Party",
+    "Vox_party",
+    "Alberto_Núñez_Feijóo",
+    "Pedro_Sánchez"
    ],
    "hashtags": [
-    "mariage",
-    "etude",
-    "divorce",
-    "couple",
-    "societe"
+    "espagnepolitique",
+    "élections2026",
+    "partipopulaire",
+    "voxmontée",
+    "sanchézrecule"
    ],
-   "insolite": 4,
-   "categorie": "societe",
+   "insolite": 3,
+   "categorie": "politique",
    "ville_france": "",
    "videos": [
     {
-     "id": "7714282415723711758",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
-     "vues": 2800000,
-     "jaime": 280700,
-     "commentaires": 4275,
-     "partages": 76200,
-     "date": 1796121420,
-     "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
-     "sous_seuils": true,
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2300000,
+     "jaime": 307500,
+     "commentaires": 7824,
+     "partages": 21900,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714282415723711758?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
     }
    ],
-   "sous_seuils": true,
-   "id": "983b6f39a3",
-   "score": 310,
-   "derniere_vue": 1796191775.7413604,
-   "vues": 2800000,
-   "jaime": 280700,
-   "commentaires": 4275,
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 304,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 2300000,
+   "jaime": 307500,
+   "commentaires": 7824,
    "hashtags_viraux": [],
-   "medias": 4,
+   "medias": 16,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T07:09:49+01:00"
+   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Robot chien déployé par le Salvador à Haïti",
@@ -2462,6 +2466,62 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-11-30T19:09:55+01:00"
+  },
+  {
+   "titre": "Âge idéal pour éviter le divorce selon étude",
+   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans divorcent moins. Le timing influencerait la stabilité des unions.",
+   "mots_cles": [
+    "âge mariage",
+    "divorce prévention",
+    "stabilité couple",
+    "étude sociologique",
+    "risque divorce"
+   ],
+   "mots_cles_en": [
+    "marriage_age",
+    "divorce_prevention",
+    "couple_stability",
+    "sociological_study",
+    "divorce_risk"
+   ],
+   "hashtags": [
+    "agemariage",
+    "divorceévité",
+    "couplestables",
+    "étudesociologique",
+    "amourdurable"
+   ],
+   "insolite": 3,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714282415723711758",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
+     "vues": 2900000,
+     "jaime": 291200,
+     "commentaires": 4404,
+     "partages": 79400,
+     "date": 1796121420,
+     "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714282415723711758?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "983b6f39a3",
+   "score": 290,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 2900000,
+   "jaime": 291200,
+   "commentaires": 4404,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T07:09:49+01:00"
   },
   {
    "titre": "Qatar : danseur surprise lors d’un concert de Jason Derulo",
@@ -3578,15 +3638,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714195910363745558?description=1&music_info=1"
+    },
+    {
+     "id": "7714041899736206614",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
+     "vues": 1400000,
+     "jaime": 209500,
+     "commentaires": 2195,
+     "partages": 13200,
+     "date": 1796065321,
+     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "3889333a44",
    "score": 170,
    "derniere_vue": 1796145748.6585119,
-   "vues": 1100000,
-   "jaime": 109900,
-   "commentaires": 305,
+   "vues": 2500000,
+   "jaime": 319400,
+   "commentaires": 2500,
    "hashtags_viraux": [],
    "medias": 3,
    "tendance": null,
@@ -3750,6 +3824,72 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "Astronaute pakistanais rentre de mission spatiale",
+   "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, revient après 5 jours en orbite. Une étape historique pour son pays.",
+   "mots_cles": [
+    "Zeeshan Ali",
+    "mission spatiale chinoise",
+    "Pakistan astronaut",
+    "Tiangong",
+    "premier Pakistais"
+   ],
+   "mots_cles_en": [
+    "Zeeshan_Ali",
+    "Chinese_space_mission",
+    "Pakistani_astronaut",
+    "Tiangong_station",
+    "first_Pakistani"
+   ],
+   "hashtags": [
+    "astronautpakistan",
+    "missionespace",
+    "tiangong",
+    "chinespace",
+    "premierpakistais"
+   ],
+   "insolite": 9,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1500000,
+     "jaime": 102200,
+     "commentaires": 1895,
+     "partages": 4458,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "43b1313292",
+   "score": 140,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 1500000,
+   "jaime": 102200,
+   "commentaires": 1895,
+   "hashtags_viraux": [
+    "zeeshanali",
+    "astronaut",
+    "pakistan",
+    "tiangongspacestation",
+    "china"
+   ],
+   "medias": 19,
+   "tendance": {
+    "recherche": "radio",
+    "pays": "US",
+    "trafic": "100+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Violence policière lors d’une manifestation",
@@ -4046,68 +4186,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T07:16:38+01:00"
-  },
-  {
-   "titre": "Astronaute pakistanais Zeeshan Ali rentre de l’espace",
-   "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, revient sur Terre après 5 jours. La mission est célébrée comme un symbole de coopération sino-pakistanaise.",
-   "mots_cles": [
-    "espace",
-    "Pakistan",
-    "astronaute",
-    "Tiangong",
-    "Chine"
-   ],
-   "mots_cles_en": [
-    "space",
-    "Pakistan",
-    "astronaut",
-    "Tiangong",
-    "China"
-   ],
-   "hashtags": [
-    "espace",
-    "pakistan",
-    "astronaute",
-    "tiangong",
-    "chine"
-   ],
-   "insolite": 8,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713881171284856077",
-     "compte": "reuters",
-     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
-     "vues": 1200000,
-     "jaime": 82900,
-     "commentaires": 1457,
-     "partages": 3546,
-     "date": 1796027935,
-     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f0459978de",
-   "score": 135,
-   "derniere_vue": 1796098540.7632368,
-   "vues": 1200000,
-   "jaime": 82900,
-   "commentaires": 1457,
-   "hashtags_viraux": [
-    "zeeshanali",
-    "astronaut",
-    "pakistan",
-    "tiangongspacestation",
-    "china"
-   ],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
    "titre": "Violence policière : coup de matraque sur manifestant",
@@ -4448,6 +4526,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T16:48:20+01:00"
+  },
+  {
+   "titre": "Arrestation violente d’une mère devant son enfant",
+   "resume": "Un policier arrête brutalement une mère en présence de son enfant, filmé en Colorado. L’incident, lié à un stationnement, soulève des questions sur l’usage de la force.",
+   "mots_cles": [
+    "arrestation violente",
+    "enfant témoin",
+    "usage force policière",
+    "Colorado",
+    "stationnement"
+   ],
+   "mots_cles_en": [
+    "violent_arrest",
+    "child_witness",
+    "police_force",
+    "Colorado",
+    "parking_dispute"
+   ],
+   "hashtags": [
+    "arrestationviolente",
+    "enfanttémoin",
+    "policeabus",
+    "colorado",
+    "justice"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 965800,
+     "jaime": 46900,
+     "commentaires": 5950,
+     "partages": 3777,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "97de2c33ac",
+   "score": 124,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 965800,
+   "jaime": 46900,
+   "commentaires": 5950,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
@@ -5506,64 +5641,6 @@
    "vu_le": "2026-12-01T18:22:40+01:00"
   },
   {
-   "titre": "Tubes vintage relancés par GTA VI",
-   "resume": "La sortie de *GTA VI* relance les écoutes de titres des années 80-90, comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral lié aux bandes-son rétro.",
-   "mots_cles": [
-    "GTA VI",
-    "tubes vintage",
-    "Sylvie Vartan",
-    "musique rétro",
-    "phénomène viral"
-   ],
-   "mots_cles_en": [
-    "GTA_VI",
-    "vintage_hits",
-    "Sylvie_Vartan",
-    "retro_music",
-    "viral_phenomenon"
-   ],
-   "hashtags": [
-    "gtavimusique",
-    "tubesretro",
-    "sylvievartan",
-    "années80",
-    "nostalgie"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714044564188777750",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
-     "vues": 1100000,
-     "jaime": 67200,
-     "commentaires": 418,
-     "partages": 1903,
-     "date": 1796065966,
-     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3a2e03af8e",
-   "score": 73,
-   "derniere_vue": 1796189318.4589732,
-   "vues": 1100000,
-   "jaime": 67200,
-   "commentaires": 418,
-   "hashtags_viraux": [
-    "gtavi"
-   ],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T06:28:52+01:00"
-  },
-  {
    "titre": "GTA VI relance des tubes des années 80-90",
    "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des tubes des années 80-90, comme *Danse ta vie* de Sylvie Vartan. Les réseaux sociaux amplifient ce phénomène rétro.",
    "mots_cles": [
@@ -5957,62 +6034,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T23:11:58+01:00"
-  },
-  {
-   "titre": "Adolescent agressé par deux chiens non tenus en laisse",
-   "resume": "Un garçon de 12 ans est violemment attaqué par deux chiens en liberté près de Paris, nécessitant une hospitalisation prolongée. Son père appelle à une meilleure responsabilité des propriétaires d’animaux.",
-   "mots_cles": [
-    "agression chien",
-    "adolescent",
-    "Noisy-le-Grand",
-    "hôpital",
-    "loi animaux"
-   ],
-   "mots_cles_en": [
-    "dog attack",
-    "teenager",
-    "France",
-    "hospitalization",
-    "animal law"
-   ],
-   "hashtags": [
-    "agressionchien",
-    "adolescentblessé",
-    "noisylegrand",
-    "loianimaux",
-    "urgencevétérinaire"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "Île-de-France",
-   "videos": [
-    {
-     "id": "7714079720601619751",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
-     "vues": 1400000,
-     "jaime": 125100,
-     "commentaires": 3570,
-     "partages": 19800,
-     "date": 1796074136,
-     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3b278a3844",
-   "score": 55,
-   "derniere_vue": 1796116696.778827,
-   "vues": 1400000,
-   "jaime": 125100,
-   "commentaires": 3570,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
    "titre": "Femen manifestent devant le Sénat pour les victimes de violences",
@@ -7080,6 +7101,66 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T12:13:49+01:00"
+  },
+  {
+   "titre": "Tubes vintage relancés par GTA VI",
+   "resume": "La sortie de *GTA VI* relance les écoutes de titres des années 80-90, comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral inattendu.",
+   "mots_cles": [
+    "GTA VI",
+    "tubes vintage",
+    "phénomène viral",
+    "musique rétro",
+    "Sylvie Vartan"
+   ],
+   "mots_cles_en": [
+    "GTA_VI",
+    "throwback_hits",
+    "viral_phenomenon",
+    "retro_music",
+    "Sylvie_Vartan"
+   ],
+   "hashtags": [
+    "gtavi",
+    "musiquerétro",
+    "viral",
+    "années80",
+    "sylvievartan"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713969149977906471",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7713969149977906471",
+     "vues": 1300000,
+     "jaime": 55800,
+     "commentaires": 217,
+     "partages": 6961,
+     "date": 1796048408,
+     "texte": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le rendre heureux 👀👀 | Curration #kardashian #saint #squishy ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713969149977906471?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3a2e03af8e",
+   "score": 18,
+   "derniere_vue": 1796198977.9453597,
+   "vues": 1300000,
+   "jaime": 55800,
+   "commentaires": 217,
+   "hashtags_viraux": [
+    "kardashian",
+    "saint",
+    "squishy"
+   ],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
    "titre": "Livreur DHL jette PS5 au Mexique",
