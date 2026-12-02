@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T04:28:20+01:00",
+ "maj": "2026-12-02T06:28:52+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:26+01:00"
+   "le": "2026-12-02T06:25:12+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:31+01:00"
+   "le": "2026-12-02T06:25:15+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:36+01:00"
+   "le": "2026-12-02T06:25:18+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:40+01:00"
+   "le": "2026-12-02T06:25:22+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:45+01:00"
+   "le": "2026-12-02T06:25:25+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T04:24:48+01:00"
+   "le": "2026-12-02T06:25:27+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:53+01:00"
+   "le": "2026-12-02T06:25:30+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:24:57+01:00"
+   "le": "2026-12-02T06:25:33+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:01+01:00"
+   "le": "2026-12-02T06:25:37+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:05+01:00"
+   "le": "2026-12-02T06:25:40+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:10+01:00"
+   "le": "2026-12-02T06:25:44+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:14+01:00"
+   "le": "2026-12-02T06:25:47+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:20+01:00"
+   "le": "2026-12-02T06:25:50+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T04:25:23+01:00"
+   "le": "2026-12-02T06:25:53+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:27+01:00"
+   "le": "2026-12-02T06:25:56+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:33+01:00"
+   "le": "2026-12-02T06:25:59+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:37+01:00"
+   "le": "2026-12-02T06:26:02+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:42+01:00"
+   "le": "2026-12-02T06:26:06+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:47+01:00"
+   "le": "2026-12-02T06:26:10+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:51+01:00"
+   "le": "2026-12-02T06:26:13+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:25:55+01:00"
+   "le": "2026-12-02T06:26:16+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:00+01:00"
+   "le": "2026-12-02T06:26:20+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:04+01:00"
+   "le": "2026-12-02T06:26:23+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:08+01:00"
+   "le": "2026-12-02T06:26:26+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:12+01:00"
+   "le": "2026-12-02T06:26:29+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:16+01:00"
+   "le": "2026-12-02T06:26:33+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:21+01:00"
+   "le": "2026-12-02T06:26:36+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T04:26:25+01:00"
+   "le": "2026-12-02T06:26:39+01:00"
   }
  },
  "lues": 809,
@@ -839,26 +839,28 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
-   "titre": "Enfant retrouve ses cheveux après leucémie",
-   "resume": "Lewie, 4 ans, retrouve ses cheveux après un traitement contre une leucémie aiguë lymphoblastique. Sa mère partage une vidéo émouvante de son bonheur face au vent.",
+   "titre": "Enfant retrouve ses cheveux après traitement cancer",
+   "resume": "Lewie, 4 ans, retrouve ses cheveux après un traitement contre une leucémie aiguë lymphoblastique. Sa mère partage une vidéo émouvante de son bonheur à sentir le vent dans ses cheveux.",
    "mots_cles": [
-    "leucémie pédiatrique",
-    "reprise cheveux",
-    "traitement cancer",
-    "espoir médical"
+    "cancer enfant",
+    "chute cheveux",
+    "guérison",
+    "leucémie",
+    "espoir"
    ],
    "mots_cles_en": [
-    "child_leukemia",
-    "hair_regrowth",
-    "cancer_treatment",
-    "medical_hope"
+    "child_cancer",
+    "hair_loss",
+    "recovery",
+    "leukemia",
+    "hope"
    ],
    "hashtags": [
-    "espoir",
-    "cancer",
-    "reprise",
-    "leucémie",
-    "maman"
+    "guérisonenfant",
+    "cheveuxretrouvés",
+    "cancermieux",
+    "espoirmaternelle",
+    "santé"
    ],
    "insolite": 8,
    "categorie": "sante",
@@ -868,10 +870,10 @@
      "id": "7714354850531757325",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
-     "vues": 2400000,
-     "jaime": 665900,
-     "commentaires": 8940,
-     "partages": 32400,
+     "vues": 3300000,
+     "jaime": 945700,
+     "commentaires": 11500,
+     "partages": 44400,
      "date": 1796138219,
      "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
      "indisponible": false,
@@ -879,91 +881,93 @@
     }
    ],
    "sous_seuils": false,
-   "id": "4c659f9d00",
-   "score": 1539,
-   "derniere_vue": 1796174799.1171877,
-   "vues": 2400000,
-   "jaime": 665900,
-   "commentaires": 8940,
+   "id": "983d1657ab",
+   "score": 1702,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 3300000,
+   "jaime": 945700,
+   "commentaires": 11500,
    "hashtags_viraux": [],
-   "medias": 3,
+   "medias": 6,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T02:26:52+01:00"
+   "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
    "titre": "Mort de l'acteur Michael Caine à 93 ans",
-   "resume": "L'acteur britannique Michael Caine, double lauréat des Oscars, est décédé à 93 ans après une carrière de huit décennies. Il a marqué le cinéma avec plus de 130 films.",
+   "resume": "Michael Caine, légende d'Hollywood et double Oscar, s'éteint paisiblement entouré des siens. Sa carrière de huit décennies a marqué l'histoire du cinéma.",
    "mots_cles": [
     "Michael Caine",
     "mort acteur",
-    "Oscars",
-    "cinéma britannique"
+    "Oscar",
+    "cinéma",
+    "légende"
    ],
    "mots_cles_en": [
-    "Michael Caine death",
-    "Oscar winner",
-    "British actor",
-    "film career"
+    "Michael_Caine_death",
+    "Oscar_winner",
+    "Hollywood_legend",
+    "actor",
+    "cinema"
    ],
    "hashtags": [
-    "cinéma",
-    "hommage",
     "michaelcaine",
-    "acteur",
-    "mort"
+    "mortacteur",
+    "oscarlegend",
+    "cinémaemotion",
+    "adieu"
    ],
    "insolite": 2,
    "categorie": "people",
-   "ville_france": "",
+   "ville_france": "Paris",
    "videos": [
-    {
-     "id": "7714385182861577485",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
-     "vues": 1600000,
-     "jaime": 276400,
-     "commentaires": 2726,
-     "partages": 34900,
-     "date": 1796145279,
-     "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
-    },
     {
      "id": "7714399647992745230",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
-     "vues": 1600000,
-     "jaime": 284400,
-     "commentaires": 1801,
-     "partages": 22100,
+     "vues": 2200000,
+     "jaime": 369000,
+     "commentaires": 2299,
+     "partages": 26900,
      "date": 1796148653,
      "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
+    },
+    {
+     "id": "7714385182861577485",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
+     "vues": 2000000,
+     "jaime": 348700,
+     "commentaires": 3204,
+     "partages": 40900,
+     "date": 1796145279,
+     "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "0233504fc1",
-   "score": 1464,
-   "derniere_vue": 1796167528.6924467,
-   "vues": 3200000,
-   "jaime": 560800,
-   "commentaires": 4527,
+   "score": 1142,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 4200000,
+   "jaime": 717700,
+   "commentaires": 5503,
    "hashtags_viraux": [
     "news",
     "michaelcaine",
     "celebrity",
     "movies"
    ],
-   "medias": 17,
+   "medias": 18,
    "tendance": {
-    "recherche": "nathan fielder",
+    "recherche": "warren buffett deces",
     "pays": "FR",
-    "trafic": "200+"
+    "trafic": "500+"
    },
    "statut": "nouveau",
    "vu_le": "2026-12-01T22:24:44+01:00"
@@ -1085,6 +1089,66 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T12:03:17+01:00"
+  },
+  {
+   "titre": "Mort de Warren Buffett, l'Oracle d'Omaha",
+   "resume": "Warren Buffett, investisseur légendaire et philanthrope, décède à 96 ans. Son héritage financier et ses dons caritatifs ont marqué le monde entier.",
+   "mots_cles": [
+    "Warren Buffett",
+    "mort milliardaire",
+    "investissement",
+    "philanthropie",
+    "Omaha"
+   ],
+   "mots_cles_en": [
+    "Warren_Buffett_death",
+    "billionaire",
+    "investor",
+    "philanthropy",
+    "Omaha"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "mortfinance",
+    "oracleomaha",
+    "héritage",
+    "philanthropie"
+   ],
+   "insolite": 3,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714484861205073182",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
+     "vues": 1800000,
+     "jaime": 158200,
+     "commentaires": 4045,
+     "partages": 25500,
+     "date": 1796168486,
+     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "909f26ab13",
+   "score": 657,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 1800000,
+   "jaime": 158200,
+   "commentaires": 4045,
+   "hashtags_viraux": [],
+   "medias": 21,
+   "tendance": {
+    "recherche": "warren buffett deces",
+    "pays": "FR",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -1463,24 +1527,25 @@
   },
   {
    "titre": "Agression mortelle par chiens non tenus",
-   "resume": "Un enfant de 12 ans a été gravement blessé par deux chiens en liberté, nécessitant une hospitalisation prolongée. Son père alerte sur la nécessité de responsabiliser les propriétaires.",
+   "resume": "Un enfant de 12 ans a été gravement blessé par deux chiens en liberté, nécessitant une hospitalisation prolongée. Son père alerte sur la nécessité de renforcer la responsabilité des propriétaires d'animaux.",
    "mots_cles": [
     "agression chien",
     "enfant blessé",
-    "loi chiens dangereux",
+    "loi animaux",
     "responsabilité propriétaires"
    ],
    "mots_cles_en": [
     "dog_attack",
     "child_injured",
-    "dangerous_dogs_law",
-    "owner_liability"
+    "animal_law",
+    "owner_responsibility"
    ],
    "hashtags": [
     "agressionanimale",
-    "chiensdangereux",
-    "responsabilité",
-    "enfant"
+    "chiendanger",
+    "enfantmalheureux",
+    "loiplussevere",
+    "sécurité"
    ],
    "insolite": 5,
    "categorie": "faits_divers",
@@ -1491,9 +1556,9 @@
      "compte": "tf1info",
      "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
      "vues": 2800000,
-     "jaime": 238000,
-     "commentaires": 6328,
-     "partages": 38800,
+     "jaime": 239800,
+     "commentaires": 6385,
+     "partages": 39000,
      "date": 1796074136,
      "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
      "indisponible": false,
@@ -1502,70 +1567,16 @@
    ],
    "sous_seuils": false,
    "id": "e5c5b967c2",
-   "score": 480,
-   "derniere_vue": 1796174799.1171877,
+   "score": 438,
+   "derniere_vue": 1796189318.4589732,
    "vues": 2800000,
-   "jaime": 238000,
-   "commentaires": 6328,
+   "jaime": 239800,
+   "commentaires": 6385,
    "hashtags_viraux": [],
-   "medias": 6,
+   "medias": 8,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T02:26:52+01:00"
-  },
-  {
-   "titre": "Mort de Warren Buffett, légende de la finance",
-   "resume": "Warren Buffett, surnommé l’*Oracle d’Omaha*, décède à 96 ans. Son génie financier et sa philanthropie ont marqué l’histoire économique mondiale.",
-   "mots_cles": [
-    "mort Warren Buffett",
-    "investisseur légendaire",
-    "philanthropie",
-    "finance mondiale"
-   ],
-   "mots_cles_en": [
-    "Warren_Buffett_death",
-    "legendary_investor",
-    "philanthropy",
-    "global_finance"
-   ],
-   "hashtags": [
-    "warrenbuffett",
-    "mortfinancier",
-    "oracleomaha",
-    "économie",
-    "légende"
-   ],
-   "insolite": 3,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714484861205073182",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
-     "vues": 1400000,
-     "jaime": 119000,
-     "commentaires": 3071,
-     "partages": 19300,
-     "date": 1796168486,
-     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7776e2c89b",
-   "score": 454,
-   "derniere_vue": 1796182087.7886744,
-   "vues": 1400000,
-   "jaime": 119000,
-   "commentaires": 3071,
-   "hashtags_viraux": [],
-   "medias": 13,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T04:28:20+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -2094,58 +2105,6 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d'Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent un acteur clé malgré leur recul.",
-   "mots_cles": [
-    "législatives espagnoles",
-    "Parti populaire",
-    "Alberto Núñez Feijóo",
-    "Pedro Sánchez"
-   ],
-   "mots_cles_en": [
-    "Spanish_elections",
-    "People's_Party",
-    "Alberto_Núñez_Feijóo",
-    "Pedro_Sánchez"
-   ],
-   "hashtags": [
-    "espagnepolitique",
-    "élections2026",
-    "feijóo",
-    "sánchez"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2300000,
-     "jaime": 303500,
-     "commentaires": 7699,
-     "partages": 21700,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 337,
-   "derniere_vue": 1796174799.1171877,
-   "vues": 2300000,
-   "jaime": 303500,
-   "commentaires": 7699,
-   "hashtags_viraux": [],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "Résidents seniors s'adonnent à GTA en résidence",
    "resume": "Une équipe de tournage a infiltré une résidence pour personnes âgées où plusieurs résidents jouent intensément à Grand Theft Auto. La vidéo montre des scènes inattendues et humoristiques.",
    "mots_cles": [
@@ -2296,6 +2255,61 @@
    "vu_le": "2026-11-29T06:16:15+01:00"
   },
   {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d'Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d'extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
+   "mots_cles": [
+    "législatives espagnoles",
+    "Parti populaire",
+    "Vox",
+    "Feijóo",
+    "Sánchez"
+   ],
+   "mots_cles_en": [
+    "Spanish_elections",
+    "People's_Party",
+    "Vox_party",
+    "Feijóo",
+    "Sánchez"
+   ],
+   "hashtags": [
+    "espagnepolitique",
+    "législatives2026",
+    "feijóo",
+    "voxmontée",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2300000,
+     "jaime": 304400,
+     "commentaires": 7741,
+     "partages": 21800,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 316,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 2300000,
+   "jaime": 304400,
+   "commentaires": 7741,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Des seniors s’éclatent à jouer à GTA",
    "resume": "Une équipe de tournage a infiltré une résidence pour personnes âgées où les résidents jouent intensément à Grand Theft Auto. Les images montrent des joueurs très concentrés et des réactions inattendues.",
    "mots_cles": [
@@ -2346,26 +2360,28 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Âge idéal pour éviter le divorce",
-   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont moins de risques de divorce. Les chercheurs soulignent l'importance de la maturité relationnelle.",
+   "titre": "Âge idéal pour éviter le divorce étudié",
+   "resume": "Une étude de 2015 suggère que les couples mariés entre 28 et 32 ans ont moins de risques de divorce. Les chercheurs évoquent une maturité relationnelle et professionnelle comme facteurs clés.",
    "mots_cles": [
+    "divorce",
     "âge mariage",
-    "divorce étude",
-    "couple stable",
-    "sociologie"
+    "études sociologiques",
+    "couple",
+    "risque"
    ],
    "mots_cles_en": [
+    "divorce_risk",
     "marriage_age",
-    "divorce_study",
-    "stable_relationship",
-    "sociology"
+    "sociological_study",
+    "couple",
+    "risk"
    ],
    "hashtags": [
-    "mariage",
-    "divorce",
-    "étude",
-    "couple",
-    "amour"
+    "mariageheureux",
+    "divorceévité",
+    "étudestrop",
+    "coupledurable",
+    "sociologie"
    ],
    "insolite": 4,
    "categorie": "societe",
@@ -2375,10 +2391,10 @@
      "id": "7714282415723711758",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
-     "vues": 2300000,
-     "jaime": 229800,
-     "commentaires": 3628,
-     "partages": 64000,
+     "vues": 2700000,
+     "jaime": 276600,
+     "commentaires": 4218,
+     "partages": 75100,
      "date": 1796121420,
      "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
      "sous_seuils": true,
@@ -2387,17 +2403,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "e6da85edd4",
+   "id": "86fb70e7d2",
    "score": 309,
-   "derniere_vue": 1796174799.1171877,
-   "vues": 2300000,
-   "jaime": 229800,
-   "commentaires": 3628,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 2700000,
+   "jaime": 276600,
+   "commentaires": 4218,
    "hashtags_viraux": [],
    "medias": 5,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T02:26:52+01:00"
+   "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
    "titre": "Robot chien déployé par le Salvador à Haïti",
@@ -2755,67 +2771,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Escalator accéléré à l'université BRAC, Bangladesh",
-   "resume": "Un escalateur de l'université BRAC a soudainement augmenté de vitesse, forçant les étudiants à sauter pour éviter d'être emportés. L'incident, filmé en décembre 2025, a circulé largement en ligne.",
-   "mots_cles": [
-    "e",
-    "s",
-    "c",
-    "a",
-    "l",
-    "a"
-   ],
-   "mots_cles_en": [
-    "e",
-    "s",
-    "c",
-    "a",
-    "l",
-    "a"
-   ],
-   "hashtags": [
-    "escalator",
-    "bangladesh",
-    "accident"
-   ],
-   "insolite": 5,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712510013171911949",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712510013171911949",
-     "vues": 7900000,
-     "jaime": 516000,
-     "commentaires": 5242,
-     "partages": 38200,
-     "date": 1795708700,
-     "texte": "Students at BRAC University in Bangladesh were forced to jump clear after an escalator suddenly began moving at an alarming speed. Footage from December 2025 shows passengers leaping off at the bottom before rushing out of the way as others came hurtling down behind them. One viewer joked: ‘Stairway to heaven for a reason.’ #bangladesh #viral #escalator #hardnews #news ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712510013171911949?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "eed80ebbea",
-   "score": 253,
-   "derniere_vue": 1795842045.5989084,
-   "vues": 7900000,
-   "jaime": 516000,
-   "commentaires": 5242,
-   "hashtags_viraux": [
-    "bangladesh",
-    "viral",
-    "escalator",
-    "hardnews",
-    "news"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T06:00:55+01:00"
   },
   {
    "titre": "Escalator saccadé à l'université bangladaise",
@@ -4019,6 +3974,66 @@
    "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
+   "titre": "Affaire Depardieu : plainte pour viols confirmée en appel",
+   "resume": "Charlotte Arnould, première plaignante contre Gérard Depardieu pour viols, obtient gain de cause en appel après huit ans de procédure. L'acteur maintient une relation consentie.",
+   "mots_cles": [
+    "Gérard Depardieu",
+    "viols",
+    "plainte",
+    "justice",
+    "affaire judiciaire"
+   ],
+   "mots_cles_en": [
+    "Gérard_Depardieu",
+    "rape_case",
+    "legal_procedure",
+    "justice",
+    "France"
+   ],
+   "hashtags": [
+    "depardieujugé",
+    "violsaffaire",
+    "justicefrance",
+    "plainteacceptée",
+    "acteur"
+   ],
+   "insolite": 7,
+   "categorie": "faits_divers",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7714053244099530006",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714053244099530006",
+     "vues": 1100000,
+     "jaime": 107700,
+     "commentaires": 609,
+     "partages": 3443,
+     "date": 1796067961,
+     "texte": "Charlotte Arnould est la première femme à avoir porté plainte pour viols contre Gérard Depardieu. C’était en 2018, elle avait 22 ans. L’acteur, âgé de 69 ans au moment des faits, parle d’une relation consentie. Ce jeudi 26 novembre, après huit ans de procédure judiciaire, la cour d’appel de Paris a confirmé le renvoi de l’acteur en procès pour une partie des viols qu’elle dénonce. Elle témoigne.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714053244099530006?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "218640cdf0",
+   "score": 135,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 1100000,
+   "jaime": 107700,
+   "commentaires": 609,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": {
+    "recherche": "policier",
+    "pays": "FR",
+    "trafic": "100+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T06:28:52+01:00"
+  },
+  {
    "titre": "Premier Pakistais dans l’espace revient sur Terre",
    "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, est rentré sain et sauf après une mission de cinq jours. Ce vol marque une collaboration historique entre les deux pays.",
    "mots_cles": [
@@ -4825,60 +4840,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Affaire Depardieu : plainte pour viol confirmée",
-   "resume": "Charlotte Arnould, première plaignante contre Gérard Depardieu pour viols en 2018, obtient gain de cause en appel. L’acteur maintient une relation consentie.",
-   "mots_cles": [
-    "Gérard Depardieu",
-    "viols plainte",
-    "affaire judiciaire",
-    "cour d’appel Paris"
-   ],
-   "mots_cles_en": [
-    "Gérard_Depardieu",
-    "rape_charges",
-    "legal_case",
-    "Paris_court"
-   ],
-   "hashtags": [
-    "depardieu",
-    "justice",
-    "viols",
-    "affaire",
-    "france"
-   ],
-   "insolite": 8,
-   "categorie": "people",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7714053244099530006",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7714053244099530006",
-     "vues": 1000000,
-     "jaime": 106300,
-     "commentaires": 592,
-     "partages": 3401,
-     "date": 1796067961,
-     "texte": "Charlotte Arnould est la première femme à avoir porté plainte pour viols contre Gérard Depardieu. C’était en 2018, elle avait 22 ans. L’acteur, âgé de 69 ans au moment des faits, parle d’une relation consentie. Ce jeudi 26 novembre, après huit ans de procédure judiciaire, la cour d’appel de Paris a confirmé le renvoi de l’acteur en procès pour une partie des viols qu’elle dénonce. Elle témoigne.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714053244099530006?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "ee933f270a",
-   "score": 95,
-   "derniere_vue": 1796174799.1171877,
-   "vues": 1000000,
-   "jaime": 106300,
-   "commentaires": 592,
-   "hashtags_viraux": [],
-   "medias": 20,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T02:26:52+01:00"
-  },
-  {
    "titre": "États-Unis : grippe en forte hausse avec 3 400 morts",
    "resume": "16 États américains signalent une activité grippale élevée, avec 4,6 millions de cas estimés et 3 400 décès cette saison. Les autorités appellent à la vaccination.",
    "mots_cles": [
@@ -5611,6 +5572,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "Tubes vintage relancés par GTA VI",
+   "resume": "La sortie de *GTA VI* relance les écoutes de titres des années 80-90, comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral lié aux bandes-son rétro.",
+   "mots_cles": [
+    "GTA VI",
+    "tubes vintage",
+    "Sylvie Vartan",
+    "musique rétro",
+    "phénomène viral"
+   ],
+   "mots_cles_en": [
+    "GTA_VI",
+    "vintage_hits",
+    "Sylvie_Vartan",
+    "retro_music",
+    "viral_phenomenon"
+   ],
+   "hashtags": [
+    "gtavimusique",
+    "tubesretro",
+    "sylvievartan",
+    "années80",
+    "nostalgie"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 1100000,
+     "jaime": 67200,
+     "commentaires": 418,
+     "partages": 1903,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3a2e03af8e",
+   "score": 73,
+   "derniere_vue": 1796189318.4589732,
+   "vues": 1100000,
+   "jaime": 67200,
+   "commentaires": 418,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
    "titre": "Danseur mystère éblouit Jason Derulo sur scène",
@@ -6958,62 +6977,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T16:45:48+01:00"
-  },
-  {
-   "titre": "Tubes musicaux relancés par GTA VI",
-   "resume": "La sortie de *GTA VI* relance les écoutes de titres cultes comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral inattendu pour les anciens succès musicaux.",
-   "mots_cles": [
-    "GTA VI",
-    "tubes relancés",
-    "phénomène viral",
-    "musique années 80"
-   ],
-   "mots_cles_en": [
-    "GTA_VI",
-    "revival_hits",
-    "viral_phenomenon",
-    "80s_music"
-   ],
-   "hashtags": [
-    "gta",
-    "musique",
-    "viral",
-    "années80",
-    "sylvievartan"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714044564188777750",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
-     "vues": 1100000,
-     "jaime": 66100,
-     "commentaires": 412,
-     "partages": 1888,
-     "date": 1796065966,
-     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "5bbfb388af",
-   "score": 19,
-   "derniere_vue": 1796174799.1171877,
-   "vues": 1100000,
-   "jaime": 66100,
-   "commentaires": 412,
-   "hashtags_viraux": [
-    "gtavi"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
    "titre": "Homme pakistanais gagne 10 000 roupies pour coup de cricket",
