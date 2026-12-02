@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-02T19:15:13+01:00",
+ "maj": "2026-12-02T21:16:33+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:11:54+01:00"
+   "le": "2026-12-02T21:13:14+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:11:58+01:00"
+   "le": "2026-12-02T21:13:17+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:01+01:00"
+   "le": "2026-12-02T21:13:21+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:05+01:00"
+   "le": "2026-12-02T21:13:24+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:08+01:00"
+   "le": "2026-12-02T21:13:27+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T19:12:11+01:00"
+   "le": "2026-12-02T21:13:30+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:14+01:00"
+   "le": "2026-12-02T21:13:34+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:18+01:00"
+   "le": "2026-12-02T21:13:37+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:22+01:00"
+   "le": "2026-12-02T21:13:41+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:25+01:00"
+   "le": "2026-12-02T21:13:44+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:29+01:00"
+   "le": "2026-12-02T21:13:48+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:32+01:00"
+   "le": "2026-12-02T21:13:54+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:36+01:00"
+   "le": "2026-12-02T21:14:01+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T19:12:39+01:00"
+   "le": "2026-12-02T21:14:04+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:43+01:00"
+   "le": "2026-12-02T21:14:07+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:47+01:00"
+   "le": "2026-12-02T21:14:11+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:50+01:00"
+   "le": "2026-12-02T21:14:15+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:54+01:00"
+   "le": "2026-12-02T21:14:19+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:12:58+01:00"
+   "le": "2026-12-02T21:14:23+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:02+01:00"
+   "le": "2026-12-02T21:14:27+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:05+01:00"
+   "le": "2026-12-02T21:14:31+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:09+01:00"
+   "le": "2026-12-02T21:14:34+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:12+01:00"
+   "le": "2026-12-02T21:14:38+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:16+01:00"
+   "le": "2026-12-02T21:14:41+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:20+01:00"
+   "le": "2026-12-02T21:14:45+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:23+01:00"
+   "le": "2026-12-02T21:14:48+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:27+01:00"
+   "le": "2026-12-02T21:14:51+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T19:13:30+01:00"
+   "le": "2026-12-02T21:14:54+01:00"
   }
  },
  "lues": 809,
- "retenues": 4,
+ "retenues": 3,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -697,93 +697,6 @@
    "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
-   "titre": "Mort de Warren Buffett, légende de la finance",
-   "resume": "Warren Buffett, surnommé l'Oracle d'Omaha, est décédé à 96 ans après une carrière marquée par des investissements visionnaires. Son héritage philanthropique et son influence sur les marchés financiers restent immenses.",
-   "mots_cles": [
-    "Warren Buffett",
-    "mort",
-    "finance",
-    "philanthropie",
-    "Berkshire Hathaway"
-   ],
-   "mots_cles_en": [
-    "Warren Buffett death",
-    "finance legend",
-    "philanthropy",
-    "Berkshire Hathaway",
-    "investor"
-   ],
-   "hashtags": [
-    "warrenbuffett",
-    "finance",
-    "philanthropie",
-    "oracleomaha",
-    "mort"
-   ],
-   "insolite": 2,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714484861205073182",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
-     "vues": 2800000,
-     "jaime": 262500,
-     "commentaires": 6435,
-     "partages": 36400,
-     "date": 1796168486,
-     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
-    },
-    {
-     "id": "7714511553445285134",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714511553445285134",
-     "vues": 1200000,
-     "jaime": 94600,
-     "commentaires": 948,
-     "partages": 2157,
-     "date": 1796174702,
-     "texte": "Howard Buffett, who succeeded his father Warren Buffett as Berkshire Hathaway’s chairman in September 2026, said in a 60 Minutes interview from December 2011 that he did not know his family was rich while he was growing up. He shared an anecdote from his childhood about his sister, who had thought her father was a security guard. #warrenbuffett #buffett #berkshirehathaway ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
-    },
-    {
-     "id": "7714506416861498655",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
-     "vues": 894700,
-     "jaime": 85300,
-     "commentaires": 2669,
-     "partages": 5569,
-     "date": 1796173507,
-     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "7776e2c89b",
-   "score": 1313,
-   "derniere_vue": 1796220793.1768064,
-   "vues": 4894700,
-   "jaime": 442400,
-   "commentaires": 10052,
-   "hashtags_viraux": [
-    "warrenbuffett",
-    "buffett",
-    "berkshirehathaway"
-   ],
-   "medias": 18,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
-  },
-  {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
    "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
    "mots_cles": [
@@ -845,6 +758,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T21:10:47+01:00"
+  },
+  {
+   "titre": "Arrestation violente d’une mère devant son enfant aux États-Unis",
+   "resume": "Un adjoint du shérif de Colorado est filmé en train d’arrêter violemment une jeune mère pour un stationnement incorrect, devant son enfant terrifié. L’incident suscite une vive polémique.",
+   "mots_cles": [
+    "arrestation",
+    "violence",
+    "mère",
+    "enfant",
+    "Colorado"
+   ],
+   "mots_cles_en": [
+    "arrest",
+    "violence",
+    "mother",
+    "child",
+    "Colorado"
+   ],
+   "hashtags": [
+    "violencepolicière",
+    "arrestation",
+    "mèreenfant",
+    "colorado",
+    "justice"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 3600000,
+     "jaime": 157800,
+     "commentaires": 16100,
+     "partages": 12900,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "6f79b064a0",
+   "score": 802,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 3600000,
+   "jaime": 157800,
+   "commentaires": 16100,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -2399,8 +2369,8 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin.",
+   "titre": "Espagne : le Parti populaire devance les socialistes",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, confirme sa montée en puissance.",
    "mots_cles": [
     "législatives espagnoles",
     "Parti populaire",
@@ -2410,7 +2380,7 @@
    ],
    "mots_cles_en": [
     "Spanish_elections",
-    "People's_Party",
+    "People_Party",
     "Vox_party",
     "Feijóo",
     "Sánchez"
@@ -2418,9 +2388,9 @@
    "hashtags": [
     "espagnepolitique",
     "élections2026",
-    "feijóo",
-    "vox",
-    "sánchez"
+    "droitedroite",
+    "voxmontée",
+    "feijoo"
    ],
    "insolite": 3,
    "categorie": "politique",
@@ -2430,10 +2400,10 @@
      "id": "7713896592075541793",
      "compte": "hugodecrypte",
      "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2300000,
-     "jaime": 315600,
-     "commentaires": 8070,
-     "partages": 22400,
+     "vues": 2400000,
+     "jaime": 317600,
+     "commentaires": 8122,
+     "partages": 22500,
      "date": 1796031520,
      "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
      "indisponible": false,
@@ -2441,17 +2411,17 @@
     }
    ],
    "sous_seuils": false,
-   "id": "b980934928",
-   "score": 268,
-   "derniere_vue": 1796235299.866527,
-   "vues": 2300000,
-   "jaime": 315600,
-   "commentaires": 8070,
+   "id": "f1c6ae057f",
+   "score": 269,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 2400000,
+   "jaime": 317600,
+   "commentaires": 8122,
    "hashtags_viraux": [],
-   "medias": 15,
+   "medias": 17,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
+   "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
@@ -2614,6 +2584,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
+   "resume": "Bad Bunny est l’artiste le plus écouté en 2026 selon Spotify Wrapped, révélant les tendances musicales de l’année. Les utilisateurs découvrent leurs statistiques personnalisées.",
+   "mots_cles": [
+    "Spotify Wrapped",
+    "Bad Bunny",
+    "musique",
+    "streams",
+    "2026"
+   ],
+   "mots_cles_en": [
+    "Spotify_Wrapped",
+    "Bad_Bunny",
+    "music",
+    "streaming",
+    "2026"
+   ],
+   "hashtags": [
+    "spotifywrapped",
+    "badbunny",
+    "musique",
+    "streams",
+    "2026"
+   ],
+   "insolite": 3,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 969500,
+     "jaime": 122800,
+     "commentaires": 3031,
+     "partages": 5599,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "47497c64b1",
+   "score": 231,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 969500,
+   "jaime": 122800,
+   "commentaires": 3031,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
@@ -2781,6 +2807,61 @@
    "vu_le": "2026-12-02T13:11:53+01:00"
   },
   {
+   "titre": "Loup-dent-de-dire réintroduit grâce à la génétique",
+   "resume": "Deux nouveaux louveteaux, Baer et Ghost, sont nés grâce à la biotechnologie. Colossal Biosciences utilise l’ingénierie génétique pour ressusciter des espèces disparues.",
+   "mots_cles": [
+    "loup-dent-de-dire",
+    "génétique",
+    "ressuscitation",
+    "Colossal Biosciences",
+    "extinction"
+   ],
+   "mots_cles_en": [
+    "dire_wolf",
+    "genetic_resurrection",
+    "Colossal_Biosciences",
+    "extinction_reversal"
+   ],
+   "hashtags": [
+    "loup",
+    "génétique",
+    "ressuscitation",
+    "science",
+    "nature"
+   ],
+   "insolite": 9,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714458882457881869",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
+     "vues": 1700000,
+     "jaime": 213000,
+     "commentaires": 2338,
+     "partages": 17900,
+     "date": 1796162439,
+     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a41220df87",
+   "score": 218,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 1700000,
+   "jaime": 213000,
+   "commentaires": 2338,
+   "hashtags_viraux": [],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T21:16:33+01:00"
+  },
+  {
    "titre": "Escalateur de l'Université BRAC s'emballe",
    "resume": "Des étudiants de l'Université BRAC au Bangladesh ont dû sauter lorsqu'un escalier mécanique a commencé à accélérer brutalement. La scène a été filmée et diffusée en ligne, suscitant l'inquiétude sur la sécurité des installations.",
    "mots_cles": [
@@ -2898,63 +2979,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T08:18:52+01:00"
-  },
-  {
-   "titre": "Violente arrestation d’une mère devant son enfant aux États-Unis",
-   "resume": "Un policier est filmé en train d’arrêter brutalement une jeune mère dans le Colorado, devant son enfant terrifié. L’interpellation concerne un litige de stationnement, suscitant une vive polémique.",
-   "mots_cles": [
-    "arrestation",
-    "violence",
-    "policier",
-    "Colorado",
-    "enfant"
-   ],
-   "mots_cles_en": [
-    "arrest",
-    "police_violence",
-    "Colorado",
-    "mother",
-    "child"
-   ],
-   "hashtags": [
-    "police",
-    "justice",
-    "violence",
-    "usa",
-    "mère"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714522639187905806",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
-     "vues": 3300000,
-     "jaime": 144800,
-     "commentaires": 15000,
-     "partages": 11700,
-     "date": 1796178300,
-     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "6f79b064a0",
-   "score": 194,
-   "derniere_vue": 1796235299.866527,
-   "vues": 3300000,
-   "jaime": 144800,
-   "commentaires": 15000,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
@@ -3542,6 +3566,62 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "Vol de lunettes intelligentes filmé par le voleur lui-même",
+   "resume": "Un suspect aurait accidentellement enregistré son propre vol de lunettes Ray-Ban Meta en échangeant un faux modèle dans une boutique canadienne. La police enquête.",
+   "mots_cles": [
+    "vol",
+    "lunettes intelligentes",
+    "Ray-Ban",
+    "Canada",
+    "enregistrement"
+   ],
+   "mots_cles_en": [
+    "theft",
+    "smart_glasses",
+    "Ray_Ban",
+    "Canada",
+    "recording"
+   ],
+   "hashtags": [
+    "vol",
+    "lunettesintelligentes",
+    "rayban",
+    "canada",
+    "police"
+   ],
+   "insolite": 6,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714317614943603981",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714317614943603981",
+     "vues": 2100000,
+     "jaime": 108000,
+     "commentaires": 837,
+     "partages": 4438,
+     "date": 1796129550,
+     "texte": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstown, Canada, may have accidentally recorded himself during the theft. South Simcoe Police said the man allegedly swapped a genuine pair for a counterfeit one while pretending to try them on November 11. However, he inadvertently activated the glasses’ recording feature, sending footage of himself to a device pr",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714317614943603981?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a09bc3e354",
+   "score": 147,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 2100000,
+   "jaime": 108000,
+   "commentaires": 837,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T21:16:33+01:00"
+  },
+  {
    "titre": "Championnats du monde d'Excel lancés",
    "resume": "Les premiers championnats du monde d'Excel sont officiellement ouverts, attirant l'attention sur les compétences techniques en bureautique. Cet événement met en lumière l'importance des logiciels dans le monde professionnel moderne.",
    "mots_cles": [
@@ -4084,6 +4164,76 @@
    "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
+   "titre": "Groupes de sécurité privés soutenant l’extrême droite au Royaume-Uni",
+   "resume": "British Security UK (BSUK) recrute des volontaires sans formation pour protéger des figures d’extrême droite comme Tommy Robinson lors de manifestations. Leur rôle suscite des inquiétudes.",
+   "mots_cles": [
+    "extrême droite",
+    "sécurité privée",
+    "Royaume-Uni",
+    "Tommy Robinson",
+    "manifestations"
+   ],
+   "mots_cles_en": [
+    "far_right",
+    "private_security",
+    "UK",
+    "Tommy_Robinson",
+    "protests"
+   ],
+   "hashtags": [
+    "extrêmedroite",
+    "sécurité",
+    "royaumuni",
+    "tommyrobinson",
+    "manifestations"
+   ],
+   "insolite": 5,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1200000,
+     "jaime": 173100,
+     "commentaires": 905,
+     "partages": 2251,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    },
+    {
+     "id": "7714351601267297549",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
+     "vues": 1100000,
+     "jaime": 155000,
+     "commentaires": 1756,
+     "partages": 17300,
+     "date": 1796137462,
+     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "843095f021",
+   "score": 131,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 2300000,
+   "jaime": 328100,
+   "commentaires": 2661,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T21:16:33+01:00"
+  },
+  {
    "titre": "Violences policières : coup de matraque filmé",
    "resume": "Un policier frappe un manifestant par derrière avec une matraque, une vidéo qui relance le débat sur les violences lors des manifestations. Les images circulent massivement sur les réseaux.",
    "mots_cles": [
@@ -4191,68 +4341,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Gardes de sécurité d’extrême droite prolifèrent au Royaume-Uni",
-   "resume": "Des groupes comme British Security UK (BSUK) recrutent des volontaires pour protéger des figures d’extrême droite lors de manifestations. Ces milices, sans formation officielle, alimentent les tensions politiques.",
-   "mots_cles": [
-    "extrême droite",
-    "Royaume-Uni",
-    "manifestations",
-    "sécurité",
-    "milices"
-   ],
-   "mots_cles_en": [
-    "far_right",
-    "UK",
-    "protests",
-    "security",
-    "militia"
-   ],
-   "hashtags": [
-    "politique",
-    "royaumeuni",
-    "extrême",
-    "sécurité",
-    "manifestations"
-   ],
-   "insolite": 5,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714351601267297549",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
-     "vues": 1100000,
-     "jaime": 155000,
-     "commentaires": 1756,
-     "partages": 17300,
-     "date": 1796137462,
-     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c1b36ae633",
-   "score": 113,
-   "derniere_vue": 1796235299.866527,
-   "vues": 1100000,
-   "jaime": 155000,
-   "commentaires": 1756,
-   "hashtags_viraux": [
-    "protests",
-    "uk",
-    "security",
-    "genz",
-    "news"
-   ],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T19:15:13+01:00"
-  },
-  {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
    "resume": "La mort subite d'un adolescent de 15 ans en 2012 a relancé la campagne pour l'installation de défibrillateurs publics. Sa famille milite désormais pour que tous les lycéens puissent être dépistés.",
    "mots_cles": [
@@ -4354,6 +4442,68 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "Mort de Warren Buffett, légende de la finance",
+   "resume": "Warren Buffett, surnommé l’Oracle d’Omaha, est décédé à 96 ans. Milliardaire et philanthrope, il a révolutionné l’investissement et promis de donner presque toute sa fortune.",
+   "mots_cles": [
+    "Warren Buffett",
+    "mort",
+    "finance",
+    "Berkshire Hathaway",
+    "philanthropie"
+   ],
+   "mots_cles_en": [
+    "Warren_Buffett",
+    "death",
+    "finance",
+    "Berkshire_Hathaway",
+    "philanthropy"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "mort",
+    "finance",
+    "berkshirehathaway",
+    "oracle"
+   ],
+   "insolite": 4,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714506416861498655",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
+     "vues": 908000,
+     "jaime": 86800,
+     "commentaires": 2744,
+     "partages": 5612,
+     "date": 1796173507,
+     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7776e2c89b",
+   "score": 102,
+   "derniere_vue": 1796242583.3498843,
+   "vues": 908000,
+   "jaime": 86800,
+   "commentaires": 2744,
+   "hashtags_viraux": [
+    "warrenbuffett",
+    "berkshirehathaway",
+    "oracleofomaha",
+    "breakingnews",
+    "investing"
+   ],
+   "medias": 20,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Pakistan : premier astronaute en orbite revient",
@@ -6052,60 +6202,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
-  },
-  {
-   "titre": "Vol Ray-Ban Meta filmé par le voleur",
-   "resume": "Un suspect volé des lunettes intelligentes Ray-Ban Meta en Canada pourrait s’être filmé sans le savoir. La police enquête sur cette affaire insolite survenue en novembre 2026.",
-   "mots_cles": [
-    "vol Ray-Ban Meta",
-    "caméra piège",
-    "police Canada",
-    "technologie volée"
-   ],
-   "mots_cles_en": [
-    "RayBan_Meta_theft",
-    "hidden_camera",
-    "Canadian_police",
-    "stolen_tech"
-   ],
-   "hashtags": [
-    "voltechnologique",
-    "raybanmeta",
-    "camérapiège",
-    "police",
-    "insolite"
-   ],
-   "insolite": 7,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714317614943603981",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714317614943603981",
-     "vues": 1500000,
-     "jaime": 71000,
-     "commentaires": 621,
-     "partages": 3333,
-     "date": 1796129550,
-     "texte": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstown, Canada, may have accidentally recorded himself during the theft. South Simcoe Police said the man allegedly swapped a genuine pair for a counterfeit one while pretending to try them on November 11. However, he inadvertently activated the glasses’ recording feature, sending footage of himself to a device pr",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714317614943603981?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e1feba14b6",
-   "score": 45,
-   "derniere_vue": 1796182087.7886744,
-   "vues": 1500000,
-   "jaime": 71000,
-   "commentaires": 621,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T04:28:20+01:00"
   },
   {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
