@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T13:11:53+01:00",
+ "maj": "2026-12-02T15:13:24+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:08:38+01:00"
+   "le": "2026-12-02T15:09:51+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:08:42+01:00"
+   "le": "2026-12-02T15:09:55+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:08:45+01:00"
+   "le": "2026-12-02T15:09:59+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:08:49+01:00"
+   "le": "2026-12-02T15:10:03+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:08:52+01:00"
+   "le": "2026-12-02T15:10:06+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T13:08:55+01:00"
+   "le": "2026-12-02T15:10:10+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:08:58+01:00"
+   "le": "2026-12-02T15:10:15+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:02+01:00"
+   "le": "2026-12-02T15:10:18+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:05+01:00"
+   "le": "2026-12-02T15:10:22+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:09+01:00"
+   "le": "2026-12-02T15:10:25+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:13+01:00"
+   "le": "2026-12-02T15:10:29+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:16+01:00"
+   "le": "2026-12-02T15:10:33+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:21+01:00"
+   "le": "2026-12-02T15:10:38+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T13:09:24+01:00"
+   "le": "2026-12-02T15:10:42+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:27+01:00"
+   "le": "2026-12-02T15:10:46+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:30+01:00"
+   "le": "2026-12-02T15:10:50+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:34+01:00"
+   "le": "2026-12-02T15:10:54+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:37+01:00"
+   "le": "2026-12-02T15:10:59+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:41+01:00"
+   "le": "2026-12-02T15:11:03+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:44+01:00"
+   "le": "2026-12-02T15:11:07+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:47+01:00"
+   "le": "2026-12-02T15:11:10+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:51+01:00"
+   "le": "2026-12-02T15:11:14+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:55+01:00"
+   "le": "2026-12-02T15:11:18+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:09:58+01:00"
+   "le": "2026-12-02T15:11:23+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:10:01+01:00"
+   "le": "2026-12-02T15:11:26+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:10:04+01:00"
+   "le": "2026-12-02T15:11:30+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:10:08+01:00"
+   "le": "2026-12-02T15:11:33+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T13:10:11+01:00"
+   "le": "2026-12-02T15:11:37+01:00"
   }
  },
  "lues": 809,
@@ -365,71 +365,6 @@
    "statut": "utilise",
    "vu_le": "2026-11-29T22:57:29+01:00",
    "video_id": "20261130-135134-1"
-  },
-  {
-   "titre": "Mirage : statue et navire flottants",
-   "resume": "Des images montrent un mirage où un monument et un navire semblent flotter.",
-   "mots_cles": [
-    "mirage",
-    "phénomène optique",
-    "ciel",
-    "illusion"
-   ],
-   "mots_cles_en": [
-    "mirage",
-    "optical illusion",
-    "sky",
-    "illusion"
-   ],
-   "hashtags": [
-    "mirage",
-    "optique",
-    "illusion"
-   ],
-   "insolite": 8,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 12100000,
-     "jaime": 2900000,
-     "commentaires": 15200,
-     "partages": 166900,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    },
-    {
-     "id": "7712893684391480607",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
-     "vues": 3500000,
-     "jaime": 167900,
-     "commentaires": 2336,
-     "partages": 22400,
-     "date": 1795798021,
-     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "1208202389",
-   "score": 5335,
-   "derniere_vue": 1795872859.423719,
-   "vues": 15600000,
-   "jaime": 3067900,
-   "commentaires": 17536,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
    "titre": "Statue Christ-Rédempteur au-dessus des nuages",
@@ -762,6 +697,79 @@
    "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
+   "titre": "Mort de Warren Buffett, légende de la finance",
+   "resume": "Warren Buffett, surnommé l'Oracle d'Omaha, est décédé à 96 ans après une carrière marquée par des investissements visionnaires. Son héritage philanthropique et son influence sur les marchés financiers restent immenses.",
+   "mots_cles": [
+    "Warren Buffett",
+    "mort",
+    "finance",
+    "philanthropie",
+    "Berkshire Hathaway"
+   ],
+   "mots_cles_en": [
+    "Warren Buffett death",
+    "finance legend",
+    "philanthropy",
+    "Berkshire Hathaway",
+    "investor"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "finance",
+    "philanthropie",
+    "oracleomaha",
+    "mort"
+   ],
+   "insolite": 2,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714484861205073182",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
+     "vues": 2800000,
+     "jaime": 262500,
+     "commentaires": 6435,
+     "partages": 36400,
+     "date": 1796168486,
+     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
+    },
+    {
+     "id": "7714511553445285134",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714511553445285134",
+     "vues": 1200000,
+     "jaime": 94600,
+     "commentaires": 948,
+     "partages": 2157,
+     "date": 1796174702,
+     "texte": "Howard Buffett, who succeeded his father Warren Buffett as Berkshire Hathaway’s chairman in September 2026, said in a 60 Minutes interview from December 2011 that he did not know his family was rich while he was growing up. He shared an anecdote from his childhood about his sister, who had thought her father was a security guard. #warrenbuffett #buffett #berkshirehathaway ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "7776e2c89b",
+   "score": 1313,
+   "derniere_vue": 1796220793.1768064,
+   "vues": 4000000,
+   "jaime": 357100,
+   "commentaires": 7383,
+   "hashtags_viraux": [
+    "warrenbuffett",
+    "buffett",
+    "berkshirehathaway"
+   ],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
    "titre": "Mort de l'acteur Michael Caine à 93 ans",
    "resume": "Michael Caine, légende d'Hollywood et double Oscar, s'éteint paisiblement entouré des siens. Sa carrière de huit décennies a marqué l'histoire du cinéma.",
    "mots_cles": [
@@ -902,61 +910,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T21:10:47+01:00"
-  },
-  {
-   "titre": "Mort de Warren Buffett, légende finance",
-   "resume": "Warren Buffett, surnommé l’Oracle d’Omaha, est décédé à 96 ans après une carrière marquante en finance. Son héritage philanthropique et ses conseils en investissement restent influents.",
-   "mots_cles": [
-    "Buffett",
-    "mort",
-    "finance",
-    "philanthropie",
-    "investissement"
-   ],
-   "mots_cles_en": [
-    "Buffett",
-    "death",
-    "finance",
-    "philanthropy",
-    "investment"
-   ],
-   "hashtags": [
-    "buffett",
-    "finance",
-    "mort",
-    "philanthropie",
-    "oracle"
-   ],
-   "insolite": 2,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714484861205073182",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
-     "vues": 2700000,
-     "jaime": 249200,
-     "commentaires": 6143,
-     "partages": 35300,
-     "date": 1796168486,
-     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "7776e2c89b",
-   "score": 750,
-   "derniere_vue": 1796213501.775147,
-   "vues": 2700000,
-   "jaime": 249200,
-   "commentaires": 6143,
-   "hashtags_viraux": [],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -1427,78 +1380,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
-   "titre": "Grenada : saisie de plantes et bunker de cannabis",
-   "resume": "La police a saisi des plantes et découvert un bunker de cannabis à Grenade.",
-   "mots_cles": [
-    "Grenade",
-    "police",
-    "cannabis",
-    "saisie"
-   ],
-   "mots_cles_en": [
-    "Granada",
-    "police",
-    "cannabis",
-    "seizure"
-   ],
-   "hashtags": [
-    "grenade",
-    "cannabis",
-    "police"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712844214328970518",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712844214328970518",
-     "vues": 1900000,
-     "jaime": 167000,
-     "commentaires": 1819,
-     "partages": 38100,
-     "date": 1795786469,
-     "texte": "The plantation stretched to approximately 180 square metres, with two rooms equipped with lighting, ventilation, and climate-control systems. A total of 1,954 plants were seized at the site. #Granada #Spain #Police #LawEnforcement #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712844214328970518?description=1&music_info=1"
-    },
-    {
-     "id": "7712753246883925287",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712753246883925287",
-     "vues": 1300000,
-     "jaime": 147400,
-     "commentaires": 655,
-     "partages": 22300,
-     "date": 1795765315,
-     "texte": "😮 Un bunker géant de culture de c*nn*bis a été découvert près de de Grenade en Espagne sous... une aire de jeux pour enfants ! ⤴️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712753246883925287?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "b163c8fe5f",
-   "score": 395,
-   "derniere_vue": 1795872859.423719,
-   "vues": 3200000,
-   "jaime": 314400,
-   "commentaires": 2474,
-   "hashtags_viraux": [
-    "granada",
-    "spain",
-    "police",
-    "lawenforcement",
-    "bbcnews"
-   ],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
    "titre": "Police force une femme à quitter sa maison",
@@ -2072,61 +1953,6 @@
    "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent influents malgré leur recul.",
-   "mots_cles": [
-    "élections espagnoles",
-    "Parti populaire",
-    "Alberto Núñez Feijóo",
-    "socialistes",
-    "législatives"
-   ],
-   "mots_cles_en": [
-    "spanish elections",
-    "People's Party",
-    "Alberto Núñez Feijóo",
-    "socialists",
-    "legislative"
-   ],
-   "hashtags": [
-    "électionsespagne",
-    "politique",
-    "feijóo",
-    "sánchez",
-    "démocratie"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2300000,
-     "jaime": 309100,
-     "commentaires": 7878,
-     "partages": 22000,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 296,
-   "derniere_vue": 1796206279.813552,
-   "vues": 2300000,
-   "jaime": 309100,
-   "commentaires": 7878,
-   "hashtags_viraux": [],
-   "medias": 10,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "Âge idéal pour éviter le divorce selon étude",
    "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans divorcent moins. Le timing marital influencerait la stabilité du mariage.",
    "mots_cles": [
@@ -2251,6 +2077,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T16:21:23+01:00"
+  },
+  {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d'Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d'extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
+   "mots_cles": [
+    "législatives espagnoles",
+    "Parti populaire",
+    "Vox",
+    "Feijóo",
+    "Sánchez"
+   ],
+   "mots_cles_en": [
+    "Spanish general election",
+    "People's Party",
+    "Vox party",
+    "Feijóo",
+    "Sánchez"
+   ],
+   "hashtags": [
+    "espagnepolitique",
+    "législatives2026",
+    "feijóo",
+    "vox",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2300000,
+     "jaime": 312600,
+     "commentaires": 7960,
+     "partages": 22200,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 281,
+   "derniere_vue": 1796220793.1768064,
+   "vues": 2300000,
+   "jaime": 312600,
+   "commentaires": 7960,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Canada : vol filmé par accident avec des lunettes connectées",
@@ -2428,63 +2309,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Escalator saccadé à l'université bangladaise",
-   "resume": "Un escalator a commencé à se déplacer trop vite, obligeant les étudiants à sauter.",
-   "mots_cles": [
-    "escalator",
-    "accident",
-    "Bangladesh",
-    "BRAC"
-   ],
-   "mots_cles_en": [
-    "escalator",
-    "accident",
-    "Bangladesh",
-    "BRAC"
-   ],
-   "hashtags": [
-    "escalator",
-    "accident",
-    "bangladesh"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712510013171911949",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712510013171911949",
-     "vues": 8400000,
-     "jaime": 542500,
-     "commentaires": 5569,
-     "partages": 40400,
-     "date": 1795708700,
-     "texte": "Students at BRAC University in Bangladesh were forced to jump clear after an escalator suddenly began moving at an alarming speed. Footage from December 2025 shows passengers leaping off at the bottom before rushing out of the way as others came hurtling down behind them. One viewer joked: ‘Stairway to heaven for a reason.’ #bangladesh #viral #escalator #hardnews #news ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712510013171911949?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "01ccb3782d",
-   "score": 240,
-   "derniere_vue": 1795872859.423719,
-   "vues": 8400000,
-   "jaime": 542500,
-   "commentaires": 5569,
-   "hashtags_viraux": [
-    "bangladesh",
-    "viral",
-    "escalator",
-    "hardnews",
-    "news"
-   ],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
    "resume": "Une star danoise de 112 ans a vu son passé nazi remis au jour alors qu’elle s’apprêtait à lancer une émission de télé‑réalité, provoquant polémique.",
    "mots_cles": [
@@ -2645,6 +2469,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Loup dire ressuscité par génie génétique",
+   "resume": "Deux louveteaux, Baer et Ghost, sont nés grâce à la technologie de Colossal Biosciences, relançant l'espèce disparue depuis 80 000 ans. Ce projet de dé-extinction suscite espoir et débats scientifiques.",
+   "mots_cles": [
+    "loup dire",
+    "dé-extinction",
+    "génie génétique",
+    "Colossal Biosciences",
+    "espèce disparue"
+   ],
+   "mots_cles_en": [
+    "dire wolf",
+    "de-extinction",
+    "genetic engineering",
+    "Colossal Biosciences",
+    "extinct species"
+   ],
+   "hashtags": [
+    "loups",
+    "déextinction",
+    "génie",
+    "science",
+    "nature"
+   ],
+   "insolite": 10,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714458882457881869",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
+     "vues": 1400000,
+     "jaime": 171400,
+     "commentaires": 1973,
+     "partages": 14600,
+     "date": 1796162439,
+     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "eb9bb72f99",
+   "score": 228,
+   "derniere_vue": 1796220793.1768064,
+   "vues": 1400000,
+   "jaime": 171400,
+   "commentaires": 1973,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T15:13:24+01:00"
   },
   {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
@@ -3042,6 +2922,63 @@
    "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
+   "titre": "Arrestation violente d'une mère devant son enfant",
+   "resume": "Un policier a été filmé en train d'arrêter violemment une jeune mère dans la rue, devant son enfant terrifié, pour un stationnement incorrect. L'incident soulève des questions sur l'usage de la force par les autorités.",
+   "mots_cles": [
+    "arrestation violente",
+    "mère enfant",
+    "usage force",
+    "police",
+    "Colorado"
+   ],
+   "mots_cles_en": [
+    "violent arrest",
+    "mother child",
+    "police force",
+    "Colorado",
+    "abuse"
+   ],
+   "hashtags": [
+    "arrestationviolente",
+    "police",
+    "mèreenfant",
+    "usageforce",
+    "colorado"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 2300000,
+     "jaime": 106000,
+     "commentaires": 11800,
+     "partages": 8351,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "97de2c33ac",
+   "score": 174,
+   "derniere_vue": 1796220793.1768064,
+   "vues": 2300000,
+   "jaime": 106000,
+   "commentaires": 11800,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
    "titre": "Cincinnati : abri de nuit pour élèves sans domicile",
    "resume": "Le district scolaire de Cincinnati ouvre un « safe sleep lot » pour les familles vivant dans des véhicules. Une première aux États-Unis pour soutenir les élèves sans-abri.",
    "mots_cles": [
@@ -3314,63 +3251,6 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
-   "titre": "USA : arrestation violente d’une mère devant son enfant",
-   "resume": "Un policier a été filmé en train d’arrêter violemment une mère devant son enfant, pour un stationnement incorrect. L’incident suscite une vive polémique sur les méthodes policières.",
-   "mots_cles": [
-    "arrestation",
-    "violence",
-    "policier",
-    "enfant",
-    "Colorado"
-   ],
-   "mots_cles_en": [
-    "arrest",
-    "police violence",
-    "mother",
-    "child",
-    "Colorado"
-   ],
-   "hashtags": [
-    "violencepolice",
-    "arrestation",
-    "enfant",
-    "usa",
-    "colorado"
-   ],
-   "insolite": 8,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714522639187905806",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
-     "vues": 1800000,
-     "jaime": 83700,
-     "commentaires": 9731,
-     "partages": 6548,
-     "date": 1796178300,
-     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "97de2c33ac",
-   "score": 161,
-   "derniere_vue": 1796213501.775147,
-   "vues": 1800000,
-   "jaime": 83700,
-   "commentaires": 9731,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
-  },
-  {
    "titre": "Danemark : polémique après émission sur le harcèlement",
    "resume": "Une émission de télé-réalité danoise, inspirée du *Truman Show*, est critiquée pour avoir manipulé un participant. Le programme est retiré après une vague de protestations internationales.",
    "mots_cles": [
@@ -3455,26 +3335,26 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
-   "titre": "Championnats du monde d’Excel ouverts",
-   "resume": "Les championnats du monde d’Excel, compétence technique en hausse, sont officiellement lancés. Une compétition pour les experts en tableurs et outils bureautiques.",
+   "titre": "Championnats du monde d'Excel lancés",
+   "resume": "Les premiers championnats du monde d'Excel sont officiellement ouverts, attirant l'attention sur les compétences techniques en bureautique. Cet événement met en lumière l'importance des logiciels dans le monde professionnel moderne.",
    "mots_cles": [
-    "Excel",
-    "championnats",
-    "compétition",
-    "bureautique",
-    "tech"
+    "championnats Excel",
+    "compétition bureautique",
+    "logiciels",
+    "techniques",
+    "monde"
    ],
    "mots_cles_en": [
-    "Excel",
-    "world championships",
-    "competition",
-    "spreadsheet"
+    "Excel world championship",
+    "office competition",
+    "software skills",
+    "tech"
    ],
    "hashtags": [
     "excel",
     "championnats",
-    "tech",
     "bureautique",
+    "tech",
     "compétition"
    ],
    "insolite": 2,
@@ -3485,10 +3365,10 @@
      "id": "7714195910363745558",
      "compte": "brutofficiel",
      "url": "https://www.tiktok.com/@brutofficiel/video/7714195910363745558",
-     "vues": 2000000,
-     "jaime": 186300,
-     "commentaires": 474,
-     "partages": 41300,
+     "vues": 2100000,
+     "jaime": 194200,
+     "commentaires": 496,
+     "partages": 42600,
      "date": 1796101203,
      "texte": "Les championnats du monde d'Excel sont ouverts.",
      "sous_seuils": true,
@@ -3497,17 +3377,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "90c02262ef",
+   "id": "38a6a414ba",
    "score": 143,
-   "derniere_vue": 1796213501.775147,
-   "vues": 2000000,
-   "jaime": 186300,
-   "commentaires": 474,
+   "derniere_vue": 1796220793.1768064,
+   "vues": 2100000,
+   "jaime": 194200,
+   "commentaires": 496,
    "hashtags_viraux": [],
-   "medias": 12,
+   "medias": 8,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T02:26:52+01:00"
+   "vu_le": "2026-12-02T15:13:24+01:00"
   },
   {
    "titre": "Astronaute pakistanais rentre de mission spatiale",
@@ -3995,58 +3875,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T16:21:23+01:00"
-  },
-  {
-   "titre": "Femme condamnée pour pleurer sur banc",
-   "resume": "Une femme a été sanctionnée pour avoir pleuré sur un banc de parc.",
-   "mots_cles": [
-    "femme",
-    "sanction",
-    "banc",
-    "parc"
-   ],
-   "mots_cles_en": [
-    "woman",
-    "fine",
-    "bench",
-    "park"
-   ],
-   "hashtags": [
-    "femme",
-    "sanction",
-    "banc"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712836703819468045",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712836703819468045",
-     "vues": 1200000,
-     "jaime": 160500,
-     "commentaires": 2471,
-     "partages": 10900,
-     "date": 1795784800,
-     "texte": "A 31-year-old woman in Germany was fined €25 ($27) after sitting on a children’s playground bench and crying while overwhelmed by financial and academic pressures. Hana said she was speaking to her aunt when three municipal enforcement officers approached and issued the penalty because she was sitting there without a child. She said a simple warning would have been enough. The city defended the fi",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712836703819468045?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "791032957c",
-   "score": 127,
-   "derniere_vue": 1795872859.423719,
-   "vues": 1200000,
-   "jaime": 160500,
-   "commentaires": 2471,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
    "titre": "Violences policières : coup de matraque filmé",
@@ -5048,58 +4876,6 @@
    "vu_le": "2026-12-01T05:15:52+01:00"
   },
   {
-   "titre": "Tanker pétrolier renversé à Gizeh",
-   "resume": "Un camion-citerne a renversé, provoquant un incendie mortel à Gizeh.",
-   "mots_cles": [
-    "tanker",
-    "Gizeh",
-    "incendie",
-    "pétrole"
-   ],
-   "mots_cles_en": [
-    "tanker",
-    "Giza",
-    "fire",
-    "oil"
-   ],
-   "hashtags": [
-    "tanker",
-    "gizeh",
-    "incendie"
-   ],
-   "insolite": 8,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712401423127858471",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7712401423127858471",
-     "vues": 1300000,
-     "jaime": 125800,
-     "commentaires": 763,
-     "partages": 10100,
-     "date": 1795683391,
-     "texte": "Un camion-citerne transportant des produits pétroliers s'est renversé mercredi dans le gouvernorat de Gizeh, en Égypte, provoquant un violent incendie qui a fait au moins 31 morts et 21 blessés, selon les autorités égyptiennes. Le ministère égyptien du Pétrole avait indiqué plus tôt que le camion-citerne, exploité par une entreprise privée, avait fait une sortie de route et s’était écrasé avant d’",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712401423127858471?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e232665fa4",
-   "score": 80,
-   "derniere_vue": 1795872859.423719,
-   "vues": 1300000,
-   "jaime": 125800,
-   "commentaires": 763,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T00:43:42+01:00"
-  },
-  {
    "titre": "Volpines résurrectés par génie génétique",
    "resume": "Deux louveteaux, Baer et Ghost, sont nés grâce à la biotechnologie. Colossal Biosciences tente de ramener une espèce disparue il y a 8 000 ans.",
    "mots_cles": [
@@ -5270,6 +5046,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "GTA VI relance des tubes des années 80",
+   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes de tubes des années 80, comme *Danse ta vie* de Sylvie Vartan. Ce phénomène viral montre l'impact culturel des jeux vidéo sur la musique.",
+   "mots_cles": [
+    "GTA VI",
+    "tubes années 80",
+    "Sylvie Vartan",
+    "musique",
+    "jeu vidéo"
+   ],
+   "mots_cles_en": [
+    "GTA VI",
+    "80s hits",
+    "Sylvie Vartan",
+    "music revival",
+    "video game"
+   ],
+   "hashtags": [
+    "gtavi",
+    "années80",
+    "musique",
+    "virale",
+    "jeuvideo"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 1200000,
+     "jaime": 72700,
+     "commentaires": 441,
+     "partages": 2066,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "641550c3b8",
+   "score": 70,
+   "derniere_vue": 1796220793.1768064,
+   "vues": 1200000,
+   "jaime": 72700,
+   "commentaires": 441,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Danseur mystère éblouit Jason Derulo sur scène",
@@ -5998,56 +5832,6 @@
    "vu_le": "2026-11-30T12:45:55+01:00"
   },
   {
-   "titre": "Phénomène météorologique capturé",
-   "resume": "Un phénomène météorologique a été filmé par un réalisateur brésilien.",
-   "mots_cles": [
-    "phénomène météorologique",
-    "vidéo",
-    "Brésil"
-   ],
-   "mots_cles_en": [
-    "weather phenomenon",
-    "video",
-    "Brazil"
-   ],
-   "hashtags": [
-    "météo",
-    "phénomène",
-    "brésil"
-   ],
-   "insolite": 6,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712817096714997025",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7712817096714997025",
-     "vues": 1200000,
-     "jaime": 264200,
-     "commentaires": 1496,
-     "partages": 14800,
-     "date": 1795780177,
-     "texte": "Ce phénomène météorologique a été capturé en vidéo par le réalisateur brésilien Marcio Amaro.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712817096714997025?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "43a468a3c3",
-   "score": 40,
-   "derniere_vue": 1795872859.423719,
-   "vues": 1200000,
-   "jaime": 264200,
-   "commentaires": 1496,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
    "titre": "Astuce endormissement par Marine Musique",
    "resume": "Marine Musique partage une technique pour s'endormir paisiblement dans un nouvel épisode de Wake Up!. Son nouvel album sortira le 27 novembre.",
    "mots_cles": [
@@ -6618,64 +6402,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T12:13:49+01:00"
-  },
-  {
-   "titre": "GTA VI relance tubes des années 80",
-   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des tubes des années 80, comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral inattendu.",
-   "mots_cles": [
-    "GTA VI",
-    "musique",
-    "années 80",
-    "résurgence",
-    "Sylvie Vartan"
-   ],
-   "mots_cles_en": [
-    "GTA VI",
-    "music",
-    "80s",
-    "revival",
-    "Sylvie Vartan"
-   ],
-   "hashtags": [
-    "gta",
-    "musique",
-    "années80",
-    "résurgence",
-    "sylvievartan"
-   ],
-   "insolite": 7,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714044564188777750",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
-     "vues": 1200000,
-     "jaime": 71700,
-     "commentaires": 435,
-     "partages": 2025,
-     "date": 1796065966,
-     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "641550c3b8",
-   "score": 18,
-   "derniere_vue": 1796213501.775147,
-   "vues": 1200000,
-   "jaime": 71700,
-   "commentaires": 435,
-   "hashtags_viraux": [
-    "gtavi"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Tubes vintage relancés par GTA VI",
