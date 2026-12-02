@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T17:14:47+01:00",
+ "maj": "2026-12-02T19:15:13+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:10:58+01:00"
+   "le": "2026-12-02T19:11:54+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:02+01:00"
+   "le": "2026-12-02T19:11:58+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:07+01:00"
+   "le": "2026-12-02T19:12:01+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:11+01:00"
+   "le": "2026-12-02T19:12:05+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:15+01:00"
+   "le": "2026-12-02T19:12:08+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T17:11:18+01:00"
+   "le": "2026-12-02T19:12:11+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:22+01:00"
+   "le": "2026-12-02T19:12:14+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:26+01:00"
+   "le": "2026-12-02T19:12:18+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:30+01:00"
+   "le": "2026-12-02T19:12:22+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:34+01:00"
+   "le": "2026-12-02T19:12:25+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:39+01:00"
+   "le": "2026-12-02T19:12:29+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:44+01:00"
+   "le": "2026-12-02T19:12:32+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:11:49+01:00"
+   "le": "2026-12-02T19:12:36+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T17:11:56+01:00"
+   "le": "2026-12-02T19:12:39+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:00+01:00"
+   "le": "2026-12-02T19:12:43+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:04+01:00"
+   "le": "2026-12-02T19:12:47+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:09+01:00"
+   "le": "2026-12-02T19:12:50+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:13+01:00"
+   "le": "2026-12-02T19:12:54+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:18+01:00"
+   "le": "2026-12-02T19:12:58+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:22+01:00"
+   "le": "2026-12-02T19:13:02+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:26+01:00"
+   "le": "2026-12-02T19:13:05+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:30+01:00"
+   "le": "2026-12-02T19:13:09+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:34+01:00"
+   "le": "2026-12-02T19:13:12+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:38+01:00"
+   "le": "2026-12-02T19:13:16+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:45+01:00"
+   "le": "2026-12-02T19:13:20+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:52+01:00"
+   "le": "2026-12-02T19:13:23+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:12:59+01:00"
+   "le": "2026-12-02T19:13:27+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T17:13:03+01:00"
+   "le": "2026-12-02T19:13:30+01:00"
   }
  },
  "lues": 809,
@@ -750,15 +750,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
+    },
+    {
+     "id": "7714506416861498655",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
+     "vues": 894700,
+     "jaime": 85300,
+     "commentaires": 2669,
+     "partages": 5569,
+     "date": 1796173507,
+     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "7776e2c89b",
    "score": 1313,
    "derniere_vue": 1796220793.1768064,
-   "vues": 4000000,
-   "jaime": 357100,
-   "commentaires": 7383,
+   "vues": 4894700,
+   "jaime": 442400,
+   "commentaires": 10052,
    "hashtags_viraux": [
     "warrenbuffett",
     "buffett",
@@ -831,65 +845,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T21:10:47+01:00"
-  },
-  {
-   "titre": "Arrestation violente d'une mère devant son enfant aux États-Unis",
-   "resume": "Un policier a été filmé en train d'arrêter violemment une jeune mère dans la rue, devant son enfant terrifié, pour une dispute liée à un stationnement. L'incident suscite une vive polémique sur les méthodes policières.",
-   "mots_cles": [
-    "arrestation",
-    "violence",
-    "policier",
-    "États-Unis",
-    "enfant",
-    "stationnement"
-   ],
-   "mots_cles_en": [
-    "arrest",
-    "violence",
-    "police",
-    "USA",
-    "child",
-    "parking"
-   ],
-   "hashtags": [
-    "violencepolicière",
-    "usa",
-    "arrestation",
-    "enfant",
-    "justice"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714522639187905806",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
-     "vues": 2800000,
-     "jaime": 126600,
-     "commentaires": 13500,
-     "partages": 10200,
-     "date": 1796178300,
-     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "6f79b064a0",
-   "score": 754,
-   "derniere_vue": 1796228075.878258,
-   "vues": 2800000,
-   "jaime": 126600,
-   "commentaires": 13500,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 13,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -1439,6 +1394,61 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
+   "titre": "Touriste russe tué par un hippopotame en Afrique du Sud",
+   "resume": "Un touriste russe est mort après avoir été attaqué par un hippopotame dans une réserve sud-africaine. Les autorités enquêtent pour déterminer les circonstances exactes de l’incident.",
+   "mots_cles": [
+    "hippopotame",
+    "touriste",
+    "Afrique du Sud",
+    "attaque",
+    "mort"
+   ],
+   "mots_cles_en": [
+    "hippopotamus",
+    "Russian_tourist",
+    "South_Africa",
+    "attack",
+    "death"
+   ],
+   "hashtags": [
+    "nature",
+    "danger",
+    "afrique",
+    "tourisme",
+    "animaux"
+   ],
+   "insolite": 7,
+   "categorie": "nature",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714488587395403039",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7714488587395403039",
+     "vues": 1300000,
+     "jaime": 176700,
+     "commentaires": 6195,
+     "partages": 7009,
+     "date": 1796169353,
+     "texte": "South African authorities are investigating the death of a Russian tourist who wildlife officials say was attacked and killed by a hippopotamus.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714488587395403039?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "010f2be864",
+   "score": 386,
+   "derniere_vue": 1796235299.866527,
+   "vues": 1300000,
+   "jaime": 176700,
+   "commentaires": 6195,
+   "hashtags_viraux": [],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
+  },
+  {
    "titre": "Police force une femme à quitter sa maison",
    "resume": "Une vidéo montre un policier expulsant violemment Hailey Brown de chez elle après qu’elle ait clignoté ses phares pour alerter d’un contrôle routier. L’incident suscite une vive polémique.",
    "mots_cles": [
@@ -1698,61 +1708,6 @@
    "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
-   "titre": "Touriste russe tué par un hippopotame en Afrique du Sud",
-   "resume": "Un touriste russe a été tué par un hippopotame dans une réserve naturelle en Afrique du Sud. Les autorités locales enquêtent sur les circonstances exactes de cet incident rare mais mortel.",
-   "mots_cles": [
-    "hippopotame",
-    "Afrique du Sud",
-    "touriste",
-    "mort",
-    "réserve naturelle"
-   ],
-   "mots_cles_en": [
-    "hippopotamus",
-    "South Africa",
-    "tourist",
-    "death",
-    "wildlife"
-   ],
-   "hashtags": [
-    "afriquesud",
-    "hippopotame",
-    "tourisme",
-    "mortviolente",
-    "nature"
-   ],
-   "insolite": 6,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714488587395403039",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7714488587395403039",
-     "vues": 1100000,
-     "jaime": 159400,
-     "commentaires": 5578,
-     "partages": 6258,
-     "date": 1796169353,
-     "texte": "South African authorities are investigating the death of a Russian tourist who wildlife officials say was attacked and killed by a hippopotamus.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714488587395403039?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "010f2be864",
-   "score": 353,
-   "derniere_vue": 1796228075.878258,
-   "vues": 1100000,
-   "jaime": 159400,
-   "commentaires": 5578,
-   "hashtags_viraux": [],
-   "medias": 15,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T17:14:47+01:00"
-  },
-  {
    "titre": "Lettonie : enfant évite de justesse un train",
    "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train. Les images de surveillance montrent sa réaction désespérée pour éviter l’accident.",
    "mots_cles": [
@@ -1907,6 +1862,84 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "Héritage Buffett : Howard découvre tard sa fortune familiale",
+   "resume": "Howard Buffett, fils de Warren, révèle dans une interview qu’il a ignoré sa richesse pendant son enfance. Son père, Warren, avait insisté pour qu’il grandisse sans privilèges financiers évidents.",
+   "mots_cles": [
+    "Buffett",
+    "famille",
+    "fortune",
+    "éducation",
+    "Warren"
+   ],
+   "mots_cles_en": [
+    "Buffett",
+    "wealth",
+    "family",
+    "upbringing",
+    "Warren_Buffett"
+   ],
+   "hashtags": [
+    "economie",
+    "famille",
+    "fortune",
+    "usa",
+    "insolite"
+   ],
+   "insolite": 7,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714511553445285134",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714511553445285134",
+     "vues": 1600000,
+     "jaime": 122900,
+     "commentaires": 1231,
+     "partages": 2791,
+     "date": 1796174702,
+     "texte": "Howard Buffett, who succeeded his father Warren Buffett as Berkshire Hathaway’s chairman in September 2026, said in a 60 Minutes interview from December 2011 that he did not know his family was rich while he was growing up. He shared an anecdote from his childhood about his sister, who had thought her father was a security guard. #warrenbuffett #buffett #berkshirehathaway ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
+    },
+    {
+     "id": "7714516934116527373",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714516934116527373",
+     "vues": 1000000,
+     "jaime": 60100,
+     "commentaires": 3370,
+     "partages": 3366,
+     "date": 1796175953,
+     "texte": "Warren Buffett said he didn’t think his son, Howard Buffett, a farmer, “is entitled to be given a farm just because his last name is Buffett” during a December 2011 interview with 60 Minutes. “We didn’t want them to see the world, you know, through the lens of a super rich kid that got everything he wanted,” Buffett said. #news #warrenbuffett #wealth #billionaire #moneytok ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714516934116527373?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "b54d1a51bc",
+   "score": 321,
+   "derniere_vue": 1796235299.866527,
+   "vues": 2600000,
+   "jaime": 183000,
+   "commentaires": 4601,
+   "hashtags_viraux": [
+    "warrenbuffett",
+    "buffett",
+    "berkshirehathaway",
+    "news",
+    "wealth",
+    "billionaire",
+    "moneytok"
+   ],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T19:15:13+01:00"
   },
   {
    "titre": "Jermaine Haley, star WWE, décède à 38 ans",
@@ -2191,63 +2224,6 @@
    "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
-   "mots_cles": [
-    "législatives",
-    "Espagne",
-    "Parti populaire",
-    "Vox",
-    "Feijóo",
-    "Sánchez"
-   ],
-   "mots_cles_en": [
-    "Spanish",
-    "elections",
-    "Popular Party",
-    "Vox",
-    "Feijóo",
-    "Sánchez"
-   ],
-   "hashtags": [
-    "espagnepolitique",
-    "legislatives2026",
-    "feijóo",
-    "vox",
-    "sánchez"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2300000,
-     "jaime": 313800,
-     "commentaires": 8012,
-     "partages": 22300,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 274,
-   "derniere_vue": 1796228075.878258,
-   "vues": 2300000,
-   "jaime": 313800,
-   "commentaires": 8012,
-   "hashtags_viraux": [],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "Canada : vol filmé par accident avec des lunettes connectées",
    "resume": "Un suspect aurait involontairement enregistré son propre vol de lunettes intelligentes Ray-Ban Meta en magasin. La police enquête sur cette affaire insolite.",
    "mots_cles": [
@@ -2423,6 +2399,61 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin.",
+   "mots_cles": [
+    "législatives espagnoles",
+    "Parti populaire",
+    "Vox",
+    "Feijóo",
+    "Sánchez"
+   ],
+   "mots_cles_en": [
+    "Spanish_elections",
+    "People's_Party",
+    "Vox_party",
+    "Feijóo",
+    "Sánchez"
+   ],
+   "hashtags": [
+    "espagnepolitique",
+    "élections2026",
+    "feijóo",
+    "vox",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2300000,
+     "jaime": 315600,
+     "commentaires": 8070,
+     "partages": 22400,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 268,
+   "derniere_vue": 1796235299.866527,
+   "vues": 2300000,
+   "jaime": 315600,
+   "commentaires": 8070,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
    "resume": "Une star danoise de 112 ans a vu son passé nazi remis au jour alors qu’elle s’apprêtait à lancer une émission de télé‑réalité, provoquant polémique.",
    "mots_cles": [
@@ -2585,64 +2616,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Loup dire ressuscité par génie génétique aux États-Unis",
-   "resume": "Deux nouveaux louveteaux, Baer et Ghost, sont nés grâce à la technologie de Colossal Biosciences, qui recrée des espèces disparues. Ces loups, génétiquement modifiés, rejoignent un projet ambitieux de réintroduction d'une espèce éteinte il y a 8 000 ans.",
-   "mots_cles": [
-    "loup",
-    "extinction",
-    "génie génétique",
-    "États-Unis",
-    "Colossal Biosciences",
-    "réintroduction"
-   ],
-   "mots_cles_en": [
-    "dire wolf",
-    "extinction",
-    "genetic engineering",
-    "USA",
-    "Colossal Biosciences",
-    "de-extinction"
-   ],
-   "hashtags": [
-    "science",
-    "loup",
-    "extinction",
-    "genétique",
-    "usa"
-   ],
-   "insolite": 10,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714458882457881869",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
-     "vues": 1500000,
-     "jaime": 188200,
-     "commentaires": 2123,
-     "partages": 15900,
-     "date": 1796162439,
-     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f702f6b9e6",
-   "score": 228,
-   "derniere_vue": 1796228075.878258,
-   "vues": 1500000,
-   "jaime": 188200,
-   "commentaires": 2123,
-   "hashtags_viraux": [],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T17:14:47+01:00"
-  },
-  {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
    "resume": "L'animatrice Ms. Rachel, connue pour son contenu enfantin, utilise des propos vulgaires pour critiquer les célébrités silencieuses sur la guerre Israël-Hamas. Son million de dollars de dons est aussi questionné.",
    "mots_cles": [
@@ -2694,6 +2667,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Loup dire ressuscité par génie génétique aux États-Unis",
+   "resume": "Deux louveteaux, Baer et Ghost, sont nés grâce à la biotechnologie de Colossal Biosciences. Ce projet de réintroduction du loup dire, éteint, suscite espoir et débats scientifiques.",
+   "mots_cles": [
+    "loup",
+    "génie génétique",
+    "extinction",
+    "États-Unis",
+    "biotechnologie"
+   ],
+   "mots_cles_en": [
+    "dire_wolf",
+    "genetic_engineering",
+    "extinction",
+    "USA",
+    "biotech"
+   ],
+   "hashtags": [
+    "science",
+    "animaux",
+    "insolite",
+    "nature",
+    "tech"
+   ],
+   "insolite": 9,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714458882457881869",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
+     "vues": 1600000,
+     "jaime": 202400,
+     "commentaires": 2251,
+     "partages": 17100,
+     "date": 1796162439,
+     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f702f6b9e6",
+   "score": 220,
+   "derniere_vue": 1796235299.866527,
+   "vues": 1600000,
+   "jaime": 202400,
+   "commentaires": 2251,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Retour des loups directs en laboratoire",
@@ -2869,6 +2898,63 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T08:18:52+01:00"
+  },
+  {
+   "titre": "Violente arrestation d’une mère devant son enfant aux États-Unis",
+   "resume": "Un policier est filmé en train d’arrêter brutalement une jeune mère dans le Colorado, devant son enfant terrifié. L’interpellation concerne un litige de stationnement, suscitant une vive polémique.",
+   "mots_cles": [
+    "arrestation",
+    "violence",
+    "policier",
+    "Colorado",
+    "enfant"
+   ],
+   "mots_cles_en": [
+    "arrest",
+    "police_violence",
+    "Colorado",
+    "mother",
+    "child"
+   ],
+   "hashtags": [
+    "police",
+    "justice",
+    "violence",
+    "usa",
+    "mère"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 3300000,
+     "jaime": 144800,
+     "commentaires": 15000,
+     "partages": 11700,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "6f79b064a0",
+   "score": 194,
+   "derniere_vue": 1796235299.866527,
+   "vues": 3300000,
+   "jaime": 144800,
+   "commentaires": 15000,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
@@ -4105,31 +4191,30 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Royaume-Uni : groupes de 'gardes de sécurité' d'extrême droite",
-   "resume": "Des groupes comme British Security UK (BSUK) recrutent des volontaires pour protéger des figures d'extrême droite lors de manifestations. Ces groupes, non formés officiellement, suscitent des craintes sur leur légitimité et leur rôle dans les tensions sociales.",
+   "titre": "Gardes de sécurité d’extrême droite prolifèrent au Royaume-Uni",
+   "resume": "Des groupes comme British Security UK (BSUK) recrutent des volontaires pour protéger des figures d’extrême droite lors de manifestations. Ces milices, sans formation officielle, alimentent les tensions politiques.",
    "mots_cles": [
     "extrême droite",
     "Royaume-Uni",
     "manifestations",
     "sécurité",
-    "BSUK",
-    "violence"
+    "milices"
    ],
    "mots_cles_en": [
-    "far-right",
+    "far_right",
     "UK",
     "protests",
     "security",
-    "BSUK",
-    "violence"
+    "militia"
    ],
    "hashtags": [
-    "extrêmedroite",
-    "royaumuni",
-    "manifestations",
-    "sécurité"
+    "politique",
+    "royaumeuni",
+    "extrême",
+    "sécurité",
+    "manifestations"
    ],
-   "insolite": 4,
+   "insolite": 5,
    "categorie": "politique",
    "ville_france": "",
    "videos": [
@@ -4138,9 +4223,9 @@
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
      "vues": 1100000,
-     "jaime": 148000,
-     "commentaires": 1672,
-     "partages": 16400,
+     "jaime": 155000,
+     "commentaires": 1756,
+     "partages": 17300,
      "date": 1796137462,
      "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
      "sous_seuils": true,
@@ -4149,12 +4234,12 @@
     }
    ],
    "sous_seuils": true,
-   "id": "50c89653ae",
+   "id": "c1b36ae633",
    "score": 113,
-   "derniere_vue": 1796228075.878258,
+   "derniere_vue": 1796235299.866527,
    "vues": 1100000,
-   "jaime": 148000,
-   "commentaires": 1672,
+   "jaime": 155000,
+   "commentaires": 1756,
    "hashtags_viraux": [
     "protests",
     "uk",
@@ -4162,10 +4247,10 @@
     "genz",
     "news"
    ],
-   "medias": 8,
+   "medias": 7,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T17:14:47+01:00"
+   "vu_le": "2026-12-02T19:15:13+01:00"
   },
   {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
