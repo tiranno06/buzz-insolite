@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-02T21:16:33+01:00",
+ "maj": "2026-12-02T23:17:53+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:14+01:00"
+   "le": "2026-12-02T23:14:19+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:17+01:00"
+   "le": "2026-12-02T23:14:22+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:21+01:00"
+   "le": "2026-12-02T23:14:26+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:24+01:00"
+   "le": "2026-12-02T23:14:29+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:27+01:00"
+   "le": "2026-12-02T23:14:34+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T21:13:30+01:00"
+   "le": "2026-12-02T23:14:37+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:34+01:00"
+   "le": "2026-12-02T23:14:41+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:37+01:00"
+   "le": "2026-12-02T23:14:44+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:41+01:00"
+   "le": "2026-12-02T23:14:49+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:44+01:00"
+   "le": "2026-12-02T23:14:53+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:48+01:00"
+   "le": "2026-12-02T23:14:59+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:13:54+01:00"
+   "le": "2026-12-02T23:15:04+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:01+01:00"
+   "le": "2026-12-02T23:15:08+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T21:14:04+01:00"
+   "le": "2026-12-02T23:15:12+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:07+01:00"
+   "le": "2026-12-02T23:15:16+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:11+01:00"
+   "le": "2026-12-02T23:15:20+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:15+01:00"
+   "le": "2026-12-02T23:15:25+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:19+01:00"
+   "le": "2026-12-02T23:15:30+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:23+01:00"
+   "le": "2026-12-02T23:15:34+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:27+01:00"
+   "le": "2026-12-02T23:15:38+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:31+01:00"
+   "le": "2026-12-02T23:15:42+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:34+01:00"
+   "le": "2026-12-02T23:15:47+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:38+01:00"
+   "le": "2026-12-02T23:15:52+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:41+01:00"
+   "le": "2026-12-02T23:15:55+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:45+01:00"
+   "le": "2026-12-02T23:15:59+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:48+01:00"
+   "le": "2026-12-02T23:16:03+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:51+01:00"
+   "le": "2026-12-02T23:16:07+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T21:14:54+01:00"
+   "le": "2026-12-02T23:16:10+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 4,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -760,6 +760,63 @@
    "vu_le": "2026-11-30T21:10:47+01:00"
   },
   {
+   "titre": "Enfants : thérapie contre le cancer et joie retrouvée",
+   "resume": "Un enfant, Lewie, retrouve la joie après avoir perdu ses cheveux à cause d’un traitement contre la leucémie. Sa mère partage une vidéo touchante de son bonheur face au vent.",
+   "mots_cles": [
+    "cancer enfant",
+    "chimiothérapie",
+    "joie retrouvée",
+    "leucémie",
+    "mère fils"
+   ],
+   "mots_cles_en": [
+    "child_cancer",
+    "chemotherapy",
+    "joy_recovered",
+    "leukemia",
+    "mother_son"
+   ],
+   "hashtags": [
+    "cancer",
+    "enfant",
+    "espoir",
+    "mèrefils",
+    "santé"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 3900000,
+     "jaime": 166000,
+     "commentaires": 16700,
+     "partages": 13500,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "801f4ed077",
+   "score": 825,
+   "derniere_vue": 1796249863.2428122,
+   "vues": 3900000,
+   "jaime": 166000,
+   "commentaires": 16700,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
    "titre": "Arrestation violente d’une mère devant son enfant aux États-Unis",
    "resume": "Un adjoint du shérif de Colorado est filmé en train d’arrêter violemment une jeune mère pour un stationnement incorrect, devant son enfant terrifié. L’incident suscite une vive polémique.",
    "mots_cles": [
@@ -799,15 +856,29 @@
      "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    },
+    {
+     "id": "7714399647992745230",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
+     "vues": 2500000,
+     "jaime": 424500,
+     "commentaires": 2644,
+     "partages": 29500,
+     "date": 1796148653,
+     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "6f79b064a0",
    "score": 802,
    "derniere_vue": 1796242583.3498843,
-   "vues": 3600000,
-   "jaime": 157800,
-   "commentaires": 16100,
+   "vues": 6100000,
+   "jaime": 582300,
+   "commentaires": 18744,
    "hashtags_viraux": [
     "news"
    ],
@@ -1364,6 +1435,65 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent en lice malgré leur recul.",
+   "mots_cles": [
+    "législatives espagnoles",
+    "Parti populaire",
+    "Alberto Núñez Feijóo",
+    "Pedro Sánchez",
+    "élections 2026"
+   ],
+   "mots_cles_en": [
+    "Spanish_elections",
+    "People's_Party",
+    "Alberto_Núñez_Feijóo",
+    "Pedro_Sánchez",
+    "2026_vote"
+   ],
+   "hashtags": [
+    "espagne",
+    "élections",
+    "politique",
+    "feijóo",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2400000,
+     "jaime": 319500,
+     "commentaires": 8161,
+     "partages": 22500,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 394,
+   "derniere_vue": 1796249863.2428122,
+   "vues": 2400000,
+   "jaime": 319500,
+   "commentaires": 8161,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": {
+    "recherche": "premiere league",
+    "pays": "FR",
+    "trafic": "200+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
    "titre": "Touriste russe tué par un hippopotame en Afrique du Sud",
    "resume": "Un touriste russe est mort après avoir été attaqué par un hippopotame dans une réserve sud-africaine. Les autorités enquêtent pour déterminer les circonstances exactes de l’incident.",
    "mots_cles": [
@@ -1471,76 +1601,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T02:26:52+01:00"
-  },
-  {
-   "titre": "Saisie massive de cannabis à Grenade, Espagne",
-   "resume": "Les forces de l'ordre espagnoles ont découvert près de deux mille plants de cannabis dans une installation souterraine dissimulée sous une aire de jeux à Grenade. La découverte a été relayée par plusieurs médias.",
-   "mots_cles": [
-    "cannabis",
-    "Grenade",
-    "drogue"
-   ],
-   "mots_cles_en": [
-    "cannabis",
-    "Granada",
-    "drugs"
-   ],
-   "hashtags": [
-    "cannabis",
-    "granada",
-    "drogue"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712844214328970518",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712844214328970518",
-     "vues": 2100000,
-     "jaime": 187500,
-     "commentaires": 1988,
-     "partages": 42800,
-     "date": 1795786469,
-     "texte": "The plantation stretched to approximately 180 square metres, with two rooms equipped with lighting, ventilation, and climate-control systems. A total of 1,954 plants were seized at the site. #Granada #Spain #Police #LawEnforcement #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712844214328970518?description=1&music_info=1"
-    },
-    {
-     "id": "7712753246883925287",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712753246883925287",
-     "vues": 1500000,
-     "jaime": 163500,
-     "commentaires": 721,
-     "partages": 24600,
-     "date": 1795765315,
-     "texte": "😮 Un bunker géant de culture de c*nn*bis a été découvert près de de Grenade en Espagne sous... une aire de jeux pour enfants ! ⤴️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712753246883925287?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "edc6cd2f28",
-   "score": 378,
-   "derniere_vue": 1795901882.503596,
-   "vues": 3600000,
-   "jaime": 351000,
-   "commentaires": 2709,
-   "hashtags_viraux": [
-    "granada",
-    "spain",
-    "police",
-    "lawenforcement",
-    "bbcnews"
-   ],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
    "titre": "États-Unis : séisme secoue la Californie",
@@ -1732,106 +1792,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
-   "titre": "Résidents seniors s'adonnent à GTA en résidence",
-   "resume": "Une équipe de tournage a infiltré une résidence pour personnes âgées où plusieurs résidents jouent intensément à Grand Theft Auto. La vidéo montre des scènes inattendues et humoristiques.",
-   "mots_cles": [
-    "seniors",
-    "GTA",
-    "résidence"
-   ],
-   "mots_cles_en": [
-    "seniors",
-    "GTA",
-    "senior residence"
-   ],
-   "hashtags": [
-    "seniors",
-    "gta",
-    "gaming"
-   ],
-   "insolite": 6,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 3400000,
-     "jaime": 367700,
-     "commentaires": 2301,
-     "partages": 151700,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4545199f03",
-   "score": 334,
-   "derniere_vue": 1795901882.503596,
-   "vues": 3400000,
-   "jaime": 367700,
-   "commentaires": 2301,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
-  },
-  {
-   "titre": "Mirage supérieur : cargo semblant flotter aux Émirats",
-   "resume": "Des images filmées au large d'Ajman, aux Émirats arabes unis, montrent un cargo semblant léviter au-dessus de l'eau à cause d'un mirage supérieur. Le phénomène résulte de différences de température dans l'atmosphère.",
-   "mots_cles": [
-    "mirage supérieur",
-    "cargo",
-    "Ajman"
-   ],
-   "mots_cles_en": [
-    "superior mirage",
-    "cargo ship",
-    "Ajman"
-   ],
-   "hashtags": [
-    "mirage",
-    "cargo",
-    "ajman"
-   ],
-   "insolite": 8,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712893684391480607",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
-     "vues": 4200000,
-     "jaime": 202600,
-     "commentaires": 2697,
-     "partages": 26900,
-     "date": 1795798021,
-     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "78e56fe703",
-   "score": 330,
-   "derniere_vue": 1795901882.503596,
-   "vues": 4200000,
-   "jaime": 202600,
-   "commentaires": 2697,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
    "titre": "Héritage Buffett : Howard découvre tard sa fortune familiale",
@@ -2367,61 +2327,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Espagne : le Parti populaire devance les socialistes",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, confirme sa montée en puissance.",
-   "mots_cles": [
-    "législatives espagnoles",
-    "Parti populaire",
-    "Vox",
-    "Feijóo",
-    "Sánchez"
-   ],
-   "mots_cles_en": [
-    "Spanish_elections",
-    "People_Party",
-    "Vox_party",
-    "Feijóo",
-    "Sánchez"
-   ],
-   "hashtags": [
-    "espagnepolitique",
-    "élections2026",
-    "droitedroite",
-    "voxmontée",
-    "feijoo"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2400000,
-     "jaime": 317600,
-     "commentaires": 8122,
-     "partages": 22500,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "f1c6ae057f",
-   "score": 269,
-   "derniere_vue": 1796242583.3498843,
-   "vues": 2400000,
-   "jaime": 317600,
-   "commentaires": 8122,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
@@ -3150,6 +3055,67 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T17:14:47+01:00"
+  },
+  {
+   "titre": "USA : polémique sur déclarations racistes de John Wayne",
+   "resume": "Des propos racistes tenus par John Wayne dans un entretien de 1971 resurgissent, choquant encore aujourd’hui. L’acteur était une figure majeure du cinéma américain.",
+   "mots_cles": [
+    "John Wayne",
+    "racisme",
+    "1971",
+    "cinéma",
+    "polémique"
+   ],
+   "mots_cles_en": [
+    "John_Wayne",
+    "racist_remarks",
+    "1971",
+    "Hollywood",
+    "controversy"
+   ],
+   "hashtags": [
+    "johnwayne",
+    "racisme",
+    "cinéma",
+    "usa",
+    "histoire"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714647441408085270",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7714647441408085270",
+     "vues": 560400,
+     "jaime": 33600,
+     "commentaires": 7477,
+     "partages": 2929,
+     "date": 1796206323,
+     "texte": "The late US film star John Wayne made the controversial remarks in a 1971 interview with Playboy, in which he made offensive and racist comments about multiple ethnic and minority groups. #JohnWayne #California #OrangeCounty #Airport #BBCNews",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714647441408085270?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "5ef7ac0034",
+   "score": 178,
+   "derniere_vue": 1796249863.2428122,
+   "vues": 560400,
+   "jaime": 33600,
+   "commentaires": 7477,
+   "hashtags_viraux": [
+    "johnwayne",
+    "california",
+    "orangecounty",
+    "airport",
+    "bbcnews"
+   ],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T23:17:53+01:00"
   },
   {
    "titre": "Rupiah indonésienne chute à un record historique",
@@ -4341,6 +4307,123 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
+   "titre": "France : sportifs et réseaux sociaux en équilibre",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Son quotidien entre entraînement et réseaux sociaux est exploré.",
+   "mots_cles": [
+    "sportif influenceur",
+    "basket 3x3",
+    "Diamant Blazi",
+    "réseaux sociaux",
+    "équilibre vie pro"
+   ],
+   "mots_cles_en": [
+    "athlete_influencer",
+    "3x3_basketball",
+    "Diamant_Blazi",
+    "social_media",
+    "work_life_balance"
+   ],
+   "hashtags": [
+    "sport",
+    "influenceur",
+    "france",
+    "basket",
+    "réseaux"
+   ],
+   "insolite": 3,
+   "categorie": "sport",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1300000,
+     "jaime": 181600,
+     "commentaires": 941,
+     "partages": 2410,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "2b7eccf693",
+   "score": 123,
+   "derniere_vue": 1796249863.2428122,
+   "vues": 1300000,
+   "jaime": 181600,
+   "commentaires": 941,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
+   "titre": "Royaume-Uni : milices privées de l’extrême droite en hausse",
+   "resume": "Des groupes comme British Security UK (BSUK) recrutent des gardes du corps pour des figures d’extrême droite sans formation officielle. Leur présence croît lors de manifestations.",
+   "mots_cles": [
+    "milices privées",
+    "extrême droite",
+    "Royaume-Uni",
+    "sécurité",
+    "manifestations"
+   ],
+   "mots_cles_en": [
+    "private_militia",
+    "far_right",
+    "UK",
+    "security",
+    "protests"
+   ],
+   "hashtags": [
+    "extrêmedroite",
+    "milice",
+    "sécurité",
+    "politique"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714351601267297549",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
+     "vues": 1200000,
+     "jaime": 164400,
+     "commentaires": 1840,
+     "partages": 18300,
+     "date": 1796137462,
+     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "8965273c90",
+   "score": 111,
+   "derniere_vue": 1796249863.2428122,
+   "vues": 1200000,
+   "jaime": 164400,
+   "commentaires": 1840,
+   "hashtags_viraux": [
+    "protests",
+    "uk",
+    "security",
+    "genz",
+    "news"
+   ],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
    "resume": "La mort subite d'un adolescent de 15 ans en 2012 a relancé la campagne pour l'installation de défibrillateurs publics. Sa famille milite désormais pour que tous les lycéens puissent être dépistés.",
    "mots_cles": [
@@ -4393,55 +4476,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T08:43:39+01:00"
-  },
-  {
-   "titre": "Chute du cours de l’or expliquée par HugoDécrypte",
-   "resume": "HugoDécrypte publie une vidéo analysant les raisons de la récente baisse du prix de l’or, évoquant la hausse des taux d’intérêt et les mouvements des marchés financiers. La vidéo a suscité de nombreux commentaires.",
-   "mots_cles": [
-    "or",
-    "cours de l’or",
-    "finance"
-   ],
-   "mots_cles_en": [
-    "gold",
-    "gold price",
-    "finance"
-   ],
-   "hashtags": [
-    "coursor",
-    "finance"
-   ],
-   "insolite": 2,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712432953673927969",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7712432953673927969",
-     "vues": 2300000,
-     "jaime": 219100,
-     "commentaires": 858,
-     "partages": 25200,
-     "date": 1795690736,
-     "texte": "(25/11) 🚨Comment expliquer la chute du cours de l’or ? ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712432953673927969?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4a5717cf7f",
-   "score": 106,
-   "derniere_vue": 1795901882.503596,
-   "vues": 2300000,
-   "jaime": 219100,
-   "commentaires": 858,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T22:38:17+01:00"
   },
   {
    "titre": "Mort de Warren Buffett, légende de la finance",
@@ -4835,63 +4869,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T00:25:40+01:00"
-  },
-  {
-   "titre": "Grand‑parents jouent à GTA en résidence",
-   "resume": "Des résidents seniors d'une maison de retraite ont été filmés en train de jouer intensément à Grand Theft Auto. La scène, jugée très inattendue, a rapidement fait le buzz.",
-   "mots_cles": [
-    "s",
-    "e",
-    "n",
-    "i",
-    "o",
-    "r"
-   ],
-   "mots_cles_en": [
-    "s",
-    "e",
-    "n",
-    "i",
-    "o",
-    "r"
-   ],
-   "hashtags": [
-    "seniors",
-    "gta",
-    "résidence",
-    "gaming"
-   ],
-   "insolite": 9,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 3400000,
-     "jaime": 369700,
-     "commentaires": 2306,
-     "partages": 152400,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "2622b6175f",
-   "score": 91,
-   "derniere_vue": 1795902873.486381,
-   "vues": 3400000,
-   "jaime": 369700,
-   "commentaires": 2306,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T10:02:28+01:00"
   },
   {
    "titre": "Cricket sur moto viral au Pakistan",
