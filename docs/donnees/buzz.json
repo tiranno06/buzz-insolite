@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T09:09:50+01:00",
+ "maj": "2026-12-02T11:11:30+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:34+01:00"
+   "le": "2026-12-02T11:07:39+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:38+01:00"
+   "le": "2026-12-02T11:07:45+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:41+01:00"
+   "le": "2026-12-02T11:07:49+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:44+01:00"
+   "le": "2026-12-02T11:07:52+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:47+01:00"
+   "le": "2026-12-02T11:07:57+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T09:06:50+01:00"
+   "le": "2026-12-02T11:08:00+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:54+01:00"
+   "le": "2026-12-02T11:08:04+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:06:57+01:00"
+   "le": "2026-12-02T11:08:07+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:00+01:00"
+   "le": "2026-12-02T11:08:11+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:03+01:00"
+   "le": "2026-12-02T11:08:16+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:07+01:00"
+   "le": "2026-12-02T11:08:21+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:10+01:00"
+   "le": "2026-12-02T11:08:25+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:13+01:00"
+   "le": "2026-12-02T11:08:29+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T09:07:16+01:00"
+   "le": "2026-12-02T11:08:32+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:19+01:00"
+   "le": "2026-12-02T11:08:37+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:22+01:00"
+   "le": "2026-12-02T11:08:46+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:25+01:00"
+   "le": "2026-12-02T11:08:52+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:29+01:00"
+   "le": "2026-12-02T11:08:58+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:32+01:00"
+   "le": "2026-12-02T11:09:04+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:35+01:00"
+   "le": "2026-12-02T11:09:07+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:39+01:00"
+   "le": "2026-12-02T11:09:12+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:43+01:00"
+   "le": "2026-12-02T11:09:16+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:46+01:00"
+   "le": "2026-12-02T11:09:20+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:49+01:00"
+   "le": "2026-12-02T11:09:24+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:53+01:00"
+   "le": "2026-12-02T11:09:28+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:56+01:00"
+   "le": "2026-12-02T11:09:32+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:07:59+01:00"
+   "le": "2026-12-02T11:09:36+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T09:08:02+01:00"
+   "le": "2026-12-02T11:09:40+01:00"
   }
  },
  "lues": 809,
@@ -430,78 +430,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
-   "titre": "Semi-remorque dérape sur rampes à Ohio",
-   "resume": "Un semi-remorque a perdu le contrôle en tentant de tourner sur une sortie d'autoroute dans l'Ohio, glissant entre deux rampes avant d'être remis sur la route. Aucun blessé n'a été signalé.",
-   "mots_cles": [
-    "semi-remorque",
-    "Ohio",
-    "accident"
-   ],
-   "mots_cles_en": [
-    "semi-truck",
-    "Ohio",
-    "accident"
-   ],
-   "hashtags": [
-    "semirremorque",
-    "ohio",
-    "accident"
-   ],
-   "insolite": 4,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712677404224834829",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712677404224834829",
-     "vues": 24300000,
-     "jaime": 1500000,
-     "commentaires": 16400,
-     "partages": 164600,
-     "date": 1795747666,
-     "texte": "Video from the Ohio Department of Transportation shows the moment a semi-truck lost control while attempting to turn, skidding across the gap between two off-ramps. Authorities were able to pull the truck back onto the road and tow it away. No injuries were reported. #truck #ohio #accident #drive ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712677404224834829?description=1&music_info=1"
-    },
-    {
-     "id": "7712718110955932950",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712718110955932950",
-     "vues": 1200000,
-     "jaime": 16000,
-     "commentaires": 265,
-     "partages": 1642,
-     "date": 1795757121,
-     "texte": "No injuries were reported during the incident in Ohio on Thanksgiving, and authorities were able to pull the truck back onto the road, according to the BBC's US partner, CBS News. #Thanksgiving #USNews #WeatherWarning #Ohio #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712718110955932950?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "58fbacdf85",
-   "score": 4645,
-   "derniere_vue": 1795856538.2157276,
-   "vues": 25500000,
-   "jaime": 1516000,
-   "commentaires": 16665,
-   "hashtags_viraux": [
-    "ohio",
-    "truck",
-    "accident",
-    "drive",
-    "thanksgiving",
-    "usnews",
-    "weatherwarning",
-    "bbcnews"
-   ],
-   "medias": 5,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-28T10:02:28+01:00"
   },
   {
    "titre": "Statue Christ-Rédempteur au-dessus des nuages",
@@ -1037,27 +965,27 @@
   },
   {
    "titre": "Mort de Warren Buffett, légende de la finance",
-   "resume": "Warren Buffett, surnommé l’*Oracle d’Omaha*, est décédé à 96 ans, laissant derrière lui un héritage financier et philanthropique colossal. Son influence sur les marchés reste majeure.",
+   "resume": "Warren Buffett, surnommé l'Oracle d'Omaha, est décédé à 96 ans. Son héritage financier et philanthropique marque l'histoire économique mondiale.",
    "mots_cles": [
     "Warren Buffett",
-    "mort milliardaire",
-    "finance mondiale",
+    "mort",
+    "finance",
     "philanthropie",
-    "Oracle d’Omaha"
+    "investisseur"
    ],
    "mots_cles_en": [
-    "Warren_Buffett_death",
-    "billionaire_legacy",
-    "financial_market",
+    "Warren Buffett",
+    "death",
+    "finance",
     "philanthropy",
-    "Oracle_of_Omaha"
+    "investor"
    ],
    "hashtags": [
     "warrenbuffett",
     "finance",
-    "billionaire",
     "philanthropie",
-    "marchésfinanciers"
+    "mort",
+    "économie"
    ],
    "insolite": 2,
    "categorie": "economie",
@@ -1067,10 +995,10 @@
      "id": "7714484861205073182",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
-     "vues": 2300000,
-     "jaime": 209800,
-     "commentaires": 5191,
-     "partages": 31700,
+     "vues": 2500000,
+     "jaime": 232700,
+     "commentaires": 5772,
+     "partages": 33800,
      "date": 1796168486,
      "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
      "indisponible": false,
@@ -1079,13 +1007,13 @@
    ],
    "sous_seuils": false,
    "id": "7776e2c89b",
-   "score": 836,
-   "derniere_vue": 1796198977.9453597,
-   "vues": 2300000,
-   "jaime": 209800,
-   "commentaires": 5191,
+   "score": 787,
+   "derniere_vue": 1796206279.813552,
+   "vues": 2500000,
+   "jaime": 232700,
+   "commentaires": 5772,
    "hashtags_viraux": [],
-   "medias": 21,
+   "medias": 17,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T09:09:50+01:00"
@@ -1525,6 +1453,63 @@
    "vu_le": "2026-12-01T12:19:08+01:00"
   },
   {
+   "titre": "Arrestation violente d'une mère devant son enfant",
+   "resume": "Un policier arrête violemment une mère en présence de son enfant, pour un stationnement incorrect. La vidéo choque et relance le débat sur les méthodes policières.",
+   "mots_cles": [
+    "arrestation violente",
+    "police",
+    "mère",
+    "enfant",
+    "stationnement"
+   ],
+   "mots_cles_en": [
+    "violent arrest",
+    "police",
+    "mother",
+    "child",
+    "parking"
+   ],
+   "hashtags": [
+    "violencepolice",
+    "arrestation",
+    "mèreenfant",
+    "justice",
+    "colorado"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 1200000,
+     "jaime": 61000,
+     "commentaires": 7579,
+     "partages": 4881,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "97de2c33ac",
+   "score": 505,
+   "derniere_vue": 1796206279.813552,
+   "vues": 1200000,
+   "jaime": 61000,
+   "commentaires": 7579,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
    "titre": "Agression canine : un enfant de 12 ans hospitalisé",
    "resume": "Un garçon de 12 ans a été violemment attaqué par deux chiens non tenus en laisse, nécessitant une hospitalisation prolongée. Son père alerte sur la nécessité de responsabiliser les propriétaires d’animaux.",
    "mots_cles": [
@@ -1629,90 +1614,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T02:26:52+01:00"
-  },
-  {
-   "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
-   "resume": "Les forces de l'ordre espagnoles ont confisqué près de deux mille plants de cannabis dans une plantation de 180 m² à Grenade, découverte sous une aire de jeux. L'opération a conduit à plusieurs arrestations.",
-   "mots_cles": [
-    "cannabis",
-    "Grenade",
-    "drogue"
-   ],
-   "mots_cles_en": [
-    "cannabis",
-    "Granada",
-    "seizure"
-   ],
-   "hashtags": [
-    "cannabis",
-    "granada",
-    "drogue"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712844214328970518",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712844214328970518",
-     "vues": 1600000,
-     "jaime": 145300,
-     "commentaires": 1673,
-     "partages": 32700,
-     "date": 1795786469,
-     "texte": "The plantation stretched to approximately 180 square metres, with two rooms equipped with lighting, ventilation, and climate-control systems. A total of 1,954 plants were seized at the site. #Granada #Spain #Police #LawEnforcement #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712844214328970518?description=1&music_info=1"
-    },
-    {
-     "id": "7712753246883925287",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712753246883925287",
-     "vues": 1200000,
-     "jaime": 131800,
-     "commentaires": 617,
-     "partages": 20200,
-     "date": 1795765315,
-     "texte": "😮 Un bunker géant de culture de c*nn*bis a été découvert près de de Grenade en Espagne sous... une aire de jeux pour enfants ! ⤴️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712753246883925287?description=1&music_info=1"
-    },
-    {
-     "id": "7712124144191540502",
-     "compte": "ouestfrance",
-     "url": "https://www.tiktok.com/@ouestfrance/video/7712124144191540502",
-     "vues": 1100000,
-     "jaime": 30900,
-     "commentaires": 177,
-     "partages": 8466,
-     "date": 1795618813,
-     "texte": "😱 La balançoire et la cabane cachaient une trappe. Près de Grenade, en Andalousie, la Garde civile espagnole a découvert mardi 17 novembre 2026 un bunker de 180 m² rempli de plants de cannabis, caché sous une balançoire et une cabane d'enfants. Cinq personnes ont été arrêtées.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712124144191540502?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f1e36ff816",
-   "score": 408,
-   "derniere_vue": 1795856538.2157276,
-   "vues": 3900000,
-   "jaime": 308000,
-   "commentaires": 2467,
-   "hashtags_viraux": [
-    "granada",
-    "spain",
-    "police",
-    "lawenforcement",
-    "bbcnews"
-   ],
-   "medias": 6,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T10:02:28+01:00"
   },
   {
    "titre": "Espagne : droite et extrême droite dominent",
@@ -2357,61 +2258,6 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox progresse, compliquant la formation d’une majorité claire.",
-   "mots_cles": [
-    "législatives espagnoles",
-    "Parti populaire",
-    "Vox",
-    "Alberto Núñez Feijóo",
-    "Pedro Sánchez"
-   ],
-   "mots_cles_en": [
-    "Spanish_elections",
-    "People's_Party",
-    "Vox_party",
-    "Alberto_Núñez_Feijóo",
-    "Pedro_Sánchez"
-   ],
-   "hashtags": [
-    "espagnepolitique",
-    "élections2026",
-    "partipopulaire",
-    "voxmontée",
-    "sanchézrecule"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2300000,
-     "jaime": 307500,
-     "commentaires": 7824,
-     "partages": 21900,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 304,
-   "derniere_vue": 1796198977.9453597,
-   "vues": 2300000,
-   "jaime": 307500,
-   "commentaires": 7824,
-   "hashtags_viraux": [],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "Robot chien déployé par le Salvador à Haïti",
    "resume": "Le président Nayib Bukele a publié une vidéo montrant un robot chien utilisé lors d'un raid au Haïti, après l'enlèvement présumé de techniciens salvadoriens. Le dispositif suscite des débats sur l'usage militaire de la robotique.",
    "mots_cles": [
@@ -2468,30 +2314,85 @@
    "vu_le": "2026-11-30T19:09:55+01:00"
   },
   {
-   "titre": "Âge idéal pour éviter le divorce selon étude",
-   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans divorcent moins. Le timing influencerait la stabilité des unions.",
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent influents malgré leur recul.",
    "mots_cles": [
-    "âge mariage",
-    "divorce prévention",
-    "stabilité couple",
-    "étude sociologique",
-    "risque divorce"
+    "élections espagnoles",
+    "Parti populaire",
+    "Alberto Núñez Feijóo",
+    "socialistes",
+    "législatives"
    ],
    "mots_cles_en": [
-    "marriage_age",
-    "divorce_prevention",
-    "couple_stability",
-    "sociological_study",
-    "divorce_risk"
+    "spanish elections",
+    "People's Party",
+    "Alberto Núñez Feijóo",
+    "socialists",
+    "legislative"
    ],
    "hashtags": [
-    "agemariage",
-    "divorceévité",
-    "couplestables",
-    "étudesociologique",
-    "amourdurable"
+    "électionsespagne",
+    "politique",
+    "feijóo",
+    "sánchez",
+    "démocratie"
    ],
    "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2300000,
+     "jaime": 309100,
+     "commentaires": 7878,
+     "partages": 22000,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 296,
+   "derniere_vue": 1796206279.813552,
+   "vues": 2300000,
+   "jaime": 309100,
+   "commentaires": 7878,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
+   "titre": "Âge idéal pour éviter le divorce selon étude",
+   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans divorcent moins. Le timing marital influencerait la stabilité du mariage.",
+   "mots_cles": [
+    "âge mariage",
+    "divorce",
+    "étude sociologique",
+    "couple",
+    "stabilité"
+   ],
+   "mots_cles_en": [
+    "marriage age",
+    "divorce",
+    "sociological study",
+    "couple",
+    "stability"
+   ],
+   "hashtags": [
+    "mariage",
+    "divorce",
+    "étude",
+    "amour",
+    "société"
+   ],
+   "insolite": 4,
    "categorie": "societe",
    "ville_france": "",
    "videos": [
@@ -2499,10 +2400,10 @@
      "id": "7714282415723711758",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
-     "vues": 2900000,
-     "jaime": 291200,
-     "commentaires": 4404,
-     "partages": 79400,
+     "vues": 3000000,
+     "jaime": 299600,
+     "commentaires": 4539,
+     "partages": 82000,
      "date": 1796121420,
      "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
      "sous_seuils": true,
@@ -2512,13 +2413,13 @@
    ],
    "sous_seuils": true,
    "id": "983b6f39a3",
-   "score": 290,
-   "derniere_vue": 1796198977.9453597,
-   "vues": 2900000,
-   "jaime": 291200,
-   "commentaires": 4404,
+   "score": 291,
+   "derniere_vue": 1796206279.813552,
+   "vues": 3000000,
+   "jaime": 299600,
+   "commentaires": 4539,
    "hashtags_viraux": [],
-   "medias": 3,
+   "medias": 4,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T07:09:49+01:00"
@@ -4528,63 +4429,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Arrestation violente d’une mère devant son enfant",
-   "resume": "Un policier arrête brutalement une mère en présence de son enfant, filmé en Colorado. L’incident, lié à un stationnement, soulève des questions sur l’usage de la force.",
-   "mots_cles": [
-    "arrestation violente",
-    "enfant témoin",
-    "usage force policière",
-    "Colorado",
-    "stationnement"
-   ],
-   "mots_cles_en": [
-    "violent_arrest",
-    "child_witness",
-    "police_force",
-    "Colorado",
-    "parking_dispute"
-   ],
-   "hashtags": [
-    "arrestationviolente",
-    "enfanttémoin",
-    "policeabus",
-    "colorado",
-    "justice"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714522639187905806",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
-     "vues": 965800,
-     "jaime": 46900,
-     "commentaires": 5950,
-     "partages": 3777,
-     "date": 1796178300,
-     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "97de2c33ac",
-   "score": 124,
-   "derniere_vue": 1796198977.9453597,
-   "vues": 965800,
-   "jaime": 46900,
-   "commentaires": 5950,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
-  },
-  {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
    "resume": "La mort subite d'un adolescent de 15 ans en 2012 a relancé la campagne pour l'installation de défibrillateurs publics. Sa famille milite désormais pour que tous les lycéens puissent être dépistés.",
    "mots_cles": [
@@ -5527,6 +5371,66 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
+  },
+  {
+   "titre": "Volpines résurrectés par génie génétique",
+   "resume": "Deux louveteaux, Baer et Ghost, sont nés grâce à la biotechnologie. Colossal Biosciences tente de ramener une espèce disparue il y a 8 000 ans.",
+   "mots_cles": [
+    "loup résurrection",
+    "génie génétique",
+    "Colossal Biosciences",
+    "espèce disparue",
+    "biotechnologie"
+   ],
+   "mots_cles_en": [
+    "dire wolf resurrection",
+    "genetic engineering",
+    "Colossal Biosciences",
+    "extinct species",
+    "biotechnology"
+   ],
+   "hashtags": [
+    "science",
+    "loup",
+    "biotechnologie",
+    "extinction",
+    "innovation"
+   ],
+   "insolite": 10,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713969149977906471",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7713969149977906471",
+     "vues": 1300000,
+     "jaime": 57000,
+     "commentaires": 220,
+     "partages": 7072,
+     "date": 1796048408,
+     "texte": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le rendre heureux 👀👀 | Curration #kardashian #saint #squishy ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713969149977906471?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d88a35d51c",
+   "score": 79,
+   "derniere_vue": 1796206279.813552,
+   "vues": 1300000,
+   "jaime": 57000,
+   "commentaires": 220,
+   "hashtags_viraux": [
+    "kardashian",
+    "saint",
+    "squishy"
+   ],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T11:11:30+01:00"
   },
   {
    "titre": "GTA 6 rend hommage aux proches décédés des développeurs",
