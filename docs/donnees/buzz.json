@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T11:11:30+01:00",
+ "maj": "2026-12-02T13:11:53+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:07:39+01:00"
+   "le": "2026-12-02T13:08:38+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:07:45+01:00"
+   "le": "2026-12-02T13:08:42+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:07:49+01:00"
+   "le": "2026-12-02T13:08:45+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:07:52+01:00"
+   "le": "2026-12-02T13:08:49+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:07:57+01:00"
+   "le": "2026-12-02T13:08:52+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T11:08:00+01:00"
+   "le": "2026-12-02T13:08:55+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:04+01:00"
+   "le": "2026-12-02T13:08:58+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:07+01:00"
+   "le": "2026-12-02T13:09:02+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:11+01:00"
+   "le": "2026-12-02T13:09:05+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:16+01:00"
+   "le": "2026-12-02T13:09:09+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:21+01:00"
+   "le": "2026-12-02T13:09:13+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:25+01:00"
+   "le": "2026-12-02T13:09:16+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:29+01:00"
+   "le": "2026-12-02T13:09:21+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T11:08:32+01:00"
+   "le": "2026-12-02T13:09:24+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:37+01:00"
+   "le": "2026-12-02T13:09:27+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:46+01:00"
+   "le": "2026-12-02T13:09:30+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:52+01:00"
+   "le": "2026-12-02T13:09:34+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:08:58+01:00"
+   "le": "2026-12-02T13:09:37+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:04+01:00"
+   "le": "2026-12-02T13:09:41+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:07+01:00"
+   "le": "2026-12-02T13:09:44+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:12+01:00"
+   "le": "2026-12-02T13:09:47+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:16+01:00"
+   "le": "2026-12-02T13:09:51+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:20+01:00"
+   "le": "2026-12-02T13:09:55+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:24+01:00"
+   "le": "2026-12-02T13:09:58+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:28+01:00"
+   "le": "2026-12-02T13:10:01+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:32+01:00"
+   "le": "2026-12-02T13:10:04+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:36+01:00"
+   "le": "2026-12-02T13:10:08+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T11:09:40+01:00"
+   "le": "2026-12-02T13:10:11+01:00"
   }
  },
  "lues": 809,
@@ -482,66 +482,6 @@
    "tendance": null,
    "statut": "sans_source",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Semi-truck loses control in Ohio",
-   "resume": "A semi-truck skidded across a gap between off-ramps in Ohio, but was recovered without injuries. The incident was captured by the Ohio Department of Transportation.",
-   "mots_cles": [
-    "truck accident",
-    "Ohio",
-    "semi-truck",
-    "off-ramps",
-    "no injuries"
-   ],
-   "mots_cles_en": [
-    "truck accident",
-    "Ohio",
-    "semi-truck",
-    "off-ramps",
-    "no injuries"
-   ],
-   "hashtags": [
-    "truck",
-    "ohio",
-    "accident",
-    "transportation",
-    "safety"
-   ],
-   "insolite": 4,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712677404224834829",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712677404224834829",
-     "vues": 24700000,
-     "jaime": 1500000,
-     "commentaires": 16600,
-     "partages": 166100,
-     "date": 1795747666,
-     "texte": "Video from the Ohio Department of Transportation shows the moment a semi-truck lost control while attempting to turn, skidding across the gap between two off-ramps. Authorities were able to pull the truck back onto the road and tow it away. No injuries were reported. #truck #ohio #accident #drive ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712677404224834829?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "55e0e56310",
-   "score": 3317,
-   "derniere_vue": 1795863790.8728197,
-   "vues": 24700000,
-   "jaime": 1500000,
-   "commentaires": 16600,
-   "hashtags_viraux": [
-    "truck",
-    "ohio",
-    "accident",
-    "drive"
-   ],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
    "titre": "Séisme magnitude 5,0 secoue l'aéroport LAX",
@@ -964,28 +904,28 @@
    "vu_le": "2026-11-30T21:10:47+01:00"
   },
   {
-   "titre": "Mort de Warren Buffett, légende de la finance",
-   "resume": "Warren Buffett, surnommé l'Oracle d'Omaha, est décédé à 96 ans. Son héritage financier et philanthropique marque l'histoire économique mondiale.",
+   "titre": "Mort de Warren Buffett, légende finance",
+   "resume": "Warren Buffett, surnommé l’Oracle d’Omaha, est décédé à 96 ans après une carrière marquante en finance. Son héritage philanthropique et ses conseils en investissement restent influents.",
    "mots_cles": [
-    "Warren Buffett",
+    "Buffett",
     "mort",
     "finance",
     "philanthropie",
-    "investisseur"
+    "investissement"
    ],
    "mots_cles_en": [
-    "Warren Buffett",
+    "Buffett",
     "death",
     "finance",
     "philanthropy",
-    "investor"
+    "investment"
    ],
    "hashtags": [
-    "warrenbuffett",
+    "buffett",
     "finance",
-    "philanthropie",
     "mort",
-    "économie"
+    "philanthropie",
+    "oracle"
    ],
    "insolite": 2,
    "categorie": "economie",
@@ -995,10 +935,10 @@
      "id": "7714484861205073182",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
-     "vues": 2500000,
-     "jaime": 232700,
-     "commentaires": 5772,
-     "partages": 33800,
+     "vues": 2700000,
+     "jaime": 249200,
+     "commentaires": 6143,
+     "partages": 35300,
      "date": 1796168486,
      "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
      "indisponible": false,
@@ -1007,71 +947,16 @@
    ],
    "sous_seuils": false,
    "id": "7776e2c89b",
-   "score": 787,
-   "derniere_vue": 1796206279.813552,
-   "vues": 2500000,
-   "jaime": 232700,
-   "commentaires": 5772,
+   "score": 750,
+   "derniere_vue": 1796213501.775147,
+   "vues": 2700000,
+   "jaime": 249200,
+   "commentaires": 6143,
    "hashtags_viraux": [],
-   "medias": 17,
+   "medias": 14,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T09:09:50+01:00"
-  },
-  {
-   "titre": "Christ the Redeemer: aerial view above clouds",
-   "resume": "A helicopter filmed Christ the Redeemer floating above a sea of clouds in Rio de Janeiro. The iconic statue remains a symbol of Christianity.",
-   "mots_cles": [
-    "Christ the Redeemer",
-    "Rio de Janeiro",
-    "aerial footage",
-    "statue",
-    "clouds"
-   ],
-   "mots_cles_en": [
-    "Christ the Redeemer",
-    "Rio de Janeiro",
-    "aerial footage",
-    "statue",
-    "clouds"
-   ],
-   "hashtags": [
-    "christtheredeemer",
-    "rio",
-    "aerial",
-    "clouds",
-    "landmark"
-   ],
-   "insolite": 3,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 11400000,
-     "jaime": 2700000,
-     "commentaires": 14600,
-     "partages": 158000,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "90a68b5b09",
-   "score": 723,
-   "derniere_vue": 1795863790.8728197,
-   "vues": 11400000,
-   "jaime": 2700000,
-   "commentaires": 14600,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -1133,76 +1018,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
-  },
-  {
-   "titre": "Mirage makes cargo vessel appear floating",
-   "resume": "A cargo vessel off Ajman UAE seemed to float above water due to a superior mirage. The phenomenon was captured on video by a filmmaker.",
-   "mots_cles": [
-    "mirage",
-    "cargo vessel",
-    "Ajman",
-    "UAE",
-    "superior mirage"
-   ],
-   "mots_cles_en": [
-    "mirage",
-    "cargo vessel",
-    "Ajman",
-    "UAE",
-    "superior mirage"
-   ],
-   "hashtags": [
-    "mirage",
-    "cargo",
-    "ajman",
-    "uae",
-    "phenomenon"
-   ],
-   "insolite": 6,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712893684391480607",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
-     "vues": 3100000,
-     "jaime": 151100,
-     "commentaires": 2155,
-     "partages": 20100,
-     "date": 1795798021,
-     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
-    },
-    {
-     "id": "7712817096714997025",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7712817096714997025",
-     "vues": 1100000,
-     "jaime": 244200,
-     "commentaires": 1525,
-     "partages": 13600,
-     "date": 1795780177,
-     "texte": "Ce phénomène météorologique a été capturé en vidéo par le réalisateur brésilien Marcio Amaro.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712817096714997025?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "b9ac2aa33e",
-   "score": 621,
-   "derniere_vue": 1795863790.8728197,
-   "vues": 4200000,
-   "jaime": 395300,
-   "commentaires": 3680,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
    "titre": "Enfant agressé par chiens non tenus en laisse",
@@ -1451,63 +1266,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T12:19:08+01:00"
-  },
-  {
-   "titre": "Arrestation violente d'une mère devant son enfant",
-   "resume": "Un policier arrête violemment une mère en présence de son enfant, pour un stationnement incorrect. La vidéo choque et relance le débat sur les méthodes policières.",
-   "mots_cles": [
-    "arrestation violente",
-    "police",
-    "mère",
-    "enfant",
-    "stationnement"
-   ],
-   "mots_cles_en": [
-    "violent arrest",
-    "police",
-    "mother",
-    "child",
-    "parking"
-   ],
-   "hashtags": [
-    "violencepolice",
-    "arrestation",
-    "mèreenfant",
-    "justice",
-    "colorado"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714522639187905806",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
-     "vues": 1200000,
-     "jaime": 61000,
-     "commentaires": 7579,
-     "partages": 4881,
-     "date": 1796178300,
-     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "97de2c33ac",
-   "score": 505,
-   "derniere_vue": 1796206279.813552,
-   "vues": 1200000,
-   "jaime": 61000,
-   "commentaires": 7579,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Agression canine : un enfant de 12 ans hospitalisé",
@@ -2889,67 +2647,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Escalator accident forces students to jump",
-   "resume": "At BRAC University in Bangladesh, an escalator accelerated unexpectedly, causing students to leap to safety. The incident was captured on video and raised safety concerns.",
-   "mots_cles": [
-    "escalator accident",
-    "BRAC University",
-    "Bangladesh",
-    "students",
-    "safety"
-   ],
-   "mots_cles_en": [
-    "escalator accident",
-    "BRAC University",
-    "Bangladesh",
-    "students",
-    "safety"
-   ],
-   "hashtags": [
-    "escalator",
-    "accident",
-    "bangladesh",
-    "safety",
-    "university"
-   ],
-   "insolite": 4,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712510013171911949",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712510013171911949",
-     "vues": 8300000,
-     "jaime": 534100,
-     "commentaires": 5475,
-     "partages": 39600,
-     "date": 1795708700,
-     "texte": "Students at BRAC University in Bangladesh were forced to jump clear after an escalator suddenly began moving at an alarming speed. Footage from December 2025 shows passengers leaping off at the bottom before rushing out of the way as others came hurtling down behind them. One viewer joked: ‘Stairway to heaven for a reason.’ #bangladesh #viral #escalator #hardnews #news ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712510013171911949?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "5b0c560d2b",
-   "score": 230,
-   "derniere_vue": 1795863790.8728197,
-   "vues": 8300000,
-   "jaime": 534100,
-   "commentaires": 5475,
-   "hashtags_viraux": [
-    "bangladesh",
-    "viral",
-    "escalator",
-    "hardnews",
-    "news"
-   ],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T12:03:17+01:00"
-  },
-  {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
    "resume": "L'animatrice Ms. Rachel, connue pour son contenu enfantin, utilise des propos vulgaires pour critiquer les célébrités silencieuses sur la guerre Israël-Hamas. Son million de dollars de dons est aussi questionné.",
    "mots_cles": [
@@ -3003,86 +2700,60 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Championnats du monde d’Excel ouverts",
-   "resume": "Les premiers championnats mondiaux dédiés à Excel s’ouvrent, mettant en lumière une compétition insolite autour des compétences bureautiques. Un phénomène en croissance.",
+   "titre": "Retour des loups directs en laboratoire",
+   "resume": "Des scientifiques ont recréé deux loups directs, Baer et Ghost, grâce à l’ingénierie génétique. Une avancée majeure pour la biodiversité et la dé-extinction.",
    "mots_cles": [
-    "championnats Excel",
-    "compétition bureautique",
-    "insolite sportif",
-    "Microsoft"
+    "loups",
+    "dé-extinction",
+    "génétique",
+    "Colossal Biosciences",
+    "biodiversité"
    ],
    "mots_cles_en": [
-    "Excel_world_championship",
-    "office_competition",
-    "insolite_sport",
-    "Microsoft"
+    "wolves",
+    "de-extinction",
+    "genetics",
+    "Colossal Biosciences",
+    "biodiversity"
    ],
    "hashtags": [
-    "excel",
-    "championnat",
-    "insolite",
-    "bureautique",
-    "tech"
+    "loups",
+    "déextinction",
+    "génétique",
+    "science",
+    "biodiversité"
    ],
    "insolite": 10,
-   "categorie": "insolite",
+   "categorie": "science",
    "ville_france": "",
    "videos": [
     {
-     "id": "7714195910363745558",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7714195910363745558",
-     "vues": 1700000,
-     "jaime": 165500,
-     "commentaires": 430,
-     "partages": 37400,
-     "date": 1796101203,
-     "texte": "Les championnats du monde d'Excel sont ouverts.",
+     "id": "7714458882457881869",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
+     "vues": 1200000,
+     "jaime": 153600,
+     "commentaires": 1818,
+     "partages": 13100,
+     "date": 1796162439,
+     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714195910363745558?description=1&music_info=1"
-    },
-    {
-     "id": "7713881171284856077",
-     "compte": "reuters",
-     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
-     "vues": 1500000,
-     "jaime": 99800,
-     "commentaires": 1839,
-     "partages": 4338,
-     "date": 1796027935,
-     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
-    },
-    {
-     "id": "7714080040186694934",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7714080040186694934",
-     "vues": 1100000,
-     "jaime": 36700,
-     "commentaires": 304,
-     "partages": 5335,
-     "date": 1796074210,
-     "texte": "A young girl was rushing to catch a train when she fell, according to Latvian railway company Latvijas dzelzceļš. She walked away safely after the incident. #Latvia #Train #Railway #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714080040186694934?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "90c02262ef",
-   "score": 214,
-   "derniere_vue": 1796174799.1171877,
-   "vues": 4300000,
-   "jaime": 302000,
-   "commentaires": 2573,
+   "id": "6ff9843ce8",
+   "score": 219,
+   "derniere_vue": 1796213501.775147,
+   "vues": 1200000,
+   "jaime": 153600,
+   "commentaires": 1818,
    "hashtags_viraux": [],
-   "medias": 4,
+   "medias": 15,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T02:26:52+01:00"
+   "vu_le": "2026-12-02T13:11:53+01:00"
   },
   {
    "titre": "Escalateur de l'Université BRAC s'emballe",
@@ -3643,6 +3314,63 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "USA : arrestation violente d’une mère devant son enfant",
+   "resume": "Un policier a été filmé en train d’arrêter violemment une mère devant son enfant, pour un stationnement incorrect. L’incident suscite une vive polémique sur les méthodes policières.",
+   "mots_cles": [
+    "arrestation",
+    "violence",
+    "policier",
+    "enfant",
+    "Colorado"
+   ],
+   "mots_cles_en": [
+    "arrest",
+    "police violence",
+    "mother",
+    "child",
+    "Colorado"
+   ],
+   "hashtags": [
+    "violencepolice",
+    "arrestation",
+    "enfant",
+    "usa",
+    "colorado"
+   ],
+   "insolite": 8,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 1800000,
+     "jaime": 83700,
+     "commentaires": 9731,
+     "partages": 6548,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "97de2c33ac",
+   "score": 161,
+   "derniere_vue": 1796213501.775147,
+   "vues": 1800000,
+   "jaime": 83700,
+   "commentaires": 9731,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
    "titre": "Danemark : polémique après émission sur le harcèlement",
    "resume": "Une émission de télé-réalité danoise, inspirée du *Truman Show*, est critiquée pour avoir manipulé un participant. Le programme est retiré après une vague de protestations internationales.",
    "mots_cles": [
@@ -3725,6 +3453,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "Championnats du monde d’Excel ouverts",
+   "resume": "Les championnats du monde d’Excel, compétence technique en hausse, sont officiellement lancés. Une compétition pour les experts en tableurs et outils bureautiques.",
+   "mots_cles": [
+    "Excel",
+    "championnats",
+    "compétition",
+    "bureautique",
+    "tech"
+   ],
+   "mots_cles_en": [
+    "Excel",
+    "world championships",
+    "competition",
+    "spreadsheet"
+   ],
+   "hashtags": [
+    "excel",
+    "championnats",
+    "tech",
+    "bureautique",
+    "compétition"
+   ],
+   "insolite": 2,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714195910363745558",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714195910363745558",
+     "vues": 2000000,
+     "jaime": 186300,
+     "commentaires": 474,
+     "partages": 41300,
+     "date": 1796101203,
+     "texte": "Les championnats du monde d'Excel sont ouverts.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714195910363745558?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "90c02262ef",
+   "score": 143,
+   "derniere_vue": 1796213501.775147,
+   "vues": 2000000,
+   "jaime": 186300,
+   "commentaires": 474,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
    "titre": "Astronaute pakistanais rentre de mission spatiale",
@@ -4264,62 +4047,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
-   "titre": "Gold price falls sharply",
-   "resume": "Analysts discuss the recent decline in gold prices. Factors include market volatility and economic indicators.",
-   "mots_cles": [
-    "gold price",
-    "decline",
-    "market volatility",
-    "economic indicators",
-    "analysts"
-   ],
-   "mots_cles_en": [
-    "gold price",
-    "decline",
-    "market volatility",
-    "economic indicators",
-    "analysts"
-   ],
-   "hashtags": [
-    "gold",
-    "price",
-    "decline",
-    "economy",
-    "market"
-   ],
-   "insolite": 3,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712432953673927969",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7712432953673927969",
-     "vues": 2300000,
-     "jaime": 218900,
-     "commentaires": 862,
-     "partages": 25100,
-     "date": 1795690736,
-     "texte": "(25/11) 🚨Comment expliquer la chute du cours de l’or ? ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712432953673927969?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "70ba2719c5",
-   "score": 127,
-   "derniere_vue": 1795863790.8728197,
-   "vues": 2300000,
-   "jaime": 218900,
-   "commentaires": 862,
-   "hashtags_viraux": [],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
    "titre": "Violences policières : coup de matraque filmé",
@@ -5545,64 +5272,6 @@
    "vu_le": "2026-12-01T18:22:40+01:00"
   },
   {
-   "titre": "GTA VI relance des tubes des années 80-90",
-   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des tubes des années 80-90, comme *Danse ta vie* de Sylvie Vartan. Les réseaux sociaux amplifient ce phénomène rétro.",
-   "mots_cles": [
-    "GTA VI",
-    "tubes rétro",
-    "Sylvie Vartan",
-    "résurgence musicale",
-    "jeu vidéo"
-   ],
-   "mots_cles_en": [
-    "GTA VI",
-    "retro hits",
-    "Sylvie Vartan",
-    "music revival",
-    "video game"
-   ],
-   "hashtags": [
-    "gta",
-    "musique",
-    "retro",
-    "viral",
-    "jeuxvideo"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714044564188777750",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
-     "vues": 1100000,
-     "jaime": 67700,
-     "commentaires": 417,
-     "partages": 1912,
-     "date": 1796065966,
-     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "641550c3b8",
-   "score": 72,
-   "derniere_vue": 1796191775.7413604,
-   "vues": 1100000,
-   "jaime": 67700,
-   "commentaires": 417,
-   "hashtags_viraux": [
-    "gtavi"
-   ],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T20:23:28+01:00"
-  },
-  {
    "titre": "Danseur mystère éblouit Jason Derulo sur scène",
    "resume": "Un spectateur en costume élégant rejoint Jason Derulo sur scène à Doha pour un duel de danse improvisé, surprenant le chanteur. La vidéo virale montre ses mouvements impressionnants et son audace.",
    "mots_cles": [
@@ -5770,62 +5439,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T03:00:53+01:00"
-  },
-  {
-   "titre": "Three-year-old boy sneaks to grandma",
-   "resume": "A three-year-old boy in Idaho ran half a mile to visit his grandmother after being told he couldn't. The journey was recorded by security cameras.",
-   "mots_cles": [
-    "child",
-    "Idaho",
-    "grandmother",
-    "security cameras",
-    "sneak"
-   ],
-   "mots_cles_en": [
-    "child",
-    "Idaho",
-    "grandmother",
-    "security cameras",
-    "sneak"
-   ],
-   "hashtags": [
-    "child",
-    "idaho",
-    "grandma",
-    "security",
-    "sneak"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712881549607226638",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712881549607226638",
-     "vues": 2100000,
-     "jaime": 242300,
-     "commentaires": 1969,
-     "partages": 8351,
-     "date": 1795795213,
-     "texte": "This is the moment a three-year-old boy in Idaho set off on his own after being told he couldn’t visit his grandma, sneaking out of his home and running half a mile to her house. The little boy’s journey was captured on security cameras at both homes, with his grandmother alerting his mother once he arrived safely. She hopes the incident serves as a reminder of how quickly young children can wande",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712881549607226638?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3c30c383c9",
-   "score": 63,
-   "derniere_vue": 1795863790.8728197,
-   "vues": 2100000,
-   "jaime": 242300,
-   "commentaires": 1969,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T12:03:17+01:00"
   },
   {
    "titre": "Danois 112 ans rattrapé par passé nazi",
@@ -7005,6 +6618,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T12:13:49+01:00"
+  },
+  {
+   "titre": "GTA VI relance tubes des années 80",
+   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des tubes des années 80, comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral inattendu.",
+   "mots_cles": [
+    "GTA VI",
+    "musique",
+    "années 80",
+    "résurgence",
+    "Sylvie Vartan"
+   ],
+   "mots_cles_en": [
+    "GTA VI",
+    "music",
+    "80s",
+    "revival",
+    "Sylvie Vartan"
+   ],
+   "hashtags": [
+    "gta",
+    "musique",
+    "années80",
+    "résurgence",
+    "sylvievartan"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 1200000,
+     "jaime": 71700,
+     "commentaires": 435,
+     "partages": 2025,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "641550c3b8",
+   "score": 18,
+   "derniere_vue": 1796213501.775147,
+   "vues": 1200000,
+   "jaime": 71700,
+   "commentaires": 435,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Tubes vintage relancés par GTA VI",
