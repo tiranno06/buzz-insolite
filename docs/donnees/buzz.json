@@ -1,148 +1,148 @@
 {
- "maj": "2026-12-02T00:25:40+01:00",
+ "maj": "2026-12-02T02:26:52+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:14+01:00"
+   "le": "2026-12-02T02:23:28+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:18+01:00"
+   "le": "2026-12-02T02:23:31+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:21+01:00"
+   "le": "2026-12-02T02:23:35+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:25+01:00"
+   "le": "2026-12-02T02:23:39+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:28+01:00"
+   "le": "2026-12-02T02:23:43+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T00:22:31+01:00"
+   "le": "2026-12-02T02:23:46+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:34+01:00"
+   "le": "2026-12-02T02:23:49+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:38+01:00"
+   "le": "2026-12-02T02:23:52+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:41+01:00"
+   "le": "2026-12-02T02:23:56+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:45+01:00"
+   "le": "2026-12-02T02:23:59+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:48+01:00"
+   "le": "2026-12-02T02:24:03+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:52+01:00"
+   "le": "2026-12-02T02:24:07+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:22:55+01:00"
+   "le": "2026-12-02T02:24:10+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T00:22:58+01:00"
+   "le": "2026-12-02T02:24:14+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:02+01:00"
+   "le": "2026-12-02T02:24:18+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:05+01:00"
+   "le": "2026-12-02T02:24:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:09+01:00"
+   "le": "2026-12-02T02:24:25+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:13+01:00"
+   "le": "2026-12-02T02:24:30+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:17+01:00"
+   "le": "2026-12-02T02:24:34+01:00"
   },
   "washingtonpost": {
    "ok": true,
-   "videos": 15,
-   "le": "2026-12-02T00:23:20+01:00"
+   "videos": 30,
+   "le": "2026-12-02T02:24:37+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:23+01:00"
+   "le": "2026-12-02T02:24:41+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:27+01:00"
+   "le": "2026-12-02T02:24:45+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:30+01:00"
+   "le": "2026-12-02T02:24:48+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:34+01:00"
+   "le": "2026-12-02T02:24:52+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:37+01:00"
+   "le": "2026-12-02T02:24:55+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:41+01:00"
+   "le": "2026-12-02T02:24:59+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:44+01:00"
+   "le": "2026-12-02T02:25:03+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T00:23:48+01:00"
+   "le": "2026-12-02T02:25:06+01:00"
   }
  },
- "lues": 794,
+ "lues": 809,
  "retenues": 3,
  "sujets": [
   {
@@ -430,80 +430,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T14:34:34+01:00"
-  },
-  {
-   "titre": "Camion perd le contrôle en Ohio",
-   "resume": "Un semi-truck a perdu le contrôle en essayant de tourner sur un échangeur en Ohio, dérapant entre deux sorties. Aucun blessé, le véhicule a été remorqué.",
-   "mots_cles": [
-    "camion",
-    "Ohio",
-    "accident",
-    "dérapage"
-   ],
-   "mots_cles_en": [
-    "truck",
-    "Ohio",
-    "accident",
-    "skid"
-   ],
-   "hashtags": [
-    "truck",
-    "ohio",
-    "accident"
-   ],
-   "insolite": 3,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712677404224834829",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712677404224834829",
-     "vues": 21400000,
-     "jaime": 1300000,
-     "commentaires": 14800,
-     "partages": 148000,
-     "date": 1795747666,
-     "texte": "Video from the Ohio Department of Transportation shows the moment a semi-truck lost control while attempting to turn, skidding across the gap between two off-ramps. Authorities were able to pull the truck back onto the road and tow it away. No injuries were reported. #truck #ohio #accident #drive ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712677404224834829?description=1&music_info=1"
-    },
-    {
-     "id": "7712718110955932950",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7712718110955932950",
-     "vues": 1100000,
-     "jaime": 14600,
-     "commentaires": 256,
-     "partages": 1579,
-     "date": 1795757121,
-     "texte": "No injuries were reported during the incident in Ohio on Thanksgiving, and authorities were able to pull the truck back onto the road, according to the BBC's US partner, CBS News. #Thanksgiving #USNews #WeatherWarning #Ohio #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712718110955932950?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "5da35ddb0b",
-   "score": 5109,
-   "derniere_vue": 1795823010.0572684,
-   "vues": 22500000,
-   "jaime": 1314600,
-   "commentaires": 15056,
-   "hashtags_viraux": [
-    "ohio",
-    "truck",
-    "accident",
-    "drive",
-    "thanksgiving",
-    "usnews",
-    "weatherwarning",
-    "bbcnews"
-   ],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T00:43:42+01:00"
   },
   {
    "titre": "Semi-remorque dérape sur rampes à Ohio",
@@ -913,6 +839,59 @@
    "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
+   "titre": "Enfant retrouve ses cheveux après leucémie",
+   "resume": "Lewie, 4 ans, retrouve ses cheveux après un traitement contre une leucémie aiguë lymphoblastique. Sa mère partage une vidéo émouvante de son bonheur face au vent.",
+   "mots_cles": [
+    "leucémie pédiatrique",
+    "reprise cheveux",
+    "traitement cancer",
+    "espoir médical"
+   ],
+   "mots_cles_en": [
+    "child_leukemia",
+    "hair_regrowth",
+    "cancer_treatment",
+    "medical_hope"
+   ],
+   "hashtags": [
+    "espoir",
+    "cancer",
+    "reprise",
+    "leucémie",
+    "maman"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 2400000,
+     "jaime": 665900,
+     "commentaires": 8940,
+     "partages": 32400,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "4c659f9d00",
+   "score": 1539,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 2400000,
+   "jaime": 665900,
+   "commentaires": 8940,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
    "titre": "Mort de l'acteur Michael Caine à 93 ans",
    "resume": "L'acteur britannique Michael Caine, double lauréat des Oscars, est décédé à 93 ans après une carrière de huit décennies. Il a marqué le cinéma avec plus de 130 films.",
    "mots_cles": [
@@ -1306,67 +1285,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, soit 5 de moins qu’en 2023. Les socialistes de Pedro Sánchez, au pouvoir depuis 2018, arrivent en deuxième position.",
-   "mots_cles": [
-    "législatives",
-    "Espagne",
-    "Parti populaire",
-    "Feijóo",
-    "Sánchez",
-    "Vox"
-   ],
-   "mots_cles_en": [
-    "Spanish",
-    "elections",
-    "People's Party",
-    "Feijóo",
-    "Sánchez",
-    "Vox"
-   ],
-   "hashtags": [
-    "espagne",
-    "politique",
-    "legislatives2026",
-    "feijoo",
-    "sanchez"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2200000,
-     "jaime": 299300,
-     "commentaires": 7565,
-     "partages": 21500,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 528,
-   "derniere_vue": 1796160271.0521874,
-   "vues": 2200000,
-   "jaime": 299300,
-   "commentaires": 7565,
-   "hashtags_viraux": [],
-   "medias": 15,
-   "tendance": {
-    "recherche": "ester exposito",
-    "pays": "FR",
-    "trafic": "2000+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "France : attaque de chiens sur enfant hospitalisé",
    "resume": "Un garçon de 12 ans a été gravement blessé par deux chiens non tenus en laisse et hospitalisé pendant plus d’un mois. Son père appelle à plus de responsabilité des propriétaires d’animaux.",
    "mots_cles": [
@@ -1542,6 +1460,58 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "Agression mortelle par chiens non tenus",
+   "resume": "Un enfant de 12 ans a été gravement blessé par deux chiens en liberté, nécessitant une hospitalisation prolongée. Son père alerte sur la nécessité de responsabiliser les propriétaires.",
+   "mots_cles": [
+    "agression chien",
+    "enfant blessé",
+    "loi chiens dangereux",
+    "responsabilité propriétaires"
+   ],
+   "mots_cles_en": [
+    "dog_attack",
+    "child_injured",
+    "dangerous_dogs_law",
+    "owner_liability"
+   ],
+   "hashtags": [
+    "agressionanimale",
+    "chiensdangereux",
+    "responsabilité",
+    "enfant"
+   ],
+   "insolite": 5,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714079720601619751",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714079720601619751",
+     "vues": 2800000,
+     "jaime": 238000,
+     "commentaires": 6328,
+     "partages": 38800,
+     "date": 1796074136,
+     "texte": "Un véritable traumatisme. Un garçon de 12 ans a été violemment attaqué par deux chiens qui n'étaient pas tenus en laisse. Il a été hospitalisé dans un état grave pendant plus d'un mois, son père témoigne. Comment éviter ces agressions ? Comment responsabiliser au mieux les propriétaires de chiens ?",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714079720601619751?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "e5c5b967c2",
+   "score": 480,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 2800000,
+   "jaime": 238000,
+   "commentaires": 6328,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -1755,6 +1725,60 @@
    "vu_le": "2026-11-28T14:34:34+01:00"
   },
   {
+   "titre": "Police force une femme à quitter sa maison",
+   "resume": "Une vidéo montre un policier expulsant violemment Hailey Brown de chez elle après qu’elle ait clignoté ses phares pour alerter d’un contrôle routier. L’incident suscite une vive polémique.",
+   "mots_cles": [
+    "police abus",
+    "expulsion domicile",
+    "contrôle routier",
+    "violence policière"
+   ],
+   "mots_cles_en": [
+    "police_abuse",
+    "home_eviction",
+    "traffic_control",
+    "police_violence"
+   ],
+   "hashtags": [
+    "police",
+    "violence",
+    "justice",
+    "usa",
+    "expulsion"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714333999648296223",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714333999648296223",
+     "vues": 2100000,
+     "jaime": 222300,
+     "commentaires": 3167,
+     "partages": 3922,
+     "date": 1796133369,
+     "texte": "Home security footage captured the moment a police officer forcibly removed a North Carolina woman from her home after she allegedly flashed her headlights to alert other drivers to police presence in the area. The footage shows Hailey Brown standing outside her front door in Lowell when an officer approached her aggressively, before wrestling her to the ground and escorting her to a patrol vehicl",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714333999648296223?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "5d484247f3",
+   "score": 379,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 2100000,
+   "jaime": 222300,
+   "commentaires": 3167,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
    "titre": "Saisie massive de cannabis à Grenade, Espagne",
    "resume": "Les forces de l'ordre espagnoles ont découvert près de deux mille plants de cannabis dans une installation souterraine dissimulée sous une aire de jeux à Grenade. La découverte a été relayée par plusieurs médias.",
    "mots_cles": [
@@ -1960,59 +1984,6 @@
    "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
-   "titre": "Royaume-Uni : enfant retrouve ses cheveux après traitement",
-   "resume": "Lewie, 5 ans, retrouve ses cheveux après un traitement contre une leucémie lymphoblastique aiguë, filmé en train de profiter du vent. Sa mère partage ce moment émouvant depuis mars 2026.",
-   "mots_cles": [
-    "reprise cheveux",
-    "leucémie pédiatrique",
-    "guérison enfant",
-    "cancer"
-   ],
-   "mots_cles_en": [
-    "hair regrowth",
-    "childhood leukemia",
-    "recovery",
-    "cancer"
-   ],
-   "hashtags": [
-    "espoir",
-    "santé",
-    "enfants",
-    "guérison",
-    "émouvant"
-   ],
-   "insolite": 8,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714354850531757325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
-     "vues": 1900000,
-     "jaime": 511400,
-     "commentaires": 7281,
-     "partages": 25200,
-     "date": 1796138219,
-     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "8a3249ce9e",
-   "score": 350,
-   "derniere_vue": 1796167528.6924467,
-   "vues": 1900000,
-   "jaime": 511400,
-   "commentaires": 7281,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T00:25:40+01:00"
-  },
-  {
    "titre": "Lettonie : enfant évite de justesse un train",
    "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train. Les images de surveillance montrent sa réaction désespérée pour éviter l’accident.",
    "mots_cles": [
@@ -2067,6 +2038,58 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
+  },
+  {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d'Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent un acteur clé malgré leur recul.",
+   "mots_cles": [
+    "législatives espagnoles",
+    "Parti populaire",
+    "Alberto Núñez Feijóo",
+    "Pedro Sánchez"
+   ],
+   "mots_cles_en": [
+    "Spanish_elections",
+    "People's_Party",
+    "Alberto_Núñez_Feijóo",
+    "Pedro_Sánchez"
+   ],
+   "hashtags": [
+    "espagnepolitique",
+    "élections2026",
+    "feijóo",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2300000,
+     "jaime": 303500,
+     "commentaires": 7699,
+     "partages": 21700,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 337,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 2300000,
+   "jaime": 303500,
+   "commentaires": 7699,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Résidents seniors s'adonnent à GTA en résidence",
@@ -2269,6 +2292,60 @@
    "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
+   "titre": "Âge idéal pour éviter le divorce",
+   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont moins de risques de divorce. Les chercheurs soulignent l'importance de la maturité relationnelle.",
+   "mots_cles": [
+    "âge mariage",
+    "divorce étude",
+    "couple stable",
+    "sociologie"
+   ],
+   "mots_cles_en": [
+    "marriage_age",
+    "divorce_study",
+    "stable_relationship",
+    "sociology"
+   ],
+   "hashtags": [
+    "mariage",
+    "divorce",
+    "étude",
+    "couple",
+    "amour"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714282415723711758",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
+     "vues": 2300000,
+     "jaime": 229800,
+     "commentaires": 3628,
+     "partages": 64000,
+     "date": 1796121420,
+     "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714282415723711758?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e6da85edd4",
+   "score": 309,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 2300000,
+   "jaime": 229800,
+   "commentaires": 3628,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
    "titre": "Robot chien déployé par le Salvador à Haïti",
    "resume": "Le président Nayib Bukele a publié une vidéo montrant un robot chien utilisé lors d'un raid au Haïti, après l'enlèvement présumé de techniciens salvadoriens. Le dispositif suscite des débats sur l'usage militaire de la robotique.",
    "mots_cles": [
@@ -2323,60 +2400,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-11-30T19:09:55+01:00"
-  },
-  {
-   "titre": "États-Unis : âge idéal pour éviter le divorce",
-   "resume": "Une étude de 2015 révèle que les couples mariés entre 28 et 32 ans ont moins de risques de divorce. Les chercheurs soulignent l'importance de la maturité relationnelle.",
-   "mots_cles": [
-    "âge mariage",
-    "divorce",
-    "études sociologiques",
-    "couple"
-   ],
-   "mots_cles_en": [
-    "marriage age",
-    "divorce risk",
-    "sociological study",
-    "relationship"
-   ],
-   "hashtags": [
-    "amour",
-    "statistiques",
-    "couple",
-    "mariage",
-    "societe"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714282415723711758",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714282415723711758",
-     "vues": 2000000,
-     "jaime": 202800,
-     "commentaires": 3236,
-     "partages": 57200,
-     "date": 1796121420,
-     "texte": "Turns out, timing might play a role in how long a marriage lasts 💍 A 2015 study by University of Utah sociologist Nick Wolfinger found that people who got married between the ages of 28 and 32 were the least likely to divorce in the years that followed. The research suggested that divorce risk generally fell as people moved out of their teens and into their late 20s, before starting to climb again",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714282415723711758?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a01e4f30bd",
-   "score": 299,
-   "derniere_vue": 1796167528.6924467,
-   "vues": 2000000,
-   "jaime": 202800,
-   "commentaires": 3236,
-   "hashtags_viraux": [],
-   "medias": 6,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T00:25:40+01:00"
   },
   {
    "titre": "Étude : l’âge idéal pour se marier",
@@ -3074,6 +3097,88 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
+   "titre": "Championnats du monde d’Excel ouverts",
+   "resume": "Les premiers championnats mondiaux dédiés à Excel s’ouvrent, mettant en lumière une compétition insolite autour des compétences bureautiques. Un phénomène en croissance.",
+   "mots_cles": [
+    "championnats Excel",
+    "compétition bureautique",
+    "insolite sportif",
+    "Microsoft"
+   ],
+   "mots_cles_en": [
+    "Excel_world_championship",
+    "office_competition",
+    "insolite_sport",
+    "Microsoft"
+   ],
+   "hashtags": [
+    "excel",
+    "championnat",
+    "insolite",
+    "bureautique",
+    "tech"
+   ],
+   "insolite": 10,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714195910363745558",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714195910363745558",
+     "vues": 1700000,
+     "jaime": 165500,
+     "commentaires": 430,
+     "partages": 37400,
+     "date": 1796101203,
+     "texte": "Les championnats du monde d'Excel sont ouverts.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714195910363745558?description=1&music_info=1"
+    },
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1500000,
+     "jaime": 99800,
+     "commentaires": 1839,
+     "partages": 4338,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    },
+    {
+     "id": "7714080040186694934",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7714080040186694934",
+     "vues": 1100000,
+     "jaime": 36700,
+     "commentaires": 304,
+     "partages": 5335,
+     "date": 1796074210,
+     "texte": "A young girl was rushing to catch a train when she fell, according to Latvian railway company Latvijas dzelzceļš. She walked away safely after the incident. #Latvia #Train #Railway #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714080040186694934?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "90c02262ef",
+   "score": 214,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 4300000,
+   "jaime": 302000,
+   "commentaires": 2573,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
    "titre": "Escalateur de l'Université BRAC s'emballe",
    "resume": "Des étudiants de l'Université BRAC au Bangladesh ont dû sauter lorsqu'un escalier mécanique a commencé à accélérer brutalement. La scène a été filmée et diffusée en ligne, suscitant l'inquiétude sur la sécurité des installations.",
    "mots_cles": [
@@ -3191,62 +3296,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T08:18:52+01:00"
-  },
-  {
-   "titre": "Violence policière lors d’une manifestation",
-   "resume": "Un policier frappe un manifestant avec une matraque par derrière, filmé lors d’une manifestation. L’incident relance le débat sur l’usage de la force par les forces de l’ordre.",
-   "mots_cles": [
-    "violence",
-    "police",
-    "manifestation",
-    "matraque",
-    "usage de la force"
-   ],
-   "mots_cles_en": [
-    "police",
-    "violence",
-    "protest",
-    "baton",
-    "force"
-   ],
-   "hashtags": [
-    "violencepoliciere",
-    "manifestation",
-    "justice",
-    "droitshumains",
-    "police"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714195910363745558",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7714195910363745558",
-     "vues": 1500000,
-     "jaime": 148600,
-     "commentaires": 376,
-     "partages": 33900,
-     "date": 1796101203,
-     "texte": "Les championnats du monde d'Excel sont ouverts.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714195910363745558?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "d2d994f823",
-   "score": 197,
-   "derniere_vue": 1796160271.0521874,
-   "vues": 1500000,
-   "jaime": 148600,
-   "commentaires": 376,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
@@ -3758,6 +3807,60 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "Violence policière lors d’une manifestation",
+   "resume": "Un policier frappe un manifestant par derrière avec une matraque, suscitant une nouvelle polémique sur l’usage de la force. L’incident est filmé et partagé sur les réseaux sociaux.",
+   "mots_cles": [
+    "violence policière",
+    "manifestation",
+    "matraque",
+    "usage_force"
+   ],
+   "mots_cles_en": [
+    "police_violence",
+    "protest",
+    "baton",
+    "force_usage"
+   ],
+   "hashtags": [
+    "police",
+    "manifestation",
+    "violence",
+    "justice",
+    "france"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "France (ville non précisée)",
+   "videos": [
+    {
+     "id": "7714041899736206614",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714041899736206614",
+     "vues": 1400000,
+     "jaime": 200400,
+     "commentaires": 2079,
+     "partages": 12800,
+     "date": 1796065321,
+     "texte": "Un policier donne un coup de matraque par derrière sur un manifestant.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714041899736206614?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d2d994f823",
+   "score": 139,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 1400000,
+   "jaime": 200400,
+   "commentaires": 2079,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
+  },
+  {
    "titre": "France : violences policières lors d'une manifestation",
    "resume": "Une vidéo montre un policier frappant un manifestant avec une matraque par derrière. L'incident relance le débat sur l'usage de la force lors des rassemblements.",
    "mots_cles": [
@@ -4125,86 +4228,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T16:21:23+01:00"
-  },
-  {
-   "titre": "Championnats du monde d’Excel en cours",
-   "resume": "Les championnats mondiaux d’Excel, compétition de maîtrise des tableurs, sont ouverts aux participants du monde entier. Cet événement met en lumière les compétences techniques en bureautique.",
-   "mots_cles": [
-    "Excel",
-    "championnat",
-    "compétition",
-    "bureautique",
-    "mondial"
-   ],
-   "mots_cles_en": [
-    "Excel",
-    "championship",
-    "competition",
-    "spreadsheet",
-    "world"
-   ],
-   "hashtags": [
-    "excel",
-    "competition",
-    "tech",
-    "bureautique",
-    "championnat"
-   ],
-   "insolite": 2,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713881171284856077",
-     "compte": "reuters",
-     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
-     "vues": 1500000,
-     "jaime": 99800,
-     "commentaires": 1839,
-     "partages": 4338,
-     "date": 1796027935,
-     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
-    },
-    {
-     "id": "7714080040186694934",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7714080040186694934",
-     "vues": 1100000,
-     "jaime": 36700,
-     "commentaires": 304,
-     "partages": 5335,
-     "date": 1796074210,
-     "texte": "A young girl was rushing to catch a train when she fell, according to Latvian railway company Latvijas dzelzceļš. She walked away safely after the incident. #Latvia #Train #Railway #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714080040186694934?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47ac5e3fb0",
-   "score": 132,
-   "derniere_vue": 1796160271.0521874,
-   "vues": 2600000,
-   "jaime": 136500,
-   "commentaires": 2143,
-   "hashtags_viraux": [
-    "zeeshanali",
-    "astronaut",
-    "pakistan",
-    "tiangongspacestation",
-    "china"
-   ],
-   "medias": 10,
-   "tendance": {
-    "recherche": "chess",
-    "pays": "FR",
-    "trafic": "200+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Femme condamnée pour pleurer sur banc",
@@ -4748,6 +4771,60 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
+   "titre": "Affaire Depardieu : plainte pour viol confirmée",
+   "resume": "Charlotte Arnould, première plaignante contre Gérard Depardieu pour viols en 2018, obtient gain de cause en appel. L’acteur maintient une relation consentie.",
+   "mots_cles": [
+    "Gérard Depardieu",
+    "viols plainte",
+    "affaire judiciaire",
+    "cour d’appel Paris"
+   ],
+   "mots_cles_en": [
+    "Gérard_Depardieu",
+    "rape_charges",
+    "legal_case",
+    "Paris_court"
+   ],
+   "hashtags": [
+    "depardieu",
+    "justice",
+    "viols",
+    "affaire",
+    "france"
+   ],
+   "insolite": 8,
+   "categorie": "people",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7714053244099530006",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714053244099530006",
+     "vues": 1000000,
+     "jaime": 106300,
+     "commentaires": 592,
+     "partages": 3401,
+     "date": 1796067961,
+     "texte": "Charlotte Arnould est la première femme à avoir porté plainte pour viols contre Gérard Depardieu. C’était en 2018, elle avait 22 ans. L’acteur, âgé de 69 ans au moment des faits, parle d’une relation consentie. Ce jeudi 26 novembre, après huit ans de procédure judiciaire, la cour d’appel de Paris a confirmé le renvoi de l’acteur en procès pour une partie des viols qu’elle dénonce. Elle témoigne.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714053244099530006?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "ee933f270a",
+   "score": 95,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 1000000,
+   "jaime": 106300,
+   "commentaires": 592,
+   "hashtags_viraux": [],
+   "medias": 20,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
    "titre": "États-Unis : grippe en forte hausse avec 3 400 morts",
    "resume": "16 États américains signalent une activité grippale élevée, avec 4,6 millions de cas estimés et 3 400 décès cette saison. Les autorités appellent à la vaccination.",
    "mots_cles": [
@@ -4800,58 +4877,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T00:25:40+01:00"
-  },
-  {
-   "titre": "Mouton handicapé apprend à se déplacer",
-   "resume": "Un mouton de Dartmouth, Massachusetts, atteint de Cache Valley virus, apprend à utiliser un fauteuil roulant motorisé.",
-   "mots_cles": [
-    "mouton",
-    "fauteuil roulant",
-    "Cache Valley virus",
-    "Massachusetts"
-   ],
-   "mots_cles_en": [
-    "sheep",
-    "wheelchair",
-    "Cache Valley virus",
-    "Massachusetts"
-   ],
-   "hashtags": [
-    "sheep",
-    "wheelchair",
-    "massachusetts"
-   ],
-   "insolite": 6,
-   "categorie": "animaux",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712555679986355470",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7712555679986355470",
-     "vues": 1100000,
-     "jaime": 83700,
-     "commentaires": 1856,
-     "partages": 19000,
-     "date": 1795719301,
-     "texte": "Kiki, a nearly 5-year-old sheep from Dartmouth, Massachusetts, was born with deformities caused by Cache Valley virus that left her unable to walk. Now, she's learning to steer her motorized wheelchair using small movements of her head.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712555679986355470?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "6893e5b0e9",
-   "score": 92,
-   "derniere_vue": 1795823010.0572684,
-   "vues": 1100000,
-   "jaime": 83700,
-   "commentaires": 1856,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T00:43:42+01:00"
   },
   {
    "titre": "Grand‑parents jouent à GTA en résidence",
@@ -6709,58 +6734,6 @@
    "vu_le": "2026-11-30T06:42:24+01:00"
   },
   {
-   "titre": "Obama aide banque alimentaire à Chicago",
-   "resume": "Barack et Michelle Obama ont surpris les travailleurs d'une banque alimentaire à Chicago, aidant à emballer des produits frais pour la distribution.",
-   "mots_cles": [
-    "Obama",
-    "banque alimentaire",
-    "Chicago",
-    "charité"
-   ],
-   "mots_cles_en": [
-    "Obama",
-    "food bank",
-    "Chicago",
-    "charity"
-   ],
-   "hashtags": [
-    "obama",
-    "foodbank",
-    "chicago"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712515668389661965",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712515668389661965",
-     "vues": 1000000,
-     "jaime": 125900,
-     "commentaires": 4976,
-     "partages": 6295,
-     "date": 1795710008,
-     "texte": "Former President Barack Obama and former first lady Michelle Obama surprised workers at Dion’s Chicago Dream, a food bank on Chicago’s South Side, on Wednesday, helping pack fresh produce to be distributed to thousands of local families ahead of Thanksgiving.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712515668389661965?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0e66864e01",
-   "score": 22,
-   "derniere_vue": 1795823010.0572684,
-   "vues": 1000000,
-   "jaime": 125900,
-   "commentaires": 4976,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T00:43:42+01:00"
-  },
-  {
    "titre": "GTA 6 honore la fille d'un développeur décédée",
    "resume": "Le jeu GTA 6 inclut un mémorial dédié à la petite fille d'un des développeurs de Rockstar, décédée pendant la production. Cette initiative émotive rend hommage aux pertes personnelles au sein de l'équipe.",
    "mots_cles": [
@@ -6817,6 +6790,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T16:45:48+01:00"
+  },
+  {
+   "titre": "Tubes musicaux relancés par GTA VI",
+   "resume": "La sortie de *GTA VI* relance les écoutes de titres cultes comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral inattendu pour les anciens succès musicaux.",
+   "mots_cles": [
+    "GTA VI",
+    "tubes relancés",
+    "phénomène viral",
+    "musique années 80"
+   ],
+   "mots_cles_en": [
+    "GTA_VI",
+    "revival_hits",
+    "viral_phenomenon",
+    "80s_music"
+   ],
+   "hashtags": [
+    "gta",
+    "musique",
+    "viral",
+    "années80",
+    "sylvievartan"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 1100000,
+     "jaime": 66100,
+     "commentaires": 412,
+     "partages": 1888,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "5bbfb388af",
+   "score": 19,
+   "derniere_vue": 1796174799.1171877,
+   "vues": 1100000,
+   "jaime": 66100,
+   "commentaires": 412,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
    "titre": "Homme pakistanais gagne 10 000 roupies pour coup de cricket",
