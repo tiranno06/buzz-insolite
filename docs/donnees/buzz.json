@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-02T15:13:24+01:00",
+ "maj": "2026-12-02T17:14:47+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:09:51+01:00"
+   "le": "2026-12-02T17:10:58+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:09:55+01:00"
+   "le": "2026-12-02T17:11:02+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:09:59+01:00"
+   "le": "2026-12-02T17:11:07+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:03+01:00"
+   "le": "2026-12-02T17:11:11+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:06+01:00"
+   "le": "2026-12-02T17:11:15+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T15:10:10+01:00"
+   "le": "2026-12-02T17:11:18+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:15+01:00"
+   "le": "2026-12-02T17:11:22+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:18+01:00"
+   "le": "2026-12-02T17:11:26+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:22+01:00"
+   "le": "2026-12-02T17:11:30+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:25+01:00"
+   "le": "2026-12-02T17:11:34+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:29+01:00"
+   "le": "2026-12-02T17:11:39+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:33+01:00"
+   "le": "2026-12-02T17:11:44+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:38+01:00"
+   "le": "2026-12-02T17:11:49+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T15:10:42+01:00"
+   "le": "2026-12-02T17:11:56+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:46+01:00"
+   "le": "2026-12-02T17:12:00+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:50+01:00"
+   "le": "2026-12-02T17:12:04+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:54+01:00"
+   "le": "2026-12-02T17:12:09+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:10:59+01:00"
+   "le": "2026-12-02T17:12:13+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:03+01:00"
+   "le": "2026-12-02T17:12:18+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:07+01:00"
+   "le": "2026-12-02T17:12:22+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:10+01:00"
+   "le": "2026-12-02T17:12:26+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:14+01:00"
+   "le": "2026-12-02T17:12:30+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:18+01:00"
+   "le": "2026-12-02T17:12:34+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:23+01:00"
+   "le": "2026-12-02T17:12:38+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:26+01:00"
+   "le": "2026-12-02T17:12:45+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:30+01:00"
+   "le": "2026-12-02T17:12:52+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:33+01:00"
+   "le": "2026-12-02T17:12:59+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T15:11:37+01:00"
+   "le": "2026-12-02T17:13:03+01:00"
   }
  },
  "lues": 809,
- "retenues": 5,
+ "retenues": 4,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -770,85 +770,6 @@
    "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
-   "titre": "Mort de l'acteur Michael Caine à 93 ans",
-   "resume": "Michael Caine, légende d'Hollywood et double Oscar, s'éteint paisiblement entouré des siens. Sa carrière de huit décennies a marqué l'histoire du cinéma.",
-   "mots_cles": [
-    "Michael Caine",
-    "mort acteur",
-    "Oscar",
-    "cinéma",
-    "légende"
-   ],
-   "mots_cles_en": [
-    "Michael_Caine_death",
-    "Oscar_winner",
-    "Hollywood_legend",
-    "actor",
-    "cinema"
-   ],
-   "hashtags": [
-    "michaelcaine",
-    "mortacteur",
-    "oscarlegend",
-    "cinémaemotion",
-    "adieu"
-   ],
-   "insolite": 2,
-   "categorie": "people",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7714399647992745230",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
-     "vues": 2200000,
-     "jaime": 369000,
-     "commentaires": 2299,
-     "partages": 26900,
-     "date": 1796148653,
-     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
-    },
-    {
-     "id": "7714385182861577485",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
-     "vues": 2000000,
-     "jaime": 348700,
-     "commentaires": 3204,
-     "partages": 40900,
-     "date": 1796145279,
-     "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0233504fc1",
-   "score": 1142,
-   "derniere_vue": 1796189318.4589732,
-   "vues": 4200000,
-   "jaime": 717700,
-   "commentaires": 5503,
-   "hashtags_viraux": [
-    "news",
-    "michaelcaine",
-    "celebrity",
-    "movies"
-   ],
-   "medias": 18,
-   "tendance": {
-    "recherche": "warren buffett deces",
-    "pays": "FR",
-    "trafic": "500+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
-  },
-  {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
    "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
    "mots_cles": [
@@ -910,6 +831,65 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T21:10:47+01:00"
+  },
+  {
+   "titre": "Arrestation violente d'une mère devant son enfant aux États-Unis",
+   "resume": "Un policier a été filmé en train d'arrêter violemment une jeune mère dans la rue, devant son enfant terrifié, pour une dispute liée à un stationnement. L'incident suscite une vive polémique sur les méthodes policières.",
+   "mots_cles": [
+    "arrestation",
+    "violence",
+    "policier",
+    "États-Unis",
+    "enfant",
+    "stationnement"
+   ],
+   "mots_cles_en": [
+    "arrest",
+    "violence",
+    "police",
+    "USA",
+    "child",
+    "parking"
+   ],
+   "hashtags": [
+    "violencepolicière",
+    "usa",
+    "arrestation",
+    "enfant",
+    "justice"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 2800000,
+     "jaime": 126600,
+     "commentaires": 13500,
+     "partages": 10200,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "6f79b064a0",
+   "score": 754,
+   "derniere_vue": 1796228075.878258,
+   "vues": 2800000,
+   "jaime": 126600,
+   "commentaires": 13500,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -1028,6 +1008,83 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
+   "titre": "Mort de l'acteur Michael Caine à 93 ans",
+   "resume": "Michael Caine, légende d'Hollywood et double Oscar, est décédé paisiblement à Londres, entouré de sa famille. L'acteur, connu pour des films comme *Hannah et ses sœurs* et *Les Règles de l'art*, laisse derrière lui une carrière exceptionnelle.",
+   "mots_cles": [
+    "Michael Caine",
+    "mort",
+    "acteur",
+    "Oscar",
+    "cinéma",
+    "Londres"
+   ],
+   "mots_cles_en": [
+    "Michael Caine",
+    "death",
+    "actor",
+    "Oscar",
+    "Hollywood",
+    "London"
+   ],
+   "hashtags": [
+    "michaelcaine",
+    "cinéma",
+    "mort",
+    "oscar",
+    "légende"
+   ],
+   "insolite": 2,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714399647992745230",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
+     "vues": 2500000,
+     "jaime": 416100,
+     "commentaires": 2602,
+     "partages": 29100,
+     "date": 1796148653,
+     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
+    },
+    {
+     "id": "7714385182861577485",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
+     "vues": 2200000,
+     "jaime": 374300,
+     "commentaires": 3419,
+     "partages": 42900,
+     "date": 1796145279,
+     "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "0233504fc1",
+   "score": 536,
+   "derniere_vue": 1796228075.878258,
+   "vues": 4700000,
+   "jaime": 790400,
+   "commentaires": 6021,
+   "hashtags_viraux": [
+    "news",
+    "michaelcaine",
+    "celebrity",
+    "movies"
+   ],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T22:24:44+01:00"
   },
   {
    "titre": "Législatives espagnoles 2026 : la droite remporte la majorité",
@@ -1641,6 +1698,61 @@
    "vu_le": "2026-12-01T10:18:32+01:00"
   },
   {
+   "titre": "Touriste russe tué par un hippopotame en Afrique du Sud",
+   "resume": "Un touriste russe a été tué par un hippopotame dans une réserve naturelle en Afrique du Sud. Les autorités locales enquêtent sur les circonstances exactes de cet incident rare mais mortel.",
+   "mots_cles": [
+    "hippopotame",
+    "Afrique du Sud",
+    "touriste",
+    "mort",
+    "réserve naturelle"
+   ],
+   "mots_cles_en": [
+    "hippopotamus",
+    "South Africa",
+    "tourist",
+    "death",
+    "wildlife"
+   ],
+   "hashtags": [
+    "afriquesud",
+    "hippopotame",
+    "tourisme",
+    "mortviolente",
+    "nature"
+   ],
+   "insolite": 6,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714488587395403039",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7714488587395403039",
+     "vues": 1100000,
+     "jaime": 159400,
+     "commentaires": 5578,
+     "partages": 6258,
+     "date": 1796169353,
+     "texte": "South African authorities are investigating the death of a Russian tourist who wildlife officials say was attacked and killed by a hippopotamus.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714488587395403039?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "010f2be864",
+   "score": 353,
+   "derniere_vue": 1796228075.878258,
+   "vues": 1100000,
+   "jaime": 159400,
+   "commentaires": 5578,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
+  },
+  {
    "titre": "Lettonie : enfant évite de justesse un train",
    "resume": "Un enfant traverse les voies ferrées à Riga et esquive *in extremis* un train. Les images de surveillance montrent sa réaction désespérée pour éviter l’accident.",
    "mots_cles": [
@@ -2080,24 +2192,26 @@
   },
   {
    "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d'Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d'extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
    "mots_cles": [
-    "législatives espagnoles",
+    "législatives",
+    "Espagne",
     "Parti populaire",
     "Vox",
     "Feijóo",
     "Sánchez"
    ],
    "mots_cles_en": [
-    "Spanish general election",
-    "People's Party",
-    "Vox party",
+    "Spanish",
+    "elections",
+    "Popular Party",
+    "Vox",
     "Feijóo",
     "Sánchez"
    ],
    "hashtags": [
     "espagnepolitique",
-    "législatives2026",
+    "legislatives2026",
     "feijóo",
     "vox",
     "sánchez"
@@ -2111,9 +2225,9 @@
      "compte": "hugodecrypte",
      "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
      "vues": 2300000,
-     "jaime": 312600,
-     "commentaires": 7960,
-     "partages": 22200,
+     "jaime": 313800,
+     "commentaires": 8012,
+     "partages": 22300,
      "date": 1796031520,
      "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
      "indisponible": false,
@@ -2122,13 +2236,13 @@
    ],
    "sous_seuils": false,
    "id": "b980934928",
-   "score": 281,
-   "derniere_vue": 1796220793.1768064,
+   "score": 274,
+   "derniere_vue": 1796228075.878258,
    "vues": 2300000,
-   "jaime": 312600,
-   "commentaires": 7960,
+   "jaime": 313800,
+   "commentaires": 8012,
    "hashtags_viraux": [],
-   "medias": 15,
+   "medias": 14,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T22:24:44+01:00"
@@ -2471,28 +2585,30 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Loup dire ressuscité par génie génétique",
-   "resume": "Deux louveteaux, Baer et Ghost, sont nés grâce à la technologie de Colossal Biosciences, relançant l'espèce disparue depuis 80 000 ans. Ce projet de dé-extinction suscite espoir et débats scientifiques.",
+   "titre": "Loup dire ressuscité par génie génétique aux États-Unis",
+   "resume": "Deux nouveaux louveteaux, Baer et Ghost, sont nés grâce à la technologie de Colossal Biosciences, qui recrée des espèces disparues. Ces loups, génétiquement modifiés, rejoignent un projet ambitieux de réintroduction d'une espèce éteinte il y a 8 000 ans.",
    "mots_cles": [
-    "loup dire",
-    "dé-extinction",
+    "loup",
+    "extinction",
     "génie génétique",
+    "États-Unis",
     "Colossal Biosciences",
-    "espèce disparue"
+    "réintroduction"
    ],
    "mots_cles_en": [
     "dire wolf",
-    "de-extinction",
+    "extinction",
     "genetic engineering",
+    "USA",
     "Colossal Biosciences",
-    "extinct species"
+    "de-extinction"
    ],
    "hashtags": [
-    "loups",
-    "déextinction",
-    "génie",
     "science",
-    "nature"
+    "loup",
+    "extinction",
+    "genétique",
+    "usa"
    ],
    "insolite": 10,
    "categorie": "science",
@@ -2502,10 +2618,10 @@
      "id": "7714458882457881869",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
-     "vues": 1400000,
-     "jaime": 171400,
-     "commentaires": 1973,
-     "partages": 14600,
+     "vues": 1500000,
+     "jaime": 188200,
+     "commentaires": 2123,
+     "partages": 15900,
      "date": 1796162439,
      "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
      "sous_seuils": true,
@@ -2514,17 +2630,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "eb9bb72f99",
+   "id": "f702f6b9e6",
    "score": 228,
-   "derniere_vue": 1796220793.1768064,
-   "vues": 1400000,
-   "jaime": 171400,
-   "commentaires": 1973,
+   "derniere_vue": 1796228075.878258,
+   "vues": 1500000,
+   "jaime": 188200,
+   "commentaires": 2123,
    "hashtags_viraux": [],
-   "medias": 17,
+   "medias": 11,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-02T15:13:24+01:00"
+   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
@@ -2864,6 +2980,68 @@
    "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
+   "titre": "Howard Buffett révèle son enfance modeste malgré la richesse familiale",
+   "resume": "Howard Buffett, successeur de Warren Buffett à la tête de Berkshire Hathaway, raconte dans une interview avoir ignoré sa fortune pendant son enfance. Il partage un anecdote sur sa sœur, qui ne savait pas non plus que leur famille était riche.",
+   "mots_cles": [
+    "Buffett",
+    "famille",
+    "richesse",
+    "Berkshire Hathaway",
+    "enfance",
+    "Warren Buffett"
+   ],
+   "mots_cles_en": [
+    "Buffett",
+    "family",
+    "wealth",
+    "Berkshire Hathaway",
+    "childhood",
+    "Warren Buffett"
+   ],
+   "hashtags": [
+    "buffett",
+    "famille",
+    "richesse",
+    "usa",
+    "business"
+   ],
+   "insolite": 5,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714511553445285134",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714511553445285134",
+     "vues": 1400000,
+     "jaime": 109400,
+     "commentaires": 1120,
+     "partages": 2526,
+     "date": 1796174702,
+     "texte": "Howard Buffett, who succeeded his father Warren Buffett as Berkshire Hathaway’s chairman in September 2026, said in a 60 Minutes interview from December 2011 that he did not know his family was rich while he was growing up. He shared an anecdote from his childhood about his sister, who had thought her father was a security guard. #warrenbuffett #buffett #berkshirehathaway ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "50f2607d6d",
+   "score": 179,
+   "derniere_vue": 1796228075.878258,
+   "vues": 1400000,
+   "jaime": 109400,
+   "commentaires": 1120,
+   "hashtags_viraux": [
+    "warrenbuffett",
+    "buffett",
+    "berkshirehathaway"
+   ],
+   "medias": 20,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
+  },
+  {
    "titre": "Rupiah indonésienne chute à un record historique",
    "resume": "La monnaie indonésienne atteint un plus bas face au dollar (Rp18 400), sous l’effet de l’incertitude financière mondiale et des taux américains. Les économistes alertent sur les conséquences pour l’inflation locale.",
    "mots_cles": [
@@ -2920,63 +3098,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T05:15:52+01:00"
-  },
-  {
-   "titre": "Arrestation violente d'une mère devant son enfant",
-   "resume": "Un policier a été filmé en train d'arrêter violemment une jeune mère dans la rue, devant son enfant terrifié, pour un stationnement incorrect. L'incident soulève des questions sur l'usage de la force par les autorités.",
-   "mots_cles": [
-    "arrestation violente",
-    "mère enfant",
-    "usage force",
-    "police",
-    "Colorado"
-   ],
-   "mots_cles_en": [
-    "violent arrest",
-    "mother child",
-    "police force",
-    "Colorado",
-    "abuse"
-   ],
-   "hashtags": [
-    "arrestationviolente",
-    "police",
-    "mèreenfant",
-    "usageforce",
-    "colorado"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714522639187905806",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
-     "vues": 2300000,
-     "jaime": 106000,
-     "commentaires": 11800,
-     "partages": 8351,
-     "date": 1796178300,
-     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "97de2c33ac",
-   "score": 174,
-   "derniere_vue": 1796220793.1768064,
-   "vues": 2300000,
-   "jaime": 106000,
-   "commentaires": 11800,
-   "hashtags_viraux": [
-    "news"
-   ],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Cincinnati : abri de nuit pour élèves sans domicile",
@@ -3982,6 +4103,69 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T16:48:20+01:00"
+  },
+  {
+   "titre": "Royaume-Uni : groupes de 'gardes de sécurité' d'extrême droite",
+   "resume": "Des groupes comme British Security UK (BSUK) recrutent des volontaires pour protéger des figures d'extrême droite lors de manifestations. Ces groupes, non formés officiellement, suscitent des craintes sur leur légitimité et leur rôle dans les tensions sociales.",
+   "mots_cles": [
+    "extrême droite",
+    "Royaume-Uni",
+    "manifestations",
+    "sécurité",
+    "BSUK",
+    "violence"
+   ],
+   "mots_cles_en": [
+    "far-right",
+    "UK",
+    "protests",
+    "security",
+    "BSUK",
+    "violence"
+   ],
+   "hashtags": [
+    "extrêmedroite",
+    "royaumuni",
+    "manifestations",
+    "sécurité"
+   ],
+   "insolite": 4,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714351601267297549",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
+     "vues": 1100000,
+     "jaime": 148000,
+     "commentaires": 1672,
+     "partages": 16400,
+     "date": 1796137462,
+     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "50c89653ae",
+   "score": 113,
+   "derniere_vue": 1796228075.878258,
+   "vues": 1100000,
+   "jaime": 148000,
+   "commentaires": 1672,
+   "hashtags_viraux": [
+    "protests",
+    "uk",
+    "security",
+    "genz",
+    "news"
+   ],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
@@ -5331,6 +5515,70 @@
    "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
+   "titre": "Déplacement géant d'un bâtiment historique en Suisse",
+   "resume": "Un bâtiment de 510 tonnes a été déplacé sur six heures à Berne pour laisser place à une nouvelle construction. Cette opération complexe illustre les défis logistiques des projets urbains dans les villes historiques.",
+   "mots_cles": [
+    "bâtiment",
+    "Suisse",
+    "Berne",
+    "déplacement",
+    "construction",
+    "logistique"
+   ],
+   "mots_cles_en": [
+    "building",
+    "Switzerland",
+    "Berne",
+    "relocation",
+    "construction",
+    "logistics"
+   ],
+   "hashtags": [
+    "suisse",
+    "berne",
+    "construction",
+    "logistique",
+    "histoire"
+   ],
+   "insolite": 6,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714011097631558925",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7714011097631558925",
+     "vues": 1000000,
+     "jaime": 65700,
+     "commentaires": 2587,
+     "partages": 2557,
+     "date": 1796058164,
+     "texte": "Estonia will close all border crossing points with Russia from December 1, following a suspected sabotage attack on an Estonian defense company that Tallinn has attributed to Moscow. The move marks a significant escalation in tensions between the two countries. ⠀ #russia #estonia #border #tallin #news",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714011097631558925?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "42b067f6cf",
+   "score": 57,
+   "derniere_vue": 1796228075.878258,
+   "vues": 1000000,
+   "jaime": 65700,
+   "commentaires": 2587,
+   "hashtags_viraux": [
+    "russia",
+    "estonia",
+    "border",
+    "tallin",
+    "news"
+   ],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T17:14:47+01:00"
+  },
+  {
    "titre": "Séisme magnitude 5, Manhattan Beach, Californie",
    "resume": "Un séisme de magnitude 5,0 a secoué Manhattan Beach, provoquant des secousses dans plusieurs foyers. Aucun dommage majeur n’a été signalé immédiatement.",
    "mots_cles": [
@@ -5947,62 +6195,6 @@
    "vu_le": "2026-11-29T04:16:02+01:00"
   },
   {
-   "titre": "Black Friday 2026 : moins de chaos",
-   "resume": "Une comparaison vidéo montre que le Black Friday 2026 attire moins de foules et de chaos dans les magasins que les débuts des années 2010. Les files d'attente sont plus courtes et les achats se font davantage en ligne.",
-   "mots_cles": [
-    "B",
-    "l",
-    "a",
-    "c",
-    "k",
-    " "
-   ],
-   "mots_cles_en": [
-    "B",
-    "l",
-    "a",
-    "c",
-    "k",
-    " "
-   ],
-   "hashtags": [
-    "blackfriday",
-    "2026",
-    "shopping"
-   ],
-   "insolite": 3,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712961834029944077",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7712961834029944077",
-     "vues": 1300000,
-     "jaime": 85900,
-     "commentaires": 1027,
-     "partages": 5917,
-     "date": 1795822200,
-     "texte": "SEE IT: Black Friday in the early 2010s vs. Black Friday in 2026. Back then, crowds waited in massive lines outside before sprinting through the doors shoulder to shoulder to grab deals. While 2026 still brought lines outside stores, scenes inside multiple malls showed far less chaos, pointing to how online shopping and extended holiday sales have changed the way Americans shop. Download the Fox N",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712961834029944077?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f09c122d81",
-   "score": 35,
-   "derniere_vue": 1795880120.572692,
-   "vues": 1300000,
-   "jaime": 85900,
-   "commentaires": 1027,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T16:35:34+01:00"
-  },
-  {
    "titre": "Survivante d’avion crash raconte son histoire",
    "resume": "Laura Weibel, unique survivante d’un crash aérien, partage son témoignage. Son livre, co‑écrit avec Claire Larquemin, reversera les droits aux associations de grands brûlés.",
    "mots_cles": [
@@ -6518,62 +6710,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
-  },
-  {
-   "titre": "Camion-citerne pétrolier s’écrase à Gizeh, 31 morts",
-   "resume": "Un camion-citerne transportant des produits pétroliers s'est renversé dans le gouvernorat de Gizeh, en Égypte, provoquant un incendie meurtrier qui a fait au moins 31 morts et 21 blessés. Les secours sont toujours sur place.",
-   "mots_cles": [
-    "c",
-    "a",
-    "m",
-    "i",
-    "o",
-    "n"
-   ],
-   "mots_cles_en": [
-    "t",
-    "a",
-    "n",
-    "k",
-    "e",
-    "r"
-   ],
-   "hashtags": [
-    "camionciterne",
-    "gizeh",
-    "incendie"
-   ],
-   "insolite": 7,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712401423127858471",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7712401423127858471",
-     "vues": 1300000,
-     "jaime": 126300,
-     "commentaires": 764,
-     "partages": 10200,
-     "date": 1795683391,
-     "texte": "Un camion-citerne transportant des produits pétroliers s'est renversé mercredi dans le gouvernorat de Gizeh, en Égypte, provoquant un violent incendie qui a fait au moins 31 morts et 21 blessés, selon les autorités égyptiennes. Le ministère égyptien du Pétrole avait indiqué plus tôt que le camion-citerne, exploité par une entreprise privée, avait fait une sortie de route et s’était écrasé avant d’",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712401423127858471?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0cdb4c0fdd",
-   "score": 18,
-   "derniere_vue": 1795880120.572692,
-   "vues": 1300000,
-   "jaime": 126300,
-   "commentaires": 764,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
    "titre": "Paris 9AM : gradins comme sièges de café",
