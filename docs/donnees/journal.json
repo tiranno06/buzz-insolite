@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-02T04:28:24+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 120 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-12-02T02:26:54+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 117 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T16:59:25+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Bois de l'Arche, 4300 ans » (69 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T16:53:18+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Peine de mort accélérée : Trump » (68 s, 12 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }

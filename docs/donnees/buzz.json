@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T02:26:52+01:00",
+ "maj": "2026-12-02T04:28:20+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:28+01:00"
+   "le": "2026-12-02T04:24:26+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:31+01:00"
+   "le": "2026-12-02T04:24:31+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:35+01:00"
+   "le": "2026-12-02T04:24:36+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:39+01:00"
+   "le": "2026-12-02T04:24:40+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:43+01:00"
+   "le": "2026-12-02T04:24:45+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T02:23:46+01:00"
+   "le": "2026-12-02T04:24:48+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:49+01:00"
+   "le": "2026-12-02T04:24:53+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:52+01:00"
+   "le": "2026-12-02T04:24:57+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:56+01:00"
+   "le": "2026-12-02T04:25:01+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:23:59+01:00"
+   "le": "2026-12-02T04:25:05+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:03+01:00"
+   "le": "2026-12-02T04:25:10+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:07+01:00"
+   "le": "2026-12-02T04:25:14+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:10+01:00"
+   "le": "2026-12-02T04:25:20+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T02:24:14+01:00"
+   "le": "2026-12-02T04:25:23+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:18+01:00"
+   "le": "2026-12-02T04:25:27+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:22+01:00"
+   "le": "2026-12-02T04:25:33+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:25+01:00"
+   "le": "2026-12-02T04:25:37+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:30+01:00"
+   "le": "2026-12-02T04:25:42+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:34+01:00"
+   "le": "2026-12-02T04:25:47+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:37+01:00"
+   "le": "2026-12-02T04:25:51+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:41+01:00"
+   "le": "2026-12-02T04:25:55+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:45+01:00"
+   "le": "2026-12-02T04:26:00+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:48+01:00"
+   "le": "2026-12-02T04:26:04+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:52+01:00"
+   "le": "2026-12-02T04:26:08+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:55+01:00"
+   "le": "2026-12-02T04:26:12+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:24:59+01:00"
+   "le": "2026-12-02T04:26:16+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:25:03+01:00"
+   "le": "2026-12-02T04:26:21+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T02:25:06+01:00"
+   "le": "2026-12-02T04:26:25+01:00"
   }
  },
  "lues": 809,
@@ -1512,6 +1512,60 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
+   "titre": "Mort de Warren Buffett, légende de la finance",
+   "resume": "Warren Buffett, surnommé l’*Oracle d’Omaha*, décède à 96 ans. Son génie financier et sa philanthropie ont marqué l’histoire économique mondiale.",
+   "mots_cles": [
+    "mort Warren Buffett",
+    "investisseur légendaire",
+    "philanthropie",
+    "finance mondiale"
+   ],
+   "mots_cles_en": [
+    "Warren_Buffett_death",
+    "legendary_investor",
+    "philanthropy",
+    "global_finance"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "mortfinancier",
+    "oracleomaha",
+    "économie",
+    "légende"
+   ],
+   "insolite": 3,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714484861205073182",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714484861205073182",
+     "vues": 1400000,
+     "jaime": 119000,
+     "commentaires": 3071,
+     "partages": 19300,
+     "date": 1796168486,
+     "texte": "Warren Buffett, the “Oracle of Omaha” whose investing wisdom led him to become one of the world’s richest people and most generous philanthropists, died on Tuesday. He was 96.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714484861205073182?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7776e2c89b",
+   "score": 454,
+   "derniere_vue": 1796182087.7886744,
+   "vues": 1400000,
+   "jaime": 119000,
+   "commentaires": 3071,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T04:28:20+01:00"
   },
   {
    "titre": "Police saisissent 1 954 plants de cannabis à Grenade",
@@ -4391,68 +4445,6 @@
    "vu_le": "2026-11-30T16:48:20+01:00"
   },
   {
-   "titre": "Pakistan : premier astronaute en orbite revient",
-   "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, est rentré après une mission de cinq jours. Une étape historique pour les deux pays.",
-   "mots_cles": [
-    "astronaute",
-    "Pakistan",
-    "Tiangong",
-    "Chine",
-    "espace"
-   ],
-   "mots_cles_en": [
-    "astronaut",
-    "Pakistan",
-    "Tiangong",
-    "China",
-    "space"
-   ],
-   "hashtags": [
-    "astronaute",
-    "pakistan",
-    "chine",
-    "espace",
-    "tiangong"
-   ],
-   "insolite": 8,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713881171284856077",
-     "compte": "reuters",
-     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
-     "vues": 1500000,
-     "jaime": 98400,
-     "commentaires": 1794,
-     "partages": 4248,
-     "date": 1796027935,
-     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0260cca027",
-   "score": 116,
-   "derniere_vue": 1796145748.6585119,
-   "vues": 1500000,
-   "jaime": 98400,
-   "commentaires": 1794,
-   "hashtags_viraux": [
-    "zeeshanali",
-    "astronaut",
-    "pakistan",
-    "tiangongspacestation",
-    "china"
-   ],
-   "medias": 18,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-01T14:19:55+01:00"
-  },
-  {
    "titre": "Campagne pour des défibrillateurs publics après mort subite",
    "resume": "La mort subite d'un adolescent de 15 ans en 2012 a relancé la campagne pour l'installation de défibrillateurs publics. Sa famille milite désormais pour que tous les lycéens puissent être dépistés.",
    "mots_cles": [
@@ -4554,6 +4546,68 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T22:38:17+01:00"
+  },
+  {
+   "titre": "Pakistan : premier astronaute en orbite revient",
+   "resume": "Zeeshan Ali, premier Pakistais dans l’espace et premier étranger à bord de la station chinoise Tiangong, rentre sur Terre après 5 jours. Une mission symbolique pour les deux pays.",
+   "mots_cles": [
+    "Zeeshan Ali",
+    "astronaute pakistais",
+    "station Tiangong",
+    "Chine espace",
+    "diplomatie spatiale"
+   ],
+   "mots_cles_en": [
+    "Zeeshan_Ali",
+    "Pakistani_astronaut",
+    "Tiangong_station",
+    "China_space",
+    "space_diplomacy"
+   ],
+   "hashtags": [
+    "astronaute",
+    "pakistanespace",
+    "tiangong",
+    "chine",
+    "technologie"
+   ],
+   "insolite": 9,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713881171284856077",
+     "compte": "reuters",
+     "url": "https://www.tiktok.com/@reuters/video/7713881171284856077",
+     "vues": 1500000,
+     "jaime": 101400,
+     "commentaires": 1874,
+     "partages": 4419,
+     "date": 1796027935,
+     "texte": "Zeeshan Ali, Pakistan's first person in orbit and the first foreigner to board China's space station, returned to Earth just before dawn on November 30, completing a five-day mission celebrated as a milestone for both countries. #zeeshanali #astronaut #pakistan #tiangongspacestation #china",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713881171284856077?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "0260cca027",
+   "score": 100,
+   "derniere_vue": 1796182087.7886744,
+   "vues": 1500000,
+   "jaime": 101400,
+   "commentaires": 1874,
+   "hashtags_viraux": [
+    "zeeshanali",
+    "astronaut",
+    "pakistan",
+    "tiangongspacestation",
+    "china"
+   ],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
    "titre": "France : phénomène météo rare à Paris",
@@ -5103,62 +5157,64 @@
    "vu_le": "2026-11-29T02:55:08+01:00"
   },
   {
-   "titre": "GTA VI relance des tubes des années 80-90",
-   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des titres cultes comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral lié aux jeux vidéo.",
+   "titre": "Estonie ferme frontières avec la Russie après sabotage",
+   "resume": "L’Estonie ferme tous ses points frontaliers avec la Russie à partir du 1er décembre, après un attentat attribué à Moscou. Une escalade dans les tensions géopolitiques.",
    "mots_cles": [
-    "GTA VI",
-    "tubes rétro",
-    "Sylvie Vartan",
-    "musique",
-    "phénomène viral"
+    "fermeture frontières",
+    "Estonie Russie",
+    "sabotage attribué",
+    "tensions géopolitiques",
+    "guerre froide 2.0"
    ],
    "mots_cles_en": [
-    "GTA VI",
-    "retro hits",
-    "Sylvie Vartan",
-    "music",
-    "viral trend"
+    "border_closure",
+    "Estonia_Russia",
+    "attributed_sabotage",
+    "geopolitical_tensions",
+    "new_cold_war"
    ],
    "hashtags": [
-    "gtavi",
-    "musique",
-    "rétro",
-    "viral",
-    "années80"
+    "estonie",
+    "russie",
+    "frontièresfermées",
+    "guerre",
+    "politique"
    ],
-   "insolite": 6,
-   "categorie": "culture",
+   "insolite": 8,
+   "categorie": "politique",
    "ville_france": "",
    "videos": [
     {
-     "id": "7714044564188777750",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
-     "vues": 970800,
-     "jaime": 59500,
-     "commentaires": 383,
-     "partages": 1703,
-     "date": 1796065966,
-     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "id": "7713969149977906471",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7713969149977906471",
+     "vues": 1300000,
+     "jaime": 54700,
+     "commentaires": 215,
+     "partages": 6841,
+     "date": 1796048408,
+     "texte": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le rendre heureux 👀👀 | Curration #kardashian #saint #squishy ",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7713969149977906471?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "641550c3b8",
-   "score": 85,
-   "derniere_vue": 1796152997.316482,
-   "vues": 970800,
-   "jaime": 59500,
-   "commentaires": 383,
+   "id": "b7b1434d7f",
+   "score": 83,
+   "derniere_vue": 1796182087.7886744,
+   "vues": 1300000,
+   "jaime": 54700,
+   "commentaires": 215,
    "hashtags_viraux": [
-    "gtavi"
+    "kardashian",
+    "saint",
+    "squishy"
    ],
-   "medias": 10,
+   "medias": 15,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-01T20:23:28+01:00"
+   "vu_le": "2026-12-02T04:28:20+01:00"
   },
   {
    "titre": "France : renaissance virale des tubes grâce à GTA VI",
@@ -5215,6 +5271,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T00:25:40+01:00"
+  },
+  {
+   "titre": "GTA VI relance des tubes des années 80-90",
+   "resume": "La sortie de *GTA VI* provoque une résurgence des écoutes pour des titres comme *Danse ta vie* de Sylvie Vartan. Un phénomène viral inattendu pour les anciens succès.",
+   "mots_cles": [
+    "GTA VI",
+    "tubes rétro",
+    "Sylvie Vartan",
+    "phénomène viral",
+    "musique années 80"
+   ],
+   "mots_cles_en": [
+    "GTA_VI",
+    "retro_hits",
+    "Sylvie_Vartan",
+    "viral_phenomenon",
+    "80s_music"
+   ],
+   "hashtags": [
+    "gtavi",
+    "tubessrétro",
+    "sylvievartan",
+    "musique",
+    "viral"
+   ],
+   "insolite": 7,
+   "categorie": "culture",
+   "ville_france": "France (national)",
+   "videos": [
+    {
+     "id": "7714044564188777750",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714044564188777750",
+     "vues": 1100000,
+     "jaime": 66600,
+     "commentaires": 412,
+     "partages": 1892,
+     "date": 1796065966,
+     "texte": "\"Danse ta vie\", reprise de \"What a Feeling\" par Sylvie Vartan, voit ses écoutes bondir depuis la sortie de \"GTA VI\". Notre équipe a recueilli la réaction de la chanteuse et se penche sur d'autres anciens tubes qui connaissent une renaissance virale. #GTAVI",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714044564188777750?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "641550c3b8",
+   "score": 81,
+   "derniere_vue": 1796182087.7886744,
+   "vues": 1100000,
+   "jaime": 66600,
+   "commentaires": 412,
+   "hashtags_viraux": [
+    "gtavi"
+   ],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
    "titre": "Pakistais reçoit prime pour attraper balle en moto",
@@ -6224,6 +6338,60 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T06:00:55+01:00"
+  },
+  {
+   "titre": "Vol Ray-Ban Meta filmé par le voleur",
+   "resume": "Un suspect volé des lunettes intelligentes Ray-Ban Meta en Canada pourrait s’être filmé sans le savoir. La police enquête sur cette affaire insolite survenue en novembre 2026.",
+   "mots_cles": [
+    "vol Ray-Ban Meta",
+    "caméra piège",
+    "police Canada",
+    "technologie volée"
+   ],
+   "mots_cles_en": [
+    "RayBan_Meta_theft",
+    "hidden_camera",
+    "Canadian_police",
+    "stolen_tech"
+   ],
+   "hashtags": [
+    "voltechnologique",
+    "raybanmeta",
+    "camérapiège",
+    "police",
+    "insolite"
+   ],
+   "insolite": 7,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714317614943603981",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714317614943603981",
+     "vues": 1500000,
+     "jaime": 71000,
+     "commentaires": 621,
+     "partages": 3333,
+     "date": 1796129550,
+     "texte": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstown, Canada, may have accidentally recorded himself during the theft. South Simcoe Police said the man allegedly swapped a genuine pair for a counterfeit one while pretending to try them on November 11. However, he inadvertently activated the glasses’ recording feature, sending footage of himself to a device pr",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714317614943603981?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e1feba14b6",
+   "score": 45,
+   "derniere_vue": 1796182087.7886744,
+   "vues": 1500000,
+   "jaime": 71000,
+   "commentaires": 621,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T04:28:20+01:00"
   },
   {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
