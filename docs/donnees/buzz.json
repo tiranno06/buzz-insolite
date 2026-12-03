@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-03T15:15:41+01:00",
+ "maj": "2026-12-03T17:16:44+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:29+01:00"
+   "le": "2026-12-03T17:13:34+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:32+01:00"
+   "le": "2026-12-03T17:13:37+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:35+01:00"
+   "le": "2026-12-03T17:13:41+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:38+01:00"
+   "le": "2026-12-03T17:13:44+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:42+01:00"
+   "le": "2026-12-03T17:13:47+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T15:12:45+01:00"
+   "le": "2026-12-03T17:13:50+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:48+01:00"
+   "le": "2026-12-03T17:13:53+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:52+01:00"
+   "le": "2026-12-03T17:13:56+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:56+01:00"
+   "le": "2026-12-03T17:13:59+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:12:59+01:00"
+   "le": "2026-12-03T17:14:02+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:02+01:00"
+   "le": "2026-12-03T17:14:06+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:06+01:00"
+   "le": "2026-12-03T17:14:09+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:09+01:00"
+   "le": "2026-12-03T17:14:12+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T15:13:12+01:00"
+   "le": "2026-12-03T17:14:15+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:15+01:00"
+   "le": "2026-12-03T17:14:18+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:18+01:00"
+   "le": "2026-12-03T17:14:22+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:22+01:00"
+   "le": "2026-12-03T17:14:26+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:25+01:00"
+   "le": "2026-12-03T17:14:29+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:29+01:00"
+   "le": "2026-12-03T17:14:33+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:32+01:00"
+   "le": "2026-12-03T17:14:36+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:36+01:00"
+   "le": "2026-12-03T17:14:39+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:39+01:00"
+   "le": "2026-12-03T17:14:42+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:42+01:00"
+   "le": "2026-12-03T17:14:45+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:46+01:00"
+   "le": "2026-12-03T17:14:48+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:49+01:00"
+   "le": "2026-12-03T17:14:51+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:52+01:00"
+   "le": "2026-12-03T17:14:55+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:56+01:00"
+   "le": "2026-12-03T17:14:58+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T15:13:59+01:00"
+   "le": "2026-12-03T17:15:01+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 2,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -805,6 +805,210 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T11:13:37+01:00"
+  },
+  {
+   "titre": "Démission spectaculaire d’un chef de police",
+   "resume": "Un chef de police américain a démissionné après qu’une ville de Pennsylvanie ait réduit sa force à seulement deux officiers. La décision a provoqué une vive polémique lors d’une réunion publique houleuse.",
+   "mots_cles": [
+    "police",
+    "démission",
+    "Pennsylvanie",
+    "réduction",
+    "force"
+   ],
+   "mots_cles_en": [
+    "police",
+    "resignation",
+    "Pennsylvania",
+    "force reduction",
+    "controversy"
+   ],
+   "hashtags": [
+    "police",
+    "démission",
+    "pennsylvanie",
+    "réductionforce",
+    "actualitéusa"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 5300000,
+     "jaime": 544100,
+     "commentaires": 5425,
+     "partages": 15400,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "c88ca6ada6",
+   "score": 1301,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 5300000,
+   "jaime": 544100,
+   "commentaires": 5425,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T17:16:44+01:00"
+  },
+  {
+   "titre": "Héritage de Warren Buffett et fortune colossale",
+   "resume": "À 96 ans, Warren Buffett décède en laissant une fortune de 160 milliards de dollars, presque entièrement destinée à des œuvres caritatives. Ses enfants superviseront la distribution de cet héritage exceptionnel.",
+   "mots_cles": [
+    "Warren Buffett",
+    "mort",
+    "fortune",
+    "charité",
+    "Berkshire Hathaway"
+   ],
+   "mots_cles_en": [
+    "Warren Buffett",
+    "death",
+    "fortune",
+    "charity",
+    "Berkshire Hathaway"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "fortune",
+    "charité",
+    "oracleofomaha",
+    "économie"
+   ],
+   "insolite": 6,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715040833627606285",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
+     "vues": 1400000,
+     "jaime": 132100,
+     "commentaires": 1254,
+     "partages": 2455,
+     "date": 1796297943,
+     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
+    },
+    {
+     "id": "7714762114191084822",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
+     "vues": 1300000,
+     "jaime": 103600,
+     "commentaires": 858,
+     "partages": 48900,
+     "date": 1796241600,
+     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
+    },
+    {
+     "id": "7714659991952559373",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714659991952559373",
+     "vues": 1100000,
+     "jaime": 92000,
+     "commentaires": 1882,
+     "partages": 2216,
+     "date": 1796209317,
+     "texte": "Warren Buffett amassed an estimated $158 billion fortune during his lifetime, but never felt the need to upgrade to a more extravagant home. The legendary investor bought his five-bedroom house in Omaha, Nebraska, in 1958 for just $31,500 and continued to live there for nearly seven decades, until his death aged 96. In a 2010 letter to Berkshire Hathaway shareholders, Buffett described the propert",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714659991952559373?description=1&music_info=1"
+    },
+    {
+     "id": "7714443408261057825",
+     "compte": "ladbible",
+     "url": "https://www.tiktok.com/@ladbible/video/7714443408261057825",
+     "vues": 1100000,
+     "jaime": 79700,
+     "commentaires": 1314,
+     "partages": 698,
+     "date": 1796158805,
+     "texte": "English chips or American fries? 🍟 Watch Zendaya and Robert Pattinson’s full Agree to Disagree episode on LADbible Entertainment YouTube 📺 #agreetodisagree #ladbible #ladbibleoriginal",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714443408261057825?description=1&music_info=1"
+    },
+    {
+     "id": "7714506416861498655",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
+     "vues": 938000,
+     "jaime": 89500,
+     "commentaires": 2747,
+     "partages": 5752,
+     "date": 1796173507,
+     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
+    },
+    {
+     "id": "7714511553445285134",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714511553445285134",
+     "vues": 1600000,
+     "jaime": 122900,
+     "commentaires": 1231,
+     "partages": 2791,
+     "date": 1796174702,
+     "texte": "Howard Buffett, who succeeded his father Warren Buffett as Berkshire Hathaway’s chairman in September 2026, said in a 60 Minutes interview from December 2011 that he did not know his family was rich while he was growing up. He shared an anecdote from his childhood about his sister, who had thought her father was a security guard. #warrenbuffett #buffett #berkshirehathaway ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
+    },
+    {
+     "id": "7714516934116527373",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714516934116527373",
+     "vues": 1000000,
+     "jaime": 60100,
+     "commentaires": 3370,
+     "partages": 3366,
+     "date": 1796175953,
+     "texte": "Warren Buffett said he didn’t think his son, Howard Buffett, a farmer, “is entitled to be given a farm just because his last name is Buffett” during a December 2011 interview with 60 Minutes. “We didn’t want them to see the world, you know, through the lens of a super rich kid that got everything he wanted,” Buffett said. #news #warrenbuffett #wealth #billionaire #moneytok ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714516934116527373?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "60531bf4dd",
+   "score": 1296,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 8438000,
+   "jaime": 679900,
+   "commentaires": 12656,
+   "hashtags_viraux": [
+    "agreetodisagree",
+    "ladbible",
+    "ladbibleoriginal",
+    "warrenbuffett",
+    "berkshirehathaway",
+    "oracleofomaha",
+    "breakingnews",
+    "investing"
+   ],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
@@ -1636,15 +1840,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 142300,
+     "commentaires": 3640,
+     "partages": 6508,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "1cc14fa91d",
    "score": 402,
    "derniere_vue": 1796257095.66815,
-   "vues": 1100000,
-   "jaime": 144900,
-   "commentaires": 1598,
+   "vues": 2200000,
+   "jaime": 287200,
+   "commentaires": 5238,
    "hashtags_viraux": [],
    "medias": 9,
    "tendance": {
@@ -2144,8 +2362,8 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
-   "titre": "Crise humanitaire à Gaza : inondations catastrophiques",
-   "resume": "Les pluies torrentielles ont transformé les rues de Gaza en rivières, inondant 20 000 tentes selon les autorités locales. Les conditions météorologiques devraient empirer, aggravant la situation déjà critique.",
+   "titre": "Crise humanitaire à Gaza cet hiver",
+   "resume": "Plus de 20 000 tentes ont été inondées par les pluies dans la bande de Gaza, où les conditions météorologiques devraient empirer. Les habitants affrontent un hiver difficile sans abri suffisant.",
    "mots_cles": [
     "Gaza",
     "inondations",
@@ -2155,15 +2373,15 @@
    ],
    "mots_cles_en": [
     "Gaza",
-    "floods",
+    "flooding",
     "humanitarian crisis",
     "tents",
     "Palestine"
    ],
    "hashtags": [
+    "crisehumanitaire",
     "gaza",
     "inondations",
-    "crisehumanitaire",
     "palestine",
     "urgence"
    ],
@@ -2175,10 +2393,10 @@
      "id": "7714839879154175246",
      "compte": "cnn",
      "url": "https://www.tiktok.com/@cnn/video/7714839879154175246",
-     "vues": 833000,
-     "jaime": 161100,
-     "commentaires": 5785,
-     "partages": 12500,
+     "vues": 938100,
+     "jaime": 186100,
+     "commentaires": 6551,
+     "partages": 14700,
      "date": 1796252100,
      "texte": "Palestinians are bracing for another winter in Gaza, where rain has turned streets into rivers. According to the government media office in Gaza, 20,000 tents have been flooded so far, and weather conditions are expected to worsen. CNN’s Jeremy Diamond reports.",
      "indisponible": false,
@@ -2186,17 +2404,17 @@
     }
    ],
    "sous_seuils": false,
-   "id": "8767986b6e",
-   "score": 332,
-   "derniere_vue": 1796307329.9258878,
-   "vues": 833000,
-   "jaime": 161100,
-   "commentaires": 5785,
+   "id": "d3f2a1ac41",
+   "score": 347,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 938100,
+   "jaime": 186100,
+   "commentaires": 6551,
    "hashtags_viraux": [],
-   "medias": 9,
+   "medias": 18,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T13:15:04+01:00"
+   "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
    "titre": "Police américaine réduite à deux agents",
@@ -2252,84 +2470,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T15:15:41+01:00"
-  },
-  {
-   "titre": "Héritage Buffett : Howard découvre tard sa fortune familiale",
-   "resume": "Howard Buffett, fils de Warren, révèle dans une interview qu’il a ignoré sa richesse pendant son enfance. Son père, Warren, avait insisté pour qu’il grandisse sans privilèges financiers évidents.",
-   "mots_cles": [
-    "Buffett",
-    "famille",
-    "fortune",
-    "éducation",
-    "Warren"
-   ],
-   "mots_cles_en": [
-    "Buffett",
-    "wealth",
-    "family",
-    "upbringing",
-    "Warren_Buffett"
-   ],
-   "hashtags": [
-    "economie",
-    "famille",
-    "fortune",
-    "usa",
-    "insolite"
-   ],
-   "insolite": 7,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714511553445285134",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714511553445285134",
-     "vues": 1600000,
-     "jaime": 122900,
-     "commentaires": 1231,
-     "partages": 2791,
-     "date": 1796174702,
-     "texte": "Howard Buffett, who succeeded his father Warren Buffett as Berkshire Hathaway’s chairman in September 2026, said in a 60 Minutes interview from December 2011 that he did not know his family was rich while he was growing up. He shared an anecdote from his childhood about his sister, who had thought her father was a security guard. #warrenbuffett #buffett #berkshirehathaway ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714511553445285134?description=1&music_info=1"
-    },
-    {
-     "id": "7714516934116527373",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7714516934116527373",
-     "vues": 1000000,
-     "jaime": 60100,
-     "commentaires": 3370,
-     "partages": 3366,
-     "date": 1796175953,
-     "texte": "Warren Buffett said he didn’t think his son, Howard Buffett, a farmer, “is entitled to be given a farm just because his last name is Buffett” during a December 2011 interview with 60 Minutes. “We didn’t want them to see the world, you know, through the lens of a super rich kid that got everything he wanted,” Buffett said. #news #warrenbuffett #wealth #billionaire #moneytok ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714516934116527373?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "b54d1a51bc",
-   "score": 321,
-   "derniere_vue": 1796235299.866527,
-   "vues": 2600000,
-   "jaime": 183000,
-   "commentaires": 4601,
-   "hashtags_viraux": [
-    "warrenbuffett",
-    "buffett",
-    "berkshirehathaway",
-    "news",
-    "wealth",
-    "billionaire",
-    "moneytok"
-   ],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T19:15:13+01:00"
   },
   {
    "titre": "Jermaine Haley, star WWE, décède à 38 ans",
@@ -3493,6 +3633,62 @@
    "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
+   "titre": "Attaque russe sur Kiev filmée par caméra embarquée",
+   "resume": "Une vidéo montre un projectile frappant le centre de Kiev lors d’une attaque russe. Les autorités ukrainiennes signalent des frappes répétées malgré les défenses antiaériennes en place.",
+   "mots_cles": [
+    "Ukraine",
+    "Kiev",
+    "attaque",
+    "Russie",
+    "guerre"
+   ],
+   "mots_cles_en": [
+    "Ukraine",
+    "Kyiv",
+    "attack",
+    "Russia",
+    "war"
+   ],
+   "hashtags": [
+    "ukraine",
+    "kiev",
+    "guerre",
+    "attaque",
+    "russie"
+   ],
+   "insolite": 7,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715028780015815949",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715028780015815949",
+     "vues": 847700,
+     "jaime": 48300,
+     "commentaires": 593,
+     "partages": 3436,
+     "date": 1796295136,
+     "texte": "Dashcam footage captured the moment a projectile struck central Kyiv during a Russian attack on the Ukrainian capital on Wednesday. Local authorities reported strikes across Kyiv as air defenses worked to intercept incoming Russian missiles and drones. Ukraine’s emergency services said on Telegram that the strikes killed 10 people and injured more than 50.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715028780015815949?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "8d958d9a69",
+   "score": 216,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 847700,
+   "jaime": 48300,
+   "commentaires": 593,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T17:16:44+01:00"
+  },
+  {
    "titre": "Indonésie : la roupie s’effondre à un record",
    "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar (Rp18 400/$), sous l’effet de l’incertitude financière mondiale et des taux américains. Une crise qui pèse sur l’économie locale.",
    "mots_cles": [
@@ -4188,62 +4384,6 @@
    "vu_le": "2026-12-01T18:22:40+01:00"
   },
   {
-   "titre": "Démission spectaculaire d’un chef de police américain",
-   "resume": "Un chef de police en Pennsylvanie a démissionné après qu’une ville ait réduit sa force à seulement deux officiers. La décision, prise lors d’une réunion houleuse, a provoqué des tensions locales.",
-   "mots_cles": [
-    "police",
-    "démission",
-    "Pennsylvanie",
-    "réduction",
-    "budget"
-   ],
-   "mots_cles_en": [
-    "police",
-    "resignation",
-    "Pennsylvania",
-    "budget cuts",
-    "USA"
-   ],
-   "hashtags": [
-    "police",
-    "démission",
-    "masontown",
-    "budget",
-    "étatsunis"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714837454276152589",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
-     "vues": 4600000,
-     "jaime": 470100,
-     "commentaires": 4658,
-     "partages": 13200,
-     "date": 1796250599,
-     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "baecf40df9",
-   "score": 168,
-   "derniere_vue": 1796300094.9862194,
-   "vues": 4600000,
-   "jaime": 470100,
-   "commentaires": 4658,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T03:20:14+01:00"
-  },
-  {
    "titre": "Séisme en Californie : alerte et dégâts mineurs",
    "resume": "Un séisme de magnitude 5.0 secoue le sud de la Californie, provoquant des perturbations mineures. Les autorités restent en alerte pour évaluer les conséquences.",
    "mots_cles": [
@@ -4316,82 +4456,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
-  },
-  {
-   "titre": "Mort de Warren Buffett : héritage financier et philanthropie",
-   "resume": "Warren Buffett, surnommé l’Oracle d’Omaha, est décédé à 96 ans après une vie marquée par une fortune de 158 milliards. Il avait promis de donner presque tout son argent.",
-   "mots_cles": [
-    "Warren Buffett",
-    "mort",
-    "philanthropie",
-    "Berkshire Hathaway",
-    "fortune"
-   ],
-   "mots_cles_en": [
-    "Warren Buffett",
-    "death",
-    "philanthropy",
-    "Berkshire Hathaway",
-    "wealth"
-   ],
-   "hashtags": [
-    "warrenbuffett",
-    "mort",
-    "philanthropie",
-    "economie",
-    "actualite"
-   ],
-   "insolite": 4,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714659991952559373",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714659991952559373",
-     "vues": 1100000,
-     "jaime": 90500,
-     "commentaires": 1856,
-     "partages": 2189,
-     "date": 1796209317,
-     "texte": "Warren Buffett amassed an estimated $158 billion fortune during his lifetime, but never felt the need to upgrade to a more extravagant home. The legendary investor bought his five-bedroom house in Omaha, Nebraska, in 1958 for just $31,500 and continued to live there for nearly seven decades, until his death aged 96. In a 2010 letter to Berkshire Hathaway shareholders, Buffett described the propert",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714659991952559373?description=1&music_info=1"
-    },
-    {
-     "id": "7714506416861498655",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
-     "vues": 936000,
-     "jaime": 89400,
-     "commentaires": 2732,
-     "partages": 5731,
-     "date": 1796173507,
-     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "c43a7cb19b",
-   "score": 157,
-   "derniere_vue": 1796307329.9258878,
-   "vues": 2036000,
-   "jaime": 179900,
-   "commentaires": 4588,
-   "hashtags_viraux": [
-    "warrenbuffett",
-    "berkshirehathaway",
-    "oracleofomaha",
-    "breakingnews",
-    "investing"
-   ],
-   "medias": null,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T15:15:41+01:00"
   },
   {
    "titre": "Danemark : polémique après émission sur le harcèlement",
@@ -5412,6 +5476,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
+   "titre": "Affaire judiciaire massive contre Barrio 18",
+   "resume": "Plus de 560 membres présumés du gang Barrio 18 sont jugés au Salvador pour des milliers de crimes, dont meurtres et extorsions. Ce procès historique pourrait marquer un tournant dans la lutte contre les gangs en Amérique centrale.",
+   "mots_cles": [
+    "Barrio 18",
+    "gang",
+    "Salvador",
+    "procès",
+    "crimes"
+   ],
+   "mots_cles_en": [
+    "Barrio 18",
+    "gang",
+    "El Salvador",
+    "trial",
+    "crimes"
+   ],
+   "hashtags": [
+    "gang",
+    "salvador",
+    "procès",
+    "barrio18",
+    "justice"
+   ],
+   "insolite": 8,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714654975632346381",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
+     "vues": 1200000,
+     "jaime": 146300,
+     "commentaires": 1594,
+     "partages": 4569,
+     "date": 1796208180,
+     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "789b5dfb39",
+   "score": 121,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 1200000,
+   "jaime": 146300,
+   "commentaires": 1594,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
    "titre": "Justice : procès historique contre gang Barrio 18",
@@ -7092,6 +7212,62 @@
    "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
+   "titre": "Amende de Netflix pour blague sur statue de David",
+   "resume": "Netflix a écopé d’une amende de 420 000 euros pour une blague jugée indécente sur le pénis de la statue de David de Michel-Ange. L’affaire relance le débat sur la censure et l’humour.",
+   "mots_cles": [
+    "Netflix",
+    "amende",
+    "statue David",
+    "censure",
+    "blague"
+   ],
+   "mots_cles_en": [
+    "Netflix",
+    "fine",
+    "David statue",
+    "censorship",
+    "joke"
+   ],
+   "hashtags": [
+    "netflix",
+    "amende",
+    "statue",
+    "censure",
+    "blague"
+   ],
+   "insolite": 8,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714436202073525526",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714436202073525526",
+     "vues": 885200,
+     "jaime": 60100,
+     "commentaires": 656,
+     "partages": 3977,
+     "date": 1796157121,
+     "texte": "Netflix reçoit une amende de 420 000 euros pour cette blague sur le pénis d’une statue de David de Michelangelo.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714436202073525526?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "bd3c28a2b2",
+   "score": 56,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 885200,
+   "jaime": 60100,
+   "commentaires": 656,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T15:15:41+01:00"
+  },
+  {
    "titre": "Séisme magnitude 5, Manhattan Beach, Californie",
    "resume": "Un séisme de magnitude 5,0 a secoué Manhattan Beach, provoquant des secousses dans plusieurs foyers. Aucun dommage majeur n’a été signalé immédiatement.",
    "mots_cles": [
@@ -7520,67 +7696,6 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
-   "titre": "Netflix amende pour blague sur statue de David",
-   "resume": "Netflix a écopé d’une amende de 420 000 euros pour une blague jugée irrespectueuse envers le pénis de la statue de David de Michel-Ange. Une polémique culturelle.",
-   "mots_cles": [
-    "Netflix",
-    "amende",
-    "statue David",
-    "Michel-Ange",
-    "polémique"
-   ],
-   "mots_cles_en": [
-    "Netflix",
-    "fine",
-    "David statue",
-    "Michelangelo",
-    "controversy"
-   ],
-   "hashtags": [
-    "netflix",
-    "amende",
-    "statue",
-    "polémique",
-    "culture"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714439748890184999",
-     "compte": "bfmtv",
-     "url": "https://www.tiktok.com/@bfmtv/video/7714439748890184999",
-     "vues": 740700,
-     "jaime": 27600,
-     "commentaires": 2431,
-     "partages": 4010,
-     "date": 1796157961,
-     "texte": "Inflation alimentaire: \"La consommation a craqué en novembre\", observe le patron des magasins U #sinformersurtiktok #magasins #U #inflation #alimenataire",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714439748890184999?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "bd3c28a2b2",
-   "score": 41,
-   "derniere_vue": 1796307329.9258878,
-   "vues": 740700,
-   "jaime": 27600,
-   "commentaires": 2431,
-   "hashtags_viraux": [
-    "sinformersurtiktok",
-    "magasins",
-    "inflation",
-    "alimenataire"
-   ],
-   "medias": 20,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T15:15:41+01:00"
-  },
-  {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
    "resume": "Un garçon de trois ans a quitté clandestinement son domicile pour parcourir un demi-mile jusqu'à la maison de sa grand-mère en Idaho. Les caméras de sécurité ont capturé toute la fugue.",
    "mots_cles": [
@@ -7638,41 +7753,41 @@
    "vu_le": "2026-11-30T12:45:55+01:00"
   },
   {
-   "titre": "Distributeur automatique de plats avec accessoires érotiques en France",
-   "resume": "Des gérants ont ajouté des sex-toys dans les cases vides d’un distributeur de plats pour attirer les clients. Une initiative originale, mais controversée, pour remplir les stocks.",
+   "titre": "Distributeur de plats avec accessoires érotiques",
+   "resume": "Un distributeur automatique en France propose des accessoires érotiques pour combler les cases vides. Cette initiative originale vise à attirer une clientèle variée avec des produits insolites.",
    "mots_cles": [
     "distributeur",
-    "sex-toys",
-    "initiative",
+    "accessoires",
+    "érotisme",
     "France",
-    "original"
+    "insolite"
    ],
    "mots_cles_en": [
     "vending machine",
-    "sex toys",
-    "initiative",
+    "adult toys",
     "France",
-    "unusual"
+    "unusual",
+    "erotica"
    ],
    "hashtags": [
+    "insolite",
     "distributeur",
-    "sextoys",
-    "initiative",
+    "érotisme",
     "france",
     "original"
    ],
    "insolite": 10,
    "categorie": "insolite",
-   "ville_france": "",
+   "ville_france": "France",
    "videos": [
     {
      "id": "7714762114191084822",
      "compte": "tf1info",
      "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
-     "vues": 1100000,
-     "jaime": 86800,
-     "commentaires": 739,
-     "partages": 41200,
+     "vues": 1300000,
+     "jaime": 103600,
+     "commentaires": 858,
+     "partages": 48900,
      "date": 1796241600,
      "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
      "sous_seuils": true,
@@ -7681,17 +7796,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "1cee73b5d9",
-   "score": 38,
-   "derniere_vue": 1796300094.9862194,
-   "vues": 1100000,
-   "jaime": 86800,
-   "commentaires": 739,
+   "id": "0589ff3492",
+   "score": 39,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 1300000,
+   "jaime": 103600,
+   "commentaires": 858,
    "hashtags_viraux": [],
-   "medias": 2,
+   "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T13:15:04+01:00"
+   "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
    "titre": "Astuce endormissement par Marine Musique",
@@ -8024,62 +8139,60 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
-   "titre": "GTA 6 honore la fille d'un développeur décédée",
-   "resume": "Le jeu GTA 6 inclut un mémorial dédié à la petite fille d'un des développeurs de Rockstar, décédée pendant la production. Cette initiative émotive rend hommage aux pertes personnelles au sein de l'équipe.",
+   "titre": "Vol de croquette par un rapace au Japon",
+   "resume": "Une touriste au Japon découvre trop tard des panneaux d’avertissement contre les oiseaux après qu’un rapace ait volé sa croquette. L’incident a surpris les témoins sur place.",
    "mots_cles": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
+    "Japon",
+    "rapace",
+    "vol",
+    "croquette",
+    "plage"
    ],
    "mots_cles_en": [
-    "G",
-    "T",
-    "A",
-    " ",
-    "6",
-    ","
+    "Japan",
+    "bird of prey",
+    "theft",
+    "croquette",
+    "beach"
    ],
    "hashtags": [
-    "gta6",
-    "memorial",
-    "rockstar",
-    "hommage",
-    "gaming"
+    "japon",
+    "rapace",
+    "vol",
+    "insolite",
+    "plage"
    ],
-   "insolite": 5,
-   "categorie": "culture",
+   "insolite": 9,
+   "categorie": "insolite",
    "ville_france": "",
    "videos": [
     {
-     "id": "7712829464136191246",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712829464136191246",
-     "vues": 1600000,
-     "jaime": 136300,
-     "commentaires": 410,
-     "partages": 9397,
-     "date": 1795783110,
-     "texte": "GTA 6 features a touching in-game memorial dedicated to loved ones lost by Rockstar Games staff, including the baby daughter of one developer. The developer, who lost their daughter during the game’s development, shared a heartbreaking tribute to little Evelyn, born on April 8, 2023, writing: ‘To the baby we lost, we named you Evelyn. You will forever be in our hearts.’ Now being played by million",
+     "id": "7714890859153607967",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7714890859153607967",
+     "vues": 726200,
+     "jaime": 38500,
+     "commentaires": 2278,
+     "partages": 6593,
+     "date": 1796263018,
+     "texte": "A woman snacking near the beach in Japan says she didn't notice the bird warning signs until moments after one swooped in to steal her croquette. \"This wasn't some cute little seaside bird,\" she said. \"It was literally a bird of prey!\"",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829464136191246?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7714890859153607967?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "13f86707a5",
-   "score": 21,
-   "derniere_vue": 1795967139.731179,
-   "vues": 1600000,
-   "jaime": 136300,
-   "commentaires": 410,
+   "id": "2e2f5922db",
+   "score": 25,
+   "derniere_vue": 1796314593.8399668,
+   "vues": 726200,
+   "jaime": 38500,
+   "commentaires": 2278,
    "hashtags_viraux": [],
-   "medias": 0,
+   "medias": 2,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-29T16:45:48+01:00"
+   "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
    "titre": "Homme pakistanais gagne 10 000 roupies pour coup de cricket",
