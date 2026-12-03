@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-03T11:13:37+01:00",
+ "maj": "2026-12-03T13:15:04+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:23+01:00"
+   "le": "2026-12-03T13:11:33+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:26+01:00"
+   "le": "2026-12-03T13:11:36+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:30+01:00"
+   "le": "2026-12-03T13:11:40+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:33+01:00"
+   "le": "2026-12-03T13:11:46+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:37+01:00"
+   "le": "2026-12-03T13:11:52+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T11:10:40+01:00"
+   "le": "2026-12-03T13:11:55+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:43+01:00"
+   "le": "2026-12-03T13:11:59+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:47+01:00"
+   "le": "2026-12-03T13:12:02+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:51+01:00"
+   "le": "2026-12-03T13:12:06+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:54+01:00"
+   "le": "2026-12-03T13:12:10+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:10:58+01:00"
+   "le": "2026-12-03T13:12:14+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:02+01:00"
+   "le": "2026-12-03T13:12:18+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:05+01:00"
+   "le": "2026-12-03T13:12:22+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T11:11:09+01:00"
+   "le": "2026-12-03T13:12:26+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:12+01:00"
+   "le": "2026-12-03T13:12:29+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:16+01:00"
+   "le": "2026-12-03T13:12:33+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:20+01:00"
+   "le": "2026-12-03T13:12:37+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:23+01:00"
+   "le": "2026-12-03T13:12:41+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:27+01:00"
+   "le": "2026-12-03T13:12:45+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:31+01:00"
+   "le": "2026-12-03T13:12:49+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:34+01:00"
+   "le": "2026-12-03T13:12:53+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:38+01:00"
+   "le": "2026-12-03T13:12:57+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:42+01:00"
+   "le": "2026-12-03T13:13:01+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:46+01:00"
+   "le": "2026-12-03T13:13:05+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:49+01:00"
+   "le": "2026-12-03T13:13:09+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:53+01:00"
+   "le": "2026-12-03T13:13:14+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:11:57+01:00"
+   "le": "2026-12-03T13:13:17+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T11:12:00+01:00"
+   "le": "2026-12-03T13:13:21+01:00"
   }
  },
  "lues": 809,
@@ -870,60 +870,6 @@
    "vu_le": "2026-11-30T21:10:47+01:00"
   },
   {
-   "titre": "Démission spectaculaire d’un chef de police américain",
-   "resume": "Un chef de police de Masontown (Pennsylvanie) démissionne après que la ville ait réduit son effectif à deux officiers. Il critique les 'gens stupides' ayant voté cette décision.",
-   "mots_cles": [
-    "police démission",
-    "Pennsylvanie",
-    "réduction effectifs",
-    "protestation"
-   ],
-   "mots_cles_en": [
-    "police chief resignation",
-    "Pennsylvania",
-    "force reduction",
-    "protest"
-   ],
-   "hashtags": [
-    "police",
-    "étatsunis",
-    "démission",
-    "insolite",
-    "societe"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714837454276152589",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
-     "vues": 3800000,
-     "jaime": 392000,
-     "commentaires": 3936,
-     "partages": 11400,
-     "date": 1796250599,
-     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "baecf40df9",
-   "score": 855,
-   "derniere_vue": 1796278892.0565703,
-   "vues": 3800000,
-   "jaime": 392000,
-   "commentaires": 3936,
-   "hashtags_viraux": [],
-   "medias": 5,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T03:20:14+01:00"
-  },
-  {
    "titre": "Enfants : thérapie contre le cancer et joie retrouvée",
    "resume": "Un enfant, Lewie, retrouve la joie après avoir perdu ses cheveux à cause d’un traitement contre la leucémie. Sa mère partage une vidéo touchante de son bonheur face au vent.",
    "mots_cles": [
@@ -1280,15 +1226,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
+    },
+    {
+     "id": "7714385051231849767",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714385051231849767",
+     "vues": 963400,
+     "jaime": 158600,
+     "commentaires": 1228,
+     "partages": 13400,
+     "date": 1796145242,
+     "texte": "L’acteur britannique Michael Caine est décédé à l’âge de 93 ans.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714385051231849767?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "1dd04880c5",
    "score": 573,
    "derniere_vue": 1796285616.035834,
-   "vues": 4900000,
-   "jaime": 816600,
-   "commentaires": 6211,
+   "vues": 5863400,
+   "jaime": 975200,
+   "commentaires": 7439,
    "hashtags_viraux": [
     "news",
     "michaelcaine",
@@ -1839,6 +1799,90 @@
    "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
+   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams mondiaux",
+   "resume": "Bad Bunny reste l’artiste le plus streamé au monde en 2026 selon Spotify Wrapped. Les tendances musicales révèlent les préférences globales en podcasts et musique.",
+   "mots_cles": [
+    "Spotify",
+    "Bad Bunny",
+    "musique",
+    "streams",
+    "2026"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Bad Bunny",
+    "music",
+    "streaming",
+    "2026"
+   ],
+   "hashtags": [
+    "spotifywrapped",
+    "badbunny",
+    "musique",
+    "streams",
+    "2026"
+   ],
+   "insolite": 3,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1400000,
+     "jaime": 187300,
+     "commentaires": 2223,
+     "partages": 9601,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 141600,
+     "commentaires": 3631,
+     "partages": 6490,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    },
+    {
+     "id": "7714013009177251094",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
+     "vues": 1300000,
+     "jaime": 6011,
+     "commentaires": 25,
+     "partages": 65,
+     "date": 1796058620,
+     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "777188cadc",
+   "score": 368,
+   "derniere_vue": 1796300094.9862194,
+   "vues": 3800000,
+   "jaime": 334911,
+   "commentaires": 5879,
+   "hashtags_viraux": [],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T13:15:04+01:00"
+  },
+  {
    "titre": "Culture : Top 10 des titres Spotify France 2026",
    "resume": "Spotify a révélé son classement annuel des morceaux les plus écoutés en France pour 2026. Bad Bunny domine le classement des artistes les plus streamés dans le monde.",
    "mots_cles": [
@@ -2176,6 +2220,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T19:15:13+01:00"
+  },
+  {
+   "titre": "Crise humanitaire à Gaza : inondations catastrophiques",
+   "resume": "Des pluies torrentielles ont transformé les rues de Gaza en rivières, inondant 20 000 tentes selon les autorités locales. Les conditions météorologiques devraient empirer, aggravant la situation déjà critique.",
+   "mots_cles": [
+    "Gaza",
+    "inondations",
+    "crise humanitaire",
+    "réfugiés",
+    "météo"
+   ],
+   "mots_cles_en": [
+    "Gaza",
+    "floods",
+    "humanitarian crisis",
+    "refugees",
+    "weather"
+   ],
+   "hashtags": [
+    "gaza",
+    "crisehumanitaire",
+    "inondations",
+    "météorologie",
+    "palestine"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714839879154175246",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714839879154175246",
+     "vues": 726800,
+     "jaime": 138700,
+     "commentaires": 5046,
+     "partages": 10700,
+     "date": 1796252100,
+     "texte": "Palestinians are bracing for another winter in Gaza, where rain has turned streets into rivers. According to the government media office in Gaza, 20,000 tents have been flooded so far, and weather conditions are expected to worsen. CNN’s Jeremy Diamond reports.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714839879154175246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "8767986b6e",
+   "score": 318,
+   "derniere_vue": 1796300094.9862194,
+   "vues": 726800,
+   "jaime": 138700,
+   "commentaires": 5046,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T13:15:04+01:00"
   },
   {
    "titre": "Jermaine Haley, star WWE, décède à 38 ans",
@@ -2758,15 +2857,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
+    },
+    {
+     "id": "7714654975632346381",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
+     "vues": 1100000,
+     "jaime": 137000,
+     "commentaires": 1506,
+     "partages": 4251,
+     "date": 1796208180,
+     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "58777bc7e6",
    "score": 258,
    "derniere_vue": 1796292807.9434905,
-   "vues": 1932200,
-   "jaime": 176400,
-   "commentaires": 4537,
+   "vues": 3032200,
+   "jaime": 313400,
+   "commentaires": 6043,
    "hashtags_viraux": [
     "warrenbuffett",
     "berkshirehathaway",
@@ -2782,6 +2895,66 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-03T11:13:37+01:00"
+  },
+  {
+   "titre": "Retour des loups directs : deux nouveau-nés génétiquement créés",
+   "resume": "Des scientifiques ont annoncé la naissance de deux louvrayes, Baer et Ghost, grâce à la génétique. Ces animaux, issus d’un projet de réintroduction, pourraient aider à restaurer l’espèce disparue.",
+   "mots_cles": [
+    "loups",
+    "génétique",
+    "extinction",
+    "Colossal Biosciences",
+    "réintroduction"
+   ],
+   "mots_cles_en": [
+    "wolves",
+    "genetics",
+    "extinction",
+    "de-extinction",
+    "biotech"
+   ],
+   "hashtags": [
+    "loups",
+    "génétique",
+    "extinction",
+    "science",
+    "réintroduction"
+   ],
+   "insolite": 9,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714458882457881869",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
+     "vues": 1900000,
+     "jaime": 238100,
+     "commentaires": 2575,
+     "partages": 19800,
+     "date": 1796162439,
+     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "b5552eafeb",
+   "score": 249,
+   "derniere_vue": 1796300094.9862194,
+   "vues": 1900000,
+   "jaime": 238100,
+   "commentaires": 2575,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": {
+    "recherche": "france tv",
+    "pays": "FR",
+    "trafic": "1000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T13:15:04+01:00"
   },
   {
    "titre": "Espagne : victoire relative du Parti populaire",
@@ -3208,62 +3381,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T17:14:47+01:00"
-  },
-  {
-   "titre": "Retour des loups directs en laboratoire",
-   "resume": "Des scientifiques ont recréé deux loups directs, Baer et Ghost, grâce à l’ingénierie génétique. Une avancée majeure pour la biodiversité et la dé-extinction.",
-   "mots_cles": [
-    "loups",
-    "dé-extinction",
-    "génétique",
-    "Colossal Biosciences",
-    "biodiversité"
-   ],
-   "mots_cles_en": [
-    "wolves",
-    "de-extinction",
-    "genetics",
-    "Colossal Biosciences",
-    "biodiversity"
-   ],
-   "hashtags": [
-    "loups",
-    "déextinction",
-    "génétique",
-    "science",
-    "biodiversité"
-   ],
-   "insolite": 10,
-   "categorie": "science",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714458882457881869",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
-     "vues": 1200000,
-     "jaime": 153600,
-     "commentaires": 1818,
-     "partages": 13100,
-     "date": 1796162439,
-     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "6ff9843ce8",
-   "score": 219,
-   "derniere_vue": 1796213501.775147,
-   "vues": 1200000,
-   "jaime": 153600,
-   "commentaires": 1818,
-   "hashtags_viraux": [],
-   "medias": 15,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T13:11:53+01:00"
   },
   {
    "titre": "Loup-dent-de-dire réintroduit grâce à la génétique",
@@ -4014,6 +4131,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "Démission spectaculaire d’un chef de police américain",
+   "resume": "Un chef de police en Pennsylvanie a démissionné après qu’une ville ait réduit sa force à seulement deux officiers. La décision, prise lors d’une réunion houleuse, a provoqué des tensions locales.",
+   "mots_cles": [
+    "police",
+    "démission",
+    "Pennsylvanie",
+    "réduction",
+    "budget"
+   ],
+   "mots_cles_en": [
+    "police",
+    "resignation",
+    "Pennsylvania",
+    "budget cuts",
+    "USA"
+   ],
+   "hashtags": [
+    "police",
+    "démission",
+    "masontown",
+    "budget",
+    "étatsunis"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 4600000,
+     "jaime": 470100,
+     "commentaires": 4658,
+     "partages": 13200,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "baecf40df9",
+   "score": 168,
+   "derniere_vue": 1796300094.9862194,
+   "vues": 4600000,
+   "jaime": 470100,
+   "commentaires": 4658,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T03:20:14+01:00"
   },
   {
    "titre": "Séisme en Californie : alerte et dégâts mineurs",
@@ -7216,64 +7389,6 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
-   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
-   "resume": "Bad Bunny est l’artiste le plus écouté en 2026 selon Spotify Wrapped, révélant les tendances musicales de l’année. Les utilisateurs découvrent leurs statistiques personnalisées sur leurs écoutes.",
-   "mots_cles": [
-    "Spotify Wrapped",
-    "Bad Bunny",
-    "musique",
-    "2026",
-    "streams"
-   ],
-   "mots_cles_en": [
-    "Spotify Wrapped",
-    "Bad Bunny",
-    "music",
-    "2026",
-    "streaming"
-   ],
-   "hashtags": [
-    "spotifywrapped",
-    "badbunny",
-    "musique",
-    "2026",
-    "tendances"
-   ],
-   "insolite": 3,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714013009177251094",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
-     "vues": 1300000,
-     "jaime": 6011,
-     "commentaires": 25,
-     "partages": 65,
-     "date": 1796058620,
-     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47497c64b1",
-   "score": 43,
-   "derniere_vue": 1796271631.9772015,
-   "vues": 1300000,
-   "jaime": 6011,
-   "commentaires": 25,
-   "hashtags_viraux": [
-    "garnierskincar"
-   ],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T21:16:33+01:00"
-  },
-  {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
    "resume": "Un garçon de trois ans a quitté clandestinement son domicile pour parcourir un demi-mile jusqu'à la maison de sa grand-mère en Idaho. Les caméras de sécurité ont capturé toute la fugue.",
    "mots_cles": [
@@ -7329,6 +7444,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T12:45:55+01:00"
+  },
+  {
+   "titre": "Distributeur automatique de plats avec accessoires érotiques en France",
+   "resume": "Des gérants ont ajouté des sex-toys dans les cases vides d’un distributeur de plats pour attirer les clients. Une initiative originale, mais controversée, pour remplir les stocks.",
+   "mots_cles": [
+    "distributeur",
+    "sex-toys",
+    "initiative",
+    "France",
+    "original"
+   ],
+   "mots_cles_en": [
+    "vending machine",
+    "sex toys",
+    "initiative",
+    "France",
+    "unusual"
+   ],
+   "hashtags": [
+    "distributeur",
+    "sextoys",
+    "initiative",
+    "france",
+    "original"
+   ],
+   "insolite": 10,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714762114191084822",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
+     "vues": 1100000,
+     "jaime": 86800,
+     "commentaires": 739,
+     "partages": 41200,
+     "date": 1796241600,
+     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1cee73b5d9",
+   "score": 38,
+   "derniere_vue": 1796300094.9862194,
+   "vues": 1100000,
+   "jaime": 86800,
+   "commentaires": 739,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T13:15:04+01:00"
   },
   {
    "titre": "Astuce endormissement par Marine Musique",
@@ -7890,62 +8061,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T06:28:52+01:00"
-  },
-  {
-   "titre": "Livreur DHL jette PS5 au Mexique",
-   "resume": "Des images de vidéosurveillance montrent un livreur DHL tentant de lancer une boîte contenant une PlayStation 5 par-dessus le mur d'une cour résidentielle au Mexique, avant de la récupérer après un premier échec.",
-   "mots_cles": [
-    "D",
-    "H",
-    "L",
-    ",",
-    " ",
-    "P"
-   ],
-   "mots_cles_en": [
-    "D",
-    "H",
-    "L",
-    ",",
-    " ",
-    "P"
-   ],
-   "hashtags": [
-    "dhl",
-    "ps5",
-    "mexique"
-   ],
-   "insolite": 7,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712517168361049358",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712517168361049358",
-     "vues": 1600000,
-     "jaime": 100900,
-     "commentaires": 2246,
-     "partages": 10200,
-     "date": 1795710363,
-     "texte": "A DHL delivery driver has been filmed throwing a package containing a PlayStation 5 over a residential wall in Mexico. CCTV footage from November 16 shows the worker attempting to toss the box into the property’s courtyard, before retrieving it and making a second throw after his first attempt failed. The customer said the parcel was marked as fragile and arrived with visible damage to its packagi",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712517168361049358?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "9cc4566304",
-   "score": 18,
-   "derniere_vue": 1795950819.680391,
-   "vues": 1600000,
-   "jaime": 100900,
-   "commentaires": 2246,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T00:43:42+01:00"
   },
   {
    "titre": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le re",
