@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-03T07:21:43+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 133 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
    "date": "2026-12-03T05:20:44+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 133 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T20:51:38+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter"
-  },
-  {
-   "date": "2026-11-25T20:51:23+01:00",
-   "niveau": "attention",
-   "texte": "🛡️ « Bois de l'Arche, 4300 ans » non publiée : contrôle avant publication : description vide"
   }
  ]
 }
