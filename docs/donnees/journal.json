@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-03T23:20:31+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 138 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
    "date": "2026-12-03T21:19:35+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 146 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang et Nvidia »"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-11-25T21:39:38+01:00",
-   "niveau": "info",
-   "texte": "🔥 Buzz : 47 sujet(s) au-dessus des seuils — en tête : « Brésil : golden retriever sauve enfant noyé »"
-  },
-  {
-   "date": "2026-11-25T21:39:34+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 47 sujet(s) au-dessus des seuils — en tête : « Brésil : golden retriever sauve enfant noyé »"
   }

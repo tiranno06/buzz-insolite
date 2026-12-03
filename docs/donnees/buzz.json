@@ -1,448 +1,172 @@
 {
- "maj": "2026-12-03T21:19:25+01:00",
+ "maj": "2026-12-03T23:20:25+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:15:52+01:00"
+   "le": "2026-12-03T23:17:08+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:15:57+01:00"
+   "le": "2026-12-03T23:17:11+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:01+01:00"
+   "le": "2026-12-03T23:17:15+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:04+01:00"
+   "le": "2026-12-03T23:17:18+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:08+01:00"
+   "le": "2026-12-03T23:17:22+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T21:16:11+01:00"
+   "le": "2026-12-03T23:17:24+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:15+01:00"
+   "le": "2026-12-03T23:17:28+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:20+01:00"
+   "le": "2026-12-03T23:17:32+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:24+01:00"
+   "le": "2026-12-03T23:17:35+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:28+01:00"
+   "le": "2026-12-03T23:17:39+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:33+01:00"
+   "le": "2026-12-03T23:17:43+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:38+01:00"
+   "le": "2026-12-03T23:17:46+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:41+01:00"
+   "le": "2026-12-03T23:17:50+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T21:16:45+01:00"
+   "le": "2026-12-03T23:17:54+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:50+01:00"
+   "le": "2026-12-03T23:17:57+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:55+01:00"
+   "le": "2026-12-03T23:18:00+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:16:59+01:00"
+   "le": "2026-12-03T23:18:04+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:04+01:00"
+   "le": "2026-12-03T23:18:08+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:08+01:00"
+   "le": "2026-12-03T23:18:12+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:12+01:00"
+   "le": "2026-12-03T23:18:15+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:16+01:00"
+   "le": "2026-12-03T23:18:19+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:21+01:00"
+   "le": "2026-12-03T23:18:22+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:24+01:00"
+   "le": "2026-12-03T23:18:26+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:28+01:00"
+   "le": "2026-12-03T23:18:29+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:32+01:00"
+   "le": "2026-12-03T23:18:32+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:36+01:00"
+   "le": "2026-12-03T23:18:36+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:40+01:00"
+   "le": "2026-12-03T23:18:40+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T21:17:43+01:00"
+   "le": "2026-12-03T23:18:43+01:00"
   }
  },
  "lues": 809,
- "retenues": 1,
+ "retenues": 2,
  "sujets": [
   {
-   "titre": "Séisme 5.0 frappe Los Angeles",
-   "resume": "Un tremblement de terre de magnitude 5.0 a secoué Los Angeles samedi matin, provoquant des perturbations à l'aéroport international. Aucune victime ni dégât majeur n'a été signalé, mais des répliques ont suivi l'événement.",
+   "titre": "Affaire Jensen Huang : tensions géopolitiques et Congrès",
+   "resume": "Le PDG de Nvidia, Jensen Huang, a témoigné devant le Sénat américain sur des soupçons de compromission avec une ancienne employée accusée d'espionnage pour la Chine. Les sénateurs, dont Elizabeth Warren, ont interrogé Huang sur ses relations passées et leur impact sur la sécurité nationale.",
    "mots_cles": [
-    "séisme",
-    "Los Angeles",
-    "aéroport",
-    "répliques",
-    "tremblement"
-   ],
-   "mots_cles_en": [
-    "earthquake",
-    "Los Angeles",
-    "airport",
-    "aftershocks",
-    "tremor"
-   ],
-   "hashtags": [
-    "seismelaxtremblementterrecalifornieurgenceactualite",
-    "earthquakelalaxdisruption"
-   ],
-   "insolite": 3,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713298224114715935",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 23400000,
-     "jaime": 2500000,
-     "commentaires": 31900,
-     "partages": 230100,
-     "date": 1795892220,
-     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
-    },
-    {
-     "id": "7712893684391480607",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
-     "vues": 5300000,
-     "jaime": 249800,
-     "commentaires": 3143,
-     "partages": 33200,
-     "date": 1795798021,
-     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
-    },
-    {
-     "id": "7713314391579462925",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 5000000,
-     "jaime": 364100,
-     "commentaires": 3175,
-     "partages": 20600,
-     "date": 1795895954,
-     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
-    },
-    {
-     "id": "7713291317291273511",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713291317291273511",
-     "vues": 4900000,
-     "jaime": 171300,
-     "commentaires": 3885,
-     "partages": 158300,
-     "date": 1795890585,
-     "texte": "Images @Remy Buisine ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713291317291273511?description=1&music_info=1"
-    },
-    {
-     "id": "7713365098818981134",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 4400000,
-     "jaime": 215700,
-     "commentaires": 1996,
-     "partages": 8443,
-     "date": 1795907777,
-     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
-    },
-    {
-     "id": "7713278812795997471",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
-     "vues": 4200000,
-     "jaime": 248400,
-     "commentaires": 1711,
-     "partages": 9240,
-     "date": 1795887687,
-     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
-    },
-    {
-     "id": "7713284591586381086",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713284591586381086",
-     "vues": 1700000,
-     "jaime": 90500,
-     "commentaires": 2949,
-     "partages": 16000,
-     "date": 1795889030,
-     "texte": "BREAKING: A significant earthquake shakes Los Angeles, shattering windows at LAX as airport crews rush to sweep up broken glass. The tremor struck just miles off the coast near Manhattan Beach, minutes from the busy airport during holiday travel. Fox News correspondent Natalie Chuck was preparing for a live hit at the terminal when the ground began to shake: “It was extremely heavy. I have never f",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713284591586381086?description=1&music_info=1"
-    },
-    {
-     "id": "7713317854027746593",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
-     "vues": 1600000,
-     "jaime": 156600,
-     "commentaires": 1514,
-     "partages": 6359,
-     "date": 1795896763,
-     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
-    },
-    {
-     "id": "7713651878193614094",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713651878193614094",
-     "vues": 1900000,
-     "jaime": 226700,
-     "commentaires": 793,
-     "partages": 1349,
-     "date": 1795974566,
-     "texte": "A mother was playing with her baby when a magnitude 5.0 earthquake struck Manhattan Beach, California, suddenly shaking the home and interrupting the sweet moment. The earthquake rattled communities throughout Southern California, prompting residents to react as buildings and homes shook. The tremor was followed by aftershocks, according to reports.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
-    },
-    {
-     "id": "7713381885413494030",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713381885413494030",
-     "vues": 1500000,
-     "jaime": 66300,
-     "commentaires": 546,
-     "partages": 6009,
-     "date": 1795911694,
-     "texte": "A preliminary 5.0-magnitude earthquake and multiple aftershocks rocked Southern California on Saturday morning, according to the U.S. Geological Survey. Security camera footage shows the impact of the earthquake at a grocery store near Los Angeles. #earthquake #losangeles #la #california #socal ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713381885413494030?description=1&music_info=1"
-    },
-    {
-     "id": "7713908843624795405",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7713908843624795405",
-     "vues": 1400000,
-     "jaime": 156700,
-     "commentaires": 1643,
-     "partages": 22900,
-     "date": 1796034376,
-     "texte": "Indonesia’s rupiah has fallen to a record low of Rp18,400 per U.S. dollar, meaning $1 now exchanges for Rp18,400, while $55 is enough to surpass the 1 million rupiah mark.  The currency's weakening has been driven by a combination of global financial uncertainty, expectations of higher U.S. interest rates, concerns over potential foreign capital outflows and domestic economic pressures.  #indonesi",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713908843624795405?description=1&music_info=1"
-    },
-    {
-     "id": "7713670831854898454",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713670831854898454",
-     "vues": 2400000,
-     "jaime": 252600,
-     "commentaires": 1708,
-     "partages": 10300,
-     "date": 1795978921,
-     "texte": "Une célébrité danoise de 112 ans rattrapée par son passé nazi, alors qu’elle allait lancer une télé-réalité.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713670831854898454?description=1&music_info=1"
-    },
-    {
-     "id": "7714004757639105806",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714004757639105806",
-     "vues": 1300000,
-     "jaime": 128600,
-     "commentaires": 1351,
-     "partages": 2501,
-     "date": 1796056706,
-     "texte": "A quiet moment between a mother and her baby turned frightening when a 5.0-magnitude earthquake struck Southern California on Saturday morning. The tremor rattled buildings, set off car alarms and even forced a plane to abort its landing at Los Angeles International Airport, although no major damage was reported. 🎥 @Kelsey  #california #earthquake #news #hardnews #usa ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714004757639105806?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "0e20f9d396",
-   "score": 16481,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 59000000,
-   "jaime": 4827300,
-   "commentaires": 56314,
-   "hashtags_viraux": [],
-   "medias": 16,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-11-29T22:57:29+01:00",
-   "video_id": "20261130-135134-1"
-  },
-  {
-   "titre": "Statue Christ-Rédempteur au-dessus des nuages",
-   "resume": "Des images aériennes montrent la statue emblématique du Christ-Rédempteur de Rio flottant au-dessus des nuages. Ce phénomène visuel spectaculaire a été capturé depuis un hélicoptère.",
-   "mots_cles": [
-    "Christ-Rédempteur",
-    "Rio",
-    "nuage",
-    "statue",
-    "phénomène"
-   ],
-   "mots_cles_en": [
-    "Christ the Redeemer",
-    "Rio",
-    "clouds",
-    "statue",
-    "phenomenon"
-   ],
-   "hashtags": [
-    "christredeemerrionuagebrésilviral",
-    "floatingstatueaerialview"
-   ],
-   "insolite": 9,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712775661743557902",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712775661743557902",
-     "vues": 21200000,
-     "jaime": 4800000,
-     "commentaires": 23700,
-     "partages": 261800,
-     "date": 1795770583,
-     "texte": "Helicopter footage captures a breathtaking view of Christ the Redeemer seemingly floating above a sea of clouds in Rio de Janeiro, Brazil, as the aircraft flies high above the city. The iconic statue, which stands atop Mount Corcovado, overlooks Rio and is a symbol of Christianity. The person who shared the footage described the experience as witnessing ‘something divine’. 🎥 Instagtam / cheezewino",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712775661743557902?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "ef9567d82c",
-   "score": 3504,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 21200000,
-   "jaime": 4800000,
-   "commentaires": 23700,
-   "hashtags_viraux": [],
-   "medias": 13,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Affaire Jensen Huang et Nvidia",
-   "resume": "Le PDG de Nvidia, Jensen Huang, est interrogé par le Sénat américain sur une possible compromission avec une espionne chinoise. Les accusations concernent des liens avec Alice Huang, ex-employée accusée d’espionnage.",
-   "mots_cles": [
-    "Jensen Huang",
     "Nvidia",
     "espionnage",
-    "Sénat",
-    "Chine"
+    "Chine",
+    "Congrès",
+    "Jensen Huang"
    ],
    "mots_cles_en": [
-    "Jensen Huang",
     "Nvidia",
     "espionage",
-    "Senate",
-    "China"
+    "China",
+    "Congress",
+    "Jensen Huang"
    ],
    "hashtags": [
-    "nvidiaespionnage",
-    "jensenhuang",
-    "techsecurité",
-    "actualitépolitique",
-    "chinoisetech"
+    "nvidiaespionnagechinecongrestech",
+    "jensenhuang"
    ],
-   "insolite": 7,
+   "insolite": 8,
    "categorie": "tech",
    "ville_france": "",
    "videos": [
@@ -450,29 +174,56 @@
      "id": "7715108982876114190",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 1800000,
-     "jaime": 124400,
-     "commentaires": 4090,
-     "partages": 6076,
+     "vues": 2400000,
+     "jaime": 172400,
+     "commentaires": 5671,
+     "partages": 8233,
      "date": 1796313806,
      "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
-     "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
+    },
+    {
+     "id": "7715040833627606285",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
+     "vues": 2800000,
+     "jaime": 284000,
+     "commentaires": 2280,
+     "partages": 4775,
+     "date": 1796297943,
+     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
     },
     {
      "id": "7714747585428311329",
      "compte": "hugodecrypte",
      "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
      "vues": 1700000,
-     "jaime": 226600,
-     "commentaires": 2876,
-     "partages": 11700,
+     "jaime": 235700,
+     "commentaires": 2975,
+     "partages": 12100,
      "date": 1796229652,
      "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7715118171279068429",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715118171279068429",
+     "vues": 1200000,
+     "jaime": 59400,
+     "commentaires": 2058,
+     "partages": 2637,
+     "date": 1796315941,
+     "texte": "Nvidia CEO Jensen Huang testified before Congress Thursday amid national security and potential chip smuggling concerns. #jensenhuang",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715118171279068429?description=1&music_info=1"
     },
     {
      "id": "7715127233479707918",
@@ -487,36 +238,26 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
-    },
-    {
-     "id": "7715118171279068429",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715118171279068429",
-     "vues": 838100,
-     "jaime": 40100,
-     "commentaires": 1422,
-     "partages": 1808,
-     "date": 1796315941,
-     "texte": "Nvidia CEO Jensen Huang testified before Congress Thursday amid national security and potential chip smuggling concerns. #jensenhuang",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715118171279068429?description=1&music_info=1"
     }
    ],
-   "sous_seuils": true,
-   "id": "920e74bd6d",
-   "score": 2620,
-   "derniere_vue": 1796329155.696883,
-   "vues": 5260400,
-   "jaime": 439400,
-   "commentaires": 9060,
+   "sous_seuils": false,
+   "id": "3bc3b3c3a9",
+   "score": 7839,
+   "derniere_vue": 1796336416.2867448,
+   "vues": 9022300,
+   "jaime": 799800,
+   "commentaires": 13656,
    "hashtags_viraux": [
     "jensenhuang"
    ],
-   "medias": 21,
-   "tendance": null,
+   "medias": 15,
+   "tendance": {
+    "recherche": "dow jones industrial average",
+    "pays": "US",
+    "trafic": "2000+"
+   },
    "statut": "nouveau",
-   "vu_le": "2026-12-03T21:19:25+01:00"
+   "vu_le": "2026-12-03T23:20:25+01:00"
   },
   {
    "titre": "Séisme magnitude 5,0 secoue l'aéroport LAX",
@@ -907,30 +648,27 @@
    "vu_le": "2026-12-03T11:13:37+01:00"
   },
   {
-   "titre": "Démission spectaculaire d’un chef de police",
-   "resume": "Un chef de police américain a démissionné après qu’une ville de Pennsylvanie ait réduit sa force à seulement deux officiers. La décision a provoqué une vive polémique lors d’une réunion publique houleuse.",
+   "titre": "Démission spectaculaire chef police petite ville",
+   "resume": "Un chef de police américain a démissionné en pleine réunion publique après que les habitants de Masontown, en Pennsylvanie, aient voté pour réduire son effectif à seulement deux officiers. L’homme a critiqué les « gens stupides » ayant pris cette décision.",
    "mots_cles": [
     "police",
     "démission",
     "Pennsylvanie",
     "réduction",
-    "force"
+    "effectifs"
    ],
    "mots_cles_en": [
     "police",
     "resignation",
     "Pennsylvania",
-    "force reduction",
-    "controversy"
+    "force",
+    "reduction"
    ],
    "hashtags": [
-    "police",
-    "démission",
-    "pennsylvanie",
-    "réductionforce",
-    "actualitéusa"
+    "policedémissionusapetitevilleinsolite",
+    "masontown"
    ],
-   "insolite": 5,
+   "insolite": 7,
    "categorie": "societe",
    "ville_france": "",
    "videos": [
@@ -938,10 +676,10 @@
      "id": "7714837454276152589",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
-     "vues": 5300000,
-     "jaime": 544100,
-     "commentaires": 5425,
-     "partages": 15400,
+     "vues": 6100000,
+     "jaime": 636900,
+     "commentaires": 6193,
+     "partages": 18100,
      "date": 1796250599,
      "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
      "indisponible": false,
@@ -949,17 +687,17 @@
     }
    ],
    "sous_seuils": false,
-   "id": "c88ca6ada6",
-   "score": 1301,
-   "derniere_vue": 1796314593.8399668,
-   "vues": 5300000,
-   "jaime": 544100,
-   "commentaires": 5425,
+   "id": "8a33ca2139",
+   "score": 1308,
+   "derniere_vue": 1796336416.2867448,
+   "vues": 6100000,
+   "jaime": 636900,
+   "commentaires": 6193,
    "hashtags_viraux": [],
-   "medias": 5,
+   "medias": 7,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T17:16:44+01:00"
+   "vu_le": "2026-12-03T23:20:25+01:00"
   },
   {
    "titre": "Héritage de Warren Buffett et fortune colossale",
@@ -1100,15 +838,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    },
+    {
+     "id": "7715127233479707918",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715127233479707918",
+     "vues": 1800000,
+     "jaime": 98100,
+     "commentaires": 1362,
+     "partages": 10300,
+     "date": 1796318051,
+     "texte": "Asked by Sen. Chris Van Hollen (D-MD) about the timeline of his sexual relationship with Alice Huang, the former head of Megaspeed accused of having ties to Chinese intelligence, Nvidia CEO Jensen Huang said it began around late 2024 and ended in late 2025 or early 2026. Van Hollen asked if Huang would agree that a sexual relationship “with a big recipient of Nvidia chips is not normal.” Huang rep",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "60531bf4dd",
    "score": 1296,
    "derniere_vue": 1796314593.8399668,
-   "vues": 9538000,
-   "jaime": 822400,
-   "commentaires": 16300,
+   "vues": 11338000,
+   "jaime": 920500,
+   "commentaires": 17662,
    "hashtags_viraux": [
     "agreetodisagree",
     "ladbible",
@@ -1316,6 +1068,101 @@
    "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
+   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
+   "resume": "Bad Bunny est l’artiste le plus streamé de l’année 2026 selon Spotify Wrapped, révélant les tendances musicales mondiales. Une vague de curiosité autour des « Audio Twins » (utilisateurs aux goûts musicaux similaires) a aussi émergé sur les réseaux.",
+   "mots_cles": [
+    "Spotify",
+    "Wrapped",
+    "Bad Bunny",
+    "musique",
+    "streams"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Wrapped",
+    "Bad Bunny",
+    "music",
+    "streams"
+   ],
+   "hashtags": [
+    "spotifywrappedbadbunnymusiquestreams2026",
+    "audiotwins"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1700000,
+     "jaime": 235700,
+     "commentaires": 2975,
+     "partages": 12100,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 1300000,
+     "jaime": 123900,
+     "commentaires": 2258,
+     "partages": 9515,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 143000,
+     "commentaires": 3664,
+     "partages": 6539,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    },
+    {
+     "id": "7714654975632346381",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
+     "vues": 1300000,
+     "jaime": 156700,
+     "commentaires": 1683,
+     "partages": 4942,
+     "date": 1796208180,
+     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "47497c64b1",
+   "score": 773,
+   "derniere_vue": 1796336416.2867448,
+   "vues": 5400000,
+   "jaime": 659300,
+   "commentaires": 10580,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T19:18:07+01:00"
+  },
+  {
    "titre": "Chef de police démissionne après réduction brutale",
    "resume": "Un chef de police américain démissionne après qu’une ville de Pennsylvanie a réduit sa force à seulement deux officiers. Une réunion publique tendue a révélé des tensions entre les habitants et les autorités locales sur la sécurité.",
    "mots_cles": [
@@ -1488,132 +1335,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-02T09:09:50+01:00"
-  },
-  {
-   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
-   "resume": "Bad Bunny est l’artiste le plus streamé au monde en 2026 selon Spotify Wrapped. La plateforme révèle aussi les tendances musicales et podcasts de l’année.",
-   "mots_cles": [
-    "Spotify",
-    "Wrapped",
-    "Bad Bunny",
-    "musique",
-    "2026"
-   ],
-   "mots_cles_en": [
-    "Spotify",
-    "Wrapped",
-    "Bad Bunny",
-    "music",
-    "2026"
-   ],
-   "hashtags": [
-    "spotifywrapped",
-    "badbunny",
-    "musique2026",
-    "tendances",
-    "culture"
-   ],
-   "insolite": 3,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1600000,
-     "jaime": 215400,
-     "commentaires": 2699,
-     "partages": 11100,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7714659991952559373",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714659991952559373",
-     "vues": 1100000,
-     "jaime": 93500,
-     "commentaires": 1917,
-     "partages": 2251,
-     "date": 1796209317,
-     "texte": "Warren Buffett amassed an estimated $158 billion fortune during his lifetime, but never felt the need to upgrade to a more extravagant home. The legendary investor bought his five-bedroom house in Omaha, Nebraska, in 1958 for just $31,500 and continued to live there for nearly seven decades, until his death aged 96. In a 2010 letter to Berkshire Hathaway shareholders, Buffett described the propert",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714659991952559373?description=1&music_info=1"
-    },
-    {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 942000,
-     "jaime": 91500,
-     "commentaires": 1773,
-     "partages": 7011,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
-    },
-    {
-     "id": "7714691472519384333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
-     "vues": 1100000,
-     "jaime": 141600,
-     "commentaires": 3631,
-     "partages": 6490,
-     "date": 1796216620,
-     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
-    },
-    {
-     "id": "7714013009177251094",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
-     "vues": 1300000,
-     "jaime": 6011,
-     "commentaires": 25,
-     "partages": 65,
-     "date": 1796058620,
-     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
-    },
-    {
-     "id": "7714408113197026582",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
-     "vues": 1600000,
-     "jaime": 224700,
-     "commentaires": 1158,
-     "partages": 2900,
-     "date": 1796152186,
-     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47497c64b1",
-   "score": 597,
-   "derniere_vue": 1796321876.3326437,
-   "vues": 7642000,
-   "jaime": 772711,
-   "commentaires": 11203,
-   "hashtags_viraux": [],
-   "medias": 18,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T19:18:07+01:00"
   },
   {
    "titre": "Mort de Michael Caine, légende du cinéma",
@@ -2628,106 +2349,6 @@
    "vu_le": "2026-12-03T15:15:41+01:00"
   },
   {
-   "titre": "Jermaine Haley, star WWE, décède à 38 ans",
-   "resume": "Le lutteur professionnel Jermaine Haley, connu sous le nom de Bronson Reed, est décédé à 38 ans suite à des complications médicales. Sa mort survient après une blessure subie lors d’un événement WWE en Arabie Saoudite.",
-   "mots_cles": [
-    "Jermaine Haley",
-    "Bronson Reed",
-    "WWE"
-   ],
-   "mots_cles_en": [
-    "Jermaine Haley",
-    "Bronson Reed",
-    "WWE"
-   ],
-   "hashtags": [
-    "jermainehaley",
-    "wwe",
-    "bronsonreed"
-   ],
-   "insolite": 5,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713278812795997471",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713278812795997471",
-     "vues": 4200000,
-     "jaime": 248200,
-     "commentaires": 1706,
-     "partages": 9228,
-     "date": 1795887687,
-     "texte": "New details are emerging after WWE superstar Jermaine Haley, known to fans as Bronson Reed, died at just 38 years old. WWE confirmed in a statement that Haley passed away due to medical complications. His death comes after he was reportedly injured during a WWE event in Saudi Arabia, where he suffered broken ribs and a lacerated kidney. Download the Fox News app or go to FoxNews.com for more.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713278812795997471?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a17f1e9c82",
-   "score": 318,
-   "derniere_vue": 1795988940.625667,
-   "vues": 4200000,
-   "jaime": 248200,
-   "commentaires": 1706,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T06:16:15+01:00"
-  },
-  {
-   "titre": "Des seniors s’éclatent à jouer à GTA",
-   "resume": "Une équipe de tournage a infiltré une résidence pour personnes âgées où les résidents jouent intensément à Grand Theft Auto. Les images montrent des joueurs très concentrés et des réactions inattendues.",
-   "mots_cles": [
-    "seniors",
-    "GTA",
-    "résidence senior"
-   ],
-   "mots_cles_en": [
-    "seniors",
-    "GTA",
-    "senior residence"
-   ],
-   "hashtags": [
-    "seniors",
-    "gta",
-    "gaming"
-   ],
-   "insolite": 8,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 4800000,
-     "jaime": 501700,
-     "commentaires": 2929,
-     "partages": 197100,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "bceac44626",
-   "score": 313,
-   "derniere_vue": 1795988940.625667,
-   "vues": 4800000,
-   "jaime": 501700,
-   "commentaires": 2929,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T16:35:34+01:00"
-  },
-  {
    "titre": "Robot chien déployé par le Salvador à Haïti",
    "resume": "Le président Nayib Bukele a publié une vidéo montrant un robot chien utilisé lors d'un raid au Haïti, après l'enlèvement présumé de techniciens salvadoriens. Le dispositif suscite des débats sur l'usage militaire de la robotique.",
    "mots_cles": [
@@ -3064,59 +2685,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T08:01:39+01:00"
-  },
-  {
-   "titre": "Navire flottant illusion optique aux Émirats",
-   "resume": "Un cargo semble flotter au-dessus de l'eau près d'Ajman, aux Émirats arabes unis, à cause d'un mirage supérieur. Ce phénomène rare est dû à une déformation de la lumière par les différences de température.",
-   "mots_cles": [
-    "mirage",
-    "navire",
-    "Émirats",
-    "optique",
-    "illusion"
-   ],
-   "mots_cles_en": [
-    "mirage",
-    "ship",
-    "UAE",
-    "optical",
-    "illusion"
-   ],
-   "hashtags": [
-    "miragenavirefantomeémiratsoptiquephénomène",
-    "superiormirageajman"
-   ],
-   "insolite": 8,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712893684391480607",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7712893684391480607",
-     "vues": 5300000,
-     "jaime": 249800,
-     "commentaires": 3143,
-     "partages": 33200,
-     "date": 1795798021,
-     "texte": "Viral footage filmed off the coast of Ajman, United Arab Emirates, captures a cargo vessel appearing to float above the water due to a superior mirage, where temperature differences bend light in the atmosphere.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712893684391480607?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7c8a01c1bb",
-   "score": 270,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 5300000,
-   "jaime": 249800,
-   "commentaires": 3143,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced",
@@ -3471,6 +3039,59 @@
    "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
+   "titre": "Divorce Carey Hart et Pink après 20 ans de mariage",
+   "resume": "Pink et Carey Hart seraient en passe de divorcer après deux décennies de mariage, selon des sources proches du couple. Les détails des accords, notamment sur la garde des enfants, restent confidentiels en attendant un éventuel dépôt officiel.",
+   "mots_cles": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "célébrités",
+    "mariage"
+   ],
+   "mots_cles_en": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "celebrities",
+    "marriage"
+   ],
+   "hashtags": [
+    "pinkcareyhartdivorcepeoplecélébrités",
+    "usa"
+   ],
+   "insolite": 4,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 1400000,
+     "jaime": 189100,
+     "commentaires": 1666,
+     "partages": 8534,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "38afd59062",
+   "score": 233,
+   "derniere_vue": 1796336416.2867448,
+   "vues": 1400000,
+   "jaime": 189100,
+   "commentaires": 1666,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T23:20:25+01:00"
+  },
+  {
    "titre": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight",
    "resume": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
    "mots_cles": [],
@@ -3572,59 +3193,6 @@
    "vu_le": "2026-12-01T08:18:52+01:00"
   },
   {
-   "titre": "Mémorial émouvant dans GTA 6",
-   "resume": "GTA 6 inclut un mémorial en hommage aux proches de développeurs décédés, dont une baby fille d'un employé. Ce détail poignant rend hommage à Evelyn, née en 2023.",
-   "mots_cles": [
-    "GTA 6",
-    "mémorial",
-    "Rockstar",
-    "jeu vidéo",
-    "hommage"
-   ],
-   "mots_cles_en": [
-    "GTA 6",
-    "memorial",
-    "Rockstar",
-    "video game",
-    "tribute"
-   ],
-   "hashtags": [
-    "gta6mémorialrockstarjeuvideohommage",
-    "gamingnewsemotionalgame"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713396589313658142",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713396589313658142",
-     "vues": 2000000,
-     "jaime": 232500,
-     "commentaires": 2678,
-     "partages": 11400,
-     "date": 1795915107,
-     "texte": "“Sounds to me like a lot of virtue signaling.” Children’s entertainer Ms. Rachel takes a departure from her usual kid-friendly content, dropping profanity while taking aim at celebrities who stay silent on Israel’s war against Hamas. The Big Weekend Show raises questions about her $1 million pledge with rapper Macklemore for Gaza, saying there is no documentation confirming the funds were received",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "442499179f",
-   "score": 232,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 2000000,
-   "jaime": 232500,
-   "commentaires": 2678,
-   "hashtags_viraux": [],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
    "titre": "Attaque russe sur Kyiv : vidéos de projectiles filmés",
    "resume": "Des images de caméra embarquée montrent un projectile frappant le centre de Kyiv lors d’une attaque russe. Les défenses antiaériennes ukrainiennes ont intercepté plusieurs missiles et drones.",
    "mots_cles": [
@@ -3679,59 +3247,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T19:18:07+01:00"
-  },
-  {
-   "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
-   "resume": "L'animatrice Ms. Rachel, connue pour son contenu enfantin, utilise des propos vulgaires pour critiquer les célébrités silencieuses sur la guerre Israël-Hamas. Son million de dollars de dons est aussi questionné.",
-   "mots_cles": [
-    "Ms. Rachel",
-    "guerre",
-    "Israël-Hamas",
-    "controversé",
-    "dons"
-   ],
-   "mots_cles_en": [
-    "Ms. Rachel",
-    "war",
-    "Israel-Hamas",
-    "controversy",
-    "donations"
-   ],
-   "hashtags": [
-    "msrachelguerreisraelcontroverséanimatricedons",
-    "celebritydebatesocialmedia"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713396589313658142",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7713396589313658142",
-     "vues": 2000000,
-     "jaime": 232500,
-     "commentaires": 2678,
-     "partages": 11400,
-     "date": 1795915107,
-     "texte": "“Sounds to me like a lot of virtue signaling.” Children’s entertainer Ms. Rachel takes a departure from her usual kid-friendly content, dropping profanity while taking aim at celebrities who stay silent on Israel’s war against Hamas. The Big Weekend Show raises questions about her $1 million pledge with rapper Macklemore for Gaza, saying there is no documentation confirming the funds were received",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713396589313658142?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "53b1728229",
-   "score": 224,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 2000000,
-   "jaime": 232500,
-   "commentaires": 2678,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "Loup dire ressuscité par génie génétique aux États-Unis",
@@ -3901,62 +3416,6 @@
    "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
-   "titre": "Divorce de Pink et Carey Hart",
-   "resume": "Pink et Carey Hart, mariés depuis près de 20 ans, seraient en passe de divorcer après des tensions récentes. Les détails sur la garde des enfants et les termes financiers restent confidentiels, sans dépôt officiel de divorce.",
-   "mots_cles": [
-    "divorce",
-    "Pink",
-    "Carey Hart",
-    "célébrités",
-    "famille"
-   ],
-   "mots_cles_en": [
-    "divorce",
-    "Pink",
-    "Carey Hart",
-    "celebrities",
-    "family"
-   ],
-   "hashtags": [
-    "divorcecélébrités",
-    "pinkcareyhart",
-    "actualitépeople",
-    "coupdedramaturgie",
-    "familleinsolite"
-   ],
-   "insolite": 3,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 1200000,
-     "jaime": 155100,
-     "commentaires": 1435,
-     "partages": 7115,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7a1c792ddf",
-   "score": 214,
-   "derniere_vue": 1796329155.696883,
-   "vues": 1200000,
-   "jaime": 155100,
-   "commentaires": 1435,
-   "hashtags_viraux": [],
-   "medias": 9,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T21:19:25+01:00"
-  },
-  {
    "titre": "Indonésie : la roupie s’effondre à un record",
    "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar (Rp18 400/$), sous l’effet de l’incertitude financière mondiale et des taux américains. Une crise qui pèse sur l’économie locale.",
    "mots_cles": [
@@ -4013,59 +3472,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T08:18:52+01:00"
-  },
-  {
-   "titre": "Témoignage survivante crash aérien Laura Weibel",
-   "resume": "Laura Weibel, seule survivante d'un crash aérien, partage son récit poignant. Les droits d'auteur de son livre seront reversés aux associations pour grands brûlés.",
-   "mots_cles": [
-    "crash aérien",
-    "Laura Weibel",
-    "témoignage",
-    "survivante",
-    "livre"
-   ],
-   "mots_cles_en": [
-    "plane crash",
-    "Laura Weibel",
-    "testimony",
-    "survivor",
-    "book"
-   ],
-   "hashtags": [
-    "crashavionlaurawiebelsurvivantetémoignagesolidarité",
-    "aviatonnewsinspiring"
-   ],
-   "insolite": 6,
-   "categorie": "faits_divers",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7713337881426693398",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7713337881426693398",
-     "vues": 1900000,
-     "jaime": 192500,
-     "commentaires": 429,
-     "partages": 1855,
-     "date": 1795901401,
-     "texte": "Seule survivante d'un crash d'avion, @laura_weibel_ nous raconte son témoignage. Les droits d'auteurs de son livre, qu'elle a écrit avec l'aide de Claire Larquemin, seront reversés aux associations pour les grands brûlés.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713337881426693398?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "08bace87ce",
-   "score": 190,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 1900000,
-   "jaime": 192500,
-   "commentaires": 429,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
    "titre": "États-Unis : lotissement pour sans-abri scolaires",
@@ -8020,59 +7426,6 @@
    "vu_le": "2026-12-03T21:19:25+01:00"
   },
   {
-   "titre": "Astuce endormissement par Marine Musique",
-   "resume": "Marine Musique partage une technique pour s'endormir paisiblement dans un nouvel épisode de Wake Up!. Son nouvel album sortira le 27 novembre.",
-   "mots_cles": [
-    "Marine Musique",
-    "endormissement",
-    "Wake Up!",
-    "album",
-    "technique"
-   ],
-   "mots_cles_en": [
-    "Marine Musique",
-    "sleep technique",
-    "Wake Up!",
-    "album",
-    "relaxation"
-   ],
-   "hashtags": [
-    "marinemusiqueendormissementwakeupalbumtechnique",
-    "relaxationmusique"
-   ],
-   "insolite": 2,
-   "categorie": "sante",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7712829085390572822",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
-     "vues": 2400000,
-     "jaime": 203100,
-     "commentaires": 1211,
-     "partages": 15000,
-     "date": 1795856400,
-     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "dff8f82fc1",
-   "score": 37,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 2400000,
-   "jaime": 203100,
-   "commentaires": 1211,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
    "titre": "Survivante d’avion crash raconte son histoire",
    "resume": "Laura Weibel, unique survivante d’un crash aérien, partage son témoignage. Son livre, co‑écrit avec Claire Larquemin, reversera les droits aux associations de grands brûlés.",
    "mots_cles": [
@@ -8185,63 +7538,6 @@
    "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
-   "titre": "Mort soudaine d'un adolescent de 15 ans",
-   "resume": "Jack Thomas, 15 ans, est mort subitement en 2012, mais les causes restent inconnues. Ses parents réclament des défibrillateurs publics et des contrôles cardiaques pour les adolescents.",
-   "mots_cles": [
-    "mort soudaine",
-    "adolescent",
-    "défibrillateur",
-    "santé",
-    "enquête"
-   ],
-   "mots_cles_en": [
-    "sudden death",
-    "teenager",
-    "defibrillator",
-    "health",
-    "investigation"
-   ],
-   "hashtags": [
-    "mortsubiteadolescentsantedefibrillateurjustice",
-    "teenhealthmysterydeath"
-   ],
-   "insolite": 2,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713291532194827542",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
-     "vues": 1700000,
-     "jaime": 112200,
-     "commentaires": 1099,
-     "partages": 4009,
-     "date": 1795890606,
-     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "98f01d80cb",
-   "score": 30,
-   "derniere_vue": 1795989437.0978942,
-   "vues": 1700000,
-   "jaime": 112200,
-   "commentaires": 1099,
-   "hashtags_viraux": [
-    "wales",
-    "health",
-    "bbcnews"
-   ],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
    "titre": "Décès d'un adolescent pousse à la campagne défibrillateurs",
    "resume": "Le décès mystérieux de Jack Thomas, 15 ans, en 2012 relance la campagne pour installer des défibrillateurs publics. Sa famille réclame un dépistage cardiaque obligatoire pour les jeunes.",
    "mots_cles": [
@@ -8303,30 +7599,27 @@
    "vu_le": "2026-11-30T06:42:24+01:00"
   },
   {
-   "titre": "Sportifs pros et créateurs de contenu",
-   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Son quotidien entre entraînement et réseaux sociaux montre une nouvelle génération d’athlètes connectés.",
+   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Son quotidien entre entraînement et réseaux sociaux montre comment les athlètes modernes gèrent cette double vie.",
    "mots_cles": [
     "sport",
-    "créateurs",
+    "créateur",
+    "contenu",
     "Diamant Blazi",
-    "3x3",
-    "réseaux sociaux"
+    "équipe France"
    ],
    "mots_cles_en": [
-    "sports",
-    "content creators",
+    "sport",
+    "content creator",
     "Diamant Blazi",
-    "3x3",
-    "social media"
+    "France",
+    "athlete"
    ],
    "hashtags": [
-    "sportifcréateur",
-    "diamantblazi",
-    "équipefrance3x3",
-    "actualitésport",
-    "réseauxsportifs"
+    "sportcréateurcontenudiamantblaziéquipefrance",
+    "3x3"
    ],
-   "insolite": 4,
+   "insolite": 5,
    "categorie": "sport",
    "ville_france": "France",
    "videos": [
@@ -8334,10 +7627,10 @@
      "id": "7714408113197026582",
      "compte": "konbini",
      "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
-     "vues": 1600000,
-     "jaime": 224700,
-     "commentaires": 1158,
-     "partages": 2900,
+     "vues": 1700000,
+     "jaime": 233100,
+     "commentaires": 1181,
+     "partages": 3006,
      "date": 1796152186,
      "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
      "sous_seuils": true,
@@ -8346,17 +7639,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "06b3d96b4a",
-   "score": 26,
-   "derniere_vue": 1796329155.696883,
-   "vues": 1600000,
-   "jaime": 224700,
-   "commentaires": 1158,
+   "id": "bda123de74",
+   "score": 27,
+   "derniere_vue": 1796336416.2867448,
+   "vues": 1700000,
+   "jaime": 233100,
+   "commentaires": 1181,
    "hashtags_viraux": [],
    "medias": 2,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T21:19:25+01:00"
+   "vu_le": "2026-12-03T23:20:25+01:00"
   },
   {
    "titre": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK?",
