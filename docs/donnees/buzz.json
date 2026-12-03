@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-03T01:18:28+01:00",
+ "maj": "2026-12-03T03:20:14+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:17+01:00"
+   "le": "2026-12-03T03:16:30+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:21+01:00"
+   "le": "2026-12-03T03:16:34+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:25+01:00"
+   "le": "2026-12-03T03:16:37+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:28+01:00"
+   "le": "2026-12-03T03:16:42+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:32+01:00"
+   "le": "2026-12-03T03:16:46+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T01:15:35+01:00"
+   "le": "2026-12-03T03:16:50+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:38+01:00"
+   "le": "2026-12-03T03:16:54+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:42+01:00"
+   "le": "2026-12-03T03:16:58+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:46+01:00"
+   "le": "2026-12-03T03:17:02+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:49+01:00"
+   "le": "2026-12-03T03:17:06+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:54+01:00"
+   "le": "2026-12-03T03:17:10+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:15:57+01:00"
+   "le": "2026-12-03T03:17:14+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:01+01:00"
+   "le": "2026-12-03T03:17:18+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T01:16:05+01:00"
+   "le": "2026-12-03T03:17:21+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:08+01:00"
+   "le": "2026-12-03T03:17:25+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:12+01:00"
+   "le": "2026-12-03T03:17:29+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:16+01:00"
+   "le": "2026-12-03T03:17:33+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:20+01:00"
+   "le": "2026-12-03T03:17:40+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:24+01:00"
+   "le": "2026-12-03T03:17:49+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:27+01:00"
+   "le": "2026-12-03T03:17:53+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:31+01:00"
+   "le": "2026-12-03T03:17:57+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:35+01:00"
+   "le": "2026-12-03T03:18:01+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:39+01:00"
+   "le": "2026-12-03T03:18:05+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:43+01:00"
+   "le": "2026-12-03T03:18:09+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:47+01:00"
+   "le": "2026-12-03T03:18:14+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:51+01:00"
+   "le": "2026-12-03T03:18:18+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:55+01:00"
+   "le": "2026-12-03T03:18:22+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T01:16:58+01:00"
+   "le": "2026-12-03T03:18:26+01:00"
   }
  },
  "lues": 809,
@@ -888,6 +888,62 @@
    "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
+   "titre": "Démission spectaculaire d’un chef de police américain",
+   "resume": "Un chef de police de Masontown (Pennsylvanie) démissionne après que la ville ait réduit sa force à seulement deux officiers. Une réunion publique houleuse a précédé cette décision controversée.",
+   "mots_cles": [
+    "démission police",
+    "Pennsylvanie",
+    "réduction effectifs",
+    "chef de police",
+    "manifestation"
+   ],
+   "mots_cles_en": [
+    "police chief resignation",
+    "Pennsylvania",
+    "force reduction",
+    "town meeting",
+    "controversy"
+   ],
+   "hashtags": [
+    "police",
+    "démission",
+    "pennsylvanie",
+    "sécurité",
+    "controversé"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 2300000,
+     "jaime": 230100,
+     "commentaires": 2445,
+     "partages": 6386,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "baecf40df9",
+   "score": 792,
+   "derniere_vue": 1796264404.1301641,
+   "vues": 2300000,
+   "jaime": 230100,
+   "commentaires": 2445,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T03:20:14+01:00"
+  },
+  {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
    "resume": "Melania Trump dévoile un arbre holographique décoré aux couleurs des valeurs américaines, symbolisant l’innovation. L’événement s’inscrit dans les décorations de fin d’année 2026.",
    "mots_cles": [
@@ -1380,6 +1436,61 @@
    "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
+   "titre": "Enfant en rémission : retrouver la joie du vent dans les cheveux",
+   "resume": "Lewie, 5 ans, retrouve ses cheveux après un traitement contre une leucémie aiguë lymphoblastique. Une vidéo montre son émotion en sentant à nouveau le vent dans ses cheveux, partagée par sa mère en mars 2026.",
+   "mots_cles": [
+    "rémission leucémie",
+    "enfant",
+    "cheveux",
+    "émotion",
+    "traitement médical"
+   ],
+   "mots_cles_en": [
+    "child leukemia remission",
+    "hair regrowth",
+    "emotional video",
+    "medical treatment",
+    "cancer survivor"
+   ],
+   "hashtags": [
+    "rémission",
+    "enfant",
+    "espoir",
+    "cheveux",
+    "médical"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 6300000,
+     "jaime": 1700000,
+     "commentaires": 20000,
+     "partages": 83800,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "9a23764f30",
+   "score": 416,
+   "derniere_vue": 1796264404.1301641,
+   "vues": 6300000,
+   "jaime": 1700000,
+   "commentaires": 20000,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T03:20:14+01:00"
+  },
+  {
    "titre": "Espagne : droite et extrême droite dominent",
    "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes. Vox, parti d’extrême droite, renforce son influence dans ce scrutin historique.",
    "mots_cles": [
@@ -1472,65 +1583,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-03T01:18:28+01:00"
-  },
-  {
-   "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent en lice malgré leur recul.",
-   "mots_cles": [
-    "législatives espagnoles",
-    "Parti populaire",
-    "Alberto Núñez Feijóo",
-    "Pedro Sánchez",
-    "élections 2026"
-   ],
-   "mots_cles_en": [
-    "Spanish_elections",
-    "People's_Party",
-    "Alberto_Núñez_Feijóo",
-    "Pedro_Sánchez",
-    "2026_vote"
-   ],
-   "hashtags": [
-    "espagne",
-    "élections",
-    "politique",
-    "feijóo",
-    "sánchez"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713896592075541793",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
-     "vues": 2400000,
-     "jaime": 319500,
-     "commentaires": 8161,
-     "partages": 22500,
-     "date": 1796031520,
-     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "b980934928",
-   "score": 394,
-   "derniere_vue": 1796249863.2428122,
-   "vues": 2400000,
-   "jaime": 319500,
-   "commentaires": 8161,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": {
-    "recherche": "premiere league",
-    "pays": "FR",
-    "trafic": "200+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T23:17:53+01:00"
   },
   {
    "titre": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young ",
@@ -2471,6 +2523,61 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
+   "titre": "Espagne : victoire relative du Parti populaire",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes de Pedro Sánchez. Vox, parti d’extrême droite, progresse mais sans obtenir la majorité absolue.",
+   "mots_cles": [
+    "législatives espagnoles",
+    "Parti populaire",
+    "Vox",
+    "Alberto Núñez Feijóo",
+    "Pedro Sánchez"
+   ],
+   "mots_cles_en": [
+    "Spanish general election",
+    "People's Party",
+    "Vox party",
+    "Alberto Núñez Feijóo",
+    "Pedro Sánchez"
+   ],
+   "hashtags": [
+    "espagnepolitique",
+    "électionslégislatives",
+    "feijóo",
+    "voxparti",
+    "sánchez"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2400000,
+     "jaime": 320800,
+     "commentaires": 8198,
+     "partages": 22600,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "b980934928",
+   "score": 252,
+   "derniere_vue": 1796264404.1301641,
+   "vues": 2400000,
+   "jaime": 320800,
+   "commentaires": 8198,
+   "hashtags_viraux": [],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
    "resume": "Une star danoise de 112 ans a vu son passé nazi remis au jour alors qu’elle s’apprêtait à lancer une émission de télé‑réalité, provoquant polémique.",
    "mots_cles": [
@@ -2676,62 +2783,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
-  },
-  {
-   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
-   "resume": "Bad Bunny est l’artiste le plus écouté en 2026 selon Spotify Wrapped, révélant les tendances musicales de l’année. Les utilisateurs découvrent leurs statistiques personnalisées.",
-   "mots_cles": [
-    "Spotify Wrapped",
-    "Bad Bunny",
-    "musique",
-    "streams",
-    "2026"
-   ],
-   "mots_cles_en": [
-    "Spotify_Wrapped",
-    "Bad_Bunny",
-    "music",
-    "streaming",
-    "2026"
-   ],
-   "hashtags": [
-    "spotifywrapped",
-    "badbunny",
-    "musique",
-    "streams",
-    "2026"
-   ],
-   "insolite": 3,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714691472519384333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
-     "vues": 969500,
-     "jaime": 122800,
-     "commentaires": 3031,
-     "partages": 5599,
-     "date": 1796216620,
-     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47497c64b1",
-   "score": 231,
-   "derniere_vue": 1796242583.3498843,
-   "vues": 969500,
-   "jaime": 122800,
-   "commentaires": 3031,
-   "hashtags_viraux": [],
-   "medias": 15,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
@@ -4693,6 +4744,64 @@
    "vu_le": "2026-12-02T23:17:53+01:00"
   },
   {
+   "titre": "Retour des loups-dents-de-sabre grâce à la science",
+   "resume": "Deux nouveaux louveteaux génétiquement recréés, Baer et Ghost, viennent grossir le rang des loups-dents-de-sabre rendus à la vie par Colossal Biosciences. Ces animaux, disparus depuis 12 000 ans, pourraient être relâchés dans la nature.",
+   "mots_cles": [
+    "loup-dents-de-sabre",
+    "extinction inversée",
+    "génie génétique",
+    "Colossal Biosciences",
+    "recherche scientifique"
+   ],
+   "mots_cles_en": [
+    "saber-toothed tiger",
+    "de-extinction",
+    "genetic engineering",
+    "Colossal Biosciences",
+    "scientific breakthrough"
+   ],
+   "hashtags": [
+    "loupdentdesabre",
+    "science",
+    "extinction",
+    "géniebiologique",
+    "nature"
+   ],
+   "insolite": 10,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714006189918457110",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714006189918457110",
+     "vues": 2000000,
+     "jaime": 168900,
+     "commentaires": 409,
+     "partages": 16900,
+     "date": 1796065920,
+     "texte": "Ovsie nous dit tout ce qui est IN & OUT 🔥🔥🔥 #ovsie | IN & out",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714006189918457110?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "5fbdc7ed6e",
+   "score": 120,
+   "derniere_vue": 1796264404.1301641,
+   "vues": 2000000,
+   "jaime": 168900,
+   "commentaires": 409,
+   "hashtags_viraux": [
+    "ovsie"
+   ],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T03:20:14+01:00"
+  },
+  {
    "titre": "Royaume-Uni : milices privées de l’extrême droite en hausse",
    "resume": "Des groupes comme British Security UK (BSUK) recrutent des gardes du corps pour des figures d’extrême droite sans formation officielle. Leur présence croît lors de manifestations.",
    "mots_cles": [
@@ -4845,6 +4954,68 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
+   "titre": "Protestations au Royaume-Uni : qui sont les gardes privés d’extrême droite ?",
+   "resume": "Des groupes comme *British Security UK* (BSUK) recrutent des volontaires non formés pour protéger des figures d’extrême droite lors de manifestations. Leur présence suscite des inquiétudes sur la radicalisation et la sécurité publique.",
+   "mots_cles": [
+    "BSUK",
+    "extrême droite",
+    "manifestations Royaume-Uni",
+    "gardes privés",
+    "Tommy Robinson"
+   ],
+   "mots_cles_en": [
+    "far-right security",
+    "UK protests",
+    "British Security UK",
+    "volunteer guards",
+    "Tommy Robinson"
+   ],
+   "hashtags": [
+    "extrêmedroite",
+    "manifestations",
+    "royaumuni",
+    "bsuk",
+    "sécurité"
+   ],
+   "insolite": 5,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714351601267297549",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
+     "vues": 1200000,
+     "jaime": 169500,
+     "commentaires": 1897,
+     "partages": 18800,
+     "date": 1796137462,
+     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4ce7529b83",
+   "score": 103,
+   "derniere_vue": 1796264404.1301641,
+   "vues": 1200000,
+   "jaime": 169500,
+   "commentaires": 1897,
+   "hashtags_viraux": [
+    "protests",
+    "uk",
+    "security",
+    "genz",
+    "news"
+   ],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T03:20:14+01:00"
   },
   {
    "titre": "Mort de Warren Buffett, légende de la finance",
@@ -6189,6 +6360,68 @@
    "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
+   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
+   "resume": "Bad Bunny est l’artiste le plus écouté au monde en 2026 selon Spotify Wrapped, révélant les tendances musicales de l’année. Les utilisateurs découvrent leurs statistiques personnalisées sur leurs habitudes d’écoute.",
+   "mots_cles": [
+    "Spotify Wrapped",
+    "Bad Bunny",
+    "musique 2026",
+    "streams",
+    "tendances"
+   ],
+   "mots_cles_en": [
+    "Spotify Wrapped 2026",
+    "Bad Bunny",
+    "top artist",
+    "music trends",
+    "streaming"
+   ],
+   "hashtags": [
+    "spotifywrapped",
+    "badbunny",
+    "musique",
+    "tendances",
+    "2026"
+   ],
+   "insolite": 2,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714013009177251094",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
+     "vues": 1200000,
+     "jaime": 5979,
+     "commentaires": 25,
+     "partages": 65,
+     "date": 1796058620,
+     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "47497c64b1",
+   "score": 58,
+   "derniere_vue": 1796264404.1301641,
+   "vues": 1200000,
+   "jaime": 5979,
+   "commentaires": 25,
+   "hashtags_viraux": [
+    "garnierskincar"
+   ],
+   "medias": 18,
+   "tendance": {
+    "recherche": "jets vs mammoth",
+    "pays": "US",
+    "trafic": "1000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T21:16:33+01:00"
+  },
+  {
    "titre": "Déplacement géant d'un bâtiment historique en Suisse",
    "resume": "Un bâtiment de 510 tonnes a été déplacé sur six heures à Berne pour laisser place à une nouvelle construction. Cette opération complexe illustre les défis logistiques des projets urbains dans les villes historiques.",
    "mots_cles": [
@@ -6584,63 +6817,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T14:19:55+01:00"
-  },
-  {
-   "titre": "Explosion d'une maison à Owatonna, Minnesota",
-   "resume": "Une caméra de voisinage a capturé l'explosion d'une maison le jour de Thanksgiving à Owatonna, Minnesota. Aucun blessé n'a été signalé et le propriétaire était absent.",
-   "mots_cles": [
-    "e",
-    "x",
-    "p",
-    "l",
-    "o",
-    "s"
-   ],
-   "mots_cles_en": [
-    "e",
-    "x",
-    "p",
-    "l",
-    "o",
-    "s"
-   ],
-   "hashtags": [
-    "explosion",
-    "maison",
-    "owatonna",
-    "thanksgiving"
-   ],
-   "insolite": 6,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712920942359383309",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7712920942359383309",
-     "vues": 2200000,
-     "jaime": 218800,
-     "commentaires": 2770,
-     "partages": 22500,
-     "date": 1795804369,
-     "texte": "A neighbor’s security camera captured the moment a house apparently exploded in Owatonna, Minnesota, on Thanksgiving Day, damaging several nearby homes. Fire officials said the homeowner was not home at the time and there were no reported injuries.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712920942359383309?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "891d3dd559",
-   "score": 46,
-   "derniere_vue": 1795917299.612828,
-   "vues": 2200000,
-   "jaime": 218800,
-   "commentaires": 2770,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T06:00:55+01:00"
   },
   {
    "titre": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Ma",
