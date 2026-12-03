@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-02T23:17:53+01:00",
+ "maj": "2026-12-03T01:18:28+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:19+01:00"
+   "le": "2026-12-03T01:15:17+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:22+01:00"
+   "le": "2026-12-03T01:15:21+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:26+01:00"
+   "le": "2026-12-03T01:15:25+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:29+01:00"
+   "le": "2026-12-03T01:15:28+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:34+01:00"
+   "le": "2026-12-03T01:15:32+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-02T23:14:37+01:00"
+   "le": "2026-12-03T01:15:35+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:41+01:00"
+   "le": "2026-12-03T01:15:38+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:44+01:00"
+   "le": "2026-12-03T01:15:42+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:49+01:00"
+   "le": "2026-12-03T01:15:46+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:53+01:00"
+   "le": "2026-12-03T01:15:49+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:14:59+01:00"
+   "le": "2026-12-03T01:15:54+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:04+01:00"
+   "le": "2026-12-03T01:15:57+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:08+01:00"
+   "le": "2026-12-03T01:16:01+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-02T23:15:12+01:00"
+   "le": "2026-12-03T01:16:05+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:16+01:00"
+   "le": "2026-12-03T01:16:08+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:20+01:00"
+   "le": "2026-12-03T01:16:12+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:25+01:00"
+   "le": "2026-12-03T01:16:16+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:30+01:00"
+   "le": "2026-12-03T01:16:20+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:34+01:00"
+   "le": "2026-12-03T01:16:24+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:38+01:00"
+   "le": "2026-12-03T01:16:27+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:42+01:00"
+   "le": "2026-12-03T01:16:31+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:47+01:00"
+   "le": "2026-12-03T01:16:35+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:52+01:00"
+   "le": "2026-12-03T01:16:39+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:55+01:00"
+   "le": "2026-12-03T01:16:43+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:15:59+01:00"
+   "le": "2026-12-03T01:16:47+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:16:03+01:00"
+   "le": "2026-12-03T01:16:51+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:16:07+01:00"
+   "le": "2026-12-03T01:16:55+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-02T23:16:10+01:00"
+   "le": "2026-12-03T01:16:58+01:00"
   }
  },
  "lues": 809,
@@ -1435,6 +1435,45 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
+   "titre": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+   "resume": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1100000,
+     "jaime": 144900,
+     "commentaires": 1598,
+     "partages": 7729,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1cc14fa91d",
+   "score": 402,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1100000,
+   "jaime": 144900,
+   "commentaires": 1598,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": {
+    "recherche": "épidémie grippe 2026",
+    "pays": "FR",
+    "trafic": "2000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Espagne : victoire relative du Parti populaire",
    "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Les socialistes de Pedro Sánchez restent en lice malgré leur recul.",
    "mots_cles": [
@@ -1492,6 +1531,40 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
+   "titre": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young ",
+   "resume": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 6200000,
+     "jaime": 1700000,
+     "commentaires": 19400,
+     "partages": 81300,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "77a4041391",
+   "score": 391,
+   "derniere_vue": 1796257095.66815,
+   "vues": 6200000,
+   "jaime": 1700000,
+   "commentaires": 19400,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
    "titre": "Touriste russe tué par un hippopotame en Afrique du Sud",
@@ -2154,6 +2227,40 @@
    "vu_le": "2026-12-01T16:21:23+01:00"
   },
   {
+   "titre": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des lég",
+   "resume": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7713896592075541793",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
+     "vues": 2400000,
+     "jaime": 320500,
+     "commentaires": 8176,
+     "partages": 22600,
+     "date": 1796031520,
+     "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713896592075541793?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "67d4136676",
+   "score": 276,
+   "derniere_vue": 1796257095.66815,
+   "vues": 2400000,
+   "jaime": 320500,
+   "commentaires": 8176,
+   "hashtags_viraux": [],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Canada : vol filmé par accident avec des lunettes connectées",
    "resume": "Un suspect aurait involontairement enregistré son propre vol de lunettes intelligentes Ray-Ban Meta en magasin. La police enquête sur cette affaire insolite.",
    "mots_cles": [
@@ -2329,6 +2436,41 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
+   "titre": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced",
+   "resume": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714399647992745230",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
+     "vues": 2500000,
+     "jaime": 426300,
+     "commentaires": 2652,
+     "partages": 29600,
+     "date": 1796148653,
+     "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714399647992745230?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "2c59e72661",
+   "score": 259,
+   "derniere_vue": 1796257095.66815,
+   "vues": 2500000,
+   "jaime": 426300,
+   "commentaires": 2652,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
    "resume": "Une star danoise de 112 ans a vu son passé nazi remis au jour alors qu’elle s’apprêtait à lancer une émission de télé‑réalité, provoquant polémique.",
    "mots_cles": [
@@ -2380,6 +2522,51 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T10:44:34+01:00"
+  },
+  {
+   "titre": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight",
+   "resume": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
+   "mots_cles": [],
+   "hashtags": [
+    "news",
+    "michaelcaine",
+    "celebrity",
+    "movies"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714385182861577485",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
+     "vues": 2300000,
+     "jaime": 382700,
+     "commentaires": 3505,
+     "partages": 43300,
+     "date": 1796145279,
+     "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714385182861577485?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "038bc25e40",
+   "score": 232,
+   "derniere_vue": 1796257095.66815,
+   "vues": 2300000,
+   "jaime": 382700,
+   "commentaires": 3505,
+   "hashtags_viraux": [
+    "news",
+    "michaelcaine",
+    "celebrity",
+    "movies"
+   ],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
    "titre": "Pakistan : motard attrape balle de cricket en mouvement",
@@ -2995,6 +3182,44 @@
    "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
+   "titre": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terr",
+   "resume": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+   "mots_cles": [],
+   "hashtags": [
+    "news"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714522639187905806",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7714522639187905806",
+     "vues": 4000000,
+     "jaime": 172200,
+     "commentaires": 17000,
+     "partages": 14000,
+     "date": 1796178300,
+     "texte": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714522639187905806?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "0c4f14c187",
+   "score": 180,
+   "derniere_vue": 1796257095.66815,
+   "vues": 4000000,
+   "jaime": 172200,
+   "commentaires": 17000,
+   "hashtags_viraux": [
+    "news"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Howard Buffett révèle son enfance modeste malgré la richesse familiale",
    "resume": "Howard Buffett, successeur de Warren Buffett à la tête de Berkshire Hathaway, raconte dans une interview avoir ignoré sa fortune pendant son enfance. Il partage un anecdote sur sa sœur, qui ne savait pas non plus que leur famille était riche.",
    "mots_cles": [
@@ -3532,6 +3757,41 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' vo",
+   "resume": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 1000000,
+     "jaime": 97500,
+     "commentaires": 956,
+     "partages": 1969,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "b6a049cfc1",
+   "score": 149,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1000000,
+   "jaime": 97500,
+   "commentaires": 956,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Vol de lunettes intelligentes filmé par le voleur lui-même",
    "resume": "Un suspect aurait accidentellement enregistré son propre vol de lunettes Ray-Ban Meta en échangeant un faux modèle dans une boutique canadienne. La police enquête.",
    "mots_cles": [
@@ -3815,6 +4075,41 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T16:21:23+01:00"
+  },
+  {
+   "titre": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstow",
+   "resume": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstown, Canada, may have accidentally recorded himself during the theft. South Simcoe Police said the man allegedly swapped a genuine pair for a counterfeit one while pretending to try them on November 11. However, he inadvertently activated the glasses’ recording feature, sending footage of himself to a device pr",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714317614943603981",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714317614943603981",
+     "vues": 2200000,
+     "jaime": 113600,
+     "commentaires": 859,
+     "partages": 4618,
+     "date": 1796129550,
+     "texte": "A suspect accused of stealing Ray-Ban Meta smart glasses from an eyewear store in Cookstown, Canada, may have accidentally recorded himself during the theft. South Simcoe Police said the man allegedly swapped a genuine pair for a counterfeit one while pretending to try them on November 11. However, he inadvertently activated the glasses’ recording feature, sending footage of himself to a device pr",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714317614943603981?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1f05c8a6fb",
+   "score": 137,
+   "derniere_vue": 1796257095.66815,
+   "vues": 2200000,
+   "jaime": 113600,
+   "commentaires": 859,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
    "titre": "Marine sort son album 'Le feu, le brasier, le magma'",
@@ -4200,6 +4495,41 @@
    "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
+   "titre": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en ",
+   "resume": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+   "mots_cles": [],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1300000,
+     "jaime": 188000,
+     "commentaires": 963,
+     "partages": 2472,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "2d08258f36",
+   "score": 128,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1300000,
+   "jaime": 188000,
+   "commentaires": 963,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Violences policières : coup de matraque filmé",
    "resume": "Un policier frappe un manifestant par derrière avec une matraque, une vidéo qui relance le débat sur les violences lors des manifestations. Les images circulent massivement sur les réseaux.",
    "mots_cles": [
@@ -4476,6 +4806,45 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T08:43:39+01:00"
+  },
+  {
+   "titre": "Ovsie nous dit tout ce qui est IN & OUT 🔥🔥🔥 #ovsie | IN & out",
+   "resume": "Ovsie nous dit tout ce qui est IN & OUT 🔥🔥🔥 #ovsie | IN & out",
+   "mots_cles": [],
+   "hashtags": [
+    "ovsie"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714006189918457110",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714006189918457110",
+     "vues": 2000000,
+     "jaime": 168400,
+     "commentaires": 408,
+     "partages": 16900,
+     "date": 1796065920,
+     "texte": "Ovsie nous dit tout ce qui est IN & OUT 🔥🔥🔥 #ovsie | IN & out",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714006189918457110?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "d0097fbafa",
+   "score": 106,
+   "derniere_vue": 1796257095.66815,
+   "vues": 2000000,
+   "jaime": 168400,
+   "commentaires": 408,
+   "hashtags_viraux": [
+    "ovsie"
+   ],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
    "titre": "Mort de Warren Buffett, légende de la finance",
@@ -5154,6 +5523,49 @@
    "vu_le": "2026-12-02T00:25:40+01:00"
   },
   {
+   "titre": "English chips or American fries? 🍟 Watch Zendaya and Robert Pattinson’s full Agree to Disa",
+   "resume": "English chips or American fries? 🍟 Watch Zendaya and Robert Pattinson’s full Agree to Disagree episode on LADbible Entertainment YouTube 📺 #agreetodisagree #ladbible #ladbibleoriginal",
+   "mots_cles": [],
+   "hashtags": [
+    "agreetodisagree",
+    "ladbible",
+    "ladbibleoriginal"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714443408261057825",
+     "compte": "ladbible",
+     "url": "https://www.tiktok.com/@ladbible/video/7714443408261057825",
+     "vues": 1000000,
+     "jaime": 72200,
+     "commentaires": 1266,
+     "partages": 620,
+     "date": 1796158805,
+     "texte": "English chips or American fries? 🍟 Watch Zendaya and Robert Pattinson’s full Agree to Disagree episode on LADbible Entertainment YouTube 📺 #agreetodisagree #ladbible #ladbibleoriginal",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714443408261057825?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6dd6ce5a22",
+   "score": 82,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1000000,
+   "jaime": 72200,
+   "commentaires": 1266,
+   "hashtags_viraux": [
+    "agreetodisagree",
+    "ladbible",
+    "ladbibleoriginal"
+   ],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Pakistais reçoit prime pour attraper balle en moto",
    "resume": "Un homme de 27 ans a gagné 10 000 roupies après qu’une vidéo le montrant attraper une balle de cricket en moto soit devenue virale. Ce geste audacieux a impressionné les autorités locales.",
    "mots_cles": [
@@ -5500,6 +5912,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "The late US film star John Wayne made the controversial remarks in a 1971 interview with P",
+   "resume": "The late US film star John Wayne made the controversial remarks in a 1971 interview with Playboy, in which he made offensive and racist comments about multiple ethnic and minority groups. #JohnWayne #California #OrangeCounty #Airport #BBCNews",
+   "mots_cles": [],
+   "hashtags": [
+    "johnwayne",
+    "california",
+    "orangecounty",
+    "airport",
+    "bbcnews"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714647441408085270",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7714647441408085270",
+     "vues": 610100,
+     "jaime": 36900,
+     "commentaires": 8046,
+     "partages": 3165,
+     "date": 1796206323,
+     "texte": "The late US film star John Wayne made the controversial remarks in a 1971 interview with Playboy, in which he made offensive and racist comments about multiple ethnic and minority groups. #JohnWayne #California #OrangeCounty #Airport #BBCNews",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714647441408085270?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "5d75828149",
+   "score": 68,
+   "derniere_vue": 1796257095.66815,
+   "vues": 610100,
+   "jaime": 36900,
+   "commentaires": 8046,
+   "hashtags_viraux": [
+    "johnwayne",
+    "california",
+    "orangecounty",
+    "airport",
+    "bbcnews"
+   ],
+   "medias": 2,
+   "tendance": {
+    "recherche": "chatgpt dots",
+    "pays": "GB",
+    "trafic": "100+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
    "titre": "Danseur mystère éblouit Jason Derulo sur scène",
@@ -6181,6 +6643,45 @@
    "vu_le": "2026-11-28T06:00:55+01:00"
   },
   {
+   "titre": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Ma",
+   "resume": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
+   "mots_cles": [],
+   "hashtags": [
+    "garnierskincar"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714013009177251094",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
+     "vues": 1200000,
+     "jaime": 5911,
+     "commentaires": 24,
+     "partages": 65,
+     "date": 1796058620,
+     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7428a7a2f2",
+   "score": 44,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1200000,
+   "jaime": 5911,
+   "commentaires": 24,
+   "hashtags_viraux": [
+    "garnierskincar"
+   ],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
    "resume": "Un garçon de trois ans a quitté clandestinement son domicile pour parcourir un demi-mile jusqu'à la maison de sa grand-mère en Idaho. Les caméras de sécurité ont capturé toute la fugue.",
    "mots_cles": [
@@ -6583,6 +7084,53 @@
    "vu_le": "2026-11-30T06:42:24+01:00"
   },
   {
+   "titre": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK?",
+   "resume": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+   "mots_cles": [],
+   "hashtags": [
+    "protests",
+    "uk",
+    "security",
+    "genz",
+    "news"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7714351601267297549",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
+     "vues": 1200000,
+     "jaime": 167500,
+     "commentaires": 1864,
+     "partages": 18600,
+     "date": 1796137462,
+     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f8b4e03a9c",
+   "score": 26,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1200000,
+   "jaime": 167500,
+   "commentaires": 1864,
+   "hashtags_viraux": [
+    "protests",
+    "uk",
+    "security",
+    "genz",
+    "news"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
    "titre": "GTA 6 honore la fille d'un développeur décédée",
    "resume": "Le jeu GTA 6 inclut un mémorial dédié à la petite fille d'un des développeurs de Rockstar, décédée pendant la production. Cette initiative émotive rend hommage aux pertes personnelles au sein de l'équipe.",
    "mots_cles": [
@@ -6868,6 +7416,49 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-28T00:43:42+01:00"
+  },
+  {
+   "titre": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le re",
+   "resume": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le rendre heureux 👀👀 | Curration #kardashian #saint #squishy ",
+   "mots_cles": [],
+   "hashtags": [
+    "kardashian",
+    "saint",
+    "squishy"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7713969149977906471",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7713969149977906471",
+     "vues": 1500000,
+     "jaime": 66000,
+     "commentaires": 240,
+     "partages": 7873,
+     "date": 1796048408,
+     "texte": "UN SQUISHY GÉANT ?  Tu sais quoi offrir à ton petit frère (ou à ta petite sœur) pour le rendre heureux 👀👀 | Curration #kardashian #saint #squishy ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7713969149977906471?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "41fdf8d721",
+   "score": 16,
+   "derniere_vue": 1796257095.66815,
+   "vues": 1500000,
+   "jaime": 66000,
+   "commentaires": 240,
+   "hashtags_viraux": [
+    "kardashian",
+    "saint",
+    "squishy"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
    "titre": "Paris 9AM : gradins comme sièges de café",
