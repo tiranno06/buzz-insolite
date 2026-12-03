@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-03T21:19:35+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 146 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang et Nvidia »"
+  },
+  {
    "date": "2026-12-03T19:18:12+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 146 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T21:39:34+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 47 sujet(s) au-dessus des seuils — en tête : « Brésil : golden retriever sauve enfant noyé »"
-  },
-  {
-   "date": "2026-11-25T21:37:41+01:00",
-   "niveau": "info",
-   "texte": "📤 « Marées géantes menacent Oregon et Californie » publiée sur TikTok (créneau de 19:00)."
   }
  ]
 }

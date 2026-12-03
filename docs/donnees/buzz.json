@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-03T19:18:07+01:00",
+ "maj": "2026-12-03T21:19:25+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:14:53+01:00"
+   "le": "2026-12-03T21:15:52+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:14:56+01:00"
+   "le": "2026-12-03T21:15:57+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:14:59+01:00"
+   "le": "2026-12-03T21:16:01+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:02+01:00"
+   "le": "2026-12-03T21:16:04+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:06+01:00"
+   "le": "2026-12-03T21:16:08+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T19:15:08+01:00"
+   "le": "2026-12-03T21:16:11+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:12+01:00"
+   "le": "2026-12-03T21:16:15+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:15+01:00"
+   "le": "2026-12-03T21:16:20+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:18+01:00"
+   "le": "2026-12-03T21:16:24+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:22+01:00"
+   "le": "2026-12-03T21:16:28+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:25+01:00"
+   "le": "2026-12-03T21:16:33+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:29+01:00"
+   "le": "2026-12-03T21:16:38+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:33+01:00"
+   "le": "2026-12-03T21:16:41+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T19:15:36+01:00"
+   "le": "2026-12-03T21:16:45+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:39+01:00"
+   "le": "2026-12-03T21:16:50+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:43+01:00"
+   "le": "2026-12-03T21:16:55+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:46+01:00"
+   "le": "2026-12-03T21:16:59+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:50+01:00"
+   "le": "2026-12-03T21:17:04+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:53+01:00"
+   "le": "2026-12-03T21:17:08+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:15:57+01:00"
+   "le": "2026-12-03T21:17:12+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:00+01:00"
+   "le": "2026-12-03T21:17:16+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:04+01:00"
+   "le": "2026-12-03T21:17:21+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:07+01:00"
+   "le": "2026-12-03T21:17:24+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:11+01:00"
+   "le": "2026-12-03T21:17:28+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:15+01:00"
+   "le": "2026-12-03T21:17:32+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:18+01:00"
+   "le": "2026-12-03T21:17:36+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:22+01:00"
+   "le": "2026-12-03T21:17:40+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T19:16:25+01:00"
+   "le": "2026-12-03T21:17:43+01:00"
   }
  },
  "lues": 809,
- "retenues": 2,
+ "retenues": 1,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -417,6 +417,106 @@
    "tendance": null,
    "statut": "sans_source",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Affaire Jensen Huang et Nvidia",
+   "resume": "Le PDG de Nvidia, Jensen Huang, est interrogé par le Sénat américain sur une possible compromission avec une espionne chinoise. Les accusations concernent des liens avec Alice Huang, ex-employée accusée d’espionnage.",
+   "mots_cles": [
+    "Jensen Huang",
+    "Nvidia",
+    "espionnage",
+    "Sénat",
+    "Chine"
+   ],
+   "mots_cles_en": [
+    "Jensen Huang",
+    "Nvidia",
+    "espionage",
+    "Senate",
+    "China"
+   ],
+   "hashtags": [
+    "nvidiaespionnage",
+    "jensenhuang",
+    "techsecurité",
+    "actualitépolitique",
+    "chinoisetech"
+   ],
+   "insolite": 7,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715108982876114190",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
+     "vues": 1800000,
+     "jaime": 124400,
+     "commentaires": 4090,
+     "partages": 6076,
+     "date": 1796313806,
+     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
+    },
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1700000,
+     "jaime": 226600,
+     "commentaires": 2876,
+     "partages": 11700,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7715127233479707918",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715127233479707918",
+     "vues": 922300,
+     "jaime": 48300,
+     "commentaires": 672,
+     "partages": 5600,
+     "date": 1796318051,
+     "texte": "Asked by Sen. Chris Van Hollen (D-MD) about the timeline of his sexual relationship with Alice Huang, the former head of Megaspeed accused of having ties to Chinese intelligence, Nvidia CEO Jensen Huang said it began around late 2024 and ended in late 2025 or early 2026. Van Hollen asked if Huang would agree that a sexual relationship “with a big recipient of Nvidia chips is not normal.” Huang rep",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
+    },
+    {
+     "id": "7715118171279068429",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715118171279068429",
+     "vues": 838100,
+     "jaime": 40100,
+     "commentaires": 1422,
+     "partages": 1808,
+     "date": 1796315941,
+     "texte": "Nvidia CEO Jensen Huang testified before Congress Thursday amid national security and potential chip smuggling concerns. #jensenhuang",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715118171279068429?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "920e74bd6d",
+   "score": 2620,
+   "derniere_vue": 1796329155.696883,
+   "vues": 5260400,
+   "jaime": 439400,
+   "commentaires": 9060,
+   "hashtags_viraux": [
+    "jensenhuang"
+   ],
+   "medias": 21,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T21:19:25+01:00"
   },
   {
    "titre": "Séisme magnitude 5,0 secoue l'aéroport LAX",
@@ -1272,66 +1372,6 @@
    "vu_le": "2026-12-03T09:13:45+01:00"
   },
   {
-   "titre": "Affaire Jensen Huang : audition au Sénat sur espionnage présumé",
-   "resume": "Le PDG de Nvidia, Jensen Huang, est auditionné par le Sénat américain pour une affaire impliquant une présumée liaison avec une espionne chinoise. La sénatrice Elizabeth Warren l’a directement interpellé.",
-   "mots_cles": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionnage",
-    "Sénat",
-    "Chine"
-   ],
-   "mots_cles_en": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionage",
-    "Senate",
-    "China"
-   ],
-   "hashtags": [
-    "nvidia",
-    "espionnage",
-    "sénatusa",
-    "tech",
-    "actualité"
-   ],
-   "insolite": 7,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715108982876114190",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 932100,
-     "jaime": 59000,
-     "commentaires": 1961,
-     "partages": 3153,
-     "date": 1796313806,
-     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "8be59428fa",
-   "score": 690,
-   "derniere_vue": 1796321876.3326437,
-   "vues": 932100,
-   "jaime": 59000,
-   "commentaires": 1961,
-   "hashtags_viraux": [],
-   "medias": 19,
-   "tendance": {
-    "recherche": "jim banks",
-    "pays": "US",
-    "trafic": "200+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T19:18:07+01:00"
-  },
-  {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
    "resume": "Melania Trump dévoile un arbre holographique décoré aux couleurs des valeurs américaines, symbolisant l’innovation. L’événement s’inscrit dans les décorations de fin d’année 2026.",
    "mots_cles": [
@@ -1546,15 +1586,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
+    },
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1600000,
+     "jaime": 224700,
+     "commentaires": 1158,
+     "partages": 2900,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "47497c64b1",
    "score": 597,
    "derniere_vue": 1796321876.3326437,
-   "vues": 6042000,
-   "jaime": 548011,
-   "commentaires": 10045,
+   "vues": 7642000,
+   "jaime": 772711,
+   "commentaires": 11203,
    "hashtags_viraux": [],
    "medias": 18,
    "tendance": null,
@@ -3847,6 +3901,62 @@
    "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
+   "titre": "Divorce de Pink et Carey Hart",
+   "resume": "Pink et Carey Hart, mariés depuis près de 20 ans, seraient en passe de divorcer après des tensions récentes. Les détails sur la garde des enfants et les termes financiers restent confidentiels, sans dépôt officiel de divorce.",
+   "mots_cles": [
+    "divorce",
+    "Pink",
+    "Carey Hart",
+    "célébrités",
+    "famille"
+   ],
+   "mots_cles_en": [
+    "divorce",
+    "Pink",
+    "Carey Hart",
+    "celebrities",
+    "family"
+   ],
+   "hashtags": [
+    "divorcecélébrités",
+    "pinkcareyhart",
+    "actualitépeople",
+    "coupdedramaturgie",
+    "familleinsolite"
+   ],
+   "insolite": 3,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 1200000,
+     "jaime": 155100,
+     "commentaires": 1435,
+     "partages": 7115,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7a1c792ddf",
+   "score": 214,
+   "derniere_vue": 1796329155.696883,
+   "vues": 1200000,
+   "jaime": 155100,
+   "commentaires": 1435,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T21:19:25+01:00"
+  },
+  {
    "titre": "Indonésie : la roupie s’effondre à un record",
    "resume": "La monnaie indonésienne atteint un plus bas historique face au dollar (Rp18 400/$), sous l’effet de l’incertitude financière mondiale et des taux américains. Une crise qui pèse sur l’économie locale.",
    "mots_cles": [
@@ -3903,62 +4013,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T08:18:52+01:00"
-  },
-  {
-   "titre": "Divorce de Pink et Carey Hart après 20 ans de mariage",
-   "resume": "Pink et Carey Hart seraient en passe de divorcer après deux décennies de mariage. Les termes de la séparation, incluant la garde des enfants, seraient déjà négociés.",
-   "mots_cles": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "people",
-    "mariage"
-   ],
-   "mots_cles_en": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "celebrities",
-    "marriage"
-   ],
-   "hashtags": [
-    "pink",
-    "careyhart",
-    "divorce",
-    "people",
-    "actualitépeople"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 944500,
-     "jaime": 121200,
-     "commentaires": 1179,
-     "partages": 5708,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "38afd59062",
-   "score": 202,
-   "derniere_vue": 1796321876.3326437,
-   "vues": 944500,
-   "jaime": 121200,
-   "commentaires": 1179,
-   "hashtags_viraux": [],
-   "medias": 12,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T19:18:07+01:00"
   },
   {
    "titre": "Témoignage survivante crash aérien Laura Weibel",
@@ -7910,41 +7964,41 @@
    "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
-   "titre": "Distributeur automatique : sex-toys en libre-service en France",
-   "resume": "Des gérants ont ajouté des sex-toys dans les cases vides d’un distributeur de plats pour attirer la clientèle. Une initiative audacieuse qui suscite curiosité et polémiques.",
+   "titre": "Distributeur automatique avec sex-toys en France",
+   "resume": "Un distributeur de plats en France propose des sex-toys pour compléter les achats, créant un buzz sur les réseaux. Cette initiative insolite vise à cibler tous les publics, hommes, femmes et couples.",
    "mots_cles": [
     "distributeur",
     "sex-toys",
     "France",
-    "initiative",
-    "commerces"
+    "insolite",
+    "commerce"
    ],
    "mots_cles_en": [
     "vending machine",
     "sex toys",
     "France",
-    "business initiative",
-    "controversy"
+    "insolite",
+    "business"
    ],
    "hashtags": [
-    "distributeursextoys",
-    "innovationcommerciale",
-    "france",
-    "insolite",
-    "actualité"
+    "distributeurinsolite",
+    "sextoysfrance",
+    "actualitéinsolite",
+    "commercecréatif",
+    "buzzréseaux"
    ],
    "insolite": 9,
    "categorie": "insolite",
-   "ville_france": "France",
+   "ville_france": "",
    "videos": [
     {
      "id": "7714762114191084822",
      "compte": "tf1info",
      "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
-     "vues": 1400000,
-     "jaime": 114900,
-     "commentaires": 925,
-     "partages": 53800,
+     "vues": 1500000,
+     "jaime": 120900,
+     "commentaires": 963,
+     "partages": 56700,
      "date": 1796241600,
      "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
      "sous_seuils": true,
@@ -7953,17 +8007,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "a3a5e86425",
+   "id": "06d8f3102f",
    "score": 38,
-   "derniere_vue": 1796321876.3326437,
-   "vues": 1400000,
-   "jaime": 114900,
-   "commentaires": 925,
+   "derniere_vue": 1796329155.696883,
+   "vues": 1500000,
+   "jaime": 120900,
+   "commentaires": 963,
    "hashtags_viraux": [],
-   "medias": 2,
+   "medias": 1,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T19:18:07+01:00"
+   "vu_le": "2026-12-03T21:19:25+01:00"
   },
   {
    "titre": "Astuce endormissement par Marine Musique",
@@ -8249,28 +8303,28 @@
    "vu_le": "2026-11-30T06:42:24+01:00"
   },
   {
-   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
-   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Une immersion montre comment il concilie entraînement et vie sur les réseaux.",
+   "titre": "Sportifs pros et créateurs de contenu",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Son quotidien entre entraînement et réseaux sociaux montre une nouvelle génération d’athlètes connectés.",
    "mots_cles": [
     "sport",
-    "créateur",
-    "contenu",
-    "basketball",
-    "équipe France"
+    "créateurs",
+    "Diamant Blazi",
+    "3x3",
+    "réseaux sociaux"
    ],
    "mots_cles_en": [
-    "athlete",
-    "content creator",
-    "basketball",
-    "France team",
-    "lifestyle"
+    "sports",
+    "content creators",
+    "Diamant Blazi",
+    "3x3",
+    "social media"
    ],
    "hashtags": [
-    "sportetréseaux",
+    "sportifcréateur",
     "diamantblazi",
-    "basketball",
-    "créateurdecontenu",
-    "passion"
+    "équipefrance3x3",
+    "actualitésport",
+    "réseauxsportifs"
    ],
    "insolite": 4,
    "categorie": "sport",
@@ -8281,9 +8335,9 @@
      "compte": "konbini",
      "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
      "vues": 1600000,
-     "jaime": 218800,
-     "commentaires": 1127,
-     "partages": 2832,
+     "jaime": 224700,
+     "commentaires": 1158,
+     "partages": 2900,
      "date": 1796152186,
      "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
      "sous_seuils": true,
@@ -8292,17 +8346,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "bda123de74",
+   "id": "06b3d96b4a",
    "score": 26,
-   "derniere_vue": 1796321876.3326437,
+   "derniere_vue": 1796329155.696883,
    "vues": 1600000,
-   "jaime": 218800,
-   "commentaires": 1127,
+   "jaime": 224700,
+   "commentaires": 1158,
    "hashtags_viraux": [],
-   "medias": 0,
+   "medias": 2,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T15:15:41+01:00"
+   "vu_le": "2026-12-03T21:19:25+01:00"
   },
   {
    "titre": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK?",
