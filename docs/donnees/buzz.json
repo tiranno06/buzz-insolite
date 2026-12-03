@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-03T09:13:45+01:00",
+ "maj": "2026-12-03T11:13:37+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:37+01:00"
+   "le": "2026-12-03T11:10:23+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:41+01:00"
+   "le": "2026-12-03T11:10:26+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:44+01:00"
+   "le": "2026-12-03T11:10:30+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:47+01:00"
+   "le": "2026-12-03T11:10:33+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:50+01:00"
+   "le": "2026-12-03T11:10:37+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T09:10:53+01:00"
+   "le": "2026-12-03T11:10:40+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:56+01:00"
+   "le": "2026-12-03T11:10:43+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:10:59+01:00"
+   "le": "2026-12-03T11:10:47+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:02+01:00"
+   "le": "2026-12-03T11:10:51+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:06+01:00"
+   "le": "2026-12-03T11:10:54+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:09+01:00"
+   "le": "2026-12-03T11:10:58+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:13+01:00"
+   "le": "2026-12-03T11:11:02+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:16+01:00"
+   "le": "2026-12-03T11:11:05+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T09:11:19+01:00"
+   "le": "2026-12-03T11:11:09+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:22+01:00"
+   "le": "2026-12-03T11:11:12+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:25+01:00"
+   "le": "2026-12-03T11:11:16+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:29+01:00"
+   "le": "2026-12-03T11:11:20+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:32+01:00"
+   "le": "2026-12-03T11:11:23+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:35+01:00"
+   "le": "2026-12-03T11:11:27+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:38+01:00"
+   "le": "2026-12-03T11:11:31+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:41+01:00"
+   "le": "2026-12-03T11:11:34+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:44+01:00"
+   "le": "2026-12-03T11:11:38+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:48+01:00"
+   "le": "2026-12-03T11:11:42+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:51+01:00"
+   "le": "2026-12-03T11:11:46+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:54+01:00"
+   "le": "2026-12-03T11:11:49+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:11:57+01:00"
+   "le": "2026-12-03T11:11:53+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:12:00+01:00"
+   "le": "2026-12-03T11:11:57+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T09:12:03+01:00"
+   "le": "2026-12-03T11:12:00+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 2,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -750,6 +750,61 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T05:20:41+01:00"
+  },
+  {
+   "titre": "Enfance : enfant sans cheveux rit au vent",
+   "resume": "Un enfant nommé Lewie, atteint de leucémie lymphoblastique aiguë, retrouve la joie en sentant le vent dans ses cheveux après une chimiothérapie. Sa mère a partagé cette vidéo émouvante en mars 2026.",
+   "mots_cles": [
+    "leucémie",
+    "enfant",
+    "cheveux",
+    "joie",
+    "traitement"
+   ],
+   "mots_cles_en": [
+    "leukemia",
+    "child",
+    "hair",
+    "joy",
+    "treatment"
+   ],
+   "hashtags": [
+    "enfantmalade",
+    "joiedevivre",
+    "leucemie",
+    "inspiration",
+    "famille"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 7000000,
+     "jaime": 1900000,
+     "commentaires": 21600,
+     "partages": 91500,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "888e55442c",
+   "score": 1608,
+   "derniere_vue": 1796292807.9434905,
+   "vues": 7000000,
+   "jaime": 1900000,
+   "commentaires": 21600,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T11:13:37+01:00"
   },
   {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
@@ -1547,61 +1602,6 @@
    "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
-   "titre": "Enfant en rémission : retrouver la joie du vent dans les cheveux",
-   "resume": "Lewie, 5 ans, retrouve ses cheveux après un traitement contre une leucémie aiguë lymphoblastique. Une vidéo montre son émotion en sentant à nouveau le vent dans ses cheveux, partagée par sa mère en mars 2026.",
-   "mots_cles": [
-    "rémission leucémie",
-    "enfant",
-    "cheveux",
-    "émotion",
-    "traitement médical"
-   ],
-   "mots_cles_en": [
-    "child leukemia remission",
-    "hair regrowth",
-    "emotional video",
-    "medical treatment",
-    "cancer survivor"
-   ],
-   "hashtags": [
-    "rémission",
-    "enfant",
-    "espoir",
-    "cheveux",
-    "médical"
-   ],
-   "insolite": 8,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714354850531757325",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
-     "vues": 6300000,
-     "jaime": 1700000,
-     "commentaires": 20000,
-     "partages": 83800,
-     "date": 1796138219,
-     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "9a23764f30",
-   "score": 416,
-   "derniere_vue": 1796264404.1301641,
-   "vues": 6300000,
-   "jaime": 1700000,
-   "commentaires": 20000,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T03:20:14+01:00"
-  },
-  {
    "titre": "Espagne : droite et extrême droite dominent",
    "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes. Vox, parti d’extrême droite, renforce son influence dans ce scrutin historique.",
    "mots_cles": [
@@ -1837,6 +1837,76 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T02:26:52+01:00"
+  },
+  {
+   "titre": "Culture : Top 10 des titres Spotify France 2026",
+   "resume": "Spotify a révélé son classement annuel des morceaux les plus écoutés en France pour 2026. Bad Bunny domine le classement des artistes les plus streamés dans le monde.",
+   "mots_cles": [
+    "Spotify",
+    "musique",
+    "classement",
+    "Bad Bunny",
+    "2026"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "music",
+    "chart",
+    "Bad Bunny",
+    "2026"
+   ],
+   "hashtags": [
+    "spotify",
+    "musique",
+    "top10",
+    "badbunny",
+    "culture"
+   ],
+   "insolite": 2,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1300000,
+     "jaime": 176700,
+     "commentaires": 2033,
+     "partages": 9091,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 141300,
+     "commentaires": 3606,
+     "partages": 6470,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "28e049532b",
+   "score": 366,
+   "derniere_vue": 1796292807.9434905,
+   "vues": 2400000,
+   "jaime": 318000,
+   "commentaires": 5639,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T11:13:37+01:00"
   },
   {
    "titre": "États-Unis : séisme secoue la Californie",
@@ -2634,6 +2704,86 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
+   "titre": "Économie : Warren Buffett meurt à 96 ans",
+   "resume": "Warren Buffett, surnommé l'Oracle d'Omaha, est décédé à 96 ans après une vie dédiée à l'investissement. Il a promis de donner presque toute sa fortune, estimée à 150 milliards de dollars.",
+   "mots_cles": [
+    "Warren Buffett",
+    "décès",
+    "investissement",
+    "fortune",
+    "Berkshire Hathaway"
+   ],
+   "mots_cles_en": [
+    "Warren Buffett",
+    "death",
+    "investment",
+    "wealth",
+    "Berkshire Hathaway"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "economie",
+    "investissement",
+    "decès",
+    "business"
+   ],
+   "insolite": 5,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714659991952559373",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714659991952559373",
+     "vues": 1000000,
+     "jaime": 87300,
+     "commentaires": 1812,
+     "partages": 2112,
+     "date": 1796209317,
+     "texte": "Warren Buffett amassed an estimated $158 billion fortune during his lifetime, but never felt the need to upgrade to a more extravagant home. The legendary investor bought his five-bedroom house in Omaha, Nebraska, in 1958 for just $31,500 and continued to live there for nearly seven decades, until his death aged 96. In a 2010 letter to Berkshire Hathaway shareholders, Buffett described the propert",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714659991952559373?description=1&music_info=1"
+    },
+    {
+     "id": "7714506416861498655",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
+     "vues": 932200,
+     "jaime": 89100,
+     "commentaires": 2725,
+     "partages": 5727,
+     "date": 1796173507,
+     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "58777bc7e6",
+   "score": 258,
+   "derniere_vue": 1796292807.9434905,
+   "vues": 1932200,
+   "jaime": 176400,
+   "commentaires": 4537,
+   "hashtags_viraux": [
+    "warrenbuffett",
+    "berkshirehathaway",
+    "oracleofomaha",
+    "breakingnews",
+    "investing"
+   ],
+   "medias": 15,
+   "tendance": {
+    "recherche": "gas prices",
+    "pays": "US",
+    "trafic": "500+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T11:13:37+01:00"
+  },
+  {
    "titre": "Espagne : victoire relative du Parti populaire",
    "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
    "mots_cles": [
@@ -3338,6 +3488,61 @@
    "vu_le": "2026-12-01T14:19:55+01:00"
   },
   {
+   "titre": "Justice : Cour suprême examine interdiction AR-15",
+   "resume": "La Cour suprême des États-Unis a débattu de la constitutionnalité des interdictions des fusils semi-automatiques comme l'AR-15. La juge Sonia Sotomayor a souligné leur lien avec les fusillades de masse.",
+   "mots_cles": [
+    "Cour suprême",
+    "AR-15",
+    "fusils",
+    "constitution",
+    "sécurité"
+   ],
+   "mots_cles_en": [
+    "Supreme Court",
+    "AR-15",
+    "guns",
+    "constitution",
+    "mass shootings"
+   ],
+   "hashtags": [
+    "coursupreme",
+    "ar15",
+    "droitarmes",
+    "etatsunis",
+    "securite"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714820397039996173",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714820397039996173",
+     "vues": 635600,
+     "jaime": 36700,
+     "commentaires": 7032,
+     "partages": 2649,
+     "date": 1796246613,
+     "texte": "As the Supreme Court heard arguments Wednesday over the constitutionality of bans on AR-15s and similar semiautomatic rifles in Connecticut and Cook County, Illinois, Justice Sonia Sotomayor cited the weapons’ use in mass shootings as she questioned why lawmakers could not restrict them. “An AR-15 is capable of killing a lot of people. We already have proof of that. In seconds, a double-digit numb",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714820397039996173?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "2b287135fc",
+   "score": 180,
+   "derniere_vue": 1796292807.9434905,
+   "vues": 635600,
+   "jaime": 36700,
+   "commentaires": 7032,
+   "hashtags_viraux": [],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T11:13:37+01:00"
+  },
+  {
    "titre": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terr",
    "resume": "A sheriff’s deputy has been filmed violently arresting a young mother in front of her terrified child in a Colorado street. . The arrest allegedly stems from a dispute over an incorrectly parked car. #news",
    "mots_cles": [],
@@ -3436,6 +3641,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T17:14:47+01:00"
+  },
+  {
+   "titre": "Science : loups géants résuscités par génie génétique",
+   "resume": "Deux louveteaux, Baer et Ghost, sont nés grâce à la biotechnologie, relançant une espèce éteinte. Colossal Biosciences utilise l'ingénierie génétique pour recréer des espèces disparues.",
+   "mots_cles": [
+    "loup",
+    "extinction",
+    "génie génétique",
+    "biotechnologie",
+    "Colossal Biosciences"
+   ],
+   "mots_cles_en": [
+    "dire wolf",
+    "extinction",
+    "genetic engineering",
+    "biotech",
+    "de-extinction"
+   ],
+   "hashtags": [
+    "science",
+    "genetique",
+    "extinction",
+    "innovation",
+    "animaux"
+   ],
+   "insolite": 10,
+   "categorie": "science",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714458882457881869",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714458882457881869",
+     "vues": 1900000,
+     "jaime": 236600,
+     "commentaires": 2561,
+     "partages": 19700,
+     "date": 1796162439,
+     "texte": "Dire wolves have been brought back from extinction yet again, as scientists unveiled two adorable new pups named Baer and Ghost. The brothers, born just six weeks apart, are the latest additions to a growing pack created by biotechnology firm Colossal Biosciences using advanced genetic engineering techniques. The pair are genetic clones of one another and are the first dire wolves produced from a ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714458882457881869?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6925440eae",
+   "score": 178,
+   "derniere_vue": 1796292807.9434905,
+   "vues": 1900000,
+   "jaime": 236600,
+   "commentaires": 2561,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T11:13:37+01:00"
   },
   {
    "titre": "USA : polémique sur déclarations racistes de John Wayne",
@@ -3753,62 +4014,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
-  },
-  {
-   "titre": "Top 10 des titres musicaux Spotify France 2026",
-   "resume": "Spotify révèle son classement annuel des morceaux les plus écoutés en France. Bad Bunny domine mondialement, tandis que des artistes locaux émergent dans les tendances musicales de l’année.",
-   "mots_cles": [
-    "Spotify",
-    "top musique",
-    "France",
-    "Bad Bunny",
-    "2026"
-   ],
-   "mots_cles_en": [
-    "Spotify_Wrapped",
-    "French_music",
-    "top_songs",
-    "Bad_Bunny",
-    "2026_trends"
-   ],
-   "hashtags": [
-    "spotify",
-    "musique",
-    "top2026",
-    "badbunny",
-    "france"
-   ],
-   "insolite": 1,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1300000,
-     "jaime": 170600,
-     "commentaires": 1920,
-     "partages": 8803,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3dd6d03f18",
-   "score": 167,
-   "derniere_vue": 1796285616.035834,
-   "vues": 1300000,
-   "jaime": 170600,
-   "commentaires": 1920,
-   "hashtags_viraux": [],
-   "medias": 13,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T07:21:41+01:00"
   },
   {
    "titre": "Séisme en Californie : alerte et dégâts mineurs",
@@ -4903,6 +5108,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T23:17:53+01:00"
+  },
+  {
+   "titre": "Justice : procès historique contre gang Barrio 18",
+   "resume": "Plus de 560 membres présumés du gang Barrio 18 sont jugés au Salvador pour des milliers de crimes, dont meurtres et extorsions. Un procès sans précédent pour ce groupe criminel.",
+   "mots_cles": [
+    "Barrio 18",
+    "gang",
+    "procès",
+    "meurtres",
+    "El Salvador"
+   ],
+   "mots_cles_en": [
+    "Barrio 18",
+    "gang",
+    "trial",
+    "murder",
+    "El Salvador"
+   ],
+   "hashtags": [
+    "justice",
+    "gang",
+    "elsalvador",
+    "crime",
+    "procès"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714654975632346381",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
+     "vues": 1100000,
+     "jaime": 132000,
+     "commentaires": 1468,
+     "partages": 4048,
+     "date": 1796208180,
+     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "486c174642",
+   "score": 121,
+   "derniere_vue": 1796292807.9434905,
+   "vues": 1100000,
+   "jaime": 132000,
+   "commentaires": 1468,
+   "hashtags_viraux": [],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T11:13:37+01:00"
   },
   {
    "titre": "Retour des loups-dents-de-sabre grâce à la science",
