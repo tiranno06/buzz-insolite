@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-03T13:15:04+01:00",
+ "maj": "2026-12-03T15:15:41+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:11:33+01:00"
+   "le": "2026-12-03T15:12:29+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:11:36+01:00"
+   "le": "2026-12-03T15:12:32+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:11:40+01:00"
+   "le": "2026-12-03T15:12:35+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:11:46+01:00"
+   "le": "2026-12-03T15:12:38+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:11:52+01:00"
+   "le": "2026-12-03T15:12:42+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T13:11:55+01:00"
+   "le": "2026-12-03T15:12:45+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:11:59+01:00"
+   "le": "2026-12-03T15:12:48+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:02+01:00"
+   "le": "2026-12-03T15:12:52+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:06+01:00"
+   "le": "2026-12-03T15:12:56+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:10+01:00"
+   "le": "2026-12-03T15:12:59+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:14+01:00"
+   "le": "2026-12-03T15:13:02+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:18+01:00"
+   "le": "2026-12-03T15:13:06+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:22+01:00"
+   "le": "2026-12-03T15:13:09+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T13:12:26+01:00"
+   "le": "2026-12-03T15:13:12+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:29+01:00"
+   "le": "2026-12-03T15:13:15+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:33+01:00"
+   "le": "2026-12-03T15:13:18+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:37+01:00"
+   "le": "2026-12-03T15:13:22+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:41+01:00"
+   "le": "2026-12-03T15:13:25+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:45+01:00"
+   "le": "2026-12-03T15:13:29+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:49+01:00"
+   "le": "2026-12-03T15:13:32+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:53+01:00"
+   "le": "2026-12-03T15:13:36+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:12:57+01:00"
+   "le": "2026-12-03T15:13:39+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:13:01+01:00"
+   "le": "2026-12-03T15:13:42+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:13:05+01:00"
+   "le": "2026-12-03T15:13:46+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:13:09+01:00"
+   "le": "2026-12-03T15:13:49+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:13:14+01:00"
+   "le": "2026-12-03T15:13:52+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:13:17+01:00"
+   "le": "2026-12-03T15:13:56+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T13:13:21+01:00"
+   "le": "2026-12-03T15:13:59+01:00"
   }
  },
  "lues": 809,
- "retenues": 2,
+ "retenues": 3,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -2144,6 +2144,116 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
+   "titre": "Crise humanitaire à Gaza : inondations catastrophiques",
+   "resume": "Les pluies torrentielles ont transformé les rues de Gaza en rivières, inondant 20 000 tentes selon les autorités locales. Les conditions météorologiques devraient empirer, aggravant la situation déjà critique.",
+   "mots_cles": [
+    "Gaza",
+    "inondations",
+    "crise humanitaire",
+    "tentes",
+    "Palestine"
+   ],
+   "mots_cles_en": [
+    "Gaza",
+    "floods",
+    "humanitarian crisis",
+    "tents",
+    "Palestine"
+   ],
+   "hashtags": [
+    "gaza",
+    "inondations",
+    "crisehumanitaire",
+    "palestine",
+    "urgence"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714839879154175246",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7714839879154175246",
+     "vues": 833000,
+     "jaime": 161100,
+     "commentaires": 5785,
+     "partages": 12500,
+     "date": 1796252100,
+     "texte": "Palestinians are bracing for another winter in Gaza, where rain has turned streets into rivers. According to the government media office in Gaza, 20,000 tents have been flooded so far, and weather conditions are expected to worsen. CNN’s Jeremy Diamond reports.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714839879154175246?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "8767986b6e",
+   "score": 332,
+   "derniere_vue": 1796307329.9258878,
+   "vues": 833000,
+   "jaime": 161100,
+   "commentaires": 5785,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T13:15:04+01:00"
+  },
+  {
+   "titre": "Police américaine réduite à deux agents",
+   "resume": "Le chef de la police de Masontown, en Pennsylvanie, a démissionné après un vote municipal réduisant son effectif à seulement deux officiers. Une décision critiquée lors d’une réunion houleuse qualifiée de « stupide » par les habitants.",
+   "mots_cles": [
+    "police",
+    "Pennsylvanie",
+    "réduction",
+    "effectifs",
+    "Masontown"
+   ],
+   "mots_cles_en": [
+    "police",
+    "Pennsylvania",
+    "staff reduction",
+    "law enforcement",
+    "Masontown"
+   ],
+   "hashtags": [
+    "police",
+    "usa",
+    "réductioneffectifs",
+    "masontown",
+    "actualite"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 5000000,
+     "jaime": 506700,
+     "commentaires": 5055,
+     "partages": 14300,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "50e9e67451",
+   "score": 321,
+   "derniere_vue": 1796307329.9258878,
+   "vues": 5000000,
+   "jaime": 506700,
+   "commentaires": 5055,
+   "hashtags_viraux": [],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T15:15:41+01:00"
+  },
+  {
    "titre": "Héritage Buffett : Howard découvre tard sa fortune familiale",
    "resume": "Howard Buffett, fils de Warren, révèle dans une interview qu’il a ignoré sa richesse pendant son enfance. Son père, Warren, avait insisté pour qu’il grandisse sans privilèges financiers évidents.",
    "mots_cles": [
@@ -2220,61 +2330,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T19:15:13+01:00"
-  },
-  {
-   "titre": "Crise humanitaire à Gaza : inondations catastrophiques",
-   "resume": "Des pluies torrentielles ont transformé les rues de Gaza en rivières, inondant 20 000 tentes selon les autorités locales. Les conditions météorologiques devraient empirer, aggravant la situation déjà critique.",
-   "mots_cles": [
-    "Gaza",
-    "inondations",
-    "crise humanitaire",
-    "réfugiés",
-    "météo"
-   ],
-   "mots_cles_en": [
-    "Gaza",
-    "floods",
-    "humanitarian crisis",
-    "refugees",
-    "weather"
-   ],
-   "hashtags": [
-    "gaza",
-    "crisehumanitaire",
-    "inondations",
-    "météorologie",
-    "palestine"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714839879154175246",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7714839879154175246",
-     "vues": 726800,
-     "jaime": 138700,
-     "commentaires": 5046,
-     "partages": 10700,
-     "date": 1796252100,
-     "texte": "Palestinians are bracing for another winter in Gaza, where rain has turned streets into rivers. According to the government media office in Gaza, 20,000 tents have been flooded so far, and weather conditions are expected to worsen. CNN’s Jeremy Diamond reports.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714839879154175246?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "8767986b6e",
-   "score": 318,
-   "derniere_vue": 1796300094.9862194,
-   "vues": 726800,
-   "jaime": 138700,
-   "commentaires": 5046,
-   "hashtags_viraux": [],
-   "medias": 12,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T13:15:04+01:00"
   },
   {
    "titre": "Jermaine Haley, star WWE, décède à 38 ans",
@@ -4263,6 +4318,82 @@
    "vu_le": "2026-12-01T20:23:28+01:00"
   },
   {
+   "titre": "Mort de Warren Buffett : héritage financier et philanthropie",
+   "resume": "Warren Buffett, surnommé l’Oracle d’Omaha, est décédé à 96 ans après une vie marquée par une fortune de 158 milliards. Il avait promis de donner presque tout son argent.",
+   "mots_cles": [
+    "Warren Buffett",
+    "mort",
+    "philanthropie",
+    "Berkshire Hathaway",
+    "fortune"
+   ],
+   "mots_cles_en": [
+    "Warren Buffett",
+    "death",
+    "philanthropy",
+    "Berkshire Hathaway",
+    "wealth"
+   ],
+   "hashtags": [
+    "warrenbuffett",
+    "mort",
+    "philanthropie",
+    "economie",
+    "actualite"
+   ],
+   "insolite": 4,
+   "categorie": "economie",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714659991952559373",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714659991952559373",
+     "vues": 1100000,
+     "jaime": 90500,
+     "commentaires": 1856,
+     "partages": 2189,
+     "date": 1796209317,
+     "texte": "Warren Buffett amassed an estimated $158 billion fortune during his lifetime, but never felt the need to upgrade to a more extravagant home. The legendary investor bought his five-bedroom house in Omaha, Nebraska, in 1958 for just $31,500 and continued to live there for nearly seven decades, until his death aged 96. In a 2010 letter to Berkshire Hathaway shareholders, Buffett described the propert",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714659991952559373?description=1&music_info=1"
+    },
+    {
+     "id": "7714506416861498655",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
+     "vues": 936000,
+     "jaime": 89400,
+     "commentaires": 2732,
+     "partages": 5731,
+     "date": 1796173507,
+     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c43a7cb19b",
+   "score": 157,
+   "derniere_vue": 1796307329.9258878,
+   "vues": 2036000,
+   "jaime": 179900,
+   "commentaires": 4588,
+   "hashtags_viraux": [
+    "warrenbuffett",
+    "berkshirehathaway",
+    "oracleofomaha",
+    "breakingnews",
+    "investing"
+   ],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T15:15:41+01:00"
+  },
+  {
    "titre": "Danemark : polémique après émission sur le harcèlement",
    "resume": "Une émission de télé-réalité danoise, inspirée du *Truman Show*, est critiquée pour avoir manipulé un participant. Le programme est retiré après une vague de protestations internationales.",
    "mots_cles": [
@@ -5549,6 +5680,62 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
+   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Une journée d’entraînement filmée montre son double engagement.",
+   "mots_cles": [
+    "sport",
+    "créateurs",
+    "basketball",
+    "Diamant Blazi",
+    "France"
+   ],
+   "mots_cles_en": [
+    "sport",
+    "content creators",
+    "basketball",
+    "France",
+    "athletes"
+   ],
+   "hashtags": [
+    "sport",
+    "créateur",
+    "basket",
+    "france",
+    "inspiration"
+   ],
+   "insolite": 3,
+   "categorie": "sport",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1500000,
+     "jaime": 208900,
+     "commentaires": 1085,
+     "partages": 2723,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "bda123de74",
+   "score": 103,
+   "derniere_vue": 1796307329.9258878,
+   "vues": 1500000,
+   "jaime": 208900,
+   "commentaires": 1085,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T15:15:41+01:00"
+  },
+  {
    "titre": "Protestations au Royaume-Uni : qui sont les gardes privés d’extrême droite ?",
    "resume": "Des groupes comme *British Security UK* (BSUK) recrutent des volontaires non formés pour protéger des figures d’extrême droite lors de manifestations. Leur présence suscite des inquiétudes sur la radicalisation et la sécurité publique.",
    "mots_cles": [
@@ -5609,68 +5796,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T03:20:14+01:00"
-  },
-  {
-   "titre": "Mort de Warren Buffett, légende de la finance",
-   "resume": "Warren Buffett, surnommé l’Oracle d’Omaha, est décédé à 96 ans. Milliardaire et philanthrope, il a révolutionné l’investissement et promis de donner presque toute sa fortune.",
-   "mots_cles": [
-    "Warren Buffett",
-    "mort",
-    "finance",
-    "Berkshire Hathaway",
-    "philanthropie"
-   ],
-   "mots_cles_en": [
-    "Warren_Buffett",
-    "death",
-    "finance",
-    "Berkshire_Hathaway",
-    "philanthropy"
-   ],
-   "hashtags": [
-    "warrenbuffett",
-    "mort",
-    "finance",
-    "berkshirehathaway",
-    "oracle"
-   ],
-   "insolite": 4,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714506416861498655",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714506416861498655",
-     "vues": 908000,
-     "jaime": 86800,
-     "commentaires": 2744,
-     "partages": 5612,
-     "date": 1796173507,
-     "texte": "Warren Buffett also known as the The ‘Oracle of Omaha’  is gone at 96 🕊️ he was one of the world’s richest people, with a net worth over $150 billion, and pledged to give away nearly all of it. His advice changed how a generation invests. #warrenbuffett #berkshirehathaway #oracleofomaha #breakingnews #investing   ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714506416861498655?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7776e2c89b",
-   "score": 102,
-   "derniere_vue": 1796242583.3498843,
-   "vues": 908000,
-   "jaime": 86800,
-   "commentaires": 2744,
-   "hashtags_viraux": [
-    "warrenbuffett",
-    "berkshirehathaway",
-    "oracleofomaha",
-    "breakingnews",
-    "investing"
-   ],
-   "medias": 20,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
    "titre": "Pakistan : premier astronaute en orbite revient",
@@ -5845,56 +5970,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T01:14:13+01:00"
-  },
-  {
-   "titre": "Bunker géant de cannabis découvert près de Grenade",
-   "resume": "Les autorités ont découvert un immense bunker souterrain dédié à la culture du cannabis sous une aire de jeux près de Grenade, en Espagne. Le site, dissimulé, aurait servi à la production massive de drogue.",
-   "mots_cles": [
-    "bunker cannabis",
-    "Grenade",
-    "Espagne"
-   ],
-   "mots_cles_en": [
-    "cannabis bunker",
-    "Granada",
-    "Spain"
-   ],
-   "hashtags": [
-    "cannabis",
-    "bunker",
-    "grenade"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712753246883925287",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7712753246883925287",
-     "vues": 1600000,
-     "jaime": 177500,
-     "commentaires": 770,
-     "partages": 26500,
-     "date": 1795765315,
-     "texte": "😮 Un bunker géant de culture de c*nn*bis a été découvert près de de Grenade en Espagne sous... une aire de jeux pour enfants ! ⤴️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712753246883925287?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "669d553b87",
-   "score": 98,
-   "derniere_vue": 1795959975.3057375,
-   "vues": 1600000,
-   "jaime": 177500,
-   "commentaires": 770,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T16:35:34+01:00"
   },
   {
    "titre": "Cricket sur moto : un Pakistanais capte la balle en plein vol",
@@ -7294,6 +7369,62 @@
    "vu_le": "2026-12-01T01:14:13+01:00"
   },
   {
+   "titre": "Inflation alimentaire : baisse de consommation en novembre",
+   "resume": "Le directeur des magasins U alerte sur un effondrement de la consommation en novembre, lié à l’inflation alimentaire persistante. Une tendance inquiétante pour les commerces.",
+   "mots_cles": [
+    "inflation",
+    "alimentaire",
+    "consommation",
+    "magasins U",
+    "novembre"
+   ],
+   "mots_cles_en": [
+    "inflation",
+    "food",
+    "consumption",
+    "supermarkets",
+    "November"
+   ],
+   "hashtags": [
+    "inflation",
+    "alimentaire",
+    "consommation",
+    "france",
+    "économie"
+   ],
+   "insolite": 3,
+   "categorie": "economie",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714436202073525526",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7714436202073525526",
+     "vues": 870000,
+     "jaime": 59200,
+     "commentaires": 645,
+     "partages": 3916,
+     "date": 1796157121,
+     "texte": "Netflix reçoit une amende de 420 000 euros pour cette blague sur le pénis d’une statue de David de Michelangelo.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714436202073525526?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "462f1141bd",
+   "score": 48,
+   "derniere_vue": 1796307329.9258878,
+   "vues": 870000,
+   "jaime": 59200,
+   "commentaires": 645,
+   "hashtags_viraux": [],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T15:15:41+01:00"
+  },
+  {
    "titre": "Espagne : culture illégale cachée sous un parc",
    "resume": "Des autorités espagnoles ont découvert un vaste réseau de culture de cannabis dissimulé sous un terrain jouxtant un parc à Las Gabias. Cinq personnes ont été arrêtées dans cette opération clandestine.",
    "mots_cles": [
@@ -7387,6 +7518,67 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
+   "titre": "Netflix amende pour blague sur statue de David",
+   "resume": "Netflix a écopé d’une amende de 420 000 euros pour une blague jugée irrespectueuse envers le pénis de la statue de David de Michel-Ange. Une polémique culturelle.",
+   "mots_cles": [
+    "Netflix",
+    "amende",
+    "statue David",
+    "Michel-Ange",
+    "polémique"
+   ],
+   "mots_cles_en": [
+    "Netflix",
+    "fine",
+    "David statue",
+    "Michelangelo",
+    "controversy"
+   ],
+   "hashtags": [
+    "netflix",
+    "amende",
+    "statue",
+    "polémique",
+    "culture"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714439748890184999",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7714439748890184999",
+     "vues": 740700,
+     "jaime": 27600,
+     "commentaires": 2431,
+     "partages": 4010,
+     "date": 1796157961,
+     "texte": "Inflation alimentaire: \"La consommation a craqué en novembre\", observe le patron des magasins U #sinformersurtiktok #magasins #U #inflation #alimenataire",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714439748890184999?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "bd3c28a2b2",
+   "score": 41,
+   "derniere_vue": 1796307329.9258878,
+   "vues": 740700,
+   "jaime": 27600,
+   "commentaires": 2431,
+   "hashtags_viraux": [
+    "sinformersurtiktok",
+    "magasins",
+    "inflation",
+    "alimenataire"
+   ],
+   "medias": 20,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T15:15:41+01:00"
   },
   {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
