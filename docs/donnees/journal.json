@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-03T09:13:47+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 134 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
    "date": "2026-12-03T07:21:43+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 133 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-11-25T20:55:48+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter"
-  },
-  {
-   "date": "2026-11-25T20:51:38+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter"
   }

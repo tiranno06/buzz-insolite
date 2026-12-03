@@ -1,149 +1,149 @@
 {
- "maj": "2026-12-03T07:21:41+01:00",
+ "maj": "2026-12-03T09:13:45+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:35+01:00"
+   "le": "2026-12-03T09:10:37+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:38+01:00"
+   "le": "2026-12-03T09:10:41+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:41+01:00"
+   "le": "2026-12-03T09:10:44+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:45+01:00"
+   "le": "2026-12-03T09:10:47+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:48+01:00"
+   "le": "2026-12-03T09:10:50+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T07:18:51+01:00"
+   "le": "2026-12-03T09:10:53+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:54+01:00"
+   "le": "2026-12-03T09:10:56+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:18:58+01:00"
+   "le": "2026-12-03T09:10:59+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:02+01:00"
+   "le": "2026-12-03T09:11:02+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:05+01:00"
+   "le": "2026-12-03T09:11:06+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:08+01:00"
+   "le": "2026-12-03T09:11:09+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:12+01:00"
+   "le": "2026-12-03T09:11:13+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:15+01:00"
+   "le": "2026-12-03T09:11:16+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T07:19:18+01:00"
+   "le": "2026-12-03T09:11:19+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:21+01:00"
+   "le": "2026-12-03T09:11:22+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:24+01:00"
+   "le": "2026-12-03T09:11:25+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:27+01:00"
+   "le": "2026-12-03T09:11:29+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:31+01:00"
+   "le": "2026-12-03T09:11:32+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:34+01:00"
+   "le": "2026-12-03T09:11:35+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:37+01:00"
+   "le": "2026-12-03T09:11:38+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:40+01:00"
+   "le": "2026-12-03T09:11:41+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:44+01:00"
+   "le": "2026-12-03T09:11:44+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:48+01:00"
+   "le": "2026-12-03T09:11:48+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:51+01:00"
+   "le": "2026-12-03T09:11:51+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:55+01:00"
+   "le": "2026-12-03T09:11:54+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:19:59+01:00"
+   "le": "2026-12-03T09:11:57+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:20:02+01:00"
+   "le": "2026-12-03T09:12:00+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T07:20:05+01:00"
+   "le": "2026-12-03T09:12:03+01:00"
   }
  },
  "lues": 809,
- "retenues": 4,
+ "retenues": 3,
  "sujets": [
   {
    "titre": "Séisme 5.0 frappe Los Angeles",
@@ -997,6 +997,62 @@
    "vu_le": "2026-12-02T17:14:47+01:00"
   },
   {
+   "titre": "Chef de police démissionne après réduction brutale",
+   "resume": "Un chef de police américain démissionne après qu’une ville de Pennsylvanie a réduit sa force à seulement deux officiers. Une réunion publique tendue a révélé des tensions entre les habitants et les autorités locales sur la sécurité.",
+   "mots_cles": [
+    "police",
+    "démission",
+    "Pennsylvanie",
+    "sécurité",
+    "réduction"
+   ],
+   "mots_cles_en": [
+    "police_chief",
+    "resignation",
+    "Pennsylvania",
+    "security_cut",
+    "protest"
+   ],
+   "hashtags": [
+    "police",
+    "démission",
+    "usa",
+    "sécurité",
+    "masontown"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 4100000,
+     "jaime": 423300,
+     "commentaires": 4202,
+     "partages": 12100,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "9ed86c0695",
+   "score": 769,
+   "derniere_vue": 1796285616.035834,
+   "vues": 4100000,
+   "jaime": 423300,
+   "commentaires": 4202,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T09:13:45+01:00"
+  },
+  {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
    "resume": "Melania Trump dévoile un arbre holographique décoré aux couleurs des valeurs américaines, symbolisant l’innovation. L’événement s’inscrit dans les décorations de fin d’année 2026.",
    "mots_cles": [
@@ -1115,43 +1171,41 @@
    "vu_le": "2026-12-02T09:09:50+01:00"
   },
   {
-   "titre": "Mort de l'acteur Michael Caine à 93 ans",
-   "resume": "Michael Caine, légende d'Hollywood et double Oscar, est décédé paisiblement à Londres, entouré de sa famille. L'acteur, connu pour des films comme *Hannah et ses sœurs* et *Les Règles de l'art*, laisse derrière lui une carrière exceptionnelle.",
+   "titre": "Mort de Michael Caine, légende du cinéma",
+   "resume": "Michael Caine, icône hollywoodienne, s’éteint à 93 ans entouré de sa famille. Oscarisé deux fois, il a marqué l’histoire du cinéma avec plus de 130 films, dont *Hannah et ses sœurs* et *Les Règles de l’art*.",
    "mots_cles": [
     "Michael Caine",
     "mort",
-    "acteur",
-    "Oscar",
     "cinéma",
-    "Londres"
+    "Oscar",
+    "légende"
    ],
    "mots_cles_en": [
-    "Michael Caine",
-    "death",
+    "Michael_Caine_death",
+    "Hollywood_legend",
+    "Oscar_winner",
     "actor",
-    "Oscar",
-    "Hollywood",
-    "London"
+    "obituary"
    ],
    "hashtags": [
     "michaelcaine",
     "cinéma",
     "mort",
-    "oscar",
-    "légende"
+    "légende",
+    "oscar"
    ],
    "insolite": 2,
    "categorie": "people",
-   "ville_france": "",
+   "ville_france": "Londres",
    "videos": [
     {
      "id": "7714399647992745230",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714399647992745230",
-     "vues": 2500000,
-     "jaime": 416100,
-     "commentaires": 2602,
-     "partages": 29100,
+     "vues": 2600000,
+     "jaime": 430000,
+     "commentaires": 2682,
+     "partages": 29700,
      "date": 1796148653,
      "texte": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
      "sous_seuils": true,
@@ -1162,10 +1216,10 @@
      "id": "7714385182861577485",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7714385182861577485",
-     "vues": 2200000,
-     "jaime": 374300,
-     "commentaires": 3419,
-     "partages": 42900,
+     "vues": 2300000,
+     "jaime": 386600,
+     "commentaires": 3529,
+     "partages": 43400,
      "date": 1796145279,
      "texte": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight decade career, winning the Academy Award for Best Supporting Actor for 1986's 'Hannah and Her Sisters' and 1999's 'The Cider House Rules.' He was 93 years old. #news #michaelcaine #celebrity #movies",
      "sous_seuils": true,
@@ -1174,22 +1228,26 @@
     }
    ],
    "sous_seuils": true,
-   "id": "0233504fc1",
-   "score": 536,
-   "derniere_vue": 1796228075.878258,
-   "vues": 4700000,
-   "jaime": 790400,
-   "commentaires": 6021,
+   "id": "1dd04880c5",
+   "score": 573,
+   "derniere_vue": 1796285616.035834,
+   "vues": 4900000,
+   "jaime": 816600,
+   "commentaires": 6211,
    "hashtags_viraux": [
     "news",
     "michaelcaine",
     "celebrity",
     "movies"
    ],
-   "medias": 16,
-   "tendance": null,
+   "medias": 18,
+   "tendance": {
+    "recherche": "vin diesel",
+    "pays": "GB",
+    "trafic": "2000+"
+   },
    "statut": "nouveau",
-   "vu_le": "2026-12-01T22:24:44+01:00"
+   "vu_le": "2026-12-03T09:13:45+01:00"
   },
   {
    "titre": "Législatives espagnoles 2026 : la droite remporte la majorité",
@@ -2541,63 +2599,6 @@
    "vu_le": "2026-11-29T22:57:29+01:00"
   },
   {
-   "titre": "Top 10 des titres musicaux Spotify France 2026",
-   "resume": "HugoDécrypte révèle les 10 morceaux les plus streamés sur Spotify en France cette année. Les tendances musicales évoluent rapidement.",
-   "mots_cles": [
-    "Spotify France",
-    "top musique",
-    "tendances 2026",
-    "streaming"
-   ],
-   "mots_cles_en": [
-    "Spotify France top",
-    "music trends 2026",
-    "streaming"
-   ],
-   "hashtags": [
-    "musique",
-    "spotify",
-    "top2026",
-    "france",
-    "tendances"
-   ],
-   "insolite": 2,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1200000,
-     "jaime": 160100,
-     "commentaires": 1798,
-     "partages": 8402,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3dd6d03f18",
-   "score": 264,
-   "derniere_vue": 1796278892.0565703,
-   "vues": 1200000,
-   "jaime": 160100,
-   "commentaires": 1798,
-   "hashtags_viraux": [],
-   "medias": 14,
-   "tendance": {
-    "recherche": "miss île-de-france",
-    "pays": "FR",
-    "trafic": "200+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T07:21:41+01:00"
-  },
-  {
    "titre": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced",
    "resume": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
    "mots_cles": [],
@@ -2634,26 +2635,26 @@
   },
   {
    "titre": "Espagne : victoire relative du Parti populaire",
-   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, devant les socialistes de Pedro Sánchez. Vox, parti d’extrême droite, progresse mais sans obtenir la majorité absolue.",
+   "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
    "mots_cles": [
     "législatives espagnoles",
     "Parti populaire",
     "Vox",
-    "Alberto Núñez Feijóo",
-    "Pedro Sánchez"
+    "Feijóo",
+    "Sánchez"
    ],
    "mots_cles_en": [
-    "Spanish general election",
-    "People's Party",
-    "Vox party",
-    "Alberto Núñez Feijóo",
-    "Pedro Sánchez"
+    "Spanish_elections",
+    "People's_Party",
+    "Vox_party",
+    "Feijóo",
+    "Sánchez"
    ],
    "hashtags": [
     "espagnepolitique",
-    "électionslégislatives",
+    "elections2026",
     "feijóo",
-    "voxparti",
+    "vox",
     "sánchez"
    ],
    "insolite": 3,
@@ -2665,9 +2666,9 @@
      "compte": "hugodecrypte",
      "url": "https://www.tiktok.com/@hugodecrypte/video/7713896592075541793",
      "vues": 2400000,
-     "jaime": 320800,
-     "commentaires": 8198,
-     "partages": 22600,
+     "jaime": 322800,
+     "commentaires": 8237,
+     "partages": 22700,
      "date": 1796031520,
      "texte": "Ce dimanche, le Parti populaire (droite) d’Alberto Núñez Feijóo est arrivé en tête des législatives anticipées, devant les socialistes de Pedro Sánchez, au pouvoir depuis 2018. Selon les résultats définitifs, le Parti populaire obtient 132 députés. C’est 5 de moins qu’en 2023. Mais Vox, le parti d’extrême droite de Santiago Abascal, en décroche 52, soit 19 de plus. Ensemble, ils totalisent 184 siè",
      "indisponible": false,
@@ -2676,13 +2677,13 @@
    ],
    "sous_seuils": false,
    "id": "b980934928",
-   "score": 252,
-   "derniere_vue": 1796264404.1301641,
+   "score": 238,
+   "derniere_vue": 1796285616.035834,
    "vues": 2400000,
-   "jaime": 320800,
-   "commentaires": 8198,
+   "jaime": 322800,
+   "commentaires": 8237,
    "hashtags_viraux": [],
-   "medias": 14,
+   "medias": 16,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T23:17:53+01:00"
@@ -3752,6 +3753,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T18:22:40+01:00"
+  },
+  {
+   "titre": "Top 10 des titres musicaux Spotify France 2026",
+   "resume": "Spotify révèle son classement annuel des morceaux les plus écoutés en France. Bad Bunny domine mondialement, tandis que des artistes locaux émergent dans les tendances musicales de l’année.",
+   "mots_cles": [
+    "Spotify",
+    "top musique",
+    "France",
+    "Bad Bunny",
+    "2026"
+   ],
+   "mots_cles_en": [
+    "Spotify_Wrapped",
+    "French_music",
+    "top_songs",
+    "Bad_Bunny",
+    "2026_trends"
+   ],
+   "hashtags": [
+    "spotify",
+    "musique",
+    "top2026",
+    "badbunny",
+    "france"
+   ],
+   "insolite": 1,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1300000,
+     "jaime": 170600,
+     "commentaires": 1920,
+     "partages": 8803,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3dd6d03f18",
+   "score": 167,
+   "derniere_vue": 1796285616.035834,
+   "vues": 1300000,
+   "jaime": 170600,
+   "commentaires": 1920,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T07:21:41+01:00"
   },
   {
    "titre": "Séisme en Californie : alerte et dégâts mineurs",
