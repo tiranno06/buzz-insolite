@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-03T03:07:26+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai, Presse (Bing Actualités)"
+  },
+  {
    "date": "2026-12-03T01:18:31+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 129 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T20:27:34+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter ; 1 vidéo(s) en réparation"
-  },
-  {
-   "date": "2026-11-25T20:27:06+01:00",
-   "niveau": "attention",
-   "texte": "🩺 3 vidéo(s) rendue(s) de nouveau visible(s) sur le site (restées en brouillon sur GitHub)."
   }
  ]
 }
