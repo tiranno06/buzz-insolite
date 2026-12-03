@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-03T03:20:14+01:00",
+ "maj": "2026-12-03T05:20:41+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:30+01:00"
+   "le": "2026-12-03T05:17:20+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:34+01:00"
+   "le": "2026-12-03T05:17:24+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:37+01:00"
+   "le": "2026-12-03T05:17:28+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:42+01:00"
+   "le": "2026-12-03T05:17:31+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:46+01:00"
+   "le": "2026-12-03T05:17:37+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T03:16:50+01:00"
+   "le": "2026-12-03T05:17:40+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:54+01:00"
+   "le": "2026-12-03T05:17:44+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:16:58+01:00"
+   "le": "2026-12-03T05:17:47+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:02+01:00"
+   "le": "2026-12-03T05:17:51+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:06+01:00"
+   "le": "2026-12-03T05:17:55+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:10+01:00"
+   "le": "2026-12-03T05:17:59+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:14+01:00"
+   "le": "2026-12-03T05:18:03+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:18+01:00"
+   "le": "2026-12-03T05:18:07+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T03:17:21+01:00"
+   "le": "2026-12-03T05:18:10+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:25+01:00"
+   "le": "2026-12-03T05:18:14+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:29+01:00"
+   "le": "2026-12-03T05:18:18+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:33+01:00"
+   "le": "2026-12-03T05:18:22+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:40+01:00"
+   "le": "2026-12-03T05:18:25+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:49+01:00"
+   "le": "2026-12-03T05:18:29+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:53+01:00"
+   "le": "2026-12-03T05:18:33+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:17:57+01:00"
+   "le": "2026-12-03T05:18:37+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:01+01:00"
+   "le": "2026-12-03T05:18:41+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:05+01:00"
+   "le": "2026-12-03T05:18:45+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:09+01:00"
+   "le": "2026-12-03T05:18:48+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:14+01:00"
+   "le": "2026-12-03T05:18:52+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:18+01:00"
+   "le": "2026-12-03T05:18:56+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:22+01:00"
+   "le": "2026-12-03T05:19:00+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T03:18:26+01:00"
+   "le": "2026-12-03T05:19:04+01:00"
   }
  },
  "lues": 809,
@@ -697,6 +697,61 @@
    "vu_le": "2026-12-02T06:28:52+01:00"
   },
   {
+   "titre": "Enfant retrouvant la joie après sa chimiothérapie",
+   "resume": "Lewie, 5 ans, sourit en sentant le vent dans ses cheveux après avoir perdu ceux-ci pendant son traitement contre une leucémie aiguë lymphoblastique. Sa mère partage ce moment émouvant depuis mars 2026.",
+   "mots_cles": [
+    "enfant",
+    "chimiothérapie",
+    "joie",
+    "leucémie",
+    "famille"
+   ],
+   "mots_cles_en": [
+    "child",
+    "chemotherapy",
+    "joy",
+    "leukemia",
+    "family"
+   ],
+   "hashtags": [
+    "enfant",
+    "chimiothérapie",
+    "joie",
+    "santé",
+    "émouvant"
+   ],
+   "insolite": 7,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714354850531757325",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714354850531757325",
+     "vues": 6500000,
+     "jaime": 1800000,
+     "commentaires": 20500,
+     "partages": 86500,
+     "date": 1796138219,
+     "texte": "Sometimes it’s the simplest moments that mean the most 🥹 A heartwarming video shows young Lewie beaming with joy as he feels the wind blowing through his hair again, after losing it during treatment for acute lymphoblastic leukemia. His mom, Katie, originally shared the touching footage on March 30, 2026, capturing a moment that quickly resonated with people online. Lewie continues to battle the d",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714354850531757325?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "fabc65e996",
+   "score": 1624,
+   "derniere_vue": 1796271631.9772015,
+   "vues": 6500000,
+   "jaime": 1800000,
+   "commentaires": 20500,
+   "hashtags_viraux": [],
+   "medias": 8,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T05:20:41+01:00"
+  },
+  {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
    "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
    "mots_cles": [
@@ -886,62 +941,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T17:14:47+01:00"
-  },
-  {
-   "titre": "Démission spectaculaire d’un chef de police américain",
-   "resume": "Un chef de police de Masontown (Pennsylvanie) démissionne après que la ville ait réduit sa force à seulement deux officiers. Une réunion publique houleuse a précédé cette décision controversée.",
-   "mots_cles": [
-    "démission police",
-    "Pennsylvanie",
-    "réduction effectifs",
-    "chef de police",
-    "manifestation"
-   ],
-   "mots_cles_en": [
-    "police chief resignation",
-    "Pennsylvania",
-    "force reduction",
-    "town meeting",
-    "controversy"
-   ],
-   "hashtags": [
-    "police",
-    "démission",
-    "pennsylvanie",
-    "sécurité",
-    "controversé"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714837454276152589",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
-     "vues": 2300000,
-     "jaime": 230100,
-     "commentaires": 2445,
-     "partages": 6386,
-     "date": 1796250599,
-     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "baecf40df9",
-   "score": 792,
-   "derniere_vue": 1796264404.1301641,
-   "vues": 2300000,
-   "jaime": 230100,
-   "commentaires": 2445,
-   "hashtags_viraux": [],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T03:20:14+01:00"
   },
   {
    "titre": "Arbre holographique à la Maison-Blanche pour Noël",
@@ -2578,6 +2577,61 @@
    "vu_le": "2026-12-02T23:17:53+01:00"
   },
   {
+   "titre": "Débat sur les armes semi-automatiques devant la Cour suprême",
+   "resume": "La Cour suprême des États-Unis examine la constitutionnalité des interdictions d’AR-15 et armes similaires dans des États comme le Connecticut. La justice Sonia Sotomayor souligne leur lien avec les fusillades de masse.",
+   "mots_cles": [
+    "Cour suprême",
+    "armes",
+    "AR-15",
+    "États-Unis",
+    "fusillades"
+   ],
+   "mots_cles_en": [
+    "Supreme Court",
+    "guns",
+    "AR-15",
+    "USA",
+    "mass shootings"
+   ],
+   "hashtags": [
+    "coursupreme",
+    "armes",
+    "ar15",
+    "étatsunis",
+    "débat"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714820397039996173",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7714820397039996173",
+     "vues": 515100,
+     "jaime": 28900,
+     "commentaires": 5282,
+     "partages": 2254,
+     "date": 1796246613,
+     "texte": "As the Supreme Court heard arguments Wednesday over the constitutionality of bans on AR-15s and similar semiautomatic rifles in Connecticut and Cook County, Illinois, Justice Sonia Sotomayor cited the weapons’ use in mass shootings as she questioned why lawmakers could not restrict them. “An AR-15 is capable of killing a lot of people. We already have proof of that. In seconds, a double-digit numb",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714820397039996173?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "87f9e6a846",
+   "score": 236,
+   "derniere_vue": 1796271631.9772015,
+   "vues": 515100,
+   "jaime": 28900,
+   "commentaires": 5282,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T05:20:41+01:00"
+  },
+  {
    "titre": "Célébrité danoise de 112 ans rattrapée par son passé nazi",
    "resume": "Une star danoise de 112 ans a vu son passé nazi remis au jour alors qu’elle s’apprêtait à lancer une émission de télé‑réalité, provoquant polémique.",
    "mots_cles": [
@@ -2783,6 +2837,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T22:57:29+01:00"
+  },
+  {
+   "titre": "Démission spectaculaire d’un chef de police américain",
+   "resume": "Un chef de police de Masontown (Pennsylvanie) démissionne après que la ville ait réduit sa brigade à seulement deux officiers. Il dénonce des 'gens stupides' lors d’une réunion houleuse.",
+   "mots_cles": [
+    "police",
+    "démission",
+    "États-Unis",
+    "réduction",
+    "protestation"
+   ],
+   "mots_cles_en": [
+    "police",
+    "resignation",
+    "USA",
+    "budget cuts",
+    "protest"
+   ],
+   "hashtags": [
+    "police",
+    "démission",
+    "étatsunis",
+    "budget",
+    "protestation"
+   ],
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 3300000,
+     "jaime": 337400,
+     "commentaires": 3427,
+     "partages": 9898,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "baecf40df9",
+   "score": 227,
+   "derniere_vue": 1796271631.9772015,
+   "vues": 3300000,
+   "jaime": 337400,
+   "commentaires": 3427,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T03:20:14+01:00"
   },
   {
    "titre": "Polemique Ms. Rachel et guerre Israël-Hamas",
@@ -3003,67 +3113,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T21:16:33+01:00"
-  },
-  {
-   "titre": "Escalateur de l'Université BRAC s'emballe",
-   "resume": "Des étudiants de l'Université BRAC au Bangladesh ont dû sauter lorsqu'un escalier mécanique a commencé à accélérer brutalement. La scène a été filmée et diffusée en ligne, suscitant l'inquiétude sur la sécurité des installations.",
-   "mots_cles": [
-    "E",
-    "s",
-    "c",
-    "a",
-    "l",
-    "a"
-   ],
-   "mots_cles_en": [
-    "E",
-    "s",
-    "c",
-    "a",
-    "l",
-    "a"
-   ],
-   "hashtags": [
-    "escalateur",
-    "bangladesh",
-    "incident"
-   ],
-   "insolite": 5,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712510013171911949",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7712510013171911949",
-     "vues": 9100000,
-     "jaime": 579800,
-     "commentaires": 5888,
-     "partages": 43100,
-     "date": 1795708700,
-     "texte": "Students at BRAC University in Bangladesh were forced to jump clear after an escalator suddenly began moving at an alarming speed. Footage from December 2025 shows passengers leaping off at the bottom before rushing out of the way as others came hurtling down behind them. One viewer joked: ‘Stairway to heaven for a reason.’ #bangladesh #viral #escalator #hardnews #news ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712510013171911949?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "1be704c41d",
-   "score": 208,
-   "derniere_vue": 1795922154.40336,
-   "vues": 9100000,
-   "jaime": 579800,
-   "commentaires": 5888,
-   "hashtags_viraux": [
-    "bangladesh",
-    "viral",
-    "escalator",
-    "hardnews",
-    "news"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T02:44:21+01:00"
   },
   {
    "titre": "Indonésie : la roupie s’effondre à un record",
@@ -4784,15 +4833,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714006189918457110?description=1&music_info=1"
+    },
+    {
+     "id": "7714351601267297549",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714351601267297549",
+     "vues": 1300000,
+     "jaime": 170600,
+     "commentaires": 1909,
+     "partages": 18900,
+     "date": 1796137462,
+     "texte": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK? British Security UK (BSUK) is a voluntary group whose members pose as bodyguards for far-right figures like Tommy Robinson. Volunteers can join without formal security training.                          @Mimi Yates | Journalist 🕵️‍♀️  #protests #UK #security #genz #news ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714351601267297549?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "5fbdc7ed6e",
    "score": 120,
    "derniere_vue": 1796264404.1301641,
-   "vues": 2000000,
-   "jaime": 168900,
-   "commentaires": 409,
+   "vues": 3300000,
+   "jaime": 339500,
+   "commentaires": 2318,
    "hashtags_viraux": [
     "ovsie"
    ],
@@ -6360,68 +6423,6 @@
    "vu_le": "2026-11-30T17:08:31+01:00"
   },
   {
-   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
-   "resume": "Bad Bunny est l’artiste le plus écouté au monde en 2026 selon Spotify Wrapped, révélant les tendances musicales de l’année. Les utilisateurs découvrent leurs statistiques personnalisées sur leurs habitudes d’écoute.",
-   "mots_cles": [
-    "Spotify Wrapped",
-    "Bad Bunny",
-    "musique 2026",
-    "streams",
-    "tendances"
-   ],
-   "mots_cles_en": [
-    "Spotify Wrapped 2026",
-    "Bad Bunny",
-    "top artist",
-    "music trends",
-    "streaming"
-   ],
-   "hashtags": [
-    "spotifywrapped",
-    "badbunny",
-    "musique",
-    "tendances",
-    "2026"
-   ],
-   "insolite": 2,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714013009177251094",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
-     "vues": 1200000,
-     "jaime": 5979,
-     "commentaires": 25,
-     "partages": 65,
-     "date": 1796058620,
-     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47497c64b1",
-   "score": 58,
-   "derniere_vue": 1796264404.1301641,
-   "vues": 1200000,
-   "jaime": 5979,
-   "commentaires": 25,
-   "hashtags_viraux": [
-    "garnierskincar"
-   ],
-   "medias": 18,
-   "tendance": {
-    "recherche": "jets vs mammoth",
-    "pays": "US",
-    "trafic": "1000+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-02T21:16:33+01:00"
-  },
-  {
    "titre": "Déplacement géant d'un bâtiment historique en Suisse",
    "resume": "Un bâtiment de 510 tonnes a été déplacé sur six heures à Berne pour laisser place à une nouvelle construction. Cette opération complexe illustre les défis logistiques des projets urbains dans les villes historiques.",
    "mots_cles": [
@@ -6856,6 +6857,64 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T01:18:28+01:00"
+  },
+  {
+   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
+   "resume": "Bad Bunny est l’artiste le plus écouté en 2026 selon Spotify Wrapped, révélant les tendances musicales de l’année. Les utilisateurs découvrent leurs statistiques personnalisées sur leurs écoutes.",
+   "mots_cles": [
+    "Spotify Wrapped",
+    "Bad Bunny",
+    "musique",
+    "2026",
+    "streams"
+   ],
+   "mots_cles_en": [
+    "Spotify Wrapped",
+    "Bad Bunny",
+    "music",
+    "2026",
+    "streaming"
+   ],
+   "hashtags": [
+    "spotifywrapped",
+    "badbunny",
+    "musique",
+    "2026",
+    "tendances"
+   ],
+   "insolite": 3,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714013009177251094",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714013009177251094",
+     "vues": 1300000,
+     "jaime": 6011,
+     "commentaires": 25,
+     "partages": 65,
+     "date": 1796058620,
+     "texte": "On s’est invités à la Coloc du Directeur de la Star Ac, lors d’une soirée organisée par Maybelline New York et Garnier, maquilleur et démaquiller officiels du programme. On en a profité pour demander à Victor et Léa leurs anecdotes préférées au château… Et Mosimann a fini par débarquer dans l’interview 👀 En collaboration commerciale avec Garnier. @Garnier France @Maybelline France  #garnierskincar",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714013009177251094?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "47497c64b1",
+   "score": 43,
+   "derniere_vue": 1796271631.9772015,
+   "vues": 1300000,
+   "jaime": 6011,
+   "commentaires": 25,
+   "hashtags_viraux": [
+    "garnierskincar"
+   ],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-02T21:16:33+01:00"
   },
   {
    "titre": "Enfant de 3 ans court chez sa grand-mère",
