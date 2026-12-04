@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-04T05:23:15+01:00",
+ "maj": "2026-12-04T07:24:17+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:19:54+01:00"
+   "le": "2026-12-04T07:20:55+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:19:58+01:00"
+   "le": "2026-12-04T07:20:59+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:02+01:00"
+   "le": "2026-12-04T07:21:03+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:05+01:00"
+   "le": "2026-12-04T07:21:06+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:08+01:00"
+   "le": "2026-12-04T07:21:09+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T05:20:11+01:00"
+   "le": "2026-12-04T07:21:12+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:15+01:00"
+   "le": "2026-12-04T07:21:15+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:19+01:00"
+   "le": "2026-12-04T07:21:19+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:23+01:00"
+   "le": "2026-12-04T07:21:22+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:26+01:00"
+   "le": "2026-12-04T07:21:26+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:31+01:00"
+   "le": "2026-12-04T07:21:29+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:34+01:00"
+   "le": "2026-12-04T07:21:32+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:38+01:00"
+   "le": "2026-12-04T07:21:36+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T05:20:41+01:00"
+   "le": "2026-12-04T07:21:39+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:44+01:00"
+   "le": "2026-12-04T07:21:42+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:48+01:00"
+   "le": "2026-12-04T07:21:45+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:51+01:00"
+   "le": "2026-12-04T07:21:49+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:56+01:00"
+   "le": "2026-12-04T07:21:52+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:20:59+01:00"
+   "le": "2026-12-04T07:21:56+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:03+01:00"
+   "le": "2026-12-04T07:21:59+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:07+01:00"
+   "le": "2026-12-04T07:22:03+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:10+01:00"
+   "le": "2026-12-04T07:22:06+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:14+01:00"
+   "le": "2026-12-04T07:22:10+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:18+01:00"
+   "le": "2026-12-04T07:22:13+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:21+01:00"
+   "le": "2026-12-04T07:22:16+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:25+01:00"
+   "le": "2026-12-04T07:22:19+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:29+01:00"
+   "le": "2026-12-04T07:22:23+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T05:21:32+01:00"
+   "le": "2026-12-04T07:22:27+01:00"
   }
  },
  "lues": 809,
@@ -869,15 +869,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    },
+    {
+     "id": "7714762114191084822",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
+     "vues": 1600000,
+     "jaime": 127500,
+     "commentaires": 958,
+     "partages": 59600,
+     "date": 1796241600,
+     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "da30976ce9",
    "score": 1107,
    "derniere_vue": 1796343680.8430946,
-   "vues": 7900000,
-   "jaime": 852000,
-   "commentaires": 12800,
+   "vues": 9500000,
+   "jaime": 979500,
+   "commentaires": 13758,
    "hashtags_viraux": [
     "jensenhuang"
    ],
@@ -889,6 +903,61 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-04T01:21:29+01:00"
+  },
+  {
+   "titre": "Police de Masontown : démission après réduction drastique",
+   "resume": "Le chef de la police de Masontown, en Pennsylvanie, démissionne après que la ville ait réduit son effectif à seulement deux officiers. Une réunion publique tendue a marqué cette décision controversée.",
+   "mots_cles": [
+    "police",
+    "Pennsylvanie",
+    "réduction effectifs",
+    "démission",
+    "sécurité"
+   ],
+   "mots_cles_en": [
+    "police",
+    "Pennsylvania",
+    "force reduction",
+    "resignation",
+    "security"
+   ],
+   "hashtags": [
+    "policeusa",
+    "démissionchef",
+    "sécuritépublique",
+    "réductioneffectifs",
+    "masontown"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 6500000,
+     "jaime": 677500,
+     "commentaires": 6489,
+     "partages": 19300,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "74a312d041",
+   "score": 1029,
+   "derniere_vue": 1796365448.732838,
+   "vues": 6500000,
+   "jaime": 677500,
+   "commentaires": 6489,
+   "hashtags_viraux": [],
+   "medias": 5,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T07:24:17+01:00"
   },
   {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
@@ -2719,6 +2788,62 @@
    "vu_le": "2026-11-28T08:01:39+01:00"
   },
   {
+   "titre": "Divorce de Pink et Carey Hart après 20 ans",
+   "resume": "Pink et Carey Hart seraient en passe de divorcer après près de deux décennies de mariage. Les sources évoquent un accord sur la garde des enfants, bien qu'aucun dépôt de dossier officiel ne soit confirmé.",
+   "mots_cles": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "célébrités",
+    "famille"
+   ],
+   "mots_cles_en": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "celebrities",
+    "family"
+   ],
+   "hashtags": [
+    "pinkdivorce",
+    "careyhart",
+    "célébritésusa",
+    "rupture20ans",
+    "famillehart"
+   ],
+   "insolite": 5,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 2200000,
+     "jaime": 283800,
+     "commentaires": 2493,
+     "partages": 12200,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1ba217dde7",
+   "score": 264,
+   "derniere_vue": 1796365448.732838,
+   "vues": 2200000,
+   "jaime": 283800,
+   "commentaires": 2493,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T07:24:17+01:00"
+  },
+  {
    "titre": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced",
    "resume": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
    "mots_cles": [],
@@ -2846,59 +2971,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-03T11:13:37+01:00"
-  },
-  {
-   "titre": "Divorce Carey et Pink après 20 ans de mariage",
-   "resume": "Pink et Carey Hart seraient en passe de divorcer après deux décennies de mariage. Les sources évoquent un accord sur la garde des enfants, bien qu'aucun dépôt officiel n'ait encore été confirmé.",
-   "mots_cles": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "people",
-    "custodie"
-   ],
-   "mots_cles_en": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "celebrity",
-    "custody"
-   ],
-   "hashtags": [
-    "divorcepeoplepinkcareyhartcustodie",
-    "usa"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 2000000,
-     "jaime": 269200,
-     "commentaires": 2333,
-     "partages": 11600,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7a595fd0ca",
-   "score": 253,
-   "derniere_vue": 1796358182.664771,
-   "vues": 2000000,
-   "jaime": 269200,
-   "commentaires": 2333,
-   "hashtags_viraux": [],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T05:23:15+01:00"
   },
   {
    "titre": "Retour des loups directs : deux nouveau-nés génétiquement créés",
@@ -7624,67 +7696,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T17:08:31+01:00"
-  },
-  {
-   "titre": "Décès d'un adolescent pousse à la campagne défibrillateurs",
-   "resume": "Le décès mystérieux de Jack Thomas, 15 ans, en 2012 relance la campagne pour installer des défibrillateurs publics. Sa famille réclame un dépistage cardiaque obligatoire pour les jeunes.",
-   "mots_cles": [
-    "J",
-    "a",
-    "c",
-    "k",
-    " ",
-    "T"
-   ],
-   "mots_cles_en": [
-    "J",
-    "a",
-    "c",
-    "k",
-    " ",
-    "T"
-   ],
-   "hashtags": [
-    "defibrillateur",
-    "santé",
-    "campagne",
-    "cardiaque"
-   ],
-   "insolite": 4,
-   "categorie": "sante",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713291532194827542",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7713291532194827542",
-     "vues": 1800000,
-     "jaime": 117900,
-     "commentaires": 1153,
-     "partages": 4257,
-     "date": 1795890606,
-     "texte": "Jack Thomas was just 15 when he collapsed suddenly in 2012, but his parents still don't know why their son died. A pathologist suggested it was possible he died from a heart problem, with his family campaigning for defibrillators in public spaces, and calling for all 16-year-olds to have heart screenings. #Wales #Health #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713291532194827542?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "cd21ac5c36",
-   "score": 28,
-   "derniere_vue": 1796017336.9801269,
-   "vues": 1800000,
-   "jaime": 117900,
-   "commentaires": 1153,
-   "hashtags_viraux": [
-    "wales",
-    "health",
-    "bbcnews"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T06:42:24+01:00"
   },
   {
    "titre": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK?",
