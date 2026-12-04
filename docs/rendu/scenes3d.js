@@ -428,17 +428,20 @@ async function chargerCiel(T, nom) {
 
 function decor(T, scene, sc) {
   const d = sc.decor || "autoroute", nuit = (sc.moment || "soir") !== "jour";
-  const ciel = { jour: [0x9cc9ff, 0xdfeeff], soir: [0x1d2a4a, 0x3b4f7a], nuit: [0x070b16, 0x141d33] }[sc.moment || "soir"];
+  // (04/12, analyse des chaînes modèles : leurs nuits sont un « début de soirée » BLEU où tout se voit ; les nôtres étaient
+  // noires, la moitié de l'image vide) : ciel, brume et lumières de nuit éclaircis, brume bleue qui cache le bout du monde
+  const ciel = { jour: [0x9cc9ff, 0xdfeeff], soir: [0x22335a, 0x4a6090], nuit: [0x121c36, 0x2a3a62] }[sc.moment || "soir"];
   // ciel en dégradé (horizon plus clair) et brume : la profondeur d'une vraie maquette filmée
-  const degrade = { jour: ["#5d9be0", "#cfe4ff"], soir: ["#0f1a33", "#4a5d8c"], nuit: ["#03060f", "#1a2442"] }[sc.moment || "soir"];
+  const degrade = { jour: ["#5d9be0", "#cfe4ff"], soir: ["#15234a", "#5a72a6"], nuit: ["#0a1230", "#33477a"] }[sc.moment || "soir"];
   if (sc.soleil && sc.soleil.hauteur > -8 && sc.soleil.hauteur < 8) { degrade[0] = "#2b3a6b"; degrade[1] = sc.soleil.hauteur > 0 ? "#f0a36a" : "#c9706a"; }   // coucher / aube : horizon orangé
   scene.background = texture(T, 4, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, degrade[0]); g.addColorStop(0.75, degrade[1]); g.addColorStop(1, degrade[1]); c.fillStyle = g; c.fillRect(0, 0, w, h); });
   scene.background.wrapS = scene.background.wrapT = T.ClampToEdgeWrapping; scene.background.repeat.set(1, 1);
   if (sc._ciel) scene.background = sc._ciel;     // (28/11) un VRAI ciel photographié, choisi d'après le soleil réel
-  scene.fog = new T.Fog(ciel[1], 140, sc.brouillard || 480);
+  scene.fog = new T.Fog(ciel[1], 120, sc.brouillard || 420);
+  scene.userData.exposition = sc.moment === "jour" ? 1.05 : 1.45;   // nuit plus lisible (comme une scène filmée au crépuscule)
   const jour = sc.moment === "jour";          // plein jour : lumière franche, comme une maquette au soleil
-  scene.add(new T.HemisphereLight(nuit && !jour ? 0x8fa6d6 : 0xffffff, nuit && !jour ? 0x1a1f2b : 0x8a8f7a, jour ? 2.4 : nuit ? 1.1 : 1.6));
-  const soleil = new T.DirectionalLight(jour ? 0xfff2dd : nuit ? 0xb7c7ff : 0xffffff, jour ? 3.0 : nuit ? 1.2 : 2.2); soleil.position.set(-60, 120, 40); scene.add(soleil);
+  scene.add(new T.HemisphereLight(nuit && !jour ? 0xa9bde8 : 0xffffff, nuit && !jour ? 0x2a3350 : 0x8a8f7a, jour ? 2.4 : nuit ? 2.0 : 1.6));
+  const soleil = new T.DirectionalLight(jour ? 0xfff2dd : nuit ? 0xc4d2ff : 0xffffff, jour ? 3.0 : nuit ? 1.6 : 2.2); soleil.position.set(-60, 120, 40); scene.add(soleil);
   // la VRAIE position du soleil (soleil.py : date, heure, lieu) : hauteur et direction ; bas sur l'horizon = lumière dorée,
   // ombres longues ; sous l'horizon = lumière de la lune, bleutée (le nord du lieu est vers -z)
   if (sc.soleil) {
@@ -458,12 +461,12 @@ function decor(T, scene, sc) {
   const sol = (c, w = 2000, h = 2000) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ color: c })); m.rotation.x = -Math.PI / 2; m.position.y = -0.02; scene.add(m); return m; };
   const r = hasard(sc.graine || 11);
   if (d === "autoroute" || d === "route" || d === "ville") {
-    sol(d === "ville" ? 0x2a2f38 : 0x2f3a2f);
+    sol(d === "ville" ? (nuit ? 0x3a4257 : 0x2a2f38) : (nuit ? 0x34402f : 0x2f3a2f));
     const voies = sc.voies || (d === "autoroute" ? 6 : 2), larg = voies * 3.6;
     const route = new T.Mesh(new T.PlaneGeometry(1200, larg), new T.MeshLambertMaterial({ map: texRoute(T, voies) }));
     route.rotation.x = -Math.PI / 2; scene.add(route);
     if (d === "autoroute") { const m = FABRIQUES.muret(T, { longueur: 1200 }); m.position.z = 0; m.visible = sc.terre_plein !== false; scene.add(m); }
-    if (d !== "route" || sc.batiments) for (let x = -300; x < 300; x += 16 + r() * 10) for (const cote of [-1, 1]) {
+    if (!sc._osm && (d !== "route" || sc.batiments)) for (let x = -300; x < 300; x += 16 + r() * 10) for (const cote of [-1, 1]) {
       if (r() < 0.2 || (cote > 0 && sc.cote_camera !== false && r() < 0.75)) continue;   // côté caméra : peu d'immeubles (vue dégagée)
       // quartier varié (27/11) : immeubles, résidences, magasins, parfois un hôpital ou une banque (Quaternius, CC0)
       const tirage = r(), typeB = tirage < 0.12 ? "gratte_ciel" : tirage < 0.3 && modelePret("residence") ? "residence"
@@ -944,7 +947,21 @@ export async function creer3d(sc, couche, T) {
                            "bus", "residence", "magasin", "hopital", "banque", "feu_tricolore", "debris"]);
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
   sc._ciel = await chargerCiel(T, choixCiel(sc));                 // vrai ciel en photo (Poly Haven, CC0)
+  // (04/12) l'endroit EXACT est connu (vraie route retrouvée dans OpenStreetMap) : vrais bâtiments et vraies rues autour
+  if (sc.reel && sc.reel.lat != null && sc.reel_3d !== false && !sc._osm) {
+    // un quartier MAL CARTOGRAPHIÉ (Warraq, au Caire : 1 seul bâtiment dans OpenStreetMap) garde nos immeubles dessinés :
+    // il faut au moins 12 vrais bâtiments à moins de 150 m de la route
+    try { const { lieuReel } = await import("./osm3d.js"); sc._osm = await lieuReel(sc.reel);
+      const proches = sc._osm.batiments.filter(b => b.points.some(([x, z]) => Math.abs(x) < 150 && Math.abs(z) < 150)).length;
+      if (proches < 12) sc._osm = null; }
+    catch (e) { console.log("vrais bâtiments indisponibles : " + e); sc._osm = null; }
+  }
   const scene = new T.Scene(); decor(T, scene, sc);
+  if (sc._osm) { const { poserLieuReel } = await import("./osm3d.js");
+    const nuitO = (sc.moment || "soir") !== "jour";
+    poserLieuReel(T, scene, sc._osm, { libre: (scene.userData.voies?.larg || 8) / 2 + 3, nuit: nuitO, materiau: k => {
+      const tex = texFenetres(T, 5 + k, nuitO); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(1 / 8, 1 / 16);
+      return new T.MeshLambertMaterial({ map: tex, emissive: 0xffffff, emissiveMap: nuitO ? tex : null, emissiveIntensity: nuitO ? 0.55 : 0 }); } }); }
   // vue « maquette » vue d'en haut, sans perspective (comme les reconstitutions de bonnequestion.tv), sinon caméra classique
   const iso = sc.vue === "iso", HAUT_ISO = sc.iso_hauteur ?? 90;
   const camera = iso ? new T.OrthographicCamera(-HAUT_ISO * W / H / 2, HAUT_ISO * W / H / 2, HAUT_ISO / 2, -HAUT_ISO / 2, 0.5, 3000)
@@ -988,7 +1005,8 @@ export async function creer3d(sc, couche, T) {
       const bloquee = zObjets.some(zo => Math.abs(zo - z) < 2.6 || (n > 2 && Math.sign(zo || -1) === Math.sign(z)));
       if (bloquee && sc.rouvert == null) continue;
       const sens = n > 2 ? (z < 0 ? 1 : -1) : (v ? -1 : 1);
-      for (let k = 0; k < 4; k++) {
+      // (04/12, chaînes modèles : des DIZAINES de véhicules, la route vit) 9 véhicules par voie au lieu de 4
+      for (let k = 0; k < (sc.densite ?? 9); k++) {
         const type = rr() < 0.15 ? "camion" : rr() < 0.15 ? "bus" : "voiture";
         const typeM = type === "bus" && !modelePret("bus") ? "camionnette" : type, n_ = Math.floor(rr() * 99);
         const g = modelePret(typeM) ? modele(T, typeM, {}, n_) : FABRIQUES[type](T, { couleur: COUL[Math.floor(rr() * COUL.length)] });
@@ -1465,7 +1483,7 @@ export async function creer3d(sc, couche, T) {
       apparition(e, t, m.a ?? 0.5);
     });
     if (avancerEffets) avancerEffets(t);
-    const R = moteur(T); R.render(scene, camera);
+    const R = moteur(T); R.toneMappingExposure = scene.userData.exposition ?? 1.05; R.render(scene, camera);
     cx.clearRect(0, 0, W, H); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high"; cx.drawImage(R.domElement, 0, 0, W, H);
   };
 }
