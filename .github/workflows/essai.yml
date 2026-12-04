@@ -44,7 +44,7 @@ jobs:
       - name: Installer ffmpeg
         timeout-minutes: 25
         run: bash outils/installer_ffmpeg.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Retrouver le navigateur du rendu animé
