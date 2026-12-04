@@ -4,6 +4,7 @@
 // la même seconde donne toujours la même image (rendu image par image, 30 images par seconde, par rendre.mjs).
 import * as THREE from "three";
 import { creer3d } from "./scenes3d.js";
+import { creerPlan } from "./plan.js";
 
 const W = 1080, H = 1920, FONDU = 0.35;
 // zone où l'on dessine les cartes et les objets : sous le titre, au-dessus des sous-titres
@@ -160,10 +161,24 @@ TYPES.carte = async (sc, couche) => {
     }
     await Promise.all([...a_charger.values()].filter(([z]) => z >= 1).map(([z, x, y]) => tuile(fondSat, z, x, y)._pret));
   }
+  // (30/11, analyse de 21 vidéos des chaînes modèles) PLAN DU VRAI LIEU : après la plongée satellite, la caméra continue
+  // jusqu'au niveau de la rue (vraies rues, leurs noms, bâtiments en relief, vraie photo aérienne en France et aux
+  // États-Unis) — avant, la carte s'arrêtait sur une image floue à l'échelle d'un pays
+  let plan = null, couchePlan = null;
+  const unLieu = points.length === 1 && !sc.cadrer_zones && sc.plan !== false && globalThis.maplibregl;
+  if (unLieu) {
+    couchePlan = el("div", "", couche); couchePlan.style.cssText = "position:absolute;inset:0;opacity:0";
+    try { plan = await creerPlan(couchePlan, { lon: points[0].lon, lat: points[0].lat, nuit: !!sc.nuit, photo: sc.photo_aerienne !== false, masquer: points[0].nom }); }
+    catch (e) { console.warn("plan du lieu impossible : " + e.message); couchePlan.remove(); couchePlan = plan = null; }
+  }
+  // plongée satellite (pays → ville) puis plan de la rue ; une carte qui arrive tard (le bilan) commence directement au plan
+  const bascule = plan ? (sc.plan_direct ? 0 : Math.min(sc.zoom_duree ?? 2.6, 1.8)) : null;
+  const creditPlan = plan ? el("div", "credit", couche, echapper(plan.credit)) : null;
+  if (creditPlan) { creditPlan.style.top = (ZONE.bas - 10) + "px"; creditPlan.style.opacity = 0; }
   const reperes = points.map(p => { const e = el("div", "repere", couche, echapper(p.nom)); return e; });
   const etiqs = allumes.filter(z => z.etiquette).map(z => {
     const e = el("div", "repere", couche, echapper(z.etiquette)); const bb = boite(z.g); e._xy = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2]; e._a = z.a; return e; });
-  return (t, duree) => {
+  const dessinCarte = (t, duree) => {
     const k = ease.douce(prog(t, 0, Math.min(duree, sc.zoom_duree ?? 2.6)));
     const derive = 1 + 0.05 * prog(t, 0, duree);           // tout bouge doucement, toujours
     const s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k)) * derive;
@@ -225,6 +240,21 @@ TYPES.carte = async (sc, couche) => {
     }
     points.forEach((p, i) => { const [x, y] = proj(p.xy); const e = reperes[i]; e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, p.a ?? 1 + i * 0.35); });
     etiqs.forEach(e => { const [x, y] = proj(e._xy); e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, (e._a ?? 0.3) + 0.4); });
+  };
+  if (!plan) return dessinCarte;
+  const p0 = points[0], zFin = sc.zoom_plan ?? 15.6, zDebut = sc.plan_direct ? zFin - 1.6 : 11.2;
+  return async (t, duree) => {
+    const fondu = borne(prog(t, bascule, 0.6));
+    if (fondu < 1) dessinCarte(t, duree);                    // la plongée satellite, tant que le plan n'a pas tout recouvert
+    if (t < bascule - 0.001) { couchePlan.style.opacity = 0; return; }
+    const u = t - bascule, k = ease.douce(prog(u, 0, 3.2));
+    await plan.vue({ centre: [p0.lon, p0.lat], zoom: mix(zDebut, zFin, k) + 0.25 * prog(u, 0, Math.max(duree - bascule, 1)),
+      pitch: mix(0, sc.inclinaison ?? 55, ease.douce(prog(u, 0.4, 2.8))), bearing: (sc.rotation ?? 18) * prog(u, 0, Math.max(duree - bascule, 1)),
+      padding: { top: 0, bottom: 260, left: 0, right: 0 } });
+    couchePlan.style.opacity = fondu; creditPlan.style.opacity = fondu * 0.9;
+    const [x, y] = plan.projeter([p0.lon, p0.lat]), e = reperes[0];
+    e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)";
+    if (fondu >= 1) apparition(e, t, Math.max(bascule + 0.5, p0.a ?? 1));
   };
 };
 
@@ -595,6 +625,7 @@ window.charger = async sb => {
 let TITRE_MAX = 78, CHRONO = [];
 
 window.rendre = t => {
+  const attentes = [];
   // encadré (chiffre, pictogramme, document…) affiché : le décor derrière s'assombrit un peu, sans jamais disparaître
   const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !["question", "suite", "calendrier"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
     .map(s => Math.min(prog(t, s.sc.debut, FONDU), 1 - prog(t, s.sc.fin, FONDU))));
@@ -608,7 +639,8 @@ window.rendre = t => {
     couche.style.transform = `scale(${mix(1.04, 1, entree)})`;    // petite poussée à chaque nouvelle scène
     // (pas de filtre CSS : sans carte graphique il doublait le temps de chaque image ; le voile est dessiné par l'encadré)
     const tl = t - sc.debut;
-    dessiner(tl, (base ? finDecor : fin) - sc.debut);
+    const r = dessiner(tl, (base ? finDecor : fin) - sc.debut);
+    if (r && r.then) attentes.push(r);                       // plan du lieu : l'image attend que toutes ses tuiles soient là
     const basTitre = $("#entete").getBoundingClientRect().bottom;   // étiquettes juste sous le titre (qui rétrécit)
     etiqs.forEach((e, n) => {
       if (e._auto) e.style.top = Math.max(ZONE.haut - 20, basTitre + 22) + n * 66 + "px";
@@ -650,5 +682,5 @@ window.rendre = t => {
     vi.querySelector(".rec span").textContent = SB.viseur_heure == null ? `${SB.viseur || ""}` : `${SB.viseur || ""}   ${hh}:${mm}:${ss}`;
   }
   soustitres(t);
-  return true;
+  return attentes.length ? Promise.all(attentes).then(() => true) : true;
 };

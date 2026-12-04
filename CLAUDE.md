@@ -1312,3 +1312,18 @@ Voicebox est un ATELIER de voix pour ordinateur (Tauri + serveur FastAPI, 234 bi
 - **Ta propre voix** (`qwen-auteur`) : `robot/voix_auteur.py` prend un enregistrement (10-20 s) ou un profil exporté par
   Voicebox (.zip : échantillons + textes, mis bout à bout), le CHIFFRE (AES-GCM, clé tirée du secret `VOIX_CLE`) dans
   `sons/voix/auteur.enc` : jamais la voix en clair dans le dépôt public ; sans clé = le narrateur. Tests : `TestVoixVoicebox`.
+
+## Cartes du VRAI lieu (30/11, analyse de 21 vidéos de curioverse.actu, bonnequestion.tv et vudenhaut.fr) — premier jet
+Constat : leurs cartes descendent jusqu'à la RUE (vraies rues, noms des rues, bâtiments, vraies photos aériennes IGN / Esri) ;
+les nôtres s'arrêtaient sur une image NASA floue à l'échelle d'un pays (50 % de la vidéo du séisme). Fait :
+- `robot/rendu/plan.js` : MapLibre GL + tuiles OpenStreetMap d'OpenFreeMap ; mode « plan » (bleu nuit, rues claires, noms
+  des rues, bâtiments en relief) partout, mode « photo » (photo aérienne IGN en France, USGS aux États-Unis) ; chaque image
+  attend que toutes les tuiles soient dessinées (`rendre(t)` peut renvoyer une promesse). Scène carte (`moteur.js`) : plongée
+  satellite puis bascule sur le plan, caméra inclinée qui tourne lentement ; une carte qui arrive tard commence au plan
+  (`plan_direct`) ; le nom de l'épingle n'est pas écrit deux fois ; échec du plan = ancienne carte.
+- `robot/osm.py` : l'ENDROIT EXACT — noms de routes du texte et des articles (« Ring Road », « A13 », « D751 », « rue … »),
+  lieu plus précis que la ville (« Warraq »), route retrouvée dans les tuiles vectorielles (lecture MVT écrite à la main) →
+  `animation["reel"]` {lat, lon, cap} ; `realisateur.plan_du_lieu` : zoom 16,2 sur la vraie route, sinon 13,4 sur la ville.
+- Reste à faire : bâtiments réels dans la 3D (aligner la route 3D sur `reel.cap`), lumière / finition (A), matières (B),
+  modèles (D), validation du scénario par l'auteur (E). Essai réel sur une vidéo complète à faire (durée de rendu).
+

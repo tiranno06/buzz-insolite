@@ -411,6 +411,11 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 anim = gabarits.realiser(script, arts, journal) \
                     if R["video"].get("realisation", "gabarit") == "gabarit" else None
                 script["animation"] = anim or realisateur.realiser(script, arts, journal)
+                try:                                          # (30/11) l'endroit EXACT (la vraie route, le quartier) d'après
+                    from . import osm                         # OpenStreetMap : carte et 3D posées au bon endroit
+                    osm.placer(script, E["articles"], journal)
+                except Exception as e:
+                    journal(f"  🗺️ endroit exact introuvable ({str(e)[:80]}) : la ville suffira")
                 from . import coherence, equipe, physique     # (29/11) l'histoire d'abord : la scène doit raconter le texte
                 coherence.corriger(script, journal)           # (qui percute, qui brûle, renforts, caméra, chiffres), puis le
                 temoins.appliquer(script, journal)            # détails VUS (moment, voies, couleurs, fumée), puis le

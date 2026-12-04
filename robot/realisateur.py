@@ -708,6 +708,25 @@ def etiquettes_prioritaires(etiquettes, maxi=3):
     return (bilan + autres)[:maxi]
 
 
+def plan_du_lieu(s, anim, debut):
+    """(30/11, analyse des chaînes modèles : leurs cartes descendent jusqu'à la RUE) Réglages du plan du vrai lieu (moteur :
+    plan.js) d'une scène carte : l'endroit EXACT s'il est connu (`anim["reel"]` : la route / la rue retrouvée dans les données
+    OpenStreetMap, robot/osm.py) vu au niveau de la rue, sinon la ville vue d'un peu plus haut (noms des quartiers) ; une carte
+    qui arrive après le début (le bilan) commence directement au plan, sans refaire la plongée depuis l'espace."""
+    if len(s.get("points") or []) != 1 or s.get("cadrer_zones"):
+        return s
+    reel = anim.get("reel") if isinstance(anim.get("reel"), dict) else None
+    if reel and reel.get("lat") is not None and reel.get("lon") is not None:
+        # l'épingle garde le nom de la ville (le nom de la route est écrit par le plan lui-même), sauf pour un quartier
+        nom = reel.get("nom") if reel.get("precision") == "quartier" else s["points"][0].get("nom")
+        s["points"] = [dict(s["points"][0], lat=reel["lat"], lon=reel["lon"], nom=nom or reel.get("nom"))]
+        s["zoom_plan"], s["rotation"] = 16.2, 14
+    else:
+        s["zoom_plan"] = 13.4
+    s["plan_direct"] = debut > 0.5
+    return s
+
+
 def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     """Storyboard pour rendre.mjs : `debuts` = début de chaque phrase (s), `mots` = [{m, d, f, cle}] de toute la vidéo."""
     scenes = []
@@ -734,7 +753,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             s["departements"] = [dict(x, a=0.4 + 0.25 * n) for n, x in enumerate(sc.get("departements") or [])]
             s["pays"] = [dict(x, a=0.4 + 0.25 * n) for n, x in enumerate(sc.get("pays") or [])]
             s["points"] = [dict(p, a=1.0 + 0.4 * n) for n, p in enumerate(sc.get("points") or [])]
-            s["mention"] = "Images : NASA · Carte : Natural Earth, IGN" + (f" · {mention_source}" if mention_source else "")
+            plan_du_lieu(s, anim, a)
+            s["mention"] = "Images : NASA · Carte : Natural Earth, © OpenStreetMap" + (f" · {mention_source}" if mention_source else "")
             s["nuit"] = bool(sc.get("nuit")) or bool(anim.get("nuit"))
         if sc["type"] == "3d":
             sol = anim.get("soleil")
@@ -801,7 +821,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                               implicite=True, nuit=bool(anim.get("nuit")),
                               zone="monde" if not lieu else None, points=[dict(lieu, a=1.0)] if lieu else [],
                               depart_zoom=8 if lieu else 1.4, zoom_duree=4.0, marge=6 if lieu else 1.2,
-                              mention="Images : NASA (Blue Marble)"))
+                              mention="Images : NASA (Blue Marble) · Carte © OpenStreetMap"))
+        plan_du_lieu(scenes[0], anim, 0)
     sb = dict(ips=30, duree=round(total, 3), titre=anim["titre"], lieu_date=anim["lieu_date"], source=anim["source"],
               etiquette=_etiquette(script), mots=mots, scenes=scenes)
     # horloge des faits et chapitres (d'après bonnequestion.tv) : l'heure s'affiche quand la phrase qui la dit commence

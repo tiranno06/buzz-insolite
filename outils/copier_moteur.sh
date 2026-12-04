@@ -5,6 +5,6 @@ set -eu
 cd "$(dirname "$0")/.."
 mkdir -p docs/rendu
 rm -rf docs/rendu/vendor
-cp robot/rendu/page.html robot/rendu/moteur.js robot/rendu/scenes3d.js robot/rendu/effets.js docs/rendu/
+cp robot/rendu/page.html robot/rendu/moteur.js robot/rendu/scenes3d.js robot/rendu/effets.js robot/rendu/plan.js docs/rendu/
 cp -r robot/rendu/vendor docs/rendu/vendor
 echo "moteur copié dans docs/rendu"
