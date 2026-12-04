@@ -7,12 +7,21 @@ signalé par le contrôle qualité : décision de l'auteur), publiee (TEXTE = li
 buffer_test.
 """
 import json
+import os
 import re
 import subprocess
-import os
 
 from . import depot, publier
-from .commun import MINIATURES, RACINE, REGLAGES_DEFAUT, ecrire, iso, lire, noter, reglages
+from .commun import (
+    MINIATURES,
+    RACINE,
+    REGLAGES_DEFAUT,
+    ecrire,
+    iso,
+    lire,
+    noter,
+    reglages,
+)
 
 
 def _video(file, vid):
