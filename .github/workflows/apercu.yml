@@ -13,7 +13,7 @@ jobs:
   copier:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Copier le moteur et l'enregistrer s'il a changé
         run: |
           bash outils/copier_moteur.sh
