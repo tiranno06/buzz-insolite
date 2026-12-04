@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T21:22:19+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Vietnam : ami sauve motorcycliste des rails » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
+   "date": "2026-12-04T21:22:19+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « buzz » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
    "date": "2026-12-04T20:25:45+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 17 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : Nvidia sous pression au Sénat »"
