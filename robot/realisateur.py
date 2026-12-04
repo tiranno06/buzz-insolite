@@ -757,6 +757,9 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             s["mention"] = "Images : NASA · Carte : Natural Earth, © OpenStreetMap" + (f" · {mention_source}" if mention_source else "")
             s["nuit"] = bool(sc.get("nuit")) or bool(anim.get("nuit"))
         if sc["type"] == "3d":
+            reel = anim.get("reel") if isinstance(anim.get("reel"), dict) else None
+            if reel and reel.get("precision") == "route" and sc.get("decor") in ("autoroute", "route", "ville", None):
+                s["reel"] = dict(lat=reel["lat"], lon=reel["lon"], cap=reel.get("cap", 0))   # vrais bâtiments autour (osm3d.js)
             sol = anim.get("soleil")
             if sol and sc.get("decor") not in ("tribunal", "interieur", "espace", "studio"):
                 s["soleil"] = dict(hauteur=sol["hauteur"], azimut=sol["azimut"])

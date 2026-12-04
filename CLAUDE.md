@@ -1325,6 +1325,13 @@ les nôtres s'arrêtaient sur une image NASA floue à l'échelle d'un pays (50 %
 - `robot/osm.py` : l'ENDROIT EXACT — noms de routes du texte et des articles (« Ring Road », « A13 », « D751 », « rue … »),
   lieu plus précis que la ville (« Warraq »), route retrouvée dans les tuiles vectorielles (lecture MVT écrite à la main) →
   `animation["reel"]` {lat, lon, cap} ; `realisateur.plan_du_lieu` : zoom 16,2 sur la vraie route, sinon 13,4 sur la ville.
-- Reste à faire : bâtiments réels dans la 3D (aligner la route 3D sur `reel.cap`), lumière / finition (A), matières (B),
-  modèles (D), validation du scénario par l'auteur (E). Essai réel sur une vidéo complète à faire (durée de rendu).
+- **Vrais bâtiments et vraies rues dans la 3D** (04/12, `robot/rendu/osm3d.js`) : quand `reel` est une route
+  (`realisateur.pour_rendu` → `sc.reel`), tuiles vectorielles OpenFreeMap au niveau 14 (au-delà : tuiles VIDES) lues dans la
+  page (lecture MVT en JS), tout tourné pour que la vraie route suive l'axe x ; bâtiments extrudés à leur hauteur OSM avec
+  fenêtres (allumées la nuit, `texFenetres`), rues voisines en ruban, rien à moins de la chaussée + 3 m ; quartier mal
+  cartographié (moins de 12 bâtiments à 150 m : Warraq au Caire n'en a qu'1) = nos immeubles dessinés.
+- **Nuits lisibles** (04/12, A) : ciel, brume et lumières de nuit éclaircies (« début de soirée » bleu des chaînes modèles),
+  exposition 1,45 la nuit (`scene.userData.exposition`), sol visible, voile du bas de page plus court ; circulation 9 véhicules
+  par voie libre (`sc.densite`).
+- Reste à faire : matières (B), modèles (D), validation du scénario par l'auteur (E). Essai réel sur une vidéo complète.
 
