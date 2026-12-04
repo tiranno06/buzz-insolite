@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RACINE)
@@ -66,6 +67,38 @@ class TestBuzz(unittest.TestCase):
         out = buzz.sans_doublons(S)
         self.assertEqual(len(out), 2); self.assertEqual(out[0]["vues"], 30)
         self.assertEqual(out[0]["statut"], "utilise")                  # déjà traité sous l'autre titre : pas refait
+
+    def test_meme_video_meme_sujet(self):
+        S = [{"id": "a", "titre": "Nvidia dépasse 5 000 milliards", "score": 9, "vu_le": "2026-12-03T08:00:00",
+              "videos": [{"id": "v1", "vues": 5}]},
+             {"id": "b", "titre": "Le géant des puces bat un record en Bourse", "score": 20, "vu_le": "2026-12-04T08:00:00",
+              "videos": [{"id": "v1", "vues": 5}, {"id": "v2", "vues": 7}]}]
+        out = buzz.sans_doublons(S)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["titre"], "Nvidia dépasse 5 000 milliards")     # le titre déjà affiché reste
+        self.assertIn("b", out[0]["alias"]); self.assertEqual(out[0]["vues"], 12)
+
+    def test_doublons_relus_par_ia(self):
+        S = [{"id": "a", "titre": "Nvidia : record en Bourse", "score": 9, "statut": "nouveau", "vu_le": "2026-12-03", "videos": []},
+             {"id": "b", "titre": "Le géant des puces vaut 5 000 milliards", "score": 20, "statut": "nouveau", "vu_le": "2026-12-04", "videos": []},
+             {"id": "c", "titre": "Séisme au Japon", "score": 5, "statut": "nouveau", "videos": []}]
+        with mock.patch.object(buzz.ia, "demander_json", return_value=({"groupes": [["b", "a"], ["c"]]}, "essai")):
+            out = buzz.doublons_par_ia(S, journal=lambda *a: None)
+        self.assertEqual([s["id"] for s in out], ["a", "c"]); self.assertEqual(out[0]["score"], 20)
+
+    def test_sujet_deja_connu_garde_son_titre(self):
+        anciens = [{"id": "a", "titre": "Ancien titre", "statut": "nouveau", "score": 1, "vu_le": "x",
+                    "alias": ["z"], "derniere_vue": time.time(), "videos": []}]
+        out = buzz.fusionner(anciens, [{"id": "z", "titre": "Autre titre", "score": 5, "videos": []},
+                                       {"id": "a", "titre": "Encore un", "score": 3, "videos": []}])
+        self.assertEqual(len(out), 1); self.assertEqual(out[0]["titre"], "Ancien titre")
+
+    def test_un_releve_par_jour(self):
+        import datetime
+        h = lambda s: datetime.datetime.fromisoformat(s)
+        self.assertFalse(buzz.releve_du_jour_a_faire("2026-12-03T06:05:00", h("2026-12-04T05:47:00")))   # avant 6 h
+        self.assertTrue(buzz.releve_du_jour_a_faire("2026-12-03T06:05:00", h("2026-12-04T06:47:00")))
+        self.assertFalse(buzz.releve_du_jour_a_faire("2026-12-04T06:02:00", h("2026-12-04T06:47:00")))  # déjà fait
 
     def test_statut_garde(self):
         anciens = [{"id": "x", "statut": "utilise", "score": 1, "derniere_vue": time.time()}]
@@ -786,8 +819,8 @@ class TestReprisesDesCreationsCoupees(unittest.TestCase):
 
     def test_sujet_fusionne_retrouve_par_son_ancien_identifiant(self):
         from robot import principal
-        fusion = buzz.sans_doublons([{"id": "neuf", "titre": "Affaire Nvidia Jensen Huang Sénat Chine", "score": 9},
-                                     {"id": "nv", "titre": "Affaire Nvidia Jensen Huang interrogé Chine", "score": 3, "statut": "en_cours"}])
+        fusion = buzz.sans_doublons([{"id": "neuf", "titre": "Affaire Nvidia Jensen Huang Sénat Chine", "score": 9, "vu_le": "2026-12-03"},
+                                     {"id": "nv", "titre": "Affaire Nvidia Jensen Huang interrogé Chine", "score": 3, "vu_le": "2026-12-04"}])
         self.assertEqual(fusion[0]["alias"], ["nv"])
         ecrire_donnees("buzz.json", {"sujets": fusion})
         self.assertEqual([s["id"] for s in principal.choisir_sujets(1, "nv")], ["neuf"])

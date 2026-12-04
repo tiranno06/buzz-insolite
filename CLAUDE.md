@@ -391,6 +391,16 @@ passage de la garde (toutes les 15 min) et d'UNE vidéo par passage. Maintenant 
 de places libres (`a_lancer`, `credits.places()`, 2 en même temps au plus) et chaque machine de creer.yml relance la garde en
 finissant (étape `if: always()`) : la suivante part dès qu'une place se libère. Test : `TestFileDAttente`.
 
+## Plus de sujets en double, un relevé par jour (04/12, l'auteur : « les mêmes sujets en double, triple, quadruple »)
+Cause : l'IA du buzz redonnait le même événement sous un autre titre ; l'identifiant vient du titre et les doublons n'étaient
+repérés que par 60 % de mots communs. Maintenant : 1) l'IA reçoit les sujets DÉJÀ sur le site (4 derniers jours) et répond
+« deja » : le sujet garde son identifiant et son titre (`grouper(connus=)`) ; 2) une même vidéo TikTok dans deux sujets = même
+sujet (`meme_evenement`) ; 3) une 2e IA relit toute la liste et regroupe les sujets du même événement (`doublons_par_ia`,
+`CONSIGNE_DOUBLONS`) ; le sujet le plus ANCIEN (ou déjà traité) garde son titre, les autres deviennent ses `alias`
+(`absorber`). Relevé : une fois par jour à 6 h (Paris), lancé par le métronome ; le cron de buzz.yml (6 h 47) n'est qu'un
+secours qui ne fait rien si le relevé du jour est déjà fait (`releve_du_jour_a_faire`). « Chercher maintenant » reste possible.
+Tests : `TestBuzz` (doublons, alias, un relevé par jour).
+
 ## Nouveau site (04/12, l'auteur : « plus épuré, plus facile, plus moderne », PC et téléphone)
 `docs/index.html` : fond bleu nuit, rouge et jaune ; téléphone = 4 onglets en bas (Sujets, Vidéos, Créer, Plus), ordinateur =
 colonne à gauche et cartes sur plusieurs colonnes. « Plus » regroupe Publication, Stats, Santé, Journal, Réglages (bouton
@@ -524,7 +534,7 @@ récentes les plus vues juste en dessous (« sous_seuils », score divisé par 2
 - La vidéo est toujours enregistrée sur le site ; un problème restant = statut « a_verifier » (publication automatique bloquée).
 
 ## Fonctionnement
-- `robot/buzz.py` (buzz.yml, toutes les 2 h) : yt-dlp lit les comptes d'actualité suivis (`buzz.comptes`), garde les vidéos
+- `robot/buzz.py` (buzz.yml, UNE fois par jour à 6 h, heure de Paris, depuis le 04/12) : yt-dlp lit les comptes d'actualité suivis (`buzz.comptes`), garde les vidéos
   au-dessus des seuils, l'IA les regroupe par sujet → `docs/donnees/buzz.json` (statut nouveau / utilise / ignore / sans_source).
 - `robot/principal.py` (creer.yml : bouton Créer, série 1-10, sujet du buzz ou sujet libre, création automatique lancée par la
   garde) : `sources.chercher` (flux RSS + Google Actualités, jamais de contournement d'un refus) → `ecrire.ecrire` (IA) →

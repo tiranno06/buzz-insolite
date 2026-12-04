@@ -621,7 +621,7 @@ function rendreBuzz() {
   const B = D["buzz.json"] || {}, S = B.sujets || [];
   const R = D["reglages.json"]?.buzz || {};
   const info = $("#buzz-info");
-  info.textContent = B.maj ? `Relevé ${quand(B.maj)} · ${B.lues || 0} vidéos lues · nouveau relevé toutes les 2 heures` : "Pas encore de relevé : touche « Chercher de nouveaux sujets ».";
+  info.textContent = B.maj ? `Relevé ${quand(B.maj)} · ${B.lues || 0} vidéos lues · nouveau relevé chaque jour à 6 h` : "Pas encore de relevé : touche « Chercher de nouveaux sujets ».";
   info.title = `Seuils : ${nb(R.vues_min)} vues, ${nb(R.jaime_min)} j'aime, ${nb(R.commentaires_min)} commentaires`;
   // les 5 qui buzzent le plus gardent leur numéro (N° 1 à 5) dans toutes les listes
   const top = S.filter(s => !["ignore", "sans_source"].includes(s.statut)).sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 5);

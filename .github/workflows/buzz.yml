@@ -2,7 +2,9 @@ name: Buzz du moment
 
 on:
   schedule:
-    - cron: "41 */2 * * *"       # toutes les 2 heures
+    # (04/12, l'auteur) UN relevé par jour, à 6 h (heure de Paris) : lancé par le métronome ; ce réveil de GitHub n'est
+    # qu'un secours (6 h 47 en hiver comme en été, il ne fait rien si le relevé du jour est déjà fait : robot.buzz)
+    - cron: "47 4,5 * * *"
   workflow_dispatch:             # bouton « 🔄 Chercher maintenant » de l'onglet Buzz
 
 permissions:

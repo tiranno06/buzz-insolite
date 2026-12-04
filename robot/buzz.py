@@ -11,6 +11,7 @@ Important : on ne garde que le SUJET et les chiffres. La vidéo d'un autre compt
 """
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -105,15 +106,22 @@ Pour chaque sujet, donne (toujours EN FRANÇAIS, sauf "mots_cles_en") :
   sante, economie, culture ;
 - "ville_france" : la ville ou la région de France où ça se passe, sinon "" ;
 - "insolite" : note de 0 à 10 (10 = très surprenant / étonnant, 0 = actualité ordinaire) ;
-- "videos" : la liste des numéros des vidéos qui parlent de ce sujet.
+- "videos" : la liste des numéros des vidéos qui parlent de ce sujet ;
+- "deja" : si on te donne une liste « SUJETS DÉJÀ CONNUS » et que ce sujet parle du MÊME événement que l'un d'eux (même s'il
+  est formulé autrement ou dans une autre langue), son identifiant entre crochets ; sinon "".
 Ignore les vidéos qui ne sont pas de l'actualité (publicité, jeu, humeur).
 Réponds uniquement en JSON : {"sujets": [ ... ]}"""
 
 
-def grouper(liste, journal=print):
-    """Sujets d'actualité formés par l'IA ; sans IA : une vidéo = un sujet."""
+def grouper(liste, journal=print, connus=()):
+    """Sujets d'actualité formés par l'IA ; sans IA : une vidéo = un sujet. `connus` : sujets déjà sur le site, que l'IA
+    reconnaît (« deja ») au lieu d'en refaire un sous un autre titre (04/12)."""
+    ids_connus = {s["id"] for s in connus}
     texte = "\n".join(f"{i}. @{v['compte']} — {v['vues']:,} vues, {v['jaime']:,} j'aime, {v['commentaires']:,} commentaires — "
                       f"{v['texte'][:300]}" for i, v in enumerate(liste))
+    if connus:
+        texte += "\n\nSUJETS DÉJÀ CONNUS (ne pas les refaire sous un autre titre) :\n" + "\n".join(
+            f"[{s['id']}] {s['titre']} — {str(s.get('resume') or '')[:160]}" for s in connus)
     try:
         d, qui = ia.demander_json(CONSIGNE, texte, temperature=0.2, journal=journal)
         sujets = []
@@ -127,7 +135,8 @@ def grouper(liste, journal=print):
                                    insolite=max(0, min(10, int(s.get("insolite") or 0))),
                                    categorie=str(s.get("categorie") or "").strip().lower()[:20],
                                    ville_france=str(s.get("ville_france") or "").strip()[:60],
-                                   videos=[liste[n] for n in dict.fromkeys(nums)]))
+                                   videos=[liste[n] for n in dict.fromkeys(nums)],
+                                   deja=str(s.get("deja") or "").strip("[] ") if str(s.get("deja") or "").strip("[] ") in ids_connus else ""))
         if sujets:
             journal(f"  sujets formés par {qui}")
             return sujets
@@ -159,23 +168,83 @@ def meme_sujet(a, b):
     return bool(A and B) and len(A & B) / min(len(A), len(B)) >= 0.6
 
 
+def _videos_de(s):
+    return {v.get("id") for v in s.get("videos") or [] if v.get("id")}
+
+
+def meme_evenement(a, b):
+    """Même sujet : même identifiant (ou ancien identifiant), titres proches, ou une MÊME vidéo TikTok dans les deux (04/12)."""
+    ids_a = {a["id"], *(a.get("alias") or [])}
+    return (b["id"] in ids_a or bool(ids_a & set(b.get("alias") or [])) or meme_sujet(a["titre"], b["titre"])
+            or bool(_videos_de(a) & _videos_de(b)))
+
+
+def absorber(double, s):
+    """`double` (gardé) reçoit les vidéos, l'identifiant et l'état de `s` (en double)."""
+    if s["id"] != double["id"]:                            # (04/12) l'ancien identifiant reste reconnu : une création
+        alias = double.setdefault("alias", [])            # demandée (ou reprise) avec lui retrouve le sujet
+        alias.extend(x for x in [s["id"], *(s.get("alias") or [])] if x not in alias and x != double["id"])
+    connues = _videos_de(double)
+    double.setdefault("videos", []).extend(v for v in s.get("videos") or [] if v.get("id") not in connues)
+    for k in ("vues", "jaime", "commentaires"):
+        double[k] = sum(v.get(k, 0) for v in double["videos"])
+    double["score"] = max(double.get("score", 0), s.get("score", 0))
+    double["derniere_vue"] = max(double.get("derniere_vue", 0), s.get("derniere_vue", 0))
+    if s.get("statut") not in (None, "nouveau") and double.get("statut") in (None, "nouveau"):
+        double["statut"] = s["statut"]                     # déjà traité sous l'autre titre : on ne le refait pas
+        if "video_id" in s:
+            double.setdefault("video_id", s["video_id"])
+
+
+def _anciennete(s):
+    return (s.get("statut") in (None, "nouveau"), s.get("vu_le") or "9999", -s.get("score", 0))
+
+
 def sans_doublons(sujets):
-    """Fusionne les sujets en double : le plus fort garde son titre et reçoit les vidéos de l'autre."""
+    """Fusionne les sujets en double : le sujet DÉJÀ CONNU (le plus ancien, ou déjà traité) garde son titre et son
+    identifiant et reçoit les vidéos de l'autre ; liste rendue par score."""
     out = []
-    for s in sorted(sujets, key=lambda s: -s.get("score", 0)):
-        double = next((o for o in out if o["id"] == s["id"] or meme_sujet(o["titre"], s["titre"])), None)
+    for s in sorted(sujets, key=_anciennete):
+        double = next((o for o in out if meme_evenement(o, s)), None)
         if not double:
-            out.append(s); continue
-        if s["id"] != double["id"]:                            # (04/12) l'ancien identifiant reste reconnu : une création
-            alias = double.setdefault("alias", [])            # demandée (ou reprise) avec lui retrouve le sujet
-            alias.extend(x for x in [s["id"], *(s.get("alias") or [])] if x not in alias and x != double["id"])
-        connues = {v.get("id") for v in double.get("videos") or []}
-        double.setdefault("videos", []).extend(v for v in s.get("videos") or [] if v.get("id") not in connues)
-        for k in ("vues", "jaime", "commentaires"):
-            double[k] = sum(v.get(k, 0) for v in double["videos"])
-        if s.get("statut") not in (None, "nouveau") and double.get("statut") == "nouveau":
-            double["statut"] = s["statut"]                     # déjà traité sous l'autre titre : on ne le refait pas
-    return out
+            out.append(s)
+        else:
+            absorber(double, s)
+    return sorted(out, key=lambda s: -s.get("score", 0))
+
+
+CONSIGNE_DOUBLONS = """Voici les sujets d'actualité d'une liste. Plusieurs peuvent parler du MÊME événement sous des titres
+différents (autres mots, autre langue, autre angle du même fait : « Nvidia : record en Bourse » et « Le géant des puces
+dépasse 5 000 milliards » = même événement). Regroupe les identifiants des sujets qui parlent du même événement précis.
+Deux événements différents du même thème (deux accidents différents, deux matchs différents) ne sont PAS le même.
+Réponds uniquement en JSON : {"groupes": [["id1", "id2"], ...]} (seulement les groupes de 2 sujets ou plus)."""
+
+
+def doublons_par_ia(sujets, journal=print):
+    """(04/12, l'auteur : « les mêmes sujets en double, triple, quadruple ») : une IA relit toute la liste et regroupe les
+    sujets du même événement que les mots seuls ne reconnaissent pas. Sans IA : la liste reste telle quelle."""
+    if len(sujets) < 2:
+        return sujets
+    texte = "\n".join(f"[{s['id']}] {s['titre']} — {str(s.get('resume') or '')[:200]}" for s in sujets)
+    try:
+        d, qui = ia.demander_json(CONSIGNE_DOUBLONS, texte, temperature=0.1, journal=journal)
+    except Exception as e:
+        journal(f"  relecture des doublons impossible ({str(e)[:120]})")
+        return sujets
+    par_id = {s["id"]: s for s in sujets}
+    retires = set()
+    for g in d.get("groupes") or []:
+        membres = [par_id[i] for i in dict.fromkeys(str(x).strip("[] ") for x in g or []) if i in par_id and i not in retires]
+        if len(membres) < 2:
+            continue
+        membres.sort(key=_anciennete)
+        for s in membres[1:]:
+            absorber(membres[0], s)
+            retires.add(s["id"])
+        journal(f"  🔗 même événement : « {membres[0]['titre']} » ← " + ", ".join(f"« {s['titre']} »" for s in membres[1:]))
+    if retires:
+        journal(f"  {len(retires)} sujet(s) en double fusionné(s) (relu par {qui})")
+    return sorted((s for s in sujets if s["id"] not in retires), key=lambda s: -s.get("score", 0))
 
 
 def fusionner(anciens, nouveaux):
@@ -183,14 +252,22 @@ def fusionner(anciens, nouveaux):
     connus = {s["id"]: s for s in anciens}
     limite = time.time() - 4 * 86400
     out = {}
+    alias = {a: s["id"] for s in anciens for a in s.get("alias") or []}
     for s in nouveaux:
+        s["id"] = s["id"] if s["id"] in connus else alias.get(s["id"], s["id"])    # ancien identifiant d'un sujet fusionné
         vieux = connus.get(s["id"], {})
         s["statut"] = vieux.get("statut", "nouveau")
         s["vu_le"] = vieux.get("vu_le", iso())
+        if vieux:
+            s["titre"] = vieux.get("titre", s["titre"])        # le titre déjà affiché ne change pas
+            s["alias"] = list(dict.fromkeys([*(vieux.get("alias") or []), *(s.get("alias") or [])]))
         for k in ("video_id",):
             if k in vieux:
                 s[k] = vieux[k]
-        out[s["id"]] = s
+        if s["id"] in out:                                 # deux groupes de l'IA pour le même sujet : réunis
+            absorber(out[s["id"]], s)
+        else:
+            out[s["id"]] = s
     for sid, s in connus.items():
         if sid not in out and s.get("derniere_vue", 0) >= limite:
             out[sid] = s                                  # sujet encore récent mais sorti des listes : gardé quelques jours
@@ -288,13 +365,21 @@ def relever(journal=print):
     complement = sorted(recentes, key=lambda v: -(v["vues"] + 20 * v["commentaires"]))[:max(0, 15 - len(retenues))]
     for v in complement:
         v["sous_seuils"] = True
-    sujets = grouper(retenues + complement, journal) if retenues or complement else []
+    ancien = lire("buzz.json") or {}
+    connus = [s for s in ancien.get("sujets") or [] if s.get("derniere_vue", 0) >= time.time() - 4 * 86400][:60]
+    sujets = grouper(retenues + complement, journal, connus) if retenues or complement else []
+    par_id = {s["id"]: s for s in connus}
     for s in sujets:
         s["sous_seuils"] = all(v.get("sous_seuils") for v in s["videos"])
     now = time.time()
     tendances = sources.tendances_google()                  # ce qui monte AUSSI sur Google (amélioration 21 du 25/11)
     for s in sujets:
-        s["id"] = identifiant(s["titre"])
+        vieux = par_id.get(s.pop("deja", "") or "")
+        if vieux:                                           # sujet déjà sur le site : même identifiant, même titre (04/12)
+            s["id"], s["titre"], s["resume"] = vieux["id"], vieux["titre"], vieux.get("resume") or s.get("resume", "")
+            journal(f"  déjà connu : « {vieux['titre']} »")
+        else:
+            s["id"] = identifiant(s["titre"])
         s["score"] = score(s, now) // (2 if s.get("sous_seuils") else 1)     # les vrais gros buzz d'abord
         s["derniere_vue"] = now
         s["vues"] = sum(v["vues"] for v in s["videos"])
@@ -312,15 +397,32 @@ def relever(journal=print):
         if s["tendance"]:                                     # le sujet monte aussi sur Google : vrai buzz, plus sûr
             s["score"] = round(s["score"] * 1.5)
         time.sleep(0.5)
-    ancien = lire("buzz.json") or {}
+    tous = doublons_par_ia(fusionner(ancien.get("sujets") or [], sujets), journal)
     d = {"maj": iso(), "comptes": etat, "lues": len(toutes), "retenues": len(retenues),
-         "sujets": fusionner(ancien.get("sujets") or [], sujets), "_lues": lues}
+         "sujets": tous, "_lues": lues}
     verifier_liens(d["sujets"], journal)                    # anciens sujets compris (vidéos supprimées depuis)
     return d, (len(toutes) == 0 and len(etat) >= 3)
 
 
+def releve_du_jour_a_faire(maj, now=None):
+    """Réveil de secours de GitHub (cron) : un relevé seulement après 6 h (Paris) et s'il n'est pas déjà fait depuis 6 h."""
+    import datetime
+    now = now or maintenant()
+    six = now.replace(hour=6, minute=0, second=0, microsecond=0)
+    if now < six:
+        return False
+    try:
+        d = datetime.datetime.fromisoformat(maj)
+        return (d.replace(tzinfo=now.tzinfo) if d.tzinfo is None else d) < six
+    except (TypeError, ValueError):
+        return True
+
+
 def main():
     from . import depot
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not releve_du_jour_a_faire((lire("buzz.json") or {}).get("maj")):
+        print("Relevé du jour déjà fait (un relevé par jour, à 6 h) : rien à faire.")
+        return
     resultat = {}
 
     def appliquer():

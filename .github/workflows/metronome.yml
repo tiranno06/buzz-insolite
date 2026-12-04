@@ -2,7 +2,7 @@ name: Métronome (réveils sûrs)
 
 # GitHub saute la plupart des réveils programmés (25/11 : la garde « toutes les 15 min » n'est partie que 3 fois en 24 h,
 # le buzz « toutes les 2 h » pas depuis 8 h). Le métronome tourne en continu (gratuit : dépôt public) et LANCE lui-même :
-# la garde toutes les 15 min, le buzz toutes les 2 h, les statistiques toutes les 3 h. Il se relance seul avant la limite
+# la garde toutes les 15 min, le buzz une fois par jour à 6 h (Paris), les statistiques toutes les 3 h. Il se relance seul avant la limite
 # de 6 h des tâches GitHub. Les réveils programmés des autres tâches restent en secours.
 on:
   workflow_dispatch:
@@ -35,7 +35,10 @@ jobs:
           fin=$(( $(date +%s) + 340*60 ))
           while [ "$(date +%s)" -lt "$fin" ]; do
             [ "$(age_min garde.yml)" -ge 14 ] && lancer garde.yml
-            [ "$(age_min buzz.yml)" -ge 118 ] && lancer buzz.yml
+            # buzz : une fois par jour, à 6 h heure de Paris (04/12) — lancé si aucun relevé depuis 6 h aujourd'hui
+            six=$(TZ=Europe/Paris date -d "today 06:00" +%s)
+            d=$(dernier buzz.yml); dd=$([ -n "$d" ] && date -u -d "$d" +%s || echo 0)
+            [ "$(date +%s)" -ge "$six" ] && [ "$dd" -lt "$six" ] && lancer buzz.yml
             [ "$(age_min stats.yml)" -ge 178 ] && lancer stats.yml
             sleep 300
           done
