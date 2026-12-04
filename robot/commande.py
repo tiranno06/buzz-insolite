@@ -40,6 +40,8 @@ def appliquer_reglages(d):
         R["video"]["style"] = Vd["style"]
     if Vd.get("voix") in VOIX or Vd.get("voix") in KOKORO or Vd.get("voix") in CHATTERBOX or Vd.get("voix") in QWEN:
         R["video"]["voix"] = Vd["voix"]
+    if Vd.get("qwen_modele") in ("0.6B", "1.7B"):           # (04/12) finesse de la voix Qwen3 : rapide ou grand modèle
+        R["video"]["qwen_modele"] = Vd["qwen_modele"]
     if "vitesse" in Vd:
         R["video"]["vitesse"] = max(0.65, min(1.1, float(Vd["vitesse"])))
     if P.get("mode") in ("cocher", "auto"):

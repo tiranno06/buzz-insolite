@@ -2187,7 +2187,7 @@ class TestVoixQwenParDefaut(unittest.TestCase):
         from robot import voix
         essais = []
 
-        def panne(textes, bruts, emotions=None, moteur="chatterbox", journal=print):
+        def panne(textes, bruts, emotions=None, moteur="chatterbox", journal=print, **_):
             essais.append(moteur); raise RuntimeError("panne")
         with mock.patch.object(voix, "_chatterbox", side_effect=panne), \
                 mock.patch.object(voix, "_dire_kokoro", side_effect=RuntimeError("stop")):

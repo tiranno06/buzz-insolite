@@ -25,8 +25,40 @@ KOKORO = {"kokoro-ff_siwis": "femme", "kokoro-pm_alex": "homme (Alex)", "kokoro-
 CHATTERBOX = {"chatterbox-bernard": "homme français (Bernard)"}
 # voix d'homme PAR DÉFAUT depuis le 28/11 (choix de l'auteur après écoute) : Qwen3-TTS 0.6B (Apache 2.0), même référence ;
 # Chatterbox devient la voix d'homme de secours
-QWEN = {"qwen-bernard": "homme français (Bernard, Qwen3-TTS)"}
-REFERENCES = {"chatterbox-bernard": "bernard.wav", "qwen-bernard": "bernard.wav"}
+QWEN = {"qwen-bernard": "homme français (Bernard, Qwen3-TTS)",
+        # (04/12, d'après Voicebox, l'atelier de voix libre de jamiepine) voix INVENTÉES décrites par des mots (Qwen3-TTS
+        # VoiceDesign, fabriquées une fois : sons/voix/narrateur.wav, narratrice.wav), puis imitées à chaque vidéo
+        "qwen-narrateur": "homme (narrateur, voix inventée)", "qwen-narratrice": "femme (narratrice, voix inventée)",
+        # la voix de l'AUTEUR (son propre enregistrement, chiffré dans le dépôt public : sons/voix/auteur.enc + VOIX_CLE)
+        "qwen-auteur": "ta propre voix"}
+REFERENCES = {"chatterbox-bernard": "bernard.wav", "qwen-bernard": "bernard.wav", "qwen-narrateur": "narrateur.wav",
+              "qwen-narratrice": "narratrice.wav", "qwen-auteur": "auteur.enc"}
+FEMMES = {"qwen-narratrice", "kokoro-ff_siwis"}           # une voix de femme en panne est remplacée par une voix de femme
+# Qwen3-TTS : modèle (réglage video.qwen_modele : "0.6B" rapide, "1.7B" plus fin, ~20 % plus lent sur 4 cœurs, essai du
+# 04/12) et CLONAGE COMPLET (04/12, comme Voicebox : la voix de référence ET son texte, x_vector_only_mode=False ; avant :
+# seule « l'empreinte » de la voix était prise, voix plus lente et moins ressemblante)
+QWEN_MODELES = {"0.6B": "Qwen/Qwen3-TTS-12Hz-0.6B-Base", "1.7B": "Qwen/Qwen3-TTS-12Hz-1.7B-Base"}
+
+
+def reference(nom_voix, journal=print):
+    """(chemin du fichier de voix, texte qu'il dit) de la voix imitée. La voix de l'auteur est déchiffrée à la volée (clé
+    VOIX_CLE) ; absente ou illisible = le narrateur inventé."""
+    import json
+    from .commun import RACINE
+    dossier = os.path.join(RACINE, "sons", "voix")
+    try:
+        textes = json.load(open(os.path.join(dossier, "references.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        textes = {}
+    fichier = REFERENCES.get(nom_voix, "bernard.wav")
+    if fichier == "auteur.enc":
+        try:
+            from . import voix_auteur
+            return voix_auteur.dechiffrer(os.path.join(dossier, fichier))
+        except Exception as e:
+            journal(f"  ⚠️ ta voix est illisible ({str(e)[:80]}) : voix du narrateur à la place")
+            fichier = "narrateur.wav"
+    return os.path.join(dossier, fichier), textes.get(fichier, "")
 KOKORO_FICHIERS = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 _KOKORO = None
 
@@ -157,7 +189,7 @@ def _python_qwen(journal=print):
     return py
 
 
-def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print):
+def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print, nom_voix=None):
     """Fabrique toutes les phrases avec Chatterbox (ou Qwen3-TTS, moteur="qwen", même voix de référence). Les phrases sont réparties entre plusieurs calculs qui tournent EN MÊME
     TEMPS (chacun charge le modèle une fois et prend sa part des cœurs du processeur)."""
     import json
@@ -172,15 +204,17 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
     else:
         py, script = os.environ.get("CHATTERBOX_PYTHON") or os.path.expanduser("~/venv-chatterbox/bin/python"), "chatterbox_voix.py"
     procs = []
+    ref, ref_texte = reference(nom_voix if moteur == "qwen" else "chatterbox-bernard", journal)
     for k, g in enumerate(groupes):
         travail = bruts[0] + f".travail{k}.json"
         with open(travail, "w", encoding="utf-8") as f:
-            json.dump({"reference": os.path.join(RACINE, "sons", "voix", REFERENCES["chatterbox-bernard"]),
+            json.dump({"reference": ref, "reference_texte": ref_texte if moteur == "qwen" and _reglage("qwen_clonage", "complet") == "complet" else "",
                        "phrases": [{"texte": textes[i], "chemin": bruts[i], "emotion": emotions[i]} for i in g]},
                       f, ensure_ascii=False)
         env = dict(os.environ, OMP_NUM_THREADS=str(coeurs), MKL_NUM_THREADS=str(coeurs), CHATTERBOX_COEURS=str(coeurs))
         if moteur == "qwen":                          # modèle de Qwen3 dans son propre cache (creer.yml)
             env["HF_HOME"] = os.environ.get("QWEN_HF_HOME") or os.path.expanduser("~/.cache/hf-qwen")
+            env.setdefault("QWEN_MODELE", QWEN_MODELES.get(_reglage("qwen_modele", "0.6B"), QWEN_MODELES["0.6B"]))
         procs.append(subprocess.Popen([py, os.path.join(RACINE, "robot", script), travail], env=env))
     erreurs = []
     for p in procs:
@@ -191,6 +225,15 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
             p.kill(); erreurs.append("trop long")
     if erreurs:
         raise RuntimeError(f"{moteur} : {len(erreurs)} calcul(s) en échec ({erreurs})")
+
+
+def _reglage(cle, defaut):
+    """Réglage de la voix (docs/donnees/reglages.json, partie « video »), sans jamais bloquer."""
+    try:
+        from .commun import reglages
+        return (reglages().get("video") or {}).get(cle, defaut)
+    except Exception:
+        return defaut
 
 
 def _son(mot):
@@ -302,10 +345,13 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
             try:
                 _chatterbox([PR.pour_voix(phrases[i]["voix"]) for i in a_faire], bruts,
                             [emotion(phrases[i]["voix"], phrases[i].get("_premiere", False)) for i in a_faire],
-                            moteur=moteur, journal=journal)
+                            moteur=moteur, journal=journal, nom_voix=nom_voix)
             except Exception as e:
                 # (28/11) l'autre voix d'homme d'abord (Qwen3 par défaut ↔ Chatterbox, même voix imitée), puis Kokoro femme
                 tentes = tuple(_tentes) + (nom_voix,)
+                if nom_voix in FEMMES:                        # (04/12) une voix de femme garde une voix de femme
+                    journal(f"  ⚠️ voix {nom_voix} en panne ({str(e)[:120]}) : voix Kokoro (femme) à la place")
+                    return _preparer(phrases, "kokoro-ff_siwis", vitesse, journal, suivi, tentes)
                 autre = "chatterbox-bernard" if moteur == "qwen" else "qwen-bernard"
                 if autre not in tentes and not (autre in QWEN and os.environ.get("VOIX_QWEN", "1") == "0"):
                     journal(f"  ⚠️ voix {moteur} en panne ({str(e)[:120]}) : voix d'homme de secours {autre}")

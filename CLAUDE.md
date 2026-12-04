@@ -1296,3 +1296,19 @@ Tests : `TestSeismeLosAngeles`, `TestSeismeLosAngelesTexte`.
 - **Séisme de LA r2 (30/11, 62 s, 100/100)** : texte propre (virgules, accroche séparée, épicentre exact). Défaut : l'action
   « voler » de l'avion SANS altitude visait l'altitude 0 → l'avion descendait se poser dans la rue → P12 : un avion hors
   aéroport qui vole garde 60 m au moins ; `CONSIGNE_3D` : un avion / hélico / oiseau en vol n'est jamais « flotte ».
+
+## Voix « comme Voicebox » (04/12, demande de l'auteur : recherche sur Voicebox, jamiepine/voicebox, MIT)
+Voicebox est un ATELIER de voix pour ordinateur (Tauri + serveur FastAPI, 234 bibliothèques) autour des MÊMES moteurs que nous
+(Qwen3-TTS, Chatterbox, Kokoro ; ses autres moteurs : LuxTTS et Chatterbox Turbo anglais seulement, TADA 3B trop lourd pour
+4 cœurs, OmniVoice NON commercial). On n'installe donc pas l'application sur les machines GitHub : on reprend ses RÉGLAGES.
+- **Clonage complet** (`qwen_voix.py`, réglage `video.qwen_clonage` "complet") : la voix de référence ET le texte qu'elle dit
+  (`sons/voix/references.json`), `x_vector_only_mode=False`, invite préparée une fois pour toutes les phrases (avant : seule
+  l'empreinte de la voix). Essai du 04/12 (3 phrases du séisme) : rythme naturel (15,3 s au lieu de 19,4 s), compris mot pour
+  mot par Whisper ; ~1,4 fois plus lent (135 s de calcul au lieu de 94 s sur 4 cœurs).
+- **Grand modèle** 1.7B au choix (`video.qwen_modele`, Réglages → Finesse de la voix) : 161 s pour 16 s de voix (~20 % de plus).
+- **Voix inventées** décrites par des mots (Qwen3-TTS 1.7B VoiceDesign, fabriquées UNE fois le 04/12, puis clonées à chaque
+  vidéo pour rester identiques) : `qwen-narrateur` (homme, ~100 Hz) et `qwen-narratrice` (femme) ; une voix de femme en panne
+  est remplacée par une voix de femme (`voix.FEMMES`).
+- **Ta propre voix** (`qwen-auteur`) : `robot/voix_auteur.py` prend un enregistrement (10-20 s) ou un profil exporté par
+  Voicebox (.zip : échantillons + textes, mis bout à bout), le CHIFFRE (AES-GCM, clé tirée du secret `VOIX_CLE`) dans
+  `sons/voix/auteur.enc` : jamais la voix en clair dans le dépôt public ; sans clé = le narrateur. Tests : `TestVoixVoicebox`.

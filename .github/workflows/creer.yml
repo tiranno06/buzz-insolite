@@ -87,6 +87,7 @@ jobs:
       SIMULATION: ${{ inputs.simulation || '0' }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      VOIX_CLE: ${{ secrets.VOIX_CLE }}                  # (04/12) clé de TA voix chiffrée (sons/voix/auteur.enc), facultative
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GITHUB_MODELS_TOKEN: ${{ github.token }}        # GitHub Models : IA de secours sans clé (permission models: read)
       CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}   # facultatif
