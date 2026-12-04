@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-04T03:22:26+01:00",
+ "maj": "2026-12-04T05:23:15+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:04+01:00"
+   "le": "2026-12-04T05:19:54+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:07+01:00"
+   "le": "2026-12-04T05:19:58+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:11+01:00"
+   "le": "2026-12-04T05:20:02+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:14+01:00"
+   "le": "2026-12-04T05:20:05+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:18+01:00"
+   "le": "2026-12-04T05:20:08+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T03:19:21+01:00"
+   "le": "2026-12-04T05:20:11+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:26+01:00"
+   "le": "2026-12-04T05:20:15+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:29+01:00"
+   "le": "2026-12-04T05:20:19+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:33+01:00"
+   "le": "2026-12-04T05:20:23+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:37+01:00"
+   "le": "2026-12-04T05:20:26+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:42+01:00"
+   "le": "2026-12-04T05:20:31+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:45+01:00"
+   "le": "2026-12-04T05:20:34+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:49+01:00"
+   "le": "2026-12-04T05:20:38+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T03:19:52+01:00"
+   "le": "2026-12-04T05:20:41+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:19:56+01:00"
+   "le": "2026-12-04T05:20:44+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:00+01:00"
+   "le": "2026-12-04T05:20:48+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:06+01:00"
+   "le": "2026-12-04T05:20:51+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:10+01:00"
+   "le": "2026-12-04T05:20:56+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:13+01:00"
+   "le": "2026-12-04T05:20:59+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:17+01:00"
+   "le": "2026-12-04T05:21:03+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:20+01:00"
+   "le": "2026-12-04T05:21:07+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:24+01:00"
+   "le": "2026-12-04T05:21:10+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:29+01:00"
+   "le": "2026-12-04T05:21:14+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:33+01:00"
+   "le": "2026-12-04T05:21:18+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:36+01:00"
+   "le": "2026-12-04T05:21:21+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:40+01:00"
+   "le": "2026-12-04T05:21:25+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:44+01:00"
+   "le": "2026-12-04T05:21:29+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T03:20:48+01:00"
+   "le": "2026-12-04T05:21:32+01:00"
   }
  },
  "lues": 809,
@@ -274,129 +274,98 @@
    "vu_le": "2026-12-03T23:20:25+01:00"
   },
   {
-   "titre": "Séisme magnitude 5,0 secoue l'aéroport LAX",
-   "resume": "Un séisme de magnitude 5,0 a été ressenti à Los Angeles, provoquant l'arrêt d'atterrissages à l'aéroport international LAX et plusieurs aftershocks. Aucun dommage majeur n'a été signalé, mais les contrôleurs ont demandé aux pilotes de faire des détours.",
+   "titre": "Affaire Jensen Huang : espionnage et audition au Sénat",
+   "resume": "Le PDG de Nvidia, Jensen Huang, est entendu par le Sénat américain pour une enquête sur une possible compromission avec une ancienne compagne accusée d'espionnage pour la Chine. Les questions portent sur une relation amoureuse débutée fin 2024 et des soupçons de transfert de technologies sensibles.",
    "mots_cles": [
-    "s",
-    "é",
-    "i",
-    "s",
-    "m",
-    "e"
+    "Nvidia",
+    "espionnage",
+    "Sénat américain",
+    "Jensen Huang",
+    "Chine"
    ],
    "mots_cles_en": [
-    "e",
-    "a",
-    "r",
-    "t",
-    "h",
-    "q"
+    "Nvidia",
+    "espionage",
+    "US Senate",
+    "Jensen Huang",
+    "China"
    ],
    "hashtags": [
-    "earthquake",
-    "lax",
-    "losangeles"
+    "nvidiaespionnagesenatamericaintechchine",
+    "jensenhuang"
    ],
-   "insolite": 5,
-   "categorie": "societe",
+   "insolite": 8,
+   "categorie": "tech",
    "ville_france": "",
    "videos": [
     {
-     "id": "7713298224114715935",
+     "id": "7715108982876114190",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
+     "vues": 3300000,
+     "jaime": 235600,
+     "commentaires": 7818,
+     "partages": 11700,
+     "date": 1796313806,
+     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
+    },
+    {
+     "id": "7715127233479707918",
      "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 24300000,
-     "jaime": 2600000,
-     "commentaires": 33000,
-     "partages": 237200,
-     "date": 1795892220,
-     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
-    },
-    {
-     "id": "7713314391579462925",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 6500000,
-     "jaime": 476000,
-     "commentaires": 3451,
-     "partages": 22500,
-     "date": 1795895954,
-     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715127233479707918",
+     "vues": 3100000,
+     "jaime": 164600,
+     "commentaires": 2283,
+     "partages": 19100,
+     "date": 1796318051,
+     "texte": "Asked by Sen. Chris Van Hollen (D-MD) about the timeline of his sexual relationship with Alice Huang, the former head of Megaspeed accused of having ties to Chinese intelligence, Nvidia CEO Jensen Huang said it began around late 2024 and ended in late 2025 or early 2026. Van Hollen asked if Huang would agree that a sexual relationship “with a big recipient of Nvidia chips is not normal.” Huang rep",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
     },
     {
-     "id": "7713365098818981134",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 4600000,
-     "jaime": 222500,
-     "commentaires": 2055,
-     "partages": 8753,
-     "date": 1795907777,
-     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 2000000,
+     "jaime": 269200,
+     "commentaires": 2333,
+     "partages": 11600,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
     },
     {
-     "id": "7713317854027746593",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
      "vues": 1700000,
-     "jaime": 158100,
-     "commentaires": 1528,
-     "partages": 6396,
-     "date": 1795896763,
-     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
+     "jaime": 243100,
+     "commentaires": 1233,
+     "partages": 3095,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
-    },
-    {
-     "id": "7713651878193614094",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713651878193614094",
-     "vues": 1700000,
-     "jaime": 197700,
-     "commentaires": 624,
-     "partages": 1126,
-     "date": 1795974566,
-     "texte": "A mother was playing with her baby when a magnitude 5.0 earthquake struck Manhattan Beach, California, suddenly shaking the home and interrupting the sweet moment. The earthquake rattled communities throughout Southern California, prompting residents to react as buildings and homes shook. The tremor was followed by aftershocks, according to reports.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713651878193614094?description=1&music_info=1"
-    },
-    {
-     "id": "7713381885413494030",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713381885413494030",
-     "vues": 1500000,
-     "jaime": 66500,
-     "commentaires": 548,
-     "partages": 6015,
-     "date": 1795911694,
-     "texte": "A preliminary 5.0-magnitude earthquake and multiple aftershocks rocked Southern California on Saturday morning, according to the U.S. Geological Survey. Security camera footage shows the impact of the earthquake at a grocery store near Los Angeles. #earthquake #losangeles #la #california #socal ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713381885413494030?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
-   "id": "57f8d433f5",
-   "score": 2598,
-   "derniere_vue": 1796010239.3132837,
-   "vues": 40300000,
-   "jaime": 3720800,
-   "commentaires": 41206,
+   "id": "d70dcd3748",
+   "score": 4525,
+   "derniere_vue": 1796358182.664771,
+   "vues": 10100000,
+   "jaime": 912500,
+   "commentaires": 13667,
    "hashtags_viraux": [],
-   "medias": 0,
+   "medias": 9,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-11-29T06:16:15+01:00"
+   "vu_le": "2026-12-04T05:23:15+01:00"
   },
   {
    "titre": "Enfant retrouve ses cheveux après traitement cancer",
@@ -1285,6 +1254,62 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-02T09:09:50+01:00"
+  },
+  {
+   "titre": "Sauvetage in extremis d'un motard par un inconnu au Vietnam",
+   "resume": "Un homme sauve un motard inconscient des rails de chemin de fer au Vietnam, juste avant le passage d'un train. Ce geste héroïque a été filmé et partagé sur les réseaux sociaux, suscitant une vague d'émotion.",
+   "mots_cles": [
+    "sauvetage",
+    "Vietnam",
+    "motard",
+    "train",
+    "héroïsme"
+   ],
+   "mots_cles_en": [
+    "rescue",
+    "Vietnam",
+    "motorcyclist",
+    "train",
+    "heroism"
+   ],
+   "hashtags": [
+    "sauvetagevietnamhéroïsmetrainmotard",
+    "urgence"
+   ],
+   "insolite": 7,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715245507714534670",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
+     "vues": 1600000,
+     "jaime": 110000,
+     "commentaires": 1109,
+     "partages": 3581,
+     "date": 1796345589,
+     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "6960a32fed",
+   "score": 578,
+   "derniere_vue": 1796358182.664771,
+   "vues": 1600000,
+   "jaime": 110000,
+   "commentaires": 1109,
+   "hashtags_viraux": [
+    "train",
+    "vietnam"
+   ],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T05:23:15+01:00"
   },
   {
    "titre": "Mort de Michael Caine, légende du cinéma",
@@ -2299,6 +2324,63 @@
    "vu_le": "2026-12-03T15:15:41+01:00"
   },
   {
+   "titre": "Site Audio Twin : trouver ses jumeaux musicaux sur Spotify",
+   "resume": "Un développeur lance Audio Twin, un site permettant de trouver des inconnus partageant les mêmes goûts musicaux via Spotify Wrapped. Cette initiative suscite un engouement mondial pour les connexions basées sur la musique.",
+   "mots_cles": [
+    "Spotify",
+    "Audio Twin",
+    "musique",
+    "jumeaux musicaux",
+    "réseaux"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Audio Twin",
+    "music",
+    "music twins",
+    "network"
+   ],
+   "hashtags": [
+    "spotifyaudiotwinmusiquejumeauxréseaux",
+    "connexion"
+   ],
+   "insolite": 6,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 1600000,
+     "jaime": 151900,
+     "commentaires": 2550,
+     "partages": 11600,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "be81a5092e",
+   "score": 315,
+   "derniere_vue": 1796358182.664771,
+   "vues": 1600000,
+   "jaime": 151900,
+   "commentaires": 2550,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": {
+    "recherche": "spotify",
+    "pays": "FR",
+    "trafic": "1000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T05:23:15+01:00"
+  },
+  {
    "titre": "Robot chien déployé par le Salvador à Haïti",
    "resume": "Le président Nayib Bukele a publié une vidéo montrant un robot chien utilisé lors d'un raid au Haïti, après l'enlèvement présumé de techniciens salvadoriens. Le dispositif suscite des débats sur l'usage militaire de la robotique.",
    "mots_cles": [
@@ -2766,6 +2848,59 @@
    "vu_le": "2026-12-03T11:13:37+01:00"
   },
   {
+   "titre": "Divorce Carey et Pink après 20 ans de mariage",
+   "resume": "Pink et Carey Hart seraient en passe de divorcer après deux décennies de mariage. Les sources évoquent un accord sur la garde des enfants, bien qu'aucun dépôt officiel n'ait encore été confirmé.",
+   "mots_cles": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "people",
+    "custodie"
+   ],
+   "mots_cles_en": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "celebrity",
+    "custody"
+   ],
+   "hashtags": [
+    "divorcepeoplepinkcareyhartcustodie",
+    "usa"
+   ],
+   "insolite": 4,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 2000000,
+     "jaime": 269200,
+     "commentaires": 2333,
+     "partages": 11600,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "7a595fd0ca",
+   "score": 253,
+   "derniere_vue": 1796358182.664771,
+   "vues": 2000000,
+   "jaime": 269200,
+   "commentaires": 2333,
+   "hashtags_viraux": [],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T05:23:15+01:00"
+  },
+  {
    "titre": "Retour des loups directs : deux nouveau-nés génétiquement créés",
    "resume": "Des scientifiques ont annoncé la naissance de deux louvrayes, Baer et Ghost, grâce à la génétique. Ces animaux, issus d’un projet de réintroduction, pourraient aider à restaurer l’espèce disparue.",
    "mots_cles": [
@@ -2824,58 +2959,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-03T13:15:04+01:00"
-  },
-  {
-   "titre": "Divorce Carey Hart et Pink après 20 ans",
-   "resume": "Pink et Carey Hart, mariés depuis près de deux décennies, seraient en passe de divorcer. Les termes, incluant la garde des deux enfants, seraient déjà négociés, bien qu'aucun dépôt officiel n'ait encore été fait.",
-   "mots_cles": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "people",
-    "célébrités"
-   ],
-   "mots_cles_en": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "celebrities",
-    "marriage"
-   ],
-   "hashtags": [
-    "divorcepeoplepinkcareyhartcélébrités"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 1800000,
-     "jaime": 243700,
-     "commentaires": 2115,
-     "partages": 10700,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "1ba217dde7",
-   "score": 247,
-   "derniere_vue": 1796350937.5918765,
-   "vues": 1800000,
-   "jaime": 243700,
-   "commentaires": 2115,
-   "hashtags_viraux": [],
-   "medias": 12,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T03:22:26+01:00"
   },
   {
    "titre": "Espagne : victoire relative du Parti populaire",
