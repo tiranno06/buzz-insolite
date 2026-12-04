@@ -386,6 +386,10 @@ de la tâche (« 🧠 »). Et si une machine est quand même coupée : la garde 
 (`reprendre_coupees` → garde.json « en_attente », partie ensuite une à la fois par `relancer_attente`) ; 2 reprises au plus
 par sujet (`REPRISES_MAX`, « reprises » dans garde.json), jamais un sujet déjà mis en vidéo. Sujet écrit à la main : texte
 inconnu, pas de reprise. Sujet fusionné par une nouvelle recherche (nouveau titre = nouvel identifiant : la reprise de Nvidia du 04/12 a fini en « Aucun sujet à traiter ») : `buzz.sans_doublons` garde l'ancien identifiant dans « alias », lu par `principal.choisir_sujets` ; sujet disparu sans trace = pas de reprise, un mot dans le journal. Tests : `TestReprisesDesCreationsCoupees`, `TestVoixSelonLaMemoire`.
+**File qui s'enchaîne tout de suite** (04/12, l'auteur : « la vidéo en attente ne démarre pas ») : avant, la file n'avançait qu'au
+passage de la garde (toutes les 15 min) et d'UNE vidéo par passage. Maintenant `relancer_attente` lance autant de vidéos que
+de places libres (`a_lancer`, `credits.places()`, 2 en même temps au plus) et chaque machine de creer.yml relance la garde en
+finissant (étape `if: always()`) : la suivante part dès qu'une place se libère. Test : `TestFileDAttente`.
 
 ## Nouveau site (04/12, l'auteur : « plus épuré, plus facile, plus moderne », PC et téléphone)
 `docs/index.html` : fond bleu nuit, rouge et jaune ; téléphone = 4 onglets en bas (Sujets, Vidéos, Créer, Plus), ordinateur =

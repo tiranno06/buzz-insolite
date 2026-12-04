@@ -805,6 +805,14 @@ class TestReprisesDesCreationsCoupees(unittest.TestCase):
         self.assertEqual(lire("garde.json")["en_attente"], [])
 
 
+class TestFileDAttente(unittest.TestCase):
+    def test_une_creation_par_place_libre(self):
+        A = [{"inputs": {"sujet": "a"}}, {"inputs": {"refaire": "v1"}}, {"inputs": {"refaire": "v1"}}, {"inputs": {"sujet": "b"}}]
+        self.assertEqual(publication_auto.a_lancer(A, 2), A[:2])
+        self.assertEqual(publication_auto.a_lancer(A, 3), [A[0], A[1], A[3]])          # jamais deux fois la même vidéo
+        self.assertEqual(publication_auto.a_lancer(A, 0), A[:1])
+
+
 class TestVoixSelonLaMemoire(unittest.TestCase):
     def test_moins_de_calculs_si_peu_de_memoire(self):
         ancien = voix._memoire_dispo_go

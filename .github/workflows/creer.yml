@@ -205,3 +205,8 @@ jobs:
       - name: "Fabrication annulée, barre d'avancement retirée du site"
         if: cancelled()
         run: python -m robot.avancement --annuler
+      # (04/12) une vidéo finie (ou ratée) libère une place : la garde est relancée tout de suite pour faire partir la
+      # suivante de la file d'attente (avant : jusqu'à 15 min d'attente)
+      - name: "Place libérée : la vidéo suivante de la file part"
+        if: always()
+        run: gh workflow run garde.yml || true

@@ -254,22 +254,40 @@ def relancer_attente(E):
     if not ok:
         print(f"{len(attente)} création(s) en attente : {resume}")
         return
-    demande = attente[0]
-    ref = (demande.get("inputs") or {}).get("refaire")
-    meme = lambda x: x == demande or (ref and (x.get("inputs") or {}).get("refaire") == ref)   # doublons partis aussi
+    # (04/12, l'auteur : « la vidéo en attente ne démarre pas ») : autant de créations que de PLACES libres (2 vidéos en
+    # fabrication au plus), plus une seule par passage ; et creer.yml relance la garde dès qu'une vidéo finit
+    demandes = a_lancer(attente, credits.places())
+    meme = lambda x: any(x == d or ((d.get("inputs") or {}).get("refaire")
+                                    and (x.get("inputs") or {}).get("refaire") == d["inputs"]["refaire"]) for d in demandes)
 
     def appliquer():
         G = lire("garde.json") or {}
         G["en_attente"] = [x for x in G.get("en_attente") or [] if not meme(x)]
         G["credits"] = {"le": iso(), "resume": resume}
         ecrire("garde.json", G)
-        noter(f"▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles ({resume.lstrip('✅ ')}).")
+        noter(f"▶️ {len(demandes)} création(s) en attente lancée(s) ({resume.lstrip('✅ ')}).")
     depot.enregistrer(appliquer, "Création en attente lancée")
     E["en_attente"] = [x for x in attente if not meme(x)]
-    args = ["gh", "workflow", "run", "creer.yml"]
-    for k, v in (demande.get("inputs") or {}).items():
-        args += ["-f", f"{k}={v}"]
-    subprocess.run(args, check=False, env=dict(os.environ))
+    for demande in demandes:
+        args = ["gh", "workflow", "run", "creer.yml"]
+        for k, v in (demande.get("inputs") or {}).items():
+            args += ["-f", f"{k}={v}"]
+        subprocess.run(args, check=False, env=dict(os.environ))
+
+
+def a_lancer(attente, places):
+    """Les créations de la file à lancer maintenant : les plus anciennes, une par place libre (1 au moins : la vérification
+    des IA vient de dire qu'il y a de la place), jamais deux fois la même vidéo à refaire."""
+    out, refs = [], set()
+    for x in attente:
+        ref = (x.get("inputs") or {}).get("refaire")
+        if ref and ref in refs:
+            continue
+        refs.add(ref)
+        out.append(x)
+        if len(out) >= max(1, places):
+            break
+    return out
 
 
 SERIES = {0: ("chiffre", "LE CHIFFRE DU LUNDI", "lechiffredulundi"),
