@@ -350,10 +350,11 @@
     "rangement": 6
    },
    "refaite": null,
-   "statut": "a_publier",
+   "statut": "a_verifier",
    "apercu": "donnees/storyboards/20261204-213505-1.json",
    "force": true,
-   "coche_le": "2026-12-04T22:29:40+01:00"
+   "coche_le": "2026-12-04T22:29:40+01:00",
+   "echec_publication": "2026-12-04T22:29:53+01:00 : contrôle avant publication : règle(s) non respectée(s) : vidéo de 60 s : il faut PLUS d'1 minute ; écran 11 : « vous » au lieu de « tu » ; carte sans épingle sur le lieu"
   },
   {
    "id": "20261204-160140-1",

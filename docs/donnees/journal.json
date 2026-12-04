@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T22:29:53+01:00",
+   "niveau": "attention",
+   "texte": "🛡️ « Nvidia : Jensen Huang sous feu » non publiée : contrôle avant publication : règle(s) non respectée(s) : vidéo de 60 s : il faut PLUS d'1 minute ; écran 11 : « vous » au lieu de « tu » ; carte sans épingle sur le lieu"
+  },
+  {
    "date": "2026-12-04T22:29:40+01:00",
    "niveau": "info",
    "texte": "✅ « Nvidia : Jensen Huang sous feu » ajoutée à la file de publication."
