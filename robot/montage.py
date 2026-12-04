@@ -378,8 +378,20 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
     try:
         from . import avancement
         avancement.publier_storyboard(sb)
-    except Exception:
-        pass
+        # (04/12) PAUSE facultative : l'auteur regarde l'aperçu et valide (réglage video.valider_scenario, en minutes)
+        if script.get("valider_scenario") and not script.get("_scenario_valide"):
+            r = avancement.attendre_validation(int(script["valider_scenario"]), print)
+            script["_scenario_valide"] = True
+            if r and r.get("remarque"):
+                from . import coherence, equipe
+                if coherence.garde(script, "remarque de l'auteur",
+                                   lambda: equipe.critique_storyboard(script, script["animation"], print, remarque=r["remarque"]), print):
+                    sb = realisateur.pour_rendu(script["animation"], script, debuts, mots, total, script.get("source_courte", ""))
+                    sb["moteur"] = os.environ.get("GITHUB_SHA", "main")
+                    script["_storyboard"] = sb
+                    avancement.publier_storyboard(sb)
+    except Exception as e:
+        print(f"  (aperçu / validation : {str(e)[:80]})")
     images = os.path.join(dossier, "anime.mp4")
     def _cles_texte(x):                               # clés mêlées (3 et "3") : json ne sait pas les trier
         if isinstance(x, dict):

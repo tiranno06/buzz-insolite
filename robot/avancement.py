@@ -176,6 +176,40 @@ def _lire_branche():
     return out
 
 
+def attendre_validation(minutes, journal=print):
+    """(04/12, proposition E de l'auteur) PAUSE AVANT LE DESSIN 3D : l'aperçu du scénario est déjà sur le site ; la barre
+    d'avancement montre « ✅ C'est bon » et « ✏️ Corriger » (ordre `valider_scenario` → fichier « ok-<machine> » sur la branche
+    avancement). Renvoie {"ok": True} ou {"remarque": "…"} ; personne n'a répondu au bout de `minutes` = None (on dessine)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or not _etat or not minutes:
+        return None
+    moi, debut = "ok-" + _nom(), time.time()
+    etape_avant = (_etat.get("etape"), _etat.get("detail"))
+    _etat.update(validation="attente", etape="🎬 À toi : regarde l'aperçu 3D et valide le scénario",
+                 detail=f"sans réponse dans {minutes} min, le dessin commence quand même")
+    _envoyer(force=True)
+    journal(f"  🎬 en attente de ta validation du scénario 3D ({minutes} min au plus)")
+    try:
+        while time.time() - debut < minutes * 60:
+            d = _lire_branche().get(moi)
+            if d:
+                r = d[1]
+                journal("  🎬 scénario validé par l'auteur" if r.get("ok") else f"  🎬 remarque de l'auteur : {str(r.get('remarque'))[:120]}")
+                return {"ok": True} if r.get("ok") else {"remarque": str(r.get("remarque") or "")[:600]}
+            time.sleep(20)
+        journal("  🎬 pas de réponse : le dessin commence")
+        return None
+    finally:
+        _etat.pop("validation", None)
+        _etat.update(etape=etape_avant[0], detail=etape_avant[1] or "")
+        _envoyer(force=True)
+
+
+def repondre_validation(fichier, ok, remarque=""):
+    """Réponse de l'auteur (ordre du site) posée sur la branche avancement, à côté de la barre de la machine."""
+    _pousser(json.dumps({"ok": bool(ok), "remarque": remarque, "maj": iso(), "etat": "reponse"}, ensure_ascii=False),
+             nom="ok-" + fichier)
+
+
 def _age_min(d):
     import datetime
     try:

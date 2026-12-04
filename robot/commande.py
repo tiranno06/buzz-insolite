@@ -7,6 +7,7 @@ signalé par le contrôle qualité : décision de l'auteur), publiee (TEXTE = li
 buffer_test.
 """
 import json
+import re
 import os
 
 from . import depot, publier
@@ -40,6 +41,8 @@ def appliquer_reglages(d):
         R["video"]["style"] = Vd["style"]
     if Vd.get("voix") in VOIX or Vd.get("voix") in KOKORO or Vd.get("voix") in CHATTERBOX or Vd.get("voix") in QWEN:
         R["video"]["voix"] = Vd["voix"]
+    if "valider_scenario" in Vd:                       # (04/12) pause avant le dessin 3D : 0 = jamais, sinon minutes
+        R["video"]["valider_scenario"] = max(0, min(60, int(Vd["valider_scenario"] or 0)))
     if Vd.get("qwen_modele") in ("0.6B", "1.7B"):           # (04/12) finesse de la voix Qwen3 : rapide ou grand modèle
         R["video"]["qwen_modele"] = Vd["qwen_modele"]
     if "vitesse" in Vd:
@@ -178,6 +181,12 @@ ENVOI = {}                                   # réponse de Buffer, obtenue UNE f
 
 def main():
     action, vid, texte = os.environ.get("ACTION", ""), os.environ.get("ID", ""), os.environ.get("TEXTE", "")
+    if action == "valider_scenario":                    # (04/12) réponse à la pause avant le dessin 3D : branche avancement
+        from . import avancement
+        d = json.loads(texte or "{}")
+        if re.fullmatch(r"av-[\w-]+\.json", vid or ""):
+            avancement.repondre_validation(vid, bool(d.get("ok")), str(d.get("remarque") or "")[:600])
+        return
     if action in ("publier_maintenant", "publier_force"):
         from . import controle
         v = _video(lire("file.json") or {"videos": []}, vid)

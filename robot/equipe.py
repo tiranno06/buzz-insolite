@@ -54,14 +54,15 @@ def _resume_storyboard(anim):
     return "\n".join(lignes)
 
 
-def critique_storyboard(script, anim, journal=print, exclure=()):
+def critique_storyboard(script, anim, journal=print, exclure=(), remarque=""):
     """Agent 3 : relit la reconstitution AVANT le rendu et applique les corrections sûres. Renvoie le nombre de corrections."""
     plan = _resume_storyboard(anim)
     if not plan:
         return 0
     phrases = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))
     try:
-        d, qui = ia.demander_json(CONSIGNE_REALISATEUR, f"TEXTE :\n{phrases}\n\nPLAN :\n{plan}", temperature=0.1, max_tokens=1500,
+        auteur = (f"\n\nREMARQUE DE L'AUTEUR (prioritaire, à appliquer si elle reste fidèle au texte) :\n{remarque}" if remarque else "")
+        d, qui = ia.demander_json(CONSIGNE_REALISATEUR, f"TEXTE :\n{phrases}\n\nPLAN :\n{plan}{auteur}", temperature=0.1, max_tokens=1500,
                                   exclure=exclure, journal=lambda *a: None)
     except Exception as e:
         journal(f"  🎬 réalisateur critique indisponible ({str(e)[:60]}) : reconstitution non relue")

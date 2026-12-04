@@ -64,5 +64,32 @@ class TestVoixVoicebox(unittest.TestCase):
         self.assertEqual(voix.QWEN_MODELES["1.7B"], "Qwen/Qwen3-TTS-12Hz-1.7B-Base")
 
 
+class TestValidationScenario(unittest.TestCase):
+    """(04/12, proposition E) pause facultative avant le dessin 3D : jamais bloquante hors des machines GitHub."""
+
+    def test_sans_github_pas_de_pause(self):
+        from robot import avancement
+        self.assertIsNone(avancement.attendre_validation(15, lambda *a: None))
+
+    def test_reglage_borne(self):
+        from unittest import mock
+        from robot import commande
+        with mock.patch.object(commande, "ecrire") as e, mock.patch.object(commande, "noter"):
+            commande.appliquer_reglages({"video": {"valider_scenario": 999}})
+            self.assertEqual(e.call_args[0][1]["video"]["valider_scenario"], 60)
+
+    def test_ordre_refuse_un_nom_bizarre(self):
+        from unittest import mock
+        from robot import avancement, commande
+        with mock.patch.object(avancement, "repondre_validation") as r, \
+                mock.patch.dict(os.environ, {"ACTION": "valider_scenario", "ID": "../main", "TEXTE": '{"ok": true}'}):
+            commande.main()
+            r.assert_not_called()
+        with mock.patch.object(avancement, "repondre_validation") as r, \
+                mock.patch.dict(os.environ, {"ACTION": "valider_scenario", "ID": "av-123-1.json", "TEXTE": '{"ok": false, "remarque": "plus large"}'}):
+            commande.main()
+            r.assert_called_once_with("av-123-1.json", False, "plus large")
+
+
 if __name__ == "__main__":
     unittest.main()

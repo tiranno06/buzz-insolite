@@ -339,6 +339,8 @@ dialog form { position: absolute; top: 6px; right: 6px; }
         <label class="case"><input type="checkbox" id="r-bruitages"> Bruitages (ding sur les chiffres, « dun dun » du vrai / faux)</label>
         <label class="case"><input type="checkbox" id="r-transitions"> « Woosh » entre les écrans</label>
         <label class="case"><input type="checkbox" id="r-carte"> Carte animée du lieu</label>
+        <label class="champ">Valider le scénario 3D avant le dessin <span>le robot attend ton « ✅ » sur la barre d'avancement (sinon il dessine quand même)</span><select id="r-valider">
+          <option value="0">Non, jamais attendre</option><option value="15">Oui, attendre 15 min au plus</option><option value="30">Oui, attendre 30 min au plus</option></select></label>
         <label class="case"><input type="checkbox" id="r-generiques"> Images de banques (Pixabay…) quand il n'y a pas de vraie photo du sujet</label>
         <label class="case"><input type="checkbox" id="r-citations"> Extraits et photos de l'événement (vidéos d'origine de tous les comptes suivis, photos des articles ; source affichée)</label>
         <label>Nombre d'extraits par vidéo (au plus) <select id="r-citations-nb"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label>
@@ -686,7 +688,7 @@ function remplirReglages() {
   $("#r-style").value = V.style === "classique" ? "classique" : "anime";
   $("#r-voix").value = ["qwen-bernard", "qwen-narrateur", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-narrateur";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.8;
-  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
+  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;
   const MH = (D["stats.json"] || {}).meilleures_heures || [];
   $("#r-heures-stats").textContent = MH.length ? `Meilleures heures d'après tes vidéos : ${MH.join(" et ")}.` : "Les statistiques n'ont pas encore assez de vidéos (2 par heure au moins).";
@@ -704,7 +706,7 @@ $("#form-reglages").onsubmit = e => {
     creation: { paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, series: $("#r-series").checked, heures: heures("#r-cre-h1", "#r-cre-h2"), formats: { vrai_faux: +$("#r-vf").value, semaine: $("#r-semaine").checked, chiffre: +$("#r-chiffre").value, region: +$("#r-region").value, monde60: $("#r-monde60").checked } },
     buzz: { vues_min: +$("#r-vues").value, jaime_min: +$("#r-jaime").value, commentaires_min: +$("#r-com").value, heures: +$("#r-heures").value,
       comptes: $("#r-comptes").value.split(/\s+/).map(x => x.replace(/^@/, "")).filter(Boolean) },
-    video: { style: $("#r-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
+    video: { style: $("#r-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
     hashtags: { fixes: $("#r-tags").value.split(/\s+/).filter(Boolean), nombre: +$("#r-ntags").value }
   };
   commande("reglages", "", JSON.stringify(R), "Réglages envoyés au robot (1 à 2 min).");
@@ -730,7 +732,7 @@ async function lireAvancements() {
   const tous = (await r.json()).filter(f => f.name.endsWith(".json"));
   // storyboards des vidéos en construction (« sb-… », 28/11) : pas des barres ; ils donnent le bouton « 👁️ Aperçu 3D »
   avStoryboards = new Set(tous.filter(f => f.name.startsWith("sb-")).map(f => f.name.slice(3)));
-  const fichiers = tous.filter(f => !f.name.startsWith("sb-"));
+  const fichiers = tous.filter(f => !f.name.startsWith("sb-") && !f.name.startsWith("ok-"));   // « ok-… » = réponses de l'auteur
   // Relu toutes les 5 s (demande de l'auteur du 25/11) : seuls les fichiers qui ont CHANGÉ sont retéléchargés (mémoire par
   // empreinte « sha »), pour rester loin de la limite de GitHub (5 000 demandes par heure).
   const out = await Promise.all(fichiers.map(f => avCache[f.name]?.sha === f.sha ? avCache[f.name].d :
@@ -780,7 +782,15 @@ function barre(a) {
   return `<div style="margin-bottom:10px"><div class="rang"><b>${fini ? (a.etat === "fini" ? "✅ " : "⚠️ ") : "⏳ "}${esc(a.etape)}</b>
     <span class="muted petit">${fini ? "" : `${Math.round(a.pourcent)} % · encore ~${Math.max(1, Math.round(a.reste_s / 60))} min${finPrevue(a)}`}</span></div>
     <div class="barre"><div style="width:${a.pourcent || 0}%"></div></div><div class="muted petit">🤖 machine ${esc(a.machine || "1")} · ${esc(a.titre || "")}</div>
-    ${!fini && avStoryboards.has(a._fichier) ? `<a class="btn mini" style="margin-top:6px" href="${lienApercu(`https://raw.githubusercontent.com/${conn().repo}/avancement/sb-${a._fichier}`)}" target="_blank" rel="noopener">👁️ Aperçu 3D (pendant le rendu)</a>` : ""}</div>`;
+    ${!fini && avStoryboards.has(a._fichier) ? `<a class="btn mini" style="margin-top:6px" href="${lienApercu(`https://raw.githubusercontent.com/${conn().repo}/avancement/sb-${a._fichier}`)}" target="_blank" rel="noopener">👁️ Aperçu 3D (pendant le rendu)</a>` : ""}
+    ${!fini && a.validation === "attente" ? `<div style="margin-top:6px"><button class="btn mini" style="background:#1f9d55;color:#fff" onclick="validerScenario('${esc(a._fichier)}', true)">✅ C'est bon, dessine</button>
+      <button class="btn mini" onclick="validerScenario('${esc(a._fichier)}', false)">✏️ Corriger…</button></div>` : ""}</div>`;
+}
+// (04/12) réponse à la pause avant le dessin 3D (réglage « Valider le scénario 3D avant le dessin »)
+function validerScenario(fichier, ok) {
+  const remarque = ok ? "" : (prompt("Qu'est-ce qui ne va pas dans la reconstitution ? (ex. « le camion doit être à gauche »)") || "").trim();
+  if (!ok && !remarque) return;
+  commande("valider_scenario", fichier, JSON.stringify({ ok, remarque }), ok ? "Validé : le dessin commence (1 à 2 min)." : "Remarque envoyée : le robot corrige puis dessine.");
 }
 async function suivre(nouvelle) {
   if (nouvelle) demandeLe = Date.now();

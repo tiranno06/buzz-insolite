@@ -1335,5 +1335,12 @@ les nôtres s'arrêtaient sur une image NASA floue à l'échelle d'un pays (50 %
   par voie libre (`sc.densite`).
 - **Vraies matières** (04/12, B) : photos de surfaces Poly Haven CC0 (`robot/rendu/modeles/matieres/`, 512 px) : grain
   d'asphalte sous les marquages (`texRoute`), béton au sol des villes, herbe le long des routes (`texMatiere`, `chargerMatieres`).
-- Reste à faire : validation du scénario par l'auteur (E). Essai réel sur une vidéo complète.
+- **Validation du scénario par l'auteur** (04/12, E, facultative : Réglages → « Valider le scénario 3D avant le dessin »,
+  `video.valider_scenario` 0 / 15 / 30 min) : juste avant le dessin (`montage.monter_anime`), le robot publie l'aperçu et
+  attend (`avancement.attendre_validation`) ; la barre d'avancement du site montre « ✅ C'est bon, dessine » / « ✏️ Corriger… »
+  (ordre `valider_scenario` → fichier `ok-<machine>` sur la branche avancement, ignoré comme barre) ; une remarque passe au
+  réalisateur critique (`equipe.critique_storyboard(remarque=)`) SOUS GARDE ; sans réponse = dessin quand même.
+- Modèles 3D plus détaillés (D) : vérifié le 04/12 — Poly Pizza refuse le serveur (403), Sketchfab demande un compte ; les
+  chaînes modèles utilisent elles aussi des modèles simples : l'écart venait de la lumière, des matières, de la densité et du
+  vrai lieu (faits ci-dessus). Essai réel sur une vidéo complète à faire.
 
