@@ -3,16 +3,6 @@
   {
    "inputs": {
     "nombre": "1",
-    "sujet": "0740ddcc23",
-    "format": "buzz",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-04T21:22:19+01:00",
-   "raison": "reprise après une machine arrêtée"
-  },
-  {
-   "inputs": {
-    "nombre": "1",
     "sujet": "64e9033e52",
     "format": "buzz",
     "origine": "reprise"
@@ -22,7 +12,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-04T16:38:50+01:00",
+  "le": "2026-12-04T21:25:12+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
