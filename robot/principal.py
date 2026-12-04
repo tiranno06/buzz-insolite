@@ -123,7 +123,9 @@ def choisir_sujets(n, sujet_id="", libre="", journal=print, format_="buzz"):
     sujets = B.get("sujets") or []
     if sujet_id:                                          # un ou plusieurs sujets imposés (« id1,id2 » : réserves d'une machine)
         ids = [x for x in sujet_id.split(",") if x]
-        return [s for i in ids for s in sujets if s["id"] == i]
+        # (04/12) une nouvelle recherche de sujets peut fusionner le sujet demandé dans un autre (nouveau titre, nouvel
+        # identifiant) : l'ancien identifiant est gardé dans « alias »
+        return [s for i in ids for s in sujets if s["id"] == i or i in (s.get("alias") or [])]
     frais = [s for s in sujets if libre_pour_moi(s) and not deja_traite(s, journal)]
     if format_ == "region":                                   # une actu d'une ville de France d'abord
         frais.sort(key=lambda s: not s.get("ville_france"))

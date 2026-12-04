@@ -184,9 +184,11 @@ def reprendre_coupees(E):
     coupees = [c for c in creations_coupees(depuis) if f"{c[0]}/{c[1]}" not in deja]
     if not coupees:
         return
-    faits = {s["id"] for s in (lire("buzz.json") or {}).get("sujets") or [] if s.get("statut") == "utilise"}
+    sujets = (lire("buzz.json") or {}).get("sujets") or []
+    ids = lambda s: [s["id"], *(s.get("alias") or [])]                 # anciens identifiants d'un sujet fusionné compris
+    faits = {i for s in sujets if s.get("statut") == "utilise" for i in ids(s)}
     videos = {v["id"] for v in (lire("file.json") or {}).get("videos") or []}
-    titres = {s["id"]: s.get("titre", "") for s in (lire("buzz.json") or {}).get("sujets") or []}
+    titres = {i: s.get("titre", "") for s in sujets for i in ids(s)}
 
     def appliquer():
         G = lire("garde.json") or {}
@@ -207,6 +209,10 @@ def reprendre_coupees(E):
                 continue
             if premier in faits or (d.get("refaire") and d["refaire"] not in videos):
                 continue                                 # déjà fait entre-temps (ou vidéo à refaire disparue)
+            if premier and premier not in titres:
+                noter(f"⚠️ Une création coupée par GitHub n'a pas pu être relancée : son sujet n'est plus dans l'onglet "
+                      "Sujets (remplacé par une nouvelle recherche). Relance-la depuis l'onglet Sujets.", "attention")
+                continue
             if any((x.get("inputs") or {}) == d for x in attente):
                 continue                                 # déjà dans la file (même création coupée plusieurs fois)
             R[cle]["relance"] = True

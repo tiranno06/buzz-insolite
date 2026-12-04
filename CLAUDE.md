@@ -385,7 +385,7 @@ de la tâche (« 🧠 »). Et si une machine est quand même coupée : la garde 
 `demande_de` d'après le titre de la tâche et le nom de la machine « creer (1, id) ») et la REMET DANS LA FILE D'ATTENTE
 (`reprendre_coupees` → garde.json « en_attente », partie ensuite une à la fois par `relancer_attente`) ; 2 reprises au plus
 par sujet (`REPRISES_MAX`, « reprises » dans garde.json), jamais un sujet déjà mis en vidéo. Sujet écrit à la main : texte
-inconnu, pas de reprise. Tests : `TestReprisesDesCreationsCoupees`, `TestVoixSelonLaMemoire`.
+inconnu, pas de reprise. Sujet fusionné par une nouvelle recherche (nouveau titre = nouvel identifiant : la reprise de Nvidia du 04/12 a fini en « Aucun sujet à traiter ») : `buzz.sans_doublons` garde l'ancien identifiant dans « alias », lu par `principal.choisir_sujets` ; sujet disparu sans trace = pas de reprise, un mot dans le journal. Tests : `TestReprisesDesCreationsCoupees`, `TestVoixSelonLaMemoire`.
 
 ## Nouveau site (04/12, l'auteur : « plus épuré, plus facile, plus moderne », PC et téléphone)
 `docs/index.html` : fond bleu nuit, rouge et jaune ; téléphone = 4 onglets en bas (Sujets, Vidéos, Créer, Plus), ordinateur =

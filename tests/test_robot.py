@@ -784,6 +784,20 @@ class TestReprisesDesCreationsCoupees(unittest.TestCase):
             self.assertEqual(len(lire("garde.json")["en_attente"]), attendu)
         self.assertIn("Plus de reprise", self.notes[-1])
 
+    def test_sujet_fusionne_retrouve_par_son_ancien_identifiant(self):
+        from robot import principal
+        fusion = buzz.sans_doublons([{"id": "neuf", "titre": "Affaire Nvidia Jensen Huang Sénat Chine", "score": 9},
+                                     {"id": "nv", "titre": "Affaire Nvidia Jensen Huang interrogé Chine", "score": 3, "statut": "en_cours"}])
+        self.assertEqual(fusion[0]["alias"], ["nv"])
+        ecrire_donnees("buzz.json", {"sujets": fusion})
+        self.assertEqual([s["id"] for s in principal.choisir_sujets(1, "nv")], ["neuf"])
+        # sujet disparu sans trace : pas de reprise impossible, un mot dans le journal
+        ecrire_donnees("buzz.json", {"sujets": []})
+        publication_auto.creations_coupees = lambda depuis: [("8", "creer (1, nv)", {"nombre": "1", "sujet": "nv", "format": "buzz", "origine": "reprise"})]
+        publication_auto.reprendre_coupees(lire("garde.json"))
+        self.assertEqual(lire("garde.json")["en_attente"], [])
+        self.assertIn("plus dans l'onglet", self.notes[-1])
+
     def test_sujet_deja_fait_pas_repris(self):
         ecrire_donnees("buzz.json", {"sujets": [{"id": "nv", "titre": "Affaire Nvidia", "statut": "utilise"}]})
         publication_auto.creations_coupees = lambda depuis: [("9", "creer (1, nv)", {"nombre": "1", "sujet": "nv", "format": "buzz", "origine": "reprise"})]

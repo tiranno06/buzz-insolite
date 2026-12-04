@@ -166,6 +166,9 @@ def sans_doublons(sujets):
         double = next((o for o in out if o["id"] == s["id"] or meme_sujet(o["titre"], s["titre"])), None)
         if not double:
             out.append(s); continue
+        if s["id"] != double["id"]:                            # (04/12) l'ancien identifiant reste reconnu : une création
+            alias = double.setdefault("alias", [])            # demandée (ou reprise) avec lui retrouve le sujet
+            alias.extend(x for x in [s["id"], *(s.get("alias") or [])] if x not in alias and x != double["id"])
         connues = {v.get("id") for v in double.get("videos") or []}
         double.setdefault("videos", []).extend(v for v in s.get("videos") or [] if v.get("id") not in connues)
         for k in ("vues", "jaime", "commentaires"):
