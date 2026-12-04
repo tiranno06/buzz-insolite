@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-03T23:20:25+01:00",
+ "maj": "2026-12-04T01:21:29+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:08+01:00"
+   "le": "2026-12-04T01:18:02+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:11+01:00"
+   "le": "2026-12-04T01:18:06+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:15+01:00"
+   "le": "2026-12-04T01:18:10+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:18+01:00"
+   "le": "2026-12-04T01:18:14+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:22+01:00"
+   "le": "2026-12-04T01:18:18+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-03T23:17:24+01:00"
+   "le": "2026-12-04T01:18:22+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:28+01:00"
+   "le": "2026-12-04T01:18:26+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:32+01:00"
+   "le": "2026-12-04T01:18:30+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:35+01:00"
+   "le": "2026-12-04T01:18:34+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:39+01:00"
+   "le": "2026-12-04T01:18:38+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:43+01:00"
+   "le": "2026-12-04T01:18:42+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:46+01:00"
+   "le": "2026-12-04T01:18:46+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:50+01:00"
+   "le": "2026-12-04T01:18:49+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-03T23:17:54+01:00"
+   "le": "2026-12-04T01:18:53+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:17:57+01:00"
+   "le": "2026-12-04T01:18:57+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:00+01:00"
+   "le": "2026-12-04T01:19:00+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:04+01:00"
+   "le": "2026-12-04T01:19:05+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:08+01:00"
+   "le": "2026-12-04T01:19:09+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:12+01:00"
+   "le": "2026-12-04T01:19:13+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:15+01:00"
+   "le": "2026-12-04T01:19:17+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:19+01:00"
+   "le": "2026-12-04T01:19:20+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:22+01:00"
+   "le": "2026-12-04T01:19:24+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:26+01:00"
+   "le": "2026-12-04T01:19:28+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:29+01:00"
+   "le": "2026-12-04T01:19:33+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:32+01:00"
+   "le": "2026-12-04T01:19:37+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:36+01:00"
+   "le": "2026-12-04T01:19:41+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:40+01:00"
+   "le": "2026-12-04T01:19:45+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-03T23:18:43+01:00"
+   "le": "2026-12-04T01:19:48+01:00"
   }
  },
  "lues": 809,
@@ -238,15 +238,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
+    },
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 1400000,
+     "jaime": 136000,
+     "commentaires": 2405,
+     "partages": 10500,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "3bc3b3c3a9",
    "score": 7839,
    "derniere_vue": 1796336416.2867448,
-   "vues": 9022300,
-   "jaime": 799800,
-   "commentaires": 13656,
+   "vues": 10422300,
+   "jaime": 935800,
+   "commentaires": 16061,
    "hashtags_viraux": [
     "jensenhuang"
    ],
@@ -877,6 +891,121 @@
    "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
+   "titre": "Spotify Wrapped 2026 : Bad Bunny en tête",
+   "resume": "Spotify Wrapped 2026 révèle que Bad Bunny est l'artiste le plus écouté de l'année. La fonctionnalité *Audio Twins* permet aussi aux utilisateurs de découvrir des inconnus partageant leurs goûts musicaux.",
+   "mots_cles": [
+    "Spotify",
+    "Wrapped",
+    "Bad Bunny",
+    "musique",
+    "Audio Twins"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Wrapped",
+    "Bad Bunny",
+    "music",
+    "Audio Twins"
+   ],
+   "hashtags": [
+    "spotifywrappedbadbunnymusique2026streaming",
+    "audiotwins"
+   ],
+   "insolite": 4,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1800000,
+     "jaime": 239200,
+     "commentaires": 3033,
+     "partages": 12300,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 143100,
+     "commentaires": 3681,
+     "partages": 6545,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    },
+    {
+     "id": "7715133864045317389",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715133864045317389",
+     "vues": 1100000,
+     "jaime": 51400,
+     "commentaires": 1659,
+     "partages": 10500,
+     "date": 1796319599,
+     "texte": "“You want us to believe you’re this naive? I don’t mean any disrespect, but do you think Elvis is still alive?” Sen. Kennedy (R-LA) said to Nvidia CEO Jensen Huang after he testified that he had no suspicions about Alice Huang, the suspected Chinese spy he had an affair with. #jensenhuang ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715133864045317389?description=1&music_info=1"
+    },
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 1300000,
+     "jaime": 123900,
+     "commentaires": 2258,
+     "partages": 9515,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    },
+    {
+     "id": "7714654975632346381",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
+     "vues": 1300000,
+     "jaime": 156700,
+     "commentaires": 1683,
+     "partages": 4942,
+     "date": 1796208180,
+     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "da30976ce9",
+   "score": 1107,
+   "derniere_vue": 1796343680.8430946,
+   "vues": 6600000,
+   "jaime": 714300,
+   "commentaires": 12314,
+   "hashtags_viraux": [
+    "jensenhuang"
+   ],
+   "medias": 17,
+   "tendance": {
+    "recherche": "spotify",
+    "pays": "FR",
+    "trafic": "1000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T01:21:29+01:00"
+  },
+  {
    "titre": "Élections législatives anticipées en Espagne : victoire du PP",
    "resume": "Le Parti populaire d'Alberto Núñez Feijóo a remporté les législatives anticipées, devançant les socialistes de Pedro Sánchez. Le parti obtient 132 sièges, soit cinq de moins qu'en 2023.",
    "mots_cles": [
@@ -1066,101 +1195,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-02T17:14:47+01:00"
-  },
-  {
-   "titre": "Spotify Wrapped 2026 : Bad Bunny domine les streams",
-   "resume": "Bad Bunny est l’artiste le plus streamé de l’année 2026 selon Spotify Wrapped, révélant les tendances musicales mondiales. Une vague de curiosité autour des « Audio Twins » (utilisateurs aux goûts musicaux similaires) a aussi émergé sur les réseaux.",
-   "mots_cles": [
-    "Spotify",
-    "Wrapped",
-    "Bad Bunny",
-    "musique",
-    "streams"
-   ],
-   "mots_cles_en": [
-    "Spotify",
-    "Wrapped",
-    "Bad Bunny",
-    "music",
-    "streams"
-   ],
-   "hashtags": [
-    "spotifywrappedbadbunnymusiquestreams2026",
-    "audiotwins"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1700000,
-     "jaime": 235700,
-     "commentaires": 2975,
-     "partages": 12100,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 1300000,
-     "jaime": 123900,
-     "commentaires": 2258,
-     "partages": 9515,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
-    },
-    {
-     "id": "7714691472519384333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
-     "vues": 1100000,
-     "jaime": 143000,
-     "commentaires": 3664,
-     "partages": 6539,
-     "date": 1796216620,
-     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
-    },
-    {
-     "id": "7714654975632346381",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
-     "vues": 1300000,
-     "jaime": 156700,
-     "commentaires": 1683,
-     "partages": 4942,
-     "date": 1796208180,
-     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "47497c64b1",
-   "score": 773,
-   "derniere_vue": 1796336416.2867448,
-   "vues": 5400000,
-   "jaime": 659300,
-   "commentaires": 10580,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T19:18:07+01:00"
   },
   {
    "titre": "Chef de police démissionne après réduction brutale",
@@ -3039,13 +3073,13 @@
    "vu_le": "2026-11-30T10:44:34+01:00"
   },
   {
-   "titre": "Divorce Carey Hart et Pink après 20 ans de mariage",
-   "resume": "Pink et Carey Hart seraient en passe de divorcer après deux décennies de mariage, selon des sources proches du couple. Les détails des accords, notamment sur la garde des enfants, restent confidentiels en attendant un éventuel dépôt officiel.",
+   "titre": "Divorce Carey et Pink après 20 ans de mariage",
+   "resume": "Pink et Carey Hart seraient en passe de divorcer après près de deux décennies de mariage. Les détails des accords, notamment la garde des enfants, seraient déjà négociés, bien qu'aucun dépôt officiel n'ait été confirmé.",
    "mots_cles": [
     "Pink",
     "Carey Hart",
     "divorce",
-    "célébrités",
+    "people",
     "mariage"
    ],
    "mots_cles_en": [
@@ -3056,10 +3090,10 @@
     "marriage"
    ],
    "hashtags": [
-    "pinkcareyhartdivorcepeoplecélébrités",
-    "usa"
+    "pinkcareyhartdivorcepeoplemariage",
+    "célébrités"
    ],
-   "insolite": 4,
+   "insolite": 2,
    "categorie": "people",
    "ville_france": "",
    "videos": [
@@ -3067,10 +3101,10 @@
      "id": "7715010654716873997",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 1400000,
-     "jaime": 189100,
-     "commentaires": 1666,
-     "partages": 8534,
+     "vues": 1700000,
+     "jaime": 218800,
+     "commentaires": 1873,
+     "partages": 9714,
      "date": 1796290912,
      "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
      "sous_seuils": true,
@@ -3079,17 +3113,17 @@
     }
    ],
    "sous_seuils": true,
-   "id": "38afd59062",
+   "id": "7a595fd0ca",
    "score": 233,
-   "derniere_vue": 1796336416.2867448,
-   "vues": 1400000,
-   "jaime": 189100,
-   "commentaires": 1666,
+   "derniere_vue": 1796343680.8430946,
+   "vues": 1700000,
+   "jaime": 218800,
+   "commentaires": 1873,
    "hashtags_viraux": [],
-   "medias": 13,
+   "medias": 14,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-03T23:20:25+01:00"
+   "vu_le": "2026-12-04T01:21:29+01:00"
   },
   {
    "titre": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight",
