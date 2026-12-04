@@ -8,10 +8,11 @@ buffer_test.
 """
 import json
 import re
+import subprocess
 import os
 
 from . import depot, publier
-from .commun import MINIATURES, REGLAGES_DEFAUT, ecrire, iso, lire, noter, reglages
+from .commun import MINIATURES, RACINE, REGLAGES_DEFAUT, ecrire, iso, lire, noter, reglages
 
 
 def _video(file, vid):
@@ -117,6 +118,16 @@ def appliquer(action, vid, texte):
         return ecrire("buzz.json", B)
 
     file = publier.mettre_a_jour(lire("file.json") or {"videos": []})
+    if action == "menage_releases":                     # (04/12) site remis à zéro : fichiers vidéo qui ne sont plus sur le site
+        gardes = {x.get("tag") for x in file["videos"]}
+        r = subprocess.run(["gh", "release", "list", "--limit", "200", "--json", "tagName"], cwd=RACINE,
+                           capture_output=True, text=True)
+        tags = [x["tagName"] for x in json.loads(r.stdout or "[]")
+                if re.match(r"^(v|rendu)-", x["tagName"]) and x["tagName"] not in gardes]
+        for tag in tags:
+            depot.supprimer_release(tag)
+        noter(f"🧹 Ménage : {len(tags)} fichier(s) vidéo qui n'étaient plus sur le site supprimé(s).")
+        return
     v = None if action == "menage_classique" else _video(file, vid)
     if action == "a_publier":
         if v.get("statut") == "a_verifier":
