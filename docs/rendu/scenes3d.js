@@ -186,8 +186,25 @@ function texture(THREE, w, h, dessin, repete = [1, 1]) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(...repete); t.anisotropy = 4; return t;
 }
+// (04/12) VRAIES MATIÈRES photographiées (Poly Haven, CC0 : modeles/matieres/) : grain de l'asphalte, béton, herbe, pavés
+const MATIERES = {};
+async function chargerMatieres() {
+  if (MATIERES._fait) return;
+  const base = globalThis.MODELES_URL || "./modeles/";
+  await Promise.all(Object.entries({ asphalte: "asphalt_02", beton: "concrete_floor_02", herbe: "aerial_grass_rock", paves: "brick_pavement" })
+    .map(([cle, f]) => new Promise(ok => { const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => { MATIERES[cle] = im; ok(); }; im.onerror = () => ok(); im.src = `${base}matieres/${f}.jpg`; })));
+  MATIERES._fait = true;
+}
+function texMatiere(THREE, cle, repete, teinte = null) {   // photo de surface répétée, assombrie / teintée au besoin
+  const im = MATIERES[cle]; if (!im) return null;
+  return texture(THREE, 512, 512, (c, w, h) => { c.drawImage(im, 0, 0, w, h);
+    if (teinte) { c.fillStyle = teinte; c.fillRect(0, 0, w, h); } }, repete);
+}
 const texRoute = (THREE, voies) => texture(THREE, 512, 256, (c, w, h) => {   // route dans le sens de la longueur (axe x)
   c.fillStyle = "#3a3f47"; c.fillRect(0, 0, w, h);
+  if (MATIERES.asphalte) { c.globalAlpha = 0.85; c.drawImage(MATIERES.asphalte, 0, 0, w / 2, h); c.drawImage(MATIERES.asphalte, w / 2, 0, w / 2, h);
+    c.globalAlpha = 1; c.fillStyle = "rgba(40,44,52,.35)"; c.fillRect(0, 0, w, h); }        // vrai grain d'asphalte
   const r = hasard(3); for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(255,255,255,${r() * 0.04})`; c.fillRect(r() * w, r() * h, 2, 2); }
   c.fillStyle = "#e9e9e9"; c.fillRect(0, 4, w, 5); c.fillRect(0, h - 9, w, 5);
   for (let v = 1; v < voies; v++) for (let x = 0; x < w; x += 128) c.fillRect(x, v * h / voies - 2, 64, 4);
@@ -458,7 +475,12 @@ function decor(T, scene, sc) {
     Object.assign(soleil.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 10, far: 400 });
     scene.add(soleil.target); scene.userData.soleil = soleil;
   }
-  const sol = (c, w = 2000, h = 2000) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ color: c })); m.rotation.x = -Math.PI / 2; m.position.y = -0.02; scene.add(m); return m; };
+  const sol = (c, w = 2000, h = 2000) => {
+    // (04/12) sol en vraie matière : béton en ville, herbe ailleurs (teinte du décor gardée par-dessus)
+    const cle = ["ville", "place", "usine", "port", "gare", "aeroport"].includes(d) ? "beton" : ["autoroute", "route", "campagne", "ferme"].includes(d) ? "herbe" : null;
+    const map = cle ? texMatiere(T, cle, [w / 24, h / 24]) : null;
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ color: map ? new T.Color(c).lerp(new T.Color(0xffffff), 0.35) : c, map }));
+    m.rotation.x = -Math.PI / 2; m.position.y = -0.02; scene.add(m); return m; };
   const r = hasard(sc.graine || 11);
   if (d === "autoroute" || d === "route" || d === "ville") {
     sol(d === "ville" ? (nuit ? 0x3a4257 : 0x2a2f38) : (nuit ? 0x34402f : 0x2f3a2f));
@@ -947,6 +969,7 @@ export async function creer3d(sc, couche, T) {
                            "bus", "residence", "magasin", "hopital", "banque", "feu_tricolore", "debris"]);
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
   sc._ciel = await chargerCiel(T, choixCiel(sc));                 // vrai ciel en photo (Poly Haven, CC0)
+  await chargerMatieres();                                        // vraies matières (Poly Haven, CC0)
   // (04/12) l'endroit EXACT est connu (vraie route retrouvée dans OpenStreetMap) : vrais bâtiments et vraies rues autour
   if (sc.reel && sc.reel.lat != null && sc.reel_3d !== false && !sc._osm) {
     // un quartier MAL CARTOGRAPHIÉ (Warraq, au Caire : 1 seul bâtiment dans OpenStreetMap) garde nos immeubles dessinés :
