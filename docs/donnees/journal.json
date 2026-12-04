@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T21:38:04+01:00",
+   "niveau": "info",
+   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
+   "date": "2026-12-04T21:37:48+01:00",
+   "niveau": "attention",
+   "texte": "⚠️ Une création coupée par GitHub n'a pas pu être relancée : son sujet n'est plus dans l'onglet Sujets (remplacé par une nouvelle recherche). Relance-la depuis l'onglet Sujets."
+  },
+  {
    "date": "2026-12-04T21:25:12+01:00",
    "niveau": "info",
    "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
