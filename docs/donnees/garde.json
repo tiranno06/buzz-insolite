@@ -1,8 +1,20 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "sujet": "2bef8ba617",
+    "format": "buzz",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-04T15:41:40+01:00",
+   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  }
+ ],
  "credits": {
-  "le": "2026-11-26T14:10:19+01:00",
-  "resume": "✅ IA disponibles : groq, gemini ; voient : gemini"
+  "le": "2026-12-04T15:41:40+01:00",
+  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
   "2026-11-25": [
