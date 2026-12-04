@@ -1,175 +1,175 @@
 {
- "maj": "2026-12-04T18:26:51+01:00",
+ "maj": "2026-12-04T20:25:45+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:32+01:00"
+   "le": "2026-12-04T20:22:16+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:36+01:00"
+   "le": "2026-12-04T20:22:20+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:39+01:00"
+   "le": "2026-12-04T20:22:23+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:42+01:00"
+   "le": "2026-12-04T20:22:26+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:45+01:00"
+   "le": "2026-12-04T20:22:30+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T18:23:48+01:00"
+   "le": "2026-12-04T20:22:33+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:51+01:00"
+   "le": "2026-12-04T20:22:36+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:54+01:00"
+   "le": "2026-12-04T20:22:40+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:23:58+01:00"
+   "le": "2026-12-04T20:22:44+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:01+01:00"
+   "le": "2026-12-04T20:22:47+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:05+01:00"
+   "le": "2026-12-04T20:22:52+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:09+01:00"
+   "le": "2026-12-04T20:22:56+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:12+01:00"
+   "le": "2026-12-04T20:23:00+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T18:24:15+01:00"
+   "le": "2026-12-04T20:23:03+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:19+01:00"
+   "le": "2026-12-04T20:23:06+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:22+01:00"
+   "le": "2026-12-04T20:23:09+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:26+01:00"
+   "le": "2026-12-04T20:23:13+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:29+01:00"
+   "le": "2026-12-04T20:23:16+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:33+01:00"
+   "le": "2026-12-04T20:23:20+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:36+01:00"
+   "le": "2026-12-04T20:23:24+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:39+01:00"
+   "le": "2026-12-04T20:23:28+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:43+01:00"
+   "le": "2026-12-04T20:23:31+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:46+01:00"
+   "le": "2026-12-04T20:23:35+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:50+01:00"
+   "le": "2026-12-04T20:23:38+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:53+01:00"
+   "le": "2026-12-04T20:23:42+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:56+01:00"
+   "le": "2026-12-04T20:23:45+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:24:59+01:00"
+   "le": "2026-12-04T20:23:48+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T18:25:03+01:00"
+   "le": "2026-12-04T20:23:52+01:00"
   }
  },
  "lues": 809,
- "retenues": 1,
+ "retenues": 2,
  "sujets": [
   {
-   "titre": "Affaire Nvidia : Jensen Huang interrogé sur liens Chine",
-   "resume": "Le PDG de Nvidia, Jensen Huang, a témoigné devant le Sénat américain sur une possible compromission liée à une relation avec Alice Huang, accusée d'espionnage pour la Chine. Les sénateurs remettent en cause sa crédibilité et son manque de vigilance.",
+   "titre": "Affaire Jensen Huang : Nvidia sous pression au Sénat",
+   "resume": "Le PDG de Nvidia, Jensen Huang, est interrogé par le Sénat américain sur des soupçons de compromission avec une ancienne employée liée à l'espionnage chinois. Les sénateurs, dont Elizabeth Warren, remettent en cause sa gestion et ses liens personnels.",
    "mots_cles": [
     "Nvidia",
+    "Jensen Huang",
     "espionnage",
-    "Chine",
     "Sénat",
-    "Jensen Huang"
+    "technologie"
    ],
    "mots_cles_en": [
     "Nvidia",
+    "Jensen Huang",
     "espionage",
-    "China",
     "Senate",
-    "Jensen Huang"
+    "tech"
    ],
    "hashtags": [
-    "nvidiaaffaire",
-    "espionnagechinois",
-    "techpolitique",
-    "senatusa",
-    "jensenhuang"
+    "nvidia",
+    "jensenhuang",
+    "espionnage",
+    "senat",
+    "tech"
    ],
-   "insolite": 8,
+   "insolite": 6,
    "categorie": "tech",
    "ville_france": "",
    "videos": [
@@ -177,14 +177,42 @@
      "id": "7715108982876114190",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 3900000,
-     "jaime": 277500,
-     "commentaires": 9400,
-     "partages": 14000,
+     "vues": 4100000,
+     "jaime": 286900,
+     "commentaires": 9762,
+     "partages": 14600,
      "date": 1796313806,
      "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
+    },
+    {
+     "id": "7715245507714534670",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
+     "vues": 6600000,
+     "jaime": 520800,
+     "commentaires": 4614,
+     "partages": 15000,
+     "date": 1796345589,
+     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
+    },
+    {
+     "id": "7715246572430183694",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715246572430183694",
+     "vues": 1500000,
+     "jaime": 107100,
+     "commentaires": 2518,
+     "partages": 8236,
+     "date": 1796345845,
+     "texte": "Nvidia CEO Jensen Huang faced intense questioning at Thursday’s Senate Banking Committee hearing. It was a rare bipartisan show of unity with senators seemingly skeptical of Huang’s explanations and answers about his company’s practices and his affair with former Megaspeed executive Alice Huang, who US officials fear was a potential Chinese intelligence asset.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715246572430183694?description=1&music_info=1"
     },
     {
      "id": "7715127233479707918",
@@ -227,36 +255,23 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715133864045317389?description=1&music_info=1"
-    },
-    {
-     "id": "7715246572430183694",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715246572430183694",
-     "vues": 1400000,
-     "jaime": 95900,
-     "commentaires": 2271,
-     "partages": 7440,
-     "date": 1796345845,
-     "texte": "Nvidia CEO Jensen Huang faced intense questioning at Thursday’s Senate Banking Committee hearing. It was a rare bipartisan show of unity with senators seemingly skeptical of Huang’s explanations and answers about his company’s practices and his affair with former Megaspeed executive Alice Huang, who US officials fear was a potential Chinese intelligence asset.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715246572430183694?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
-   "id": "0740ddcc23",
-   "score": 3488,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 14800000,
-   "jaime": 1017000,
-   "commentaires": 19555,
+   "id": "1a6285202f",
+   "score": 4047,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 21700000,
+   "jaime": 1558400,
+   "commentaires": 24778,
    "hashtags_viraux": [
-    "jensenhuang"
+    "train",
+    "vietnam"
    ],
-   "medias": 19,
+   "medias": 20,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "vu_le": "2026-12-04T20:25:45+01:00"
   },
   {
    "titre": "Vietnam : ami sauve motorcycliste des rails",
@@ -406,6 +421,80 @@
    "vu_le": "2026-12-04T17:34:18+01:00"
   },
   {
+   "titre": "Rescapé motorisé sauvé in extremis au Vietnam",
+   "resume": "Un homme a sauvé un motocycliste inconscient des rails juste avant le passage d'un train au Vietnam. Le rescapé, son ami, a subi des blessures graves, tout comme son sauveur.",
+   "mots_cles": [
+    "accident",
+    "train",
+    "sauvetage",
+    "Vietnam",
+    "motocycliste"
+   ],
+   "mots_cles_en": [
+    "accident",
+    "train",
+    "rescue",
+    "Vietnam",
+    "motorcyclist"
+   ],
+   "hashtags": [
+    "sauvetage",
+    "vietnam",
+    "accident",
+    "train",
+    "motocycliste"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715245507714534670",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
+     "vues": 6600000,
+     "jaime": 520800,
+     "commentaires": 4614,
+     "partages": 15000,
+     "date": 1796345589,
+     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
+    },
+    {
+     "id": "7715374878098033951",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
+     "vues": 2100000,
+     "jaime": 114700,
+     "commentaires": 2285,
+     "partages": 8044,
+     "date": 1796375721,
+     "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "4e6b76c4d3",
+   "score": 1493,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 8700000,
+   "jaime": 635500,
+   "commentaires": 6899,
+   "hashtags_viraux": [
+    "train",
+    "vietnam",
+    "news"
+   ],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T20:25:45+01:00"
+  },
+  {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
    "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
    "mots_cles": [
@@ -472,6 +561,67 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-04T18:26:51+01:00"
+  },
+  {
+   "titre": "Aéroport John Wayne renommé pour propos racistes",
+   "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom historique après des révélations sur des propos racistes et homophobes de John Wayne dans une interview de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
+   "mots_cles": [
+    "aéroport",
+    "John Wayne",
+    "racisme",
+    "renommage",
+    "Californie"
+   ],
+   "mots_cles_en": [
+    "airport",
+    "John Wayne",
+    "racism",
+    "renaming",
+    "Orange County"
+   ],
+   "hashtags": [
+    "aéroportrenommé",
+    "johnwayne",
+    "racisme",
+    "californie",
+    "histoire"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715464404153732374",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7715464404153732374",
+     "vues": 1600000,
+     "jaime": 83000,
+     "commentaires": 6279,
+     "partages": 3181,
+     "date": 1796396527,
+     "texte": "The decision to restore John Wayne Airport (SNA) to its original name, Orange County Airport, stems from a 1971 Playboy interview in which the actor made racist comments about black people and Native Americans, and used a homophobic slur to disparage the gay community. #JohnWayne #Airport #OrangeCounty #California #BBCNews",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715464404153732374?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "d19dd7a2f0",
+   "score": 973,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 1600000,
+   "jaime": 83000,
+   "commentaires": 6279,
+   "hashtags_viraux": [
+    "johnwayne",
+    "airport",
+    "orangecounty",
+    "california",
+    "bbcnews"
+   ],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T20:25:45+01:00"
   },
   {
    "titre": "Spotify Wrapped 2026 : tendances musicales en France",
@@ -568,40 +718,41 @@
    "vu_le": "2026-12-04T15:34:18+01:00"
   },
   {
-   "titre": "Condamnation de 25 ans pour meurtre inspiré par Dexter",
-   "resume": "Benjamin Day, étudiant en sciences forensiques, est condamné pour le meurtre de Maria Saceanu en 2025. Le juge souligne qu'il avait tenté de reproduire des scènes de la série *Dexter*.",
+   "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
+   "resume": "Benjamin Day, 25 ans, est condamné à 25 ans et 8 mois pour le meurtre de Maria Saceanu en 2025. Le juge souligne qu'il avait tenté de reproduire des scènes de la série *Dexter*.",
    "mots_cles": [
     "meurtre",
     "condamnation",
     "Dexter",
-    "Royaume-Uni",
     "justice",
-    "étudiant"
+    "Royaume-Uni"
    ],
    "mots_cles_en": [
     "murder",
     "sentencing",
     "Dexter",
-    "UK",
     "justice",
-    "student"
+    "UK"
    ],
    "hashtags": [
-    "meurtrejusticedexterroyaumeunicondamnation",
-    "crime"
+    "meurtre",
+    "condamnation",
+    "dexter",
+    "justice",
+    "royaumuni"
    ],
    "insolite": 7,
    "categorie": "faits_divers",
-   "ville_france": "",
+   "ville_france": "West Midlands",
    "videos": [
     {
      "id": "7715442461492940054",
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7715442461492940054",
-     "vues": 1500000,
-     "jaime": 88700,
-     "commentaires": 650,
-     "partages": 11200,
+     "vues": 2500000,
+     "jaime": 148600,
+     "commentaires": 1155,
+     "partages": 19600,
      "date": 1796391419,
      "texte": "Forensics student Benjamin Day has been sentenced to 25 years and eight months for murdering Maria Saceanu. Day stabbed Saceanu, 24, multiple times in the West Midlands last December - the judge said he had tried to \"emulate\" US crime drama Dexter. #Court #Sentencing #Judge #BenjaminDay #News #BBCNews",
      "sous_seuils": true,
@@ -610,12 +761,12 @@
     }
    ],
    "sous_seuils": true,
-   "id": "35ad201c3d",
-   "score": 489,
-   "derniere_vue": 1796405201.8485007,
-   "vues": 1500000,
-   "jaime": 88700,
-   "commentaires": 650,
+   "id": "2fbdf791c1",
+   "score": 610,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 2500000,
+   "jaime": 148600,
+   "commentaires": 1155,
    "hashtags_viraux": [
     "court",
     "sentencing",
@@ -624,14 +775,14 @@
     "news",
     "bbcnews"
    ],
-   "medias": 14,
+   "medias": 7,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T17:34:18+01:00"
+   "vu_le": "2026-12-04T20:25:45+01:00"
   },
   {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
-   "resume": "À 96 ans, Warren Buffett est décédé, laissant un héritage de 160 milliards de dollars. Ses trois enfants superviseront la distribution de sa fortune presque entièrement destinée à des causes caritatives.",
+   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars destiné à des causes caritatives. Ses trois enfants superviseront la distribution de sa fortune colossale.",
    "mots_cles": [
     "Warren Buffett",
     "mort",
@@ -648,10 +799,10 @@
    ],
    "hashtags": [
     "warrenbuffett",
-    "milliardaires",
+    "mort",
     "philanthropie",
-    "economie",
-    "obituaire"
+    "héritage",
+    "fortune"
    ],
    "insolite": 3,
    "categorie": "economie",
@@ -661,10 +812,10 @@
      "id": "7715040833627606285",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 3800000,
-     "jaime": 371300,
-     "commentaires": 3153,
-     "partages": 6311,
+     "vues": 4000000,
+     "jaime": 385600,
+     "commentaires": 3326,
+     "partages": 6603,
      "date": 1796297943,
      "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
      "sous_seuils": true,
@@ -674,13 +825,13 @@
    ],
    "sous_seuils": true,
    "id": "2bef8ba617",
-   "score": 319,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 3800000,
-   "jaime": 371300,
-   "commentaires": 3153,
+   "score": 298,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 4000000,
+   "jaime": 385600,
+   "commentaires": 3326,
    "hashtags_viraux": [],
-   "medias": 18,
+   "medias": 19,
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-04T15:34:18+01:00",
@@ -864,29 +1015,92 @@
    "vu_le": "2026-12-04T15:34:18+01:00"
   },
   {
-   "titre": "Débat sur la valeur des diplômes universitaires au Royaume-Uni",
-   "resume": "Lee Anderson, député de Reform UK, s'oppose à des étudiants lors d'un *Question Time* sur la pertinence des diplômes. Une enquête révèle une baisse de 50 % des offres d'emploi pour diplômés cette année.",
+   "titre": "Geste touchant d'une livraison surprise aux États-Unis",
+   "resume": "Une livreuse découvre avec émotion un panier de friandises laissé pour les livreurs devant une maison. La vidéo virale montre sa réaction émue et reconnaissante pendant les fêtes.",
    "mots_cles": [
-    "université",
-    "emploi",
-    "Royaume-Uni",
-    "diplôme",
-    "débat",
-    "Reform UK"
+    "livraison",
+    "geste",
+    "fêtes",
+    "reconnaissance",
+    "États-Unis"
    ],
    "mots_cles_en": [
-    "university",
-    "jobs",
-    "UK",
-    "degree",
-    "debate",
-    "Reform UK"
+    "delivery",
+    "gesture",
+    "holidays",
+    "gratitude",
+    "USA"
    ],
    "hashtags": [
-    "universitéemploiroyaumeunidébatétudiants",
-    "reformuk"
+    "livraison",
+    "geste",
+    "fêtes",
+    "reconnaissance",
+    "usa"
    ],
-   "insolite": 4,
+   "insolite": 9,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715067748547644685",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715067748547644685",
+     "vues": 1300000,
+     "jaime": 266100,
+     "commentaires": 2802,
+     "partages": 13400,
+     "date": 1796304203,
+     "texte": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715067748547644685?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "48c257e834",
+   "score": 169,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 1300000,
+   "jaime": 266100,
+   "commentaires": 2802,
+   "hashtags_viraux": [
+    "delivery",
+    "wholesome",
+    "viral",
+    "feelgood",
+    "usa"
+   ],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T20:25:45+01:00"
+  },
+  {
+   "titre": "Exécution historique de Nidal Hasan après Fort Hood",
+   "resume": "Nidal Hasan, ancien psychiatre de l'armée américaine, doit être exécuté par un peloton d'exécution pour le massacre de Fort Hood en 2009. Ce serait la première exécution militaire aux États-Unis depuis 1961.",
+   "mots_cles": [
+    "exécution",
+    "Nidal Hasan",
+    "Fort Hood",
+    "armée",
+    "États-Unis"
+   ],
+   "mots_cles_en": [
+    "execution",
+    "Nidal Hasan",
+    "Fort Hood",
+    "military",
+    "USA"
+   ],
+   "hashtags": [
+    "exécution",
+    "nidalhasan",
+    "forthood",
+    "armée",
+    "étatsunis"
+   ],
+   "insolite": 6,
    "categorie": "societe",
    "ville_france": "",
    "videos": [
@@ -894,61 +1108,16 @@
      "id": "7715216477300870422",
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7715216477300870422",
-     "vues": 1200000,
-     "jaime": 133400,
-     "commentaires": 1579,
-     "partages": 4295,
+     "vues": 1300000,
+     "jaime": 143400,
+     "commentaires": 1635,
+     "partages": 4634,
      "date": 1796338809,
      "texte": "With a survey this year suggesting graduate job vacancies have dropped by almost 50% in a year, watch Reform UK's Lee Anderson argue with two students in the BBC Question Time audience about the value of their university degrees as he claims there's \"plenty of jobs\" for those with the right qualifications. #BBCQT #University #Education #UKPolitics #BBCNews",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715216477300870422?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "ecc738b143",
-   "score": 143,
-   "derniere_vue": 1796405201.8485007,
-   "vues": 1200000,
-   "jaime": 133400,
-   "commentaires": 1579,
-   "hashtags_viraux": [
-    "bbcqt",
-    "university",
-    "education",
-    "ukpolitics",
-    "bbcnews"
-   ],
-   "medias": 4,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T17:34:18+01:00"
-  },
-  {
-   "titre": "Exécution historique de Nidal Hasan après 17 ans",
-   "resume": "Nidal Hasan, responsable de la tuerie de Fort Hood en 2009, sera exécuté par un peloton d'exécution, une première depuis 1961. Cette décision fait suite à un long procès et à des débats sur la peine de mort.",
-   "mots_cles": [
-    "Nidal Hasan",
-    "exécution",
-    "Fort Hood",
-    "peine de mort",
-    "armée"
-   ],
-   "mots_cles_en": [
-    "Nidal Hasan",
-    "execution",
-    "Fort Hood",
-    "death penalty",
-    "military"
-   ],
-   "hashtags": [
-    "nidalhasanexécutionarméeactualitépeinedemort",
-    "forthoodnews"
-   ],
-   "insolite": 6,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
+    },
     {
      "id": "7715029736845528333",
      "compte": "dailymail",
@@ -965,17 +1134,23 @@
     }
    ],
    "sous_seuils": true,
-   "id": "112fd4a638",
-   "score": 99,
-   "derniere_vue": 1796402046.7737517,
-   "vues": 1200000,
-   "jaime": 95900,
-   "commentaires": 2272,
-   "hashtags_viraux": [],
-   "medias": 17,
+   "id": "657fa74af3",
+   "score": 154,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 2500000,
+   "jaime": 239300,
+   "commentaires": 3907,
+   "hashtags_viraux": [
+    "bbcqt",
+    "university",
+    "education",
+    "ukpolitics",
+    "bbcnews"
+   ],
+   "medias": 18,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T17:34:18+01:00"
+   "vu_le": "2026-12-04T20:25:45+01:00"
   },
   {
    "titre": "Exécution historique d'un soldat américain après 17 ans",
@@ -1031,6 +1206,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-04T15:34:18+01:00"
+  },
+  {
+   "titre": "Débat sur la valeur des diplômes universitaires au Royaume-Uni",
+   "resume": "Lee Anderson (Reform UK) s'oppose à des étudiants lors d'un *Question Time* sur la valeur des diplômes, affirmant qu'il existe des emplois pour ceux avec les 'bons' qualifications. Les offres d'emploi pour diplômés ont chuté de près de 50% cette année.",
+   "mots_cles": [
+    "université",
+    "emploi",
+    "Reform UK",
+    "Lee Anderson",
+    "diplômes"
+   ],
+   "mots_cles_en": [
+    "university",
+    "jobs",
+    "Reform UK",
+    "Lee Anderson",
+    "degrees"
+   ],
+   "hashtags": [
+    "université",
+    "emploi",
+    "reformuk",
+    "leeanderson",
+    "diplômes"
+   ],
+   "insolite": 4,
+   "categorie": "economie",
+   "ville_france": "Royaume-Uni",
+   "videos": [
+    {
+     "id": "7715029736845528333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715029736845528333",
+     "vues": 1200000,
+     "jaime": 98500,
+     "commentaires": 2327,
+     "partages": 2497,
+     "date": 1796295353,
+     "texte": "Nidal Hasan is set to face a historic execution this Saturday, more than 17 years after the deadly Fort Hood shooting. The former US Army psychiatrist is scheduled to be put to death by firing squad, which would make him the first person executed by the US military since 1961. The execution was cleared to proceed following a federal appeals court ruling, overturning an earlier decision to put it o",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715029736845528333?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "ecc738b143",
+   "score": 88,
+   "derniere_vue": 1796412334.1870136,
+   "vues": 1200000,
+   "jaime": 98500,
+   "commentaires": 2327,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T17:34:18+01:00"
   },
   {
    "titre": "Distributeur automatique : sex-toys en libre-service en France",
