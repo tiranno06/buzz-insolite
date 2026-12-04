@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-04T20:25:45+01:00",
+ "maj": "2026-12-04T22:27:26+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:16+01:00"
+   "le": "2026-12-04T22:23:18+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:20+01:00"
+   "le": "2026-12-04T22:23:23+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:23+01:00"
+   "le": "2026-12-04T22:23:28+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:26+01:00"
+   "le": "2026-12-04T22:23:33+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:30+01:00"
+   "le": "2026-12-04T22:23:38+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T20:22:33+01:00"
+   "le": "2026-12-04T22:23:41+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:36+01:00"
+   "le": "2026-12-04T22:23:45+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:40+01:00"
+   "le": "2026-12-04T22:23:50+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:44+01:00"
+   "le": "2026-12-04T22:23:55+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:47+01:00"
+   "le": "2026-12-04T22:23:59+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:52+01:00"
+   "le": "2026-12-04T22:24:05+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:22:56+01:00"
+   "le": "2026-12-04T22:24:10+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:00+01:00"
+   "le": "2026-12-04T22:24:15+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T20:23:03+01:00"
+   "le": "2026-12-04T22:24:19+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:06+01:00"
+   "le": "2026-12-04T22:24:24+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:09+01:00"
+   "le": "2026-12-04T22:24:29+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:13+01:00"
+   "le": "2026-12-04T22:24:34+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:16+01:00"
+   "le": "2026-12-04T22:24:40+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:20+01:00"
+   "le": "2026-12-04T22:24:46+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:24+01:00"
+   "le": "2026-12-04T22:24:51+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:28+01:00"
+   "le": "2026-12-04T22:24:55+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:31+01:00"
+   "le": "2026-12-04T22:25:00+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:35+01:00"
+   "le": "2026-12-04T22:25:05+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:38+01:00"
+   "le": "2026-12-04T22:25:09+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:42+01:00"
+   "le": "2026-12-04T22:25:14+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:45+01:00"
+   "le": "2026-12-04T22:25:19+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:48+01:00"
+   "le": "2026-12-04T22:25:24+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T20:23:52+01:00"
+   "le": "2026-12-04T22:25:29+01:00"
   }
  },
  "lues": 809,
@@ -270,9 +270,8 @@
    ],
    "medias": 20,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T20:25:45+01:00",
-   "video_id": "20261204-213505-1"
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T20:25:45+01:00"
   },
   {
    "titre": "Vietnam : ami sauve motorcycliste des rails",
@@ -561,11 +560,88 @@
    "medias": 19,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T18:26:51+01:00"
+   "vu_le": "2026-12-04T18:26:51+01:00",
+   "alias": [
+    "1a6790d876"
+   ]
+  },
+  {
+   "titre": "Rescapé découvre son sauveur était son ami",
+   "resume": "Un homme au Vietnam sauve un motocycliste inconscient des rails juste avant un train, ignorant qu'il s'agissait de son ami. Les deux souffrent de blessures, mais l'amitié renforce leur lien.",
+   "mots_cles": [
+    "sauvetage",
+    "train",
+    "motocycliste",
+    "Vietnam",
+    "amitié"
+   ],
+   "mots_cles_en": [
+    "rescue",
+    "train",
+    "motorcyclist",
+    "Vietnam",
+    "friendship"
+   ],
+   "hashtags": [
+    "sauvetage",
+    "vietnam",
+    "amitié",
+    "train",
+    "émouvant"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715245507714534670",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
+     "vues": 7000000,
+     "jaime": 546900,
+     "commentaires": 4830,
+     "partages": 15600,
+     "date": 1796345589,
+     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
+    },
+    {
+     "id": "7715374878098033951",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
+     "vues": 2100000,
+     "jaime": 118600,
+     "commentaires": 2373,
+     "partages": 8411,
+     "date": 1796375721,
+     "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "a6a4c45451",
+   "score": 1424,
+   "derniere_vue": 1796419635.4040487,
+   "vues": 9100000,
+   "jaime": 665500,
+   "commentaires": 7203,
+   "hashtags_viraux": [
+    "train",
+    "vietnam",
+    "news"
+   ],
+   "medias": 11,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T22:27:26+01:00"
   },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
-   "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom historique après des révélations sur des propos racistes et homophobes de John Wayne dans une interview de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
+   "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original après des révélations sur des propos racistes et homophobes de John Wayne en 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
    "mots_cles": [
     "aéroport",
     "John Wayne",
@@ -585,7 +661,7 @@
     "johnwayne",
     "racisme",
     "californie",
-    "histoire"
+    "histoirecontroversée"
    ],
    "insolite": 7,
    "categorie": "societe",
@@ -595,10 +671,10 @@
      "id": "7715464404153732374",
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7715464404153732374",
-     "vues": 1600000,
-     "jaime": 83000,
-     "commentaires": 6279,
-     "partages": 3181,
+     "vues": 2700000,
+     "jaime": 152000,
+     "commentaires": 10100,
+     "partages": 5751,
      "date": 1796396527,
      "texte": "The decision to restore John Wayne Airport (SNA) to its original name, Orange County Airport, stems from a 1971 Playboy interview in which the actor made racist comments about black people and Native Americans, and used a homophobic slur to disparage the gay community. #JohnWayne #Airport #OrangeCounty #California #BBCNews",
      "indisponible": false,
@@ -607,11 +683,11 @@
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
-   "score": 973,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 1600000,
-   "jaime": 83000,
-   "commentaires": 6279,
+   "score": 1276,
+   "derniere_vue": 1796419635.4040487,
+   "vues": 2700000,
+   "jaime": 152000,
+   "commentaires": 10100,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -619,7 +695,7 @@
     "california",
     "bbcnews"
    ],
-   "medias": 17,
+   "medias": 15,
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-04T20:25:45+01:00"
@@ -716,7 +792,72 @@
     "trafic": "200+"
    },
    "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "83a933682b"
+   ]
+  },
+  {
+   "titre": "Meurtrier imitant Dexter condamné à 25 ans",
+   "resume": "Benjamin Day, étudiant en sciences forensiques, est condamné pour le meurtre de Maria Saceanu en 2025, après avoir tenté d'imiter la série *Dexter*. La famille de la victime exprime une douleur inguérissable.",
+   "mots_cles": [
+    "meurtre",
+    "condamnation",
+    "Dexter",
+    "Royaume-Uni",
+    "justice"
+   ],
+   "mots_cles_en": [
+    "murder",
+    "sentencing",
+    "Dexter",
+    "UK",
+    "court"
+   ],
+   "hashtags": [
+    "meurtre",
+    "condamnation",
+    "dexter",
+    "justice"
+   ],
+   "insolite": 5,
+   "categorie": "faits_divers",
+   "ville_france": "West Midlands",
+   "videos": [
+    {
+     "id": "7715442461492940054",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7715442461492940054",
+     "vues": 3400000,
+     "jaime": 209200,
+     "commentaires": 1704,
+     "partages": 27800,
+     "date": 1796391419,
+     "texte": "Forensics student Benjamin Day has been sentenced to 25 years and eight months for murdering Maria Saceanu. Day stabbed Saceanu, 24, multiple times in the West Midlands last December - the judge said he had tried to \"emulate\" US crime drama Dexter. #Court #Sentencing #Judge #BenjaminDay #News #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715442461492940054?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "11fd8c2f50",
+   "score": 636,
+   "derniere_vue": 1796419635.4040487,
+   "vues": 3400000,
+   "jaime": 209200,
+   "commentaires": 1704,
+   "hashtags_viraux": [
+    "court",
+    "sentencing",
+    "judge",
+    "benjaminday",
+    "news",
+    "bbcnews"
+   ],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T22:27:26+01:00"
   },
   {
    "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
@@ -783,7 +924,7 @@
   },
   {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
-   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars destiné à des causes caritatives. Ses trois enfants superviseront la distribution de sa fortune colossale.",
+   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
    "mots_cles": [
     "Warren Buffett",
     "mort",
@@ -803,7 +944,7 @@
     "mort",
     "philanthropie",
     "héritage",
-    "fortune"
+    "milliardaire"
    ],
    "insolite": 3,
    "categorie": "economie",
@@ -813,10 +954,10 @@
      "id": "7715040833627606285",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 4000000,
-     "jaime": 385600,
-     "commentaires": 3326,
-     "partages": 6603,
+     "vues": 4100000,
+     "jaime": 392100,
+     "commentaires": 3379,
+     "partages": 6714,
      "date": 1796297943,
      "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
      "sous_seuils": true,
@@ -826,14 +967,18 @@
    ],
    "sous_seuils": true,
    "id": "2bef8ba617",
-   "score": 298,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 4000000,
-   "jaime": 385600,
-   "commentaires": 3326,
+   "score": 438,
+   "derniere_vue": 1796419635.4040487,
+   "vues": 4100000,
+   "jaime": 392100,
+   "commentaires": 3379,
    "hashtags_viraux": [],
    "medias": 19,
-   "tendance": null,
+   "tendance": {
+    "recherche": "warren buffett open marriage",
+    "pays": "US",
+    "trafic": "200+"
+   },
    "statut": "utilise",
    "vu_le": "2026-12-04T15:34:18+01:00",
    "video_id": "20261204-160140-1"
@@ -902,7 +1047,10 @@
     "trafic": "200+"
    },
    "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "40c033da44"
+   ]
   },
   {
    "titre": "Divorce de Pink et Carey Hart annoncé",
@@ -958,7 +1106,10 @@
    "medias": 16,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "1ba217dde7"
+   ]
   },
   {
    "titre": "Police américaine réduite à deux agents après vote",
@@ -1151,7 +1302,10 @@
    "medias": 18,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
+   "vu_le": "2026-12-04T20:25:45+01:00",
+   "alias": [
+    "112fd4a638"
+   ]
   },
   {
    "titre": "Exécution historique d'un soldat américain après 17 ans",
@@ -1263,6 +1417,62 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-04T17:34:18+01:00"
+  },
+  {
+   "titre": "Avortement inscrit dans la Constitution sous pression familiale",
+   "resume": "Des sénatrices françaises révèlent que leur vote pour l'inscription de l'avortement dans la Constitution en 2024 était motivé par des menaces de rupture familiale. Un témoignage poignant sur les enjeux politiques et personnels.",
+   "mots_cles": [
+    "avortement",
+    "Constitution",
+    "France",
+    "sénateurs",
+    "pression"
+   ],
+   "mots_cles_en": [
+    "abortion",
+    "Constitution",
+    "France",
+    "senators",
+    "pressure"
+   ],
+   "hashtags": [
+    "avortement",
+    "constitution",
+    "france",
+    "politique",
+    "famille"
+   ],
+   "insolite": 7,
+   "categorie": "politique",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7714739054327172391",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7714739054327172391",
+     "vues": 905400,
+     "jaime": 55900,
+     "commentaires": 2657,
+     "partages": 11300,
+     "date": 1796227653,
+     "texte": "Des sénateurs et sénatrices de droite avaient voté en 2024 pour l’inscription de l’avortement dans la Constitution après que des femmes de leur famille leur avaient dit « que s'ils ne votaient pas pour, elles ne viendraient plus les voir pour Noël », a expliqué ce mardi Mathilde Panot. « Si ça fonctionne pour un vote au Sénat, ça fonctionne pour un vote aussi pour le pays », a lancé l’Insoumise, p",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714739054327172391?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "74cd4bb3ae",
+   "score": 49,
+   "derniere_vue": 1796419635.4040487,
+   "vues": 905400,
+   "jaime": 55900,
+   "commentaires": 2657,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T22:27:26+01:00"
   },
   {
    "titre": "Distributeur automatique : sex-toys en libre-service en France",
