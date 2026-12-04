@@ -142,6 +142,7 @@ dialog form { position: absolute; top: 6px; right: 6px; }
       <button class="btn" id="buzz-maj">🔄 Chercher maintenant</button>
       <button class="btn primaire" id="buzz-meilleurs">🎬 Vidéos des 2 meilleurs sujets</button>
     </div>
+    <div id="buzz-av" class="card" style="display:none;margin-bottom:12px"></div>
     <h3>🏆 Les 5 sujets qui buzzent le plus</h3>
     <div id="buzz-top"></div>
     <h3 style="margin-top:18px">Tous les sujets</h3>
@@ -832,7 +833,64 @@ function montrer(v) {
 $$("nav.tabs button").forEach(b => b.onclick = () => montrer(b.dataset.tab));
 $$("#buzz-filtres button").forEach(b => b.onclick = () => { fBuzz = b.dataset.f; $$("#buzz-filtres button").forEach(x => x.setAttribute("aria-pressed", x === b)); rendreBuzz(); });
 $$("#vid-filtres button").forEach(b => b.onclick = () => { fVid = b.dataset.f; $$("#vid-filtres button").forEach(x => x.setAttribute("aria-pressed", x === b)); rendreVideos(); });
-$("#buzz-maj").onclick = () => ordre("buzz.yml", {}, "Recherche lancée : nouveaux sujets dans 5 à 10 minutes.");
+$("#buzz-maj").onclick = async () => {
+  if (await ordre("buzz.yml", {}, "Recherche lancée : suis son avancement juste en dessous du bouton.")) { buzzDemande = Date.now(); suivreBuzz(); }
+};
+// ---------------- avancement de la RECHERCHE de sujets (04/12, l'auteur : « je ne sais pas si la recherche s'est lancée ») ----
+// Le site lit les tâches « Buzz du moment » de GitHub : en file d'attente, en cours (temps écoulé, barre d'après la durée
+// des dernières recherches, étape en cours), puis terminée (nombre de sujets) ou en échec.
+let buzzDemande = 0, buzzActif = false, buzzMinuteur = 0, buzzFini = null;
+async function suivreBuzz() {
+  clearTimeout(buzzMinuteur);
+  const c = conn(), boite = $("#buzz-av");
+  if (DEMO || !c.repo || !c.token || !boite) return;
+  const h = { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json" };
+  try {
+    const r = await fetch(`https://api.github.com/repos/${c.repo}/actions/workflows/buzz.yml/runs?per_page=10&t=${Date.now()}`, { headers: h });
+    if (!r.ok) throw new Error();
+    const runs = (await r.json()).workflow_runs || [];
+    const duree = x => (new Date(x.updated_at) - new Date(x.run_started_at || x.created_at)) / 1e3;
+    const finies = runs.filter(x => x.status === "completed" && x.conclusion === "success").map(duree).filter(d => d > 30).sort((a, b) => a - b);
+    const typ = finies.length ? finies[Math.floor(finies.length / 2)] : 300;
+    const actif = runs.find(x => x.status !== "completed");
+    const hh = t => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    if (actif) {
+      buzzActif = true; buzzFini = null;
+      let html;
+      if (actif.status !== "in_progress") html = `<b>⏳ Recherche demandée : en attente d'une machine GitHub…</b><div class="barre"><div style="width:2%"></div></div>`;
+      else {
+        const ecoule = (Date.now() - new Date(actif.run_started_at || actif.created_at)) / 1e3;
+        let etape = "";
+        try {
+          const j = await (await fetch(`https://api.github.com/repos/${c.repo}/actions/runs/${actif.id}/jobs`, { headers: h })).json();
+          const st = (j.jobs || [])[0]?.steps || [], en = st.find(x => x.status === "in_progress");
+          if (en) etape = ` · étape ${st.indexOf(en) + 1}/${st.length} : ${esc(en.name)}`;
+        } catch { /* étape inconnue : la barre suffit */ }
+        const pc = Math.min(95, Math.round(100 * ecoule / typ));
+        html = `<b>🔎 Recherche en cours depuis ${Math.max(1, Math.round(ecoule / 60))} min</b> — fin prévue vers ${hh(Date.now() + Math.max(0, typ - ecoule) * 1e3)}
+          <div class="barre"><div style="width:${pc}%"></div></div><div class="muted petit">Le robot lit les comptes TikTok suivis puis l'IA regroupe les vidéos par sujet${etape}</div>`;
+      }
+      boite.innerHTML = html; boite.style.display = "";
+    } else {
+      const der = runs[0];
+      if (buzzActif && der) { buzzFini = der; await charger(); }
+      buzzActif = false;
+      const recent = buzzFini && Date.now() - new Date(buzzFini.updated_at) < 15 * 60e3;
+      if (recent) {
+        const n = (((D || {})["buzz.json"] || {}).sujets || []).length;
+        boite.innerHTML = buzzFini.conclusion === "success"
+          ? `<b>✅ Recherche terminée à ${hh(buzzFini.updated_at)}</b> : ${n} sujet(s) trouvé(s), affichés ci-dessous.`
+          : `<b>❌ La recherche a échoué à ${hh(buzzFini.updated_at)}</b> (${esc(buzzFini.conclusion || "?")}). Relance-la ; si ça recommence, regarde l'onglet 🩺 Santé.`;
+        boite.style.display = "";
+      } else if (Date.now() - buzzDemande < 2 * 60e3) {
+        boite.innerHTML = `<b>📨 Recherche demandée : GitHub la prépare…</b><div class="barre"><div style="width:1%"></div></div>`; boite.style.display = "";
+      } else boite.style.display = "none";
+    }
+  } catch { /* pas de réseau : on réessaie plus tard */ }
+  const vite = buzzActif || Date.now() - buzzDemande < 2 * 60e3;
+  buzzMinuteur = setTimeout(suivreBuzz, document.hidden ? 60e3 : vite ? 8e3 : 45e3);
+}
+suivreBuzz();
 $("#buzz-meilleurs").onclick = () => creer({ nombre: "2" }, "Série de 2 vidéos lancée (environ 15 minutes).");
 $("#sante-maintenant").onclick = () => ordre("sante.yml", {}, "Vérification lancée (environ 10 min).");
 $("#c-serie").onclick = () => { const f = $("#c-format").value, n = (f === "semaine" || f === "monde60") ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));

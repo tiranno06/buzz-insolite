@@ -367,6 +367,13 @@ Robot : envoi toutes les 5 s au plus (`avancement.INTERVALLE`) + signe de vie to
 fabrication, 30 s sinon (une vidéo lancée ailleurs apparaît seule), 60 s onglet caché ; seuls les fichiers dont l'empreinte
 `sha` a changé sont retéléchargés (`avCache`), tâches GitHub relues toutes les 30 s (`avTaches`) ; « mis à jour il y a X s ».
 
+## Avancement de la recherche de sujets (04/12, l'auteur : « je ne sais pas si la recherche s'est lancée »)
+Onglet Buzz, sous « Chercher maintenant » (`suivreBuzz`, cadre `#buzz-av`) : le site lit les tâches « Buzz du moment »
+(buzz.yml) de GitHub : demandée / en attente d'une machine / en cours (temps écoulé, barre d'après la durée médiane des
+dernières recherches, étape en cours, fin prévue) / terminée (nombre de sujets, données rechargées) ou en échec ; relu
+toutes les 8 s pendant une recherche, 45 s sinon. Ordre `menage_releases` (commande.yml) : supprime les fichiers vidéo
+(Releases v-… et rendu-…) qui ne sont plus sur le site (site remis à zéro le 04/12).
+
 ## Liens des vidéos d'origine (24/11 : « vidéo indisponible » sur TikTok)
 Les liens étaient bons (34/34 vérifiés) : TikTok affiche « vidéo indisponible » sur téléphone hors de l'appli, sans compte,
 ou pour une vidéo supprimée / réservée aux adultes. Le site ouvre maintenant la vidéo dans le LECTEUR OFFICIEL de TikTok
