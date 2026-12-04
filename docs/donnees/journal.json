@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T16:07:08+01:00",
+   "niveau": "info",
+   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-04T15:55:01+01:00",
    "niveau": "info",
    "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."

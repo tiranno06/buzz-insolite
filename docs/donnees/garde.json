@@ -2,17 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "sujet": "0740ddcc23",
-    "format": "buzz",
-    "etape": "auto",
-    "origine": "site",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-04T15:42:14+01:00",
-   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
     "sujet": "64e9033e52",
     "format": "buzz",
     "etape": "auto",
@@ -24,7 +13,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-04T15:55:01+01:00",
+  "le": "2026-12-04T16:07:08+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
