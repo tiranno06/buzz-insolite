@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-04T07:24:17+01:00",
+ "maj": "2026-12-04T07:57:01+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:20:55+01:00"
+   "le": "2026-12-04T07:53:55+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:20:59+01:00"
+   "le": "2026-12-04T07:53:59+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:03+01:00"
+   "le": "2026-12-04T07:54:02+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:06+01:00"
+   "le": "2026-12-04T07:54:06+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:09+01:00"
+   "le": "2026-12-04T07:54:09+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T07:21:12+01:00"
+   "le": "2026-12-04T07:54:11+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:15+01:00"
+   "le": "2026-12-04T07:54:15+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:19+01:00"
+   "le": "2026-12-04T07:54:18+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:22+01:00"
+   "le": "2026-12-04T07:54:22+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:26+01:00"
+   "le": "2026-12-04T07:54:25+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:29+01:00"
+   "le": "2026-12-04T07:54:29+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:32+01:00"
+   "le": "2026-12-04T07:54:32+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:36+01:00"
+   "le": "2026-12-04T07:54:35+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T07:21:39+01:00"
+   "le": "2026-12-04T07:54:38+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:42+01:00"
+   "le": "2026-12-04T07:54:42+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:45+01:00"
+   "le": "2026-12-04T07:54:46+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:49+01:00"
+   "le": "2026-12-04T07:54:49+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:52+01:00"
+   "le": "2026-12-04T07:54:53+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:56+01:00"
+   "le": "2026-12-04T07:54:57+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:21:59+01:00"
+   "le": "2026-12-04T07:55:00+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:03+01:00"
+   "le": "2026-12-04T07:55:03+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:06+01:00"
+   "le": "2026-12-04T07:55:07+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:10+01:00"
+   "le": "2026-12-04T07:55:10+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:13+01:00"
+   "le": "2026-12-04T07:55:13+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:16+01:00"
+   "le": "2026-12-04T07:55:17+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:19+01:00"
+   "le": "2026-12-04T07:55:20+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:23+01:00"
+   "le": "2026-12-04T07:55:24+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T07:22:27+01:00"
+   "le": "2026-12-04T07:55:27+01:00"
   }
  },
  "lues": 809,
@@ -147,7 +147,7 @@
  "sujets": [
   {
    "titre": "Affaire Jensen Huang : tensions géopolitiques et Congrès",
-   "resume": "Le PDG de Nvidia, Jensen Huang, a témoigné devant le Sénat américain sur des soupçons de compromission avec une ancienne employée accusée d'espionnage pour la Chine. Les sénateurs, dont Elizabeth Warren, ont interrogé Huang sur ses relations passées et leur impact sur la sécurité nationale.",
+   "resume": "Le PDG de Nvidia, Jensen Huang, a témoigné devant le Sénat américain sur une possible compromission avec un espion chinois. Des sénateurs comme Elizabeth Warren et Ruben Gallego menacent d’enquêtes supplémentaires.",
    "mots_cles": [
     "Nvidia",
     "espionnage",
@@ -166,73 +166,31 @@
     "nvidiaespionnagechinecongrestech",
     "jensenhuang"
    ],
-   "insolite": 8,
-   "categorie": "tech",
+   "insolite": 7,
+   "categorie": "politique",
    "ville_france": "",
    "videos": [
     {
      "id": "7715108982876114190",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 2400000,
-     "jaime": 172400,
-     "commentaires": 5671,
-     "partages": 8233,
+     "vues": 3500000,
+     "jaime": 250200,
+     "commentaires": 8272,
+     "partages": 12500,
      "date": 1796313806,
      "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
     },
     {
-     "id": "7715040833627606285",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 2800000,
-     "jaime": 284000,
-     "commentaires": 2280,
-     "partages": 4775,
-     "date": 1796297943,
-     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
-    },
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1700000,
-     "jaime": 235700,
-     "commentaires": 2975,
-     "partages": 12100,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7715118171279068429",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715118171279068429",
-     "vues": 1200000,
-     "jaime": 59400,
-     "commentaires": 2058,
-     "partages": 2637,
-     "date": 1796315941,
-     "texte": "Nvidia CEO Jensen Huang testified before Congress Thursday amid national security and potential chip smuggling concerns. #jensenhuang",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715118171279068429?description=1&music_info=1"
-    },
-    {
      "id": "7715127233479707918",
      "compte": "cbsnews",
      "url": "https://www.tiktok.com/@cbsnews/video/7715127233479707918",
-     "vues": 922300,
-     "jaime": 48300,
-     "commentaires": 672,
-     "partages": 5600,
+     "vues": 3600000,
+     "jaime": 182300,
+     "commentaires": 2444,
+     "partages": 22000,
      "date": 1796318051,
      "texte": "Asked by Sen. Chris Van Hollen (D-MD) about the timeline of his sexual relationship with Alice Huang, the former head of Megaspeed accused of having ties to Chinese intelligence, Nvidia CEO Jensen Huang said it began around late 2024 and ended in late 2025 or early 2026. Van Hollen asked if Huang would agree that a sexual relationship “with a big recipient of Nvidia chips is not normal.” Huang rep",
      "sous_seuils": true,
@@ -240,36 +198,46 @@
      "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
     },
     {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 1400000,
-     "jaime": 136000,
-     "commentaires": 2405,
-     "partages": 10500,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "id": "7715118171279068429",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715118171279068429",
+     "vues": 1900000,
+     "jaime": 90900,
+     "commentaires": 3048,
+     "partages": 4753,
+     "date": 1796315941,
+     "texte": "Nvidia CEO Jensen Huang testified before Congress Thursday amid national security and potential chip smuggling concerns. #jensenhuang",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715118171279068429?description=1&music_info=1"
+    },
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1800000,
+     "jaime": 243700,
+     "commentaires": 3105,
+     "partages": 12500,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "3bc3b3c3a9",
-   "score": 7839,
-   "derniere_vue": 1796336416.2867448,
-   "vues": 10422300,
-   "jaime": 935800,
-   "commentaires": 16061,
+   "score": 5076,
+   "derniere_vue": 1796367413.193445,
+   "vues": 10800000,
+   "jaime": 767100,
+   "commentaires": 16869,
    "hashtags_viraux": [
     "jensenhuang"
    ],
-   "medias": 15,
-   "tendance": {
-    "recherche": "dow jones industrial average",
-    "pays": "US",
-    "trafic": "2000+"
-   },
+   "medias": 16,
+   "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T23:20:25+01:00"
   },
@@ -366,6 +334,175 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-04T05:23:15+01:00"
+  },
+  {
+   "titre": "Spotify Wrapped 2026 : tendances et jumeaux musicaux",
+   "resume": "Les 10 titres les plus écoutés sur Spotify en France en 2026 sont révélés. Une application permet aussi de trouver ses 'jumeaux audio' selon ses goûts musicaux.",
+   "mots_cles": [
+    "Spotify",
+    "Wrapped",
+    "2026",
+    "musique",
+    "France"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Wrapped",
+    "2026",
+    "music",
+    "France"
+   ],
+   "hashtags": [
+    "spotifywrapped2026musiquefrancetendance"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714837454276152589",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
+     "vues": 6500000,
+     "jaime": 678600,
+     "commentaires": 6495,
+     "partages": 19300,
+     "date": 1796250599,
+     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+    },
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1800000,
+     "jaime": 245300,
+     "commentaires": 1238,
+     "partages": 3126,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    },
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1500000,
+     "jaime": 160200,
+     "commentaires": 570,
+     "partages": 4034,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    },
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1800000,
+     "jaime": 239200,
+     "commentaires": 3033,
+     "partages": 12300,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 143100,
+     "commentaires": 3681,
+     "partages": 6545,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    },
+    {
+     "id": "7715133864045317389",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715133864045317389",
+     "vues": 1100000,
+     "jaime": 51400,
+     "commentaires": 1659,
+     "partages": 10500,
+     "date": 1796319599,
+     "texte": "“You want us to believe you’re this naive? I don’t mean any disrespect, but do you think Elvis is still alive?” Sen. Kennedy (R-LA) said to Nvidia CEO Jensen Huang after he testified that he had no suspicions about Alice Huang, the suspected Chinese spy he had an affair with. #jensenhuang ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715133864045317389?description=1&music_info=1"
+    },
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 1300000,
+     "jaime": 123900,
+     "commentaires": 2258,
+     "partages": 9515,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    },
+    {
+     "id": "7714654975632346381",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
+     "vues": 1300000,
+     "jaime": 156700,
+     "commentaires": 1683,
+     "partages": 4942,
+     "date": 1796208180,
+     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
+    },
+    {
+     "id": "7714762114191084822",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
+     "vues": 1600000,
+     "jaime": 127500,
+     "commentaires": 958,
+     "partages": 59600,
+     "date": 1796241600,
+     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "7e19a9b02b",
+   "score": 2173,
+   "derniere_vue": 1796367413.193445,
+   "vues": 18000000,
+   "jaime": 1925900,
+   "commentaires": 21575,
+   "hashtags_viraux": [
+    "mamdani",
+    "nyc",
+    "newyork",
+    "spotify",
+    "spotifywrapped"
+   ],
+   "medias": 20,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T07:57:01+01:00"
   },
   {
    "titre": "Enfant retrouve ses cheveux après traitement cancer",
@@ -760,149 +897,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T17:16:44+01:00"
-  },
-  {
-   "titre": "Spotify Wrapped 2026 : Bad Bunny en tête",
-   "resume": "Spotify Wrapped 2026 révèle que Bad Bunny est l'artiste le plus écouté de l'année. La fonctionnalité *Audio Twins* permet aussi aux utilisateurs de découvrir des inconnus partageant leurs goûts musicaux.",
-   "mots_cles": [
-    "Spotify",
-    "Wrapped",
-    "Bad Bunny",
-    "musique",
-    "Audio Twins"
-   ],
-   "mots_cles_en": [
-    "Spotify",
-    "Wrapped",
-    "Bad Bunny",
-    "music",
-    "Audio Twins"
-   ],
-   "hashtags": [
-    "spotifywrappedbadbunnymusique2026streaming",
-    "audiotwins"
-   ],
-   "insolite": 4,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1800000,
-     "jaime": 239200,
-     "commentaires": 3033,
-     "partages": 12300,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7714691472519384333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
-     "vues": 1100000,
-     "jaime": 143100,
-     "commentaires": 3681,
-     "partages": 6545,
-     "date": 1796216620,
-     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
-    },
-    {
-     "id": "7715133864045317389",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715133864045317389",
-     "vues": 1100000,
-     "jaime": 51400,
-     "commentaires": 1659,
-     "partages": 10500,
-     "date": 1796319599,
-     "texte": "“You want us to believe you’re this naive? I don’t mean any disrespect, but do you think Elvis is still alive?” Sen. Kennedy (R-LA) said to Nvidia CEO Jensen Huang after he testified that he had no suspicions about Alice Huang, the suspected Chinese spy he had an affair with. #jensenhuang ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715133864045317389?description=1&music_info=1"
-    },
-    {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 1300000,
-     "jaime": 123900,
-     "commentaires": 2258,
-     "partages": 9515,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
-    },
-    {
-     "id": "7714654975632346381",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714654975632346381",
-     "vues": 1300000,
-     "jaime": 156700,
-     "commentaires": 1683,
-     "partages": 4942,
-     "date": 1796208180,
-     "texte": "More than 560 alleged members of the notorious Barrio 18 criminal gang are facing trial in El Salvador in a sweeping case involving more than 14,000 alleged crimes. The defendants are accused of offenses including murder and extortion, with some charges dating back to 2012. More than 470 are being held in custody, while around 90 are being tried in absentia. The proceedings mark the country’s seco",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
-    },
-    {
-     "id": "7715101372097613069",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
-     "vues": 1300000,
-     "jaime": 137700,
-     "commentaires": 486,
-     "partages": 3462,
-     "date": 1796312035,
-     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
-    },
-    {
-     "id": "7714762114191084822",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
-     "vues": 1600000,
-     "jaime": 127500,
-     "commentaires": 958,
-     "partages": 59600,
-     "date": 1796241600,
-     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "da30976ce9",
-   "score": 1107,
-   "derniere_vue": 1796343680.8430946,
-   "vues": 9500000,
-   "jaime": 979500,
-   "commentaires": 13758,
-   "hashtags_viraux": [
-    "jensenhuang"
-   ],
-   "medias": 17,
-   "tendance": {
-    "recherche": "spotify",
-    "pays": "FR",
-    "trafic": "1000+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T01:21:29+01:00"
   },
   {
    "titre": "Police de Masontown : démission après réduction drastique",
@@ -2788,62 +2782,6 @@
    "vu_le": "2026-11-28T08:01:39+01:00"
   },
   {
-   "titre": "Divorce de Pink et Carey Hart après 20 ans",
-   "resume": "Pink et Carey Hart seraient en passe de divorcer après près de deux décennies de mariage. Les sources évoquent un accord sur la garde des enfants, bien qu'aucun dépôt de dossier officiel ne soit confirmé.",
-   "mots_cles": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "célébrités",
-    "famille"
-   ],
-   "mots_cles_en": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "celebrities",
-    "family"
-   ],
-   "hashtags": [
-    "pinkdivorce",
-    "careyhart",
-    "célébritésusa",
-    "rupture20ans",
-    "famillehart"
-   ],
-   "insolite": 5,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 2200000,
-     "jaime": 283800,
-     "commentaires": 2493,
-     "partages": 12200,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "1ba217dde7",
-   "score": 264,
-   "derniere_vue": 1796365448.732838,
-   "vues": 2200000,
-   "jaime": 283800,
-   "commentaires": 2493,
-   "hashtags_viraux": [],
-   "medias": 12,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T07:24:17+01:00"
-  },
-  {
    "titre": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced",
    "resume": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced in a statement. His loved ones said he passed away surrounded by his wife, Shakira, his children and grandchildren, ‘all of whom he loved so very much’. The Oscar-winning star enjoyed a remarkable career spanning almost eight decades, appearing in more than 100 films and becoming one of the most recognizable",
    "mots_cles": [],
@@ -3031,6 +2969,58 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-03T13:15:04+01:00"
+  },
+  {
+   "titre": "Divorce de Pink et Carey Hart après 20 ans",
+   "resume": "Pink et Carey Hart seraient en passe de divorcer après deux décennies de mariage. Les sources évoquent un accord sur la garde des enfants, bien qu’aucun dépôt officiel ne soit confirmé.",
+   "mots_cles": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "people",
+    "célébrités"
+   ],
+   "mots_cles_en": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "celebrities",
+    "split"
+   ],
+   "hashtags": [
+    "pinkcareyhartdivorcepeoplecélébrités"
+   ],
+   "insolite": 3,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 2200000,
+     "jaime": 287200,
+     "commentaires": 2526,
+     "partages": 12300,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1ba217dde7",
+   "score": 243,
+   "derniere_vue": 1796367413.193445,
+   "vues": 2200000,
+   "jaime": 287200,
+   "commentaires": 2526,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T07:24:17+01:00"
   },
   {
    "titre": "Espagne : victoire relative du Parti populaire",
@@ -3632,6 +3622,72 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T14:19:55+01:00"
+  },
+  {
+   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Une immersion montre son quotidien entre entraînement et réseaux sociaux.",
+   "mots_cles": [
+    "sport",
+    "créateur",
+    "Diamant Blazi",
+    "3x3",
+    "réseaux"
+   ],
+   "mots_cles_en": [
+    "sport",
+    "content creator",
+    "Diamant Blazi",
+    "3x3",
+    "social media"
+   ],
+   "hashtags": [
+    "sportcréateurdiamantblazi3x3réseaux"
+   ],
+   "insolite": 4,
+   "categorie": "sport",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 1600000,
+     "jaime": 158400,
+     "commentaires": 2624,
+     "partages": 12100,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    },
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1700000,
+     "jaime": 241500,
+     "commentaires": 1214,
+     "partages": 3075,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "bda123de74",
+   "score": 180,
+   "derniere_vue": 1796367413.193445,
+   "vues": 3300000,
+   "jaime": 399900,
+   "commentaires": 3838,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T07:57:01+01:00"
   },
   {
    "titre": "Justice : Cour suprême examine interdiction AR-15",
@@ -7416,62 +7472,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T12:45:55+01:00"
-  },
-  {
-   "titre": "Sportifs pros et créateurs de contenu",
-   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Une immersion montre comment il concilie entraînement et production vidéo pour toucher un large public.",
-   "mots_cles": [
-    "sport",
-    "créateur",
-    "France",
-    "basket",
-    "réseaux sociaux"
-   ],
-   "mots_cles_en": [
-    "sports",
-    "content creator",
-    "France",
-    "basketball",
-    "social media"
-   ],
-   "hashtags": [
-    "sportcréateurfrancebasketréseaux"
-   ],
-   "insolite": 5,
-   "categorie": "sport",
-   "ville_france": "France (Paris ou région parisienne)",
-   "videos": [
-    {
-     "id": "7714408113197026582",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
-     "vues": 1700000,
-     "jaime": 241500,
-     "commentaires": 1214,
-     "partages": 3075,
-     "date": 1796152186,
-     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "06b3d96b4a",
-   "score": 39,
-   "derniere_vue": 1796350937.5918765,
-   "vues": 1700000,
-   "jaime": 241500,
-   "commentaires": 1214,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": {
-    "recherche": "fédération sport automobile",
-    "pays": "FR",
-    "trafic": "2000+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T03:22:26+01:00"
   },
   {
    "titre": "Distributeur de plats avec accessoires érotiques",

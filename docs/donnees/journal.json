@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T07:57:07+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 139 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
    "date": "2026-12-04T07:24:20+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 139 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
@@ -994,11 +999,6 @@
    "date": "2026-11-25T22:22:53+01:00",
    "niveau": "info",
    "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : groq, gemini ; voient : gemini)."
-  },
-  {
-   "date": "2026-11-25T22:22:27+01:00",
-   "niveau": "attention",
-   "texte": "🛡️ « Condamnation vandalisme Vierge Porto-Vecchio » non publiée : contrôle avant publication : règle(s) non respectée(s) : vidéo de 43 s : il faut PLUS d'1 minute ; vidéo trop courte (43 s)"
   }
  ]
 }
