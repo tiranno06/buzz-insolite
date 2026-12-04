@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-04T01:21:29+01:00",
+ "maj": "2026-12-04T03:22:26+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:02+01:00"
+   "le": "2026-12-04T03:19:04+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:06+01:00"
+   "le": "2026-12-04T03:19:07+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:10+01:00"
+   "le": "2026-12-04T03:19:11+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:14+01:00"
+   "le": "2026-12-04T03:19:14+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:18+01:00"
+   "le": "2026-12-04T03:19:18+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T01:18:22+01:00"
+   "le": "2026-12-04T03:19:21+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:26+01:00"
+   "le": "2026-12-04T03:19:26+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:30+01:00"
+   "le": "2026-12-04T03:19:29+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:34+01:00"
+   "le": "2026-12-04T03:19:33+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:38+01:00"
+   "le": "2026-12-04T03:19:37+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:42+01:00"
+   "le": "2026-12-04T03:19:42+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:46+01:00"
+   "le": "2026-12-04T03:19:45+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:49+01:00"
+   "le": "2026-12-04T03:19:49+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T01:18:53+01:00"
+   "le": "2026-12-04T03:19:52+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:18:57+01:00"
+   "le": "2026-12-04T03:19:56+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:00+01:00"
+   "le": "2026-12-04T03:20:00+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:05+01:00"
+   "le": "2026-12-04T03:20:06+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:09+01:00"
+   "le": "2026-12-04T03:20:10+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:13+01:00"
+   "le": "2026-12-04T03:20:13+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:17+01:00"
+   "le": "2026-12-04T03:20:17+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:20+01:00"
+   "le": "2026-12-04T03:20:20+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:24+01:00"
+   "le": "2026-12-04T03:20:24+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:28+01:00"
+   "le": "2026-12-04T03:20:29+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:33+01:00"
+   "le": "2026-12-04T03:20:33+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:37+01:00"
+   "le": "2026-12-04T03:20:36+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:41+01:00"
+   "le": "2026-12-04T03:20:40+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:45+01:00"
+   "le": "2026-12-04T03:20:44+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T01:19:48+01:00"
+   "le": "2026-12-04T03:20:48+01:00"
   }
  },
  "lues": 809,
@@ -397,104 +397,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-29T06:16:15+01:00"
-  },
-  {
-   "titre": "Séisme de magnitude 5,0 perturbe les décollages à LAX",
-   "resume": "Un séisme de magnitude 5,0 s'est produit au large de Los Angeles, faisant ressentir des secousses aux contrôleurs aériens qui ont annulé des atterrissages. Aucun dommage majeur n'a été signalé à ce jour.",
-   "mots_cles": [
-    "s",
-    "é",
-    "i",
-    "s",
-    "m",
-    "e"
-   ],
-   "mots_cles_en": [
-    "L",
-    "o",
-    "s",
-    " ",
-    "A",
-    "n"
-   ],
-   "hashtags": [
-    "losangeles",
-    "seisme",
-    "lax",
-    "vols"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7713298224114715935",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7713298224114715935",
-     "vues": 24000000,
-     "jaime": 2500000,
-     "commentaires": 32700,
-     "partages": 235300,
-     "date": 1795892220,
-     "texte": "An air traffic controller at Los Angeles International Airport felt the strong tremors from a 5.0-magnitude earthquake Saturday morning and told pilots approaching the runway to go around. The U.S. Geological Survey said the initial quake was reported at 9:30 a.m. about 6 miles off the coast of Manhattan Beach.",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713298224114715935?description=1&music_info=1"
-    },
-    {
-     "id": "7713314391579462925",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713314391579462925",
-     "vues": 6000000,
-     "jaime": 440100,
-     "commentaires": 3380,
-     "partages": 21900,
-     "date": 1795895954,
-     "texte": "Air traffic controllers at Los Angeles International Airport called off the landing of a passenger airliner just moments before it touched down during Saturday’s earthquake.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713314391579462925?description=1&music_info=1"
-    },
-    {
-     "id": "7713365098818981134",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7713365098818981134",
-     "vues": 4500000,
-     "jaime": 220900,
-     "commentaires": 2041,
-     "partages": 8665,
-     "date": 1795907777,
-     "texte": "The Los Angeles area experienced a preliminary 5.0 quake followed by a string of numerous aftershocks, but so far no injuries or damage have been reported.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713365098818981134?description=1&music_info=1"
-    },
-    {
-     "id": "7713317854027746593",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7713317854027746593",
-     "vues": 1700000,
-     "jaime": 157500,
-     "commentaires": 1523,
-     "partages": 6388,
-     "date": 1795896763,
-     "texte": "« Pour l'instant, aucun dégât majeur n'a été signalé » mais les pompiers sont « en mode séisme afin d'évaluer les éventuelles conséquences dans toute la ville » a déclaré Karen Bass,  maire de Los Angeles, aux États-Unis.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7713317854027746593?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "d6522ed94a",
-   "score": 2360,
-   "derniere_vue": 1796004043.5796404,
-   "vues": 36200000,
-   "jaime": 3318500,
-   "commentaires": 39644,
-   "hashtags_viraux": [],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T03:00:53+01:00"
   },
   {
    "titre": "Enfant retrouve ses cheveux après traitement cancer",
@@ -984,15 +886,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714654975632346381?description=1&music_info=1"
+    },
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1300000,
+     "jaime": 137700,
+     "commentaires": 486,
+     "partages": 3462,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "da30976ce9",
    "score": 1107,
    "derniere_vue": 1796343680.8430946,
-   "vues": 6600000,
-   "jaime": 714300,
-   "commentaires": 12314,
+   "vues": 7900000,
+   "jaime": 852000,
+   "commentaires": 12800,
    "hashtags_viraux": [
     "jensenhuang"
    ],
@@ -2910,6 +2826,58 @@
    "vu_le": "2026-12-03T13:15:04+01:00"
   },
   {
+   "titre": "Divorce Carey Hart et Pink après 20 ans",
+   "resume": "Pink et Carey Hart, mariés depuis près de deux décennies, seraient en passe de divorcer. Les termes, incluant la garde des deux enfants, seraient déjà négociés, bien qu'aucun dépôt officiel n'ait encore été fait.",
+   "mots_cles": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "people",
+    "célébrités"
+   ],
+   "mots_cles_en": [
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "celebrities",
+    "marriage"
+   ],
+   "hashtags": [
+    "divorcepeoplepinkcareyhartcélébrités"
+   ],
+   "insolite": 4,
+   "categorie": "people",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715010654716873997",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 1800000,
+     "jaime": 243700,
+     "commentaires": 2115,
+     "partages": 10700,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "1ba217dde7",
+   "score": 247,
+   "derniere_vue": 1796350937.5918765,
+   "vues": 1800000,
+   "jaime": 243700,
+   "commentaires": 2115,
+   "hashtags_viraux": [],
+   "medias": 12,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T03:22:26+01:00"
+  },
+  {
    "titre": "Espagne : victoire relative du Parti populaire",
    "resume": "Le Parti populaire d’Alberto Núñez Feijóo arrive en tête des législatives anticipées avec 132 députés, mais perd 5 sièges par rapport à 2023. Vox, parti d’extrême droite, progresse significativement dans ce scrutin marqué par une polarisation politique.",
    "mots_cles": [
@@ -3071,59 +3039,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T10:44:34+01:00"
-  },
-  {
-   "titre": "Divorce Carey et Pink après 20 ans de mariage",
-   "resume": "Pink et Carey Hart seraient en passe de divorcer après près de deux décennies de mariage. Les détails des accords, notamment la garde des enfants, seraient déjà négociés, bien qu'aucun dépôt officiel n'ait été confirmé.",
-   "mots_cles": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "people",
-    "mariage"
-   ],
-   "mots_cles_en": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "celebrities",
-    "marriage"
-   ],
-   "hashtags": [
-    "pinkcareyhartdivorcepeoplemariage",
-    "célébrités"
-   ],
-   "insolite": 2,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 1700000,
-     "jaime": 218800,
-     "commentaires": 1873,
-     "partages": 9714,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "7a595fd0ca",
-   "score": 233,
-   "derniere_vue": 1796343680.8430946,
-   "vues": 1700000,
-   "jaime": 218800,
-   "commentaires": 1873,
-   "hashtags_viraux": [],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T01:21:29+01:00"
   },
   {
    "titre": "Oscar-winning actor Michael Caine has died. Caine appeared in over 130 films over an eight",
@@ -7348,6 +7263,62 @@
    "vu_le": "2026-11-30T12:45:55+01:00"
   },
   {
+   "titre": "Sportifs pros et créateurs de contenu",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Une immersion montre comment il concilie entraînement et production vidéo pour toucher un large public.",
+   "mots_cles": [
+    "sport",
+    "créateur",
+    "France",
+    "basket",
+    "réseaux sociaux"
+   ],
+   "mots_cles_en": [
+    "sports",
+    "content creator",
+    "France",
+    "basketball",
+    "social media"
+   ],
+   "hashtags": [
+    "sportcréateurfrancebasketréseaux"
+   ],
+   "insolite": 5,
+   "categorie": "sport",
+   "ville_france": "France (Paris ou région parisienne)",
+   "videos": [
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1700000,
+     "jaime": 241500,
+     "commentaires": 1214,
+     "partages": 3075,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "06b3d96b4a",
+   "score": 39,
+   "derniere_vue": 1796350937.5918765,
+   "vues": 1700000,
+   "jaime": 241500,
+   "commentaires": 1214,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": {
+    "recherche": "fédération sport automobile",
+    "pays": "FR",
+    "trafic": "2000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T03:22:26+01:00"
+  },
+  {
    "titre": "Distributeur de plats avec accessoires érotiques",
    "resume": "Un distributeur automatique en France propose des accessoires érotiques pour combler les cases vides. Cette initiative originale vise à attirer une clientèle variée avec des produits insolites.",
    "mots_cles": [
@@ -7631,59 +7602,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T06:42:24+01:00"
-  },
-  {
-   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
-   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Son quotidien entre entraînement et réseaux sociaux montre comment les athlètes modernes gèrent cette double vie.",
-   "mots_cles": [
-    "sport",
-    "créateur",
-    "contenu",
-    "Diamant Blazi",
-    "équipe France"
-   ],
-   "mots_cles_en": [
-    "sport",
-    "content creator",
-    "Diamant Blazi",
-    "France",
-    "athlete"
-   ],
-   "hashtags": [
-    "sportcréateurcontenudiamantblaziéquipefrance",
-    "3x3"
-   ],
-   "insolite": 5,
-   "categorie": "sport",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714408113197026582",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
-     "vues": 1700000,
-     "jaime": 233100,
-     "commentaires": 1181,
-     "partages": 3006,
-     "date": 1796152186,
-     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "bda123de74",
-   "score": 27,
-   "derniere_vue": 1796336416.2867448,
-   "vues": 1700000,
-   "jaime": 233100,
-   "commentaires": 1181,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T23:20:25+01:00"
   },
   {
    "titre": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK?",
