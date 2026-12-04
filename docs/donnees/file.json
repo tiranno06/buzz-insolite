@@ -1,3 +1,334 @@
 {
- "videos": []
+ "videos": [
+  {
+   "id": "20261204-160140-1",
+   "tag": "v-20261204-160140-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261204-160140-1/buzz-20261204-160140-1.mp4",
+   "titre": "Buffett laisse 160 milliards... À qui ?",
+   "accroche": "UNE FORTUNE QUI DÉPASSE L'IMAGINAIRE",
+   "sujet_id": "2bef8ba617",
+   "sujet": "Mort de Warren Buffett et héritage philanthropique",
+   "buzz": {
+    "vues": 3800000,
+    "jaime": 371300,
+    "commentaires": 3153,
+    "score": 319
+   },
+   "description": "Découvre comment Warren Buffett a redistribué sa fortune colossale. 💰",
+   "question": "Et toi, tu donnes à des causes caritatives ?",
+   "hashtags": [
+    "#philanthropie",
+    "#fortune",
+    "#warrenbuffett",
+    "#milliardaires",
+    "#economie",
+    "#obituaire",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 73.2,
+   "sources": [
+    {
+     "media": "forbes.be",
+     "titre": "L’héritage exceptionnel de Warren Buffett va bien au-delà de l’investissement",
+     "lien": "https://www.forbes.be/fr/lheritage-exceptionnel-de-warren-buffett-va-bien-au-dela-de-linvestissement/"
+    },
+    {
+     "media": "letribunaldunet.fr",
+     "titre": "Décès de Warren Buffett : ses enfants ne recevraient que 20 millions d’euros, bien peu pour les héritiers d’une des plus grosses fortunes",
+     "lien": "https://www.letribunaldunet.fr/argent/mort-warren-buffett-heritage-enfants-fortune.html"
+    },
+    {
+     "media": "planet.fr",
+     "titre": "Warren Buffett est mort à 96 ans : sa fortune, son héritage et les 5 règles qu'il laisse aux petits investisseurs",
+     "lien": "https://www.planet.fr/warren-buffett-est-mort-a-96-ans-sa-fortune-son-heritage-et-les-5-regles-quil-laisse-aux-petits-investisseurs.3000644.817029.html"
+    },
+    {
+     "media": "tribunechretienne.com",
+     "titre": "Mort de Warren Buffett : les paradoxes d’un milliardaire généreux dont la philanthropie heurtait la doctrine de l’Église",
+     "lien": "https://tribunechretienne.com/mort-de-warren-buffett-les-paradoxes-dun-milliardaire-genereux-dont-la-philanthropie-heurtait-la-doctrine-de-leglise/"
+    },
+    {
+     "media": "stephanelarue.com",
+     "titre": "Warren Buffett : ses trois enfants héritent de la mission de donner sa fortune",
+     "lien": "https://stephanelarue.com/warren-buffett-ses-trois-enfants-heritent-de-la-mission-de-donner-sa-fortune/"
+    },
+    {
+     "media": "zamin.uz",
+     "titre": "Warren Buffett n’a pas légué sa grande fortune à ses enfants : que disait son testament ?",
+     "lien": "https://zamin.uz/fr/monde/228661-warren-buffett-na-pas-legue-sa-grande-fortune-a-ses-enfants-que-disait-son-testament.html"
+    },
+    {
+     "media": "lessentiel.lu",
+     "titre": "Warren Buffett est mort: Voilà ce que vont devenir ses 150 milliards de dollars",
+     "lien": "https://www.lessentiel.lu/fr/story/warren-buffett-est-mort-voila-ce-que-vont-devenir-ses-150-milliards-de-dollars-103677834"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "Mort de Warren Buffett : Ses trois enfants vont-ils s’entendre sur la gestion de ses 158 milliards de dollars ?",
+     "lien": "https://fr.news.yahoo.com/sport/mort-warren-buffett-trois-enfants-143949410.html"
+    },
+    {
+     "media": "msn.com",
+     "titre": "Where Will Warren Buffett’s Money Go? His Inheritance & Wealth Explained",
+     "lien": "https://www.msn.com/en-us/news/other/where-will-warren-buffett-s-money-go-his-inheritance-wealth-explained/ar-AA2iIpGx"
+    }
+   ],
+   "verification": {
+    "par": "groq:openai/gpt-oss-120b",
+    "corrigees": 10,
+    "retirees": 4,
+    "problemes": [
+     "Comparaison exagérée et non attestée par les articles ; aucun article ne mentionne que la fortune représente 100 fois le PIB français",
+     "Le chiffre exact varie selon les sources : 150 à 160 milliards de dollars. La phrase ne précise pas la source et utilise un chiffre non confirmé par tous les ar",
+     "Correct, mais redondant avec la phrase 2. La phrase 2 est plus précise et couvre déjà ce point.",
+     "Correct, mais le pourcentage exact est 99,5 % selon les articles, et la phrase ne précise pas que cela concerne les actions restantes à transférer aux fondation",
+     "Correct, mais le chiffre de 66 milliards de dollars est donné par une seule source (Associated Press) et n'est pas confirmé par les autres articles.",
+     "Faux. Buffett a promis de donner 99 % de sa fortune, mais il a modifié son plan en 2026 pour transférer toutes ses actions restantes à quatre fondations familia",
+     "Faux. Les enfants devront gérer les dons jusqu’à la fin du transfert des actions en 2034, mais la gestion des fonds caritatifs est déjà en cours et ne dépend pa",
+     "Correct, mais la phrase est trop générale. Les dons doivent être validés à l’unanimité par les trois enfants uniquement pour les actions restantes de Berkshire ",
+     "Correct, mais hors sujet par rapport au thème principal de la vidéo (héritage et philanthropie).",
+     "Correct, mais la phrase est trop vague. Les articles précisent que Buffett a financé des causes liées à l’avortement via la Susan Thompson Buffett Foundation, m"
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Wikipédia, article « Berkshire Hathaway »",
+    "Wikipédia, article « Bill Gates »",
+    "Wikipédia, article « Warren Buffett »"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Omaha, Nebraska, États-Unis",
+   "humeur": "emotion",
+   "categorie": "economie",
+   "texte": [
+    "Cent cinquante milliards de dollars",
+    "99,5 % de sa fortune partira en dons caritatifs, principalement via des fondations familiales contrôlées par ses enfants.",
+    "Warren Buffett avait déjà fait don d’au moins 66 milliards de dollars sous forme d’actions, selon Associated Press.",
+    "Warren Buffett a lancé en 2010, avec Bill et Melinda Gates, un appel pour encourager les milliardaires à partager l’essentiel de leur fortune.",
+    "Buffett a cofondé *The Giving Pledge* en 2010 avec Bill et Melinda Gates pour encourager les milliardaires à donner la majorité de leur fortune.",
+    "En 2024, Warren Buffett annonce donner 99,5 % de sa fortune à des fondations familiales.",
+    "Buffett a quitté la direction de Berkshire Hathaway fin deux mille vingt-cinq, laissant Greg Abel prendre les rênes",
+    "ses enfants devront s’accorder à l’unanimité pour toute décision concernant les dons des fondations familiales",
+    "Ses enfants vont gérer les parts restantes de cette entreprise jusqu’à l’an deux mille trente-quatre. Mais pour le moment, c’est lui qui s’en occupe.",
+    "Des dons ont déjà été promis.",
+    "Mais ils ne toucheront que 0,5 % de la fortune totale",
+    "La Susan Thompson Buffett Foundation, créée par Buffett, a financé des causes liées à l’avortement et à la contraception, notamment Planned Parenthood.",
+    "Berkshire Hathaway, l’entreprise dirigée par Buffett, est valorisée à plus de 1 200 milliards de dollars.",
+    "En 2026, il décide de vendre ses dernières parts avant 2034.",
+    "Et toi, tu donnes à des causes caritatives ? Dis-le en commentaire !"
+   ],
+   "famille": "economie",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 9,
+    "vu": "en plein jour ; ville ; repères visibles : « franceinfo » ; apres : "
+   },
+   "conflits": [],
+   "gabarit": "economie",
+   "essai": false,
+   "cree_le": "2026-12-04T17:57:11+01:00",
+   "ia_quotas": {
+    "mistral": {
+     "appels": 38,
+     "refus": 231,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "groq": {
+     "appels": 2,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "998",
+     "limite_demandes": "1000",
+     "restant_mots": "1967"
+    },
+    "gemini": {
+     "appels": 36,
+     "refus": 1,
+     "erreurs": 12
+    }
+   },
+   "fabrication_s": 6931,
+   "controles": {
+    "note": 40,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 16,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 2,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 18,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 22,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 2,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 58 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "mots mal prononcés",
+      "corrige": false,
+      "essais": 1,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 24,
+      "gravite": "grave",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 1,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le titre de la vidéo et les visuels annoncent le décès de Warren Buffett (« Décès de Warren Buffett  ; L'image 1 affiche de manière erronée et mensongère 'Décès de Warren Buffett',",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 9,
+    "restants": 3,
+    "graves_restants": 3
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 4,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3ABill_Gates_-_Nov._8%2C_2019.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Bill Gates »",
+     "releve_le": "2026-12-04T17:57:11+01:00"
+    },
+    {
+     "ecran": 7,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3AOmahaKiewitPlaza.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Berkshire Hathaway »",
+     "releve_le": "2026-12-04T17:57:11+01:00"
+    },
+    {
+     "ecran": 8,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3AWarren_Buffett%27s_Senior_Yearbook_photo_%28cropped%29.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Warren Buffett »",
+     "releve_le": "2026-12-04T17:57:11+01:00"
+    }
+   ],
+   "couverture_ms": 800,
+   "durees": {
+    "articles": 0,
+    "ecriture": 96,
+    "texte": 231,
+    "images": 1019,
+    "voix": 1193,
+    "montage": 346,
+    "controle_final": 4957,
+    "regles": 1,
+    "chef": 75,
+    "rangement": 10
+   },
+   "refaite": null,
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261204-160140-1.json"
+  }
+ ]
 }
