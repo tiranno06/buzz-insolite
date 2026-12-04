@@ -1,145 +1,145 @@
 {
- "maj": "2026-12-04T09:55:13+01:00",
+ "maj": "2026-12-04T11:56:18+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:51:59+01:00"
+   "le": "2026-12-04T11:53:01+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:03+01:00"
+   "le": "2026-12-04T11:53:05+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:06+01:00"
+   "le": "2026-12-04T11:53:08+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:10+01:00"
+   "le": "2026-12-04T11:53:12+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:13+01:00"
+   "le": "2026-12-04T11:53:15+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T09:52:16+01:00"
+   "le": "2026-12-04T11:53:18+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:20+01:00"
+   "le": "2026-12-04T11:53:21+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:23+01:00"
+   "le": "2026-12-04T11:53:24+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:27+01:00"
+   "le": "2026-12-04T11:53:27+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:30+01:00"
+   "le": "2026-12-04T11:53:30+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:34+01:00"
+   "le": "2026-12-04T11:53:34+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:38+01:00"
+   "le": "2026-12-04T11:53:38+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:43+01:00"
+   "le": "2026-12-04T11:53:41+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T09:52:46+01:00"
+   "le": "2026-12-04T11:53:44+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:50+01:00"
+   "le": "2026-12-04T11:53:48+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:54+01:00"
+   "le": "2026-12-04T11:53:52+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:52:58+01:00"
+   "le": "2026-12-04T11:53:55+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:02+01:00"
+   "le": "2026-12-04T11:53:58+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:06+01:00"
+   "le": "2026-12-04T11:54:02+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:10+01:00"
+   "le": "2026-12-04T11:54:05+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:13+01:00"
+   "le": "2026-12-04T11:54:08+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:17+01:00"
+   "le": "2026-12-04T11:54:12+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:21+01:00"
+   "le": "2026-12-04T11:54:15+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:25+01:00"
+   "le": "2026-12-04T11:54:24+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:28+01:00"
+   "le": "2026-12-04T11:54:27+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:32+01:00"
+   "le": "2026-12-04T11:54:30+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:36+01:00"
+   "le": "2026-12-04T11:54:34+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T09:53:39+01:00"
+   "le": "2026-12-04T11:54:37+01:00"
   }
  },
  "lues": 809,
@@ -224,15 +224,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7715146336202427662",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715146336202427662",
+     "vues": 1200000,
+     "jaime": 56000,
+     "commentaires": 2914,
+     "partages": 1368,
+     "date": 1796322499,
+     "texte": "Sen. Ruben Gallego threatened Nvidia CEO Jensen Huang with further investigations when the new Democratic Congress begins in January. #jensenhuang",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715146336202427662?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "3bc3b3c3a9",
    "score": 5076,
    "derniere_vue": 1796367413.193445,
-   "vues": 10800000,
-   "jaime": 767100,
-   "commentaires": 16869,
+   "vues": 12000000,
+   "jaime": 823100,
+   "commentaires": 19783,
    "hashtags_viraux": [
     "jensenhuang"
    ],
@@ -1129,6 +1143,62 @@
    "vu_le": "2026-12-04T09:55:13+01:00"
   },
   {
+   "titre": "Sauvetage moto sur voie ferrée au Vietnam",
+   "resume": "Un homme sauve un motocycliste inconscient sur des voies ferrées au Vietnam, juste avant le passage d'un train. L'accident s'est produit alors que le passage à niveau était fermé.",
+   "mots_cles": [
+    "sauvetage",
+    "accident",
+    "train",
+    "Vietnam",
+    "moto"
+   ],
+   "mots_cles_en": [
+    "rescue",
+    "accident",
+    "train",
+    "Vietnam",
+    "motorcycle"
+   ],
+   "hashtags": [
+    "sauvetagevietnamaccidentinsolitetrain",
+    "moto"
+   ],
+   "insolite": 8,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715245507714534670",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
+     "vues": 4400000,
+     "jaime": 335600,
+     "commentaires": 3008,
+     "partages": 9919,
+     "date": 1796345589,
+     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "c627fed12a",
+   "score": 805,
+   "derniere_vue": 1796381770.3961842,
+   "vues": 4400000,
+   "jaime": 335600,
+   "commentaires": 3008,
+   "hashtags_viraux": [
+    "train",
+    "vietnam"
+   ],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T11:56:18+01:00"
+  },
+  {
    "titre": "Arrestation violente d’une mère devant son enfant aux États-Unis",
    "resume": "Un adjoint du shérif de Colorado est filmé en train d’arrêter violemment une jeune mère pour un stationnement incorrect, devant son enfant terrifié. L’incident suscite une vive polémique.",
    "mots_cles": [
@@ -1315,6 +1385,97 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T20:23:28+01:00"
+  },
+  {
+   "titre": "Spotify Wrapped 2026 : sons populaires en France",
+   "resume": "Les 10 titres les plus écoutés sur Spotify en France en 2026 sont révélés, reflétant les tendances musicales de l'année. Une application permet aussi de trouver ses 'Audio Twins' selon ses goûts.",
+   "mots_cles": [
+    "Spotify",
+    "Wrapped",
+    "musique",
+    "France",
+    "2026"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Wrapped",
+    "music",
+    "France",
+    "2026"
+   ],
+   "hashtags": [
+    "spotifymusiquewrapped2026francetendance",
+    "audiotwins"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 1800000,
+     "jaime": 247400,
+     "commentaires": 3142,
+     "partages": 12600,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1600000,
+     "jaime": 171000,
+     "commentaires": 602,
+     "partages": 4298,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    },
+    {
+     "id": "7714691472519384333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
+     "vues": 1100000,
+     "jaime": 141300,
+     "commentaires": 3606,
+     "partages": 6470,
+     "date": 1796216620,
+     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "2f16f44349",
+   "score": 646,
+   "derniere_vue": 1796381770.3961842,
+   "vues": 4500000,
+   "jaime": 559700,
+   "commentaires": 7350,
+   "hashtags_viraux": [
+    "mamdani",
+    "nyc",
+    "newyork",
+    "spotify",
+    "spotifywrapped"
+   ],
+   "medias": 17,
+   "tendance": {
+    "recherche": "bad bunny",
+    "pays": "GB",
+    "trafic": "100+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T11:56:18+01:00"
   },
   {
    "titre": "Enfant agressé par chiens non tenus en laisse",
@@ -2068,76 +2229,6 @@
    "vu_le": "2026-12-02T02:26:52+01:00"
   },
   {
-   "titre": "Culture : Top 10 des titres Spotify France 2026",
-   "resume": "Spotify a révélé son classement annuel des morceaux les plus écoutés en France pour 2026. Bad Bunny domine le classement des artistes les plus streamés dans le monde.",
-   "mots_cles": [
-    "Spotify",
-    "musique",
-    "classement",
-    "Bad Bunny",
-    "2026"
-   ],
-   "mots_cles_en": [
-    "Spotify",
-    "music",
-    "chart",
-    "Bad Bunny",
-    "2026"
-   ],
-   "hashtags": [
-    "spotify",
-    "musique",
-    "top10",
-    "badbunny",
-    "culture"
-   ],
-   "insolite": 2,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1300000,
-     "jaime": 176700,
-     "commentaires": 2033,
-     "partages": 9091,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7714691472519384333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714691472519384333",
-     "vues": 1100000,
-     "jaime": 141300,
-     "commentaires": 3606,
-     "partages": 6470,
-     "date": 1796216620,
-     "texte": "Spotify Wrapped 2026 has officially arrived, giving users a personalized look back at the music, artists and podcasts that defined their year. Bad Bunny has claimed the top spot as the world’s most-streamed artist, with the annual rankings revealing which musicians and tracks dominated listening habits around the globe. The interactive experience also allows users to revisit their most-played song",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714691472519384333?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "28e049532b",
-   "score": 366,
-   "derniere_vue": 1796292807.9434905,
-   "vues": 2400000,
-   "jaime": 318000,
-   "commentaires": 5639,
-   "hashtags_viraux": [],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T11:13:37+01:00"
-  },
-  {
    "titre": "États-Unis : séisme secoue la Californie",
    "resume": "Un séisme de magnitude 5,0 a frappé le sud de la Californie, provoquant des secousses et des perturbations. Aucun dégât majeur n’a été signalé, mais les autorités restent en alerte.",
    "mots_cles": [
@@ -2727,56 +2818,6 @@
    },
    "statut": "nouveau",
    "vu_le": "2026-12-02T00:25:40+01:00"
-  },
-  {
-   "titre": "Résidence senior : les aînés jouent à GTA",
-   "resume": "Des résidents d'une maison de retraite ont été filmés en train de jouer à Grand Theft Auto, montrant que les jeux vidéo attirent aussi les plus âgés. La vidéo a rapidement fait le buzz sur les réseaux.",
-   "mots_cles": [
-    "seniors GTA",
-    "jeux vidéo seniors",
-    "résidence senior"
-   ],
-   "mots_cles_en": [
-    "senior GTA",
-    "elderly video games",
-    "senior residence"
-   ],
-   "hashtags": [
-    "seniors",
-    "gta",
-    "gaming"
-   ],
-   "insolite": 7,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7712936506985319719",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712936506985319719",
-     "vues": 5000000,
-     "jaime": 518600,
-     "commentaires": 3051,
-     "partages": 202900,
-     "date": 1795807974,
-     "texte": "Qui a dit que les mamies et papis ne pouvaient pas jouer à GTA ? On a infiltré une résidence sénior et il s’y passe des trucs trèèèès chauds | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712936506985319719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "6f40f3e14e",
-   "score": 272,
-   "derniere_vue": 1796031863.9311597,
-   "vues": 5000000,
-   "jaime": 518600,
-   "commentaires": 3051,
-   "hashtags_viraux": [],
-   "medias": 7,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-28T08:01:39+01:00"
   },
   {
    "titre": "Sir Michael Caine has died peacefully at his home in London, aged 93, his family announced",
@@ -3619,72 +3660,6 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-01T14:19:55+01:00"
-  },
-  {
-   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
-   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Une immersion montre son quotidien entre entraînement et réseaux sociaux.",
-   "mots_cles": [
-    "sport",
-    "créateur",
-    "Diamant Blazi",
-    "3x3",
-    "réseaux"
-   ],
-   "mots_cles_en": [
-    "sport",
-    "content creator",
-    "Diamant Blazi",
-    "3x3",
-    "social media"
-   ],
-   "hashtags": [
-    "sportcréateurdiamantblazi3x3réseaux"
-   ],
-   "insolite": 4,
-   "categorie": "sport",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 1600000,
-     "jaime": 158400,
-     "commentaires": 2624,
-     "partages": 12100,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
-    },
-    {
-     "id": "7714408113197026582",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
-     "vues": 1700000,
-     "jaime": 241500,
-     "commentaires": 1214,
-     "partages": 3075,
-     "date": 1796152186,
-     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "bda123de74",
-   "score": 180,
-   "derniere_vue": 1796367413.193445,
-   "vues": 3300000,
-   "jaime": 399900,
-   "commentaires": 3838,
-   "hashtags_viraux": [],
-   "medias": 3,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T07:57:01+01:00"
   },
   {
    "titre": "Justice : Cour suprême examine interdiction AR-15",
@@ -4728,56 +4703,6 @@
    "vu_le": "2026-12-03T01:18:28+01:00"
   },
   {
-   "titre": "Marine sort son album 'Le feu, le brasier, le magma'",
-   "resume": "La chanteuse Marine annonce la sortie de son nouvel album et une tournée en France, dont un concert au Zénith de Paris le 7 mars. Un nouveau single accompagne la sortie.",
-   "mots_cles": [
-    "Marine album",
-    "Le feu le brasier le magma",
-    "tournée Zénith Paris"
-   ],
-   "mots_cles_en": [
-    "Marine album",
-    "The fire the magma",
-    "Paris Zenith tour"
-   ],
-   "hashtags": [
-    "marine",
-    "album",
-    "concert"
-   ],
-   "insolite": 3,
-   "categorie": "culture",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7712829085390572822",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7712829085390572822",
-     "vues": 2600000,
-     "jaime": 219400,
-     "commentaires": 1311,
-     "partages": 16300,
-     "date": 1795856400,
-     "texte": "@marinedmusique et sa technique pour s’endormir paisiblement… Un nouvel épisode de Wake Up! est dispo sur la chaîne YouTube de Konbini. Retrouvez Marine avec son nouvel album Le feu, le brasier, le magma, disponible le 27 novembre, et en tournée dans toute la France, avec un Zénith de Paris le 7 mars 2027 ! Merci à Uchronia, studio d’architecture et de design, qui nous a accueillis dans son appart",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7712829085390572822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "dc7e858cde",
-   "score": 137,
-   "derniere_vue": 1796031863.9311597,
-   "vues": 2600000,
-   "jaime": 219400,
-   "commentaires": 1311,
-   "hashtags_viraux": [],
-   "medias": 8,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-11-30T10:44:34+01:00"
-  },
-  {
    "titre": "Affaire Depardieu : plainte pour viols confirmée en appel",
    "resume": "Charlotte Arnould, première plaignante contre Gérard Depardieu pour viols, obtient gain de cause en appel après huit ans de procédure. L'acteur maintient une relation consentie.",
    "mots_cles": [
@@ -5637,6 +5562,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-03T03:20:14+01:00"
+  },
+  {
+   "titre": "Sportifs pros et créateurs de contenu : le cas Diamant Blazi",
+   "resume": "Diamant Blazi, basketteur en équipe de France 3x3, allie carrière sportive et création de contenu. Son quotidien entre entraînement et réseaux sociaux est mis en lumière.",
+   "mots_cles": [
+    "sport",
+    "réseaux sociaux",
+    "Diamant Blazi",
+    "équipe France",
+    "3x3"
+   ],
+   "mots_cles_en": [
+    "sports",
+    "social media",
+    "Diamant Blazi",
+    "France team",
+    "3x3"
+   ],
+   "hashtags": [
+    "sportréseauxblazifranceinspiration",
+    "3x3"
+   ],
+   "insolite": 5,
+   "categorie": "sport",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714408113197026582",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7714408113197026582",
+     "vues": 1800000,
+     "jaime": 250300,
+     "commentaires": 1250,
+     "partages": 3200,
+     "date": 1796152186,
+     "texte": "Peut-on être sportif de haut niveau et créateur de contenu ? Diamant Blazi, basketteur en équipe de France 3x3, répond à cette question. Notre journaliste @NJ l’a suivi lors d’un entraînement un peu spécial. 🏀🎥 | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714408113197026582?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "bda123de74",
+   "score": 100,
+   "derniere_vue": 1796381770.3961842,
+   "vues": 1800000,
+   "jaime": 250300,
+   "commentaires": 1250,
+   "hashtags_viraux": [],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T07:57:01+01:00"
   },
   {
    "titre": "Pakistan : premier astronaute en orbite revient",
@@ -7421,62 +7399,6 @@
    "vu_le": "2026-12-03T17:16:44+01:00"
   },
   {
-   "titre": "Distributeur automatique avec sex-toys en France",
-   "resume": "Un distributeur de plats en France propose des sex-toys pour compléter les achats, créant un buzz sur les réseaux. Cette initiative insolite vise à cibler tous les publics, hommes, femmes et couples.",
-   "mots_cles": [
-    "distributeur",
-    "sex-toys",
-    "France",
-    "insolite",
-    "commerce"
-   ],
-   "mots_cles_en": [
-    "vending machine",
-    "sex toys",
-    "France",
-    "insolite",
-    "business"
-   ],
-   "hashtags": [
-    "distributeurinsolite",
-    "sextoysfrance",
-    "actualitéinsolite",
-    "commercecréatif",
-    "buzzréseaux"
-   ],
-   "insolite": 9,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714762114191084822",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
-     "vues": 1500000,
-     "jaime": 120900,
-     "commentaires": 963,
-     "partages": 56700,
-     "date": 1796241600,
-     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "06d8f3102f",
-   "score": 38,
-   "derniere_vue": 1796329155.696883,
-   "vues": 1500000,
-   "jaime": 120900,
-   "commentaires": 963,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-03T21:19:25+01:00"
-  },
-  {
    "titre": "Survivante d’avion crash raconte son histoire",
    "resume": "Laura Weibel, unique survivante d’un crash aérien, partage son témoignage. Son livre, co‑écrit avec Claire Larquemin, reversera les droits aux associations de grands brûlés.",
    "mots_cles": [
@@ -7587,6 +7509,59 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-11-30T17:08:31+01:00"
+  },
+  {
+   "titre": "Distributeur automatique avec sex-toys en France",
+   "resume": "Un distributeur de plats en France propose des sex-toys pour combler les cases vides, attirant l'attention pour son approche insolite. L'idée vise à cibler une clientèle variée.",
+   "mots_cles": [
+    "distributeur",
+    "sex-toys",
+    "France",
+    "insolite",
+    "commerce"
+   ],
+   "mots_cles_en": [
+    "vending machine",
+    "sex toys",
+    "France",
+    "unusual",
+    "business"
+   ],
+   "hashtags": [
+    "insolitefrancesextoyscommercehumour",
+    "distributeur"
+   ],
+   "insolite": 9,
+   "categorie": "insolite",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714762114191084822",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
+     "vues": 1600000,
+     "jaime": 129900,
+     "commentaires": 2,
+     "partages": 60700,
+     "date": 1796241600,
+     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "06d8f3102f",
+   "score": 29,
+   "derniere_vue": 1796381770.3961842,
+   "vues": 1600000,
+   "jaime": 129900,
+   "commentaires": 2,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-03T21:19:25+01:00"
   },
   {
    "titre": "Who are the right-wing ‘security guards’ increasingly appearing at protests across the UK?",
