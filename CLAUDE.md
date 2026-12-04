@@ -1333,5 +1333,7 @@ les nôtres s'arrêtaient sur une image NASA floue à l'échelle d'un pays (50 %
 - **Nuits lisibles** (04/12, A) : ciel, brume et lumières de nuit éclaircies (« début de soirée » bleu des chaînes modèles),
   exposition 1,45 la nuit (`scene.userData.exposition`), sol visible, voile du bas de page plus court ; circulation 9 véhicules
   par voie libre (`sc.densite`).
-- Reste à faire : matières (B), modèles (D), validation du scénario par l'auteur (E). Essai réel sur une vidéo complète.
+- **Vraies matières** (04/12, B) : photos de surfaces Poly Haven CC0 (`robot/rendu/modeles/matieres/`, 512 px) : grain
+  d'asphalte sous les marquages (`texRoute`), béton au sol des villes, herbe le long des routes (`texMatiere`, `chargerMatieres`).
+- Reste à faire : validation du scénario par l'auteur (E). Essai réel sur une vidéo complète.
 
