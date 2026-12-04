@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T18:18:40+01:00",
+   "niveau": "info",
+   "texte": "✅ « Buffett laisse 160 milliards... À qui ? » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-04T17:57:11+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Buffett laisse 160 milliards... À qui ? » (73 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
