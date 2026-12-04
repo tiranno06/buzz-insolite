@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T22:29:40+01:00",
+   "niveau": "info",
+   "texte": "✅ « Nvidia : Jensen Huang sous feu » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-04T22:29:09+01:00",
    "niveau": "info",
    "texte": "✅ « Nvidia : Jensen Huang sous feu » ajoutée à la file de publication."
