@@ -1,6 +1,359 @@
 {
  "videos": [
   {
+   "id": "20261204-214127-1",
+   "tag": "v-20261204-214127-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261204-214127-1/buzz-20261204-214127-1.mp4",
+   "titre": "Un héros sauve un ami des rails",
+   "accroche": "UNE SECONDE DE RÉPIT",
+   "sujet_id": "64e9033e52",
+   "sujet": "Vietnam : ami sauve motorcycliste des rails",
+   "buzz": {
+    "vues": 7100000,
+    "jaime": 518000,
+    "commentaires": 6101,
+    "score": 1563
+   },
+   "description": "Un sauvetage incroyable au Vietnam ! Un motard inconscient sur les rails, un héros le sauve juste à temps. 🚆❤️ #Sauvetage",
+   "question": "Et toi, tu aurais osé sauter sur les rails ?",
+   "hashtags": [
+    "#sauvetageheroique",
+    "#trainrails",
+    "#train",
+    "#vietnam",
+    "#sauvetageexpress",
+    "#accidentferroviaire",
+    "#héroïsme",
+    "#feelgood",
+    "#insolite",
+    "#actu"
+   ],
+   "duree": 74.3,
+   "sources": [
+    {
+     "media": "newsx.com",
+     "titre": "Caught On Camera: 59-Year-Old Vietnam Man Risks His Life, Drags Unconscious Biker Off Railway Tracks Just Seconds Before Train Arrives – What Happened Next?",
+     "lien": "https://www.newsx.com/world/caught-on-camera-59-year-old-vietnam-man-risks-his-life-drags-unconscious-biker-off-railway-tracks-just-seconds-before-train-arrives-what-happened-next-297068/"
+    },
+    {
+     "media": "lapresse.ca",
+     "titre": "Sauvetage miraculeux d’un motocycliste au Vietnam",
+     "lien": "https://www.lapresse.ca/international/asie-et-oceanie/2026-12-04/sauvetage-miraculeux-d-un-motocycliste-au-vietnam.php"
+    },
+    {
+     "media": "lefigaro.fr",
+     "titre": "Vietnam : les images du sauvetage impressionnant d’un motard juste avant l’arrivée d’un train",
+     "lien": "https://www.lefigaro.fr/flash-actu/vietnam-les-images-du-sauvetage-impressionnant-d-un-motard-juste-avant-l-arrivee-d-un-train-20261204"
+    },
+    {
+     "media": "lavenir.net",
+     "titre": "\"Il a retiré la victime une seconde avant le train\": un habitant sauve la vie d'un motard inconscient sur les rails (vidéo)",
+     "lien": "https://www.lavenir.net/actu/monde/2026/12/04/il-a-retire-la-victime-une-seconde-avant-le-train-un-habitant-sauve-la-vie-dun-motard-inconscient-sur-les-rails-video-YI5PNGPN4NGYDHFAMJAV67WZLI/"
+    },
+    {
+     "media": "Euronews",
+     "titre": "Au Vietnam, un homme sauve un motard inconscient des rails juste avant le passage d’un train",
+     "lien": "https://fr.euronews.com/video/2026/12/04/au-vietnam-un-homme-sauve-un-motard-inconscient-des-rails-juste-avant-le-passage-dun-train"
+    },
+    {
+     "media": "euronews.com",
+     "titre": "Video. Footage shows man pulling unconscious biker off tracks seconds before train",
+     "lien": "https://www.euronews.com/video/2026/12/04/footage-shows-man-pulling-unconscious-biker-off-tracks-seconds-before-train"
+    }
+   ],
+   "verification": {
+    "par": "groq:openai/gpt-oss-120b",
+    "corrigees": 2,
+    "retirees": 2,
+    "problemes": [
+     "L'article indique que les autorités ferroviaires ont rendu hommage et ont recommandé une distinction, mais ne disent pas qu'il a déjà été décoré",
+     "Le texte indique que le train s’est arrêté à moins de cinq mètres des rails, information non confirmée par les articles fournis.",
+     "Les articles mentionnent trois côtes cassées, une fissure nasale et une blessure légère au talon, mais pas deux nuits d’observation.",
+     "Aucun article ne cite le nombre de vues ou de partages des images ni les hashtags mentionnés.",
+     "Les sources indiquent que les autorités ferroviaires ont recommandé une distinction spéciale, pas qu’elles ont décoré officiellement le sauveteur."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 19,
+   "ecrans_total": 19,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Da Nang, Vietnam",
+   "humeur": "epique",
+   "categorie": "faits_divers",
+   "texte": [
+    "Une seconde avant le train !",
+    "Mercredi 2 décembre à Da Nang, un motard perd le contrôle.",
+    "La barrière s’abaisse, il percute et atterrit sur les rails.",
+    "Than Nhon, 59 ans, le voit et fonce sans hésiter.",
+    "Un passage à niveau automatique, au point kilométrique huit cent soixante-dix-sept virgule six cent quarante, près de Tam Anh, voit un motard ne pas réagir aux alarmes et heurter la barrière qui est en train de descendre.",
+    "Le motard, **inconscient**, gît **en travers des rails**, bloquant partiellement la circulation.",
+    "Ses vêtements déchirés et sa moto renversée sur le bas-côté révèlent la violence du choc.",
+    "Il **rush vers les rails** malgré le danger imminent du **train SE2** approchant à pleine vitesse.",
+    "Le train, avec 12 wagons et 460 tonnes, repart à 12h12, avec un retard de 12 minutes.",
+    "Son **freinage d’urgence** évite une catastrophe.",
+    "Than Nhon, cinquante-neuf ans, il quitte son scooter et passe par-dessus la barrière en roulant.",
+    "Ses mains ensanglantées montrent l’urgence.",
+    "À l’hôpital, les médecins diagnostiquent trois côtes fracturées, une fissure nasale et une blessure légère au talon.",
+    "Il le tire des rails une seconde avant le passage du train.",
+    "Le train de 460 tonnes freine en urgence, évitant le pire.",
+    "Le motard, son ami, avait trois côtes cassées.",
+    "Than Nhon a risqué sa vie pour sauver celle de son pote.",
+    "Les **agents de bord** **descendent immédiatement** pour vérifier l’état du motard.",
+    "Les chemins de fer vietnamiens ont recommandé une distinction spéciale pour Than Nhon en reconnaissance de son acte héroïque.",
+    "Et toi, tu aurais osé sauter sur les rails ?"
+   ],
+   "famille": "sauvetage",
+   "histoire": {
+    "faits": 5,
+    "montres": 5
+   },
+   "temoins": {
+    "images": 82,
+    "vu": "en plein jour ; campagne à 1 voies ; végétation : arbres ; moto noir intact, renverse dégâts tout (voie droite) ; train bleu intact (voie gauche) ; repères visibles : « ĐƯỜNG SẮT VIỆT NAM », « Da Nang - Vietnam », « DA NANG, VIETNAM », « C1_Km877+6 » ; avant : moto renverse ; pendant : moto renverse ; apres : "
+   },
+   "conflits": [],
+   "gabarit": "accident_route",
+   "essai": false,
+   "cree_le": "2026-12-04T22:37:41+01:00",
+   "ia_quotas": {
+    "mistral": {
+     "appels": 20,
+     "refus": 116,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "groq": {
+     "appels": 2,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "996",
+     "limite_demandes": "1000",
+     "restant_mots": "3035"
+    },
+    "gemini": {
+     "appels": 46,
+     "refus": 4,
+     "erreurs": 11
+    }
+   },
+   "fabrication_s": 3375,
+   "controles": {
+    "note": 75,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 1,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 30 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 6,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 13,
+      "gravite": "moyen",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 10,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 16,
+      "gravite": "moyen",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 18,
+      "gravite": "moyen",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 25,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 28,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 30,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 32,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le texte comporte des incohérences majeures et des passages générés automatiquement aberrants, notam",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 19,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 800,
+   "durees": {
+    "articles": 0,
+    "ecriture": 86,
+    "texte": 317,
+    "images": 752,
+    "voix": 1419,
+    "montage": 515,
+    "controle_final": 1006,
+    "regles": 1,
+    "chef": 10,
+    "rangement": 5
+   },
+   "refaite": null,
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261204-214127-1.json"
+  },
+  {
    "id": "20261204-213505-1",
    "tag": "v-20261204-213505-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261204-213505-1/buzz-20261204-213505-1.mp4",

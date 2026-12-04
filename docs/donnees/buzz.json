@@ -344,8 +344,9 @@
    ],
    "medias": 4,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "video_id": "20261204-214127-1"
   },
   {
    "titre": "Vietnam : sauvetage héroïque d'un motard par un ami",
