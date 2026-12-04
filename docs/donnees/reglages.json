@@ -37,7 +37,7 @@
   "en_pause": {}
  },
  "video": {
-  "voix": "qwen-bernard",
+  "voix": "qwen-narrateur",
   "vitesse": 0.8,
   "duree_min": 62,
   "musique": true,

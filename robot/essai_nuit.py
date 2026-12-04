@@ -42,7 +42,7 @@ def main():
     wav = os.path.join(d, "voix.wav")
 
     def voix_homme():
-        voix._chatterbox(["Bonsoir, ceci est l'essai de la nuit."], [wav], [0.5], moteur="qwen")
+        voix._chatterbox(["Bonsoir, ceci est l'essai de la nuit."], [wav], [0.5], moteur="qwen", nom_voix="qwen-narrateur")
         return f"{voix.duree(wav):.1f} s de voix"
 
     def voix_secours():

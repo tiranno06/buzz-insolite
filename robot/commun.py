@@ -57,7 +57,7 @@ REGLAGES_DEFAUT = {
         "vues_min": 500000, "jaime_min": 10000, "commentaires_min": 1000,
         "heures": 72,                                 # âge maximum d'une vidéo virale prise en compte
     },
-    "video": {"style": "anime", "voix": "qwen-bernard", "qwen_modele": "0.6B", "qwen_clonage": "complet", "vitesse": 0.80, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False, "carte": True,
+    "video": {"style": "anime", "voix": "qwen-narrateur", "qwen_modele": "0.6B", "qwen_clonage": "complet", "vitesse": 0.80, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False, "carte": True,
               "images_generiques": False,
               "citations": True, "citations_nombre": 12, "citations_photos": 6,
               "rendu_machines": 12,        # (28/11) rendu 3D réparti sur N machines GitHub (au plus : les places libres) (1 = tout sur la même machine)

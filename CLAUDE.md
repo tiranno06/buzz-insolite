@@ -1312,6 +1312,7 @@ Voicebox est un ATELIER de voix pour ordinateur (Tauri + serveur FastAPI, 234 bi
 - **Ta propre voix** (`qwen-auteur`) : `robot/voix_auteur.py` prend un enregistrement (10-20 s) ou un profil exporté par
   Voicebox (.zip : échantillons + textes, mis bout à bout), le CHIFFRE (AES-GCM, clé tirée du secret `VOIX_CLE`) dans
   `sons/voix/auteur.enc` : jamais la voix en clair dans le dépôt public ; sans clé = le narrateur. Tests : `TestVoixVoicebox`.
+- **VOIX PAR DÉFAUT depuis le 04/12 : `qwen-narrateur`** (choix de l'auteur après écoute des 5 extraits : « numéro 5 »).
 
 ## Cartes du VRAI lieu (30/11, analyse de 21 vidéos de curioverse.actu, bonnequestion.tv et vudenhaut.fr) — premier jet
 Constat : leurs cartes descendent jusqu'à la RUE (vraies rues, noms des rues, bâtiments, vraies photos aériennes IGN / Esri) ;
