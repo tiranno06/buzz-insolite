@@ -129,14 +129,23 @@ début : « Les 3 actus les plus folles de la semaine ! ». Question finale : la
 }
 
 
-def ecrire(sujet, articles, journal=print, format_="buzz"):
-    """Texte de la vidéo (dict) ; lève ia.AucuneIA si aucune IA ne répond."""
-    texte = f"SUJET : {sujet['titre']}\nCE QU'ON SAIT : {sujet.get('resume', '')}\n\nARTICLES :\n{_articles_texte(articles)}"
+def ecrire(sujet, articles, journal=print, format_="buzz", dossier=None):
+    """Texte de la vidéo (dict) ; lève ia.AucuneIA si aucune IA ne répond. `dossier` (robot/dossier.py, 04/12) : qui est
+    qui, points clés, contexte… donnés à l'IA avec les règles de PROFONDEUR."""
+    from . import dossier as D
+    texte = f"SUJET : {sujet['titre']}\nCE QU'ON SAIT : {sujet.get('resume', '')}\n\n"
+    if dossier:
+        texte += D.texte_pour_ia(dossier) + "\n\n"
+    texte += f"ARTICLES :\n{_articles_texte(articles)}"
     fam = famille_du_sujet(sujet, articles)
     journal(f"  famille du sujet : {fam} (récit « {familles.info(fam)['recit']} »)")
     trame = familles.consigne(fam) if format_ in ("buzz", "region") else ""
-    d, qui = ia.demander_json(CONSIGNE + FORMATS.get(format_, "") + trame, texte, temperature=0.8, max_tokens=6000, journal=journal)
+    profondeur = D.consigne(dossier) if format_ in ("buzz", "region", "chiffre") else ""
+    d, qui = ia.demander_json(CONSIGNE + FORMATS.get(format_, "") + trame + profondeur, texte, temperature=0.7, max_tokens=8000,
+                              journal=journal, grand=True)
     d["famille"] = fam
+    if dossier:
+        d["_dossier"] = dossier
     return normaliser(d, sujet, format_, qui, journal)
 
 
@@ -158,15 +167,21 @@ def refaire_texte(sujet, articles, ancien, problemes, remarque, tout=False, jour
     accroche, autre ordre) ; sinon les phrases sans problème restent mot pour mot."""
     mode = ("Écris une version ENTIÈREMENT NOUVELLE et différente (autre accroche, autre angle, autre ordre)." if tout else
             "Garde mot pour mot les phrases qui n'ont pas de problème ; réécris celles qui en ont.")
-    texte = (f"SUJET : {sujet['titre']}\nCE QU'ON SAIT : {sujet.get('resume', '')}\n\nARTICLES :\n{_articles_texte(articles)}\n\n"
+    from . import dossier as D
+    doss = ancien.get("_dossier") or D.preparer(sujet, articles, journal)        # (04/12) la PROFONDEUR vaut aussi pour « refaire »
+    texte = (f"SUJET : {sujet['titre']}\nCE QU'ON SAIT : {sujet.get('resume', '')}\n\n" +
+             (D.texte_pour_ia(doss) + "\n\n" if doss else "") + f"ARTICLES :\n{_articles_texte(articles)}\n\n"
              "ANCIEN TEXTE :\n" + "\n".join(f"{i + 1}. {p['ecrit']}" for i, p in enumerate(ancien["phrases"])) +
              "\n\nPROBLÈMES RELEVÉS :\n" + ("\n".join(f"- {x}" for x in problemes) or "- (aucun noté)") +
              f"\n\nREMARQUE DE L'AUTEUR : {remarque or '(aucune)'}")
     fam = ancien.get("famille") if ancien.get("famille") in familles.FAMILLES else famille_du_sujet(sujet, articles)
     trame = familles.consigne(fam) if format_ in ("buzz", "region") else ""
-    d, qui = ia.demander_json(CONSIGNE + FORMATS.get(format_, "") + trame + CONSIGNE_REFAIRE.format(mode=mode), texte,
-                              temperature=0.9 if tout else 0.5, max_tokens=6000, journal=journal)
+    profondeur = D.consigne(doss) if format_ in ("buzz", "region", "chiffre") else ""
+    d, qui = ia.demander_json(CONSIGNE + FORMATS.get(format_, "") + trame + profondeur + CONSIGNE_REFAIRE.format(mode=mode), texte,
+                              temperature=0.9 if tout else 0.5, max_tokens=8000, journal=journal, grand=True)
     d["famille"] = fam
+    if doss:
+        d["_dossier"] = doss
     return normaliser(d, sujet, format_, qui, journal)
 
 
@@ -192,6 +207,8 @@ def normaliser(d, sujet, format_, qui, journal=print):
     for k in ("titre", "accroche", "description", "question"):
         if isinstance(d.get(k), str):
             d[k] = affichable(d[k])
+    from .coherence import sans_markdown                     # (04/12) jamais d'astérisques Markdown à l'écran ni dans la voix
+    sans_markdown(d, lambda *a: None)
     from .controle import phrase_absurde                     # jamais une « phrase » qui n'est qu'un nombre (25/11)
     phrases = [p for p in d.get("phrases") or [] if isinstance(p, dict) and str(p.get("voix") or "").strip()
                and (not phrase_absurde(str(p.get("ecrit") or p["voix"])) or "?" in str(p.get("ecrit") or ""))]
@@ -234,7 +251,7 @@ def verifier(script, articles, journal=print, seulement=None):
     lignes = "\n".join(f"{i}. {'[À JUGER] ' if i in a_juger else ''}{p['ecrit']}" for i, p in enumerate(script["phrases"]))
     try:
         d, qui = ia.demander_json(CONSIGNE_VERIF, f"ARTICLES :\n{_articles_texte(articles)}\n\nTEXTE :\n{lignes}",
-                                  temperature=0.1, exclure=(fourn,), journal=journal)
+                                  temperature=0.1, exclure=(fourn,), journal=journal, grand=True)
     except ia.AucuneIA:
         journal("  aucune 2e IA disponible : texte non vérifié")
         script["verifie"] = False

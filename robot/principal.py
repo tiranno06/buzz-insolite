@@ -228,8 +228,13 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
 
     # ---------- 2. texte (écriture, vérification des faits, contrôle 1/4)
     def ecriture():
-        E["script"] = script_simulation(sujet) if simulation() else \
-            avec_ia(lambda: ecrire.ecrire(sujet, E["articles"], journal, format_), journal)
+        if simulation():
+            E["script"] = script_simulation(sujet)
+            return
+        from . import dossier as DS                           # (04/12, vidéo Nvidia) dossier du sujet AVANT l'écriture
+        if "dossier_sujet" not in E and format_ not in MULTI:
+            E["dossier_sujet"] = DS.preparer(sujet, E["articles"], journal)
+        E["script"] = avec_ia(lambda: ecrire.ecrire(sujet, E["articles"], journal, format_, dossier=E.get("dossier_sujet")), journal)
     etape("ecriture", 12, ecriture)
 
     def texte():
@@ -248,6 +253,15 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 script = ecrire.verifier(script, articles_, journal, seulement=nouvelles)
             if len(script["phrases"]) >= 9 and controle.duree_estimee(script["phrases"]) >= 62 and not controle.regles_texte(script):
                 break
+        # (04/12, vidéo Nvidia « sans aucun effort ») : chaque point clé du dossier raconté, chaque personne et chaque mot
+        # technique expliqués, le pourquoi et la suite ; ce qui est ajouté est revérifié par une 2e IA
+        from . import dossier as DS
+        if script.get("_dossier"):
+            for _ in range(2):
+                nouvelles = DS.completer(script, script["_dossier"], articles_, journal)
+                if not nouvelles:
+                    break
+                script = ecrire.verifier(script, articles_, journal, seulement=nouvelles)
         from . import coherence                               # (29/11) une seule question, à la fin ; tournures fautives
         coherence.corriger_texte(script, journal, articles=articles_)
         coherence.sourcer_texte(script, articles_, journal)   # (29/11) chaque fait doit se retrouver dans les articles

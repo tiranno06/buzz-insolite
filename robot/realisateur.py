@@ -20,7 +20,7 @@ from .commun import RACINE
 
 BASES = ("carte", "3d", "photo", "fond")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
 TYPES = ("suite", "carte", "chiffre", "frise", "citation", "barres", "3d", "question", "mot", "icone", "document", "calendrier", "personnes", "jauge",
-         "echelle", "avant_apres", "courbe", "fond")
+         "echelle", "avant_apres", "courbe", "fond", "fiche")
 UNITES_FORTES = ("millions", "million", "milliards", "milliard", "mille", "%", "pour cent")
 OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "bateau", "train", "batiment", "arbre", "personne",
              "muret", "mur", "cube_eau", "foule", "police", "pompiers", "ambulance", "batiment_officiel",
@@ -195,12 +195,30 @@ def valider(d, script, articles, journal=print):
         sc = dict(sc, phrases=list(range(i, j + 1)))
         t = sc.get("type")
         raison = None
+        # (04/12, vidéo Nvidia : « 14 décembre, délai pour répondre aux sénateurs » affiché alors que la voix disait
+        # « vendredi », « nouveaux_postes ») : un chiffre ou une date à l'écran est DIT pendant que l'encadré est là
+        from .coherence import en_chiffres
+        dit_ici = " ".join(script["phrases"][x]["ecrit"] for x in sc["phrases"])
+        for cle in ("unite", "valeur", "texte", "jour", "mois"):
+            if isinstance(sc.get(cle), str):
+                sc[cle] = re.sub(r"\s{2,}", " ", sc[cle].replace("_", " ")).strip()
         if t not in TYPES:
             raison = f"type inconnu « {t} »"
         elif t == "jauge" and not (_chiffres(str(sc.get("valeur"))) <= connus and _chiffres(str(sc.get("valeur")))):
             raison = f"vitesse « {sc.get('valeur')} » absente du texte et des articles"
         elif t in ("chiffre",) and not (_chiffres(str(sc.get("valeur"))) <= connus and _chiffres(str(sc.get("valeur")))):
             raison = f"chiffre « {sc.get('valeur')} » absent du texte et des articles"
+        elif t in ("chiffre", "jauge") and not _chiffres(str(sc.get("valeur"))) <= _chiffres(en_chiffres(dit_ici)):
+            raison = f"chiffre « {sc.get('valeur')} » jamais dit pendant l'encadré"
+        elif t == "calendrier" and not _chiffres(str(sc.get("jour"))) <= _chiffres(dit_ici):
+            raison = f"date « {sc.get('jour')} {sc.get('mois', '')} » jamais dite pendant l'encadré"
+        elif t == "fiche":
+            fiches = [f for f in sc.get("fiches") or [] if isinstance(f, dict) and str(f.get("nom") or "").strip()
+                      and str(f["nom"]).split()[-1].lower() in dit_ici.lower()][:3]
+            sc["fiches"] = [dict(nom=str(f["nom"])[:40], qui=str(f.get("qui") or "")[:90], emoji=str(f.get("emoji") or "👤")[:8])
+                            for f in fiches]
+            if not sc["fiches"]:
+                raison = "fiche : personne ou mot jamais cité dans la phrase"
         elif t == "citation" and (len(str(sc.get("texte") or "")) < 8 or str(sc.get("texte")).lower().strip(" «»\"") not in bas):
             raison = "citation introuvable dans les articles"
         elif t == "barres" and not all(_chiffres(str(b.get("valeur"))) <= connus for b in sc.get("barres") or [{}]):
@@ -255,11 +273,15 @@ def valider(d, script, articles, journal=print):
             if isinstance(f, dict) and f.get("de") and f.get("vers"):
                 a, b = _lieu(str(f["de"]), cache), _lieu(str(f["vers"]), cache)
                 sc["fleches"] = [dict(de=[a["lat"], a["lon"]], vers=[b["lat"], b["lon"]])] if a and b else []
-            if not (sc["departements"] or sc["pays"] or sc["points"]):
-                l = _lieu(str(script.get("lieu") or "").split(",")[0], cache) if script.get("lieu") else None
+            if not sc["points"]:
+                # (04/12, vidéo Nvidia : « Washington D.C. » absent tel quel des articles → pays colorés, AUCUNE épingle, la
+                # Terre entière 3 fois) : l'épingle du lieu de la vidéo, même quand un pays est coloré
+                l = None
+                for nom in ([str(script.get("lieu")).strip(), str(script.get("lieu")).split(",")[0].strip()] if script.get("lieu") else []):
+                    l = l or _lieu(nom, cache)
                 if l:
-                    sc["points"] = [dict(nom=l["nom"], lat=l["lat"], lon=l["lon"])]
-                else:
+                    sc["points"] = [dict(nom=str(script["lieu"]).split(",")[0].strip()[:30], lat=l["lat"], lon=l["lon"])]
+                elif not (sc["departements"] or sc["pays"]):
                     raison = "carte sans lieu trouvé"
             if sc.get("effet") not in ("pluie", "neige", "orage"):
                 sc["effet"] = None
@@ -314,6 +336,8 @@ def valider(d, script, articles, journal=print):
     from .coherence import question_finale             # (29/11, r10 : 3 questions différentes) la carte reprend la question DITE
     scenes[-1]["texte"] = question_finale(script) or script.get("question") or script["phrases"][-1]["ecrit"]
     titre = str(d.get("titre") or script.get("titre") or "")[:60]
+    if titre.count("**") != 2:                          # (04/12 : « sur la **contrebandes ») une seule paire, sinon aucune
+        titre = re.sub(r"\s{2,}", " ", titre.replace("*", "")).strip()
     if "**" not in titre:
         mots = titre.split()
         if mots:
@@ -330,7 +354,13 @@ def valider(d, script, articles, journal=print):
             lieu = dict(nom=nom.split(",")[0].strip(), lat=l_["lat"], lon=l_["lon"]) if l_ else None
     nuit = any(sc.get("nuit") for sc in scenes if sc["type"] == "carte") or bool(
         re.search(r"\b(nuit|soir|soirée|minuit|nocturne)\b", " ".join(p["ecrit"] for p in script["phrases"][:4]).lower()))
-    return dict(titre=titre, lieu_date=str(d.get("lieu_date") or "")[:40].upper(), source=str(d.get("source") or "")[:110],
+    source = d.get("source") or ""                       # (04/12 : « ['Source : Congrès américain', 'MarketWatch'… » à l'écran)
+    if isinstance(source, (list, tuple)):
+        source = ", ".join(str(x).strip() for x in source if str(x).strip())
+    source = re.sub(r"[\[\]'\"]", "", str(source)).strip()
+    if source and not source.lower().startswith("source"):
+        source = "Source : " + source
+    return dict(titre=titre, lieu_date=str(d.get("lieu_date") or "")[:40].upper(), source=source[:110].rsplit(",", 1)[0] if len(source) > 110 else source,
                 cles=cles, scenes=scenes, lieu=lieu, nuit=nuit)
 
 

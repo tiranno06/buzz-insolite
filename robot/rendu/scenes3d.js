@@ -639,15 +639,34 @@ function decor(T, scene, sc) {
     const parquet = new T.Mesh(new T.PlaneGeometry(60, 40), new T.MeshLambertMaterial({ map: texture(T, 256, 256, (c, w, h) => {
       for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? "#8a5a33" : "#7a4e2c"; c.fillRect(0, i * h / 16, w, h / 16); } }, [4, 4]) }));
     parquet.rotation.x = -Math.PI / 2; scene.add(parquet);
+    if (d === "tribunal") { parquet.material.map.repeat.set(14, 10); parquet.material.color = new T.Color(0xc8a27a); }   // lames fines et claires
     const mur = lambert(T, d === "tribunal" ? "#c9b48f" : "#d9dde2");
     const fond = boite(T, 60, 12, 0.5, mur); fond.position.set(0, 6, -20); scene.add(fond);
     for (const x of [-30, 30]) { const m = boite(T, 0.5, 12, 40, mur); m.position.set(x, 6, 0); scene.add(m); }
     for (let x = -24; x <= 24; x += 12) { const f = boite(T, 6, 5, 0.2, new T.MeshBasicMaterial({ color: 0xbcd6ef })); f.position.set(x, 7, -19.6); scene.add(f); }
     if (d === "tribunal") {
-      const estrade = boite(T, 18, 1.2, 5, lambert(T, "#5a3a22")); estrade.position.set(0, 0.6, -15); scene.add(estrade);
-      const bureau = boite(T, 16, 2.4, 2, lambert(T, "#6b4426")); bureau.position.set(0, 2.4, -13.5); scene.add(bureau);
-      for (let k = 0; k < 4; k++) { const banc = boite(T, 22, 1, 1.4, lambert(T, "#6b4426")); banc.position.set(0, 0.5, 2 + k * 4); scene.add(banc); }
-      const barre = boite(T, 3, 1.2, 0.5, lambert(T, "#5a3a22")); barre.position.set(6, 0.6, -6); scene.add(barre);
+      // (04/12, vidéo Nvidia : 4 grands bancs de 22 m vus de haut = des « planches » géantes, personne ne reconnaissait une
+      // salle) : SALLE D'AUDIENCE lisible pour un tribunal comme pour une audition au Parlement : estrade en hauteur au
+      // fond avec son long pupitre, ses fauteuils, ses micros et ses plaques ; table du témoin face à l'estrade (micro) ;
+      // rangées de chaises du public derrière, séparées par une barrière ; lambris sombres et lustres
+      const bois = lambert(T, "#5b3b22"), boisClair = lambert(T, "#8a5d36"), cuir = lambert(T, "#2a2f3a"), metal = lambert(T, "#cfd3da");
+      const lambris = boite(T, 60, 3, 0.3, bois); lambris.position.set(0, 1.5, -19.6); scene.add(lambris);
+      for (const x of [-29.6, 29.6]) { const l = boite(T, 0.3, 3, 40, bois); l.position.set(x, 1.5, 0); scene.add(l); }
+      const estrade = boite(T, 26, 1.4, 6, bois); estrade.position.set(0, 0.7, -15); scene.add(estrade);
+      const pupitre = boite(T, 24, 1.3, 0.8, boisClair); pupitre.position.set(0, 2.05, -12.3); scene.add(pupitre);
+      for (let x = -10.5; x <= 10.5; x += 3) {
+        const f_ = boite(T, 1.1, 1.6, 1.1, cuir); f_.position.set(x, 2.2, -14.4); scene.add(f_);
+        const plaque = boite(T, 1.2, 0.3, 0.06, new T.MeshBasicMaterial({ color: 0xf3ead8 })); plaque.position.set(x, 2.85, -11.88); scene.add(plaque);
+        const micro = boite(T, 0.06, 0.5, 0.06, metal); micro.position.set(x + 0.35, 2.95, -12.4); scene.add(micro);
+      }
+      const table = boite(T, 5, 0.9, 1.6, boisClair); table.position.set(0, 0.45, -4.4); scene.add(table);
+      const microT = boite(T, 0.06, 0.45, 0.06, metal); microT.position.set(0, 1.13, -4.6); scene.add(microT);
+      const barriere = boite(T, 40, 1, 0.25, bois); barriere.position.set(0, 0.5, 1); scene.add(barriere);
+      for (let k = 0; k < 4; k++) for (let x = -15; x <= 15; x += 1.5) {
+        if (Math.abs(x) < 1.6) continue;                                  // l'allée centrale
+        const c_ = boite(T, 0.9, 1, 0.9, cuir); c_.position.set(x, 0.5, 3.5 + k * 2.6); scene.add(c_);
+      }
+      for (const x of [-12, 0, 12]) { const lu = boite(T, 1.6, 0.3, 1.6, new T.MeshBasicMaterial({ color: 0xffe8b0 })); lu.position.set(x, 11.6, -4); scene.add(lu); }
     } else for (let k = 0; k < 6; k++) { const t_ = boite(T, 3, 0.9, 1.6, lambert(T, "#9a7b5a")); t_.position.set(-15 + (k % 3) * 15, 0.45, -6 + Math.floor(k / 3) * 9); scene.add(t_); }
   } else if (d === "ferme") {              // ferme : champs en bandes, grange rouge, clôtures
     sol(0x4f6b35);
@@ -1449,6 +1468,13 @@ export async function creer3d(sc, couche, T) {
     if (!iso && sc.anti_collision !== false) {
       const plan = planCourant(t), [d0, d1] = correctionDuPlan(plan), k = ease.douce(prog(t, plan.debut, Math.max(0.1, plan.fin - plan.debut)));
       for (let j = 0; j < 3; j++) p[j] += mix(d0[j], d1[j], k);
+    }
+    if (sc.decor === "tribunal") {            // (04/12) SALLE D'AUDIENCE : toujours toute la scène (estrade + témoin + public),
+      // vue depuis le fond de la salle, un côté, puis l'autre (un angle par plan, la caméra glisse doucement pendant le plan)
+      const plan = planCourant(t), ANGLES = [[0, 7.5, 12], [-11, 6, 5], [10, 5.5, 6]];
+      const A_ = ANGLES[(plan.id / 2) % ANGLES.length], k = prog(t, plan.debut, Math.max(1, plan.fin - plan.debut));
+      p[0] = A_[0] + mix(-1, 1, k); p[1] = A_[1] - 0.6 * k; p[2] = A_[2] - 1.5 * k;
+      c[0] = 0; c[1] = 0.6; c[2] = -6.5;
     }
     if (iso) {                                // toujours le même angle (45°, en surplomb) ; on se rapproche doucement
       const z = mix(1, sc.iso_zoom ?? 1.25, ease.douce(prog(t, 0, Math.max(duree || 6, 1))));

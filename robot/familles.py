@@ -62,9 +62,12 @@ FAMILLES = {
     "sauvetage": dict(mots=r"sauv[ée]|secouru|rescap|h[ée]ro[sï]|sauvetage|tir[ée] d'affaire|r[ée]chapp",
                       recit="minute", ton="epique", etiquette="SAUVETAGE", humeur="epique", images="3d"),
     "crime": dict(mots=r"braquage|braqu|cambriol|vol[ée]? (?:de|d'|à)|vol\b|voleur|agress|fusillade|attaque au couteau|"
-                       r"meurtr|tu[ée] par balle|enl[èe]v|kidnapp|escroc|arnaque|trafic de|dealer|fraude",
+                       r"meurtr|tu[ée] par balle|enl[èe]v|kidnapp|escroc|arnaque|trafic de|dealer|fraude|contrebande|espionn",
                   recit="enquete", ton="drame", etiquette="FAIT DIVERS", humeur="tension", images="3d"),
-    "proces": dict(mots=r"proc[èe]s|tribunal|condamn|jug[ée]|verdict|peine de|prison ferme|cour d'assises|mis en examen|plaid",
+    # (04/12, vidéo Nvidia classée « insolite » : une audition au Sénat américain) une audition, une commission d'enquête,
+    # des élus qui interrogent = JUSTICE / enquête, dans une salle d'audience
+    "proces": dict(mots=r"proc[èe]s|tribunal|condamn|jug[ée]|verdict|peine de|prison ferme|cour d'assises|mis en examen|plaid|"
+                        r"audition|auditionn|commission d'enqu[êe]te|s[ée]nat(?:eur|rice)?s?\b|congr[èe]s am[ée]ricain|t[ée]moign|sous serment|hearing",
                    recit="enquete", ton="neutre", etiquette="JUSTICE", humeur="tension", images="explication"),
     "disparition": dict(mots=r"dispar|introuvable|avis de recherche|recherches? (?:se poursuiv|pour retrouver|activement)|toujours pas retrouv",
                         recit="enquete", ton="drame", etiquette="ALERTE", humeur="tension", images="explication"),

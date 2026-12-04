@@ -93,6 +93,8 @@ REGLES = [
     ("E5", "Les secours se garent sur la voie de droite, à distance du feu ou de l'explosion (jamais dedans)."),
     ("E6", "Les positions restent dans la scène filmée (entre -400 m et +200 m)."),
     ("E7", "Dans une salle (tribunal, intérieur), tout reste dans la pièce ; sur un stade, sur le terrain ; aucun véhicule dans une salle."),
+    ("E8", "Dans une salle d'audience (tribunal, audition), le personnage principal est à la table du témoin face à l'estrade, "
+           "les autres personnes sur l'estrade face à lui, la foule sur les chaises du public ; aucun bâtiment dans la salle."),
     ("L1", "Au plus 4 actions fortes en même temps dans une phrase : les autres sont étalées d'une demi-seconde chacune."),
     ("L2", "Au plus 3 explosions par scène (les autres deviennent des feux), au plus 12 grands feux (les autres ont des flammes simples)."),
     ("L3", "Au plus 14 objets à l'écran ; on retire d'abord ceux qui ne font rien et n'ont pas de rôle."),
@@ -435,6 +437,28 @@ def appliquer(sc, journal=print, texte="", phrases=None):
         for a in actions:
             if a.get("vers_position") is not None:
                 a["vers_position"] = max(-lx, min(lx, float(a["vers_position"])))
+    if sc.get("decor") == "tribunal":
+        # E8 (04/12, vidéo Nvidia : 4 personnes en file indienne « sur le trottoir » au milieu des bancs, un bâtiment officiel
+        # dans la salle) : chacun à sa place dans la salle d'audience (scenes3d.js : estrade au fond, table du témoin, public)
+        for o in [o for o in objets if o.get("type") in ("batiment_officiel", "batiment", "immeuble", "maison")]:
+            objets.remove(o); actions = [a for a in actions if a["objet"] != o["id"] and a.get("cible") != o["id"]]
+            note("E8", f"{o['id']} : pas de bâtiment dans la salle")
+        gens = [o for o in objets if o.get("type") == "personne"]
+        if gens:
+            compte = {o["id"]: sum(1 for a in actions if a["objet"] == o["id"] or a.get("cible") == o["id"]) for o in gens}
+            temoin = max(gens, key=lambda o: (compte[o["id"]], -gens.index(o)))
+            temoin.update(position=0.0, z=-3.0, cap=90); temoin.pop("voie", None); temoin.pop("altitude", None)
+            autres = [o for o in gens if o is not temoin]
+            for k, o in enumerate(autres):
+                x = (k - (len(autres) - 1) / 2) * min(4.0, 20.0 / max(1, len(autres)))
+                o.update(position=round(x, 1), z=-13.3, altitude=1.4, cap=-90); o.pop("voie", None)
+            ids_gens = {o["id"] for o in gens}                 # personne ne « marche » d'une place à l'autre de la salle
+            actions = [a for a in actions if not (a["objet"] in ids_gens and a.get("faire") in ("avancer", "changer_voie", "tourner"))]
+            for o in gens:
+                o.setdefault("pose", "parle")
+            note("E8", f"{temoin['id']} à la table du témoin, {len(autres)} personne(s) sur l'estrade")
+        for o in [o for o in objets if o.get("type") == "foule"]:
+            o.update(position=0.0, z=7.0, rayon=min(float(o.get("rayon") or 6), 6.0)); o.pop("voie", None)
     present = set(types.values())
     decor = sc.get("decor")
     principal = next((types[a["objet"]] for a in sorted(actions, key=_t) if a["faire"] in FORTS), None)

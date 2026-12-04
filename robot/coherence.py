@@ -232,8 +232,28 @@ def _phrases_collees(script, journal):
 
 LIENS = {"de", "du", "des", "à", "au", "aux", "par", "pour", "avec", "sur", "dans", "en", "et", "ou", "que", "qui", "a", "est",
          "sont", "ont", "été", "être", "avoir", "le", "la", "les", "l'", "un", "une", "ne", "se", "s'", "sous", "vers", "chez", "dont"}
+DIRE = {"reconnaît", "reconnait", "explique", "affirme", "dit", "déclare", "assure", "admet", "annonce", "indique", "précise",
+        "ajoute", "estime", "rappelle", "souligne", "raconte", "avoue", "promet", "confirme", "répond", "lance", "écrit"}
 DEBUTS = {"le", "la", "les", "des", "un", "une", "ce", "cette", "ces", "il", "elle", "ils", "elles", "selon"}
 MOTS_MAX = 32
+
+
+def sans_markdown(script, journal=print):
+    """(04/12, vidéo Nvidia : « **‘Je ne sais pas’ ou ‘Je ne me souviens pas’** » dans les sous-titres et la voix) : les IA
+    écrivent parfois en Markdown ; jamais d'astérisques, de soulignés doubles ni d'accents graves dans le texte d'une vidéo."""
+    n = 0
+    for p in script.get("phrases") or []:
+        for k in ("ecrit", "voix", "ecran"):
+            v = p.get(k)
+            if isinstance(v, str) and re.search(r"\*|__|`", v):
+                p[k] = re.sub(r"\s{2,}", " ", re.sub(r"\*+|__+|`+", "", v)).strip(); n += 1
+    for k in ("titre", "accroche", "description", "question"):
+        v = script.get(k)
+        if isinstance(v, str) and re.search(r"\*|__|`", v):
+            script[k] = re.sub(r"\s{2,}", " ", re.sub(r"\*+|__+|`+", "", v)).strip(); n += 1
+    if n:
+        journal(f"  📏 cohérence : {n} texte(s) sans astérisques ni mise en forme")
+    return n
 
 
 def _point_de_coupe(mots):
@@ -241,7 +261,8 @@ def _point_de_coupe(mots):
     (« …l'état d'urgence | le procureur général a ouvert… »), le plus près du milieu ; sinon None."""
     aux = {"a", "ont", "est", "sont", "était", "étaient", "avait", "avaient", "va", "vont", "sera", "seront"}
     cands = [k for k in range(3, len(mots) - 2)
-             if mots[k].lower() in DEBUTS and mots[k - 1].lower().strip(",") not in LIENS and not mots[k - 1].endswith(",")
+             if mots[k].lower() in DEBUTS and mots[k - 1].lower().strip(",") not in LIENS and not mots[k - 1].endswith((",", ":", "«", "“", "‘"))
+             and mots[k - 1].lower() not in DIRE                     # « il reconnaît | des puces… » (vidéo Nvidia du 04/12)
              and not re.search(r"(?:é|ée|és|ées|er|ir|it|is|ait|ent)$", mots[k - 1].lower())     # « a arrêté | le conducteur »
              and any(m.lower() in aux for m in mots[k + 1:k + 5])]    # une nouvelle phrase a son verbe juste après
     return min(cands, key=lambda k: abs(k - len(mots) / 2)) if cands else None
@@ -275,7 +296,8 @@ def decouper(script, journal=print):
     # (séisme de LA du 30/11 : « …ni de gros dégât La maire Karen Bass assure… » recollé APRÈS corriger_texte, par la
     # vérification des sources ; sans verbe juste après « La maire », la coupe d'ici ne le voyait pas) : les phrases collées
     # par une majuscule sont d'abord rouvertes par un point
-    n = _phrases_collees(script, journal)
+    n = sans_markdown(script, journal)
+    n += _phrases_collees(script, journal)
     n += decimales_francaises(script, journal)
     ph = script.get("phrases") or []
     i = 0

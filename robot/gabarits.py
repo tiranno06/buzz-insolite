@@ -616,6 +616,49 @@ def _explications(f, script, encadres):
             encadres[ph] = dict(type="citation", texte=str(c["texte"])[:140], auteur=str(c.get("auteur") or "")[:40])
 
 
+def _dossier(script, encadres, role):
+    """(04/12, vidéo Nvidia : on ne savait jamais QUI étaient Alice Huang ou Elizabeth Warren, ni ce qu'est un « rapport
+    10-Q ») : le DOSSIER du sujet (robot/dossier.py) devient des images d'EXPLICATION, chacune posée sur la phrase qui en
+    parle (jamais l'accroche ni la question, jamais sur un encadré déjà là) :
+      - fiche « QUI EST QUI » à la 1re phrase qui cite chaque personne (2 personnes citées dans la même phrase = 1 fiche) ;
+      - fiche « LE MOT » pour un sigle ou un mot technique, à la phrase qui l'emploie ;
+      - citations VRAIES du dossier (copiées des articles), à la phrase qui les dit (2 au plus) ;
+      - frise de la chronologie (3 étapes datées au moins) à la phrase qui dit la 1re de ces dates."""
+    d = script.get("_dossier") or {}
+    ph = [p["ecrit"] for p in script["phrases"]]
+    n = len(ph)
+    libre = lambda i: 0 < i < n - 1 and i not in encadres and role.get(i) != "question"
+    fiches = {}
+    for p in d.get("personnes") or []:
+        nom = str(p.get("nom") or "")
+        cle = nom.split()[-1].lower() if nom.split() else ""
+        i = next((k for k in range(1, n - 1) if cle and len(cle) >= 3 and re.search(rf"\b{re.escape(cle)}\b", ph[k].lower())), None)
+        if i is not None and (i in fiches or libre(i)) and len(fiches.get(i, [])) < 2 and len(fiches) < 4:
+            fiches.setdefault(i, []).append(dict(nom=nom, qui=p.get("qui", ""), emoji=p.get("emoji", "👤")))
+    for i, fs in fiches.items():
+        encadres[i] = dict(type="fiche", titre="QUI EST QUI ?", fiches=fs)
+    mots = 0
+    for m in d.get("termes") or []:
+        terme = str(m.get("terme") or "")
+        i = next((k for k in range(1, n - 1) if terme and terme.lower() in ph[k].lower()), None)
+        if i is not None and libre(i) and mots < 2:
+            encadres[i] = dict(type="fiche", titre="LE MOT", fiches=[dict(nom=terme, qui=m.get("explication", ""), emoji="📖")])
+            mots += 1
+    cites = 0
+    for c in d.get("citations") or []:
+        debut = re.sub(r"\W+", " ", str(c.get("texte") or "").lower())[:28].strip()
+        i = next((k for k in range(1, n - 1) if debut and debut in re.sub(r"\W+", " ", ph[k].lower())), None)
+        if i is not None and libre(i) and cites < 2:
+            encadres[i] = dict(type="citation", texte=str(c["texte"])[:140], auteur=str(c.get("auteur") or "")[:40])
+            cites += 1
+    chrono = [c for c in d.get("chronologie") or [] if c.get("quand") and c.get("fait")]
+    if len(chrono) >= 3:
+        jours = lambda q: {x for x in re.findall(r"\d{1,4}|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche", q.lower())}
+        i = next((k for k in range(1, n - 1) for c in chrono if jours(c["quand"]) & jours(ph[k])), None)
+        if i is not None and libre(i):
+            encadres[i] = dict(type="frise", etapes=[dict(heure=str(c["quand"]).upper()[:24], texte=str(c["fait"])[:60]) for c in chrono[:4]])
+
+
 PETITS_MOTS = ("de", "d'", "du", "des", "le", "la", "les", "et", "en", "à", "au")
 
 
@@ -677,6 +720,7 @@ def composer(f, script):
             if re.search(r"km\s*/?\s*h|kilomètres?[- ]heure|nœuds", str(c.get("unite") or "").lower()):
                 encadres[ph].update(type="jauge", unite="km/h" if "km" in str(c.get("unite")).lower() else "nœuds")
     _explications(f, script, encadres)
+    _dossier(script, encadres, {})                               # (04/12) qui est qui, mots expliqués, citations, chronologie
     d = f.get("date") or {}
     ph = _phrase(d.get("phrase"), n) if isinstance(d, dict) else None
     if ph not in (None, 0, n - 1) and ph not in encadres and str(d.get("jour") or "").isdigit():
@@ -702,7 +746,10 @@ def composer(f, script):
         carte["effet"] = "neige"
     # pendant la reconstitution, un chiffre ne CACHE plus l'action : il s'affiche en étiquette par-dessus (« 31 MORTS »)
     etiq3d = {}
-    for ph in [p for p in encadres if p in phrases_3d and encadres[p]["type"] != "jauge"]:   # la jauge reste (instrument)
+    # (04/12) sans moment fort (une audition, une décision), les fiches et citations passent PAR-DESSUS la 3D : elles
+    # expliquent ce qu'on voit ; pendant un choc ou un feu, rien ne cache l'action
+    garder = ("jauge",) if forts else ("jauge", "fiche", "citation", "frise")
+    for ph in [p for p in encadres if p in phrases_3d and encadres[p]["type"] not in garder]:   # la jauge reste (instrument)
         e = encadres.pop(ph)
         if e["type"] == "chiffre":
             etiq3d[ph] = dict(texte=chiffre_et_unite(e["valeur"], e.get("unite")), phrase=ph, style="rouge")
@@ -749,7 +796,9 @@ def composer(f, script):
                 else:                                                     # la 3D continue (rien ne la cache)
                     scenes.append(dict(type="suite", phrases=morceau, etiquettes=etiqs))
         elif r == "bilan" and avec_3d:
-            scenes.append(dict(carte, phrases=ph, etiquettes=["LE BILAN"]))
+            # « LE BILAN » seulement s'il y a un vrai bilan (vidéo Nvidia : 3 cartes « LE BILAN » sur une audition)
+            bilan = re.search(r"\bmorts?\b|bless[ée]s?|victimes?|d[ée]g[âa]ts|bilan|disparus?|[ée]vacu", " ".join(script["phrases"][x]["ecrit"] for x in ph).lower())
+            scenes.append(dict(carte, phrases=ph, etiquettes=["LE BILAN"] if bilan else []))
         else:
             if scenes and scenes[-1].get("type") == carte["type"] and r == "carte":
                 scenes[-1]["phrases"] += ph

@@ -23,7 +23,8 @@ class _Vouvoiement:
     """« vous » adressé au spectateur ; les CITATIONS entre guillemets (« merci pour votre soutien ») ne comptent pas."""
     @staticmethod
     def search(t):
-        return _VOUS.search(re.sub(r"«[^»]*»|\"[^\"]*\"", " ", t or ""))
+        # (04/12, vidéo Nvidia : « ‘Vous avez vendu notre technologie…’ » de la sénatrice pris pour un vouvoiement)
+        return _VOUS.search(re.sub(r"«[^»]*»|\"[^\"]*\"|“[^”]*”|‘[^’]*’|(?<![A-Za-zÀ-ÿ])'[^']{8,}'(?![A-Za-zÀ-ÿ])", " ", t or ""))
 
 
 VOUVOIEMENT = _Vouvoiement()
@@ -132,6 +133,9 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     for i, j in repetitions(ph):
         pb.append(dict(regle="repetition", ecran=i, avant=j,
                        message=f"écran {i + 1} : redit le fait de l'écran {j + 1} (« {(ph[i].get('ecrit') or '')[:40]} »)"))
+    for i, p in enumerate(ph[:-1]):
+        if phrase_coupee(p.get("ecrit")):
+            pb.append(dict(regle="phrase_coupee", ecran=i, message=f"écran {i + 1} : phrase coupée (« {(p.get('ecrit') or '')[-40:]} »)"))
     for i, p in enumerate(ph):
         if controle.phrase_absurde(p.get("ecrit")):
             pb.append(dict(regle="phrase_absurde", ecran=i, message=f"écran {i + 1} : phrase absurde (« {(p.get('ecrit') or '')[:30]} »)"))
@@ -204,10 +208,11 @@ def _contexte(articles, phrase, n=1500):
 
 
 def _sans_date(phrase, douteuses):
-    """Dernier recours sûr : la date douteuse est retirée (« le 18 janvier 2025 » → « le 18 janvier »)."""
+    """Dernier recours sûr : la date douteuse est retirée (« le 18 janvier 2025 » → « le 18 janvier ») ; le petit mot qui
+    l'introduit part avec elle (04/12, vidéo Nvidia : « dirige Nvidia depuis 1993. » → « dirige Nvidia depuis. »)."""
     for d in douteuses:
         if re.fullmatch(r"(?:19|20)\d{2}", d):
-            phrase = re.sub(rf"\s*\b{d}\b", "", phrase)
+            phrase = re.sub(rf"\s*\b(?:(?:depuis|en|dès|jusqu'en|avant|après|de|à partir de)\s+)?(?:l'année\s+)?{d}\b", "", phrase, flags=re.I)
         else:
             phrase = phrase.replace(d, re.sub(r"\s+\d{4}$", "", d))
     return re.sub(r"\s{2,}", " ", phrase).replace(" ,", ",").strip()
@@ -245,6 +250,17 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             if nouveau != ph[i]["ecrit"]:
                 journal(f"  règle « date », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
                 _changer(ph[i], nouveau); textes.add(i)
+        elif r == "phrase_coupee" and i is not None:
+            texte = f"PHRASE : {ph[i]['ecrit']}\nARTICLES : {_contexte(articles, ph[i]['ecrit'])}"
+            nouveau = _demander(CONSIGNE_COUPEE, texte, journal)
+            if not nouveau or phrase_coupee(nouveau) or controle.phrase_absurde(nouveau):
+                nouveau = _FIN_COUPEE.sub("", ph[i]["ecrit"].strip().strip(".")).strip(" ,;:") + "."   # sûr : la fin coupée part
+            if 0 < i < len(ph) - 1 and (controle.phrase_absurde(nouveau) or len(nouveau.split()) < 4):
+                journal(f"  règle « phrase coupée » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
+                commun.retirer_phrase(script, i)
+                return textes, images_ | {-1}, champs
+            journal(f"  règle « phrase coupée », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
+            _changer(ph[i], nouveau); textes.add(i)
         elif r == "phrase_absurde" and i is not None and 0 < i < len(ph) - 1:
             # la phrase est retirée (le reste de la vidéo ne bouge pas) ; écran remonté : la durée est revérifiée ensuite
             journal(f"  règle « phrase absurde » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
@@ -310,6 +326,22 @@ def _accroche_fautive(accroche, titre=""):
         if f.get("rule", {}).get("category", {}).get("id") == "TYPOS" and _sans_accents(mot) not in titre_bas:
             return True
     return False
+
+
+# (04/12, vidéo Nvidia : « Jensen Huang, 63 ans, dirige Nvidia depuis. », « Jeudi 3 décembre, il reconnaît :. ») une phrase
+# ne finit jamais sur un mot qui annonce une suite
+_FIN_COUPEE = re.compile(r"(?:\b(?:depuis|de|du|des|à|au|aux|pour|avec|sur|dans|par|en|et|ou|mais|que|qui|dont|le|la|les|un|une|"
+                         r"son|sa|ses|leur|leurs|ce|cette|car|donc|vers|chez|entre|sans|sous|selon)|[:;,])\s*[.!?…]*\s*$", re.I)
+
+
+def phrase_coupee(t):
+    t = (t or "").strip().strip("»\"”’ ")
+    return bool(t) and bool(_FIN_COUPEE.search(t))
+
+
+CONSIGNE_COUPEE = """Cette phrase d'une vidéo TikTok est COUPÉE (elle finit sur un mot qui annonce une suite). Complète-la ou
+réécris-la en une phrase entière et correcte, avec SEULEMENT les faits des extraits d'articles donnés (ou retire la fin
+coupée si les articles ne disent rien). Réponds uniquement en JSON : {"ecrit": "phrase entière (nombres en chiffres)"}"""
 
 
 def _changer(p, ecrit):

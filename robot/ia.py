@@ -249,13 +249,36 @@ def date_du_jour():
             "une date récente ou de cette année n'est PAS une erreur ni une date « dans le futur ».")
 
 
-def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(), journal=print):
-    """Pose la question à la première IA gratuite qui répond. Renvoie (objet JSON, « fournisseur:modèle »)."""
+# (04/12, vidéo Nvidia jugée « nulle » par l'auteur : texte écrit par un PETIT modèle, ministral-14b, parce que Mistral passe
+# en premier) : pour les tâches qui font la QUALITÉ de la vidéo (dossier du sujet, écriture, extraction des faits, scénario),
+# les grands modèles gratuits passent d'abord, quel que soit le fournisseur ; les autres restent en secours.
+GRANDS = (("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-2.5-flash"), ("gemini", "gemini-flash-latest"),
+          ("groq", "moonshotai/kimi-k2-instruct-0905"), ("cerebras", "qwen-3-235b-a22b-instruct-2507"),
+          ("cerebras", "gpt-oss-120b"), ("mistral", "mistral-medium-latest"), ("github", "openai/gpt-4.1"),
+          ("github", "openai/gpt-4.1-mini"), ("mistral", "mistral-small-latest"), ("groq", "llama-3.3-70b-versatile"))
+
+
+def ordre_des_essais(exclure=(), grand=False):
+    """(fournisseur, modèle) à essayer, dans l'ordre. grand=True : les grands modèles d'abord (GRANDS)."""
+    tous = [(f, m) for f in disponibles() if f not in exclure for m in modeles(f)]
+    if not grand:
+        return tous
+    dispo = set(disponibles()) - set(exclure)
+    avant = [(f, m) for f, m in GRANDS if f in dispo]
+    return avant + [x for x in tous if x not in avant]
+
+
+def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(), journal=print, grand=False):
+    """Pose la question à la première IA gratuite qui répond. Renvoie (objet JSON, « fournisseur:modèle »).
+    grand=True : les grands modèles d'abord (texte, dossier, scénario : ce qui fait la qualité de la vidéo)."""
     messages = [{"role": "system", "content": consigne + date_du_jour()}, {"role": "user", "content": texte}]
     derniere = "aucune clé d'IA gratuite (secrets MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)"
-    for fourn in [f for f in disponibles() if f not in exclure]:
+    essais = ordre_des_essais(exclure, grand)
+    for fourn in dict.fromkeys(f for f, _ in essais):
+        if fourn in _SAUTES:
+            continue
         derniere = "tous ses modèles ont atteint leur limite du jour pendant ce passage"
-        for modele in [m for m in modeles(fourn) if (fourn, m) not in _MORTS]:
+        for modele in [m for f, m in essais if f == fourn and (f, m) not in _MORTS]:
             for essai in range(3):
                 try:
                     rep = _appel(fourn, modele, messages, temperature, max_tokens)

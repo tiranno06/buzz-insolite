@@ -1386,3 +1386,17 @@ les nôtres s'arrêtaient sur une image NASA floue à l'échelle d'un pays (50 %
   chaînes modèles utilisent elles aussi des modèles simples : l'écart venait de la lumière, des matières, de la densité et du
   vrai lieu (faits ci-dessus). Essai réel sur une vidéo complète à faire.
 
+
+## Profondeur du sujet (04/12, vidéo Nvidia jugée « assez nulle » : « aller bien plus profond dans tout ce qui est dit »)
+Leçons pour TOUTES les vidéos : 1) **dossier du sujet** (`robot/dossier.py`, étape « écriture », formats à un sujet) : une
+grande IA lit tous les articles et en tire l'essentiel, le pourquoi, les personnes (qui est qui), les mots à expliquer, le
+contexte, la chronologie, les points clés notés, les vraies citations, la suite ; l'écriture le reçoit (`D.consigne` : sujet
+riche = 75 à 95 s, 18 à 24 phrases) ; à l'étape texte `DS.completer` (2 tours) ajoute à leur place les points clés oubliés,
+explique les personnes et les mots, puis une 2e IA revérifie les phrases nouvelles ; 2) **grands modèles d'abord** pour le
+texte, le dossier et la vérification (`ia.GRANDS`, `demander_json(grand=True)`) ; 3) **fiches d'explication** sur la 3D
+(`gabarits._dossier`, scène `fiche` de moteur.js) : « QUI EST QUI ? » à la 1re phrase qui cite chaque personne, « LE MOT »,
+vraies citations, frise de la chronologie ; 4) **salle d'audience** (règle E8 de physique.py, décor tribunal refait :
+estrade, pupitre, table du témoin, public) ; famille « procès » pour une audition au Sénat / commission d'enquête ;
+5) phrase coupée (« dirige Nvidia depuis. ») = règle `phrase_coupee` ; plus jamais de Markdown (`coherence.sans_markdown`) ;
+jamais de coupe après « : » ni après un verbe de parole ; un chiffre affiché doit être DIT dans sa phrase
+(`realisateur.valider`) ; épingle toujours posée ; « LE BILAN » seulement s'il y a un bilan. Tests : `TestProfondeurNvidia`.

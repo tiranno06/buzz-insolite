@@ -342,6 +342,29 @@ TYPES.icone = async (sc, couche) => {
 };
 TYPES.mot = (sc, couche) => (sc.emoji ? TYPES.icone(sc, couche) : TYPES.chiffre(sc, couche));
 
+// ---- FICHE « QUI EST QUI » / « LE MOT » (04/12, vidéo Nvidia : on ne savait jamais QUI étaient les gens ni ce que voulaient
+// dire les mots techniques) : une carte par personne (pastille emoji, NOM en jaune, son rôle en une ligne), ou un mot et son
+// explication ; elles glissent l'une après l'autre
+TYPES.fiche = async (sc, couche) => {
+  const bloc = el("div", "fiche", couche); bloc.style.top = (sc.y ?? 560) + "px";
+  if (sc.titre) el("div", "fiche-titre", bloc, echapper(sc.titre));
+  const lignes = (sc.fiches || []).slice(0, 3).map(f => {
+    const l = el("div", "fiche-ligne", bloc);
+    el("div", "fiche-emoji emoji", l, echapper(f.emoji || "👤"));
+    const tx = el("div", "fiche-texte", l);
+    el("div", "fiche-nom", tx, echapper(f.nom || "")); el("div", "fiche-qui", tx, echapper(f.qui || ""));
+    return l;
+  });
+  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; couche.prepend(cv); const cx = cv.getContext("2d");
+  return (t, duree) => {
+    lignes.forEach((l, i) => {
+      const k = ease.sortie(prog(t, 0.15 + i * Math.max(0.5, (duree - 1) / Math.max(1, lignes.length)), 0.45));
+      l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -120}px)`;
+    });
+    voile(cx, (sc.y ?? 560) + 120, t);
+  };
+};
+
 // ---- DOCUMENT OFFICIEL (décret, loi, rapport, plainte) : la feuille arrive, les lignes s'écrivent, le tampon s'abat
 TYPES.document = async (sc, couche) => {
   const d = el("div", "document", couche); d.style.top = (sc.y ?? 470) + "px";

@@ -2441,3 +2441,95 @@ class TestCorrectionsGizehR10(unittest.TestCase):
         objets2 = [{"id": "nageur", "type": "personne"}]
         cam2 = realisateur.plans_camera([{"objet": "nageur", "faire": "avancer", "a": 3.0, "duree": 5}], objets2, "nageur", 20)
         self.assertTrue(all(p.get("suivre") == "nageur" for p in cam2))   # sujet principal : toujours suivi
+
+
+class TestProfondeurNvidia(unittest.TestCase):
+    """(04/12, vidéo Nvidia jugée « assez nulle » par l'auteur) : dossier du sujet, grands modèles, fiches d'explication,
+    salle d'audience, phrases coupées, Markdown, familles."""
+
+    def _script(self, phrases):
+        return {"phrases": [{"ecrit": t, "voix": t} for t in phrases], "titre": "Nvidia"}
+
+    def test_dossier_nettoye_et_trie(self):
+        from robot import dossier as DS
+        d = DS.nettoyer({"essentiel": "x", "points": ["petit fait", {"fait": "gros fait", "importance": 9}, {"fait": ""}],
+                         "personnes": [{"nom": "Jensen Huang", "qui": "patron de Nvidia"}, {"nom": ""}],
+                         "termes": [{"terme": "10-Q", "explication": ""}, {"terme": "puce H20", "explication": "processeur d'IA"}],
+                         "citations": [{"texte": "court"}, {"texte": "« Je ne me souviens pas »", "auteur": "J. Huang"}]})
+        self.assertEqual([p["fait"] for p in d["points"]], ["gros fait", "petit fait"])
+        self.assertEqual(len(d["personnes"]), 1); self.assertEqual(d["personnes"][0]["emoji"], "👤")
+        self.assertEqual([t["terme"] for t in d["termes"]], ["puce H20"])
+        self.assertEqual(d["citations"][0]["texte"], "Je ne me souviens pas")
+        self.assertFalse(DS.riche(d))
+        self.assertTrue(DS.riche({"points": [{"fait": "x"}] * 8}))
+        self.assertIn("Jensen Huang", DS.texte_pour_ia(d))
+
+    def test_manques_et_completer(self):
+        from robot import dossier as DS
+        d = DS.nettoyer({"points": [{"fait": "Nvidia vend des puces H20 en Chine malgré l'interdiction", "importance": 9}],
+                         "pourquoi": "les sanctions visent à freiner la Chine"})
+        sc = self._script(["Nvidia est convoquée.", "Le patron répond aux sénateurs.", "Et toi, tu en penses quoi ?"])
+        with mock.patch("robot.ia.demander_json", side_effect=RuntimeError("pas d'IA")):
+            m = DS.manques(sc, d, journal=lambda *a: None)
+        self.assertEqual(m["points"], [0])
+        self.assertTrue(any("AJOUTER" in ligne for ligne in DS.demandes(m, d)))
+        self.assertEqual(DS.completer(sc, {"points": []}, [], journal=lambda *a: None), [])
+
+    def test_phrase_coupee_et_date(self):
+        from robot import regles
+        self.assertTrue(regles.phrase_coupee("Jensen Huang, 63 ans, dirige Nvidia depuis."))
+        self.assertTrue(regles.phrase_coupee("Jeudi 3 décembre, il reconnaît :."))
+        self.assertFalse(regles.phrase_coupee("Jensen Huang dirige Nvidia depuis 1993."))
+        self.assertEqual(regles._sans_date("Il dirige Nvidia depuis 1993.", ["1993"]), "Il dirige Nvidia.")
+
+    def test_vouvoiement_dans_une_citation(self):
+        from robot import regles
+        self.assertFalse(regles.VOUVOIEMENT.search("Il répond : « Vous savez, je ne sais pas. »"))
+
+    def test_markdown_et_coupe_apres_deux_points(self):
+        from robot import coherence
+        sc = self._script(["Il répond : **Je ne sais pas** devant le Sénat.", "Et toi ?"])
+        coherence.sans_markdown(sc, journal=lambda *a: None)
+        self.assertNotIn("*", sc["phrases"][0]["ecrit"])
+        mots = "Jeudi le patron de Nvidia reconnaît : les puces ont été vendues et elles sont arrivées en Chine".split()
+        k = coherence._point_de_coupe(mots)
+        self.assertTrue(k is None or not mots[k - 1].endswith(":"))
+
+    def test_fiches_qui_est_qui(self):
+        from robot import gabarits
+        sc = self._script(["Nvidia dans la tourmente.", "Elizabeth Warren accuse Nvidia.", "Le rapport 10-Q le montre.",
+                           "Et toi ?"])
+        sc["_dossier"] = {"personnes": [{"nom": "Elizabeth Warren", "qui": "sénatrice américaine", "emoji": "🏛️"}],
+                          "termes": [{"terme": "10-Q", "explication": "rapport trimestriel obligatoire"}]}
+        enc = {}
+        gabarits._dossier(sc, enc, {3: "question"})
+        self.assertEqual(enc[1]["titre"], "QUI EST QUI ?"); self.assertEqual(enc[1]["fiches"][0]["nom"], "Elizabeth Warren")
+        self.assertEqual(enc[2]["titre"], "LE MOT")
+        self.assertNotIn(0, enc); self.assertNotIn(3, enc)
+
+    def test_salle_d_audience(self):
+        from robot import physique
+        sc = {"type": "3d", "decor": "tribunal", "objets": [
+            {"id": "huang", "type": "personne", "voie": 0}, {"id": "warren", "type": "personne", "voie": 1},
+            {"id": "senat", "type": "batiment_officiel"}],
+            "actions": [{"objet": "huang", "faire": "avancer", "a": 1, "duree": 2},
+                        {"objet": "warren", "faire": "avancer", "a": 2, "duree": 2, "cible": "huang"}]}
+        physique.appliquer(sc, journal=lambda *a: None)
+        ids = {o["id"]: o for o in sc["objets"]}
+        self.assertNotIn("senat", ids)
+        self.assertEqual(ids["huang"]["z"], -3.0); self.assertEqual(ids["warren"]["z"], -13.3)
+        self.assertFalse([a for a in sc["actions"] if a["faire"] == "avancer"])
+
+    def test_grands_modeles_d_abord(self):
+        from robot import ia
+        with mock.patch.object(ia, "disponibles", return_value=["mistral", "groq"]), \
+             mock.patch.object(ia, "modeles", side_effect=lambda f, vision=False: [f + "-petit"]):
+            essais = ia.ordre_des_essais(grand=True)
+            self.assertEqual(essais[0], ("groq", "openai/gpt-oss-120b"))
+            self.assertEqual(ia.ordre_des_essais(), [("mistral", "mistral-petit"), ("groq", "groq-petit")])
+
+    def test_audition_au_senat_est_un_proces(self):
+        from robot import familles
+        self.assertEqual(familles.famille_du_texte(
+            "Le patron de Nvidia est auditionné sous serment par une commission d'enquête du Sénat sur la contrebande de puces."),
+            "proces")
