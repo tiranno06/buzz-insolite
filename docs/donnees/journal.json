@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T22:29:09+01:00",
+   "niveau": "info",
+   "texte": "✅ « Nvidia : Jensen Huang sous feu » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-04T22:27:32+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 20 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : Nvidia sous pression au Sénat »"
