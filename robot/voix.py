@@ -166,10 +166,33 @@ def emotion(texte, premiere=False):
     return 0.55
 
 
-def processus_voix(nb_phrases):
+# Mémoire prise par UN calcul de voix (Go), mesurée le 04/12 sur une machine comme celles de GitHub (4 cœurs, 16 Go),
+# avec la marge pour le reste du robot. 04/12 : 4 créations sur 5 COUPÉES par GitHub pendant la voix (deux calculs Qwen3
+# en même temps + le reste de la fabrication = mémoire pleine, « The runner has received a shutdown signal »).
+MEMOIRE_VOIX = {"qwen": 8.0, "chatterbox": 5.0}      # Qwen3 : pointes de 6 à 7 Go par calcul (mesuré le 04/12)
+MEMOIRE_RESTE = 4.0                                   # le robot lui-même, Whisper, le navigateur de la 3D…
+
+
+def _memoire_dispo_go():
+    """Mémoire encore libre de la machine (Go) ; None si on ne sait pas la lire."""
+    try:
+        with open("/proc/meminfo") as f:
+            for ligne in f:
+                if ligne.startswith("MemAvailable:"):
+                    return int(ligne.split()[1]) / 1024 / 1024
+    except OSError:
+        pass
+    return None
+
+
+def processus_voix(nb_phrases, moteur="chatterbox", coeurs=None):
     """Nombre de calculs de voix EN MÊME TEMPS (amélioration 10 : tous les cœurs) : un par paire de cœurs, 2 au moins sur une
-    machine de 4 cœurs ; jamais plus que de phrases. Réglable par CHATTERBOX_PROCESSUS."""
-    n = int(os.environ.get("CHATTERBOX_PROCESSUS") or max(1, (os.cpu_count() or 2) // 2))
+    machine de 4 cœurs ; jamais plus que de phrases, ET jamais plus que la mémoire libre n'en permet (04/12). Réglable par
+    CHATTERBOX_PROCESSUS."""
+    n = int(os.environ.get("CHATTERBOX_PROCESSUS") or max(1, (coeurs or os.cpu_count() or 2) // 2))
+    libre = _memoire_dispo_go()
+    if libre is not None and not os.environ.get("CHATTERBOX_PROCESSUS"):
+        n = min(n, int((libre - MEMOIRE_RESTE) // MEMOIRE_VOIX.get(moteur, 5.0)))
     return max(1, min(n, nb_phrases))
 
 
@@ -195,8 +218,10 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
     import json
     from .commun import RACINE
     emotions = emotions or [0.5] * len(textes)
-    n = processus_voix(len(textes))
+    n = processus_voix(len(textes), moteur)
     coeurs = max(1, (os.cpu_count() or 2) // n)
+    journal(f"  voix {moteur} : {n} calcul(s) en même temps, {coeurs} cœur(s) chacun"
+            + (f", {_memoire_dispo_go():.1f} Go de mémoire libre" if _memoire_dispo_go() is not None else ""))
     ordre = sorted(range(len(textes)), key=lambda i: -len(textes[i]))   # longues phrases réparties équitablement
     groupes = [ordre[k::n] for k in range(n)]
     if moteur == "qwen":

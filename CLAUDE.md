@@ -374,6 +374,27 @@ dernières recherches, étape en cours, fin prévue) / terminée (nombre de suje
 toutes les 8 s pendant une recherche, 45 s sinon. Ordre `menage_releases` (commande.yml) : supprime les fichiers vidéo
 (Releases v-… et rendu-…) qui ne sont plus sur le site (site remis à zéro le 04/12).
 
+## Créations coupées par GitHub (04/12, l'auteur : « 2 vidéos sur 3 annulées, ça ne doit plus arriver »)
+Cause : 4 créations sur 5 arrêtées par GitHub pendant la VOIX (« The runner has received a shutdown signal ») = mémoire
+pleine. Mesuré ici (4 cœurs, 16 Go comme GitHub) : deux calculs Qwen3 en même temps montent à 12-14 Go et la machine tue
+le calcul. Corrigé : `voix.processus_voix(n, moteur)` ne lance pas plus de calculs que la mémoire libre n'en permet
+(`MEMOIRE_VOIX` : Qwen3 8 Go, Chatterbox 5 Go, + `MEMOIRE_RESTE` 4 Go ; Qwen3 = 1 calcul sur 4 cœurs), mémoire rendue après
+chaque phrase (`qwen_voix._liberer`), swap de 12 Go dans creer.yml et mémoire utilisée écrite chaque minute dans le journal
+de la tâche (« 🧠 »). Et si une machine est quand même coupée : la garde (toutes les 15 min) la retrouve
+(`publication_auto.creations_coupees` : tâches creer.yml en échec / annulées des 6 dernières heures ; demande retrouvée par
+`demande_de` d'après le titre de la tâche et le nom de la machine « creer (1, id) ») et la REMET DANS LA FILE D'ATTENTE
+(`reprendre_coupees` → garde.json « en_attente », partie ensuite une à la fois par `relancer_attente`) ; 2 reprises au plus
+par sujet (`REPRISES_MAX`, « reprises » dans garde.json), jamais un sujet déjà mis en vidéo. Sujet écrit à la main : texte
+inconnu, pas de reprise. Tests : `TestReprisesDesCreationsCoupees`, `TestVoixSelonLaMemoire`.
+
+## Nouveau site (04/12, l'auteur : « plus épuré, plus facile, plus moderne », PC et téléphone)
+`docs/index.html` : fond bleu nuit, rouge et jaune ; téléphone = 4 onglets en bas (Sujets, Vidéos, Créer, Plus), ordinateur =
+colonne à gauche et cartes sur plusieurs colonnes. « Plus » regroupe Publication, Stats, Santé, Journal, Réglages (bouton
+« ‹ Plus » pour revenir). Carte d'un sujet : titre, 3 chiffres, « Créer la vidéo » ; résumé, sources et « Ignorer » repliés.
+Carte d'une vidéo : grande miniature (note et durée dessus), « ✅ Valider » / « 🔁 À refaire », le reste dans « Plus
+d'options ». Créer : boutons 1 à 5, formats en cartes, heure de fin estimée, un grand bouton. Tous les identifiants utilisés
+par le code sont gardés. Lecteur TikTok renommé `#lecteur-tt` (il avait le même identifiant que la fenêtre vidéo).
+
 ## Liens des vidéos d'origine (24/11 : « vidéo indisponible » sur TikTok)
 Les liens étaient bons (34/34 vérifiés) : TikTok affiche « vidéo indisponible » sur téléphone hors de l'appli, sans compte,
 ou pour une vidéo supprimée / réservée aux adultes. Le site ouvre maintenant la vidéo dans le LECTEUR OFFICIEL de TikTok

@@ -16,6 +16,18 @@ import sys
 import wave
 
 
+def _liberer():
+    """Rend la mémoire après chaque phrase (04/12 : sans cela, +0,4 Go PAR PHRASE et par calcul, jusqu'à remplir la
+    machine de GitHub, arrêtée en pleine voix)."""
+    import ctypes
+    import gc
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        pass
+
+
 def main():
     import numpy as np
     import torch
@@ -31,16 +43,20 @@ def main():
     invite = modele.create_voice_clone_prompt(ref_audio=travail["reference"], ref_text=texte_ref,
                                               x_vector_only_mode=False) if texte_ref else None
     for i, p in enumerate(travail["phrases"]):
-        if invite is not None:
-            sons, sr = modele.generate_voice_clone(text=p["texte"], language="French", voice_clone_prompt=invite)
-        else:
-            sons, sr = modele.generate_voice_clone(text=p["texte"], language="French", ref_audio=travail["reference"],
-                                                   x_vector_only_mode=True)
+        sons, sr = _dire(modele, p["texte"], invite, travail["reference"])
         x = np.asarray(sons[0], dtype=np.float32)
+        del sons
         with wave.open(p["chemin"], "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(sr))
             w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        _liberer()
         print(f"phrase {i + 1}/{len(travail['phrases'])}", flush=True)
+
+
+def _dire(modele, texte, invite, reference):
+    if invite is not None:
+        return modele.generate_voice_clone(text=texte, language="French", voice_clone_prompt=invite)
+    return modele.generate_voice_clone(text=texte, language="French", ref_audio=reference, x_vector_only_mode=True)
 
 
 if __name__ == "__main__":

@@ -4,228 +4,352 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buzz Insolite</title>
-<meta name="theme-color" content="#e8283c">
+<meta name="theme-color" content="#0B1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo-192.png">
 <link rel="apple-touch-icon" href="logo-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Buzz Insolite">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Concept : une salle de rédaction « flash info ». Chaque sujet est une dépêche avec ses compteurs (vues, j'aime,
-   commentaires) ; chaque vidéo une « bande » avec son voyant (nouvelle, à publier, publiée, écartée). */
+/* Nouveau site (04/12, demande de l'auteur : « plus épuré, plus facile, plus moderne », pour le PC ET le téléphone).
+   Fond bleu nuit, rouge et jaune du logo. Téléphone : 4 onglets en bas (Sujets, Vidéos, Créer, Plus). Ordinateur : les mêmes
+   onglets dans une colonne à gauche, cartes sur plusieurs colonnes. Une action principale par carte, le reste replié. */
 :root {
-  --bg: #f1f0ee; --surface: #ffffff; --surface-2: #f7f6f4; --line: #dedad4;
-  --fg: #17140f; --muted: #6a645b; --accent: #e8283c; --accent-fg: #ffffff; --jaune: #ffd600;
-  --ok: #1f7f55; --warn: #a86f06; --off: #857e74;
+  --bg: #0B1220; --surface: #131C2E; --surface-2: #1A2440; --line: #24304A; --line-2: #1B2539;
+  --fg: #EEF2FA; --fg-2: #C5CEE0; --muted: #9AA6BF; --accent: #E8283C; --accent-fg: #ffffff; --jaune: #FFD23F;
+  --ok: #1F7A4D; --ok-fg: #5FD39A; --warn: #FFB547; --off: #7C879E; --bleu: #3B6FD8;
   --f-display: "Poppins", "Arial Black", system-ui, sans-serif;
-  --f-body: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, monospace;
-  --r: 12px;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 18px; --nav-h: 68px; --cote: 236px;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #121110; --surface: #1c1a18; --surface-2: #24211e; --line: #34302b;
-  --fg: #efebe5; --muted: #a39b90; --accent: #ff4d5e; --ok: #4cc08a; --warn: #e0a83a; --off: #7b746a; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #121110; --surface: #1c1a18; --surface-2: #24211e; --line: #34302b;
-  --fg: #efebe5; --muted: #a39b90; --accent: #ff4d5e; --ok: #4cc08a; --warn: #e0a83a; --off: #7b746a; color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-body); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.wrap { max-width: 780px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-a { color: inherit; }
-header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
-.top .wrap { padding-block: 12px 0; display: grid; gap: 8px; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.pastille { font: 800 13px var(--f-display); background: var(--accent); color: #fff; border-radius: 8px; padding: 3px 9px; letter-spacing: .02em; }
-h1 { font: 800 20px/1.1 var(--f-display); margin: 0; }
-.brand small { margin-left: auto; color: var(--muted); font-size: 13px; text-align: right; }
-nav.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; }
-nav.tabs::-webkit-scrollbar { display: none; }
-nav.tabs button { background: none; border: 0; padding: 9px 11px 11px; color: var(--muted); font-weight: 700; font-size: 14px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
-nav.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-.count { font: 500 11px var(--f-mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 1px 6px; margin-left: 4px; }
-main { padding-block: 16px 64px; }
-h2 { font: 700 18px/1.2 var(--f-display); margin: 4px 0 12px; }
-h3 { font: 700 15px/1.3 var(--f-display); margin: 0 0 6px; }
+:focus-visible { outline: 2px solid var(--jaune); outline-offset: 2px; }
+a { color: var(--jaune); }
+a:hover { color: #ffe27a; }
+
+/* ---- en-tête (téléphone : en haut ; ordinateur : haut de la colonne de gauche) ---- */
+header.top { padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 4px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; }
+.brand h1 { font: 700 18px/1.15 var(--f-display); margin: 0; letter-spacing: -.01em; }
+#etat { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+#installer { margin-top: 10px; }
+
+/* ---- onglets : barre du bas sur téléphone ---- */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 6px 8px env(safe-area-inset-bottom, 0px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: rgba(11, 18, 32, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--line-2); }
+nav.tabs button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: none; border: 0; border-radius: 14px; color: var(--muted); font: 500 11px var(--f-body); cursor: pointer; min-height: 52px; }
+nav.tabs button svg { width: 23px; height: 23px; }
+nav.tabs button[aria-selected="true"] { color: var(--jaune); font-weight: 700; }
+nav.tabs .count { position: absolute; top: 2px; left: calc(50% + 6px); }
+.count { font: 700 10px/1 var(--f-body); background: var(--accent); color: #fff; border-radius: 99px; padding: 3px 6px; min-width: 18px; text-align: center; }
+.count:empty { display: none; }
+
+main { padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); max-width: 1180px; }
+
+/* ---- ordinateur : colonne de gauche ---- */
+@media (min-width: 900px) {
+  header.top { position: fixed; top: 0; left: 0; width: var(--cote); padding: 24px 20px 12px; z-index: 11; }
+  nav.tabs { top: 96px; bottom: 0; right: auto; width: var(--cote); height: auto; display: flex; flex-direction: column; gap: 4px;
+    padding: 8px 12px; background: none; border: 0; backdrop-filter: none; }
+  body::before { content: ""; position: fixed; inset: 0 auto 0 0; width: var(--cote); background: #0E1628; border-right: 1px solid var(--line-2); z-index: 9; }
+  nav.tabs button { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 10px 14px; font-size: 15px; font-weight: 600; min-height: 46px; color: var(--fg-2); }
+  nav.tabs button:hover { background: var(--surface); }
+  nav.tabs button[aria-selected="true"] { background: var(--surface); color: var(--jaune); }
+  nav.tabs .count { position: static; margin-left: auto; }
+  main { margin-left: var(--cote); padding: 28px 36px 60px; }
+}
+
+/* ---- titres, textes ---- */
+h2 { font: 700 24px/1.2 var(--f-display); margin: 6px 0 4px; letter-spacing: -.01em; }
+h3 { font: 600 16px/1.35 var(--f-display); margin: 0 0 6px; }
+.soustitre { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
 .muted { color: var(--muted); }
 .petit { font-size: 13px; }
-main, .carte, td, .petit, .muted { overflow-wrap: anywhere; }   /* longs messages d'erreur : jamais de débordement sur téléphone */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
-.bandeau { border-radius: var(--r); padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface-2); }
-.bandeau.alerte { border-color: var(--accent); }
-.btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 9px 13px; cursor: pointer; font-weight: 700; min-height: 42px; }
-.btn.primaire { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+main, .card, td, .petit, .muted { overflow-wrap: anywhere; }   /* longs messages d'erreur : jamais de débordement sur téléphone */
+.titre-section { font: 600 15px var(--f-display); margin: 22px 0 10px; }
+.entete-vue { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+
+/* ---- cartes et bandeaux ---- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 12px; }
+details.card > summary { list-style: none; display: flex; align-items: center; gap: 8px; font: 600 15px var(--f-display); }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary::after { content: "›"; margin-left: auto; color: var(--muted); font-size: 20px; transition: transform .2s; }
+details.card[open] > summary::after { transform: rotate(90deg); }
+details.card[open] > summary { margin-bottom: 10px; }
+.bandeau { border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
+.bandeau.alerte { border-color: var(--accent); background: #2A1420; }
+.grille { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: start; }
+.grille > .card { margin-bottom: 0; }
+.grille > p { grid-column: 1 / -1; }
+
+/* ---- boutons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--fg); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 600; min-height: 44px; }
+.btn:hover { border-color: #3A4A6E; color: var(--fg); }
+.btn.primaire { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-family: var(--f-display); }
+.btn.primaire:hover { background: #F03A4D; }
 .btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-.btn.mini { padding: 5px 10px; min-height: 34px; font-size: 13px; }
-.valider { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 10px; grid-column: 1 / -1; }
-.btn.grand { min-height: 56px; font-size: 17px; border-radius: 14px; }
-.btn.grand.vert { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.btn.mini { padding: 6px 11px; min-height: 36px; font-size: 13px; border-radius: 10px; }
+.btn.grand { min-height: 54px; font: 700 16px var(--f-display); border-radius: 16px; width: 100%; }
+.btn.grand.vert { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.discret { background: transparent; }
 .btn:disabled { opacity: .5; cursor: default; }
+.valider { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; grid-column: 1 / -1; }
+.valider .btn.grand { font-size: 15px; }
 /* Interrupteurs (comme jt-auto, demande de l'auteur du 25/11) : VIDES tant qu'ils ne sont pas activés, COLORÉS seulement
    une fois activés ; « en cours » pendant que l'ordre part au robot */
-.btn.bascule { background: transparent; border: 2px solid var(--line); border-radius: 999px; color: inherit; }
+.btn.bascule { background: transparent; border: 2px solid var(--line); border-radius: 999px; }
 .btn.bascule.on.vert { background: var(--ok); border-color: var(--ok); color: #fff; }
 .btn.bascule.on.rouge { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.btn.bascule.on.bleu { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+.btn.bascule.on.bleu { background: var(--bleu); border-color: var(--bleu); color: #fff; }
 .btn.bascule.on:disabled { opacity: 1; cursor: default; }
 .btn.attente { border-style: dashed; opacity: .85; cursor: progress; animation: clignote 1.4s ease-in-out infinite; }
 @keyframes clignote { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .btn.attente { animation: none; } }
+.retour { background: none; border: 0; color: var(--muted); font-weight: 600; padding: 6px 0; cursor: pointer; font-size: 14px; }
+.retour:hover { color: var(--fg); }
+@media (min-width: 900px) { .retour { display: none; } }
+
+/* ---- petits éléments ---- */
 .rang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chiffres { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 13px var(--f-mono); color: var(--muted); margin: 6px 0; }
-.chiffres b { color: var(--fg); }
-.tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 9px; border: 1px solid var(--line); background: var(--surface-2); }
-.tag.nouvelle, .tag.nouveau { border-color: var(--warn); color: var(--warn); }
-.tag.a_publier { border-color: var(--ok); color: var(--ok); }
-.tag.publiee, .tag.utilise { background: var(--ok); color: #fff; border-color: var(--ok); }
+.chiffres { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--fg-2); margin: 6px 0; font-variant-numeric: tabular-nums; }
+.chiffres b { color: var(--fg); font-weight: 700; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 2px 8px; background: var(--surface-2); color: var(--fg-2); }
+.tag.nouvelle, .tag.nouveau { color: var(--jaune); }
+.tag.a_verifier { color: var(--warn); }
+.tag.a_publier { color: var(--ok-fg); }
+.tag.publiee, .tag.utilise { background: var(--ok); color: #fff; }
 .tag.ecartee, .tag.ignore, .tag.echec, .tag.sans_source { color: var(--off); }
-.video { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
-.vignette { width: 96px; aspect-ratio: 9/16; border-radius: 9px; background: #000 center/cover; border: 0; cursor: pointer; position: relative; }
-.vignette::after { content: "▶"; position: absolute; inset: auto 6px 6px auto; color: #fff; font-size: 18px; text-shadow: 0 1px 4px #000; }
-.desc { white-space: pre-wrap; background: var(--surface-2); border-radius: 9px; padding: 8px 10px; font-size: 13px; margin: 8px 0; }
-details summary { cursor: pointer; font-weight: 700; }
-label.champ { display: grid; gap: 4px; margin-bottom: 10px; font-weight: 700; font-size: 14px; }
+.numero { font: 800 12px var(--f-display); border-radius: 8px; padding: 2px 8px; background: var(--line); color: var(--fg); }
+.numero.premier { background: var(--jaune); color: var(--bg); }
+.desc { white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 8px 0; }
+details summary { cursor: pointer; font-weight: 600; }
+details.repli { margin-top: 10px; border-top: 1px solid var(--line-2); padding-top: 10px; }
+details.repli > summary { color: var(--muted); font-size: 13px; list-style: none; }
+details.repli > summary::-webkit-details-marker { display: none; }
+details.repli > summary::before { content: "＋ "; }
+details.repli[open] > summary::before { content: "－ "; }
+details.repli[open] > summary { margin-bottom: 8px; }
+label.champ { display: grid; gap: 5px; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
 label.champ span { font-weight: 400; color: var(--muted); font-size: 13px; }
-input[type=text], input[type=number], input[type=password], input[type=time], select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
-textarea { min-height: 70px; }
-.case { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-weight: 700; }
-.case input { width: 20px; height: 20px; }
+input[type=text], input[type=number], input[type=password], input[type=time], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--bg); color: var(--fg); min-height: 44px; }
+textarea { min-height: 76px; }
+.case { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-weight: 500; }
+.case input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
 .grille2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.barre { height: 10px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 8px 0 4px; }
-.barre > div { height: 100%; background: var(--accent); width: 0; transition: width .6s; }
-#avancement { border-color: var(--accent); }
-.journal li { margin-bottom: 6px; }
-.journal time { font: 500 12px var(--f-mono); color: var(--muted); margin-right: 6px; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; z-index: 20; max-width: min(92vw, 520px); font-weight: 700; }
-dialog { border: 0; border-radius: 14px; padding: 0; background: #000; max-width: 96vw; }
+.barre { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0 6px; }
+.barre > div { height: 100%; background: var(--jaune); border-radius: 99px; width: 0; transition: width .6s; }
+#avancement, #buzz-av { border-color: #3A4A6E; }
+.journal { padding-left: 0; list-style: none; }
+.journal li { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); font-size: 14px; }
+.journal time { color: var(--muted); font-size: 12px; margin-right: 6px; display: block; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg);
+  padding: 11px 16px; border-radius: 12px; z-index: 30; max-width: min(92vw, 520px); font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+@media (min-width: 900px) { .toast { bottom: 24px; margin-left: calc(var(--cote) / 2); } }
+dialog { border: 0; border-radius: 16px; padding: 0; background: #000; max-width: 96vw; }
+dialog::backdrop { background: rgba(5, 9, 18, .85); }
 dialog video { display: block; max-height: 86vh; max-width: 96vw; }
-dialog form { position: absolute; top: 6px; right: 6px; }
-.filtres { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.filtres button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; cursor: pointer; font-weight: 700; font-size: 13px; }
-.filtres button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.creneau { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
+.filtres { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 0 14px; padding-bottom: 2px; }
+.filtres::-webkit-scrollbar { display: none; }
+.filtres button { flex-shrink: 0; border: 1px solid var(--line); background: transparent; color: var(--fg-2); border-radius: 99px; padding: 0 14px; min-height: 36px; cursor: pointer; font-weight: 500; font-size: 13px; }
+.filtres button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+.creneau { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
 .creneau:last-child { border-bottom: 0; }
-@media (max-width: 420px) { .video { grid-template-columns: 78px 1fr; } .vignette { width: 78px; } }
+
+/* ---- cartes des sujets ---- */
+.sujet .haut { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.sujet h3 { font: 700 17px/1.3 var(--f-display); margin: 10px 0 6px; }
+.sujet .actions { display: flex; gap: 8px; margin-top: 12px; }
+.sujet .actions .btn.primaire { flex-grow: 1; }
+
+/* ---- cartes des vidéos : grande miniature, un seul geste (Valider / À refaire) ---- */
+.video { display: grid; grid-template-columns: minmax(104px, 36%) 1fr; gap: 12px 14px; align-items: start; }
+.video > .plein { grid-column: 1 / -1; }
+.video h3 { font: 700 16px/1.3 var(--f-display); margin: 6px 0 4px; }
+.vignette { width: 100%; aspect-ratio: 9/16; border-radius: 14px; background: #000 center/cover; border: 0; cursor: pointer; position: relative; padding: 0; }
+.vignette::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  background: rgba(11,18,32,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/22px no-repeat; }
+.vignette .note, .vignette .duree { position: absolute; top: 8px; font: 700 11px var(--f-body); border-radius: 8px; padding: 3px 7px; }
+.vignette .note { left: 8px; background: var(--ok); color: #fff; }
+.vignette .note.moyen { background: #8A5A12; }
+.vignette .duree { right: 8px; background: rgba(11,18,32,.75); color: var(--fg-2); }
+
+/* ---- créer ---- */
+.choix-nb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.choix-nb button, .choix-fmt button { border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.choix-nb button { height: 52px; border-radius: 14px; font: 600 17px var(--f-display); }
+.choix-nb button[aria-pressed="true"] { border: 2px solid var(--jaune); background: #2A2A1C; color: var(--jaune); font-weight: 700; }
+.choix-nb button:disabled { opacity: .35; cursor: default; }
+.choix-fmt { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-bottom: 18px; }
+.choix-fmt button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border-radius: 16px; }
+.choix-fmt button::before { content: ""; width: 12px; height: 12px; border-radius: 99px; border: 2px solid #4A5878; flex-shrink: 0; }
+.choix-fmt button[aria-pressed="true"] { border: 2px solid var(--jaune); }
+.choix-fmt button[aria-pressed="true"]::before { background: var(--jaune); border-color: var(--jaune); }
+.choix-fmt b { display: block; font: 600 14px var(--f-display); }
+.choix-fmt small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.estim { padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; color: var(--fg-2); margin: 0 0 12px; }
+.estim b { color: var(--fg); }
+.creer-zone { max-width: 640px; }
+
+/* ---- page « Plus » ---- */
+.tuiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.tuile { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; min-height: 72px; }
+.tuile:hover { border-color: #3A4A6E; }
+.tuile .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+.tuile b { display: block; font: 600 15px var(--f-display); }
+.tuile small { display: block; color: var(--muted); font-size: 12px; }
+.tuile .count { margin-left: auto; }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="brand"><span class="pastille">INSOLITE</span><h1>Buzz Insolite</h1><small id="etat">…</small></div>
-  <button class="btn mini primaire" id="installer" hidden style="justify-self:start">📲 Installer l'application</button>
-  <nav class="tabs" role="tablist">
-    <button data-tab="buzz" aria-selected="true">🔥 Buzz<span class="count" id="n-buzz"></span></button>
-    <button data-tab="videos">🎬 Vidéos<span class="count" id="n-videos"></span></button>
-    <button data-tab="creer">➕ Créer</button>
-    <button data-tab="publication">📅 Publication<span class="count" id="n-pub"></span></button>
-    <button data-tab="stats">📊 Stats</button>
-    <button data-tab="sante">🩺 Santé</button>
-    <button data-tab="journal">📜 Journal</button>
-    <button data-tab="reglages">⚙️ Réglages</button>
-  </nav>
-</div></header>
+<header class="top">
+  <div class="brand"><img src="logo-192.png" alt="" width="40" height="40"><div><h1>Buzz Insolite</h1><small id="etat">…</small></div></div>
+  <button class="btn mini primaire" id="installer" hidden>📲 Installer l'application</button>
+</header>
+<nav class="tabs" role="tablist" aria-label="Navigation">
+  <button data-tab="buzz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/></svg>Sujets<span class="count" id="n-buzz"></span></button>
+  <button data-tab="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m11 9 3 2-3 2z"/></svg>Vidéos<span class="count" id="n-videos"></span></button>
+  <button data-tab="creer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Créer</button>
+  <button data-tab="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plus</button>
+</nav>
 
-<main class="wrap">
+<main>
   <div class="bandeau alerte" id="demo" hidden>Mode démo : données d'exemple. Sur ton site GitHub, ce sont les vraies données du robot.</div>
-  <div class="bandeau alerte" id="nojeton" hidden>Pour que les boutons marchent, ajoute ta clé GitHub dans <a href="#reglages" data-go="reglages">⚙️ Réglages</a>.</div>
+  <div class="bandeau alerte" id="nojeton" hidden>Pour que les boutons marchent, ajoute ta clé GitHub dans <a href="#reglages" data-go="reglages">Réglages</a>.</div>
   <div class="card" id="avancement" hidden></div>
 
-  <!-- ================= BUZZ ================= -->
+  <!-- ================= SUJETS ================= -->
   <section data-vue="buzz">
-    <h2>🔥 Ce qui buzze en ce moment</h2>
-    <p class="muted petit" id="buzz-info"></p>
-    <div class="rang" style="margin-bottom:12px">
-      <button class="btn" id="buzz-maj">🔄 Chercher maintenant</button>
-      <button class="btn primaire" id="buzz-meilleurs">🎬 Vidéos des 2 meilleurs sujets</button>
+    <div class="entete-vue">
+      <div><h2>Sujets</h2><p class="soustitre" id="buzz-info"></p></div>
+      <div class="rang">
+        <button class="btn" id="buzz-maj">🔄 Chercher de nouveaux sujets</button>
+        <button class="btn primaire" id="buzz-meilleurs">🎬 Vidéos des 2 meilleurs</button>
+      </div>
     </div>
-    <div id="buzz-av" class="card" style="display:none;margin-bottom:12px"></div>
-    <h3>🏆 Les 5 sujets qui buzzent le plus</h3>
-    <div id="buzz-top"></div>
-    <h3 style="margin-top:18px">Tous les sujets</h3>
+    <div id="buzz-av" class="card" style="display:none;margin-top:14px"></div>
     <div class="filtres" id="buzz-filtres">
-      <button data-f="nouveau" aria-pressed="true">Pas encore traités</button><button data-f="utilise">Déjà en vidéo</button>
+      <button data-f="nouveau" aria-pressed="true">À traiter</button><button data-f="utilise">En vidéo</button>
       <button data-f="ignore">Ignorés</button><button data-f="tous">Tous</button>
     </div>
-    <div id="buzz-liste"></div>
+    <div class="grille" id="buzz-liste"></div>
   </section>
 
   <!-- ================= VIDÉOS ================= -->
   <section data-vue="videos" hidden>
-    <h2>🎬 Mes vidéos</h2>
+    <h2>Mes vidéos</h2>
+    <p class="soustitre" id="vid-resume"></p>
     <div class="filtres" id="vid-filtres">
-      <button data-f="nouvelle" aria-pressed="true">À regarder</button><button data-f="a_publier">À publier</button>
-      <button data-f="publiee">Publiées</button><button data-f="autres">Écartées / échecs</button><button data-f="tous">Toutes</button>
+      <button data-f="nouvelle" aria-pressed="true">À valider</button><button data-f="a_publier">À publier</button>
+      <button data-f="publiee">Publiées</button><button data-f="autres">Écartées</button><button data-f="tous">Toutes</button>
     </div>
-    <div id="vid-liste"></div>
+    <div class="grille" id="vid-liste"></div>
   </section>
 
   <!-- ================= CRÉER ================= -->
   <section data-vue="creer" hidden>
-    <h2>➕ Créer des vidéos</h2>
-    <div class="card">
-      <h3>🎲 Une série d'un seul bouton</h3>
-      <p class="muted petit">Le robot prend les meilleurs sujets de l'onglet 🔥 Buzz pas encore traités, cherche les articles, écrit,
-        fait vérifier les faits, enregistre la voix, trouve de vraies vidéos libres de droits et monte tout. Environ 12 à 15 minutes par vidéo
-        (la voix d'homme demande environ 6 minutes).</p>
-      <div class="grille2">
-        <label class="champ">Nombre de vidéos <input type="number" id="c-nombre" min="1" max="10" value="2"></label>
-        <label class="champ">Format <select id="c-format"><option value="buzz">🔥 Le buzz du jour</option>
-          <option value="vrai_faux">❓ Vrai ou faux ?</option><option value="semaine">🏆 Les 3 actus folles de la semaine (1 vidéo)</option>
-          <option value="chiffre">🔢 Le chiffre fou du jour</option><option value="monde60">🌍 Le monde en 60 secondes (1 vidéo)</option>
-          <option value="region">📍 Ça s'est passé près de chez toi</option></select></label>
+    <div class="creer-zone">
+      <h2>Créer</h2>
+      <p class="soustitre">Le robot prend les meilleurs sujets pas encore traités.</p>
+      <h3>Combien de vidéos ?</h3>
+      <div class="choix-nb" id="c-nb">
+        <button type="button" data-n="1">1</button><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="3">3</button>
+        <button type="button" data-n="4">4</button><button type="button" data-n="5">5</button>
       </div>
-      <button class="btn primaire" id="c-serie">🎬 Lancer la série</button>
+      <input type="hidden" id="c-nombre" value="2">
+      <h3>Quel format ?</h3>
+      <div class="choix-fmt" id="c-fmts">
+        <button type="button" data-f="buzz" aria-pressed="true"><span><b>🔥 Le buzz du jour</b><small>Reconstitution 3D de l'événement</small></span></button>
+        <button type="button" data-f="vrai_faux"><span><b>❓ Vrai ou faux ?</b><small>Une affirmation, puis la réponse</small></span></button>
+        <button type="button" data-f="chiffre"><span><b>🔢 Le chiffre fou</b><small>Un nombre expliqué en une minute</small></span></button>
+        <button type="button" data-f="region"><span><b>📍 Près de chez toi</b><small>Un sujet d'une ville française</small></span></button>
+        <button type="button" data-f="semaine"><span><b>🏆 3 actus de la semaine</b><small>Une seule vidéo, N°3 → N°1</small></span></button>
+        <button type="button" data-f="monde60"><span><b>🌍 Le monde en 60 s</b><small>Une seule vidéo, 4 actus du jour</small></span></button>
+      </div>
+      <select id="c-format" hidden><option value="buzz">buzz</option><option value="vrai_faux">vrai_faux</option><option value="semaine">semaine</option>
+        <option value="chiffre">chiffre</option><option value="monde60">monde60</option><option value="region">region</option></select>
+      <p class="estim" id="c-estim"></p>
+      <button class="btn primaire grand" id="c-serie">Lancer 2 vidéos</button>
+      <details class="card" style="margin-top:18px"><summary>✍️ Écrire mon propre sujet</summary>
+        <label class="champ">Le sujet <span>Ex. « Un village autrichien change de nom après des moqueries »</span>
+          <input type="text" id="c-libre" maxlength="200"></label>
+        <button class="btn primaire" id="c-un">🎬 Créer cette vidéo</button>
+      </details>
+      <details class="card"><summary>🧪 Essai gratuit</summary>
+        <p class="muted petit">Une vidéo d'essai sans IA ni images, juste pour vérifier que le robot marche.</p>
+        <button class="btn" id="c-essai">Lancer un essai</button>
+      </details>
     </div>
-    <div class="card">
-      <h3>✍️ Un sujet de mon choix</h3>
-      <label class="champ">Le sujet <span>Ex. « Un village autrichien change de nom après des moqueries »</span>
-        <input type="text" id="c-libre" maxlength="200"></label>
-      <button class="btn primaire" id="c-un">🎬 Créer cette vidéo</button>
-    </div>
-    <div class="card">
-      <h3>🧪 Essai gratuit</h3>
-      <p class="muted petit">Fabrique une vidéo d'essai sans IA ni images (juste pour vérifier que le robot marche).</p>
-      <button class="btn" id="c-essai">Lancer un essai</button>
+  </section>
+
+  <!-- ================= PLUS ================= -->
+  <section data-vue="plus" hidden>
+    <h2>Plus</h2>
+    <p class="soustitre">Publication, statistiques, santé du robot et réglages.</p>
+    <div class="tuiles">
+      <button class="tuile" data-go="publication"><span class="ico">📅</span><span><b>Publication</b><small>Heures et file d'attente TikTok</small></span><span class="count" id="n-pub"></span></button>
+      <button class="tuile" data-go="stats"><span class="ico">📊</span><span><b>Statistiques</b><small>Ce qui marche sur ta chaîne</small></span></button>
+      <button class="tuile" data-go="sante"><span class="ico">🩺</span><span><b>Santé du robot</b><small>IA, sources, réparations</small></span></button>
+      <button class="tuile" data-go="journal"><span class="ico">📜</span><span><b>Journal</b><small>Tout ce que le robot a fait</small></span></button>
+      <button class="tuile" data-go="reglages"><span class="ico">⚙️</span><span><b>Réglages</b><small>Clé GitHub, voix, publication…</small></span></button>
     </div>
   </section>
 
   <!-- ================= PUBLICATION ================= -->
   <section data-vue="publication" hidden>
-    <h2>📅 Publication sur TikTok</h2>
+    <button class="retour" data-go="plus">‹ Plus</button>
+    <h2>Publication</h2>
+    <p class="soustitre">Sur TikTok, par Buffer.</p>
     <div class="card" id="pub-resume"></div>
-    <div class="card"><h3>Prochains créneaux</h3><div id="pub-cal"></div></div>
-    <div class="card"><h3>File « À publier » (dans l'ordre)</h3><div id="pub-file"></div></div>
+    <div class="grille">
+      <div class="card"><h3>Prochains créneaux</h3><div id="pub-cal"></div></div>
+      <div class="card"><h3>File « À publier » (dans l'ordre)</h3><div id="pub-file"></div></div>
+    </div>
   </section>
 
   <!-- ================= STATS ================= -->
   <section data-vue="stats" hidden>
-    <h2>📊 Ce qui marche sur ta chaîne</h2>
+    <button class="retour" data-go="plus">‹ Plus</button>
+    <h2>Statistiques</h2>
+    <p class="soustitre">Ce qui marche sur ta chaîne.</p>
     <div id="stats"></div>
   </section>
 
   <!-- ================= SANTÉ ================= -->
   <section data-vue="sante" hidden>
-    <h2>🩺 Santé du robot</h2>
-    <p class="petit muted">Vérifiée chaque nuit : IA, sources de vidéos, Buffer, comptes TikTok, créations. Le robot répare seul ce
-      qu'il peut (vidéos refaites en corrigeant, comptes muets mis en pause, sujets bloqués remis en jeu).</p>
-    <button class="btn mini" id="sante-maintenant">🩺 Vérifier maintenant</button>
-    <div id="sante" style="margin-top:10px"></div>
+    <button class="retour" data-go="plus">‹ Plus</button>
+    <div class="entete-vue">
+      <div><h2>Santé du robot</h2><p class="soustitre">Vérifiée chaque nuit. Le robot répare seul ce qu'il peut.</p></div>
+      <button class="btn mini" id="sante-maintenant">🩺 Vérifier maintenant</button>
+    </div>
+    <div id="sante" class="grille"></div>
   </section>
 
   <!-- ================= JOURNAL ================= -->
   <section data-vue="journal" hidden>
-    <h2>📜 Journal du robot</h2>
-    <label class="case"><input type="checkbox" id="j-erreurs"> ⚠️ Problèmes seulement (erreurs, sujets abandonnés, vidéos bloquées)</label>
-    <ul class="journal" id="journal"></ul>
+    <button class="retour" data-go="plus">‹ Plus</button>
+    <h2>Journal du robot</h2>
+    <label class="case" style="margin-top:10px"><input type="checkbox" id="j-erreurs"> Problèmes seulement</label>
+    <ul class="journal card" id="journal"></ul>
   </section>
 
   <!-- ================= RÉGLAGES ================= -->
   <section data-vue="reglages" hidden>
-    <h2>⚙️ Réglages</h2>
+    <button class="retour" data-go="plus">‹ Plus</button>
+    <h2>Réglages</h2>
+    <p class="soustitre">Les réglages du robot sont envoyés avec « Enregistrer les réglages », tout en bas.</p>
     <details class="card" id="aide"><summary>🚀 Mise en route (à faire une fois)</summary>
       <ol class="petit">
         <li>Crée une clé GitHub « fine-grained » (github.com → Settings → Developer settings → Personal access tokens) pour le
@@ -241,17 +365,17 @@ dialog form { position: absolute; top: 6px; right: 6px; }
       <div class="rang"><button class="btn primaire" id="r-cle">Enregistrer sur cet appareil</button>
         <button class="btn" id="r-oublier">Oublier la clé</button></div>
     </div>
-    <div class="card">
-      <h3>🏪 Ma chaîne : logos et descriptif</h3>
+    <details class="card">
+      <summary>🏪 Ma chaîne : logos et descriptif</summary>
       <p class="petit muted">Photo de profil TikTok (appuie longuement sur une image pour l'enregistrer) :</p>
       <div class="rang"><a href="marque/logo-a.png" target="_blank"><img src="marque/logo-a.png" alt="Logo A" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-b.png" target="_blank"><img src="marque/logo-b.png" alt="Logo B" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-c.png" target="_blank"><img src="marque/logo-c.png" alt="Logo C" width="90" height="90" style="border-radius:50%"></a></div>
       <p class="petit"><b>Nom :</b> Buzz Insolite<br><b>Bio :</b> <span id="bio">🔥 Les actus du monde entier qui font le buzz, expliquées en 1 minute ⚡</span>
         <button class="btn mini" type="button" id="bio-copier">📋 Copier</button></p>
-    </div>
-    <div class="card">
-      <h3>📲 Appli sur le téléphone (Android)</h3>
+    </details>
+    <details class="card">
+      <summary>📲 Appli sur le téléphone (Android)</summary>
       <ol class="petit">
         <li>Sur le téléphone, ouvre <b>tiranno06.github.io/buzz-insolite</b> dans <b>Chrome</b>.</li>
         <li>Touche « 📲 Installer l'application » en haut (ou menu ⋮ → « Installer l'application » / « Ajouter à l'écran d'accueil »).</li>
@@ -262,7 +386,7 @@ dialog form { position: absolute; top: 6px; right: 6px; }
       <div id="qr" hidden style="margin-top:10px"><div id="qr_img"></div>
         <p class="petit muted">Ce code contient ta clé : ne le montre à personne. Il se cache tout seul au bout de 2 minutes.</p>
         <button class="btn mini" id="qr_cacher">Cacher</button></div>
-    </div>
+    </details>
     <form id="form-reglages">
       <div class="card">
         <h3>📤 Publication</h3>
@@ -350,7 +474,7 @@ dialog form { position: absolute; top: 6px; right: 6px; }
           <label class="champ">Nombre de hashtags <input type="number" id="r-ntags" min="3" max="10"></label>
         </div>
       </div>
-      <button class="btn primaire" type="submit">💾 Enregistrer les réglages</button>
+      <button class="btn primaire grand" type="submit">💾 Enregistrer les réglages</button>
     </form>
   </section>
 </main>
@@ -428,7 +552,7 @@ async function charger() {
   } catch { D = structuredClone(DEMO_DATA); DEMO = true; }
   $("#demo").hidden = !DEMO; $("#nojeton").hidden = DEMO || !!conn().token;
   $("#etat").textContent = DEMO ? "démo" : "à jour " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  rendre(); remplirReglages();
+  rendre(); remplirReglages(); majCreer();
 }
 
 // ---------------- ordres au robot ----------------
@@ -470,37 +594,42 @@ function rendreStats() {
     + tableau("🕐 Vues selon l'heure de publication", S.heures) + tableau("🎬 Vues selon le format", S.formats)
     + tableau("#️⃣ Hashtags qui marchent", S.hashtags) + tableau("🎵 Vues selon la musique", S.humeurs);
 }
-function carteSujet(s) {
+const CATEG = c => c ? String(c).replace(/_/g, " ").replace(/^./, x => x.toUpperCase()) : "";
+function carteSujet(s, rang = 0) {
   const comptes = [...new Set((s.videos || []).map(v => "@" + v.compte))].join(", ");
   const statut = s.statut || "nouveau";
-  return `<div class="card">
-    <div class="rang"><span class="tag ${statut}">${LIB[statut] || statut}</span>${s.insolite >= 7 ? '<span class="tag">🤯 très insolite</span>' : ""}
-      ${s.presse ? '<span class="tag">📰 presse</span>' : ""}${s.sous_seuils ? '<span class="tag" title="Moins de vues que tes seuils : ajouté pour avoir toujours 5 sujets">📉 sous les seuils</span>' : ""}</div>
-    <h3 style="margin-top:8px">${esc(s.titre)}</h3>
-    <div class="chiffres"><span>👁️ <b>${nb(s.vues)}</b> vues</span><span>❤️ <b>${nb(s.jaime)}</b></span><span>💬 <b>${nb(s.commentaires)}</b></span><span>⚡ score ${nb(s.score)}</span>${s.medias != null ? `<span>📰 <b>${s.medias}</b> média(s)${s.medias < 3 ? " (peu)" : ""}</span>` : ""}${s.tendance ? `<span title="recherche qui monte sur Google">🔎 Google ${esc(s.tendance.pays)} : « ${esc(s.tendance.recherche)} » ${esc(s.tendance.trafic || "")}</span>` : ""}</div>
-    <p class="petit" style="margin:4px 0">${esc(s.resume)}</p>
-    <p class="muted petit" style="margin:4px 0">Vu chez ${esc(comptes) || "—"}
-      ${(s.videos || []).filter(v => v.url && v.url !== "#" && !v.indisponible).map((v, i) => ` · <a href="${esc(v.url)}" target="_blank" rel="noopener" data-lecteur="${esc(v.lecteur || ("https://www.tiktok.com/player/v1/" + (v.id || "")))}">▶️ vidéo ${i + 1}</a>`).join("")}</p>
-    <div class="rang" style="margin-top:8px">
-      ${statut === "utilise" && s.video_id ? `<button class="btn mini" data-voir="${esc(s.video_id)}">🎬 Voir la vidéo</button>` : ""}
-      <button class="btn mini primaire" data-a="sujet_creer" data-id="${esc(s.id)}">🎬 En faire une vidéo</button>
-      ${statut === "ignore" ? `<button class="btn mini" data-a="sujet_remettre" data-id="${esc(s.id)}">↩️ Remettre</button>`
-        : `<button class="btn mini" data-a="sujet_ignorer" data-id="${esc(s.id)}">🙈 Ignorer</button>`}
-    </div></div>`;
+  const liens = (s.videos || []).filter(v => v.url && v.url !== "#" && !v.indisponible).map((v, i) => `<a href="${esc(v.url)}" target="_blank" rel="noopener" data-lecteur="${esc(v.lecteur || ("https://www.tiktok.com/player/v1/" + (v.id || "")))}">▶️ vidéo ${i + 1}</a>`).join(" · ");
+  const lieu = [CATEG(s.categorie), s.ville_france].filter(Boolean).join(" · ");
+  return `<article class="card sujet">
+    <div class="haut">${rang ? `<span class="numero ${rang === 1 ? "premier" : ""}">N° ${rang}</span>` : ""}${statut !== "nouveau" ? `<span class="tag ${statut}">${LIB[statut] || statut}</span>` : ""}
+      ${lieu ? `<span>${esc(lieu)}</span>` : ""}${s.insolite >= 7 ? '<span>· 🤯 très insolite</span>' : ""}${s.tendance ? '<span title="aussi en tendance sur Google">· 🔎 Google</span>' : ""}${s.sous_seuils ? '<span title="Moins de vues que tes seuils : ajouté pour avoir toujours 5 sujets">· 📉 sous les seuils</span>' : ""}</div>
+    <h3>${esc(s.titre)}</h3>
+    <div class="chiffres"><span><b>${nb(s.vues)}</b> vues</span><span><b>${nb(s.jaime)}</b> j'aime</span>${s.medias != null ? `<span><b>${s.medias}</b> média${s.medias > 1 ? "s" : ""}${s.medias < 3 ? " (peu)" : ""}</span>` : `<span><b>${nb(s.commentaires)}</b> comm.</span>`}</div>
+    <div class="actions">
+      ${statut === "utilise" && s.video_id ? `<button class="btn" data-voir="${esc(s.video_id)}">🎬 Voir la vidéo</button>` : ""}
+      ${statut === "ignore" ? `<button class="btn" data-a="sujet_remettre" data-id="${esc(s.id)}">↩️ Remettre</button>`
+        : `<button class="btn primaire" data-a="sujet_creer" data-id="${esc(s.id)}">${statut === "utilise" ? "Refaire une vidéo" : "Créer la vidéo"}</button>`}
+    </div>
+    <details class="repli"><summary>Résumé, sources, ignorer</summary>
+      <p class="petit" style="margin:0 0 6px">${esc(s.resume)}</p>
+      <div class="chiffres"><span>💬 <b>${nb(s.commentaires)}</b> commentaires</span><span>⚡ score <b>${nb(s.score)}</b></span>${s.tendance ? `<span>🔎 Google ${esc(s.tendance.pays)} : « ${esc(s.tendance.recherche)} » ${esc(s.tendance.trafic || "")}</span>` : ""}</div>
+      <p class="muted petit" style="margin:4px 0 8px">Vu chez ${esc(comptes) || "—"}${liens ? " · " + liens : ""}</p>
+      ${statut === "ignore" ? "" : `<button class="btn mini discret" data-a="sujet_ignorer" data-id="${esc(s.id)}">🙈 Ignorer ce sujet</button>`}
+    </details></article>`;
 }
 function rendreBuzz() {
   const B = D["buzz.json"] || {}, S = B.sujets || [];
-  const ok = Object.values(B.comptes || {}).filter(c => c.ok).length, tot = Object.keys(B.comptes || {}).length;
   const R = D["reglages.json"]?.buzz || {};
-  $("#buzz-info").textContent = B.maj ? `Relevé ${quand(B.maj)} : ${B.lues || 0} vidéos lues sur ${ok}/${tot} comptes, ${B.retenues || 0} au-dessus des seuils `
-    + `(${nb(R.vues_min)} vues, ${nb(R.jaime_min)} j'aime, ${nb(R.commentaires_min)} commentaires). Nouveau relevé toutes les 2 heures.`
-    : "Pas encore de relevé : touche « Chercher maintenant ».";
+  const info = $("#buzz-info");
+  info.textContent = B.maj ? `Relevé ${quand(B.maj)} · ${B.lues || 0} vidéos lues · nouveau relevé toutes les 2 heures` : "Pas encore de relevé : touche « Chercher de nouveaux sujets ».";
+  info.title = `Seuils : ${nb(R.vues_min)} vues, ${nb(R.jaime_min)} j'aime, ${nb(R.commentaires_min)} commentaires`;
+  // les 5 qui buzzent le plus gardent leur numéro (N° 1 à 5) dans toutes les listes
   const top = S.filter(s => !["ignore", "sans_source"].includes(s.statut)).sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 5);
-  $("#buzz-top").innerHTML = top.map((s, k) => carteSujet(s).replace('<div class="card">', `<div class="card"><div class="tag" style="float:right">N° ${k + 1}</div>`)).join("")
-    || `<p class="muted">Pas encore de sujet : touche « Chercher maintenant ».</p>`;
+  const rang = s => top.indexOf(s) + 1;
   const liste = S.filter(s => fBuzz === "tous" || (s.statut || "nouveau") === fBuzz || (fBuzz === "nouveau" && s.statut === "en_cours")
-    || (fBuzz === "ignore" && ["sans_source", "echec"].includes(s.statut)));
-  $("#buzz-liste").innerHTML = liste.map(carteSujet).join("") || `<p class="muted">Rien ici pour l'instant.</p>`;
+    || (fBuzz === "ignore" && ["sans_source", "echec"].includes(s.statut))).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+  $("#buzz-liste").innerHTML = liste.map(s => carteSujet(s, rang(s))).join("")
+    || `<p class="muted">${S.length ? "Rien ici pour l'instant." : "Pas encore de sujet : touche « Chercher de nouveaux sujets »."}</p>`;
   $("#n-buzz").textContent = S.filter(s => (s.statut || "nouveau") === "nouveau").length || "";
 }
 const NIV = { texte: "📝 Texte", voix: "🗣️ Voix", images: "🖼️ Images", video: "🎬 Vidéo finie", publication: "📤 Publication" };
@@ -556,6 +685,7 @@ function oublierAttentes() {                                  // le robot a conf
   }
 }
 
+const mmss = s => `${Math.floor((s || 0) / 60)}:${String(Math.round((s || 0) % 60)).padStart(2, "0")}`;
 function carteVideo(v) {
   const mini = DEMO ? "" : `miniatures/${v.id}.jpg`;
   const ver = v.verification ? `vérifiée par ${esc(v.verification.par)} (${v.verification.corrigees} corrigée(s), ${v.verification.retirees} retirée(s))`
@@ -564,30 +694,38 @@ function carteVideo(v) {
   const boutons = boutonsVideo(v);
   const perdus = (v.extraits_perdus ? `<p class="petit"><b>🎞️ ${v.extraits_perdus} extrait(s) de l'événement perdu(s)</b> : publication bloquée, à refaire.</p>` : "")
     + ((v.regles_non_respectees || []).length ? `<p class="petit"><b>📏 Règle(s) non respectée(s)</b> (publication bloquée) : ${v.regles_non_respectees.map(esc).join(" ; ")}</p>` : "");
-  // (28/11) VALIDATION EN UN GESTE depuis le téléphone : deux grands boutons en tête de la carte d'une vidéo à valider
+  // (28/11) VALIDATION EN UN GESTE depuis le téléphone : deux grands boutons sous la miniature d'une vidéo à valider
   const aValider = ["nouvelle", "a_verifier"].includes(v.statut) && !attente(v.id);
   const geste = aValider ? `<div class="valider">
-      <button class="btn grand vert" data-a="a_publier" data-id="${v.id}">✅ Valider et publier</button>
+      <button class="btn grand vert" data-a="a_publier" data-id="${v.id}">✅ Valider</button>
       <button class="btn grand" data-a="voir_refaire" data-id="${v.id}">🔁 À refaire</button></div>` : "";
   const apercu = v.apercu ? `<a class="btn mini" href="${lienApercu(v.apercu)}" target="_blank" rel="noopener">👁️ Aperçu 3D</a>` : "";
-  return `<div class="card video">${geste}
-    <button class="vignette" style="background-image:url('${mini}')" data-play="${esc(v.url)}" aria-label="Regarder"></button>
+  const note = v.controles ? `<span class="note ${v.controles.note < 90 ? "moyen" : ""}" title="Note du contrôle qualité">${v.controles.note}/100</span>` : "";
+  const rangBoutons = `<div class="rang">${boutons}</div>`;
+  return `<article class="card video">
+    <button class="vignette" style="background-image:url('${mini}')" data-play="${esc(v.url)}" aria-label="Regarder">${note}${v.duree ? `<span class="duree">${mmss(v.duree)}</span>` : ""}</button>
     <div>
-      <div class="rang"><span class="tag ${v.statut}">${LIB[v.statut] || v.statut}</span><span class="muted petit">${quand(v.cree_le)} · ${Math.round(v.duree || 0)} s</span>
-        ${v.essai ? '<span class="tag">🧪 essai</span>' : ""}${v.controles ? `<span class="tag" title="Note de confiance du contrôle qualité">🛡️ ${v.controles.note}/100</span>` : ""}${FMT[v.format] ? `<span class="tag">${FMT[v.format]}</span>` : ""}</div>
-      ${v.stats ? `<div class="chiffres"><span>👁️ <b>${nb(v.stats.vues)}</b></span><span>❤️ <b>${nb(v.stats.jaime)}</b></span><span>💬 <b>${nb(v.stats.commentaires)}</b></span>${v.lien_tiktok ? `<a href="${esc(v.lien_tiktok)}" target="_blank" rel="noopener">voir sur TikTok</a>` : ""}</div>` : ""}
-      <h3 style="margin-top:6px">${esc(v.titre)}</h3>
-      <div class="muted petit">Sujet : ${esc(v.sujet)}${v.buzz?.vues ? ` · 👁️ ${nb(v.buzz.vues)} · 💬 ${nb(v.buzz.commentaires)}` : ""}</div>
+      <div class="rang"><span class="tag ${v.statut}">${LIB[v.statut] || v.statut}</span>${v.essai ? '<span class="tag">🧪 essai</span>' : ""}${FMT[v.format] ? `<span class="tag">${FMT[v.format]}</span>` : ""}</div>
+      <h3>${esc(v.titre)}</h3>
+      <div class="muted petit">${quand(v.cree_le)}</div>
+      ${v.stats ? `<div class="chiffres"><span><b>${nb(v.stats.vues)}</b> vues</span><span><b>${nb(v.stats.jaime)}</b> j'aime</span><span><b>${nb(v.stats.commentaires)}</b> comm.</span>${v.lien_tiktok ? `<a href="${esc(v.lien_tiktok)}" target="_blank" rel="noopener">voir sur TikTok</a>` : ""}</div>` : ""}
+      ${aValider ? "" : `<div style="margin-top:8px">${rangBoutons}</div>`}
+    </div>
+    ${geste}
+    ${perdus ? `<div class="plein">${perdus}</div>` : ""}
+    ${v.echec_publication ? `<p class="petit plein" style="color:var(--accent);margin:0">❌ ${esc(v.echec_publication)}</p>` : ""}
+    <details class="repli plein"><summary>Plus d'options : description, contrôle, refaire…</summary>
+      ${aValider ? rangBoutons : ""}
       <div class="desc">${esc(v.description)}\n\n${esc(v.question)}\n\n${esc((v.hashtags || []).join(" "))}</div>
-      ${perdus}<div class="rang">${boutons}${apercu}<button class="btn mini" data-a="copier" data-id="${v.id}">📋 Copier la description</button>
+      <div class="rang">${apercu}<button class="btn mini" data-a="copier" data-id="${v.id}">📋 Copier la description</button>
         ${v.url ? `<a class="btn mini" href="${esc(v.url)}" target="_blank" rel="noopener">⬇️ Télécharger</a>` : ""}</div>
-      ${v.echec_publication ? `<p class="petit" style="color:var(--accent)">❌ ${esc(v.echec_publication)}</p>` : ""}
+      <div class="muted petit" style="margin-top:8px">Sujet : ${esc(v.sujet)}${v.buzz?.vues ? ` · ${nb(v.buzz.vues)} vues · ${nb(v.buzz.commentaires)} commentaires` : ""}</div>
       ${bulletin(v)}
       ${v.essai ? "" : `<details style="margin-top:8px"><summary class="petit">🔁 Refaire en corrigeant</summary>
-        <p class="petit muted">Le robot reprend tout le travail de cette vidéo et ne refait que ce qui ne va pas, en le CORRIGEANT (jamais à l'identique). La nouvelle version remplace celle-ci.</p>
+        <p class="petit muted">Le robot reprend le travail de cette vidéo et ne refait que ce qui ne va pas, en le CORRIGEANT. La nouvelle version remplace celle-ci.</p>
         <label class="champ petit">Que refaire ? <select id="re-${v.id}"><option value="auto">🤖 Ce qui pose problème (choisi par le robot)</option>
           <option value="controle">🛡️ Seulement les contrôles (vidéo gardée)</option><option value="images">🖼️ Les images</option><option value="voix">🎙️ La voix</option><option value="texte">✍️ Le texte</option><option value="tout">🔄 Toute la vidéo (nouvelle version)</option></select></label>
-        <label class="champ petit">Qu'est-ce qui ne va pas ? (facultatif, ex. « écran 3 hors sujet, accroche trop longue »)<input type="text" id="rm-${v.id}"></label>
+        <label class="champ petit">Qu'est-ce qui ne va pas ? (facultatif, ex. « le camion doit être à gauche »)<input type="text" id="rm-${v.id}"></label>
         <button class="btn mini primaire" data-a="refaire" data-id="${v.id}">🔁 Refaire</button></details>`}
       ${v.refaite_de ? `<p class="petit muted">🔁 Version refaite (${esc(v.refaite?.etape || "")}${v.refaite?.remarque ? " : « " + esc(v.refaite.remarque) + " »" : ""})</p>` : ""}
       <details style="margin-top:8px"><summary class="petit">Sources, vérification, texte, modifier</summary>
@@ -600,7 +738,7 @@ function carteVideo(v) {
         <div class="rang"><button class="btn mini" data-a="texte" data-id="${v.id}">💾 Enregistrer le texte</button>
           <button class="btn mini" data-a="supprimer" data-id="${v.id}">🗑️ Supprimer</button></div>
       </details>
-    </div></div>`;
+    </details></article>`;
 }
 function rendreVideos() {
   oublierAttentes();
@@ -609,9 +747,11 @@ function rendreVideos() {
   const quand = v => String(v.cree_le || "");
   const liste = V.filter(v => fVid === "tous" || v.statut === fVid || (fVid === "nouvelle" && v.statut === "a_verifier")
     || (fVid === "autres" && ["ecartee", "echec"].includes(v.statut))).slice().sort((a, b) => quand(b).localeCompare(quand(a)));
-  $("#vid-liste").innerHTML = liste.map(carteVideo).join("") || `<p class="muted">Aucune vidéo ici.</p>`;
-  $("#n-videos").textContent = V.filter(v => v.statut === "nouvelle").length || "";
-  $("#n-pub").textContent = V.filter(v => v.statut === "a_publier").length || "";
+  const n = s => V.filter(v => s.includes(v.statut)).length;
+  $("#vid-resume").textContent = V.length ? `${n(["nouvelle", "a_verifier"])} à valider · ${n(["a_publier"])} à publier · ${n(["publiee"])} publiée(s)` : "Les vidéos finies arrivent ici. Un seul geste : Valider ou À refaire.";
+  $("#vid-liste").innerHTML = liste.map(carteVideo).join("") || `<p class="muted">${fVid === "nouvelle" ? "Aucune vidéo à valider. Les prochaines vidéos finies arriveront ici." : "Aucune vidéo ici."}</p>`;
+  $("#n-videos").textContent = n(["nouvelle", "a_verifier"]) || "";
+  $("#n-pub").textContent = n(["a_publier"]) || "";
 }
 function creneauxAVenir(heures, jours = 4) {
   const out = [], now = new Date();
@@ -825,9 +965,11 @@ setInterval(() => { const e = $("#av-maj"); if (e && avLu) e.textContent = `mis 
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { avTaches = {}; suivre(false); } });
 
 // ---------------- navigation et boutons ----------------
+const SOUS_PLUS = ["publication", "stats", "sante", "journal", "reglages"];
 function montrer(v) {
   $$("[data-vue]").forEach(s => s.hidden = s.dataset.vue !== v);
-  $$("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === v));
+  const onglet = SOUS_PLUS.includes(v) ? "plus" : v;
+  $$("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === onglet));
   history.replaceState(null, "", "#" + v); window.scrollTo(0, 0);
 }
 $$("nav.tabs button").forEach(b => b.onclick = () => montrer(b.dataset.tab));
@@ -893,7 +1035,20 @@ async function suivreBuzz() {
 suivreBuzz();
 $("#buzz-meilleurs").onclick = () => creer({ nombre: "2" }, "Série de 2 vidéos lancée (environ 15 minutes).");
 $("#sante-maintenant").onclick = () => ordre("sante.yml", {}, "Vérification lancée (environ 10 min).");
-$("#c-serie").onclick = () => { const f = $("#c-format").value, n = (f === "semaine" || f === "monde60") ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
+const UNE_SEULE = f => f === "semaine" || f === "monde60";
+function majCreer() {
+  const f = $("#c-format").value, n = UNE_SEULE(f) ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
+  $$("#c-nb button").forEach(b => { b.disabled = UNE_SEULE(f) && b.dataset.n !== "1"; b.setAttribute("aria-pressed", +b.dataset.n === n); });
+  $$("#c-fmts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  const D_ = D || {}, typ = (((D_["sante.json"] || {}).durees || {}).total || 30 * 60), places = Math.max(1, (((D_["reglages.json"] || {}).creation || {}).paralleles) || 5);
+  const fin = new Date(Date.now() + Math.ceil(n / places) * typ * 1e3).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
+  $("#c-estim").innerHTML = `Prête${n > 1 ? "s" : ""} vers <b>${fin}</b> · environ ${Math.round(typ / 60)} min${n > 1 ? ` chacune, ${Math.min(n, places)} en même temps` : ""}.`;
+  $("#c-serie").textContent = `Lancer ${n} vidéo${n > 1 ? "s" : ""}`;
+}
+$$("#c-nb button").forEach(b => b.onclick = () => { $("#c-nombre").value = b.dataset.n; majCreer(); });
+$$("#c-fmts button").forEach(b => b.onclick = () => { $("#c-format").value = b.dataset.f; majCreer(); });
+majCreer();
+$("#c-serie").onclick = () => { const f = $("#c-format").value, n = UNE_SEULE(f) ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
   creer({ nombre: String(n), format: f }, `${n} vidéo(s) lancée(s) (environ ${n * 14} minutes).`); };
 $("#c-un").onclick = () => { const t = $("#c-libre").value.trim(); if (!t) return toast("Écris d'abord le sujet."); creer({ libre: t }, "Vidéo lancée (environ 7 minutes)."); };
 $("#c-essai").onclick = () => creer({ simulation: "1" }, "Essai lancé (environ 3 minutes).");
@@ -933,7 +1088,8 @@ document.addEventListener("click", async e => {
   }
   if (a === "voir_refaire") {                                // « 🔁 À refaire » : ouvre le formulaire et place le curseur
     const d = b.closest(".card")?.querySelector(`#re-${CSS.escape(id)}`)?.closest("details");
-    if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#rm-" + id)?.focus(), 350); }
+    for (let x = d; x; x = x.parentElement?.closest("details")) x.open = true;
+    if (d) { d.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#rm-" + id)?.focus(), 350); }
     return;
   }
   if (a === "lien") { const l = prompt("Lien de la vidéo sur TikTok :"); if (l) commande("publiee", id, l.trim()); return; }
@@ -998,13 +1154,13 @@ $("#qr_copier").onclick = async () => {
   history.replaceState(null, "", location.pathname);
   setTimeout(() => toast("Clé GitHub installée sur cet appareil ✓"), 400);
 })();
-const VUES = ["buzz", "videos", "creer", "publication", "stats", "journal", "reglages"];
+const VUES = ["buzz", "videos", "creer", "plus", ...SOUS_PLUS];
 if (VUES.includes(location.hash.slice(1))) montrer(location.hash.slice(1));
 charger().then(() => suivre(false));
 setInterval(() => { if (!document.hidden) charger(); }, 120e3);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
-<div id="lecteur" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px">
+<div id="lecteur-tt" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px">
   <iframe id="lecteur-cadre" title="Vidéo TikTok" allow="autoplay; encrypted-media; fullscreen" style="border:0;border-radius:12px;background:#000;width:min(360px,92vw);height:min(640px,78vh)"></iframe>
   <div class="rang"><a id="lecteur-lien" class="btn mini" target="_blank" rel="noopener">Ouvrir dans TikTok</a><button class="btn mini" id="lecteur-fermer">✖ Fermer</button></div>
 </div>
@@ -1016,10 +1172,10 @@ document.addEventListener("click", e => {
   e.preventDefault();
   document.getElementById("lecteur-cadre").src = a.dataset.lecteur;
   document.getElementById("lecteur-lien").href = a.href;
-  document.getElementById("lecteur").style.display = "flex";
+  document.getElementById("lecteur-tt").style.display = "flex";
 });
 document.getElementById("lecteur-fermer").onclick = () => {
-  document.getElementById("lecteur").style.display = "none"; document.getElementById("lecteur-cadre").src = "about:blank";
+  document.getElementById("lecteur-tt").style.display = "none"; document.getElementById("lecteur-cadre").src = "about:blank";
 };
 </script>
 </body>

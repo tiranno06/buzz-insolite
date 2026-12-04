@@ -736,6 +736,74 @@ class TestFichiers(unittest.TestCase):
             json.load(open(f, encoding="utf-8"))
 
 
+
+from robot import depot  # noqa: E402
+from robot.commun import ecrire as ecrire_donnees  # noqa: E402
+
+
+# (04/12) créations coupées par GitHub (machine arrêtée pendant la voix, mémoire pleine) : reprises par la garde
+class TestReprisesDesCreationsCoupees(unittest.TestCase):
+    FICHIERS = ("garde.json", "buzz.json", "journal.json", "file.json")
+
+    def setUp(self):
+        # les données du site sont communes à tous les tests : remises telles quelles à la fin
+        self.sauve = {f: lire(f) for f in self.FICHIERS}
+        self.anciens = depot.en_ligne, depot.enregistrer, publication_auto.creations_coupees, publication_auto.noter
+        self.notes = []
+        publication_auto.noter = lambda texte, *a, **k: self.notes.append(texte)       # rien dans le journal commun des tests
+        depot.en_ligne = lambda: True
+        depot.enregistrer = lambda f, m, **k: f()
+        ecrire_donnees("garde.json", {"en_attente": []})
+        ecrire_donnees("buzz.json", {"sujets": [{"id": "nv", "titre": "Affaire Nvidia", "statut": "en_cours"}]})
+
+    def tearDown(self):
+        depot.en_ligne, depot.enregistrer, publication_auto.creations_coupees, publication_auto.noter = self.anciens
+        for f, d in self.sauve.items():
+            if d is not None:
+                ecrire_donnees(f, d)
+
+    def test_demande_retrouvee(self):
+        self.assertEqual(publication_auto.demande_de("Créer 1 vidéo(s) buzz site", "creer (1, nv,b2)")["sujet"], "nv,b2")
+        self.assertEqual(publication_auto.demande_de("Refaire v-1 (images)", "creer (1, )"), {"refaire": "v-1", "etape": "images", "origine": "reprise"})
+        self.assertIsNone(publication_auto.demande_de("Créer 1 vidéo(s) buzz site", "creer (1, )"))     # sujet écrit à la main : inconnu
+
+    def test_remise_en_file_une_fois_puis_arret(self):
+        d = {"nombre": "1", "sujet": "nv", "format": "buzz", "origine": "reprise"}
+        # 3 coupures du même sujet d'un coup : UNE seule création remise dans la file
+        publication_auto.creations_coupees = lambda depuis: [(str(r), "creer (1, nv)", dict(d)) for r in (1, 2, 3)]
+        E = lire("garde.json"); publication_auto.reprendre_coupees(E)
+        G = lire("garde.json")
+        self.assertEqual([x["inputs"] for x in G["en_attente"]], [d])
+        publication_auto.reprendre_coupees(lire("garde.json"))                                         # passage suivant : rien de nouveau
+        self.assertEqual(len(lire("garde.json")["en_attente"]), 1)
+        # la reprise est partie (file vidée) puis coupée encore : 2e reprise, puis plus rien
+        for run, attendu in (("4", 1), ("5", 0)):
+            G = lire("garde.json"); G["en_attente"] = []; ecrire_donnees("garde.json", G)
+            publication_auto.creations_coupees = lambda depuis, run=run: [(run, "creer (1, nv)", dict(d))]
+            publication_auto.reprendre_coupees(lire("garde.json"))
+            self.assertEqual(len(lire("garde.json")["en_attente"]), attendu)
+        self.assertIn("Plus de reprise", self.notes[-1])
+
+    def test_sujet_deja_fait_pas_repris(self):
+        ecrire_donnees("buzz.json", {"sujets": [{"id": "nv", "titre": "Affaire Nvidia", "statut": "utilise"}]})
+        publication_auto.creations_coupees = lambda depuis: [("9", "creer (1, nv)", {"nombre": "1", "sujet": "nv", "format": "buzz", "origine": "reprise"})]
+        publication_auto.reprendre_coupees(lire("garde.json"))
+        self.assertEqual(lire("garde.json")["en_attente"], [])
+
+
+class TestVoixSelonLaMemoire(unittest.TestCase):
+    def test_moins_de_calculs_si_peu_de_memoire(self):
+        ancien = voix._memoire_dispo_go
+        try:
+            voix._memoire_dispo_go = lambda: 30
+            self.assertEqual(voix.processus_voix(10, moteur="qwen", coeurs=4), 2)
+            voix._memoire_dispo_go = lambda: 5
+            self.assertEqual(voix.processus_voix(10, moteur="qwen", coeurs=4), 1)
+            self.assertEqual(voix.processus_voix(1, moteur="qwen", coeurs=4), 1)
+        finally:
+            voix._memoire_dispo_go = ancien
+
+
 if __name__ == "__main__":
     unittest.main()
 

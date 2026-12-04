@@ -7,8 +7,8 @@
  "id": "./?buzz-insolite",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#121110",
- "theme_color": "#e8283c",
+ "background_color": "#0B1220",
+ "theme_color": "#0B1220",
  "description": "Repérer les actus qui buzzent, créer et publier les vidéos TikTok de la chaîne.",
  "icons": [
   {
@@ -32,7 +32,7 @@
  ],
  "shortcuts": [
   {
-   "name": "Ce qui buzze",
+   "name": "Les sujets",
    "short_name": "Buzz",
    "url": "./#buzz",
    "icons": [

@@ -186,8 +186,17 @@ jobs:
           ~/venv-chatterbox/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           ~/venv-chatterbox/bin/pip install -q chatterbox-tts==0.1.7
           ~/venv-chatterbox/bin/python -c "from chatterbox.mtl_tts import ChatterboxMultilingualTTS as M; M.from_pretrained(device='cpu')"
+      # (04/12) 4 créations sur 5 coupées par GitHub pendant la voix (« The runner has received a shutdown signal ») : la
+      # mémoire de la machine (16 Go) était pleine. Mémoire de secours sur le disque (swap) : plus lente, mais la machine
+      # n'est plus jamais arrêtée ; la mémoire utilisée est écrite dans le journal chaque minute.
+      - name: Mémoire de secours (swap de 12 Go)
+        run: |
+          sudo fallocate -l 12G /mnt/swap-buzz && sudo chmod 600 /mnt/swap-buzz && sudo mkswap /mnt/swap-buzz >/dev/null && sudo swapon /mnt/swap-buzz || echo "swap impossible"
+          free -m
       - name: Fabriquer (une vidéo par machine)
-        run: python -m robot.principal --nombre 1 --sujet "${{ matrix.machine.sujets }}" --libre "$LIBRE" --format "${{ inputs.format || 'buzz' }}" --refaire "$REFAIRE" --etape "$ETAPE" --remarque "$REMARQUE"
+        run: |
+          ( while true; do sleep 60; free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "🧠 mémoire utilisée : " u " Mo (+ " s " Mo sur le disque)"}'; done ) &
+          python -m robot.principal --nombre 1 --sujet "${{ matrix.machine.sujets }}" --libre "$LIBRE" --format "${{ inputs.format || 'buzz' }}" --refaire "$REFAIRE" --etape "$ETAPE" --remarque "$REMARQUE"
         env:
           LIBRE: ${{ inputs.libre }}
           REFAIRE: ${{ inputs.refaire }}

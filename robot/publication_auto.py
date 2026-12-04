@@ -46,6 +46,7 @@ def main():
         if R["publication"].get("auto") else []
     cre_dus = creneaux_dus(R["creation"]["heures"], (E.get("creation") or {}).get(jour, []), now) \
         if R["creation"].get("auto") else []
+    reprendre_coupees(E)                                 # créations coupées par GitHub (machine arrêtée) : remises en file
     relancer_attente(E)                                  # créations en attente des IA : lancées dès qu'elles sont prêtes
     if not pub_dus and not cre_dus:
         print("Rien à faire maintenant.")
@@ -118,6 +119,106 @@ def main():
             subprocess.run(["gh", "workflow", "run", "creer.yml", "-f", "nombre=1", "-f", f"format={format_}",
                             "-f", f"origine=auto {h}"], check=False, env=dict(os.environ))
         noter(f"🤖 Création automatique lancée (créneau de {h}, format {format_}).")
+
+
+REPRISES_MAX = 2                                         # relances automatiques d'une même création coupée
+FENETRE_REPRISE = datetime.timedelta(hours=6)
+
+
+def demande_de(titre, job):
+    """Ce qu'avait demandé une création, retrouvé d'après le titre de la tâche GitHub (« Créer 1 vidéo(s) buzz site »,
+    « Refaire <id> (images) ») et le nom de sa machine (« creer (1, id1,id2) ») ; None si on ne peut pas le savoir
+    (sujet écrit à la main : son texte n'est pas dans ces noms)."""
+    import re
+    m = re.match(r"Refaire (\S+) \((\w+)\)", titre or "")
+    if m:
+        return {"refaire": m.group(1), "etape": m.group(2), "origine": "reprise"}
+    m = re.match(r"Créer \d+ vidéo\(s\) (\w+)", titre or "")
+    j = re.match(r"creer \((\d+), ?([^)]*)\)", job or "")
+    if not m or not j:
+        return None
+    format_, sujets = m.group(1), j.group(2).strip()
+    if not sujets and format_ not in ("semaine", "monde60"):
+        return None                                      # sujet libre (texte inconnu) ou sujet de la presse : pas de reprise
+    return {"nombre": "1", "sujet": sujets, "format": format_, "origine": "reprise"}
+
+
+def creations_coupees(depuis):
+    """Machines de création arrêtées avant la fin (04/12 : 4 créations sur 5 coupées par GitHub pendant la voix, « The
+    runner has received a shutdown signal ») : [(n° de tâche, nom de la machine, demande)]. Une machine qui a fini
+    normalement (même avec un problème dans la vidéo) n'est jamais reprise."""
+    import json
+    out = []
+    try:
+        r = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/workflows/creer.yml/runs?status=completed&per_page=30"],
+                           capture_output=True, text=True, timeout=60)
+        runs = json.loads(r.stdout or "{}").get("workflow_runs") or []
+    except Exception:
+        return out
+    for run in runs:
+        fin = run.get("updated_at") or ""
+        if run.get("conclusion") not in ("failure", "cancelled") or fin < depuis:
+            continue
+        try:
+            r = subprocess.run(["gh", "api", f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs"],
+                               capture_output=True, text=True, timeout=60)
+            jobs = json.loads(r.stdout or "{}").get("jobs") or []
+        except Exception:
+            continue
+        for j in jobs:
+            if j.get("name", "").startswith("creer") and j.get("conclusion") in ("failure", "cancelled"):
+                d = demande_de(run.get("display_title") or run.get("name"), j["name"])
+                if d:
+                    out.append((str(run["id"]), j["name"], d))
+    return out
+
+
+def reprendre_coupees(E):
+    """Une création coupée en route est remise dans la file d'attente (garde.json → « en_attente ») : elle repart toute
+    seule, une à la fois, dès qu'une place se libère (`relancer_attente`). 2 reprises au plus par sujet (une création qui
+    planterait à chaque fois ne tourne pas sans fin) ; un sujet déjà mis en vidéo entre-temps n'est jamais refait."""
+    if not depot.en_ligne():
+        return
+    depuis = (datetime.datetime.now(datetime.timezone.utc) - FENETRE_REPRISE).strftime("%Y-%m-%dT%H:%M:%SZ")
+    deja = E.get("reprises") or {}
+    coupees = [c for c in creations_coupees(depuis) if f"{c[0]}/{c[1]}" not in deja]
+    if not coupees:
+        return
+    faits = {s["id"] for s in (lire("buzz.json") or {}).get("sujets") or [] if s.get("statut") == "utilise"}
+    videos = {v["id"] for v in (lire("file.json") or {}).get("videos") or []}
+    titres = {s["id"]: s.get("titre", "") for s in (lire("buzz.json") or {}).get("sujets") or []}
+
+    def appliquer():
+        G = lire("garde.json") or {}
+        R = G.setdefault("reprises", {})
+        attente = G.setdefault("en_attente", [])
+        for run, job, d in coupees:
+            cle = f"{run}/{job}"
+            if cle in R:
+                continue
+            quoi = d.get("refaire") or d.get("sujet") or d.get("format")
+            n = sum(1 for x in R.values() if x.get("quoi") == quoi and x.get("relance"))
+            R[cle] = {"le": iso(), "quoi": quoi, "relance": False}
+            premier = (d.get("sujet") or "").split(",")[0]
+            nom = titres.get(premier) or d.get("refaire") or d.get("format")
+            if n >= REPRISES_MAX:
+                noter(f"❌ « {nom} » : la machine de GitHub s'est encore arrêtée en route ({n + 1}e fois). Plus de reprise "
+                      "automatique : relance-la à la main si tu veux.", "erreur")
+                continue
+            if premier in faits or (d.get("refaire") and d["refaire"] not in videos):
+                continue                                 # déjà fait entre-temps (ou vidéo à refaire disparue)
+            if any((x.get("inputs") or {}) == d for x in attente):
+                continue                                 # déjà dans la file (même création coupée plusieurs fois)
+            R[cle]["relance"] = True
+            attente.append({"inputs": d, "demande_le": iso(), "raison": "reprise après une machine arrêtée"})
+            noter(f"🔁 « {nom} » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file "
+                  f"d'attente : elle repart toute seule (reprise {n + 1}/{REPRISES_MAX}).", "attention")
+        # mémoire des reprises : 3 jours suffisent
+        limite = iso(maintenant() - datetime.timedelta(days=3))
+        G["reprises"] = {k: v for k, v in R.items() if v.get("le", "") >= limite}
+        ecrire("garde.json", G)
+    depot.enregistrer(appliquer, "Créations coupées remises dans la file d'attente")
+    E.clear(); E.update(lire("garde.json") or {})
 
 
 def relancer_attente(E):
