@@ -1,6 +1,276 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T09:55:17+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 137 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-04T07:57:07+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 139 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-04T07:24:20+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 139 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-04T05:23:18+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 139 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-04T05:13:49+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
+  },
+  {
+   "date": "2026-12-04T03:48:45+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
+   "date": "2026-12-04T03:22:30+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 137 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-04T01:21:34+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 138 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-03T23:20:31+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 138 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : tensions géopolitiques et Congrès »"
+  },
+  {
+   "date": "2026-12-03T21:19:35+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 146 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang et Nvidia »"
+  },
+  {
+   "date": "2026-12-03T19:18:12+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 146 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T17:16:46+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 143 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T15:15:42+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 142 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T13:15:09+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 139 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T11:13:42+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 138 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T09:13:47+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 134 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T07:21:43+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 133 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T05:20:44+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 133 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T03:20:16+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 132 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T03:07:26+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai, Presse (Bing Actualités)"
+  },
+  {
+   "date": "2026-12-03T01:18:31+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 129 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-03T00:43:14+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
+   "date": "2026-12-02T23:17:57+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 114 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-02T21:16:35+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 115 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-02T19:15:17+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 113 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-02T17:14:51+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 112 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-02T15:13:27+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 110 sujet(s) au-dessus des seuils — en tête : « Séisme magnitude 5,0 secoue l'aéroport LAX »"
+  },
+  {
+   "date": "2026-12-02T13:11:54+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 115 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T11:11:35+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 120 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T09:09:54+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 120 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T07:09:53+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 119 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T06:28:54+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 119 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T04:28:24+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 120 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T02:26:54+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 117 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-02T00:25:44+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 116 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T22:24:48+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 113 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T22:01:21+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
+  },
+  {
+   "date": "2026-12-01T20:23:31+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 107 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T19:21:36+01:00",
+   "niveau": "erreur",
+   "texte": "🧪 Essai de la nuit : en panne : Recadrage et agrandissement (OpenCV), IA qui voit"
+  },
+  {
+   "date": "2026-12-01T18:22:43+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 105 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T16:21:24+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 104 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T14:19:58+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 102 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T12:19:10+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 99 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T10:18:37+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 100 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T08:18:55+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 97 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T07:16:40+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 95 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T05:15:55+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 92 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T03:15:30+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 93 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-12-01T01:14:17+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 95 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-11-30T23:12:00+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 91 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-11-30T21:10:49+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 87 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-11-30T19:09:58+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 91 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-11-30T17:08:33+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 92 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
+   "date": "2026-11-30T16:48:21+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 85 sujet(s) au-dessus des seuils — en tête : « Mirage : statue et navire flottants »"
+  },
+  {
    "date": "2026-11-30T16:42:23+01:00",
    "niveau": "info",
    "texte": "🔁 « Séisme 5.0 à Los Angeles » refaite (images) : note 100/100, corrige : « L'avion Delta reste en vol (il ne se pose jamais dans la rue) » — l'ancienne version est remplacée"
@@ -729,276 +999,6 @@
    "date": "2026-11-25T22:23:47+01:00",
    "niveau": "info",
    "texte": "✅ « Leto Lucia et la polémique GTA VI » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-11-25T22:22:53+01:00",
-   "niveau": "info",
-   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : groq, gemini ; voient : gemini)."
-  },
-  {
-   "date": "2026-11-25T22:22:27+01:00",
-   "niveau": "attention",
-   "texte": "🛡️ « Condamnation vandalisme Vierge Porto-Vecchio » non publiée : contrôle avant publication : règle(s) non respectée(s) : vidéo de 43 s : il faut PLUS d'1 minute ; vidéo trop courte (43 s)"
-  },
-  {
-   "date": "2026-11-25T22:07:42+01:00",
-   "niveau": "info",
-   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : groq, gemini ; voient : gemini)."
-  },
-  {
-   "date": "2026-11-25T22:00:29+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Condamnation vandalisme Vierge Porto-Vecchio » (43 s, 8 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T22:00:13+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Flagellation pour chant sans hijab » refaite (texte) : note 65/100, corrige : « phrases réduites à des nombres, titres en anglais, accroche en anglais, trop court » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T21:49:16+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T21:49:08+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T21:39:38+01:00",
-   "niveau": "info",
-   "texte": "🔥 Buzz : 47 sujet(s) au-dessus des seuils — en tête : « Brésil : golden retriever sauve enfant noyé »"
-  },
-  {
-   "date": "2026-11-25T21:39:34+01:00",
-   "niveau": "info",
-   "texte": "🔥 Buzz : 47 sujet(s) au-dessus des seuils — en tête : « Brésil : golden retriever sauve enfant noyé »"
-  },
-  {
-   "date": "2026-11-25T21:37:41+01:00",
-   "niveau": "info",
-   "texte": "📤 « Marées géantes menacent Oregon et Californie » publiée sur TikTok (créneau de 19:00)."
-  },
-  {
-   "date": "2026-11-25T21:37:26+01:00",
-   "niveau": "info",
-   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : groq, gemini ; voient : gemini)."
-  },
-  {
-   "date": "2026-11-25T21:28:32+01:00",
-   "niveau": "info",
-   "texte": "✅ « Bois de l'Arche, 4300 ans » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-11-25T21:08:02+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Peine de mort accélérée : Trump » refaite (images) : note 100/100, corrige : « Réparation automatique : Le sujet abordé (logements abordables / Newsom) ne correspond pas à l'ordre sur  ; Le sujet bifurque sur le logement abordable (« affordable housing »), hors sujet » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T21:00:35+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter ; 1 vidéo(s) en réparation"
-  },
-  {
-   "date": "2026-11-25T20:55:48+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter"
-  },
-  {
-   "date": "2026-11-25T20:51:38+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter"
-  },
-  {
-   "date": "2026-11-25T20:51:23+01:00",
-   "niveau": "attention",
-   "texte": "🛡️ « Bois de l'Arche, 4300 ans » non publiée : contrôle avant publication : description vide"
-  },
-  {
-   "date": "2026-11-25T20:27:57+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T20:27:34+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter ; 1 vidéo(s) en réparation"
-  },
-  {
-   "date": "2026-11-25T20:27:06+01:00",
-   "niveau": "attention",
-   "texte": "🩺 3 vidéo(s) rendue(s) de nouveau visible(s) sur le site (restées en brouillon sur GitHub)."
-  },
-  {
-   "date": "2026-11-25T18:58:32+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:37:57+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie) ; déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:37:53+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie) ; déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:37:53+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:37:49+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:37:48+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 0 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie) ; aucune IA qui voit les images disponible. Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:37:39+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral, openrouter ; 3 vidéo(s) en réparation"
-  },
-  {
-   "date": "2026-11-25T18:33:29+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T18:33:17+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : 1 IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-11-25T17:24:12+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Policier de Miami frappe suspect » (45 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T17:13:14+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Iran: Lashes for a Hijab-Free Song » (60 s, 16 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T16:59:25+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Bois de l'Arche, 4300 ans » (69 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T16:53:18+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Peine de mort accélérée : Trump » (68 s, 12 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T16:52:44+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Leto Lucia et la polémique GTA VI » (66 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T16:28:39+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-11-25T16:28:35+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-11-25T16:14:45+01:00",
-   "niveau": "info",
-   "texte": "✅ « Arrestation choquante à Seattle » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-11-25T16:14:08+01:00",
-   "niveau": "info",
-   "texte": "🚀 « CAN 2025 : Sénégal récupère le titre » envoyée sur TikTok"
-  },
-  {
-   "date": "2026-11-25T16:14:04+01:00",
-   "niveau": "info",
-   "texte": "🚀 « CAN 2025 : Sénégal récupère le titre » envoyée sur TikTok"
-  },
-  {
-   "date": "2026-11-25T16:14:03+01:00",
-   "niveau": "info",
-   "texte": "✅ « Arrestation choquante à Seattle » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-11-25T16:13:56+01:00",
-   "niveau": "info",
-   "texte": "✅ « Marées géantes menacent Oregon et Californie » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-11-25T16:10:14+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Sénégal récupère le titre » refaite (controle) : note 90/100, corrige : « regard de l'IA sur la vidéo finie à refaire (IA saturée) » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T15:57:26+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Sénégal récupère le titre » refaite (controle) : note 90/100, corrige : « problème de voix d'une phrase déjà retirée » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T15:36:55+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Sénégal récupère le titre » refaite (controle) : note 65/100, corrige : « phrase absurde 18 7 18 à retirer » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T15:24:30+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Marées géantes menacent Oregon et Californie » refaite (controle) : note 100/100, corrige : « unités en pieds à convertir, titres en anglais, accroche mal écrite, même photo sur plusieurs écrans » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T14:33:21+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Arrestation choquante à Seattle » (68 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T14:32:43+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-11-25T14:30:30+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Marées géantes menacent Oregon et Californie » (76 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-11-25T13:55:37+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : Sénégal récupère le titre » refaite (texte) : note 90/100, corrige : « ne dire le score 1-0 qu'une seule fois (phrases 3, 6 et 10 le répètent) ; phrase 7 trop administrative ('cette sanction a été prise, invoquant les articles 82 et 84') à simplifier ; accroche sans sigle (pas TAS) » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T13:47:26+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : mistral"
-  },
-  {
-   "date": "2026-11-25T13:14:10+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : TAS redonne titre » refaite (controle) : note 100/100, corrige : « titres 1-0 et 3-0 affichés avec un carré (tiret que la police n'a pas) » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T12:51:33+01:00",
-   "niveau": "info",
-   "texte": "🔁 « CAN 2025 : TAS redonne titre » refaite (texte) : note 100/100, corrige : « la finale de la CAN 2025 a eu lieu le 18 janvier 2026 (pas 2025) : vérifier la date dans les articles ; garder le maximum d'extraits vidéo de l'événement » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-11-25T12:43:46+01:00",
-   "niveau": "info",
-   "texte": "🔥 Buzz : 50 sujet(s) au-dessus des seuils — en tête : « Maresées exceptionnelles menacent l'Oregon et la Californie »"
-  },
-  {
-   "date": "2026-11-25T12:22:05+01:00",
-   "niveau": "info",
-   "texte": "🧪 Essai de la nuit : tout fonctionne"
   }
  ]
 }
