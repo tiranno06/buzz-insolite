@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T18:24:15+01:00",
+   "niveau": "info",
+   "texte": "🚀 « Buffett laisse 160 milliards... À qui ? » envoyée sur TikTok"
+  },
+  {
    "date": "2026-12-04T18:18:40+01:00",
    "niveau": "info",
    "texte": "✅ « Buffett laisse 160 milliards... À qui ? » ajoutée à la file de publication."
