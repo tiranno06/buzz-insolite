@@ -270,8 +270,9 @@
    ],
    "medias": 20,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
+   "statut": "utilise",
+   "vu_le": "2026-12-04T20:25:45+01:00",
+   "video_id": "20261204-213505-1"
   },
   {
    "titre": "Vietnam : ami sauve motorcycliste des rails",

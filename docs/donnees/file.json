@@ -1,6 +1,359 @@
 {
  "videos": [
   {
+   "id": "20261204-213505-1",
+   "tag": "v-20261204-213505-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261204-213505-1/buzz-20261204-213505-1.mp4",
+   "titre": "Nvidia : Jensen Huang sous feu",
+   "accroche": "NVIDIA : JENSEN HUANG",
+   "sujet_id": "1a6285202f",
+   "sujet": "Affaire Jensen Huang : Nvidia sous pression au Sénat",
+   "buzz": {
+    "vues": 21700000,
+    "jaime": 1558400,
+    "commentaires": 24778,
+    "score": 4047
+   },
+   "description": "Le PDG de Nvidia, Jensen Huang, en pleine tempête politique après des révélations explosives sur espionnage et contrebande. 🔥",
+   "question": "Et toi, tu penses qu’il devrait démissionner ?",
+   "hashtags": [
+    "#nvidia",
+    "#jensenhuang",
+    "#train",
+    "#vietnam",
+    "#espionnage",
+    "#senat",
+    "#tech",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 60.5,
+   "sources": [
+    {
+     "media": "fr.finance.yahoo.com",
+     "titre": "Nvidia sous pression après l’audition de Jensen Huang, avant un rapport clé aux régulateurs US",
+     "lien": "https://fr.finance.yahoo.com/actualites/nvidia-pression-apr%C3%A8s-l-audition-074232136.html"
+    },
+    {
+     "media": "lexpress.fr",
+     "titre": "Affaire Nvidia : ce qu'a dit (ou n'a pas dit) Jensen Huang lors de son audition au Congrès",
+     "lien": "https://www.lexpress.fr/economie/high-tech/affaire-nvidia-ce-qua-dit-ou-na-pas-dit-jensen-huang-lors-de-son-audition-au-congres-NVAGH5VFGBEB3OGMCCWVXXZ5KI/"
+    },
+    {
+     "media": "npr.org",
+     "titre": "What we learned from Nvidia CEO Jensen Huang's Senate testimony",
+     "lien": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony"
+    },
+    {
+     "media": "android-mt.ouest-france.fr",
+     "titre": "Au Sénat américain, Jensen Huang peine à convaincre sur les puces Nvidia en Chine",
+     "lien": "https://android-mt.ouest-france.fr/news/au-senat-americain-jensen-huang-peine-a-convaincre-sur-les-puces-nvidia-en-chine/233940/"
+    },
+    {
+     "media": "ladepeche.fr",
+     "titre": "Affaire Nvidia : face au Sénat, Jensen Huang reconnaît que des puces font l'objet d'une \"contrebande\" vers l'étranger",
+     "lien": "https://www.ladepeche.fr/2026/12/03/affaire-nvidia-face-au-senat-jensen-huang-reconnait-que-des-puces-font-lobjet-dune-contrebande-vers-letranger-13684925.php"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "Jensen Huang reconnaît devant le Congrès américain que des puces Nvidia font l’objet de contrebande",
+     "lien": "https://fr.news.yahoo.com/jensen-huang-reconna%C3%AEt-devant-congr%C3%A8s-190336257.html"
+    },
+    {
+     "media": "journaldunet.com",
+     "titre": "Jensen Huang reconnaît des détournements de puces Nvidia vers la Chine",
+     "lien": "https://www.journaldunet.com/intelligence-artificielle/1559719-jensen-huang-reconnait-des-detournements-de-puces-nvidia-vers-la-chine/"
+    },
+    {
+     "media": "malaymail.com",
+     "titre": "Nvidia boss Jensen Huang faces fierce Senate grilling over China chip smuggling, espionage and Trump ties",
+     "lien": "https://www.malaymail.com/news/world/2026/12/04/nvidia-boss-jensen-huang-faces-fierce-senate-grilling-over-china-chip-smuggling-espionage-and-trump-ties/245851"
+    },
+    {
+     "media": "lemonde.fr",
+     "titre": "« J’aurais dû être plus prudent » : bousculé par les sénateurs américains, Jensen Huang reconnaît que les puces Nvidia ont fait l’objet d’un trafic vers la Chine",
+     "lien": "https://www.lemonde.fr/international/article/2026/12/04/j-aurais-du-etre-plus-prudent-bouscule-par-les-senateurs-americains-jensen-huang-reconnait-que-les-puces-nvidia-ont-fait-l-objet-d-un-trafic-vers-la-chine_6818173_3210.html"
+    },
+    {
+     "media": "boursier.com",
+     "titre": "\"Pensez-vous qu'Elvis est encore en vie ?\" : Jensen Huang ridiculisé au Sénat",
+     "lien": "https://www.boursier.com/actualites/economie/pensez-vous-qu-elvis-est-encore-en-vie-jensen-huang-ridiculise-au-senat-55619.html"
+    }
+   ],
+   "verification": {
+    "par": "groq:openai/gpt-oss-120b",
+    "corrigees": 5,
+    "retirees": 21,
+    "problemes": [
+     "Affirmation non étayée : les articles parlent de contrebande de puces et de ventes de technologie, pas de « vente de secrets »",
+     "Âge erroné : Jensen Huang est né en 1963, il a donc 63 ans en 2026",
+     "Jour de la semaine incorrect : le 1 décembre 2026 était un mardi, pas un dimanche",
+     "Aucun article ne mentionne que les questions portaient sur ses liens avec Donald Trump",
+     "Aucun article ne confirme un retard de deux jours du dépôt du rapport trimestriel",
+     "Les articles indiquent que le rapport 10‑Q doit être déposé vendredi et qu’un éventuel retard entraînerait un examen accru, mais ils ne confirment pas qu’il est",
+     "Aucun article ne mentionne un client nommé Megaspeed à Singapour ni une enquête depuis 2024.",
+     "Les sources rapportent que Jensen Huang a admis ne pas bien comprendre les risques liés à la Chine, mais elles ne disent pas qu’il ignore délibérément les oblig",
+     "Aucune source ne fait état d’un don de vingt‑cinq millions à la salle de bal de Trump ni d’un conflit d’intérêts associé.",
+     "Les articles ne citent pas les projets de loi « Chip Security Act » ou « AI Overwatch Act »."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 60 s : il faut PLUS d'1 minute",
+    "écran 11 : « vous » au lieu de « tu »",
+    "carte sans épingle sur le lieu"
+   ],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "tech",
+   "texte": [
+    "Son PDG est accusé d’avoir facilité la contrebande de puces Nvidia vers la Chine.",
+    "Jensen Huang, 63 ans, dirige Nvidia depuis.",
+    "Mardi 1er décembre, 11 heures de questions à huis clos.",
+    "Le rapport trimestriel 10-Q doit être déposé vendredi ; un retard éventuel pourrait entraîner un examen accru des risques.",
+    "Les élus lui reprochent ses liens avec Alice Huang, suspectée d’espionnage.",
+    "Jensen Huang a admis ne pas avoir pleinement compris les obligations de sécurité et les risques liés à la Chine.",
+    "Jeudi 3 décembre, il reconnaît :.",
+    "Des puces Nvidia sont bien détournées vers la Chine.",
+    "Il parle d’une chaîne d’approvisionnement trop complexe pour tout contrôler.",
+    "Elizabeth Warren l’accuse d’avoir menti pendant des années.",
+    "‘Vous avez vendu notre technologie la plus sensible à l’armée chinoise’.",
+    "Il promet deux nouveaux postes pour renforcer la sécurité.",
+    "Un sénateur le ridiculise avec une question absurde sur Elvis.",
+    "Les élus ont critiqué ses réponses floues : **‘Je ne sais pas’ ou ‘Je ne me souviens pas’** ont dominé l’audition de mardi, selon CNN.",
+    "Nvidia doit déposer son rapport trimestriel 10-Q **vendredi**, mais un retard pourrait déclencher un examen approfondi de sa comptabilité et de ses activités en Asie.",
+    "Et toi, tu penses qu’il devrait démissionner ?"
+   ],
+   "famille": "insolite",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 40,
+    "vu": "en plein jour ; repères visibles : « MR. KENNEDY », « Dec. 3, 2026 » ; pendant : "
+   },
+   "conflits": [],
+   "gabarit": "police_justice",
+   "essai": false,
+   "cree_le": "2026-12-04T22:27:26+01:00",
+   "ia_quotas": {
+    "mistral": {
+     "appels": 17,
+     "refus": 101,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "groq": {
+     "appels": 4,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "996",
+     "limite_demandes": "1000",
+     "restant_mots": "2127"
+    },
+    "gemini": {
+     "appels": 25,
+     "refus": 3,
+     "erreurs": 7
+    }
+   },
+   "fabrication_s": 3141,
+   "controles": {
+    "note": 0,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 48 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 59 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 15,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 59 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 11,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 13,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 16,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 60 s : il faut PLUS d'1 minute",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "écran 11 : « vous » au lieu de « tu »",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : carte sans épingle sur le lieu",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le titre affiché en haut de la première image contient des astérisques mal formatés ('**contrebandes ; La dernière image présente un texte superposé en bas complètement corrompu et",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 14,
+    "restants": 4,
+    "graves_restants": 4
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 800,
+   "durees": {
+    "articles": 0,
+    "ecriture": 80,
+    "texte": 526,
+    "images": 693,
+    "voix": 765,
+    "montage": 649,
+    "controle_final": 65,
+    "regles": 929,
+    "chef": 8,
+    "rangement": 6
+   },
+   "refaite": null,
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261204-213505-1.json"
+  },
+  {
    "id": "20261204-160140-1",
    "tag": "v-20261204-160140-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261204-160140-1/buzz-20261204-160140-1.mp4",
