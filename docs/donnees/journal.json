@@ -1,3 +1,14 @@
 {
- "evenements": []
+ "evenements": [
+  {
+   "date": "2026-12-04T15:27:11+01:00",
+   "niveau": "info",
+   "texte": "🧹 Ménage : 0 fichier(s) vidéo qui n'étaient plus sur le site supprimé(s)."
+  },
+  {
+   "date": "2026-12-04T15:27:07+01:00",
+   "niveau": "info",
+   "texte": "🧹 Ménage : 9 fichier(s) vidéo qui n'étaient plus sur le site supprimé(s)."
+  }
+ ]
 }
