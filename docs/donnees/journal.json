@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-04T20:25:45+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 17 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : Nvidia sous pression au Sénat »"
+  },
+  {
    "date": "2026-12-04T18:26:57+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 14 sujet(s) au-dessus des seuils — en tête : « Affaire Nvidia : Jensen Huang interrogé sur liens Chine »"
