@@ -38,8 +38,10 @@ ACTIONS = {"avancer": "avancer", "rouler": "avancer", "arriver": "avancer", "heu
            "arroser": "arroser", "fuir": "fuir", "voler": "voler", "apparaitre": "apparaitre", "disparaitre": "disparaitre",
            "inonder": "inonder", "trembler": "trembler", "tempete": "tempete",
            # (04/12, reconstitution intégrale) aller jusqu'à quelqu'un, l'emmener avec soi (tirer, porter, sortir)
-           "rejoindre": "rejoindre", "emmener": "emmener"}
-DUREES = {"rejoindre": 2.5, "emmener": 2.5, "avancer": 2.2, "heurter": 2.2, "tomber": 2.2, "couler": 2.2, "deverser": 3.0, "freiner": 1.6, "deraper": 1.6,
+           "rejoindre": "rejoindre", "emmener": "emmener",
+           # (05/12, vidéo Nvidia) la personne dont la phrase parle s'anime : elle parle, témoigne, accuse, répond
+           "parler": "parler"}
+DUREES = {"parler": 3.5, "rejoindre": 2.5, "emmener": 2.5, "avancer": 2.2, "heurter": 2.2, "tomber": 2.2, "couler": 2.2, "deverser": 3.0, "freiner": 1.6, "deraper": 1.6,
           "tonneau": 1.8, "effondrer": 2.5, "arroser": 4.0, "fuir": 3.0, "changer_voie": 1.4, "voler": 3.0,
           "inonder": 7.0, "trembler": 4.5, "tempete": 2.0}
 DISTANCES = {"freiner": 12, "deraper": 16, "tonneau": 16, "fuir": 22}     # sans destination : on part de là où on est

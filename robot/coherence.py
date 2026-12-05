@@ -410,6 +410,76 @@ def ordre_du_recit(script, journal=print):
     return bouges
 
 
+# (vidéo Nvidia du 05/12 : « …alors qu'il niait tout en nov. 2025. » coupé au point de « nov. » → une phrase « 2025. »
+# toute seule, mal dite par la voix, puis « simplifiée » par une petite IA en… une éclipse solaire de 2025) : les mois abrégés
+# sont écrits en entier, et jamais une coupe après une abréviation ; un morceau qui n'est pas une phrase reste collé
+MOIS_ABREGES = {"janv": "janvier", "févr": "février", "fevr": "février", "fév": "février", "avr": "avril", "juil": "juillet",
+                "sept": "septembre", "oct": "octobre", "nov": "novembre", "déc": "décembre", "dec": "décembre"}
+_MOIS_ABREGE = re.compile(r"\b(" + "|".join(sorted(MOIS_ABREGES, key=len, reverse=True)) + r")\.(?=\s|$|,)", re.I)
+ABREVIATIONS = re.compile(r"(?:\b(?:M|Mme|Mlle|Mgr|Dr|Pr|St|Ste|av|apr|J\.-C|etc|cf|vol|n°|p)|\b[A-Z])\.$")
+
+
+def mois_en_entier(script, journal=print):
+    """« 3 déc. » → « 3 décembre » (texte écrit ET dit). Renvoie le nombre de phrases changées."""
+    n = 0
+    for p in script.get("phrases") or []:
+        for k in ("ecrit", "voix"):
+            t = p.get(k) or ""
+            u = _MOIS_ABREGE.sub(lambda m: MOIS_ABREGES[m.group(1).lower()], t)
+            if u != t:
+                p[k] = u
+                n += k == "ecrit"
+    if n:
+        journal(f"  📏 cohérence : mois écrits en entier dans {n} phrase(s)")
+    return n
+
+
+def fragment(t):
+    """Un bout de phrase et pas une phrase : aucun vrai mot (« 2025. », « 12 h. »), ou plus de chiffres que de mots. Un mot
+    seul (« Incroyable ! », une accroche courte) reste une phrase."""
+    mots = re.findall(r"[A-Za-zÀ-ÿ]{3,}", t or "")
+    return not mots or len(re.findall(r"\d+", t or "")) > len(mots)
+
+
+def _sans_fragments(morceaux):
+    """Recolle un morceau coupé à tort : après une abréviation (« M. », « av. »), ou qui n'est pas une phrase (« 2025. »)."""
+    out = []
+    for m in morceaux:
+        if out and (ABREVIATIONS.search(out[-1]) or fragment(m)):
+            out[-1] = out[-1] + " " + m
+        else:
+            out.append(m)
+    if len(out) > 1 and fragment(out[0]):
+        out[1] = out[0] + " " + out[1]; out.pop(0)
+    return out
+
+
+def recoller_fragments(script, journal=print):
+    """Une « phrase » qui n'en est pas une (« 2025. », « Mardi 1 décembre. ») est recollée à la phrase d'avant (ou d'après
+    pour la 1re) : jamais un écran ni une voix pour un bout de phrase. Jamais la question finale."""
+    from . import commun
+    ph = script.get("phrases") or []
+    n, i = 0, 0
+    while i < len(ph) - 1 and len(ph) > 2:
+        e = (ph[i].get("ecrit") or "").strip()
+        if fragment(e):
+            j = i - 1 if i > 0 else i + 1
+            if j == len(ph) - 1:
+                i += 1; continue
+            a, b = (ph[j], ph[i]) if j < i else (ph[i], ph[j])
+            colle_e = (a.get("ecrit") or "").rstrip(" .") + " " + (b.get("ecrit") or "").strip()
+            colle_v = (a.get("voix") or a.get("ecrit") or "").rstrip(" .") + " " + (b.get("voix") or b.get("ecrit") or "").strip()
+            journal(f"  📏 cohérence : bout de phrase « {e[:40]} » recollé")
+            ph[j]["ecrit"], ph[j]["voix"] = colle_e, colle_v
+            ph[j].pop("duree", None); ph[j].pop("mots", None)
+            commun.retirer_phrase(script, i)
+            n += 1
+            i = max(0, i - 1)
+            continue
+        i += 1
+    return n
+
+
 def decouper(script, journal=print):
     """(Gizeh r18 du 30/11, pourtant 100/100 : « le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence le
     procureur général a ouvert une instruction judiciaire des analyses ADN sont en cours… Le bilan grimpe à 31 morts » : QUATRE
@@ -425,6 +495,7 @@ def decouper(script, journal=print):
     n += _phrases_collees(script, journal)
     n += decimales_francaises(script, journal)
     ph = script.get("phrases") or []
+    n += mois_en_entier(script, journal)
     i = 0
     while i < len(ph) - 1:
         p = ph[i]
@@ -432,7 +503,7 @@ def decouper(script, journal=print):
         if e and e[0].islower():
             p["ecrit"] = e = e[0].upper() + e[1:]
             p["voix"] = (p.get("voix") or e)[:1].upper() + (p.get("voix") or e)[1:]
-        morceaux = [m for m in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«])", e) if m.strip()]
+        morceaux = _sans_fragments([m for m in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«])", e) if m.strip()])
         if len(morceaux) == 1:
             mots = e.split()
             k = _point_de_coupe(mots) if len(mots) > 12 else None
@@ -452,6 +523,7 @@ def decouper(script, journal=print):
         ph[i:i + 1] = nouveaux
         journal(f"  📏 cohérence : phrase-fleuve séparée en {len(nouveaux)} (« {e[:60]} »)")
         n += 1                                           # (les morceaux sont revus : un morceau encore trop long est recoupé)
+    n += recoller_fragments(script, journal)
     return n
 
 

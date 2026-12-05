@@ -92,6 +92,36 @@ def titre_hors_phrase(ecran, phrase):
     return [m for m in re.findall(r"[a-z]{3,}", _sans_accents(ecran)) if m not in dits]
 
 
+_PETITS = set("""cette elles leurs aussi alors avant apres après depuis entre encore toute toutes autres comme selon
+quand plus moins tres très avoir etre être fait faire sont était etait peut veut doit dans pour avec sans sous vers chez
+leur notre votre quelle quelque chose aujourd'hui demain hier toujours jamais vraiment beaucoup""".split())
+
+
+def hors_sujet(ph, articles, script=None):
+    """(Vidéo Nvidia du 05/12 : « En deux mille vingt-cinq, on va avoir une éclipse totale du soleil… » au milieu d'une
+    affaire de puces de contrebande, laissée à 75/100) : indices des phrases qui ne parlent PAS du sujet. Une phrase est hors
+    sujet quand la PLUPART de ses noms propres (2 au moins : « Texas, Oklahoma, Canada ») ne se retrouvent ni dans les articles
+    ni dans le reste du texte, ou quand aucun ne s'y trouve et que peu de ses mots importants y sont, ou quand presque aucun
+    de ses mots importants (5 lettres au moins) n'y est (moins de 20 %). Jamais l'accroche ni la question finale."""
+    script = script or {}
+    autour = " ".join([_texte_articles(articles), str(script.get("titre") or ""), str(script.get("sujet_titre") or ""),
+                       str((script.get("_dossier") or {}).get("essentiel") or "")])
+    out = []
+    for i in range(1, len(ph) - 1):
+        e = ph[i].get("ecrit") or ""
+        reste = " ".join(q.get("ecrit") or "" for k, q in enumerate(ph) if k != i)
+        base = _sans_accents((autour + " " + reste).lower())
+        noms = {_sans_accents(m.lower()) for m in re.findall(r"(?<!^)(?<![.!?] )\b[A-ZÀ-Ý][a-zà-ÿ]{2,}", e)}
+        mots = {_sans_accents(m.lower()) for m in re.findall(r"[A-Za-zÀ-ÿ]{5,}", e)} - _PETITS
+        if not mots:
+            continue
+        absents = sum(1 for m in noms if m not in base)
+        part = sum(1 for m in mots if m[:6] in base) / len(mots)
+        if (noms and absents == len(noms) and part < 0.35) or (absents >= 2 and absents > len(noms) / 2) or part < 0.2:
+            out.append(i)
+    return out
+
+
 def verifier(script, articles, hashtags=None, duree=None, description=None, question=None):
     """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon."""
     ph = script["phrases"]
@@ -140,6 +170,9 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     for i, p in enumerate(ph[:-1]):
         if phrase_coupee(p.get("ecrit")):
             pb.append(dict(regle="phrase_coupee", ecran=i, message=f"écran {i + 1} : phrase coupée (« {(p.get('ecrit') or '')[-40:]} »)"))
+    if _texte_articles(articles).strip():
+        for i in hors_sujet(ph, articles, script):
+            pb.append(dict(regle="hors_sujet", ecran=i, message=f"écran {i + 1} : phrase HORS SUJET (« {(ph[i].get('ecrit') or '')[:50]} »)"))
     for i, p in enumerate(ph):
         if controle.phrase_absurde(p.get("ecrit")):
             pb.append(dict(regle="phrase_absurde", ecran=i, message=f"écran {i + 1} : phrase absurde (« {(p.get('ecrit') or '')[:30]} »)"))
@@ -265,6 +298,11 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
                 return textes, images_ | {-1}, champs
             journal(f"  règle « phrase coupée », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
             _changer(ph[i], nouveau); textes.add(i)
+        elif r == "hors_sujet" and i is not None and 0 < i < len(ph) - 1:
+            # (Nvidia du 05/12) une phrase qui parle d'autre chose est RETIRÉE (jamais réécrite : on ne sait pas d'où elle vient)
+            journal(f"  règle « hors sujet » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:60]} »)")
+            commun.retirer_phrase(script, i)
+            return textes, images_ | {-1}, champs
         elif r == "phrase_absurde" and i is not None and 0 < i < len(ph) - 1:
             # la phrase est retirée (le reste de la vidéo ne bouge pas) ; écran remonté : la durée est revérifiée ensuite
             journal(f"  règle « phrase absurde » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")

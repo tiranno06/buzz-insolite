@@ -23,7 +23,7 @@ OBJETS = ("voiture", "camion", "citerne", "bus", "moto", "camionnette", "taxi", 
           "muret", "mur", "bulldozer", "barriere_chantier", "cloture_chantier", "benne", "poteau", "panneau_stop", "panneau_danger", "portique", "lampadaire", "pile_pont", "gyrophare_chantier", "usine_batiment", "cheminee", "cuve", "chateau_eau", "eolienne", "panneaux_solaires", "fusee", "satellite", "sur_mesure", "chien", "chat", "loup", "renard", "cheval", "vache", "mouton", "cochon", "lama", "zebre", "aigle", "oiseau", "poussin", "poisson", "piranha", "baleine")
 ACTIONS = ("avancer", "freiner", "changer_voie", "deraper", "tonneau", "heurter", "se_coucher", "deverser", "bruler",
            "exploser", "effondrer", "tomber", "voler", "couler", "arroser", "fuir", "apparaitre", "disparaitre",
-           "inonder", "trembler", "tempete", "rejoindre", "emmener")
+           "inonder", "trembler", "tempete", "rejoindre", "emmener", "parler")
 DECORS = ("autoroute", "route", "ville", "place", "usine", "foret", "mer", "port", "plage", "piste", "voie_ferree", "campagne", "stade", "montagne", "desert", "riviere", "aeroport", "gare", "tribunal", "interieur", "ferme", "espace")
 CADRES = ("large", "cote", "face", "dessus", "suivi", "interieur", "maquette")
 MOMENTS = ("jour", "soir", "nuit")
@@ -69,7 +69,10 @@ chaque étape, dans son entièreté :
   0 = sur l'axe ; "cap" : direction en degrés, 90 = elle traverse l'axe) ;
 - chaque geste raconté : "rejoindre" {cible} (aller jusqu'à quelqu'un), "emmener" {cible, vers_position, vers_z} (tirer,
   porter, sortir quelqu'un ou quelque chose d'un endroit : les deux bougent ensemble), "heurter" {cible} (la VRAIE cible
-  dite : une barrière, un mur, un arbre — pas un autre véhicule si le texte ne le dit pas), "se_coucher" (tomber au sol) ;
+  dite : une barrière, un mur, un arbre — pas un autre véhicule si le texte ne le dit pas), "se_coucher" (tomber au sol),
+  "parler" (une personne qui parle, témoigne, accuse, répond, annonce : À LA PHRASE où le texte le dit) ;
+- CHAQUE phrase a son plan ET quelque chose qui se passe dans la 3D : la personne dont parle la phrase bouge (parler,
+  avancer, rejoindre…) et la caméra va sur elle ; jamais une phrase où rien ne bouge ;
 - ce qui n'existe pas dans la liste des types se FABRIQUE : {"id": "barriere_pn", "type": "sur_mesure", "nom": "barrière du
   passage à niveau", "mobile": false, "position": 0, "z": 4, "cap": 0, "pieces": [{"forme": "boite" | "cylindre" | "sphere" |
   "cone" | "plaque", "taille": [longueur, hauteur, largeur], "pos": [x, y, z], "rot": degrés autour de la verticale,

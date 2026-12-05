@@ -1474,3 +1474,24 @@ vieille vidéo repart alors de zéro (archive absente = étape « tout »). Test
   de la vidéo et `couverture_ms` pointe dessus (TikTok ne prend qu'une image de la vidéo) ; même image en miniature du site.
 - Ces téléchargements ne se font que sur GitHub (`GITHUB_ACTIONS`) ou avec `DONNEES_REELLES=1`, une seule fois par vidéo
   (rangés dans `script["animation"]`) : les tests restent sans réseau. Tests : `tests/test_vraies_donnees.py`.
+
+## Analyse de la vidéo Nvidia r1 (05/12, 75/100 malgré une phrase sur l'ÉCLIPSE au milieu du sujet) et corrections
+Chaîne de la faute : `decouper` coupait « …en nov. 2025. » au point de « nov. » → phrase orpheline « 2025. » → Whisper la
+comprenait mal → `corriger_ecrans` la faisait simplifier par une IA → `simplification_valable` acceptait TOUT (aucun mot de
+4 lettres à garder) → une petite IA a répondu 3 phrases sur une éclipse ; le rédacteur en chef l'a vue (grave) mais rien ne
+la réparait, et la note restait 100 − 25 = 75. Règles pour TOUTES les vidéos :
+1) jamais de coupe après une abréviation, mois abrégés écrits en entier (`coherence.mois_en_entier`), morceau orphelin
+(`fragment` : moins de 2 vrais mots, ou plus de chiffres que de mots) recollé à sa voisine (`recoller_fragments`, à la fin de
+`decouper`) ; 2) `controle.simplification_valable(avant, apres, articles)` refuse : original sans vrai mot, moins d'1/3 des mots
+gardés, plus long, plus d'une phrase, nombres ou noms propres nouveaux, mots nouveaux absents des articles ; 3) règle
+« hors_sujet » (`regles.hors_sujet`, seulement avec des articles) : phrase dont les noms propres et les mots sont absents des
+articles, du titre et des autres phrases → retirée (`commun.retirer_phrase`) ; 4) un défaut GRAVE restant = note 49 au plus
+(`Bulletin.note`).
+3D figée (5 figurines qui apparaissent, puis rien pendant 70 s) → `robot/mise_en_scene.py` (`jouer_chaque_phrase`, après la
+critique, SOUS GARDE, puis règles physiques) : à chaque phrase d'une scène 3D, la personne citée (nom, ou rôle sans le nom de
+l'entreprise) qui dit / accuse / répond / prévient… fait le geste `parler` (animation « parle » + anneau jaune qui pulse), la
+caméra va sur elle (`suivis`), son nom « nom · rôle » s'affiche pendant SES phrases seulement (`jusqu_a` → `fin` du repère) ;
+jamais si un autre nom propre est le sujet (« Brian Mast a qualifié la réponse de Huang ») ; pictogramme / mot posé sur une
+phrase jouée retiré, fiche « QUI EST QUI » gardée sans assombrir (`sans_voile`). Phrases restées sans rien de nouveau : au
+journal (« 🎭 »). `parler` ajouté à PEUT, DUREES, ACTIONS, consigne du scénario (« CHAQUE phrase a son plan ET quelque chose
+qui se passe »). Tests : `tests/test_nvidia_r1.py`.

@@ -31,7 +31,7 @@ OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "
              "sur_mesure")                     # (04/12) objet FABRIQUÉ pièce par pièce (reconstitution.pieces_sures)
 ACTIONS_3D = ("avancer", "heurter", "changer_voie", "tourner", "se_coucher", "bruler", "exploser", "tomber", "voler", "couler",
               "apparaitre", "disparaitre", "eteindre", "deverser", "freiner", "deraper", "tonneau", "effondrer", "arroser", "fuir",
-              "inonder", "trembler", "tempete", "rejoindre", "emmener")
+              "inonder", "trembler", "tempete", "rejoindre", "emmener", "parler")
 DECORS = ("autoroute", "route", "ville", "place", "usine", "foret", "mer", "port", "plage", "piste", "voie_ferree", "campagne", "studio", "stade", "montagne", "desert", "riviere", "aeroport", "gare", "tribunal", "interieur", "ferme", "espace")
 COULEURS = ("orange", "rouge", "jaune", "bleu", "vert", "violet", "gris")
 
@@ -830,8 +830,9 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             s.update(objets=objets, actions=actions, voies=voies)
             if str(sc.get("rouvert", "")).isdigit():           # route rouverte (règle V8) : la circulation reprend partout
                 s["rouvert"] = quand(sc["rouvert"])
-            s["reperes"] = [dict(objet=r.get("objet"), texte=str(r.get("texte", ""))[:30], a=quand(r.get("phrase"), 0.4))
-                            for r in sc.get("reperes") or [] if any(o["id"] == r.get("objet") for o in objets)][:4]
+            s["reperes"] = [dict(objet=r.get("objet"), texte=str(r.get("texte", ""))[:30], a=quand(r.get("phrase"), 0.4),
+                                 **({"fin": round(quand(r["jusqu_a"], total - a) + 1.0, 2)} if str(r.get("jusqu_a", "")).isdigit() else {}))
+                            for r in sc.get("reperes") or [] if any(o["id"] == r.get("objet") for o in objets)][:6]
             principal = next((a_["objet"] for a_ in actions if a_["faire"] in ("avancer", "voler", "tomber")), objets[0]["id"])
             forts = ("exploser", "heurter", "bruler", "effondrer", "se_coucher", "tomber", "couler", "deraper", "tonneau")
             cadres = []

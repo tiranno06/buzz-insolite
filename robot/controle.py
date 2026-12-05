@@ -64,8 +64,10 @@ class Bulletin:
         return [l for l in self.ouverts() if gravite is None or l["gravite"] == gravite]
 
     def note(self):
-        """100 = aucun problème restant et tous les contrôles faits."""
-        return max(0, 100 - sum(25 if l["gravite"] == "grave" else 10 for l in self.ouverts()) - 10 * len(self.sautes))
+        """100 = aucun problème restant et tous les contrôles faits. (Nvidia du 05/12 : une phrase hors sujet laissée par le
+        rédacteur en chef donnait encore 75/100) : un défaut GRAVE restant = 49 au plus, la vidéo est clairement à refaire."""
+        n = max(0, 100 - sum(25 if l["gravite"] == "grave" else 10 for l in self.ouverts()) - 10 * len(self.sautes))
+        return min(n, 49) if any(l["gravite"] == "grave" for l in self.ouverts()) else n
 
     def resume(self):
         return dict(note=self.note(), lignes=self.lignes, sautes=self.sautes,
@@ -711,14 +713,31 @@ def phrase_absurde(t):
     return len(mots) < 3 or len(chiffres) > len(mots)
 
 
-def simplification_valable(avant, apres):
-    """Une phrase simplifiée par l'IA doit rester une vraie phrase et parler de la même chose (au moins 1 mot sur 3 de
-    l'ancienne phrase, sans compter les petits mots)."""
+def simplification_valable(avant, apres, articles=()):
+    """Une phrase simplifiée par l'IA doit rester une vraie phrase et parler de la même chose : au moins 1 mot sur 3 de
+    l'ancienne phrase (sans les petits mots), AUCUN nombre ni nom propre nouveau, pas plus longue de moitié, et ses mots
+    importants doivent se retrouver dans l'ancienne phrase ou dans les articles.
+    (Vidéo Nvidia du 05/12 : la « phrase » à simplifier était « 2025. », sans aucun mot ; tout était alors accepté, et une
+    petite IA a répondu par 3 phrases sur une éclipse solaire. Une phrase sans mot n'est jamais simplifiée.)"""
     if not apres.strip() or phrase_absurde(apres):
         return False
     a = {m.lower() for m in re.findall(r"[A-Za-zÀ-ÿ]{4,}", avant)}
     b = {m.lower() for m in re.findall(r"[A-Za-zÀ-ÿ]{4,}", apres)}
-    return not a or len(a & b) >= max(1, len(a) // 3)
+    if not a or len(a & b) < max(1, len(a) // 3):
+        return False
+    if len(apres.split()) > max(8, 1.5 * len(avant.split())) or len(re.findall(r"[.!?](?:\s|$)", apres.strip())) > 1:
+        return False
+    if set(re.findall(r"\d+", apres)) - set(re.findall(r"\d+", avant)):
+        return False
+    noms = lambda t: {m for m in re.findall(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}", t.strip())}
+    if noms(apres) - noms(avant) - {m.capitalize() for m in a}:
+        return False
+    corpus = " ".join(str(x.get("texte") or x.get("resume") or "") + " " + str(x.get("titre") or "") for x in articles or []).lower()
+    if corpus:
+        nouveaux = [m for m in b - a if len(m) >= 6]
+        if nouveaux and sum(m in corpus for m in nouveaux) < len(nouveaux) / 2:
+            return False
+    return True
 
 
 CONSIGNE_SIMPLIFIER = """Réécris cette phrase d'une vidéo TikTok avec des mots plus simples et plus courts, faciles à prononcer
@@ -782,7 +801,7 @@ def corriger_ecrans(script, fautifs, dossier, B, journal=print, nom_voix="", vit
                 if n in (1, 2) or n > 4:
                     try:
                         d, _ = ia.demander_json(CONSIGNE_SIMPLIFIER, p["ecrit"], temperature=0.6, journal=journal)
-                        if simplification_valable(p["ecrit"], str(d.get("ecrit") or d.get("voix") or "")):
+                        if simplification_valable(p["ecrit"], str(d.get("ecrit") or d.get("voix") or ""), articles):
                             p["voix"] = nombres.dire_les_nombres(str(d["voix"])); p["ecrit"] = str(d.get("ecrit") or d["voix"])
                             l["solution"] = "phrase simplifiée puis refaite"
                         else:                              # réponse absurde de l'IA (« 18 7 18 », vidéo CAN r13) : refusée

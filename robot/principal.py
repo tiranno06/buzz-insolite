@@ -448,6 +448,12 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                     coherence.corriger(script, journal)
                     coherence.garde(script, "règles physiques (2e passage)",
                                     lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
+                # (05/12, vidéo Nvidia : 5 figurines immobiles pendant 70 s) CHAQUE phrase jouée : la personne dont parle
+                # la phrase fait son geste, la caméra va sur elle, son nom s'affiche
+                from . import mise_en_scene
+                coherence.garde(script, "chaque phrase jouée", lambda: mise_en_scene.jouer_chaque_phrase(script, journal), journal)
+                coherence.garde(script, "règles physiques (après la mise en scène)",
+                                lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
                 h = coherence.note(script)
                 journal(f"  📖 fiche des faits : {h['montres']}/{h['faits']} montrés" + (" — manque : " + " ; ".join(h["manque"]) if h["manque"] else ""))
         ph = script["phrases"]

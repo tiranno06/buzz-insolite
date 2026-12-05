@@ -55,6 +55,7 @@ PEUT = {
     # (04/12, reconstitution intégrale) aller jusqu'à quelqu'un, l'emmener avec soi : personnes, animaux, véhicules, objets fabriqués
     "rejoindre": lambda t: t in HUMAINS or t in ANIMAUX or t in VEHICULES or t == "sur_mesure",
     "emmener": lambda t: t in HUMAINS or t in ANIMAUX or t in VEHICULES or t == "sur_mesure",
+    "parler": lambda t: t in HUMAINS,             # (05/12) seule une personne parle (geste + anneau jaune sous ses pieds)
     "changer_voie": lambda t: t in ROUTIERS,
     "tonneau": lambda t: t in ROUTIERS,
     "avancer": lambda t: t not in FIXES,
