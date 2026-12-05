@@ -141,10 +141,18 @@ TYPES.carte = async (sc, couche) => {
   // un lieu précis (ville) : on plonge sur lui, le pays coloré reste autour ; sinon on cadre ce qui est coloré
   if (!points.length || sc.cadrer_zones) for (const z of allumes) b = boite(z.g, b);
   for (const p of points) b = [Math.min(b[0], p.xy[0]), Math.min(b[1], p.xy[1]), Math.max(b[2], p.xy[0]), Math.max(b[3], p.xy[1])];
+  // (05/12) VRAIES données officielles (séisme : courbes d'intensité USGS ; feux : foyers vus par la NASA) : on cadre la zone touchée
+  const dn = sc.donnees || null;
+  if (dn?.boite) { const [x0, y1] = merc(dn.boite[0], dn.boite[1]), [x1, y0] = merc(dn.boite[2], dn.boite[3]);
+    b = [Math.min(b[0], x0), Math.min(b[1], y0), Math.max(b[2], x1), Math.max(b[3], y1)]; }
+  const contours = (dn?.contours || []).map((c, i, L) => ({ ...c, a: 1.2 + 1.6 * i / Math.max(1, L.length - 1),
+    p: c.lignes.map(l => l.map(q => merc(q[0], q[1]))) }));
+  const foyers = (dn?.foyers || []).map((f, i, L) => ({ xy: merc(f[0], f[1]), r: 1 + Math.min(3, Math.sqrt(f[2] || 1) / 3), a: 1.0 + 2.6 * i / Math.max(1, L.length) }));
+  const epi = dn?.epicentre ? merc(dn.epicentre[0], dn.epicentre[1]) : null;
   // rien de coloré ni aucun lieu : la zone demandée (un lieu seul = un point : on zoome dessus)
   if (!allumes.length && !points.length) { const z = ZONES[sc.zone] || ZONES.france; const [x0, y1] = merc(z[0], z[1]), [x1, y0] = merc(z[2], z[3]); b = [x0, y0, x1, y1]; }
   const zw = ZONE.droite - ZONE.gauche, zh = ZONE.bas - ZONE.haut;
-  const largeur = Math.max(b[2] - b[0], (b[3] - b[1]) * zw / zh, points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
+  const largeur = Math.max(b[2] - b[0], (b[3] - b[1]) * zw / zh, dn?.boite ? 0.0008 : points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
   const fin = { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: zw / largeur };
   const debut = { x: fin.x, y: fin.y, s: fin.s / (sc.depart_zoom ?? 2.4) };
   const rnd = hasard(sc.graine || 7);
@@ -208,6 +216,36 @@ TYPES.carte = async (sc, couche) => {
       // (Gizeh r8 : aplat rouge opaque) sur le satellite, le pays n'est qu'un voile : la Terre reste visible
       cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
+    }
+    // courbes d'intensité ressentie : de la plus faible (loin) à la plus forte (près de l'épicentre), qui s'allument une à une
+    for (const c of contours) {
+      const p = ease.sortie(prog(t, c.a, 0.7)); if (p <= 0) continue;
+      cx.save(); cx.strokeStyle = c.c; cx.globalAlpha = 0.9 * p; cx.shadowColor = c.c; cx.shadowBlur = 18;
+      cx.lineWidth = (3 + c.v * 0.6) / s;
+      for (const l of c.p) { cx.beginPath(); l.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke(); }
+      cx.restore();
+    }
+    if (epi) {                               // l'épicentre : des ondes qui partent de lui, sans fin
+      const [ex, ey] = epi, unite = 1 / s, v = borne(prog(t, 0.8, 0.5));
+      cx.save();
+      for (let k = 0; k < 3; k++) {
+        const ph = ((t * 0.55 + k / 3) % 1), r = (12 + ph * 160) * unite;
+        cx.strokeStyle = `rgba(255,80,60,${(1 - ph) * 0.85 * v})`; cx.lineWidth = 5 * unite;
+        cx.beginPath(); cx.arc(ex, ey, r, 0, 7); cx.stroke();
+      }
+      cx.fillStyle = `rgba(255,70,50,${v})`; cx.shadowColor = "#ff3b2f"; cx.shadowBlur = 25;
+      cx.beginPath(); cx.arc(ex, ey, 11 * unite, 0, 7); cx.fill(); cx.restore();
+    }
+    if (foyers.length) {                     // foyers de feu vus par satellite : ils apparaissent dans l'ordre où ils ont été vus
+      cx.save(); cx.globalCompositeOperation = "lighter";
+      for (const f of foyers) {
+        const p = ease.sortie(prog(t, f.a, 0.35)); if (p <= 0) continue;
+        const r = (6 + 5 * f.r) / s * (0.85 + 0.15 * Math.sin(t * 5 + f.a * 9));
+        const g = cx.createRadialGradient(f.xy[0], f.xy[1], 0, f.xy[0], f.xy[1], r);
+        g.addColorStop(0, `rgba(255,230,120,${0.95 * p})`); g.addColorStop(0.4, `rgba(255,110,20,${0.75 * p})`); g.addColorStop(1, "rgba(255,60,0,0)");
+        cx.fillStyle = g; cx.beginPath(); cx.arc(f.xy[0], f.xy[1], r, 0, 7); cx.fill();
+      }
+      cx.restore();
     }
     const visibles = borne(prog(t, 0.6, 1));
     for (const tc of taches) {               // taches qui « respirent » (comme une image radar)
@@ -512,6 +550,34 @@ TYPES.avant_apres = async (sc, couche) => {
   };
 };
 
+// ---- AVANT / APRÈS VU DE L'ESPACE (05/12) : deux vraies images Sentinel-2 (Copernicus), un rideau qui glisse de l'une à l'autre
+const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const dateCourte = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ""); return m ? `${+m[3]} ${MOIS_COURTS[+m[2] - 1]}` : ""; };
+TYPES.satellite = async (sc, couche) => {
+  const charger = async src => { const i = new Image(); i.src = src; await i.decode().catch(() => {}); return i; };
+  const [av, ap] = await Promise.all([charger(sc.avant), charger(sc.apres)]);
+  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
+  const etiq = (txt, coul) => { const e = el("div", "repere", couche, echapper(txt)); e.style.cssText += `;font:900 40px Poppins;padding:10px 22px;border-radius:14px;background:${coul};color:#fff;top:${ZONE.haut + 150}px`; return e; };
+  const eAv = etiq(`AVANT · ${dateCourte(sc.date_avant)}`, "rgba(30,44,74,.92)"), eAp = etiq(`APRÈS · ${dateCourte(sc.date_apres)}`, "rgba(200,30,40,.95)");
+  eAv.style.left = "60px"; eAp.style.right = "150px";
+  const cr = el("div", "credit", couche, echapper(sc.credit || "Copernicus Sentinel")); cr.style.top = (ZONE.bas - 10) + "px";
+  return (t, duree) => {
+    cx.clearRect(0, 0, W, H);
+    if (!av.naturalWidth || !ap.naturalWidth) return;
+    const z = 1.04 + 0.07 * prog(t, 0, duree);                      // zoom lent : l'image vit toujours
+    const r = Math.max(W / av.naturalWidth, H / av.naturalHeight) * z, w = av.naturalWidth * r, h = av.naturalHeight * r;
+    const x0 = (W - w) / 2, y0 = (H - h) / 2;
+    const k = ease.douce(prog(t, Math.min(1.4, duree * 0.3), Math.min(2.2, duree * 0.4)));   // le rideau découvre APRÈS
+    const xr = W * k;
+    cx.globalAlpha = borne(prog(t, 0, 0.35));
+    cx.drawImage(av, x0, y0, w, h);
+    if (xr > 0) { cx.save(); cx.beginPath(); cx.rect(0, 0, xr, H); cx.clip(); cx.drawImage(ap, x0, y0, w, h); cx.restore(); }
+    if (k > 0 && k < 1) { cx.fillStyle = "#ffd600"; cx.shadowColor = "#000"; cx.shadowBlur = 20; cx.fillRect(xr - 4, 0, 8, H); cx.shadowBlur = 0; }
+    cx.globalAlpha = 1;
+    eAv.style.opacity = String(borne(prog(t, 0.2, 0.4)) * (1 - k)); eAp.style.opacity = String(k);
+  };
+};
+
 // ---- COURBE (évolution : prix, températures, nombre de cas) : la ligne se dessine point par point, la dernière valeur grossit
 TYPES.courbe = async (sc, couche) => {
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
@@ -624,6 +690,11 @@ window.charger = async sb => {
     for (let i = 0; i < nb; i++) el("div", "barre", $("#chrono .barres"), "<i></i>");
   }
   $("#viseur .rec span").textContent = sb.viseur || "";
+  if (sb.sans_habillage) {                                  // (05/12) image propre pour la couverture dessinée
+    $("#calque").style.display = "none";
+    const st = document.createElement("style"); st.textContent = "#scenes .repere, #scenes .etiquette, #scenes .credit { display: none !important; }";
+    document.head.appendChild(st);
+  }
   const racine = $("#scenes");
   for (const sc of sb.scenes) {
     const couche = el("div", "couche", racine);

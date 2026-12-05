@@ -622,7 +622,7 @@ function decor(T, scene, sc) {
       const l_ = boite(T, 6, 3, 1, new T.MeshBasicMaterial({ color: 0xfff8dd })); l_.position.set(x, 34, z); scene.add(l_); }
   } else if (d === "montagne") {           // sauvetage en montagne, avalanche, randonnée : sommets enneigés, sentier
     sol(0x6b6a5e); scene.fog.far = Math.max(scene.fog.far, 900);   // les sommets restent visibles au loin
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < (sc.relief && sc.relief.ecart > 40 ? 0 : 14); i++) {   // le VRAI relief remplace les sommets inventés
       const h = 60 + r() * 140, R = h * (0.6 + r() * 0.3), x = -400 + r() * 800, z = -90 - r() * 200;
       const m = new T.Mesh(new T.ConeGeometry(R, h, 7), new T.MeshLambertMaterial({ color: 0x7d7a6e, flatShading: true })); m.position.set(x, h / 2 - 2, z); scene.add(m);
       const ne = new T.Mesh(new T.ConeGeometry(R * 0.32, h * 0.32, 7), new T.MeshLambertMaterial({ color: 0xf4f6f8, flatShading: true })); ne.position.set(x, h - h * 0.16 - 2, z); scene.add(ne);
@@ -1017,6 +1017,43 @@ async function chargerQuarks() {
   if (QUARKS === null) { try { QUARKS = await import("./effets.js"); } catch (e) { console.log("three.quarks indisponible : " + e); QUARKS = false; } }
   return QUARKS;
 }
+// ---- VRAI RELIEF (05/12, relief.py : Terrain Tiles d'AWS Open Data) -------------------------------------------------
+// grille de hauteurs (mètres, relatives au lieu de l'action) → sol qui suit le vrai terrain. La bande de l'action (|z| < 45 m)
+// reste plate et le relief monte en douceur jusqu'à 110 m : rien ne flotte ni ne s'enfonce. Les creux sont laissés au
+// niveau 0 (le sol plat du décor les couvre). Le nord est vers -z, l'est vers +x. Arbres, rochers, maisons du décor sont
+// remontés à la hauteur du terrain sous eux.
+export function hauteurRelief(rel, x, z) {
+  const n = rel.n, T_ = rel.taille, fi = (z / T_ + 0.5) * (n - 1), fj = (x / T_ + 0.5) * (n - 1);
+  if (fi < 0 || fj < 0 || fi > n - 1 || fj > n - 1) return 0;
+  const i = Math.min(n - 2, Math.floor(fi)), j = Math.min(n - 2, Math.floor(fj)), u = fj - j, v = fi - i, h = rel.h;
+  const brut = (h[i * n + j] * (1 - u) + h[i * n + j + 1] * u) * (1 - v) + (h[(i + 1) * n + j] * (1 - u) + h[(i + 1) * n + j + 1] * u) * v;
+  const k = borne((Math.abs(z) - 45) / 65), doux = k * k * (3 - 2 * k);
+  return Math.max(0, brut) * doux;
+}
+function poserRelief(T, scene, sc) {
+  const rel = sc.relief, cote = rel.taille, seg = 128;
+  const geo = new T.PlaneGeometry(cote, cote, seg, seg); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position, coul = [], hmax = Math.max(1, ...rel.h);
+  const base = new T.Color({ desert: 0xd9b77a, montagne: 0x6b6a5e, foret: 0x3f5a33, riviere: 0x3f5a33 }[sc.decor] || 0x4f6b35);
+  const roche = new T.Color(0x7d7a6e), neige = new T.Color(0xf4f6f8), c = new T.Color();
+  for (let k = 0; k < pos.count; k++) {
+    const y = hauteurRelief(rel, pos.getX(k), pos.getZ(k)); pos.setY(k, y - 0.05);
+    const f = y / hmax;
+    c.copy(base).lerp(roche, borne((f - 0.35) / 0.3) * (sc.decor === "desert" ? 0.3 : 1));
+    if (sc.decor === "montagne" && rel.ecart > 300) c.lerp(neige, borne((f - 0.68) / 0.12));
+    const bruit = 0.9 + 0.2 * (Math.sin(k * 12.9898) * 43758.5453 % 1 + 1) % 1;    // grain du terrain (fixe : même image partout)
+    coul.push(c.r * bruit, c.g * bruit, c.b * bruit);
+  }
+  geo.setAttribute("color", new T.Float32BufferAttribute(coul, 3)); geo.computeVertexNormals();
+  const terrain = new T.Mesh(geo, new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  terrain.receiveShadow = true; terrain.userData.relief = true;
+  for (const o of scene.children) {                  // ce que le décor a posé sur le sol suit le terrain
+    if (!o.isLight && !o.userData.relief && o.position.y < 3 && !(o.geometry && o.geometry.type === "PlaneGeometry")) o.position.y += hauteurRelief(rel, o.position.x, o.position.z);
+  }
+  scene.add(terrain);
+  if (scene.fog) { scene.fog.near = Math.max(scene.fog.near, 260); scene.fog.far = Math.max(scene.fog.far, 2200); }   // les vrais sommets restent visibles au loin
+}
+
 export async function creer3d(sc, couche, T) {
   if ((sc.actions || []).some(a => a.faire === "exploser")) await chargerFracture();
   const avecFeu = (sc.actions || []).some(a => ["bruler", "exploser", "effondrer"].includes(a.faire)) && sc.quarks !== false;
@@ -1037,6 +1074,7 @@ export async function creer3d(sc, couche, T) {
     catch (e) { console.log("vrais bâtiments indisponibles : " + e); sc._osm = null; }
   }
   const scene = new T.Scene(); decor(T, scene, sc);
+  if (sc.relief) poserRelief(T, scene, sc);
   if (sc._osm) { const { poserLieuReel } = await import("./osm3d.js");
     const nuitO = (sc.moment || "soir") !== "jour";
     poserLieuReel(T, scene, sc._osm, { libre: (scene.userData.voies?.larg || 8) / 2 + 3, nuit: nuitO, materiau: k => {
