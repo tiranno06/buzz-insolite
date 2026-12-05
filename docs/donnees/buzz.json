@@ -1,380 +1,208 @@
 {
- "maj": "2026-12-04T22:27:26+01:00",
+ "maj": "2026-12-05T06:06:09+01:00",
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:18+01:00"
+   "le": "2026-12-05T06:01:31+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:23+01:00"
+   "le": "2026-12-05T06:01:35+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:28+01:00"
+   "le": "2026-12-05T06:01:39+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:33+01:00"
+   "le": "2026-12-05T06:01:42+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:38+01:00"
+   "le": "2026-12-05T06:01:46+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-04T22:23:41+01:00"
+   "le": "2026-12-05T06:01:49+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:45+01:00"
+   "le": "2026-12-05T06:01:53+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:50+01:00"
+   "le": "2026-12-05T06:01:56+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:55+01:00"
+   "le": "2026-12-05T06:02:00+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:23:59+01:00"
+   "le": "2026-12-05T06:02:04+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:05+01:00"
+   "le": "2026-12-05T06:02:08+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:10+01:00"
+   "le": "2026-12-05T06:02:12+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:15+01:00"
+   "le": "2026-12-05T06:02:16+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-04T22:24:19+01:00"
+   "le": "2026-12-05T06:02:20+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:24+01:00"
+   "le": "2026-12-05T06:02:23+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:29+01:00"
+   "le": "2026-12-05T06:02:27+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:34+01:00"
+   "le": "2026-12-05T06:02:31+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:40+01:00"
+   "le": "2026-12-05T06:02:35+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:46+01:00"
+   "le": "2026-12-05T06:02:39+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:51+01:00"
+   "le": "2026-12-05T06:02:42+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:24:55+01:00"
+   "le": "2026-12-05T06:02:46+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:00+01:00"
+   "le": "2026-12-05T06:02:50+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:05+01:00"
+   "le": "2026-12-05T06:02:54+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:09+01:00"
+   "le": "2026-12-05T06:02:57+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:14+01:00"
+   "le": "2026-12-05T06:03:01+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:19+01:00"
+   "le": "2026-12-05T06:03:05+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:24+01:00"
+   "le": "2026-12-05T06:03:08+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-04T22:25:29+01:00"
+   "le": "2026-12-05T06:03:12+01:00"
   }
  },
  "lues": 809,
  "retenues": 2,
  "sujets": [
   {
-   "titre": "Affaire Jensen Huang : Nvidia sous pression au Sénat",
-   "resume": "Le PDG de Nvidia, Jensen Huang, est interrogé par le Sénat américain sur des soupçons de compromission avec une ancienne employée liée à l'espionnage chinois. Les sénateurs, dont Elizabeth Warren, remettent en cause sa gestion et ses liens personnels.",
-   "mots_cles": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionnage",
-    "Sénat",
-    "technologie"
-   ],
-   "mots_cles_en": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionage",
-    "Senate",
-    "tech"
-   ],
-   "hashtags": [
-    "nvidia",
-    "jensenhuang",
-    "espionnage",
-    "senat",
-    "tech"
-   ],
-   "insolite": 6,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715108982876114190",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 4100000,
-     "jaime": 286900,
-     "commentaires": 9762,
-     "partages": 14600,
-     "date": 1796313806,
-     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
-    },
-    {
-     "id": "7715245507714534670",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
-     "vues": 6600000,
-     "jaime": 520800,
-     "commentaires": 4614,
-     "partages": 15000,
-     "date": 1796345589,
-     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
-    },
-    {
-     "id": "7715246572430183694",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715246572430183694",
-     "vues": 1500000,
-     "jaime": 107100,
-     "commentaires": 2518,
-     "partages": 8236,
-     "date": 1796345845,
-     "texte": "Nvidia CEO Jensen Huang faced intense questioning at Thursday’s Senate Banking Committee hearing. It was a rare bipartisan show of unity with senators seemingly skeptical of Huang’s explanations and answers about his company’s practices and his affair with former Megaspeed executive Alice Huang, who US officials fear was a potential Chinese intelligence asset.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715246572430183694?description=1&music_info=1"
-    },
-    {
-     "id": "7715127233479707918",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715127233479707918",
-     "vues": 4400000,
-     "jaime": 214300,
-     "commentaires": 2841,
-     "partages": 27000,
-     "date": 1796318051,
-     "texte": "Asked by Sen. Chris Van Hollen (D-MD) about the timeline of his sexual relationship with Alice Huang, the former head of Megaspeed accused of having ties to Chinese intelligence, Nvidia CEO Jensen Huang said it began around late 2024 and ended in late 2025 or early 2026. Van Hollen asked if Huang would agree that a sexual relationship “with a big recipient of Nvidia chips is not normal.” Huang rep",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715127233479707918?description=1&music_info=1"
-    },
-    {
-     "id": "7715040833627606285",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 3800000,
-     "jaime": 371300,
-     "commentaires": 3153,
-     "partages": 6311,
-     "date": 1796297943,
-     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
-    },
-    {
-     "id": "7715133864045317389",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715133864045317389",
-     "vues": 1300000,
-     "jaime": 58000,
-     "commentaires": 1890,
-     "partages": 11900,
-     "date": 1796319599,
-     "texte": "“You want us to believe you’re this naive? I don’t mean any disrespect, but do you think Elvis is still alive?” Sen. Kennedy (R-LA) said to Nvidia CEO Jensen Huang after he testified that he had no suspicions about Alice Huang, the suspected Chinese spy he had an affair with. #jensenhuang ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715133864045317389?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "1a6285202f",
-   "score": 4047,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 21700000,
-   "jaime": 1558400,
-   "commentaires": 24778,
-   "hashtags_viraux": [
-    "train",
-    "vietnam"
-   ],
-   "medias": 20,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
-  },
-  {
    "titre": "Vietnam : ami sauve motorcycliste des rails",
    "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées au Vietnam, quelques secondes avant l’arrivée d’un train. Le sauveur a découvert que la victime était un ami proche, tous deux blessés dans l’opération.",
    "mots_cles": [
     "sauvetage",
     "Vietnam",
+    "rails",
+    "ami",
     "train",
-    "accident",
-    "amitié"
+    "motocycliste"
    ],
    "mots_cles_en": [
     "rescue",
     "Vietnam",
+    "railway",
+    "friend",
     "train",
-    "accident",
-    "friendship"
+    "motorcyclist"
    ],
    "hashtags": [
-    "sauvetageexpress",
+    "sauvetage",
     "vietnam",
-    "accidentferroviaire",
-    "héroïsme",
-    "feelgood"
+    "ami",
+    "train",
+    "héroïsme"
    ],
-   "insolite": 7,
-   "categorie": "faits_divers",
+   "insolite": 9,
+   "categorie": "insolite",
    "ville_france": "",
    "videos": [
-    {
-     "id": "7715245507714534670",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
-     "vues": 5500000,
-     "jaime": 436300,
-     "commentaires": 4461,
-     "partages": 12900,
-     "date": 1796345589,
-     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
-    },
     {
      "id": "7715374878098033951",
      "compte": "aljazeeraenglish",
      "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
-     "vues": 1600000,
-     "jaime": 81700,
-     "commentaires": 1640,
-     "partages": 5460,
+     "vues": 2300000,
+     "jaime": 126400,
+     "commentaires": 2663,
+     "partages": 8899,
      "date": 1796375721,
      "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "64e9033e52",
-   "score": 1563,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 7100000,
-   "jaime": 518000,
-   "commentaires": 6101,
-   "hashtags_viraux": [
-    "train",
-    "vietnam",
-    "news"
-   ],
-   "medias": 4,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "video_id": "20261204-214127-1"
-  },
-  {
-   "titre": "Vietnam : sauvetage héroïque d'un motard par un ami",
-   "resume": "Un homme sauve un motard inconscient des voies ferrées au Vietnam, quelques secondes avant le passage d'un train. Le sauveur découvre ensuite que la victime était son ami, tous deux blessés lors de l'incident.",
-   "mots_cles": [
-    "sauvetage",
-    "train",
-    "motard",
-    "accident",
-    "Vietnam",
-    "amitié"
-   ],
-   "mots_cles_en": [
-    "rescue",
-    "train",
-    "motorcyclist",
-    "accident",
-    "Vietnam",
-    "friend"
-   ],
-   "hashtags": [
-    "sauvetagevietnamhéroïsmeaccidenttrain",
-    "amitié"
-   ],
-   "insolite": 8,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
+    },
+    {
+     "id": "7715437067999644967",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
+     "vues": 940200,
+     "jaime": 72600,
+     "commentaires": 473,
+     "partages": 4216,
+     "date": 1796390174,
+     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
+    },
     {
      "id": "7715245507714534670",
      "compte": "cbsnews",
@@ -388,112 +216,30 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
-    },
-    {
-     "id": "7715374878098033951",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
-     "vues": 2000000,
-     "jaime": 108000,
-     "commentaires": 2132,
-     "partages": 7528,
-     "date": 1796375721,
-     "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "5327f25532",
+   "id": "64e9033e52",
    "score": 1561,
-   "derniere_vue": 1796405201.8485007,
-   "vues": 8200000,
-   "jaime": 601500,
-   "commentaires": 6599,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 9440200,
+   "jaime": 692500,
+   "commentaires": 7603,
    "hashtags_viraux": [
-    "train",
-    "vietnam",
-    "news"
+    "news",
+    "sinformersurtiktok",
+    "leparisien"
    ],
    "medias": 13,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T17:34:18+01:00"
-  },
-  {
-   "titre": "Rescapé motorisé sauvé in extremis au Vietnam",
-   "resume": "Un homme a sauvé un motocycliste inconscient des rails juste avant le passage d'un train au Vietnam. Le rescapé, son ami, a subi des blessures graves, tout comme son sauveur.",
-   "mots_cles": [
-    "accident",
-    "train",
-    "sauvetage",
-    "Vietnam",
-    "motocycliste"
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "5327f25532",
+    "4e6b76c4d3",
+    "a6a4c45451"
    ],
-   "mots_cles_en": [
-    "accident",
-    "train",
-    "rescue",
-    "Vietnam",
-    "motorcyclist"
-   ],
-   "hashtags": [
-    "sauvetage",
-    "vietnam",
-    "accident",
-    "train",
-    "motocycliste"
-   ],
-   "insolite": 8,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715245507714534670",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
-     "vues": 6600000,
-     "jaime": 520800,
-     "commentaires": 4614,
-     "partages": 15000,
-     "date": 1796345589,
-     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
-    },
-    {
-     "id": "7715374878098033951",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
-     "vues": 2100000,
-     "jaime": 114700,
-     "commentaires": 2285,
-     "partages": 8044,
-     "date": 1796375721,
-     "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "4e6b76c4d3",
-   "score": 1493,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 8700000,
-   "jaime": 635500,
-   "commentaires": 6899,
-   "hashtags_viraux": [
-    "train",
-    "vietnam",
-    "news"
-   ],
-   "medias": 6,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
+   "video_id": "20261204-214127-1"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
@@ -553,7 +299,7 @@
    "sous_seuils": false,
    "id": "ce7d12b9e5",
    "score": 1426,
-   "derniere_vue": 1796405201.8485007,
+   "derniere_vue": 1796447094.5703328,
    "vues": 5400000,
    "jaime": 383800,
    "commentaires": 11995,
@@ -563,99 +309,28 @@
    "statut": "nouveau",
    "vu_le": "2026-12-04T18:26:51+01:00",
    "alias": [
-    "1a6790d876"
+    "1a6790d876",
+    "1a6285202f"
    ]
   },
   {
-   "titre": "Rescapé découvre son sauveur était son ami",
-   "resume": "Un homme au Vietnam sauve un motocycliste inconscient des rails juste avant un train, ignorant qu'il s'agissait de son ami. Les deux souffrent de blessures, mais l'amitié renforce leur lien.",
-   "mots_cles": [
-    "sauvetage",
-    "train",
-    "motocycliste",
-    "Vietnam",
-    "amitié"
-   ],
-   "mots_cles_en": [
-    "rescue",
-    "train",
-    "motorcyclist",
-    "Vietnam",
-    "friendship"
-   ],
-   "hashtags": [
-    "sauvetage",
-    "vietnam",
-    "amitié",
-    "train",
-    "émouvant"
-   ],
-   "insolite": 8,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715245507714534670",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
-     "vues": 7000000,
-     "jaime": 546900,
-     "commentaires": 4830,
-     "partages": 15600,
-     "date": 1796345589,
-     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
-    },
-    {
-     "id": "7715374878098033951",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
-     "vues": 2100000,
-     "jaime": 118600,
-     "commentaires": 2373,
-     "partages": 8411,
-     "date": 1796375721,
-     "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a6a4c45451",
-   "score": 1424,
-   "derniere_vue": 1796419635.4040487,
-   "vues": 9100000,
-   "jaime": 665500,
-   "commentaires": 7203,
-   "hashtags_viraux": [
-    "train",
-    "vietnam",
-    "news"
-   ],
-   "medias": 11,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T22:27:26+01:00"
-  },
-  {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
-   "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original après des révélations sur des propos racistes et homophobes de John Wayne en 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
+   "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original, Orange County Airport, après des révélations sur des propos racistes et homophobes de John Wayne dans un entretien de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
    "mots_cles": [
-    "aéroport",
     "John Wayne",
+    "aéroport",
     "racisme",
-    "renommage",
-    "Californie"
+    "homophobie",
+    "Californie",
+    "renommage"
    ],
    "mots_cles_en": [
-    "airport",
     "John Wayne",
-    "racism",
-    "renaming",
-    "Orange County"
+    "airport",
+    "racist remarks",
+    "homophobic slur",
+    "Orange County",
+    "renaming"
    ],
    "hashtags": [
     "aéroportrenommé",
@@ -672,10 +347,10 @@
      "id": "7715464404153732374",
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7715464404153732374",
-     "vues": 2700000,
-     "jaime": 152000,
-     "commentaires": 10100,
-     "partages": 5751,
+     "vues": 5200000,
+     "jaime": 293800,
+     "commentaires": 17200,
+     "partages": 10900,
      "date": 1796396527,
      "texte": "The decision to restore John Wayne Airport (SNA) to its original name, Orange County Airport, stems from a 1971 Playboy interview in which the actor made racist comments about black people and Native Americans, and used a homophobic slur to disparage the gay community. #JohnWayne #Airport #OrangeCounty #California #BBCNews",
      "indisponible": false,
@@ -684,11 +359,11 @@
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
-   "score": 1276,
-   "derniere_vue": 1796419635.4040487,
-   "vues": 2700000,
-   "jaime": 152000,
-   "commentaires": 10100,
+   "score": 1412,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 5200000,
+   "jaime": 293800,
+   "commentaires": 17200,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -696,169 +371,11 @@
     "california",
     "bbcnews"
    ],
-   "medias": 15,
+   "medias": null,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
-  },
-  {
-   "titre": "Spotify Wrapped 2026 : tendances musicales en France",
-   "resume": "Les 10 sons les plus écoutés sur Spotify en France pour 2026 ont été révélés. Les utilisateurs découvrent aussi des outils pour trouver leurs 'Audio Twins' grâce à leurs goûts musicaux partagés.",
-   "mots_cles": [
-    "Spotify",
-    "Wrapped",
-    "2026",
-    "musique",
-    "France"
-   ],
-   "mots_cles_en": [
-    "Spotify",
-    "Wrapped",
-    "2026",
-    "music",
-    "France"
-   ],
-   "hashtags": [
-    "spotifywrapped",
-    "musique2026",
-    "france",
-    "tendances",
-    "culture"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 1900000,
-     "jaime": 252100,
-     "commentaires": 3258,
-     "partages": 12800,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 1800000,
-     "jaime": 174400,
-     "commentaires": 2800,
-     "partages": 13100,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
-    },
-    {
-     "id": "7715101372097613069",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
-     "vues": 1600000,
-     "jaime": 178500,
-     "commentaires": 630,
-     "partages": 4537,
-     "date": 1796312035,
-     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f92c87ef6f",
-   "score": 906,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 5300000,
-   "jaime": 605000,
-   "commentaires": 6688,
-   "hashtags_viraux": [
-    "mamdani",
-    "nyc",
-    "newyork",
-    "spotify",
-    "spotifywrapped"
-   ],
-   "medias": 20,
-   "tendance": {
-    "recherche": "all i want for christmas is you",
-    "pays": "US",
-    "trafic": "200+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "83a933682b"
-   ]
-  },
-  {
-   "titre": "Meurtrier imitant Dexter condamné à 25 ans",
-   "resume": "Benjamin Day, étudiant en sciences forensiques, est condamné pour le meurtre de Maria Saceanu en 2025, après avoir tenté d'imiter la série *Dexter*. La famille de la victime exprime une douleur inguérissable.",
-   "mots_cles": [
-    "meurtre",
-    "condamnation",
-    "Dexter",
-    "Royaume-Uni",
-    "justice"
-   ],
-   "mots_cles_en": [
-    "murder",
-    "sentencing",
-    "Dexter",
-    "UK",
-    "court"
-   ],
-   "hashtags": [
-    "meurtre",
-    "condamnation",
-    "dexter",
-    "justice"
-   ],
-   "insolite": 5,
-   "categorie": "faits_divers",
-   "ville_france": "West Midlands",
-   "videos": [
-    {
-     "id": "7715442461492940054",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7715442461492940054",
-     "vues": 3400000,
-     "jaime": 209200,
-     "commentaires": 1704,
-     "partages": 27800,
-     "date": 1796391419,
-     "texte": "Forensics student Benjamin Day has been sentenced to 25 years and eight months for murdering Maria Saceanu. Day stabbed Saceanu, 24, multiple times in the West Midlands last December - the judge said he had tried to \"emulate\" US crime drama Dexter. #Court #Sentencing #Judge #BenjaminDay #News #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715442461492940054?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "11fd8c2f50",
-   "score": 636,
-   "derniere_vue": 1796419635.4040487,
-   "vues": 3400000,
-   "jaime": 209200,
-   "commentaires": 1704,
-   "hashtags_viraux": [
-    "court",
-    "sentencing",
-    "judge",
-    "benjaminday",
-    "news",
-    "bbcnews"
-   ],
-   "medias": 14,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T22:27:26+01:00"
+   "vu_le": "2026-12-04T20:25:45+01:00",
+   "alias": []
   },
   {
    "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
@@ -901,15 +418,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715442461492940054?description=1&music_info=1"
+    },
+    {
+     "id": "7715433985245023510",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7715433985245023510",
+     "vues": 1300000,
+     "jaime": 80200,
+     "commentaires": 450,
+     "partages": 15300,
+     "date": 1796389438,
+     "texte": "Ahead of sentencing, the sister of Maria Saceanu's partner said \"losing her has left a pain I cannot properly explain\". She added that the pair regularly chatted and talked about their future lives together. #Court #Sentencing #Judge #BenjaminDay #News #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715433985245023510?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "2fbdf791c1",
-   "score": 610,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 2500000,
-   "jaime": 148600,
-   "commentaires": 1155,
+   "score": 844,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 3800000,
+   "jaime": 228800,
+   "commentaires": 1605,
    "hashtags_viraux": [
     "court",
     "sentencing",
@@ -921,7 +452,105 @@
    "medias": 7,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
+   "vu_le": "2026-12-04T20:25:45+01:00",
+   "alias": [
+    "11fd8c2f50"
+   ]
+  },
+  {
+   "titre": "Spotify Wrapped 2026 : tendances musicales en France",
+   "resume": "Les 10 sons les plus écoutés sur Spotify en France pour 2026 ont été révélés. Les utilisateurs découvrent aussi des outils pour trouver leurs 'Audio Twins' grâce à leurs goûts musicaux partagés.",
+   "mots_cles": [
+    "Spotify",
+    "Wrapped",
+    "musique",
+    "France",
+    "2026",
+    "Audio Twins"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Wrapped",
+    "music",
+    "France",
+    "2026",
+    "Audio Twins"
+   ],
+   "hashtags": [
+    "spotifywrapped",
+    "musique",
+    "france",
+    "2026",
+    "tendances"
+   ],
+   "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "France",
+   "videos": [
+    {
+     "id": "7714747585428311329",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
+     "vues": 2000000,
+     "jaime": 267900,
+     "commentaires": 3477,
+     "partages": 13500,
+     "date": 1796229652,
+     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
+    },
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 2000000,
+     "jaime": 189600,
+     "commentaires": 2944,
+     "partages": 14200,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    },
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1800000,
+     "jaime": 196600,
+     "commentaires": 702,
+     "partages": 5053,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f92c87ef6f",
+   "score": 497,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 5800000,
+   "jaime": 654100,
+   "commentaires": 7123,
+   "hashtags_viraux": [
+    "mamdani",
+    "nyc",
+    "newyork",
+    "spotify",
+    "spotifywrapped"
+   ],
+   "medias": 19,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "83a933682b"
+   ]
   },
   {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
@@ -931,21 +560,23 @@
     "mort",
     "héritage",
     "philanthropie",
-    "fortune"
+    "fortune",
+    "charité"
    ],
    "mots_cles_en": [
     "Warren Buffett",
     "death",
     "inheritance",
     "philanthropy",
-    "wealth"
+    "wealth",
+    "charity"
    ],
    "hashtags": [
     "warrenbuffett",
-    "mort",
     "philanthropie",
-    "héritage",
-    "milliardaire"
+    "mort",
+    "fortune",
+    "charité"
    ],
    "insolite": 3,
    "categorie": "economie",
@@ -955,10 +586,10 @@
      "id": "7715040833627606285",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 4100000,
-     "jaime": 392100,
-     "commentaires": 3379,
-     "partages": 6714,
+     "vues": 4300000,
+     "jaime": 406100,
+     "commentaires": 3512,
+     "partages": 6983,
      "date": 1796297943,
      "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
      "sous_seuils": true,
@@ -968,149 +599,18 @@
    ],
    "sous_seuils": true,
    "id": "2bef8ba617",
-   "score": 438,
-   "derniere_vue": 1796419635.4040487,
-   "vues": 4100000,
-   "jaime": 392100,
-   "commentaires": 3379,
+   "score": 264,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 4300000,
+   "jaime": 406100,
+   "commentaires": 3512,
    "hashtags_viraux": [],
    "medias": 19,
-   "tendance": {
-    "recherche": "warren buffett open marriage",
-    "pays": "US",
-    "trafic": "200+"
-   },
+   "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [],
    "video_id": "20261204-160140-1"
-  },
-  {
-   "titre": "Livraison surprise : cadeaux pour livreurs pendant Noël",
-   "resume": "Une livreuse aux États-Unis a réagi avec émotion en découvrant des friandises laissées pour les livreurs. Ce geste généreux a touché les réseaux sociaux et souligné la gentillesse anonyme.",
-   "mots_cles": [
-    "livraison",
-    "cadeaux",
-    "Noël",
-    "États-Unis",
-    "gentillesse"
-   ],
-   "mots_cles_en": [
-    "delivery",
-    "gifts",
-    "Christmas",
-    "USA",
-    "kindness"
-   ],
-   "hashtags": [
-    "livraisonnoel",
-    "gentillesse",
-    "usa",
-    "feelgood",
-    "viral"
-   ],
-   "insolite": 7,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715067748547644685",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715067748547644685",
-     "vues": 1200000,
-     "jaime": 253000,
-     "commentaires": 2655,
-     "partages": 12700,
-     "date": 1796304203,
-     "texte": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715067748547644685?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f9e31469cb",
-   "score": 252,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 1200000,
-   "jaime": 253000,
-   "commentaires": 2655,
-   "hashtags_viraux": [
-    "delivery",
-    "wholesome",
-    "viral",
-    "feelgood",
-    "usa"
-   ],
-   "medias": 5,
-   "tendance": {
-    "recherche": "o2 pay monthly £10 voucher",
-    "pays": "GB",
-    "trafic": "200+"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "40c033da44"
-   ]
-  },
-  {
-   "titre": "Divorce de Pink et Carey Hart annoncé",
-   "resume": "Pink et Carey Hart, mariés depuis près de 20 ans, seraient en passe de divorcer. Les termes de la séparation, incluant la garde des enfants, auraient déjà été négociés, bien qu’aucun dépôt officiel n’ait été confirmé.",
-   "mots_cles": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "people",
-    "custodie"
-   ],
-   "mots_cles_en": [
-    "Pink",
-    "Carey Hart",
-    "divorce",
-    "celebrity",
-    "custody"
-   ],
-   "hashtags": [
-    "divorcepeople",
-    "pink",
-    "careyhart",
-    "famille",
-    "people"
-   ],
-   "insolite": 4,
-   "categorie": "people",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715010654716873997",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
-     "vues": 2500000,
-     "jaime": 326600,
-     "commentaires": 2839,
-     "partages": 13900,
-     "date": 1796290912,
-     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e3ab8d8cc5",
-   "score": 231,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 2500000,
-   "jaime": 326600,
-   "commentaires": 2839,
-   "hashtags_viraux": [],
-   "medias": 16,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "1ba217dde7"
-   ]
   },
   {
    "titre": "Police américaine réduite à deux agents après vote",
@@ -1168,30 +668,32 @@
    "vu_le": "2026-12-04T15:34:18+01:00"
   },
   {
-   "titre": "Geste touchant d'une livraison surprise aux États-Unis",
-   "resume": "Une livreuse découvre avec émotion un panier de friandises laissé pour les livreurs devant une maison. La vidéo virale montre sa réaction émue et reconnaissante pendant les fêtes.",
+   "titre": "Livraison surprise : cadeaux pour livreurs pendant Noël",
+   "resume": "Une livreuse aux États-Unis a réagi avec émotion en découvrant des friandises laissées pour les livreurs. Ce geste généreux a touché les réseaux sociaux et souligné la gentillesse anonyme.",
    "mots_cles": [
-    "livraison",
+    "livreur",
+    "cadeaux",
+    "Noël",
+    "États-Unis",
     "geste",
-    "fêtes",
-    "reconnaissance",
-    "États-Unis"
+    "émotion"
    ],
    "mots_cles_en": [
     "delivery",
+    "gifts",
+    "Christmas",
+    "USA",
     "gesture",
-    "holidays",
-    "gratitude",
-    "USA"
+    "emotion"
    ],
    "hashtags": [
-    "livraison",
-    "geste",
-    "fêtes",
-    "reconnaissance",
-    "usa"
+    "cadeauxlivreurs",
+    "noël",
+    "usa",
+    "émotion",
+    "viral"
    ],
-   "insolite": 9,
+   "insolite": 7,
    "categorie": "societe",
    "ville_france": "",
    "videos": [
@@ -1200,9 +702,9 @@
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715067748547644685",
      "vues": 1300000,
-     "jaime": 266100,
-     "commentaires": 2802,
-     "partages": 13400,
+     "jaime": 279600,
+     "commentaires": 2963,
+     "partages": 14000,
      "date": 1796304203,
      "texte": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
      "sous_seuils": true,
@@ -1211,12 +713,12 @@
     }
    ],
    "sous_seuils": true,
-   "id": "48c257e834",
-   "score": 169,
-   "derniere_vue": 1796412334.1870136,
+   "id": "f9e31469cb",
+   "score": 201,
+   "derniere_vue": 1796447094.5703328,
    "vues": 1300000,
-   "jaime": 266100,
-   "commentaires": 2802,
+   "jaime": 279600,
+   "commentaires": 2963,
    "hashtags_viraux": [
     "delivery",
     "wholesome",
@@ -1224,88 +726,78 @@
     "feelgood",
     "usa"
    ],
-   "medias": 3,
-   "tendance": null,
+   "medias": 4,
+   "tendance": {
+    "recherche": "solde migratoire",
+    "pays": "FR",
+    "trafic": "100+"
+   },
    "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00"
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "40c033da44",
+    "48c257e834"
+   ]
   },
   {
-   "titre": "Exécution historique de Nidal Hasan après Fort Hood",
-   "resume": "Nidal Hasan, ancien psychiatre de l'armée américaine, doit être exécuté par un peloton d'exécution pour le massacre de Fort Hood en 2009. Ce serait la première exécution militaire aux États-Unis depuis 1961.",
+   "titre": "Divorce de Pink et Carey Hart annoncé",
+   "resume": "Pink et Carey Hart, mariés depuis près de 20 ans, seraient en passe de divorcer. Les termes de la séparation, incluant la garde des enfants, auraient déjà été négociés, bien qu’aucun dépôt officiel n’ait été confirmé.",
    "mots_cles": [
-    "exécution",
-    "Nidal Hasan",
-    "Fort Hood",
-    "armée",
-    "États-Unis"
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "célébrités",
+    "famille",
+    "mariage"
    ],
    "mots_cles_en": [
-    "execution",
-    "Nidal Hasan",
-    "Fort Hood",
-    "military",
-    "USA"
+    "Pink",
+    "Carey Hart",
+    "divorce",
+    "celebrities",
+    "family",
+    "marriage"
    ],
    "hashtags": [
-    "exécution",
-    "nidalhasan",
-    "forthood",
-    "armée",
-    "étatsunis"
+    "divorce",
+    "pink",
+    "careyhart",
+    "célébrités",
+    "famille"
    ],
-   "insolite": 6,
-   "categorie": "societe",
+   "insolite": 4,
+   "categorie": "people",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715216477300870422",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7715216477300870422",
-     "vues": 1300000,
-     "jaime": 143400,
-     "commentaires": 1635,
-     "partages": 4634,
-     "date": 1796338809,
-     "texte": "With a survey this year suggesting graduate job vacancies have dropped by almost 50% in a year, watch Reform UK's Lee Anderson argue with two students in the BBC Question Time audience about the value of their university degrees as he claims there's \"plenty of jobs\" for those with the right qualifications. #BBCQT #University #Education #UKPolitics #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715216477300870422?description=1&music_info=1"
-    },
-    {
-     "id": "7715029736845528333",
+     "id": "7715010654716873997",
      "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715029736845528333",
-     "vues": 1200000,
-     "jaime": 95900,
-     "commentaires": 2272,
-     "partages": 2431,
-     "date": 1796295353,
-     "texte": "Nidal Hasan is set to face a historic execution this Saturday, more than 17 years after the deadly Fort Hood shooting. The former US Army psychiatrist is scheduled to be put to death by firing squad, which would make him the first person executed by the US military since 1961. The execution was cleared to proceed following a federal appeals court ruling, overturning an earlier decision to put it o",
+     "url": "https://www.tiktok.com/@dailymail/video/7715010654716873997",
+     "vues": 2800000,
+     "jaime": 371400,
+     "commentaires": 3170,
+     "partages": 15500,
+     "date": 1796290912,
+     "texte": "Pink and Carey Hart are reportedly heading for divorce after nearly two decades of marriage. Sources claim the pair have already reached an agreement on key terms, including custody of their two children, although no official filing has been confirmed. The reports come days after Hart, 51, was allegedly spotted on celebrity dating app Raya, with both appearing without their wedding rings during se",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715029736845528333?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715010654716873997?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "657fa74af3",
-   "score": 154,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 2500000,
-   "jaime": 239300,
-   "commentaires": 3907,
-   "hashtags_viraux": [
-    "bbcqt",
-    "university",
-    "education",
-    "ukpolitics",
-    "bbcnews"
-   ],
-   "medias": 18,
+   "id": "e3ab8d8cc5",
+   "score": 195,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 2800000,
+   "jaime": 371400,
+   "commentaires": 3170,
+   "hashtags_viraux": [],
+   "medias": 6,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T20:25:45+01:00",
+   "vu_le": "2026-12-04T15:34:18+01:00",
    "alias": [
-    "112fd4a638"
+    "1ba217dde7"
    ]
   },
   {
@@ -1352,8 +844,8 @@
    ],
    "sous_seuils": true,
    "id": "432136ccbc",
-   "score": 98,
-   "derniere_vue": 1796405201.8485007,
+   "score": 128,
+   "derniere_vue": 1796447094.5703328,
    "vues": 1200000,
    "jaime": 96700,
    "commentaires": 2280,
@@ -1361,63 +853,76 @@
    "medias": 16,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "ecc738b143",
+    "657fa74af3",
+    "112fd4a638"
+   ]
   },
   {
-   "titre": "Débat sur la valeur des diplômes universitaires au Royaume-Uni",
-   "resume": "Lee Anderson (Reform UK) s'oppose à des étudiants lors d'un *Question Time* sur la valeur des diplômes, affirmant qu'il existe des emplois pour ceux avec les 'bons' qualifications. Les offres d'emploi pour diplômés ont chuté de près de 50% cette année.",
+   "titre": "Bardella attaque : plainte pour violences en Guadeloupe",
+   "resume": "Jordan Bardella envisage de déposer plainte pour agressions physiques après que son convoi ait été bloqué par des manifestants en Guadeloupe. L’incident survient lors d’une tournée aux Antilles.",
    "mots_cles": [
-    "université",
-    "emploi",
-    "Reform UK",
-    "Lee Anderson",
-    "diplômes"
+    "Jordan Bardella",
+    "violences",
+    "Guadeloupe",
+    "manifestants",
+    "plainte",
+    "Antilles"
    ],
    "mots_cles_en": [
-    "university",
-    "jobs",
-    "Reform UK",
-    "Lee Anderson",
-    "degrees"
+    "Jordan Bardella",
+    "violence",
+    "Guadeloupe",
+    "protests",
+    "complaint",
+    "Caribbean"
    ],
    "hashtags": [
-    "université",
-    "emploi",
-    "reformuk",
-    "leeanderson",
-    "diplômes"
+    "bardella",
+    "guadeloupe",
+    "violences",
+    "politique",
+    "antilles"
    ],
    "insolite": 4,
-   "categorie": "economie",
-   "ville_france": "Royaume-Uni",
+   "categorie": "politique",
+   "ville_france": "Guadeloupe",
    "videos": [
     {
-     "id": "7715029736845528333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715029736845528333",
-     "vues": 1200000,
-     "jaime": 98500,
-     "commentaires": 2327,
-     "partages": 2497,
-     "date": 1796295353,
-     "texte": "Nidal Hasan is set to face a historic execution this Saturday, more than 17 years after the deadly Fort Hood shooting. The former US Army psychiatrist is scheduled to be put to death by firing squad, which would make him the first person executed by the US military since 1961. The execution was cleared to proceed following a federal appeals court ruling, overturning an earlier decision to put it o",
+     "id": "7715341577895349506",
+     "compte": "franceinfo",
+     "url": "https://www.tiktok.com/@franceinfo/video/7715341577895349506",
+     "vues": 884100,
+     "jaime": 68700,
+     "commentaires": 3189,
+     "partages": 6495,
+     "date": 1796367944,
+     "texte": "Jordan Bardella envisage de déposer plainte “pour des agr*ssions physiques, des vi0lences”, après que son convoi a été bloqué par des manifestants jeudi soir à Pointe-à-Pitre, en Guadeloupe, où il termine une tournée aux Antilles. #canal16 #franceinfo #guadeloupe #rn #bardella",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715029736845528333?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715341577895349506?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "ecc738b143",
-   "score": 88,
-   "derniere_vue": 1796412334.1870136,
-   "vues": 1200000,
-   "jaime": 98500,
-   "commentaires": 2327,
-   "hashtags_viraux": [],
-   "medias": 3,
+   "id": "b2235e02b2",
+   "score": 86,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 884100,
+   "jaime": 68700,
+   "commentaires": 3189,
+   "hashtags_viraux": [
+    "canal16",
+    "franceinfo",
+    "guadeloupe",
+    "rn",
+    "bardella"
+   ],
+   "medias": 10,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T17:34:18+01:00"
+   "vu_le": "2026-12-05T06:05:06+01:00"
   },
   {
    "titre": "Avortement inscrit dans la Constitution sous pression familiale",
@@ -1426,35 +931,37 @@
     "avortement",
     "Constitution",
     "France",
-    "sénateurs",
-    "pression"
+    "pression",
+    "famille",
+    "sénatrices"
    ],
    "mots_cles_en": [
     "abortion",
     "Constitution",
     "France",
-    "senators",
-    "pressure"
+    "pressure",
+    "family",
+    "senators"
    ],
    "hashtags": [
     "avortement",
     "constitution",
     "france",
-    "politique",
-    "famille"
+    "pressionfamille",
+    "politique"
    ],
-   "insolite": 7,
-   "categorie": "politique",
-   "ville_france": "Paris",
+   "insolite": 6,
+   "categorie": "societe",
+   "ville_france": "France",
    "videos": [
     {
      "id": "7714739054327172391",
      "compte": "leparisien",
      "url": "https://www.tiktok.com/@leparisien/video/7714739054327172391",
-     "vues": 905400,
-     "jaime": 55900,
-     "commentaires": 2657,
-     "partages": 11300,
+     "vues": 926700,
+     "jaime": 57100,
+     "commentaires": 2704,
+     "partages": 11500,
      "date": 1796227653,
      "texte": "Des sénateurs et sénatrices de droite avaient voté en 2024 pour l’inscription de l’avortement dans la Constitution après que des femmes de leur famille leur avaient dit « que s'ils ne votaient pas pour, elles ne viendraient plus les voir pour Noël », a expliqué ce mardi Mathilde Panot. « Si ça fonctionne pour un vote au Sénat, ça fonctionne pour un vote aussi pour le pays », a lancé l’Insoumise, p",
      "sous_seuils": true,
@@ -1464,71 +971,17 @@
    ],
    "sous_seuils": true,
    "id": "74cd4bb3ae",
-   "score": 49,
-   "derniere_vue": 1796419635.4040487,
-   "vues": 905400,
-   "jaime": 55900,
-   "commentaires": 2657,
+   "score": 44,
+   "derniere_vue": 1796447094.5703328,
+   "vues": 926700,
+   "jaime": 57100,
+   "commentaires": 2704,
    "hashtags_viraux": [],
-   "medias": 7,
+   "medias": 3,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T22:27:26+01:00"
-  },
-  {
-   "titre": "Distributeur automatique : sex-toys en libre-service en France",
-   "resume": "Un distributeur de plats en France propose des sex-toys pour combler les cases vides. L'idée, jugée audacieuse, suscite des réactions mitigées sur les réseaux sociaux.",
-   "mots_cles": [
-    "distributeur",
-    "sex-toys",
-    "France",
-    "insolite",
-    "commerce",
-    "réaction"
-   ],
-   "mots_cles_en": [
-    "vending",
-    "sex-toys",
-    "France",
-    "odd",
-    "business",
-    "reaction"
-   ],
-   "hashtags": [
-    "insolitesextoysfrancecommerceaudacieux",
-    "réaction"
-   ],
-   "insolite": 10,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7714762114191084822",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7714762114191084822",
-     "vues": 1700000,
-     "jaime": 136000,
-     "commentaires": 983,
-     "partages": 63300,
-     "date": 1796241600,
-     "texte": "🔞🫣 Pour remplir les cases vides, les gérants d'un distributeur de plats ont eu l’idée d’ajouter des s*xtoys ! Accessoires de plaisir pour femmes, hommes et couples, il y en a pour tous les goûts et tous les prix.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714762114191084822?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "a3a5e86425",
-   "score": 29,
-   "derniere_vue": 1796405201.8485007,
-   "vues": 1700000,
-   "jaime": 136000,
-   "commentaires": 983,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T18:26:51+01:00"
+   "vu_le": "2026-12-04T22:27:26+01:00",
+   "alias": []
   },
   {
    "titre": "Distributeur automatique propose jouets érotiques insolites",
@@ -1575,8 +1028,8 @@
    ],
    "sous_seuils": true,
    "id": "d29fa5165a",
-   "score": 28,
-   "derniere_vue": 1796394848.8603554,
+   "score": 29,
+   "derniere_vue": 1796405201.8485007,
    "vues": 1600000,
    "jaime": 132800,
    "commentaires": 979,
@@ -1584,7 +1037,10 @@
    "medias": 1,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "a3a5e86425"
+   ]
   }
  ]
 }
