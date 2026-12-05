@@ -617,7 +617,7 @@
   {
    "id": "al-5e9420fe",
    "titre": "Séisme de magnitude 4,0 près de Manhattan Beach (Californie)",
-   "resume": "Un séisme de magnitude 4,0 a frappé près de Manhattan Beach (Californie) le 03/12 à 20 h 05 (heure universelle), à 13 km de profondeur, selon l'USGS. Ressenti par plus de 3079 personnes.",
+   "resume": "Un séisme de magnitude 4,0 a frappé près de Manhattan Beach (Californie) le 03/12 à 20 h 05 (heure universelle), à 13 km de profondeur, selon l'USGS. Ressenti par plus de 3080 personnes.",
    "mots_cles": [
     "séisme",
     "tremblement de terre",
@@ -643,7 +643,7 @@
    "jaime": 0,
    "commentaires": 0,
    "score": 242,
-   "derniere_vue": 1796491901.1079583,
+   "derniere_vue": 1796495529.074743,
    "alerte": {
     "source": "USGS",
     "type": "seisme",
@@ -718,5 +718,5 @@
    "vu_le": "2026-12-04T15:34:18+01:00"
   }
  ],
- "alertes_maj": 1796491907.3587716
+ "alertes_maj": 1796495532.1581872
 }
