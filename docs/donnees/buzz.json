@@ -615,6 +615,54 @@
    "video_id": "20261204-160140-1"
   },
   {
+   "id": "al-5e9420fe",
+   "titre": "Séisme de magnitude 4,0 près de Manhattan Beach (Californie)",
+   "resume": "Un séisme de magnitude 4,0 a frappé près de Manhattan Beach (Californie) le 03/12 à 20 h 05 (heure universelle), à 13 km de profondeur, selon l'USGS. Ressenti par plus de 3070 personnes.",
+   "mots_cles": [
+    "séisme",
+    "tremblement de terre",
+    "Manhattan Beach",
+    "Californie"
+   ],
+   "mots_cles_en": [
+    "earthquake",
+    "magnitude 4.01",
+    "Manhattan Beach",
+    "CA"
+   ],
+   "hashtags": [
+    "seisme",
+    "tremblementdeterre",
+    "californie"
+   ],
+   "insolite": 3,
+   "categorie": "catastrophe",
+   "ville_france": "",
+   "videos": [],
+   "vues": 0,
+   "jaime": 0,
+   "commentaires": 0,
+   "score": 242,
+   "derniere_vue": 1796477690.4081008,
+   "alerte": {
+    "source": "USGS",
+    "type": "seisme",
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41584824",
+    "id": "ci41584824",
+    "lat": 33.84967,
+    "lon": -118.47667,
+    "date": "2026-12-03T20:05:50.510000+00:00",
+    "magnitude": 4.01,
+    "profondeur_km": 12.7,
+    "niveau": "",
+    "tsunami": false,
+    "lieu": "Manhattan Beach, Californie",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41584824.geojson"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-05T14:34:53+01:00"
+  },
+  {
    "titre": "Police américaine réduite à deux agents après vote",
    "resume": "Un chef de police en Pennsylvanie a démissionné après qu’une ville ait voté pour réduire son effectif à seulement deux officiers. Les habitants ont critiqué cette décision jugée dangereuse pour la sécurité locale.",
    "mots_cles": [
@@ -669,5 +717,6 @@
    "statut": "nouveau",
    "vu_le": "2026-12-04T15:34:18+01:00"
   }
- ]
+ ],
+ "alertes_maj": 1796477693.0938764
 }
