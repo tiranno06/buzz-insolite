@@ -1439,3 +1439,9 @@ pour TOUTES les vidéos :
 - Site : sur une vidéo à valider, « 🚀 Publier maintenant » (envoi direct, 2 appuis ; « quand même » pour une vidéo à
   vérifier), « 🕒 Mettre dans la file », « 🔁 À refaire » ; « 🗑️ Supprimer la vidéo » visible sur chaque carte.
   Tests : `TestCoupesSuresNvidia`.
+
+## Ménage automatique (05/12, choix n° 9 de l'auteur)
+`sante.menage_automatique` (chaque nuit, sante.yml) : Releases `v-…` / `rendu-…` absentes du site depuis 36 h supprimées
+(`ORPHELINE_H`) ; archive de travail `travail-<id>.tar.gz` effacée pour les vidéos publiées (ou écartées) depuis 30 jours
+(`ARCHIVE_JOURS`, `archive_effacee_le` dans la fiche) ; le fichier vidéo reste (lien TikTok / Buffer). « Refaire » une
+vieille vidéo repart alors de zéro (archive absente = étape « tout »). Test : `TestMenageAutomatique`.

@@ -11,6 +11,7 @@ Résultat : docs/donnees/sante.json (onglet « 🩺 Santé » du site) + journal
 """
 import datetime
 import json
+import re
 import os
 import subprocess
 import sys
@@ -264,10 +265,80 @@ def reparer_brouillons(journal=print):
     return faites
 
 
+ARCHIVE_JOURS = 30          # (05/12, choix n° 9 de l'auteur) archives de travail des vidéos publiées / écartées gardées 30 jours
+ORPHELINE_H = 36            # Release d'une vidéo absente du site (ou rendu temporaire) : supprimée après 36 h
+
+
+def _age_jours(date):
+    try:
+        return (maintenant() - datetime.datetime.fromisoformat(date)).total_seconds() / 86400
+    except (TypeError, ValueError):
+        return 0
+
+
+def a_menager(videos, releases):
+    """Ce que le ménage automatique supprime. `releases` : [{tagName, createdAt}].
+    Renvoie (tags de Releases entières à supprimer, [(tag, id)] des archives de travail à effacer).
+    Jamais une vidéo en attente / à publier / à vérifier, jamais le fichier vidéo d'une vidéo encore sur le site."""
+    sur_le_site = {v.get("tag") for v in videos if v.get("tag")}
+    tags = []
+    for r in releases:
+        t = r.get("tagName") or ""
+        if re.match(r"^(v|rendu)-", t) and t not in sur_le_site and _age_jours(r.get("createdAt")) * 24 >= ORPHELINE_H:
+            tags.append(t)
+    archives = []
+    for v in videos:
+        if v.get("archive_effacee_le") or not v.get("tag"):
+            continue
+        if v.get("statut") == "publiee":
+            date = v.get("publiee_le")
+        elif v.get("statut") == "ecartee":
+            date = v.get("cree_le")
+        else:
+            continue
+        if _age_jours(date) >= ARCHIVE_JOURS:
+            archives.append((v["tag"], v["id"]))
+    return tags, archives
+
+
+def menage_automatique(journal=print):
+    """Ménage de l'espace GitHub : Releases orphelines (vidéos supprimées du site, rendus répartis abandonnés) et
+    archives de travail (`travail-<id>.tar.gz`) des vidéos publiées ou écartées depuis 30 jours. Le fichier vidéo
+    lui-même reste (le lien TikTok / Buffer en dépend). « Refaire » une vieille vidéo repart alors de zéro."""
+    if not depot.en_ligne():
+        return [], []
+    import json as _json
+    r = subprocess.run(["gh", "release", "list", "--limit", "300", "--json", "tagName,createdAt"], cwd=depot.RACINE,
+                       capture_output=True, text=True)
+    try:
+        releases = _json.loads(r.stdout or "[]")
+    except ValueError:
+        return [], []
+    tags, archives = a_menager((lire("file.json") or {}).get("videos") or [], releases)
+    for t in tags:
+        depot.supprimer_release(t)
+    effacees = []
+    for tag, vid in archives:
+        x = subprocess.run(["gh", "release", "delete-asset", tag, f"travail-{vid}.tar.gz", "--yes"], cwd=depot.RACINE,
+                           capture_output=True, text=True)
+        if x.returncode == 0 or "not found" in (x.stderr or "").lower():
+            effacees.append(vid)
+        else:
+            journal(f"  archive de {vid} non effacée ({(x.stderr or '')[:80]})")
+    if tags or effacees:
+        noter(f"🧹 Ménage automatique : {len(tags)} fichier(s) vidéo hors du site et {len(effacees)} archive(s) de travail "
+              f"de plus de {ARCHIVE_JOURS} jours supprimés.")
+    return tags, effacees
+
+
 def main():
     precedent = lire("sante.json") or {}
     journal = print
     reparer_brouillons(journal)
+    try:
+        _, archives_effacees = menage_automatique(journal)
+    except Exception as e:                      # le ménage ne bloque jamais la santé
+        journal(f"  ménage automatique impossible : {str(e)[:120]}"); archives_effacees = []
     for f in ia.ORDRE:                     # modèles réellement disponibles (préférés encore publiés + secours trouvés en ligne)
         if ia.a_cle(f):
             journal(f"  modèles {f} : texte {', '.join(ia.modeles(f)) or 'aucun'} ; images {', '.join(ia.modeles(f, vision=True)) or 'aucun'}")
@@ -297,6 +368,8 @@ def main():
         for v in F["videos"]:
             if any(r["id"] == v["id"] for r in reparations):
                 v["reparations"] = int(v.get("reparations", 0)) + 1
+            if v["id"] in archives_effacees:
+                v["archive_effacee_le"] = iso()
         ecrire("file.json", F)
         noter(f"🩺 Santé du robot : {S['resume']}" + (f" ; {len(reparations)} vidéo(s) en réparation" if reparations else "")
               + (f" ; {remis} sujet(s) débloqué(s)" if remis else ""), "info" if not pannes else "attention")

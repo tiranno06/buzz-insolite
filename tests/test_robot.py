@@ -2701,3 +2701,25 @@ class TestCoupesSuresNvidia(unittest.TestCase):
         sc = {"phrases": [{"ecrit": t, "voix": t} for t in ["A.", "Il menace de convoquer sous suborna le conseil.", "Q ?"]]}
         style_propre(sc, journal=lambda *a: None)
         self.assertEqual(sc["phrases"][1]["ecrit"], "Il menace de convoquer par une assignation le conseil.")
+
+
+class TestMenageAutomatique(unittest.TestCase):
+    """(05/12, choix n° 9) archives de travail effacées après 30 jours, Releases orphelines supprimées."""
+
+    def test_ce_qui_est_supprime(self):
+        import datetime
+        from robot import sante
+        from robot.commun import maintenant
+        vieux = (maintenant() - datetime.timedelta(days=40)).isoformat()
+        recent = (maintenant() - datetime.timedelta(days=3)).isoformat()
+        videos = [dict(id="a", tag="v-a", statut="publiee", publiee_le=vieux),
+                  dict(id="b", tag="v-b", statut="publiee", publiee_le=recent),
+                  dict(id="c", tag="v-c", statut="ecartee", cree_le=vieux),
+                  dict(id="d", tag="v-d", statut="a_verifier", cree_le=vieux),
+                  dict(id="e", tag="v-e", statut="publiee", publiee_le=vieux, archive_effacee_le=recent)]
+        releases = [dict(tagName="v-a", createdAt=vieux), dict(tagName="v-zz", createdAt=vieux),
+                    dict(tagName="v-neuve", createdAt=maintenant().isoformat()),
+                    dict(tagName="rendu-123", createdAt=vieux), dict(tagName="dictionnaires", createdAt=vieux)]
+        tags, archives = sante.a_menager(videos, releases)
+        self.assertEqual(sorted(tags), ["rendu-123", "v-zz"])
+        self.assertEqual(archives, [("v-a", "a"), ("v-c", "c")])
