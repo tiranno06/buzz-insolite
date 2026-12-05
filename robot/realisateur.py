@@ -18,9 +18,9 @@ import subprocess
 from . import ia
 from .commun import RACINE
 
-BASES = ("carte", "3d", "photo", "fond")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
+BASES = ("carte", "3d", "photo", "fond", "explication")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
 TYPES = ("suite", "carte", "chiffre", "frise", "citation", "barres", "3d", "question", "mot", "icone", "document", "calendrier", "personnes", "jauge",
-         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion")
+         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion", "explication")
 UNITES_FORTES = ("millions", "million", "milliards", "milliard", "mille", "%", "pour cent")
 OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "bateau", "train", "batiment", "arbre", "personne",
              "muret", "mur", "cube_eau", "foule", "police", "pompiers", "ambulance", "batiment_officiel",
@@ -787,6 +787,17 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                                 a=quand(e["phrase"]) + 0.2 if isinstance(e, dict) and "phrase" in e else 0.25 + 0.45 * n,
                                 style=(e.get("style") if isinstance(e, dict) else None) or ("rouge" if n == 0 and sc["type"] == "carte" else ""))
                            for n, e in enumerate(etiquettes_prioritaires(sc.get("etiquettes"))) if e]
+        if sc["type"] == "explication":                 # (05/12) planches du motion design plein écran : phrases → secondes
+            pls = []
+            for pl in sc.get("planches") or []:
+                ks = [int(k) for k in pl.get("phrases") or [] if str(k).isdigit() and int(k) < len(debuts)]
+                if not ks:
+                    continue
+                fin_pl = debuts[ks[-1] + 1] if ks[-1] + 1 < len(debuts) else total
+                pls.append(dict({k2: v for k2, v in pl.items() if k2 != "phrases"},
+                                debut=round(max(0.0, debuts[ks[0]] - a), 3), fin=round(max(0.0, fin_pl - a), 3)))
+            s["planches"] = pls
+            s["mention"] = "Motion design" + (f" · d'après {mention_source}" if mention_source else "")
         if sc["type"] == "carte":
             s["departements"] = [dict(x, a=0.4 + 0.25 * n) for n, x in enumerate(sc.get("departements") or [])]
             s["pays"] = [dict(x, a=0.4 + 0.25 * n) for n, x in enumerate(sc.get("pays") or [])]

@@ -782,6 +782,15 @@ def corriger(script, journal=print):
 
 
 # ----------------------------------------------------------------------------------------- l'examen du storyboard final
+def textes_affiches(scenes):
+    """Tout ce qui est ÉCRIT à l'écran : étiquettes, valeurs des encadrés et (05/12) planches du motion design plein écran."""
+    from .explication import textes_affiches as planche
+    out = [str(e.get("texte") or "") for sc in scenes for e in sc.get("etiquettes") or [] if isinstance(e, dict)]
+    out += [str(sc.get("valeur") or "") for sc in scenes]
+    out += [planche(pl) for sc in scenes for pl in sc.get("planches") or [] if isinstance(pl, dict)]
+    return " ".join(out)
+
+
 def examiner(sb, script, duree_max_plan=9.5):
     """Écarts entre le storyboard FINAL et le texte. [] = la vidéo raconte la même histoire que son texte."""
     pbs = []
@@ -828,8 +837,7 @@ def examiner(sb, script, duree_max_plan=9.5):
             pbs.append("carte sans épingle sur le lieu")
     if sb.get("viseur_heure") is None and any(sc.get("accroche") for sc in scenes):
         pass                                            # (l'horloge est cachée sans heure connue)
-    affiches = " ".join(str(e.get("texte") or "") for sc in scenes for e in sc.get("etiquettes") or [] if isinstance(e, dict))
-    affiches += " " + " ".join(str(sc.get("valeur") or "") for sc in scenes)
+    affiches = textes_affiches(scenes)
     for i, t in enumerate(textes[1:n - 1], start=1):
         for m in ([] if stat_generale(t) else re.finditer(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", t)):
             if compte_utile(m.group(1), m.group(2)) and not partiel(t, m.end()) and m.group(1) not in re.findall(r"\d+", affiches):
@@ -914,8 +922,7 @@ def verifier(script, anim=None):
     jouees = _actions_jouees(anim)
     types = {o.get("id"): o.get("type") for sc in _scenes3d(anim) for o in sc.get("objets") or []}
     faites = {a.get("faire") for _, a in jouees}
-    affiches = " ".join(str(e.get("texte") or "") for sc in (anim or {}).get("scenes") or [] for e in sc.get("etiquettes") or []
-                        if isinstance(e, dict)) + " " + " ".join(str(sc.get("valeur") or "") for sc in (anim or {}).get("scenes") or [])
+    affiches = textes_affiches((anim or {}).get("scenes") or [])
     nombres = set(re.findall(r"\d+", affiches))
     manque = []
     for f in contrat(dict(script, animation=anim)):

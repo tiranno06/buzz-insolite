@@ -413,8 +413,12 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     def realisation():                                    # nouveau style : l'IA réalisatrice choisit les scènes animées
         from . import realisateur
         if not script.get("animation"):
+            from . import explication
             if simulation():
                 script["animation"] = realisateur.valider({}, script, [], journal)
+            elif format_ not in MULTI and explication.choisir(script, R):            # (05/12, l'auteur : « oui vas-y ») sujet SANS action physique
+                journal(f"  🎞️ sujet « {script.get('famille')} » sans action physique : motion design plein écran (pas de 3D)")
+                script["animation"] = explication.realiser(script, E["articles"], journal)
             else:                                             # modèle FIXE par type d'actualité (27/11), sinon l'IA réalisatrice
                 from . import gabarits, temoins
                 # (29/11) TÉMOINS VISUELS : les vidéos (TikTok des médias, vidéos des articles) et photos de presse de

@@ -7,6 +7,11 @@ qu'ils se sont déroulés.** Pour TOUT sujet (accident, crime, sauvetage, animal
 de la vidéo est une scène 3D du vrai lieu, des vrais acteurs et du vrai déroulé, fidèle aux articles (rien d'inventé, rien
 d'oublié) ; cartes, chiffres, échelles, avant / après ne sont que des COMPLÉMENTS posés par-dessus ou entre deux plans 3D.
 Toute nouvelle famille de sujet, tout nouveau décor ou objet sert ce but ; chaque défaut vu sur une vraie vidéo devient une règle.
+**DÉCISION DE L'AUTEUR (05/12, après l'essai Nvidia : « oui vas-y »)** : la 3D reste la base des événements PHYSIQUES
+(accident, incendie / explosion, catastrophe, sauvetage, crime, manifestation, animal, sport, insolite) ; les sujets SANS
+action physique (procès / audition, décision, économie, techno, science, santé, record, disparition, célébrité) sont en
+MOTION DESIGN PLEIN ÉCRAN (`robot/explication.py` + `robot/rendu/explication.js`, réglage `video.motion_base`) ; un texte qui
+raconte un choc, un feu, une explosion garde toujours la 3D.
 **CONSIGNE PERMANENTE DE L'AUTEUR (28/11, après la r7) : JAMAIS de plan serré (plan MOYEN au minimum) et JAMAIS de
 micro-changements de plan.** Code du cadreur (`realisateur._plans_stables`, `_sur_la_parole`, `scenes3d.correctionDuPlan`).
 **CONSIGNE PERMANENTE DE L'AUTEUR (30/11) : QUE des plans LARGES pour la reconstitution 3D**, choc, explosion et accroche
@@ -1518,3 +1523,20 @@ phrases qui se suivent ; secours sans IA d'après les mots (`secours` : puce, fl
 écartées). `poser` : remplace une scène suite / icône / mot d'une seule phrase, sinon s'ajoute par-dessus ; jamais sur un
 encadré (fiche, citation…) ni sur un moment fort (choc, explosion, feu…). Contrôle 3D : un panneau de motion design n'est
 jamais un défaut « texte ». **PETIT et FONDU dans la scène** (05/12, l'auteur : « couvrir les 3/4 de l'écran, c'est stupide », « supprimer le fond bleuté ») : forme réduite (`VIGNETTE`) dans un coin (450 px de large, sous le titre, à droite ; `sc.cote` « gauche » possible), AUCUN fond ni cadre, ombre portée douce sur chaque trait et chaque texte (`fondu`), infos en lignes sous la forme, la 3D jamais assombrie (motion exclu de `voileDecor`). Tests : `tests/test_reparation_motion.py`.
+
+## Motion design plein écran pour les sujets sans action physique (05/12, l'auteur après l'essai Nvidia : « oui vas-y »)
+Essai sur la vidéo Nvidia (5 figurines immobiles pendant 70 s en 3D) → en motion design, on comprend l'histoire. `robot/explication.py` :
+`choisir` (famille dans `FAMILLES_MOTION`, aucun choc / feu / explosion dans le texte, pas les formats à plusieurs sujets,
+`video.motion_base` vrai) → `realiser` (une IA découpe le récit en PLANCHES de 1 à 3 phrases, `CONSIGNE`) → `valider` (rien
+d'inventé : chaque chiffre DIT dans les phrases de sa planche, noms dans le texte ou le dossier « qui est qui », citation
+recopiée de la phrase, actions et rôles tirés du texte, textes coupés au mot entier `_court`) → `couvrir` (phrase sans planche
+= planche sûre de `secours` : chiffre du bilan, forme du motion design, durée, date, personne « Nom, rôle, », pictogramme) →
+`bilan_affiche` (chaque chiffre du bilan écrit) → `numeroter` (chapitres « 2 · L'audition »). Storyboard = [explication
+(toutes les phrases sauf la question, `planches`), question] ; témoins visuels, scénario 3D, règles physiques, critique, mise en
+scène et motion design en coin sont SAUTÉS. `realisateur.pour_rendu` met les planches en secondes ; `coherence.textes_affiches`
+compte ce qu'elles écrivent. Dessin (`explication.js`, type de BASE) : fond qui vit toute la vidéo (halos rouge / jaune / bleu,
+trame qui glisse, poussière), planche qui arrive en glissant et repart à gauche, pastille rouge du chapitre ; planches
+`personne` (silhouette DESSINÉE, jamais de vraie photo ; camp pour = vert, contre = rouge ; bulle de sa vraie phrase qui s'écrit ;
+actions en pastilles), `duree` (horloge qui tourne), `lieu` (pictogramme + 2 cartes), `contraste` (✗ / ✓), `duel`, et les formes
+de motion.js en grand (puce, serveurs, objet, flux avec `tampon`, bourse, chiffres, liste). Rendu : ~2 min pour 80 s (pas de 3D).
+Tests : `tests/test_explication.py`.
