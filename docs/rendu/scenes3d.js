@@ -231,6 +231,29 @@ function roues(THREE, g, l, p, r = 0.42, n = 2) {
 }
 const lambert = (THREE, c, e) => new THREE.MeshLambertMaterial({ color: new THREE.Color(couleur(c)), emissive: e ? new THREE.Color(e) : 0x000000 });
 const FABRIQUES = {
+  // (04/12, « tout doit être créé même si ce n'est pas un modèle en mémoire ») : objet FABRIQUÉ pièce par pièce d'après la
+  // description de l'IA (reconstitution.pieces_sures) : boîtes, cylindres, sphères, cônes, plaques, en mètres et vraies couleurs
+  sur_mesure(T, o) {
+    const g = new T.Group(), b = new T.Box3();
+    for (const p of o.pieces || []) {
+      const [l, h, w] = p.taille || [1, 1, 1], mat = lambert(T, p.couleur || "#9aa0a6");
+      let geo;
+      if (p.forme === "cylindre") geo = new T.CylinderGeometry(Math.min(l, w) / 2, Math.min(l, w) / 2, h, 20);
+      else if (p.forme === "sphere") geo = new T.SphereGeometry(Math.max(l, h, w) / 2, 20, 14);
+      else if (p.forme === "cone") geo = new T.ConeGeometry(Math.min(l, w) / 2, h, 20);
+      else if (p.forme === "plaque") geo = new T.BoxGeometry(l, Math.max(0.02, Math.min(h, 0.08)), w);
+      else geo = new T.BoxGeometry(l, h, w);
+      const m = new T.Mesh(geo, mat), [x, y, z] = p.pos || [0, 0, 0];
+      // une pièce posée au sol sans hauteur donnée garde son bas sur le sol (jamais à moitié enterrée)
+      m.position.set(x, p.forme === "plaque" ? Math.max(0.03, y) : (y || h / 2), z);
+      m.rotation.y = -(p.rot || 0) * Math.PI / 180;
+      m.castShadow = m.receiveShadow = true; g.add(m);
+    }
+    b.setFromObject(g); const d = b.getSize(new T.Vector3());
+    g.userData.taille = [Math.max(0.3, d.x), Math.max(0.3, d.y), Math.max(0.3, d.z)];
+    g.userData.fabrique = true;
+    return g;
+  },
   voiture(T, o) {
     const g = new T.Group(), m = lambert(T, o.couleur || "#d9dde4");
     const c = boite(T, 4.3, 0.75, 1.8, m); c.position.y = 0.75; g.add(c);
@@ -702,12 +725,20 @@ function etat(o, actions, t, objets, profondeur = 0) {
     const d = a.d || 1, p = prog(t, a.a, d),
           k = a.faire === "avancer" || a.faire === "changer_voie" || a.faire === "fuir" ? p
             : ["freiner", "deraper", "tonneau"].includes(a.faire) ? ease.sortie(p) : ease.douce(p);
-    if (["avancer", "heurter", "changer_voie", "tomber", "voler", "freiner", "deraper", "tonneau", "fuir"].includes(a.faire)) {
+    if (["avancer", "heurter", "changer_voie", "tomber", "voler", "freiner", "deraper", "tonneau", "fuir", "rejoindre", "emmener"].includes(a.faire)) {
       let [vx, vz] = a.vers || (a.distance ? [e.x + a.distance, e.z] : [e.x, e.z]);   // sans destination : « distance » depuis ici
       // le choc se fait là où la cible SE TROUVE à cet instant (avant : sa place de départ → la voiture frappait le vide)
       if (a.faire === "heurter" && a.cible) { const c = objets.find(x => x.id === a.cible);
         if (c) { const ce = profondeur < 2 ? etat(c, actions, a.a + d, objets, profondeur + 1) : { x: c.x || 0, z: c.z || 0 };
                  vx = ce.x - (a.ecart ?? 7.5); vz = ce.z; } }
+      // (04/12) « rejoindre » : aller jusqu'à quelqu'un (là où il est à l'arrivée), s'arrêter à 0,9 m à côté de lui
+      if (a.faire === "rejoindre" && a.cible) { const c = objets.find(x => x.id === a.cible);
+        if (c) { const ce = profondeur < 2 ? etat(c, actions, a.a + d, objets, profondeur + 1) : { x: c.x || 0, z: c.z || 0 };
+                 const dx = ce.x - e.x, dz = ce.z - e.z, n = Math.hypot(dx, dz) || 1, r = Math.min(n, a.ecart ?? 0.9);
+                 vx = ce.x - dx / n * r; vz = ce.z - dz / n * r; } }
+      // il se tourne dans le sens de sa marche quand il traverse, rejoint ou emmène (jamais un véhicule qui roule tout droit)
+      if (["rejoindre", "emmener"].includes(a.faire) || (a.faire === "avancer" && Math.abs(vz - e.z) > Math.abs(vx - e.x) + 0.5))
+        { if (Math.hypot(vx - e.x, vz - e.z) > 0.3) e.cap = Math.atan2(-(vz - e.z), vx - e.x); }
       const vy = a.faire === "tomber" ? (a.vers?.[2] ?? 0) : a.faire === "voler" ? (a.vers?.[2] ?? e.y) : e.y;
       const ax = e.x, az = e.z, ay = e.y;
       e.x = mix(ax, vx, k); e.z = mix(az, vz, k); e.y = mix(ay, vy, a.faire === "tomber" ? p * p : k);
@@ -728,6 +759,13 @@ function etat(o, actions, t, objets, profondeur = 0) {
     if (a.faire === "exploser" && e.explose < 0) e.explose = a.a;
     if (a.faire === "disparaitre") e.visible = t < a.a;
     if (a.faire === "apparaitre") e.visible = true;
+  }
+  // (04/12) EMMENÉ (tiré hors des rails, porté, sorti de l'eau) : il suit celui qui l'emmène, juste à côté, pendant et après
+  if (profondeur < 2) for (const a of actions) {
+    if (a.faire !== "emmener" || a.cible !== o.id || t < a.a) continue;
+    const qui = objets.find(x => x.id === a.objet); if (!qui) continue;
+    const q = etat(qui, actions, t, objets, profondeur + 1), c = q.cap;
+    e.x = q.x - Math.cos(c) * 0.9; e.z = q.z + Math.sin(c) * 0.9; e.visible = true;
   }
   // SOUFFLE d'une explosion voisine : ce qui est proche est repoussé, penche et prend feu (plus fort si plus près)
   // (ni un bâtiment, ni ce qui vole : le drone de l'Iowa brûlait en plein ciel, 27/11)
