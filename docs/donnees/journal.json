@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T23:48:59+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Nvidia : le patron avoue la contrebande » refaite (images) : note 49/100, corrige : « Nouveau style : motion design plein écran (sujet sans action physique) » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-05T22:44:13+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Exécution historique de Nidal Hasan par peloton »"
