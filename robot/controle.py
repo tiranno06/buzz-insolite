@@ -609,7 +609,9 @@ image on te donne la phrase dite à ce moment. Signale seulement les VRAIS défa
 - "texte" : un encadré ou une étiquette cache l'action principale.
 Une maquette simple, des couleurs vives, des flammes en particules sont NORMALES : ce ne sont pas des défauts. Une CARTE
 satellite (vue de la Terre d'en haut, pays ou ville repérés) est TOUJOURS une image de jour, même pour un drame de nuit : ce
-n'est pas un défaut (r15). Une carte qui situe le lieu pendant une phrase de date / de lieu n'est pas incohérente.
+n'est pas un défaut (r15). Une carte qui situe le lieu pendant une phrase de date / de lieu n'est pas incohérente. Un grand
+PANNEAU D'EXPLICATION animé (motion design : puce, chiffres, flèche entre deux pays, bourse, fiche « qui est qui ») posé
+par-dessus la scène est VOULU : ce n'est jamais un défaut « texte » ni « vide » (05/12).
 Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "flotte" | "camera" | "vide" | "incoherent" | "texte",
 "explication": "…"}]}"""
 

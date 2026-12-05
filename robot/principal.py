@@ -452,6 +452,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 # la phrase fait son geste, la caméra va sur elle, son nom s'affiche
                 from . import mise_en_scene
                 coherence.garde(script, "chaque phrase jouée", lambda: mise_en_scene.jouer_chaque_phrase(script, journal), journal)
+                # (05/12, demande de l'auteur) MOTION DESIGN : l'objet central, les chiffres clés, qui vend quoi à qui…
+                from . import motion
+                coherence.garde(script, "motion design", lambda: motion.appliquer(script, journal), journal)
                 coherence.garde(script, "règles physiques (après la mise en scène)",
                                 lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
                 h = coherence.note(script)
@@ -663,6 +666,42 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         equipe.redacteur_en_chef(fichier, script, dossier, B, journal)
     if anime and not simulation() and not secours:
         etape("chef", 95, chef)
+
+    # ---------- 6 quinquies. RÉPARATION de tout problème GRAVE (05/12, l'auteur : « ça aurait dû être réparé sans que je
+    # vienne te le dire ! ») : phrase fautive réécrite d'après les articles ou retirée, image 3D corrigée, voix refaite, vidéo
+    # remontée, puis TOUT est revérifié (règles, histoire, rédacteur en chef) ; 3 tours ; il en reste = vidéo refaite aussitôt
+    def reparation_():
+        from . import reparation
+        for tour in range(reparation.TOURS):
+            a_faire = reparation.a_reparer(script, B)
+            if not a_faire:
+                break
+            journal(f"  🔧 réparation (tour {tour + 1}) : " + " ; ".join(f"{n} phrase {'?' if k is None else k + 1} : {r[:60]}"
+                                                                        for n, k, r in a_faire))
+            textes, scene, retiree = reparation.appliquer(script, a_faire, E["articles"], tour, journal)
+            if not (textes or scene or retiree):
+                journal("  🔧 aucune réparation sûre possible ce tour-ci")
+                break
+            if textes:
+                a_dire = [script["phrases"][i] for i in sorted(textes)]
+                if simulation():
+                    for q in a_dire:
+                        q["duree"], q["mots"] = voix_simulation(q, q["son"])
+                else:
+                    V.preparer(a_dire, E.get("nom_voix", R["video"]["voix"]), E.get("vitesse", 0.8), journal,
+                               memoire=os.path.join(dossier, "memoire_voix"))
+            E["duree"] = monter(script, dossier, fichier)
+            reparation.fermer_pour_reverifier(B)
+            regles_()
+            if anime and not simulation() and not secours:
+                chef()
+        reste = B.restants("grave")
+        if reste:
+            journal("  🔧 défaut grave toujours là après réparation : la vidéo sera refaite tout de suite — "
+                    + " ; ".join(l["probleme"][:80] for l in reste))
+        elif any(l.get("solution") == "réparé automatiquement" for l in B.lignes):
+            journal("  ✅ tous les défauts graves ont été réparés automatiquement")
+    etape("reparation", 96, reparation_)
     bulletin = B.resume()
     journal(f"  bulletin : note {bulletin['note']}/100, {bulletin['corriges']} correction(s), "
             f"{bulletin['restants']} problème(s) restant(s), {len(bulletin['sautes'])} contrôle(s) non fait(s)")
@@ -891,6 +930,7 @@ ETAPES = {"articles": "Lecture des articles de presse", "ecriture": "Écriture d
           "images": "Recherche des vraies images", "controle_images": "Contrôle 3/4 : les images", "montage": "Montage",
           "controle_final": "Contrôle 4/4 : la vidéo finie", "extraits": "Contrôle : aucun extrait de l'événement perdu",
           "regles": "Contrôle : toutes les règles de la vidéo", "chef": "Contrôle : avis du rédacteur en chef (IA)",
+          "reparation": "Réparation automatique des défauts graves",
           "rangement": "Rangement de la vidéo"}
 
 
@@ -958,6 +998,8 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
         depot.enregistrer(appliquer, f"Nouvelle vidéo : {v['titre']}")
         avancement.finir(True, f"Vidéo prête : {v['titre']}")
         reparer_tout_de_suite(v, journal)
+        from . import reparation
+        reparation.relancer(v, journal)                  # (05/12) défaut grave restant : refaite aussitôt, jamais laissée
         faites.append(v)
         if depot.en_ligne():                                  # sur GitHub : place libérée (la vidéo est dans la Release)
             shutil.rmtree(os.path.join(SORTIE, v["id"]), ignore_errors=True)
@@ -1038,6 +1080,8 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
     depot.enregistrer(appliquer, f"Vidéo refaite : {nv['titre']}")
     depot.supprimer_release(v.get("tag"))
     avancement.finir(True, f"Vidéo refaite : {nv['titre']}")
+    from . import reparation
+    reparation.relancer(nv, journal)                     # (05/12) défaut grave restant : une nouvelle version, tout de suite
     return nv
 
 

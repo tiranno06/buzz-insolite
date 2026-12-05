@@ -37,8 +37,11 @@ CONSIGNE_CHEF = """Tu es rédacteur en chef d'une chaîne TikTok d'actualité. V
 dans l'ordre. Dis s'il y a un défaut GRAVE qui empêche de publier : fait faux ou absurde dans le texte, image vide / noire / cassée,
 objet qui flotte en l'air, image qui contredit clairement le texte, texte illisible ou qui cache tout, contenu choquant (corps,
 sang). Une maquette 3D simple et colorée est NORMALE. Le nom de la chaîne et son logo en haut ne sont jamais un défaut.
+Pour chaque défaut, donne le NUMÉRO de la phrase concernée (les phrases sont numérotées ; null si aucune) et sa nature :
+"texte" (ce qui est DIT est faux, hors sujet, absurde) ou "image" (ce qu'on VOIT est faux) : le robot le répare tout seul.
 Réponds uniquement en JSON :
-{"verdict": "publiable" | "a_revoir", "defauts": [{"gravite": "grave" | "mineur", "explication": "..."}]}"""
+{"verdict": "publiable" | "a_revoir", "defauts": [{"gravite": "grave" | "mineur", "phrase": 3, "nature": "texte" | "image",
+"explication": "..."}]}"""
 
 
 def _resume_storyboard(anim):
@@ -114,7 +117,7 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print):
                         "-vf", "scale=480:-2", "-q:v", "5", img], check=False)
         if os.path.exists(img) and os.path.getsize(img) > 0:
             images.append(img)
-    texte = " ".join(p["ecrit"] for p in script["phrases"])
+    texte = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))   # numérotées : le défaut est réparé
     try:
         d, qui = ia.regarder_json(CONSIGNE_CHEF, "TEXTE DIT :\n" + texte, images[:5], journal=lambda *a: None)
         if len(images) > 5:
@@ -130,7 +133,8 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print):
         if isinstance(x, dict):
             journal(f"  🧑‍💼 rédacteur en chef ({qui}) : {x.get('gravite')} — {str(x.get('explication'))[:140]}")
     if graves and d.get("verdict") == "a_revoir":
-        B.ouvrir("video", "Rédacteur en chef : " + " ; ".join(str(x.get("explication"))[:100] for x in graves), "redacteur_en_chef", "grave")
+        l = B.ouvrir("video", "Rédacteur en chef : " + " ; ".join(str(x.get("explication"))[:100] for x in graves), "redacteur_en_chef", "grave")
+        l["details"] = [dict(phrase=x.get("phrase"), nature=x.get("nature"), explication=str(x.get("explication"))[:200]) for x in graves]
     else:
         B.fermer("video", "redacteur_en_chef")
     return d

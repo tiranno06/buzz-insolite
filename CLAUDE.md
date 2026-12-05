@@ -1495,3 +1495,26 @@ jamais si un autre nom propre est le sujet (« Brian Mast a qualifié la répons
 phrase jouée retiré, fiche « QUI EST QUI » gardée sans assombrir (`sans_voile`). Phrases restées sans rien de nouveau : au
 journal (« 🎭 »). `parler` ajouté à PEUT, DUREES, ACTIONS, consigne du scénario (« CHAQUE phrase a son plan ET quelque chose
 qui se passe »). Tests : `tests/test_nvidia_r1.py`.
+
+## Réparation AUTOMATIQUE des défauts graves (05/12, l'auteur : « un problème grave aurait dû être réparé sans que je vienne te le dire, ça ne doit plus jamais arriver »)
+`robot/reparation.py`, étape « reparation » de `principal.fabriquer` (après « chef », avant le rangement) : chaque problème
+GRAVE ouvert devient une réparation précise (`a_reparer` : le rédacteur en chef donne maintenant le NUMÉRO de la phrase et la
+nature texte / image dans `details` ; règles et histoire rattachées par l'uid ou « écran N ») ; texte → phrase RÉÉCRITE avec
+les seuls faits des articles (`corriger_phrase`, contrôlée par `phrase_sure` : une seule phrase, nombres et noms propres dans
+les articles), sinon RETIRÉE (`commun.retirer_phrase`, jamais l'accroche ni la question, une phrase qui porte un fait
+seulement au 2e tour) ; image 3D → `controle.corriger_anime` sous `coherence.garde` ; voix refaite, vidéo remontée, puis TOUT
+revérifié (règles, histoire, rédacteur en chef), 3 tours. Il reste un grave → la vidéo est REFAITE AUSSITÔT
+(`reparation.relancer` : creer.yml refaire, étape auto, `origine=reparation`, après `creer` et après chaque refaire),
+3 versions au plus (-r3), puis une alerte au journal. `refaire.etape_auto` : défaut de texte du chef ou des règles = « texte ».
+
+## MOTION DESIGN dans toutes les vidéos (05/12, l'auteur : « intègre des motion design, par ex. sur les puces Nvidia et toutes les infos de la news »)
+`robot/motion.py` (après la mise en scène, SOUS GARDE) + `robot/rendu/motion.js` (scène `motion`, dessinée par-dessus le
+décor qui continue derrière, image = f(t)). Formes : `puce` (circuit, broches dorées, cœurs qui s'allument en vague, signaux
+sur les pistes, nom gravé), `serveurs` (baies qui clignotent), `objet` (emoji + anneaux + scanner), `flux` (A → B, tampon
+« INTERDIT » si bloqué), `bourse` (▲/▼ et pourcentage qui défile, jamais de courbe inventée), `chiffres` (1 chiffre = grand
+anneau ; 2-3 = tuiles), `liste` (✓ / ✗). Une IA motion designer propose 2 à 4 animations (texte dit + dossier du sujet) ;
+`valider` : chiffre affiché DIT dans sa phrase, nom présent dans le texte (mot entier), jamais l'accroche / la question / deux
+phrases qui se suivent ; secours sans IA d'après les mots (`secours` : puce, flux, bourse, serveurs, chiffres, dates
+écartées). `poser` : remplace une scène suite / icône / mot d'une seule phrase, sinon s'ajoute par-dessus ; jamais sur un
+encadré (fiche, citation…) ni sur un moment fort (choc, explosion, feu…). Contrôle 3D : un panneau de motion design n'est
+jamais un défaut « texte ». Tests : `tests/test_reparation_motion.py`.

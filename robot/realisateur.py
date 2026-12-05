@@ -20,7 +20,7 @@ from .commun import RACINE
 
 BASES = ("carte", "3d", "photo", "fond")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
 TYPES = ("suite", "carte", "chiffre", "frise", "citation", "barres", "3d", "question", "mot", "icone", "document", "calendrier", "personnes", "jauge",
-         "echelle", "avant_apres", "courbe", "fond", "fiche")
+         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion")
 UNITES_FORTES = ("millions", "million", "milliards", "milliard", "mille", "%", "pour cent")
 OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "bateau", "train", "batiment", "arbre", "personne",
              "muret", "mur", "cube_eau", "foule", "police", "pompiers", "ambulance", "batiment_officiel",

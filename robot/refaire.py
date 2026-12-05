@@ -105,7 +105,8 @@ def etape_auto(v):
     """Ce qu'il faut refaire d'après les problèmes restés ouverts dans le bulletin."""
     ouverts = [l for l in (v.get("controles") or {}).get("lignes") or [] if not l.get("corrige")]
     niveaux = {l.get("niveau") for l in ouverts}
-    if "texte" in niveaux:
+    # (05/12) un défaut de TEXTE vu par le rédacteur en chef ou une règle cassée = on refait le texte (avant : « images »)
+    if "texte" in niveaux or "regles" in niveaux or any(d.get("nature") == "texte" for l in ouverts for d in l.get("details") or []):
         return "texte"
     if niveaux & {"images", "video"}:
         return "images"
