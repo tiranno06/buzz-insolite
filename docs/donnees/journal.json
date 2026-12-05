@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T09:21:27+01:00",
+   "niveau": "info",
+   "texte": "🛑 « Un héros sauve un ami des rails » écartée (ne sera pas publiée)."
+  },
+  {
    "date": "2026-12-05T09:21:23+01:00",
    "niveau": "info",
    "texte": "🛑 « Nvidia : Jensen Huang sous feu » écartée (ne sera pas publiée)."
