@@ -27,7 +27,8 @@ TYPES_EVENEMENT = ("accident_route", "incendie", "explosion", "crash_avion", "na
 ACTEURS = ("voiture", "camion", "citerne", "bus", "moto", "camionnette", "police", "ambulance", "pompiers", "avion", "helico",
            "bateau", "train", "personne", "foule", "batiment", "maison", "immeuble", "entrepot", "muret", "mur", "arbre", "taxi", "bulldozer", "fusee", "satellite",
            "chien", "chat", "loup", "renard", "cheval", "vache", "mouton", "cochon", "lama", "zebre", "aigle", "oiseau", "poussin", "poisson", "piranha", "baleine",
-           "hopital", "banque", "magasin", "residence", "feu_tricolore", "panneau")
+           "hopital", "banque", "magasin", "residence", "feu_tricolore", "panneau", "sur_mesure", "muret", "poteau", "panneau_stop",
+           "panneau_danger", "lampadaire", "barriere_chantier", "cloture_chantier", "benne", "pile_pont")
 ACTIONS = {"avancer": "avancer", "rouler": "avancer", "arriver": "avancer", "heurter": "heurter", "percuter": "heurter",
            "se_coucher": "se_coucher", "renverser": "se_coucher", "bruler": "bruler", "bruler_feu": "bruler", "exploser": "exploser",
            "tomber": "tomber", "s_ecraser": "tomber", "couler": "couler", "sombrer": "couler", "derailler": "se_coucher",
@@ -35,8 +36,10 @@ ACTIONS = {"avancer": "avancer", "rouler": "avancer", "arriver": "avancer", "heu
            # actions du scénario plan par plan (reconstitution.py, 27/11)
            "freiner": "freiner", "deraper": "deraper", "tonneau": "tonneau", "changer_voie": "changer_voie", "effondrer": "effondrer",
            "arroser": "arroser", "fuir": "fuir", "voler": "voler", "apparaitre": "apparaitre", "disparaitre": "disparaitre",
-           "inonder": "inonder", "trembler": "trembler", "tempete": "tempete"}
-DUREES = {"avancer": 2.2, "heurter": 2.2, "tomber": 2.2, "couler": 2.2, "deverser": 3.0, "freiner": 1.6, "deraper": 1.6,
+           "inonder": "inonder", "trembler": "trembler", "tempete": "tempete",
+           # (04/12, reconstitution intégrale) aller jusqu'à quelqu'un, l'emmener avec soi (tirer, porter, sortir)
+           "rejoindre": "rejoindre", "emmener": "emmener"}
+DUREES = {"rejoindre": 2.5, "emmener": 2.5, "avancer": 2.2, "heurter": 2.2, "tomber": 2.2, "couler": 2.2, "deverser": 3.0, "freiner": 1.6, "deraper": 1.6,
           "tonneau": 1.8, "effondrer": 2.5, "arroser": 4.0, "fuir": 3.0, "changer_voie": 1.4, "voler": 3.0,
           "inonder": 7.0, "trembler": 4.5, "tempete": 2.0}
 DISTANCES = {"freiner": 12, "deraper": 16, "tonneau": 16, "fuir": 22}     # sans destination : on part de là où on est
@@ -182,8 +185,10 @@ def _appliquer_scenario(f):
         for o in sc["objets"]:
             if o["type"] in ("batiment", "immeuble"):
                 o["type"] = "entrepot"
-    f["acteurs"] = [dict(id=o["id"], type=o["type"], role=o.get("role") or "", voie=o.get("voie"), position=o.get("position"))
+    f["acteurs"] = [dict({k: o[k] for k in ("z", "cap", "pieces", "mobile", "nom") if k in o},
+                         id=o["id"], type=o["type"], role=o.get("role") or "", voie=o.get("voie"), position=o.get("position"))
                     for o in sc["objets"]]
+    f["_scenario_complet"] = True                     # tout est déjà placé : rien n'est rajouté d'office (_scene_3d)
     f["deroule"] = [dict(a, qui=a["objet"], action=a["faire"]) for p in sc["plans"] for a in p["actions"]]
     f["_cadres"] = {p["phrase"]: p["cadre"] for p in sc["plans"] if p.get("cadre")}
     f["_etiquettes"] = {p["phrase"]: p["etiquette"] for p in sc["plans"] if p.get("etiquette")}
@@ -281,6 +286,75 @@ def _naturel(f, script):
 FEU_SECONDAIRE = r"flamm|incendi|en feu|br[ûu]l[eé]|\bfeu\b|embras"
 
 
+# (04/12, sauvetage de Da Nang : « il percute la barrière » → le robot inventait une 2e moto qui le percutait) : la cible du
+# choc est CE QUE LE TEXTE DIT ; un obstacle fixe est fabriqué s'il manque ; sans cible dite, aucune collision n'est inventée
+OBSTACLES = ((r"barri[èe]re", "sur_mesure", "la barrière"), (r"glissi[èe]re|rambarde|parapet|garde-corps", "muret", "la glissière"),
+             (r"\bmur\b|muret|fa[çc]ade", "muret", "le mur"), (r"\barbre", "arbre", "l'arbre"),
+             (r"poteau|pyl[ôo]ne|lampadaire", "poteau", "le poteau"), (r"pilier|pile du pont", "pile_pont", "le pilier"))
+CHOC = r"percut|heurt|collision|collisionn|accroch|fonce (?:sur|dans)|s'encastre|perc[ée]"
+AUTRE_VEHICULE = r"\b(?:voiture|camion|bus|car|moto|scooter|taxi|tram|train|camionnette|v[ée]hicule|semi-remorque|poids lourd)s?\b"
+PIECES_BARRIERE = [dict(forme="boite", taille=[0.6, 1.1, 0.6], pos=[0, 0.55, 0], rot=0, couleur="#d8d8d8"),
+                   dict(forme="boite", taille=[0.12, 0.12, 6.0], pos=[0, 1.0, 3.2], rot=0, couleur="#e53935"),
+                   dict(forme="boite", taille=[0.13, 0.13, 0.8], pos=[0, 1.0, 1.0], rot=0, couleur="#ffffff"),
+                   dict(forme="boite", taille=[0.13, 0.13, 0.8], pos=[0, 1.0, 2.6], rot=0, couleur="#ffffff"),
+                   dict(forme="boite", taille=[0.13, 0.13, 0.8], pos=[0, 1.0, 4.2], rot=0, couleur="#ffffff")]
+
+
+def obstacle_dit(t):
+    """(motif, type, nom) de l'obstacle percuté que dit la phrase, ou None."""
+    t = (t or "").lower()
+    if not re.search(CHOC, t):
+        return None
+    return next((o for o in OBSTACLES if re.search(o[0], t)), None)
+
+
+def _cible_du_choc(t, acteurs, principal):
+    """Id de ce que la phrase dit percuté : un obstacle (trouvé ou fabriqué), un autre véhicule nommé, ou None."""
+    ob = obstacle_dit(t)
+    if ob:
+        motif, typ, nom = ob
+        deja = next((a for a in acteurs if a is not principal and (a.get("type") == typ or a.get("type") in ("muret", "sur_mesure"))
+                     and re.search(motif, f"{a.get('id', '')} {a.get('role', '')} {a.get('nom', '')}".lower())), None)
+        if deja:
+            return deja["id"]
+        o = dict(id="obstacle", type=typ, role=nom, position=0, voie=principal.get("voie") or 1)
+        if typ == "sur_mesure":
+            o.update(pieces=PIECES_BARRIERE, mobile=False, nom=nom)
+        acteurs.append(o)
+        return o["id"]
+    autre = next((a for a in acteurs if a is not principal and a.get("type") in VEHICULES), None)
+    if autre:
+        return autre["id"]
+    tl = (t or "").lower()
+    dits = [m.group(0).rstrip("s") for m in re.finditer(AUTRE_VEHICULE, tl)]
+    ptype = str(principal.get("type") or "")
+    etrangers = [w for w in dits if w not in ptype and ptype not in w and not w.startswith(("véhicule", "vehicule"))]
+    # « une voiture percute un camion » (deux véhicules dits), « percutée par une voiture » (un AUTRE véhicule nommé),
+    # ou « collision » (le mot suppose deux véhicules) : l'autre véhicule est créé ; sinon rien n'est inventé.
+    if len(set(dits)) >= 2 or etrangers or re.search(r"collision", tl):
+        typ = next((w for w in etrangers if w in VEHICULES), "voiture")
+        autre = dict(id="autre", type=typ, role=f"un{'e' if typ in ('voiture', 'moto', 'camionnette') else ''} {typ}")
+        acteurs.append(autre)
+        return autre["id"]
+    return None
+
+
+def _cibles_reelles(f, script):
+    """Un choc du scénario contre un VÉHICULE alors que sa phrase dit un obstacle (barrière, mur…) vise l'obstacle."""
+    acteurs, n = f.get("acteurs") or [], len(script["phrases"])
+    types = {a.get("id"): a.get("type") for a in acteurs}
+    for e in f.get("deroule") or []:
+        if ACTIONS.get(str(e.get("action") or "").lower()) != "heurter":
+            continue
+        i = _phrase(e.get("phrase"), n)
+        t = script["phrases"][i]["ecrit"] if i is not None else ""
+        if obstacle_dit(t) and types.get(e.get("cible")) in VEHICULES and len(re.findall(AUTRE_VEHICULE, t.lower())) < 2:
+            qui = next((a for a in acteurs if a.get("id") == e.get("qui")), {})
+            nouvelle = _cible_du_choc(t, acteurs, qui)
+            if nouvelle and nouvelle != e.get("cible"):
+                e["cible"] = nouvelle; types = {a.get("id"): a.get("type") for a in acteurs}
+
+
 def _completer(f, script):
     """Ajoute au déroulé de l'IA chaque étape que le texte raconte et qu'elle a oubliée ; secours et bouchon qui brûle."""
     typ, n = f.get("type"), len(script["phrases"])
@@ -297,6 +371,8 @@ def _completer(f, script):
         c = next((a for a in acteurs if a.get("type") in ("camion", "camionnette")), None)
         if c:
             c["type"] = "citerne"
+    f["acteurs"], f["deroule"] = acteurs, deroule
+    _cibles_reelles(f, script)
     principal = next((a for a in acteurs if a.get("type") in VEHICULES), None)
     if not principal:                                   # aucun véhicule nommé : celui que l'événement suppose
         t0 = {"crash_avion": "avion", "naufrage": "bateau", "deraillement": "train"}.get(typ, "camion")
@@ -319,11 +395,14 @@ def _completer(f, script):
             if action in ("tomber",) and typ != "crash_avion" or action == "couler" and typ != "naufrage":
                 continue
             e = dict(phrase=i, qui=principal["id"], action=action)
-            if action == "heurter":                     # le choc : un 2e véhicule percute le principal
-                autre = next((a for a in acteurs if a is not principal and a.get("type") in VEHICULES), None)
-                if not autre:
-                    autre = dict(id="autre", type="voiture", role="une voiture"); acteurs.append(autre)
-                e.update(qui=autre["id"], cible=principal["id"])
+            if action == "heurter":                     # le choc : contre ce que la phrase dit (obstacle ou autre véhicule)
+                cible = _cible_du_choc(p["ecrit"], acteurs, principal)
+                if not cible:
+                    e["action"] = "deraper"             # « perd le contrôle », sans rien de percuté dit : il dérape
+                elif obstacle_dit(p["ecrit"]):
+                    e["cible"] = cible
+                else:
+                    e.update(qui=cible, cible=principal["id"])
             deroule.append(e); deja.add(action)
         for typ_s, motif in SECOURS:
             if re.search(motif, t) and not any(a.get("type") == typ_s for a in acteurs) and i > 1:
@@ -339,10 +418,13 @@ def _completer(f, script):
             continue
         e = dict(phrase=ph0, qui=principal["id"], action=action)
         if action == "heurter":
-            autre = next((a for a in acteurs if a is not principal and a.get("type") in VEHICULES), None)
-            if not autre:
-                autre = dict(id="autre", type="voiture", role="une voiture"); acteurs.append(autre)
-            e.update(qui=autre["id"], cible=principal["id"], _avant=True)
+            cible = _cible_du_choc(t0, acteurs, principal)
+            if not cible:
+                continue
+            if obstacle_dit(t0):
+                e.update(cible=cible, _avant=True)
+            else:
+                e.update(qui=cible, cible=principal["id"], _avant=True)
         deroule.append(e); deja.add(action)
     # évacuation, fuite des passants : une foule qui s'éloigne en courant
     if "fuir" not in deja:
@@ -486,9 +568,10 @@ def _heures(f, n, dits):
 def _scene_3d(f, phrases_3d, script):
     """Reconstitution : les acteurs placés selon le type d'événement, chaque action calée sur sa phrase."""
     typ = f["type"]
-    acteurs = [a for a in f.get("acteurs") or [] if isinstance(a, dict) and a.get("type") in ACTEURS and a.get("id")][:10]
+    # (04/12) la reconstitution INTÉGRALE garde tous les éléments de la scène (avant : 10 au plus)
+    acteurs = [a for a in f.get("acteurs") or [] if isinstance(a, dict) and a.get("type") in ACTEURS and a.get("id")][:24]
     texte = " ".join(p["ecrit"] for p in script["phrases"]).lower()
-    if typ in ("manifestation", "police_justice"):
+    if typ in ("manifestation", "police_justice") and not f.get("_scenario_complet"):
         if not any(a["type"] == "foule" for a in acteurs) and typ == "manifestation":
             acteurs.append(dict(id="foule", type="foule", role="les manifestants"))
         if re.search(r"\bpolic|gendarm|forces de l'ordre", texte) and not any(a["type"] == "police" for a in acteurs):
@@ -515,7 +598,8 @@ def _scene_3d(f, phrases_3d, script):
             o.update(position=-14 + 28 * (k % 2), z=16)
         else:
             o.update(position=-10 + 12 * k, voie=1)
-        o.update({c: a[c] for c in ("voie", "position", "altitude", "z") if a.get(c) is not None})   # place donnée
+        o.update({c: a[c] for c in ("voie", "position", "altitude", "z", "cap", "pieces", "mobile", "nom", "role")
+                  if a.get(c) is not None})                                                    # place donnée
         objets.append(o); places[a["id"]] = o
     actions, n = [], len(script["phrases"])
     for e in f.get("deroule") or []:
@@ -533,7 +617,12 @@ def _scene_3d(f, phrases_3d, script):
             act["distance"] = DISTANCES[faire]
         if faire == "arroser":
             act["cible"] = e.get("cible") if e.get("cible") in places else next((x for x in places if x != qui), qui)
-        for c in ("vers_position", "vers_voie", "altitude"):                   # destination donnée par le scénario
+        if faire in ("rejoindre", "emmener"):
+            if e.get("cible") not in places or e.get("cible") == qui:
+                continue
+            act["cible"] = e["cible"]
+            act.pop("vers_position", None)
+        for c in ("vers_position", "vers_voie", "altitude", "vers_z"):         # destination donnée par le scénario
             if e.get(c) is not None:
                 act[c] = e[c]
         if "vers_position" in act and faire in DISTANCES:

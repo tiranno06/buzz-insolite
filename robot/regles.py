@@ -171,7 +171,7 @@ ni réutiliser son verbe. Même sens, faits inchangés, phrase simple au présen
 # un même événement raconté deux fois (Gizeh r5 du 28/11 : « se renverse à Warraq. » puis « Le camion se renverse
 # directement sur cette voie rapide ») ; « une deuxième explosion », « encore » = un nouveau fait, pas une répétition
 FAITS = (r"renvers", r"explos", r"effondr", r"percut", r"chavir", r"prend(?:s|nent)? feu|s'enflamm|s'embras", r"d[ée]raill",
-         r"s'[ée]cras", r"\bcoul(?:e|ent)\b")
+         r"s'[ée]cras", r"\bcoul(?:e|ent)\b", r"\bfrein(?:e|ent|age)\b", r"c[ôo]tes? (?:fractur|cass)")   # (Da Nang, 04/12)
 NOUVEAU_FAIT = r"deuxi[èe]me|seconde?|nouvelle?|autres?|encore|[àa] (?:son|leur) tour|aussi|[ée]galement|puis"
 
 

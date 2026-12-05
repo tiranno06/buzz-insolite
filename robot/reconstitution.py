@@ -20,10 +20,10 @@ from . import ia
 OBJETS = ("voiture", "camion", "citerne", "bus", "moto", "camionnette", "taxi", "police", "ambulance", "pompiers", "avion",
           "helico", "bateau", "train", "personne", "foule", "batiment", "entrepot", "immeuble", "maison", "batiment_officiel", "arbre",
           "hopital", "banque", "magasin", "residence", "feu_tricolore", "panneau",
-          "muret", "mur", "bulldozer", "barriere_chantier", "cloture_chantier", "benne", "poteau", "panneau_stop", "panneau_danger", "portique", "lampadaire", "pile_pont", "gyrophare_chantier", "usine_batiment", "cheminee", "cuve", "chateau_eau", "eolienne", "panneaux_solaires", "fusee", "satellite", "chien", "chat", "loup", "renard", "cheval", "vache", "mouton", "cochon", "lama", "zebre", "aigle", "oiseau", "poussin", "poisson", "piranha", "baleine")
+          "muret", "mur", "bulldozer", "barriere_chantier", "cloture_chantier", "benne", "poteau", "panneau_stop", "panneau_danger", "portique", "lampadaire", "pile_pont", "gyrophare_chantier", "usine_batiment", "cheminee", "cuve", "chateau_eau", "eolienne", "panneaux_solaires", "fusee", "satellite", "sur_mesure", "chien", "chat", "loup", "renard", "cheval", "vache", "mouton", "cochon", "lama", "zebre", "aigle", "oiseau", "poussin", "poisson", "piranha", "baleine")
 ACTIONS = ("avancer", "freiner", "changer_voie", "deraper", "tonneau", "heurter", "se_coucher", "deverser", "bruler",
            "exploser", "effondrer", "tomber", "voler", "couler", "arroser", "fuir", "apparaitre", "disparaitre",
-           "inonder", "trembler", "tempete")
+           "inonder", "trembler", "tempete", "rejoindre", "emmener")
 DECORS = ("autoroute", "route", "ville", "place", "usine", "foret", "mer", "port", "plage", "piste", "voie_ferree", "campagne", "stade", "montagne", "desert", "riviere", "aeroport", "gare", "tribunal", "interieur", "ferme", "espace")
 CADRES = ("large", "cote", "face", "dessus", "suivi", "interieur", "maquette")
 MOMENTS = ("jour", "soir", "nuit")
@@ -60,6 +60,28 @@ Règles :
 - "decor" : le VRAI lieu (stade pour un match, tribunal pour un procès, montagne, désert, rivière, aéroport, gare, ferme,
   intérieur = magasin / restaurant / classe / maison, espace = en orbite) ; un animal se montre avec son espèce exacte.
 - "etiquette" : 3 à 24 signes en majuscules, un fait de la phrase (« 120 KM/H », « LA FUITE », « 22 H 40 ») ou "".
+RECONSTITUTION INTÉGRALE (exigence de l'auteur du 04/12) : TOUT l'événement est construit, chaque élément de la scène et
+chaque étape, dans son entièreté :
+- le LIEU tel qu'il est : routes et leur sens (une route qui CROISE la voie ferrée à un passage à niveau, un pont, un
+  carrefour), rails, barrières, feux, quai, rive, bâtiments réels, végétation ; une route qui croise l'axe principal se
+  construit avec un objet "sur_mesure" (une "plaque" longue tournée de 90°) ;
+- chaque personne, véhicule, animal, objet dont parlent les faits, à sa vraie place ("z" : mètres sur le côté de l'axe,
+  0 = sur l'axe ; "cap" : direction en degrés, 90 = elle traverse l'axe) ;
+- chaque geste raconté : "rejoindre" {cible} (aller jusqu'à quelqu'un), "emmener" {cible, vers_position, vers_z} (tirer,
+  porter, sortir quelqu'un ou quelque chose d'un endroit : les deux bougent ensemble), "heurter" {cible} (la VRAIE cible
+  dite : une barrière, un mur, un arbre — pas un autre véhicule si le texte ne le dit pas), "se_coucher" (tomber au sol) ;
+- ce qui n'existe pas dans la liste des types se FABRIQUE : {"id": "barriere_pn", "type": "sur_mesure", "nom": "barrière du
+  passage à niveau", "mobile": false, "position": 0, "z": 4, "cap": 0, "pieces": [{"forme": "boite" | "cylindre" | "sphere" |
+  "cone" | "plaque", "taille": [longueur, hauteur, largeur], "pos": [x, y, z], "rot": degrés autour de la verticale,
+  "couleur": "#rrggbb"}]} (mètres, 2 à 30 pièces, vraies proportions et vraies couleurs : barrière rouge et blanche,
+  cabine, échafaudage, brancard, grue, tente, bateau pneumatique, statue…) ;
+- un lieu qui n'est PAS celui de l'événement (l'hôpital où on soigne ensuite, un tribunal plus tard) n'est jamais posé dans
+  la scène ; ce qui se passe après, ailleurs, n'a pas d'action.
+Exemple (sauvetage sur une voie ferrée) : objets "train" (voie 1, -150), "moto" (position 0, z 30, cap -90), "route_pn"
+(sur_mesure : plaque grise 7 × 0,05 × 90 tournée de 90°), "barriere_pn" (sur_mesure rouge et blanche, z 5), "victime"
+(personne), "sauveteur" (personne, z 25) ; plans : moto avancer vers_position 0 vers_z 5 ; moto heurter barriere_pn ;
+victime apparaitre sur les rails puis se_coucher ; sauveteur rejoindre victime ; sauveteur emmener victime vers_z 8 ;
+train avancer vers_position 120 (il passe là où était la victime) puis freiner.
 Exemple (accident) : objets citerne (voie 2, -40) et voiture (voie 3, -60) ; plans : phrase 2 suivi avancer citerne ;
 phrase 3 cote voiture heurter citerne ; phrase 4 face citerne se_coucher ; phrase 5 dessus citerne deverser ; phrase 6
 large citerne bruler ; phrase 8 large ambulance avancer vers -20."""
@@ -74,6 +96,42 @@ def _num(x, defaut=None):
 
 def _chiffres(t):
     return set(re.findall(r"\d+", str(t)))
+
+
+FORMES = ("boite", "cylindre", "sphere", "cone", "plaque")
+PIECES_MAX = 30
+
+
+def _couleur(c):
+    c = str(c or "").strip()
+    return c if re.fullmatch(r"#[0-9a-fA-F]{6}", c) else "#9aa0a6"
+
+
+def pieces_sures(pieces):
+    """Pièces d'un objet FABRIQUÉ (04/12, « tout doit être créé même si ce n'est pas un modèle en mémoire ») : formes simples
+    connues, tailles réelles bornées (5 cm à 300 m), position autour de l'objet (60 m au plus), couleur #rrggbb."""
+    out = []
+    for p in pieces if isinstance(pieces, list) else []:
+        if not isinstance(p, dict) or p.get("forme") not in FORMES:
+            continue
+        t = p.get("taille") if isinstance(p.get("taille"), list) else []
+        t = [max(0.05, min(300.0, _num(v, 1.0))) for v in (t + [1, 1, 1])[:3]]
+        pos = p.get("pos") if isinstance(p.get("pos"), list) else []
+        pos = [max(-60.0, min(60.0, _num(v, 0.0))) for v in (pos + [0, 0, 0])[:3]]
+        out.append(dict(forme=p["forme"], taille=[round(v, 2) for v in t], pos=[round(v, 2) for v in pos],
+                        rot=round(_num(p.get("rot"), 0.0) % 360, 1), couleur=_couleur(p.get("couleur"))))
+        if len(out) >= PIECES_MAX:
+            break
+    return out
+
+
+def taille_sur_mesure(pieces):
+    """Encombrement au sol (m) d'un objet fabriqué : la plus grande étendue de ses pièces."""
+    if not pieces:
+        return 2.0
+    xs = [p["pos"][0] - p["taille"][0] / 2 for p in pieces] + [p["pos"][0] + p["taille"][0] / 2 for p in pieces]
+    zs = [p["pos"][2] - p["taille"][2] / 2 for p in pieces] + [p["pos"][2] + p["taille"][2] / 2 for p in pieces]
+    return round(max(max(xs) - min(xs), max(zs) - min(zs), 0.3), 2)
 
 
 def valider(d, script, journal=print):
@@ -91,8 +149,20 @@ def valider(d, script, journal=print):
         if re.search(r"bulldozer|pelleteuse|engin|d[ée]blai|grue", f"{o['id']} {o.get('role') or ''}".lower()) and o["type"] in (
                 "camion", "camionnette", "voiture"):
             o["type"] = "bulldozer"                     # (Gizeh r5 du 28/11 : le « bulldozer » était une camionnette)
-        objets.append(dict(id=str(o["id"])[:20], type=o["type"], role=str(o.get("role") or "")[:28],
-                           voie=int(min(3, max(1, _num(o.get("voie"), 1)))), position=max(-400.0, min(200.0, _num(o.get("position"), 0)))))
+        x = dict(id=str(o["id"])[:20], type=o["type"], role=str(o.get("role") or o.get("nom") or "")[:28],
+                 voie=int(min(3, max(1, _num(o.get("voie"), 1)))), position=max(-400.0, min(200.0, _num(o.get("position"), 0))))
+        if _num(o.get("z")) is not None:                  # place libre sur le côté (04/12 : passage à niveau, berge, quai…)
+            x["z"] = max(-150.0, min(150.0, _num(o["z"])))
+        if _num(o.get("cap")) is not None:
+            x["cap"] = _num(o["cap"]) % 360
+        if o["type"] == "sur_mesure":                     # (04/12) ce que la bibliothèque n'a pas est FABRIQUÉ pièce par pièce
+            pieces = pieces_sures(o.get("pieces"))
+            if not pieces:
+                journal(f"  reconstitution : « {x['id']} » sur mesure sans pièce utilisable → retiré")
+                vus.discard(str(o["id"]))
+                continue
+            x.update(pieces=pieces, mobile=bool(o.get("mobile")), nom=str(o.get("nom") or x["role"] or x["id"])[:40])
+        objets.append(x)
     # ni les personnes qui ne sont PAS sur place (président qui « salue », agence qui annonce : Iowa du 27/11)…
     objets = [o for o in objets if not (o["type"] in ("personne", "foule") and re.search(
         r"pr[ée]sident|ministre|gouvernement|agence|porte-parole|epa\b|trump|biden|macron|maire|pr[ée]fet|journalist|t[ée]l[ée]spect",
@@ -105,7 +175,7 @@ def valider(d, script, journal=print):
             while any(abs(o["position"] - x) < 46 for x in batis):
                 o["position"] += 46
             batis.append(o["position"])
-        elif o["type"] not in ("personne", "foule", "arbre", "muret", "mur"):   # véhicules : l'un derrière l'autre sur leur voie
+        elif o["type"] not in ("personne", "foule", "arbre", "muret", "mur", "sur_mesure") and "z" not in o:   # véhicules : l'un derrière l'autre sur leur voie
             prises = voies.setdefault(o["voie"], [])
             while any(abs(o["position"] - x) < 9 for x in prises):
                 o["position"] -= 11
@@ -122,7 +192,7 @@ def valider(d, script, journal=print):
         for a in p.get("actions") or []:
             if not isinstance(a, dict) or a.get("faire") not in ACTIONS or a.get("objet") not in ids:
                 continue
-            if a["faire"] in ("heurter", "arroser") and a.get("cible") not in ids - {a["objet"]}:
+            if a["faire"] in ("heurter", "arroser", "rejoindre", "emmener") and a.get("cible") not in ids - {a["objet"]}:
                 continue
             typ_o = next((o["type"] for o in objets if o["id"] == a["objet"]), "")
             if a["faire"] in ("voler", "tomber") and typ_o not in ("avion", "helico", "aigle", "oiseau", "fusee", "satellite"):
@@ -132,6 +202,8 @@ def valider(d, script, journal=print):
             for cle in ("vers_position", "altitude"):
                 if _num(a.get(cle)) is not None:
                     x[cle] = max(-400.0, min(200.0, _num(a[cle])))
+            if _num(a.get("vers_z")) is not None:
+                x["vers_z"] = max(-150.0, min(150.0, _num(a["vers_z"])))
             if a.get("vers_voie") is not None:
                 x["vers_voie"] = int(min(3, max(1, _num(a.get("vers_voie"), 1))))
             if a.get("cible"):
@@ -159,17 +231,68 @@ def valider(d, script, journal=print):
                 objets=objets, plans=plans)
 
 
+CONSIGNE_INTEGRALE = """Tu RELIS le scénario d'une reconstitution 3D d'un événement RÉEL, face au texte de la vidéo et aux
+articles. La reconstitution doit montrer TOUT l'événement, dans son entièreté. Cherche :
+1) les éléments du LIEU qui manquent (route qui croise, passage à niveau, barrière, pont, quai, rive, bâtiment cité…) ;
+2) chaque personne, véhicule, animal ou objet SUR PLACE dont parlent les faits et qui n'est pas dans "objets" ;
+3) chaque geste raconté qui n'est pas joué (quelqu'un court vers, tire, porte, sort, soigne, tombe, saute, freine…) ;
+4) les ERREURS : mauvaise cible d'un choc, objet au mauvais endroit (sur les rails, sur la route), lieu d'APRÈS posé dans la
+   scène (hôpital, tribunal), action inventée, ordre faux.
+Puis rends le scénario COMPLET et CORRIGÉ, au même format que celui reçu (mêmes clés "decor", "moment", "objets", "plans"),
+avec les objets "sur_mesure" fabriqués pièce par pièce pour ce qui n'existe pas dans les types. N'invente AUCUN fait.
+Réponds uniquement en JSON : {"manques": ["ce qui manquait ou était faux, en quelques mots"], "decor": …, "moment": …,
+"objets": […], "plans": […]}"""
+
+
+def _resume(r):
+    return {"decor": r.get("decor"), "moment": r.get("moment"), "objets": r["objets"],
+            "plans": [dict(phrase=p["phrase"], cadre=p.get("cadre"), etiquette=p.get("etiquette") or "",
+                           actions=[{k: v for k, v in a.items() if k != "phrase"} for a in p["actions"]]) for p in r["plans"]]}
+
+
+def relire(r, script, articles, journal=print, auteur=""):
+    """2e passe (04/12, vidéo du sauvetage de Da Nang : pas de passage à niveau, deux motos qui se percutent au lieu de la
+    barrière, le sauveteur qui ne bouge jamais, l'hôpital posé sur les rails) : une autre IA liste ce qui manque ou ce qui
+    est faux et rend le scénario complet. Gardé seulement s'il est valable et ne perd aucune phrase jouée."""
+    import json
+    phrases = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))
+    faits = " ".join(f"{a.get('titre', '')} {a.get('texte') or ''}" for a in articles or [])[:7000]
+    question = f"PHRASES :\n{phrases}\n\nSCÉNARIO :\n{json.dumps(_resume(r), ensure_ascii=False)}\n\nARTICLES :\n{faits}"
+    d = None
+    for exclure in ((auteur.split(":")[0],) if auteur else (), ()):      # une AUTRE IA que l'auteur, sinon la même
+        try:
+            d, qui = ia.demander_json(CONSIGNE_INTEGRALE, question, temperature=0.2, max_tokens=9000, journal=journal,
+                                      grand=True, exclure=exclure)
+            break
+        except Exception as e:
+            erreur = str(e)[:80]
+    if d is None:
+        journal(f"  relecture du scénario impossible ({erreur})")
+        return r
+    nouveau = valider(d, script, journal)
+    joues = lambda x: {p["phrase"] for p in x["plans"] if p["actions"]}
+    if not nouveau or not joues(r) <= joues(nouveau) | {0}:
+        journal(f"  relecture du scénario par {qui} : version moins complète, la 1re est gardée")
+        return r
+    m = [str(x)[:80] for x in d.get("manques") or [] if str(x).strip()][:8]
+    ajoutes = [o["id"] for o in nouveau["objets"] if o["id"] not in {x["id"] for x in r["objets"]}]
+    journal(f"  🧩 relecture du scénario par {qui} : {len(m)} manque(s) corrigé(s)" + (f" ({' ; '.join(m)})" if m else "")
+            + (f" · ajoutés : {', '.join(ajoutes)}" if ajoutes else ""))
+    return nouveau
+
+
 def ecrire(script, articles, journal=print):
     """Scénario de reconstitution validé, ou None (IA indisponible, rien d'utilisable)."""
     phrases = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))
     faits = " ".join(f"{a.get('titre', '')} {a.get('texte') or ''}" for a in articles or [])[:7000]
     try:
-        d, qui = ia.demander_json(CONSIGNE, f"PHRASES :\n{phrases}\n\nARTICLES :\n{faits}", temperature=0.3, max_tokens=3500, journal=journal)
+        d, qui = ia.demander_json(CONSIGNE, f"PHRASES :\n{phrases}\n\nARTICLES :\n{faits}", temperature=0.3, max_tokens=9000, journal=journal, grand=True)
     except Exception as e:
         journal(f"  scénario de reconstitution impossible ({str(e)[:80]})")
         return None
     r = valider(d, script, journal)
     if r:
+        r = relire(r, script, articles, journal, auteur=qui)
         journal(f"  scénario de reconstitution par {qui} : décor {r['decor']} · {len(r['objets'])} objet(s) · "
                 f"{len(r['plans'])} plan(s) · {sum(len(p['actions']) for p in r['plans'])} action(s)")
     else:

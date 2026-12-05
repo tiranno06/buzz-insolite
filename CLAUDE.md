@@ -1400,3 +1400,29 @@ estrade, pupitre, table du témoin, public) ; famille « procès » pour une aud
 5) phrase coupée (« dirige Nvidia depuis. ») = règle `phrase_coupee` ; plus jamais de Markdown (`coherence.sans_markdown`) ;
 jamais de coupe après « : » ni après un verbe de parole ; un chiffre affiché doit être DIT dans sa phrase
 (`realisateur.valider`) ; épingle toujours posée ; « LE BILAN » seulement s'il y a un bilan. Tests : `TestProfondeurNvidia`.
+
+## Reconstitution INTÉGRALE (04-05/12, vidéo du sauvetage sur les rails de Da Nang : « rien ne va », puis « tout doit être créé même si ce n'est pas un modèle en mémoire »)
+Défauts de la vidéo : pas de passage à niveau, DEUX motos qui se percutent (le texte disait « percute la barrière » :
+`_completer` créait toujours un 2e véhicule), sauveteur qui ne bouge jamais, hôpital posé sur les rails, texte dans le désordre
+(hôpital et train qui « repart à 12h12 » AVANT le sauvetage), « freinage » et « côtes » dits deux fois, « **gras** », « rush »,
+« point kilométrique huit cent soixante-dix-sept virgule six cent quarante », « Than Nhon, cinquante-neuf ans, il… ». Règles
+pour TOUTES les vidéos :
+- **Objets FABRIQUÉS** : type `sur_mesure` (scénario de l'IA) = objet construit pièce par pièce (boîte, cylindre, sphère, cône,
+  plaque ; taille réelle, position, rotation, couleur), 30 pièces au plus, bornées (`reconstitution.pieces_sures`) ;
+  `FABRIQUES.sur_mesure` dans scenes3d.js. La consigne demande de fabriquer TOUT ce que la bibliothèque n'a pas (barrière,
+  passage à niveau, quai, échafaudage…), avec `z` (place sur le côté) et `cap`.
+- **Gestes** `rejoindre` (aller jusqu'à quelqu'un) et `emmener` (le porteur va à `vers`, l'autre suit à 0,9 m) ; cible
+  obligatoire (règle P11) ; dans `PEUT`, `DUREES`, `ACTIONS_3D`.
+- **Relecture du scénario** (`reconstitution.relire`) par une AUTRE IA : ce qui manque du lieu, des acteurs, des gestes, les
+  erreurs (mauvaise cible, lieu d'après) → scénario complet, gardé seulement s'il est valable et ne perd aucune phrase jouée.
+  Scénario complet = `_scenario_complet` : plus d'ajouts automatiques qui le contrediraient ; 24 objets, 40 actions.
+- **Cible du choc = celle du texte** (`gabarits.obstacle_dit`, `_cible_du_choc`, `_cibles_reelles`) : barrière (fabriquée),
+  glissière, mur, arbre, poteau, pilier ; un autre véhicule seulement s'il est NOMMÉ ou si le texte dit « collision » ; sinon
+  rien n'est inventé (« perd le contrôle » seul = dérapage).
+- Règle **E9** (physique) : un lieu d'APRÈS (hôpital) n'est jamais posé dans la scène s'il n'y joue aucun rôle ; E2 : un
+  bâtiment sans place est posé à côté des voies (z = -26). 46 règles.
+- **Texte** (`coherence`) : `ordre_du_recit` (une IA remet le récit dans l'ordre des faits, même ensemble de phrases, la moitié
+  au plus déplacée ; sans IA, une phrase d'après-coup — hôpital, diagnostic, départ, distinction — placée avant la dernière
+  action forte est remise après elle) ; `style_propre` (anglicismes en verbe : « il rush » → « il se rue » ; jargon « point
+  kilométrique » retiré ; « Nom, N ans, il » → sans « il » ; âge déjà dit = pas redit), appelé par `decouper` ; règle
+  « repetition » : freinage et côtes cassées dits deux fois. Tests : `TestReconstitutionIntegrale`, `TestTexteDaNang`.

@@ -27,10 +27,11 @@ OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "
              # vrais modèles Kenney (CC0) depuis le 27/11
              "taxi", "camionnette", "tracteur", "bulldozer", "barriere_chantier", "cloture_chantier", "benne", "poteau", "panneau_stop", "panneau_danger", "portique", "lampadaire", "pile_pont", "gyrophare_chantier", "usine_batiment", "cheminee", "cuve", "chateau_eau", "eolienne", "panneaux_solaires", "fusee", "satellite", "chien", "chat", "loup", "renard", "cheval", "vache", "mouton", "cochon", "lama", "zebre", "aigle", "oiseau", "poussin", "poisson", "piranha", "baleine", "debris", "plot", "soldat", "vedette", "barque", "voilier", "conteneur", "tgv",
              "wagon_citerne", "palmier", "rocher", "maison", "immeuble", "gratte_ciel", "entrepot",
-             "hopital", "banque", "magasin", "residence", "feu_tricolore", "panneau")
+             "hopital", "banque", "magasin", "residence", "feu_tricolore", "panneau",
+             "sur_mesure")                     # (04/12) objet FABRIQUÉ pièce par pièce (reconstitution.pieces_sures)
 ACTIONS_3D = ("avancer", "heurter", "changer_voie", "tourner", "se_coucher", "bruler", "exploser", "tomber", "voler", "couler",
               "apparaitre", "disparaitre", "eteindre", "deverser", "freiner", "deraper", "tonneau", "effondrer", "arroser", "fuir",
-              "inonder", "trembler", "tempete")
+              "inonder", "trembler", "tempete", "rejoindre", "emmener")
 DECORS = ("autoroute", "route", "ville", "place", "usine", "foret", "mer", "port", "plage", "piste", "voie_ferree", "campagne", "studio", "stade", "montagne", "desert", "riviere", "aeroport", "gare", "tribunal", "interieur", "ferme", "espace")
 COULEURS = ("orange", "rouge", "jaune", "bleu", "vert", "violet", "gris")
 
@@ -245,10 +246,17 @@ def valider(d, script, articles, journal=print):
                 for q in sc.get("points") or [])):
             raison = "courbe : points absents ou inventés"
         elif t == "3d":
-            sc["objets"] = [o for o in sc.get("objets") or [] if isinstance(o, dict) and o.get("type") in OBJETS_3D and o.get("id")][:12]
+            # (04/12, reconstitution INTÉGRALE : « tout l'événement, chaque élément ») 24 objets et 40 actions au plus
+            from .reconstitution import pieces_sures
+            sc["objets"] = [o for o in sc.get("objets") or [] if isinstance(o, dict) and o.get("type") in OBJETS_3D and o.get("id")][:24]
+            for o in sc["objets"]:
+                if o["type"] == "sur_mesure":
+                    o["pieces"] = pieces_sures(o.get("pieces"))
+            sc["objets"] = [o for o in sc["objets"] if o["type"] != "sur_mesure" or o["pieces"]]
             ids = {o["id"] for o in sc["objets"]}
             sc["actions"] = [a for a in sc.get("actions") or [] if isinstance(a, dict) and a.get("faire") in ACTIONS_3D
-                             and a.get("objet") in ids and (a.get("faire") != "heurter" or a.get("cible") in ids)][:20]
+                             and a.get("objet") in ids and (a.get("faire") not in ("heurter", "rejoindre", "emmener")
+                                                            or a.get("cible") in ids - {a.get("objet")})][:40]
             sc["decor"] = sc.get("decor") if sc.get("decor") in DECORS else "route"
             if not sc["objets"]:
                 raison = "reconstitution sans objet"
@@ -804,10 +812,15 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             for x in sc["actions"]:
                 act = dict(x, a=round(quand(x.get("phrase"), 0.2) + float(x.get("retard") or 0), 2), d=float(x.get("duree") or 1.2))
                 o = next((o for o in objets if o["id"] == x["objet"]), {})
-                if x["faire"] in ("avancer", "changer_voie", "voler", "tomber") or (x["faire"] in ("freiner", "deraper", "tonneau", "fuir")
-                                                                                    and x.get("vers_position") is not None):
+                if x["faire"] == "emmener" and (x.get("vers_position") is not None or x.get("vers_z") is not None):
+                    act["vers"] = [float(x.get("vers_position", o.get("x", 0))),
+                                   float(x["vers_z"]) if x.get("vers_z") is not None else o.get("z", 0)]
+                elif x["faire"] in ("avancer", "changer_voie", "voler", "tomber") or (x["faire"] in ("freiner", "deraper", "tonneau", "fuir")
+                                                                                    and (x.get("vers_position") is not None or x.get("vers_z") is not None)):
                     vx = float(x.get("vers_position", o.get("x", 0) + 40))
                     vz = _voie_z(x.get("vers_voie"), voies) if x.get("vers_voie") else o.get("z", 0)
+                    if x.get("vers_z") is not None:          # (04/12) destination sur le côté : traverser, sortir des rails
+                        vz = float(x["vers_z"])
                     act["vers"] = [vx, vz] + ([float(x.get("altitude", 0))] if x["faire"] in ("voler", "tomber") else [])
                 actions.append(act)
             for o in objets:                                # « apparaitre » : invisible jusqu'à sa phrase (barrières, renforts)

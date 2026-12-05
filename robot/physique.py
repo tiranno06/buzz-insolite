@@ -41,7 +41,7 @@ TAILLE = {"voiture": 4.5, "taxi": 4.5, "police": 4.8, "moto": 2.2, "camionnette"
           "citerne": 12, "bus": 12, "train": 40, "bateau": 20, "batiment": 30, "entrepot": 46, "immeuble": 24, "residence": 24,
           "hopital": 30, "banque": 20, "magasin": 18, "maison": 14, "batiment_officiel": 34, "usine_batiment": 30,
           "chien": 0.9, "chat": 0.5, "loup": 1.4, "renard": 0.9, "cheval": 2.3, "vache": 2.4, "mouton": 1.3, "cochon": 1.3,
-          "lama": 1.7, "zebre": 2.3, "fusee": 50, "satellite": 8, "aigle": 2.0, "oiseau": 0.4, "poussin": 0.25, "poisson": 0.6, "piranha": 0.4, "baleine": 25}
+          "lama": 1.7, "zebre": 2.3, "sur_mesure": 4, "fusee": 50, "satellite": 8, "aigle": 2.0, "oiseau": 0.4, "poussin": 0.25, "poisson": 0.6, "piranha": 0.4, "baleine": 25}
 
 # qui peut faire quoi (règles P1 à P11)
 PEUT = {
@@ -52,6 +52,9 @@ PEUT = {
     "arroser": lambda t: t in ("pompiers", "helico"),
     "freiner": lambda t: t in ROUTIERS or t == "train",
     "deraper": lambda t: t in ROUTIERS,
+    # (04/12, reconstitution intégrale) aller jusqu'à quelqu'un, l'emmener avec soi : personnes, animaux, véhicules, objets fabriqués
+    "rejoindre": lambda t: t in HUMAINS or t in ANIMAUX or t in VEHICULES or t == "sur_mesure",
+    "emmener": lambda t: t in HUMAINS or t in ANIMAUX or t in VEHICULES or t == "sur_mesure",
     "changer_voie": lambda t: t in ROUTIERS,
     "tonneau": lambda t: t in ROUTIERS,
     "avancer": lambda t: t not in FIXES,
@@ -92,6 +95,8 @@ REGLES = [
     ("E4", "Un bateau seul sur une route : le décor devient un port ; un train : la voie ferrée ; un avion qui s'écrase : la campagne."),
     ("E5", "Les secours se garent sur la voie de droite, à distance du feu ou de l'explosion (jamais dedans)."),
     ("E6", "Les positions restent dans la scène filmée (entre -400 m et +200 m)."),
+    ("E9", "Un lieu d'APRÈS (l'hôpital où l'on soigne ensuite) n'est jamais posé dans la scène de l'événement s'il n'y joue aucun rôle ; "
+           "un bâtiment n'est jamais sur la chaussée ni sur les rails."),
     ("E7", "Dans une salle (tribunal, intérieur), tout reste dans la pièce ; sur un stade, sur le terrain ; aucun véhicule dans une salle."),
     ("E8", "Dans une salle d'audience (tribunal, audition), le personnage principal est à la table du témoin face à l'estrade, "
            "les autres personnes sur l'estrade face à lui, la foule sur les chaises du public ; aucun bâtiment dans la salle."),
@@ -144,7 +149,7 @@ def appliquer(sc, journal=print, texte="", phrases=None):
     propres = []
     for a in actions:
         t, f = types[a["objet"]], a.get("faire")
-        if f in ("heurter", "arroser") and (a.get("cible") not in types or a.get("cible") == a["objet"]):
+        if f in ("heurter", "arroser", "rejoindre", "emmener") and (a.get("cible") not in types or a.get("cible") == a["objet"]):
             note("P11", f"{a['objet']} {f} sans cible valable → retiré"); continue
         if f in PEUT and not PEUT[f](t):
             nouveau = REMPLACE.get((f, "v" if t in VEHICULES else "b" if t in BATIS else "h" if t in HUMAINS else ""))
@@ -385,6 +390,13 @@ def appliquer(sc, journal=print, texte="", phrases=None):
         if float(a.get("retard") or 0) > 4.5:
             a["retard"] = 4.5
 
+    # ---- E9 : un lieu d'après n'est pas dans la scène (04/12 : « À l'hôpital, les médecins diagnostiquent… » → hôpital sur les rails)
+    if sc.get("decor") not in ("interieur", "tribunal", "ville", "place"):
+        for o in [o for o in objets if o.get("type") == "hopital"]:
+            role = [a for a in actions if (a["objet"] == o["id"] or a.get("cible") == o["id"]) and a.get("faire") != "apparaitre"]
+            if not role:
+                objets.remove(o); actions = [a for a in actions if a["objet"] != o["id"]]
+                note("E9", f"{o['id']} : l'hôpital où l'on soigne ensuite n'est pas sur le lieu de l'événement")
     # ---- E : l'espace
     voies, batis = {}, []
     taille = lambda t: TAILLE.get(t, 6)
@@ -393,6 +405,10 @@ def appliquer(sc, journal=print, texte="", phrases=None):
         if o.get("position") is not None:
             o["position"] = max(-400.0, min(200.0, float(o["position"])))
         if t in BATIS:
+            # (04/12, sauvetage de Da Nang : l'hôpital posé SUR les rails, faute de « z ») un bâtiment sans place sur le côté
+            # est mis hors de la chaussée et des voies
+            if o.get("z") is None and sc.get("decor") not in ("usine", "place", "tribunal", "interieur"):
+                o["z"] = -26; note("E2", f"{o['id']} posé à côté de la route / des voies")
             if o.get("z") is not None and abs(float(o["z"])) < 12 and sc.get("decor") not in ("usine", "place"):
                 o["z"] = -26; note("E2", f"{o['id']} retiré de la chaussée")
             pos, z, l = float(o.get("position") or 0), float(o.get("z") or 0), taille(t)

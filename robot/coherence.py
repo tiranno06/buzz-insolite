@@ -286,6 +286,94 @@ def decimales_francaises(script, journal=print):
     return n
 
 
+# (04/12, vidéo du sauvetage de Da Nang) : « Il **rush vers les rails** », « au point kilométrique huit cent soixante-dix-sept
+# virgule six cent quarante », « Than Nhon, cinquante-neuf ans, il quitte son scooter » (âge redit + « il » en trop)
+ANGLICISMES = ((r"\b(il|elle|on|qui) rush(?:e|es)?\b", r"\1 se rue"), (r"\b(ils|elles|qui) rushent\b", r"\1 se ruent"),
+               (r"\b(il|elle|on|qui) check(?:e|es)?\b", r"\1 vérifie"), (r"\ble rush\b", "la ruée"),
+               (r"\bfake news\b", "fausses informations"), (r"\bbreaking news\b", "dernière minute"),
+               (r"\bchallenge\b", "défi"), (r"\bchallenges\b", "défis"), (r"\bdeal\b", "accord"), (r"\btrend\b", "tendance"),
+               (r"\bsponsoris", "parrain"), (r"\bbackstage\b", "coulisses"), (r"\bhashtag officiel\b", "mot-clé officiel"))
+JARGON = r",?\s*(?:au|à hauteur du|au niveau du) (?:point kilométrique|PK)\b[^,.;]*"
+AGE = r"(?:\d{1,3}|[a-zéèêàâûîôç-]+(?:[- ][a-zéèêàâûîôç]+){0,3}) ans"
+
+
+def style_propre(script, journal=print, appliquer=True):
+    """Anglicismes, jargon (point kilométrique), « Nom, N ans, il » et âge redit : indices des phrases fautives (corrigées
+    si `appliquer`). Ni l'accroche ni la question ne changent de sens : seul le mot fautif est remplacé ou retiré."""
+    ph = script.get("phrases") or []
+    fautives, ages = [], set()
+    for i, p in enumerate(ph):
+        e = p.get("ecrit") or ""
+        nouveau = e
+        for motif, rempl in ANGLICISMES:
+            nouveau = re.sub(motif, rempl, nouveau, flags=re.I)
+        nouveau = re.sub(JARGON, "", nouveau, flags=re.I)
+        m = re.match(rf"^((?:[A-ZÀ-Ý][\w'’-]+ ?){{1,3}}), ({AGE}), (?:il|elle) ", nouveau)
+        if m:                                          # « Than Nhon, 59 ans, il quitte » → « Than Nhon, 59 ans, quitte »
+            nouveau = f"{m.group(1).strip()}, {m.group(2)}, " + nouveau[m.end():]
+        m = re.match(rf"^((?:[A-ZÀ-Ý][\w'’-]+ ?){{1,3}}), ({AGE}),\s*", nouveau)
+        if m:
+            nom = m.group(1).strip().lower()
+            if nom in ages:                            # âge déjà dit : pas redit
+                nouveau = m.group(1).strip() + " " + nouveau[m.end():]
+            ages.add(nom)
+        nouveau = re.sub(r"\s{2,}", " ", re.sub(r"\s+([,.])", r"\1", nouveau)).strip()
+        if nouveau[:1].islower() and e[:1].isupper():
+            nouveau = nouveau[0].upper() + nouveau[1:]
+        if nouveau != e:
+            fautives.append(i)
+            if appliquer:
+                journal(f"  📏 cohérence : style corrigé (« {e[:50]} » → « {nouveau[:50]} »)")
+                p["ecrit"] = p["voix"] = nouveau
+    return fautives
+
+
+CONSIGNE_ORDRE = """Voici les phrases numérotées d'une vidéo qui raconte un événement réel. La phrase 0 (accroche) et la dernière
+(question) restent à leur place. Remets les AUTRES dans l'ordre où les choses se sont PASSÉES (ce qui arrive avant d'abord ; le
+bilan, l'hôpital, l'enquête, les réactions et la suite après l'action), sans rien réécrire. Une phrase d'explication reste juste
+après ce qu'elle explique. Réponds uniquement en JSON : {"ordre": [numéros dans le nouvel ordre, SANS 0 ni la dernière]}"""
+
+APRES_COUP = r"[àa] l['’]h[ôo]pital|diagnostiqu|repart\w* [àa] \d|retard de \d|distinction|r[ée]compens"
+ACTION_FORTE = CHOC + r"|\btire\b|\btir[ée]e? (?:des|hors)|\bsauv[ée]e?\b|arrach|\bplonge|\bsaute\b|\bfonce\b"
+
+
+def ordre_du_recit(script, journal=print):
+    """(04/12, Da Nang : l'hôpital, le bilan des blessures et le train qui « repart à 12h12 » racontés AVANT que le sauveteur
+    tire son ami des rails) : une IA remet le récit dans l'ordre des faits ; gardé seulement si c'est le même ensemble de
+    phrases et que la moitié au plus a bougé. Sans IA : une phrase d'après-coup placée avant la dernière phrase d'ACTION est
+    remise juste après elle."""
+    from . import ia
+    ph = script.get("phrases") or []
+    n = len(ph)
+    if n < 5:
+        return 0
+    milieu = list(range(1, n - 1))
+    ordre = None
+    try:
+        liste = "\n".join(f"{i}. {p.get('ecrit') or ''}" for i, p in enumerate(ph))
+        d, qui = ia.demander_json(CONSIGNE_ORDRE, liste, temperature=0.1, max_tokens=600, journal=lambda *a: None, grand=True)
+        o = [int(x) for x in (d.get("ordre") or []) if str(x).lstrip("-").isdigit()]
+        if sorted(o) == milieu and o != milieu and sum(a != b for a, b in zip(o, milieu)) <= len(milieu) // 2 + 1:
+            ordre = o
+    except Exception:
+        ordre = None
+    if ordre is None:                                   # secours sans IA
+        actions = [i for i in milieu if re.search(ACTION_FORTE, (ph[i].get("ecrit") or "").lower())]
+        if not actions:
+            return 0
+        der = actions[-1]
+        avant = [i for i in milieu if i < der and re.search(APRES_COUP, (ph[i].get("ecrit") or "").lower())]
+        if not avant:
+            return 0
+        reste = [i for i in milieu if i not in avant]
+        k = reste.index(der) + 1
+        ordre = reste[:k] + avant + reste[k:]
+    script["phrases"] = [ph[0]] + [ph[i] for i in ordre] + [ph[-1]]
+    bouges = sum(a != b for a, b in zip(ordre, milieu))
+    journal(f"  📏 cohérence : récit remis dans l'ordre des faits ({bouges} phrase(s) déplacée(s))")
+    return bouges
+
+
 def decouper(script, journal=print):
     """(Gizeh r18 du 30/11, pourtant 100/100 : « le ministère de la Santé a levé son niveau d'alerte à l'état d'urgence le
     procureur général a ouvert une instruction judiciaire des analyses ADN sont en cours… Le bilan grimpe à 31 morts » : QUATRE
@@ -297,6 +385,7 @@ def decouper(script, journal=print):
     # vérification des sources ; sans verbe juste après « La maire », la coupe d'ici ne le voyait pas) : les phrases collées
     # par une majuscule sont d'abord rouvertes par un point
     n = sans_markdown(script, journal)
+    n += len(style_propre(script, journal))
     n += _phrases_collees(script, journal)
     n += decimales_francaises(script, journal)
     ph = script.get("phrases") or []
@@ -397,6 +486,7 @@ def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
                 nouveau = re.sub(motif, rempl, p.get(k) or "", flags=re.I)
                 if nouveau != (p.get(k) or ""):
                     p[k] = nouveau; n += 1
+    n += ordre_du_recit(script, journal)                # (04/12, Da Nang) le récit dans l'ordre des faits
     ph = script.get("phrases") or []
     n += _sans_remplissage(script, journal, duree_min)
     n += _bilan_sans_contradiction(script, journal)

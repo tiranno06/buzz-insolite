@@ -2533,3 +2533,133 @@ class TestProfondeurNvidia(unittest.TestCase):
         self.assertEqual(familles.famille_du_texte(
             "Le patron de Nvidia est auditionné sous serment par une commission d'enquête du Sénat sur la contrebande de puces."),
             "proces")
+
+
+class TestReconstitutionIntegrale(unittest.TestCase):
+    """04-05/12 (sauvetage sur les rails de Da Nang) : la reconstitution montre TOUT l'événement, ce que la bibliothèque n'a
+    pas est fabriqué pièce par pièce, la cible du choc est celle du texte, rien n'est inventé, aucun lieu d'après sur place."""
+    def _script(self, phrases):
+        return {"phrases": [{"ecrit": p} for p in phrases]}
+
+    def test_pieces_bornees(self):
+        from robot.reconstitution import pieces_sures, taille_sur_mesure
+        p = pieces_sures([dict(forme="boite", taille=[1000, -3, "x"], pos=[500, 0, 0], couleur="rouge"),
+                          dict(forme="dragon"), "rien"] + [dict(forme="sphere")] * 40)
+        self.assertEqual(p[0]["taille"], [300.0, 0.05, 1.0])
+        self.assertEqual(p[0]["pos"][0], 60.0)
+        self.assertEqual(p[0]["couleur"], "#9aa0a6")
+        self.assertEqual(len(p), 30)
+        self.assertGreater(taille_sur_mesure(p), 0)
+
+    def test_valider_garde_le_sur_mesure_et_les_gestes(self):
+        from robot.reconstitution import valider
+        sc = self._script(["Accroche.", "Un train arrive.", "Un homme court vers son ami.", "Il l'emmène hors des rails.", "Et toi ?"])
+        d = dict(decor="voie_ferree", objets=[
+            dict(id="barriere", type="sur_mesure", pieces=[dict(forme="boite", taille=[6, 0.2, 0.2], pos=[0, 1, 0])], nom="barrière"),
+            dict(id="vide", type="sur_mesure", pieces=[]),
+            dict(id="h", type="personne", z=-8, cap=90), dict(id="ami", type="personne", z=0)],
+            plans=[dict(phrase=2, actions=[dict(objet="h", faire="rejoindre", cible="ami")]),
+                   dict(phrase=3, actions=[dict(objet="h", faire="emmener", cible="ami", vers_z=-10),
+                                           dict(objet="h", faire="rejoindre", cible="inconnu")])])
+        r = valider(d, sc, journal=lambda *a: None)
+        ids = [o["id"] for o in r["objets"]]
+        self.assertIn("barriere", ids); self.assertNotIn("vide", ids)
+        h = next(o for o in r["objets"] if o["id"] == "h")
+        self.assertEqual((h["z"], h["cap"]), (-8, 90))
+        acts = [a for p in r["plans"] for a in p["actions"]]
+        self.assertEqual([a["faire"] for a in acts], ["rejoindre", "emmener"])   # le geste sans vraie cible est retiré
+        self.assertEqual(acts[1]["vers_z"], -10)
+
+    def test_relire_ne_perd_jamais_une_phrase(self):
+        from robot import reconstitution as R
+        sc = self._script(["Accroche.", "Le train arrive.", "Il freine.", "Et toi ?"])
+        r = R.valider(dict(objets=[dict(id="t", type="train")], plans=[dict(phrase=1, actions=[dict(objet="t", faire="avancer")]),
+                                                                        dict(phrase=2, actions=[dict(objet="t", faire="freiner")])]),
+                      sc, journal=lambda *a: None)
+        moins = dict(objets=[dict(id="t", type="train")], plans=[dict(phrase=1, actions=[dict(objet="t", faire="avancer")])])
+        plus = dict(manques=["personne sur les rails"], objets=[dict(id="t", type="train"), dict(id="p", type="personne", z=0)],
+                    plans=[dict(phrase=1, actions=[dict(objet="t", faire="avancer")]),
+                           dict(phrase=2, actions=[dict(objet="t", faire="freiner"), dict(objet="p", faire="fuir")])])
+        with mock.patch.object(R.ia, "demander_json", return_value=(moins, "x:1")):
+            self.assertIs(R.relire(r, sc, [], journal=lambda *a: None, auteur="y:2"), r)
+        with mock.patch.object(R.ia, "demander_json", return_value=(plus, "x:1")):
+            self.assertIn("p", [o["id"] for o in R.relire(r, sc, [], journal=lambda *a: None)["objets"]])
+        with mock.patch.object(R.ia, "demander_json", side_effect=RuntimeError("panne")):
+            self.assertIs(R.relire(r, sc, [], journal=lambda *a: None), r)
+
+    def test_cible_du_choc_selon_le_texte(self):
+        from robot.gabarits import _cible_du_choc
+        moto = dict(id="m", type="moto", voie=1)
+        a = [moto]
+        self.assertEqual(_cible_du_choc("La moto percute la barrière du passage à niveau.", a, moto), "obstacle")
+        self.assertEqual(a[-1]["type"], "sur_mesure")                     # barrière fabriquée, pas une 2e moto
+        a = [moto]
+        self.assertIsNone(_cible_du_choc("Le motard perd le contrôle et percute.", a, moto))   # rien d'inventé
+        self.assertEqual(len(a), 1)
+        a = [dict(id="c", type="citerne")]
+        self.assertEqual(_cible_du_choc("La citerne est percutée par une voiture.", a, a[0]), "autre")
+        a = [dict(id="v", type="voiture")]
+        self.assertIsNone(_cible_du_choc("Le véhicule percute violemment.", a, a[0]))
+
+    def test_physique_hopital_et_gestes(self):
+        from robot import physique
+        sc = dict(type="3d", decor="voie_ferree", objets=[
+            dict(id="h", type="personne", position=0, z=-6), dict(id="ami", type="personne", position=0, z=0),
+            dict(id="hop", type="hopital", position=30), dict(id="gare", type="batiment", position=60)],
+            actions=[dict(objet="h", faire="rejoindre", cible="ami", t=2, duree=2),
+                     dict(objet="h", faire="emmener", cible="ami", t=4, duree=2, vers=[0, -8])])
+        physique.appliquer(sc, journal=lambda *a: None)
+        ids = [o["id"] for o in sc["objets"]]
+        self.assertNotIn("hop", ids)                                      # E9 : l'hôpital d'après n'est pas sur les rails
+        self.assertEqual(next(o for o in sc["objets"] if o["id"] == "gare").get("z"), -26)   # E2 : bâtiment à côté des voies
+        self.assertEqual([a["faire"] for a in sc["actions"]], ["rejoindre", "emmener"])
+        self.assertIn("sur_mesure", physique.TAILLE)
+        for f in ("rejoindre", "emmener"):
+            self.assertIn(f, physique.PEUT)
+
+
+class TestTexteDaNang(unittest.TestCase):
+    """04/12 (sauvetage de Da Nang) : anglicisme, jargon, âge redit, récit dans le désordre, même fait dit deux fois."""
+    def _sc(self, phrases):
+        return {"phrases": [{"ecrit": p, "voix": p} for p in phrases]}
+
+    def test_style_propre(self):
+        from robot.coherence import style_propre
+        sc = self._sc(["Une seconde avant le train !", "Than Nhon, 59 ans, le voit et fonce.",
+                       "Un passage à niveau, au point kilométrique huit cent soixante-dix-sept, près de Tam Anh, sonne.",
+                       "Il rush vers les rails.", "Than Nhon, cinquante-neuf ans, il quitte son scooter.", "Le rush des soldes.", "Et toi ?"])
+        style_propre(sc, journal=lambda *a: None)
+        e = [p["ecrit"] for p in sc["phrases"]]
+        self.assertEqual(e[1], "Than Nhon, 59 ans, le voit et fonce.")
+        self.assertEqual(e[2], "Un passage à niveau, près de Tam Anh, sonne.")
+        self.assertEqual(e[3], "Il se rue vers les rails.")
+        self.assertEqual(e[4], "Than Nhon quitte son scooter.")
+        self.assertEqual(e[5], "La ruée des soldes.")
+        self.assertEqual(sc["phrases"][3]["voix"], e[3])
+
+    def test_ordre_sans_ia(self):
+        from robot import coherence as C
+        sc = self._sc(["Une seconde avant le train !", "Un motard percute la barrière.", "Le train repart à 12h12.",
+                       "À l'hôpital, les médecins diagnostiquent trois côtes fracturées.", "Than Nhon le tire des rails.",
+                       "Et toi ?"])
+        from robot import ia
+        with mock.patch.object(ia, "demander_json", side_effect=RuntimeError("pas d'IA")):
+            C.ordre_du_recit(sc, journal=lambda *a: None)
+        e = [p["ecrit"] for p in sc["phrases"]]
+        self.assertEqual(e[2], "Than Nhon le tire des rails.")              # le sauvetage avant l'hôpital et le départ du train
+        self.assertEqual((e[0], e[-1]), ("Une seconde avant le train !", "Et toi ?"))
+
+    def test_ordre_ia_refuse_un_melange(self):
+        from robot import coherence as C, ia
+        sc = self._sc(["A.", "B un.", "C deux.", "D trois.", "E quatre.", "F ?"])
+        with mock.patch.object(ia, "demander_json", return_value=({"ordre": [1, 2, 9, 4]}, "x")):
+            self.assertEqual(C.ordre_du_recit(sc, journal=lambda *a: None), 0)
+        with mock.patch.object(ia, "demander_json", return_value=({"ordre": [2, 1, 3, 4]}, "x")):
+            self.assertEqual(C.ordre_du_recit(sc, journal=lambda *a: None), 2)
+        self.assertEqual(sc["phrases"][1]["ecrit"], "C deux.")
+
+    def test_freinage_dit_deux_fois(self):
+        from robot.regles import repetitions
+        ph = [{"ecrit": t} for t in ["A.", "Le train arrive.", "Son freinage d'urgence évite une catastrophe.",
+                                       "Le train freine en urgence, évitant le pire.", "Et toi ?"]]
+        self.assertEqual(repetitions(ph), [(3, 2)])
