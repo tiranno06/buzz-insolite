@@ -667,7 +667,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     # ---------- 6 quater. agent « rédacteur en chef » (27/11) : dernier regard sur la vidéo finie, défaut grave = à vérifier
     def chef():
         from . import equipe
-        equipe.redacteur_en_chef(fichier, script, dossier, B, journal)
+        equipe.redacteur_en_chef(fichier, script, dossier, B, journal, articles=E.get("articles"))
     if anime and not simulation() and not secours:
         etape("chef", 95, chef)
 

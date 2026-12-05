@@ -1547,3 +1547,23 @@ Cause : deux fabrications de la même vidéo (annulation prise pour une machine 
 copie au même identifiant), fichiers vidéo (Releases) et miniatures compris ; une version déjà PUBLIÉE est gardée (sauf si
 c'est elle qu'on refait). Chaque nuit, `sante.supprimer_doublons` retire ceux qui resteraient (version la plus récente
 gardée). `publication_auto.deja_relancee` : une création annulée puis relancée n'est jamais reprise une 2e fois.
+
+## Analyse de la vidéo Nvidia r4 (05/12, 49/100 « à vérifier ») et corrections (l'auteur : « 1.2.3.4.5 »)
+Chaîne de la faute : le rédacteur en chef était un PETIT modèle (pixtral-12b) qui a jugé « grave » une phrase juste (« Trump
+n'est plus président en décembre 2026 ») → la réparation l'a remplacée par une REDITE (« Jensen Huang a reconnu… », 3 fois le
+même aveu) et la planche « 🏛️ DONALD » est restée sous la nouvelle phrase → nouveau défaut grave que la réparation ne savait
+pas corriger (seulement la 3D) → 72 min de réparation pour rien, limite de 3 versions atteinte. Règles pour TOUTES les vidéos :
+1) **rédacteur en chef** (`equipe.redacteur_en_chef`) : grands modèles qui voient d'abord (`ia.regarder_json(grand=True)`,
+`ia.petit_modele`) ; chaque image est donnée avec SA phrase (« image 5 : pendant la phrase 12 », `_image_citee` retrouve la
+phrase d'une « cinquième image ») ; un défaut grave d'un petit modèle n'est gardé que si un 2e regard d'un GRAND modèle
+(autre fournisseur) le retrouve, sinon mineur ; un défaut grave de TEXTE est vérifié avec les articles par une grande IA
+(`confirmer`, `CONSIGNE_CONFIRMER` : les articles sont la vérité du jour, jamais la mémoire de l'IA) ; motion design = normal.
+2) **réparation des planches** (`explication.refaire_planches`) : une phrase réécrite a toujours sa planche refaite ; un défaut
+d'image en motion design refait la planche de la phrase (`reparation.appliquer`).
+3) **pas de redite** (`reparation.redite`) : la phrase de remplacement reçoit tout le texte de la vidéo ; une phrase qui redit un
+fait (racines déjà dites, puis jugement d'une grande IA, `CONSIGNE_REDITE`) est refusée → la phrase fautive est retirée.
+4) **planches de secours** : rôle avant le nom (« le président Donald Trump » → planche personne, `ROLE_NOM`), nom complet de
+la phrase (`personnes_de`), jamais un prénom seul ni un mot-outil (« Si », « Malgré » : `nom_valable`, `PAS_UN_NOM`) ; planche
+vide (📰 sans nom) = rattachée à sa voisine (`sans_vide`) ; nom inventé d'un objet / action non dite d'une personne = retiré
+sans refuser la planche ; l'IA des planches recommence (2 fois au plus, raisons des refus + phrases libres) tant qu'elle
+couvre moins de 70 % des phrases. Tests : `tests/test_nvidia_r4.py`.

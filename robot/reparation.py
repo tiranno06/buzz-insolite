@@ -12,6 +12,8 @@ Maintenant, après le dernier contrôle, étape « réparation » (principal.py)
      nombres et noms propres présents dans les articles, une seule vraie phrase) ; impossible → la phrase est RETIRÉE
      (`commun.retirer_phrase`) sauf si elle porte un fait du récit ;
      image fautive (3D) → plan large puis actions de la phrase retirées (`controle.corriger_anime`, sous la garde de l'histoire) ;
+     image fautive en motion design → planche de la phrase refaite (`explication.refaire_planches`) ; une phrase réécrite
+     a toujours sa planche refaite ; une phrase réécrite qui REDIT un fait déjà dit est refusée (`redite`) → phrase retirée ;
   3. voix des phrases changées refaite, vidéo remontée, puis TOUT est revérifié (règles, histoire, rédacteur en chef) ;
      3 tours au plus ;
   4. s'il reste un défaut grave : la vidéo est REFAITE TOUT DE SUITE en corrigeant (`relancer`, creer.yml « refaire »,
@@ -27,9 +29,39 @@ VERSIONS_MAX = 3                       # -r1, -r2, -r3 : au-delà, l'auteur est 
 
 CONSIGNE_CORRIGER = """Une phrase d'une vidéo TikTok d'actualité a un défaut GRAVE (fait faux, hors sujet, absurde…). Réécris-la
 en UNE phrase simple et vraie, sur le MÊME sujet que la vidéo, avec SEULEMENT des faits présents dans les extraits d'articles
-donnés (nombres en chiffres, tutoiement si tu t'adresses au spectateur). Si les articles ne permettent pas d'écrire une phrase
-juste à cet endroit, réponds "ecrit": "".
-Réponds uniquement en JSON : {"ecrit": "..."}"""
+donnés (nombres en chiffres, tutoiement si tu t'adresses au spectateur). La phrase doit apporter un fait NOUVEAU : jamais un
+fait déjà dit dans une autre phrase du texte de la vidéo (même avec d'autres mots : « admet la contrebande » = « reconnaît que
+des puces ont été détournées »). Si les articles ne permettent pas d'écrire une phrase juste et nouvelle à cet endroit,
+réponds "ecrit": "" (la phrase sera simplement retirée, c'est très bien).
+Réponds uniquement en JSON : {"ecrit": "...", "fait_nouveau": "le fait que cette phrase est seule à dire"}"""
+
+CONSIGNE_REDITE = """Voici le texte d'une vidéo d'actualité (phrases numérotées) et une phrase CANDIDATE. La candidate dit-elle
+un fait NOUVEAU, absent de toutes les autres phrases ? Une reformulation (autres mots, même fait) n'est PAS nouvelle.
+Réponds uniquement en JSON : {"nouveau": true|false, "deja_dit_phrase": numéro ou null}"""
+
+
+def _racines(t):
+    return {w[:5] for w in re.findall(r"[a-zà-ÿ0-9]+", (t or "").lower()) if len(w) >= 4}
+
+
+def redite(nouveau, script, i, journal=print):
+    """(Nvidia r4 du 05/12 : la réparation a remplacé 2 phrases par « Jensen Huang a reconnu… » : le même aveu dit 3 fois)
+    Vrai si la phrase proposée pour la place i redit un fait d'une autre phrase de la vidéo : mots déjà dits (60 % des
+    racines), puis jugement d'une grande IA."""
+    autres = [p["ecrit"] for k, p in enumerate(script["phrases"]) if k != i]
+    a = _racines(nouveau)
+    if a and len(a & _racines(" ".join(autres))) / len(a) >= 0.6:
+        return True
+    for x in autres:                                       # une phrase précise redite (même courte, 4 mots pleins au moins)
+        b = _racines(x)
+        if len(a) >= 4 and len(b) >= 4 and len(a & b) / min(len(a), len(b)) >= 0.6:
+            return True
+    try:
+        texte = "\n".join(f"{k}. {x}" for k, x in enumerate(autres)) + f"\n\nCANDIDATE : {nouveau}"
+        d, _ = ia.demander_json(CONSIGNE_REDITE, texte, temperature=0.0, max_tokens=300, journal=lambda *a: None, grand=True)
+        return d.get("nouveau") is False
+    except Exception:
+        return False
 
 TEXTE = re.compile(r"fait|faux|fausse|erron|absurde|hors.sujet|sans rapport|n'a rien à voir|contradi|incoh[ée]ren.*texte|"
                    r"date|chiffre|nombre|introuvable|invent|phrase|texte|répét|redit|tutoie|vous", re.I)
@@ -92,15 +124,22 @@ def phrase_sure(nouveau, articles, avant=""):
 def corriger_phrase(script, i, raison, articles, journal=print, exclure=()):
     from . import regles
     p = script["phrases"][i]
-    texte = (f"SUJET : {script.get('titre', '')}\nPHRASE FAUTIVE : {p['ecrit']}\nDÉFAUT : {raison}\n"
+    video = "\n".join(f"{k}. {q['ecrit']}" for k, q in enumerate(script["phrases"]) if k != i)
+    texte = (f"SUJET : {script.get('titre', '')}\nPHRASE FAUTIVE (n° {i}) : {p['ecrit']}\nDÉFAUT : {raison}\n"
              f"PHRASE D'AVANT : {script['phrases'][i - 1]['ecrit'] if i else ''}\n"
+             f"LES AUTRES PHRASES DE LA VIDÉO (à ne jamais redire) :\n{video}\n"
              f"ARTICLES : {regles._contexte(articles, p['ecrit'] + ' ' + script.get('titre', ''), 2500)}")
     try:
         d, qui = ia.demander_json(CONSIGNE_CORRIGER, texte, temperature=0.2, exclure=exclure, journal=lambda *a: None)
     except Exception:
         return ""
     nouveau = str(d.get("ecrit") or "").strip()
-    return nouveau if phrase_sure(nouveau, articles, p["ecrit"]) else ""
+    if not phrase_sure(nouveau, articles, p["ecrit"]):
+        return ""
+    if redite(nouveau, script, i, journal):
+        journal(f"  🔧 phrase proposée refusée : elle redit un fait déjà dit (« {nouveau[:70]} »)")
+        return ""
+    return nouveau
 
 
 def appliquer(script, reparations, articles, tour, journal=print):
@@ -108,9 +147,16 @@ def appliquer(script, reparations, articles, tour, journal=print):
     from . import coherence, regles
     textes, scene, retiree = set(), False, False
     ph = script["phrases"]
+    from . import explication
+    motion = (script.get("animation") or {}).get("style") == "explication"
     for nature, k, raison in reparations:
         if retiree:
             break                                          # indices décalés : le tour suivant recalcule tout
+        if nature == "image" and k is not None and motion:
+            # (Nvidia r4 du 05/12 : planche « DONALD » jamais réparée, la réparation ne savait corriger que la 3D) :
+            # la planche de motion design de la phrase est refaite d'après son texte
+            scene |= explication.refaire_planches(script, {k}, journal)
+            continue
         if nature == "image" and k is not None and script.get("animation"):
             scene |= bool(coherence.garde(script, f"réparation de l'image de la phrase {k + 1}", lambda k=k, raison=raison:
                                           controle.corriger_anime(script, {k: (raison, "anime")}, tour, journal), journal))
@@ -128,6 +174,8 @@ def appliquer(script, reparations, articles, tour, journal=print):
             journal(f"  🔧 phrase {k + 1} corrigée : « {ph[k]['ecrit'][:70]} » → « {nouveau[:70]} »")
             regles._changer(ph[k], nouveau)
             textes.add(k)
+            if motion:                                     # la planche suit le nouveau texte (jamais l'ancienne image)
+                scene |= explication.refaire_planches(script, {k}, journal)
         elif 0 < k < len(ph) - 1 and (not coherence.phrase_essentielle(ph[k]["ecrit"]) or tour >= 1):
             journal(f"  🔧 phrase {k + 1} retirée ({raison[:60]}) : « {ph[k]['ecrit'][:70]} »")
             commun.retirer_phrase(script, k)

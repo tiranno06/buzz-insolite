@@ -57,7 +57,8 @@ class TestMotionDesignPleinEcran(unittest.TestCase):
         journal = []
         with mock.patch.object(_r("ia"), "demander_json", return_value=(rep, "essai")):
             a = _r("explication").realiser(s, [], journal.append)
-        self.assertEqual(sum("écartée" in j for j in journal), 3)
+        premier = journal[:next((i for i, j in enumerate(journal) if "recommence" in j), len(journal))]
+        self.assertEqual(sum("écartée" in j for j in premier), 3)   # (l'IA recommence ensuite : trop peu de phrases)
         pls = a["scenes"][0]["planches"]
         warren = next(p for p in pls if p["phrases"] == [5])
         self.assertEqual(warren["points"], ["Accuse de mensonge"])

@@ -15,7 +15,6 @@ L'équipe complète d'une vidéo :
 Toutes les corrections d'un agent sont des RETRAITS ou des DÉPLACEMENTS sûrs (jamais d'invention) ; un agent indisponible
 n'arrête jamais la fabrication (il est noté « sauté » dans le bulletin).
 """
-import json
 import os
 import re
 import subprocess
@@ -39,9 +38,51 @@ objet qui flotte en l'air, image qui contredit clairement le texte, texte illisi
 sang). Une maquette 3D simple et colorée est NORMALE. Le nom de la chaîne et son logo en haut ne sont jamais un défaut.
 Pour chaque défaut, donne le NUMÉRO de la phrase concernée (les phrases sont numérotées ; null si aucune) et sa nature :
 "texte" (ce qui est DIT est faux, hors sujet, absurde) ou "image" (ce qu'on VOIT est faux) : le robot le répare tout seul.
+Une vidéo peut être en MOTION DESIGN (planches dessinées : silhouette, puce, flèche, chiffres) au lieu de 3D : c'est NORMAL.
+Chaque image est prise pendant une phrase (indiquée) : juge-la avec CETTE phrase seulement.
+Ne juge JAMAIS un fait faux d'après tes seules connaissances (elles peuvent être anciennes) : un fait est faux seulement s'il
+contredit un autre passage du texte ou s'il est absurde.
 Réponds uniquement en JSON :
 {"verdict": "publiable" | "a_revoir", "defauts": [{"gravite": "grave" | "mineur", "phrase": 3, "nature": "texte" | "image",
 "explication": "..."}]}"""
+
+CONSIGNE_CONFIRMER = """Un relecteur dit qu'une phrase d'une vidéo d'actualité a un défaut GRAVE. Vérifie avec les extraits
+d'articles. Si les articles disent la même chose que la phrase (même fonction, même date, même chiffre), le relecteur SE TROMPE :
+ses connaissances peuvent être anciennes, les articles sont la vérité du jour. Le défaut est réel seulement si les articles
+contredisent la phrase, si la phrase est absurde, hors sujet, ou si elle contredit une autre phrase de la vidéo.
+Réponds uniquement en JSON : {"reel": true|false, "pourquoi": "..."}"""
+
+ORDINAUX = {"premi": 1, "deuxi": 2, "second": 2, "troisi": 3, "quatri": 4, "cinqui": 5, "sixi": 6}
+
+
+def _image_citee(explication):
+    """« La cinquième image… », « image 5 », « 5e image » → 5 (ou None)."""
+    t = str(explication or "").lower()
+    m = re.search(r"image\s*(?:n°\s*)?(\d)\b|(\d)(?:e|ème|eme)\s+image", t)
+    if m:
+        return int(m.group(1) or m.group(2))
+    return next((n for o, n in ORDINAUX.items() if re.search(o + r"[a-zè]*\s+image", t)), None)
+
+
+def confirmer(script, d, articles, journal=print):
+    """(Nvidia r4 du 05/12) Un défaut grave de TEXTE n'est gardé que si une grande IA le confirme avec les articles.
+    Renvoie True (réel), False (le relecteur se trompe) ou None (personne pour trancher)."""
+    from . import regles
+    k = d.get("phrase")
+    k = int(k) if str(k).isdigit() else k
+    if not isinstance(k, int) or not 0 <= k < len(script["phrases"]) or not articles:
+        return None
+    p = script["phrases"][k]["ecrit"]
+    texte = ("TEXTE DE LA VIDÉO :\n" + "\n".join(f"{i}. {q['ecrit']}" for i, q in enumerate(script["phrases"])) +
+             f"\n\nPHRASE JUGÉE (n° {k}) : {p}\nDÉFAUT ANNONCÉ : {d.get('explication')}\n\n"
+             f"ARTICLES : {regles._contexte(articles, p + ' ' + str(script.get('titre') or ''), 3500)}")
+    try:
+        r, qui = ia.demander_json(CONSIGNE_CONFIRMER, texte, temperature=0.0, max_tokens=500, journal=lambda *a: None, grand=True)
+    except Exception:
+        return None
+    reel = r.get("reel")
+    journal(f"  🧑‍💼 défaut de la phrase {k + 1} {'confirmé' if reel else 'NON confirmé'} par {qui} : {str(r.get('pourquoi'))[:120]}")
+    return bool(reel) if isinstance(reel, bool) else None
 
 
 def _resume_storyboard(anim):
@@ -100,7 +141,7 @@ def critique_storyboard(script, anim, journal=print, exclure=(), remarque=""):
     return faites
 
 
-def redacteur_en_chef(fichier, script, dossier, B, journal=print):
+def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None):
     """Agent 7 : dernier avis sur la vidéo finie. Défaut grave = problème grave au bulletin (« à vérifier »)."""
     try:
         r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fichier],
@@ -110,25 +151,80 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print):
         duree = 0
     if duree <= 0:
         return None
-    images = []
+    from .montage import debuts_et_total
+    try:
+        debuts, _ = debuts_et_total(script["phrases"])
+    except Exception:
+        debuts = []
+    images, pendant = [], []                               # pendant[j] = n° de la phrase dite sur l'image j
     for k in range(6):
+        t = duree * (k + 0.5) / 6
         img = os.path.join(dossier, f"chef{k}.jpg")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{duree * (k + 0.5) / 6:.2f}", "-i", fichier, "-frames:v", "1",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", fichier, "-frames:v", "1",
                         "-vf", "scale=480:-2", "-q:v", "5", img], check=False)
         if os.path.exists(img) and os.path.getsize(img) > 0:
             images.append(img)
+            pendant.append(max([i for i, a in enumerate(debuts) if a <= t] or [None]) if debuts else None)
     texte = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))   # numérotées : le défaut est réparé
-    try:
-        d, qui = ia.regarder_json(CONSIGNE_CHEF, "TEXTE DIT :\n" + texte, images[:5], journal=lambda *a: None)
+
+    def demander(lot, debut, exclure=()):
+        quand = "\n".join(f"image {debut + j + 1} : pendant la phrase {pendant[debut + j]}" for j in range(len(lot))
+                          if pendant[debut + j] is not None)
+        return ia.regarder_json(CONSIGNE_CHEF, "TEXTE DIT :\n" + texte + "\n\nIMAGES :\n" + quand, lot,
+                                journal=lambda *a: None, exclure=exclure, grand=True)
+
+    def regarder(exclure=()):
+        d, qui = demander(images[:5], 0, exclure)
+        d.setdefault("defauts", [])
+        for x in d["defauts"]:
+            if isinstance(x, dict):
+                x["_image"] = _image_citee(x.get("explication"))
         if len(images) > 5:
-            d2, _ = ia.regarder_json(CONSIGNE_CHEF, "TEXTE DIT :\n" + texte, images[5:], journal=lambda *a: None)
-            d["defauts"] = (d.get("defauts") or []) + (d2.get("defauts") or [])
+            d2, _ = demander(images[5:], 5, exclure)
+            for x in d2.get("defauts") or []:
+                if isinstance(x, dict):
+                    n = _image_citee(x.get("explication"))
+                    x["_image"] = n + 5 if n else None
+                    d["defauts"].append(x)
             if d2.get("verdict") == "a_revoir":
                 d["verdict"] = "a_revoir"
+        return d, qui
+    try:
+        d, qui = regarder()
     except Exception as e:
         B.saute(f"avis du rédacteur en chef (IA indisponible : {str(e)[:80]})")
         return None
+    for x in d.get("defauts") or []:                       # « la cinquième image » : sa phrase est retrouvée
+        if isinstance(x, dict) and not isinstance(x.get("phrase"), int) and x.get("_image") and x["_image"] <= len(pendant):
+            x["phrase"] = pendant[x["_image"] - 1]
     graves = [x for x in d.get("defauts") or [] if isinstance(x, dict) and x.get("gravite") == "grave"]
+    # (Nvidia r4 du 05/12) un défaut GRAVE n'est accepté que d'un GRAND modèle : un petit modèle qui en trouve un est
+    # contredit par un 2e regard (autre fournisseur, grands modèles d'abord) ; sans 2e regard, ses défauts restent mineurs
+    if graves and ia.petit_modele(qui):
+        try:
+            d2, qui2 = regarder(exclure=(qui.split(":")[0],))
+        except Exception:
+            d2, qui2 = None, ""
+        if d2 is not None and not ia.petit_modele(qui2):
+            journal(f"  🧑‍💼 2e avis demandé à {qui2} ({qui} est un petit modèle)")
+            for x in d2.get("defauts") or []:
+                if isinstance(x, dict) and not isinstance(x.get("phrase"), int) and x.get("_image") and x["_image"] <= len(pendant):
+                    x["phrase"] = pendant[x["_image"] - 1]
+            for x in d.get("defauts") or []:
+                if isinstance(x, dict):
+                    x["gravite"] = "mineur"
+            d = dict(d2, defauts=(d.get("defauts") or []) + (d2.get("defauts") or []))
+            qui = qui2
+        else:
+            journal(f"  🧑‍💼 défauts graves de {qui} (petit modèle) non confirmés par un grand modèle : gardés comme mineurs")
+            for x in graves:
+                x["gravite"] = "mineur"
+        graves = [x for x in d.get("defauts") or [] if isinstance(x, dict) and x.get("gravite") == "grave"]
+    # un défaut de TEXTE est vérifié avec les articles par une grande IA (le rédacteur ne juge jamais un fait d'après sa mémoire)
+    for x in graves:
+        if x.get("nature") != "image" and confirmer(script, x, articles, journal) is False:
+            x["gravite"] = "mineur"
+    graves = [x for x in graves if x.get("gravite") == "grave"]
     for x in d.get("defauts") or []:
         if isinstance(x, dict):
             journal(f"  🧑‍💼 rédacteur en chef ({qui}) : {x.get('gravite')} — {str(x.get('explication'))[:140]}")

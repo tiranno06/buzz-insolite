@@ -59,7 +59,8 @@ class TestReparationAutomatique(unittest.TestCase):
 
     def test_phrase_hors_sujet_reecrite_avec_les_articles(self):
         s = script_de()
-        rep = ({"ecrit": "Des puces Nvidia ont été introduites en contrebande en Chine."}, "essai")
+        # (Nvidia r4 du 05/12) un fait NOUVEAU des articles : « des puces passées en contrebande » serait une redite
+        rep = ({"ecrit": "La commission bancaire du Sénat a mené cette audition.", "nouveau": True}, "essai")
         with mock.patch.object(_r("ia"), "demander_json", return_value=rep):
             textes, scene, retiree = _r("reparation").appliquer(s, [("texte", 2, "hors sujet")], ARTICLES, 0, lambda *_: None)
         self.assertEqual(textes, {2})

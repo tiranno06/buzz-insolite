@@ -320,7 +320,17 @@ def _image_b64(chemin):
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
-def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None):
+# (Nvidia r4 du 05/12 : pixtral-12b, rédacteur en chef, affirmait « Trump n'est plus président en décembre 2026 » et bloquait
+# la vidéo) : les PETITS modèles qui voient se trompent souvent sur les faits ; grand=True les fait passer en dernier
+PETITS_VISION = re.compile(r"pixtral-12b|ministral|flash-lite|scout|4o-mini|glm-[\w.]*flash|gemma|llama-3\.2|\b\d{1,2}b\b|-\d{1,2}b-", re.I)
+
+
+def petit_modele(qui):
+    """Vrai si « fournisseur:modèle » est un petit modèle (moins fiable pour juger un fait)."""
+    return bool(PETITS_VISION.search(str(qui or "").split(":", 1)[-1]))
+
+
+def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None, grand=False):
     """Montre des images (5 au plus, fichiers .jpg) à une IA gratuite qui voit, et renvoie (objet JSON, « fournisseur:modèle »).
     `delai` (secondes) : au-delà, on n'essaie plus d'autre modèle (29/11, r12 : un regard qui échoue essayait TOUS les modèles
     de tous les fournisseurs avec des pauses de 15 s → la vidéo est restée bloquée plus d'une heure)."""
@@ -328,8 +338,14 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
     contenu = [{"type": "text", "text": texte}] + [{"type": "image_url", "image_url": {"url": _image_b64(c)}} for c in images[:5]]
     messages = [{"role": "system", "content": consigne + date_du_jour()}, {"role": "user", "content": contenu}]
     derniere = "aucune IA qui voit les images (GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY)"
-    for fourn in [f for f in VISION_ORDRE if a_cle(f) and f not in exclure and f not in _SAUTES]:
-        for modele in [m for m in modeles(fourn, vision=True) if (fourn, m) not in _MORTS]:
+    essais = [(f, m) for f in VISION_ORDRE if a_cle(f) and f not in exclure and f not in _SAUTES
+              for m in modeles(f, vision=True)]
+    if grand:                                              # grands modèles d'abord, quel que soit le fournisseur
+        essais.sort(key=lambda x: petit_modele(x[1]))
+    for fourn, modele in essais:
+        if fourn in _SAUTES or (fourn, modele) in _MORTS:
+            continue
+        if True:
             for essai in range(2):
                 reste = (fin - time.time()) if fin else 180
                 if reste <= 3:

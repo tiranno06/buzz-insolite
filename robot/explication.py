@@ -169,13 +169,23 @@ def raison_refus(pl, script):
     qui = " ".join(f"{p.get('nom')} {p.get('qui')}" for p in (d.get("personnes") or []) if isinstance(p, dict)) if isinstance(d, dict) else ""
     dits = MO._nombres_dits(ici)
     libres = {str(pl.get(k)) for k in ("titre", "mot_bloque", "tampon", "conclusion", "mention") if pl.get(k)}
+    noms = {str(pl.get("nom") or "")} | {str(g.get("nom")) for g in pl.get("gens") or [] if isinstance(g, dict)}
     for x in _textes(pl):
         faux = MO._nombres(x) - dits
         if faux:
             return f"chiffre « {', '.join(sorted(faux))} » jamais dit dans ses phrases"
         if x in libres:                                 # (mots du texte contrôlés à part, souvent en MAJUSCULES)
             continue
-        nom = next((w for w in MO._propres(x) if len(w) > 2 and not re.search(r"\b" + re.escape(_plat(w)) + r"\b", _plat(tout + " " + qui))), None)
+        # (Nvidia r4 du 05/12 : « Avertit », « Déclaration » refusés comme « noms ») : hors des champs de NOM, le 1er mot
+        # d'un texte a une majuscule parce qu'il commence le texte, ce n'est pas un nom propre
+        propres = MO._propres(x) if x in noms else [w for w in MO._propres(x) if not x.lstrip("«»\"' ").startswith(w)]
+        nom = next((w for w in propres if len(w) > 2 and not re.search(r"\b" + re.escape(_plat(w)) + r"\b", _plat(tout + " " + qui))), None)
+        if nom and x == str(pl.get("nom") or "") and forme != "personne":
+            pl["nom"] = ""                              # objet, puce… : le nom inventé est retiré, la planche reste
+            continue
+        if nom and x in (pl.get("points") or []):
+            pl["points"] = [y for y in pl["points"] if y != x]
+            continue
         if nom:
             return f"nom « {nom} » absent du texte"
     if forme == "personne":
@@ -185,8 +195,7 @@ def raison_refus(pl, script):
             return "citation qui n'est pas dans la phrase"
         if pl.get("role") and not _vient_du(pl["role"], tout + " " + qui, 0.7):
             return "rôle inventé"
-        if any(not _vient_du(x, ici, 0.6) for x in pl.get("points") or []):
-            return "action que la phrase ne dit pas"
+        pl["points"] = [x for x in pl.get("points") or [] if _vient_du(x, ici, 0.6)]   # action non dite : retirée, la planche reste
     if forme == "duree" and not MO._nombres(pl.get("valeur")):
         return "durée sans chiffre"
     if forme == "lieu" and pl.get("titre") and not _vient_du(pl["titre"], tout, 0.7):
@@ -211,9 +220,9 @@ def raison_refus(pl, script):
     return None
 
 
-def valider(brut, script, journal=print):
-    """Planches sûres, nettoyées, sans chevauchement, dans l'ordre du récit."""
-    out, prises = [], set()
+def valider(brut, script, journal=print, prises=()):
+    """Planches sûres, nettoyées, sans chevauchement, dans l'ordre du récit (`prises` : phrases déjà couvertes)."""
+    out, prises = [], set(prises)
     for b in brut or []:
         if not isinstance(b, dict):
             continue
@@ -245,6 +254,50 @@ DUREE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s+(heures?|minutes?|jours?|semaines?|mo
 DATE = re.compile(r"\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*(\d{1,2})\s+(janvier|février|mars|avril|mai|juin|juillet|"
                   r"août|septembre|octobre|novembre|décembre)\b", re.I)
 NOM_ROLE = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ-]+)+)\s*,\s*([^,.;:«»]{4,70})\s*,")
+# (Nvidia r4 du 05/12 : « Le président Donald Trump a… » donnait une planche « 🏛️ DONALD ») : le rôle AVANT le nom complet
+ROLES = (r"pr[ée]sidente?|s[ée]nat(?:eur|rice)|ministre|PDG|patronne?|directeur|directrice|juge|procureure?|d[ée]put[ée]e?|"
+         r"maire|gouverneure?|porte-parole|cheffe?|fondat(?:eur|rice)|secr[ée]taire|ambassadeur|ambassadrice|avocate?|"
+         r"commissaire|candidate?|roi|reine|prince|princesse|pape|dirigeante?|enqu[êe]teur|enqu[êe]trice")
+ROLE_NOM = re.compile(r"\b(?i:le|la|l'|du|de la|au|à la)\s*((?:" + ROLES + r")(?:\s+[a-zà-ÿ-]+){0,3}?"
+                      r"(?:\s+(?:de|du|des|d')\s*[\wÀ-ÿ-]+){0,2})\s+"
+                      r"([A-ZÀ-Ý][a-zà-ÿ-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ-]+)+)")
+NOM_COMPLET = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ-]+)+)")
+# mots qui prennent une majuscule en début de phrase ou de citation : jamais un nom à afficher seul
+PAS_UN_NOM = set(("le la les l un une des du de au aux si et mais ou donc or ni car malgre selon dans pour par avec sans sous "
+                  "sur chez entre vers depuis apres avant pendant quand lorsque alors ainsi aussi meme cette ce ces cet son sa "
+                  "ses leur leurs il elle ils elles on nous vous tu je qui que quoi dont ou oui non tout tous toute toutes plus "
+                  "moins tres bien deja encore puis enfin ensuite aujourd hier demain lundi mardi mercredi jeudi vendredi "
+                  "samedi dimanche a").split())
+
+
+def _premier_mot(t):
+    m = re.match(r"[\s«»\"'“”(—–-]*([\wÀ-ÿ'-]+)", t)
+    return m.group(1) if m else ""
+
+
+def personnes_de(t):
+    """Noms complets (Prénom Nom) de la phrase, sans mot-outil devant (« Malgré Jensen Huang » → « Jensen Huang »)."""
+    out = []
+    for m in NOM_COMPLET.finditer(t):
+        mots = m.group(1).split()
+        while mots and _plat(mots[0]) in PAS_UN_NOM:
+            mots = mots[1:]
+        if len(mots) >= 2:
+            out.append(" ".join(mots))
+    return out
+
+
+def nom_valable(w, t):
+    """Un mot à majuscule peut être affiché comme NOM d'une planche : pas un mot-outil, pas le 1er mot de la phrase (majuscule
+    de début), 3 lettres au moins, et jamais un prénom seul quand la phrase donne le nom complet (« Donald » → « Donald Trump »)."""
+    if not w or len(w) < 3 or _plat(w) in PAS_UN_NOM or w == _premier_mot(t):
+        return False
+    return not any(w in nc.split() and nc != w for nc in personnes_de(t))
+
+
+def vide(pl):
+    """Planche qui ne montre rien de précis (pictogramme seul, sans nom ni chiffre) : jamais laissée seule à l'écran."""
+    return pl.get("forme") == "objet" and not pl.get("nom") and not pl.get("infos") and not pl.get("titre")
 
 
 def _picto(t):
@@ -267,11 +320,13 @@ def secours(script):
         t = ph[k]
         bilan = None if stat_generale(t) else re.search(rf"\b(\d{{1,6}})\s+({UNITES_BILAN})\b", en_chiffres(t))
         m = NOM_ROLE.search(t)
+        rn = ROLE_NOM.search(t)
         connu = next((g for g in gens if re.search(r"\b" + re.escape(_plat(g["nom"])) + r"\b", _plat(t))), None)
         du, date = DUREE.search(t), DATE.search(t)
-        qui_ = m.group(1) if m else (connu["nom"] if connu else "")
-        role_ = m.group(2).strip() if m else (connu.get("qui", "") if connu else "")
-        propres = [w for w in MO._propres(t) if t.find(w) > 0 and w.lower() not in ("le", "la", "les", "un", "une")]
+        qui_ = m.group(1) if m else (rn.group(2) if rn else (connu["nom"] if connu else ""))
+        role_ = m.group(2).strip() if m else (rn.group(1).strip() if rn else (connu.get("qui", "") if connu else ""))
+        complets = personnes_de(t)
+        propres = [w for w in MO._propres(t) if nom_valable(w, t)]
         if bilan:
             pl = dict(forme="chiffres", titre="LE BILAN", infos=[dict(valeur=bilan.group(0), texte="")])
         elif k in mo:
@@ -284,16 +339,22 @@ def secours(script):
         elif date:
             pl = dict(forme="lieu", emoji=_picto(t) if _picto(t) != "📰" else "🗓️", titre="",
                       cartes=[dict(grand=f"{date.group(2)} {date.group(3)[:4].rstrip('.')}.".upper(), petit=(date.group(1) or "").lower())])
-        elif m:
-            pl = dict(forme="personne", nom=m.group(1), role=m.group(2).strip(), camp="neutre")
-        elif connu:
-            pl = dict(forme="personne", nom=connu["nom"], role=connu.get("qui", ""), camp="neutre")
+        elif qui_:
+            pl = dict(forme="personne", nom=qui_, role=role_, camp="neutre")
+        elif complets:                                  # un nom complet dans la phrase : sa planche « personne »
+            g = next((g for g in gens if _plat(g["nom"]) == _plat(complets[0])), {})
+            pl = dict(forme="personne", nom=complets[0], role=g.get("qui", ""), camp="neutre")
         else:
             pl = dict(forme="objet", emoji=_picto(t), nom=propres[0] if propres else "", infos=[])
         pl = _nettoyer(pl, pl["forme"])
         pl["phrases"] = [k]
+        if raison_refus(pl, script) and pl["forme"] == "personne":
+            pl = _nettoyer(dict(pl, role=""), "personne")              # rôle douteux : le nom seul
+            pl["phrases"] = [k]
         if raison_refus(pl, script):
             pl = dict(forme="objet", emoji=_picto(t), nom="", infos=[], titre="", phrases=[k])
+        if pl.get("nom") and pl["forme"] in MO.FORMES and " " not in pl["nom"] and not nom_valable(pl["nom"], t):
+            pl["nom"] = ""                              # (« Si », « Donald » seuls : jamais affichés)
         out.append(pl)
     return out
 
@@ -312,7 +373,62 @@ def couvrir(planches, script):
         if id(pl) not in vues:
             vues.add(id(pl))
             out.append(pl)
+    return sans_vide(out)
+
+
+def sans_vide(planches):
+    """(Nvidia r4 du 05/12 : 4 planches « 📰 » presque vides) : une planche vide d'une seule phrase rejoint la planche
+    d'avant (3 phrases au plus), sinon celle d'après ; seule, elle reste (jamais une phrase sans image)."""
+    out = [dict(p) for p in planches]
+    i = 0
+    while i < len(out):
+        p = out[i]
+        if vide(p) and len(p["phrases"]) == 1:
+            k = p["phrases"][0]
+            av = out[i - 1] if i else None
+            ap = out[i + 1] if i + 1 < len(out) else None
+            if av is not None and not vide(av) and av["phrases"][-1] == k - 1 and len(av["phrases"]) < 3:
+                av["phrases"] = av["phrases"] + [k]
+                out.pop(i)
+                continue
+            if ap is not None and not vide(ap) and ap["phrases"][0] == k + 1 and len(ap["phrases"]) < 3:
+                ap["phrases"] = [k] + ap["phrases"]
+                out.pop(i)
+                continue
+        i += 1
     return out
+
+
+def refaire_planches(script, ks, journal=print):
+    """(Nvidia r4 du 05/12 : la réparation a réécrit la phrase sur Trump, mais la planche « 🏛️ DONALD » est restée à l'écran
+    sous la nouvelle phrase) : les planches des phrases `ks` (texte changé, image fautive) sont REFAITES d'après le texte
+    d'aujourd'hui ; les autres phrases de la même planche la gardent. Vrai si quelque chose a changé."""
+    anim = script.get("animation")
+    if not isinstance(anim, dict) or anim.get("style") != "explication":
+        return False
+    sc = next((x for x in anim.get("scenes") or [] if x.get("type") == "explication"), None)
+    n = len(script["phrases"])
+    ks = {int(k) for k in ks if k is not None and 0 <= int(k) < n - 1}
+    if sc is None or not ks:
+        return False
+    sures = {pl["phrases"][0]: pl for pl in secours(script)}
+    sans_num = lambda c: re.sub(r"^\d+\s*·\s*", "", str(c or ""))
+    gardees = []
+    for pl in sc.get("planches") or []:
+        reste = [k for k in pl.get("phrases") or [] if isinstance(k, int) and k not in ks and k < n - 1]
+        if reste:
+            gardees.append(dict(pl, phrases=reste, chapitre=sans_num(pl.get("chapitre"))))
+    for k in sorted(ks):
+        voisin = next((p for p in gardees if p["phrases"] and abs(p["phrases"][0] - k) <= 1), None)
+        gardees.append(dict(sures[k], chapitre=(voisin or {}).get("chapitre", "")))
+        journal(f"  🎞️ planche de la phrase {k + 1} refaite d'après le nouveau texte ({sures[k]['forme']})")
+    gardees.sort(key=lambda p: p["phrases"][0])
+    sc["planches"] = numeroter(bilan_affiche(couvrir(gardees, script), script, journal))
+    sc["phrases"] = list(range(n - 1))
+    for x in anim["scenes"]:
+        if x.get("type") == "question":
+            x["phrases"] = [n - 1]
+    return True
 
 
 def bilan_affiche(planches, script, journal=print):
@@ -361,15 +477,36 @@ def realiser(script, articles=None, journal=print):
     d = script.get("_dossier") or {}
     qui = "\n".join(f"- {p.get('nom')} : {p.get('qui')}" for p in (d.get("personnes") or []) if isinstance(p, dict)) if isinstance(d, dict) else ""
     texte = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(ph))
-    brut, r = [], {}
-    try:
-        r, fournisseur = ia.demander_json(CONSIGNE, f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nQUI EST QUI :\n{qui}",
-                                          temperature=0.3, max_tokens=3500, journal=lambda *a: None, grand=True)
-        brut = r.get("planches") or []
-        journal(f"  🎞️ motion design plein écran : {len(brut)} planche(s) proposée(s) ({fournisseur})")
-    except Exception as e:
-        journal(f"  🎞️ motion design plein écran : IA indisponible ({str(e)[:60]}), planches d'après le texte")
-    planches = numeroter(bilan_affiche(couvrir(valider(brut, script, journal), script), script, journal))
+    r, bonnes = {}, []
+    demande = f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nQUI EST QUI :\n{qui}"
+    # (Nvidia r4 du 05/12 : 5 planches proposées pour 16 phrases, 3 refusées → presque tout en planches de secours) :
+    # l'IA recommence (2 fois au plus) tant que ses planches valables couvrent moins de 70 % des phrases ; elle reçoit
+    # les raisons des refus et les phrases encore libres, ses bonnes planches sont gardées
+    for essai in range(3):
+        refus = []
+        try:
+            rr, fournisseur = ia.demander_json(CONSIGNE, demande, temperature=0.3, max_tokens=3500, journal=lambda *a: None, grand=True)
+            r = r or rr
+            brut = rr.get("planches") or []
+            journal(f"  🎞️ motion design plein écran : {len(brut)} planche(s) proposée(s) ({fournisseur})")
+        except Exception as e:
+            journal(f"  🎞️ motion design plein écran : IA indisponible ({str(e)[:60]}), planches d'après le texte")
+            break
+        def note(msg):
+            journal(msg)
+            refus.append(msg.replace("  🎞️ planche écartée ", ""))
+        bonnes += valider(brut, script, note, prises={k for p in bonnes for k in p["phrases"]})
+        bonnes.sort(key=lambda p: p["phrases"][0])
+        couvertes = {k for p in bonnes for k in p["phrases"]}
+        libres = [k for k in range(n - 1) if k not in couvertes]
+        if len(couvertes) >= 0.7 * (n - 1) or essai == 2:
+            break
+        journal(f"  🎞️ planches de l'IA : {len(couvertes)}/{n - 1} phrases couvertes, elle recommence pour les autres")
+        demande = (f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nQUI EST QUI :\n{qui}\n\n"
+                   f"PLANCHES REFUSÉES (corrige ces erreurs) : {' ; '.join(refus) or 'aucune'}\n"
+                   f"Propose des planches UNIQUEMENT pour ces phrases encore sans planche : {libres}. "
+                   "Chaque nom affiché doit être un nom propre écrit dans le texte (jamais un verbe ni un mot courant).")
+    planches = numeroter(bilan_affiche(couvrir(bonnes, script), script, journal))
     journal("  🎞️ planches : " + " · ".join(f"{p['forme']} ({len(p['phrases'])} ph.)" for p in planches))
     titre = str(r.get("titre") or script.get("titre") or "")[:60]
     if titre.count("**") != 2:
