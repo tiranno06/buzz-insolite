@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T11:20:08+01:00",
+   "niveau": "info",
+   "texte": "✅ « Nvidia espionnage chinois » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-05T11:04:40+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"

@@ -252,8 +252,10 @@
     "rangement": 11
    },
    "refaite": null,
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261205-093440-1.json"
+   "statut": "a_publier",
+   "apercu": "donnees/storyboards/20261205-093440-1.json",
+   "force": true,
+   "coche_le": "2026-12-05T11:20:08+01:00"
   },
   {
    "id": "20261204-160140-1",
