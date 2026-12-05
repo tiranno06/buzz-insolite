@@ -1375,9 +1375,22 @@ export async function creer3d(sc, couche, T) {
         const avant = etat(o, actions, Math.max(0, t - 0.1), objets), v = Math.abs(e.distance - avant.distance) / 0.1;
         const fuit = actions.some(a => a.objet === o.id && a.faire === "fuir" && t >= a.a && t <= a.a + (a.d ?? 1.2) + 0.2);
         const chute = actions.find(a => a.objet === o.id && ["tomber", "se_coucher"].includes(a.faire) && t >= a.a);
+        // (05/12, vidéo Nvidia : 5 figurines immobiles pendant 70 s) « parler » : la personne dont la phrase parle s'anime
+        // (gestes de quelqu'un qui parle) et un anneau jaune qui pulse sous ses pieds montre QUI parle
+        const parle = actions.find(a => a.objet === o.id && a.faire === "parler" && t >= a.a && t <= a.a + (a.d ?? 3));
+        if (g.userData.anneauParole) g.userData.anneauParole.visible = false;
+        if (parle && e.visible !== false) {
+          if (!g.userData.anneauParole) {
+            const an = new T.Mesh(new T.RingGeometry(0.55, 0.75, 40), new T.MeshBasicMaterial({ color: 0xffd600, transparent: true, depthWrite: false, side: T.DoubleSide }));
+            an.rotation.x = -Math.PI / 2; scene.add(an); g.userData.anneauParole = an;
+          }
+          const an = g.userData.anneauParole, k_ = 1 + 0.18 * Math.sin((t - parle.a) * 6);
+          an.visible = true; an.position.set(e.x, (e.y || 0) + 0.06, e.z); an.scale.set(k_, k_, 1);
+          an.material.opacity = 0.85 * borne(prog(t, parle.a, 0.3)) * (1 - borne(prog(t, parle.a + (parle.d ?? 3) - 0.3, 0.3)));
+        }
         if (o.type === "personne" && chute) poseAnimal(g, "chute", t, chute.a);          // une personne qui tombe reste à terre
         else poseAnimal(g, AQUATIQUES.includes(o.type) ? "nage" : VOLANTS.includes(o.type) && e.y > 1 ? "vol"
-                      : (fuit || v > 4) ? "course" : v > 0.2 ? "marche" : (o.pose || "repos"), t + (o.id || "").length * 0.37);
+                      : (fuit || v > 4) ? "course" : v > 0.2 ? "marche" : parle ? "parle" : (o.pose || "repos"), t + (o.id || "").length * 0.37);
       }
       if (g.userData.eau) { const n = borne(prog(t, o.remplir_a ?? 0.4, o.remplir_duree ?? 2.2)) * (o.niveau ?? 1); const c = g.userData.cote; g.userData.eau.scale.y = Math.max(0.001, n); g.userData.eau.position.y = c * n / 2; }
       // explosion d'un véhicule ou d'un bâtiment : il se désintègre (pièces + éclats projetés), l'épave brûle
