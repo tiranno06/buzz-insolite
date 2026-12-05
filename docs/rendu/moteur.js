@@ -399,7 +399,7 @@ TYPES.fiche = async (sc, couche) => {
       const k = ease.sortie(prog(t, 0.15 + i * Math.max(0.5, (duree - 1) / Math.max(1, lignes.length)), 0.45));
       l.style.opacity = k; l.style.transform = `translateX(${(1 - k) * -120}px)`;
     });
-    voile(cx, (sc.y ?? 560) + 120, t);
+    if (!sc.sans_voile) voile(cx, (sc.y ?? 560) + 120, t);   // (05/12) quelqu'un parle dans la 3D : on le laisse bien visible
   };
 };
 
@@ -721,7 +721,7 @@ let TITRE_MAX = 78, CHRONO = [];
 window.rendre = t => {
   const attentes = [];
   // encadré (chiffre, pictogramme, document…) affiché : le décor derrière s'assombrit un peu, sans jamais disparaître
-  const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !["question", "suite", "calendrier"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
+  const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !s.sc.sans_voile && !["question", "suite", "calendrier"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
     .map(s => Math.min(prog(t, s.sc.debut, FONDU), 1 - prog(t, s.sc.fin, FONDU))));
   SCENES.forEach(({ sc, couche, dessiner, etiqs, finDecor }, i) => {
     const base = BASES.has(sc.type), fin = base ? finDecor : sc.fin, visible = t >= sc.debut - 0.001 && t < fin + FONDU;
