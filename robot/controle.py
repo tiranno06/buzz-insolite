@@ -131,14 +131,27 @@ def corriger_sans_ia(script, pb):
 
 
 def couper_en_deux(phrase):
-    """Coupe une phrase trop longue à la virgule la plus proche du milieu (sinon au milieu) : deux phrases."""
-    mots = phrase["voix"].split(); ecrits = phrase["ecrit"].split()
+    """Coupe une phrase trop longue à la virgule SÛRE la plus proche du milieu : deux phrases. (05/12, vidéo Nvidia : coupes
+    dans une citation, avant « qui avait répondu… », au milieu de « commission des Affaires étrangères ») : jamais dans une
+    citation ni avant un relatif ; aucune coupe sûre = la phrase reste entière (une seule phrase dans la liste)."""
+    from .coherence import coupe_sure
     def coupe(m):
-        virgules = [k for k, x in enumerate(m[:-1]) if x.endswith(",")]
-        k = min(virgules, key=lambda k: abs(k - len(m) / 2)) + 1 if virgules else len(m) // 2
+        virgules = [k + 1 for k, x in enumerate(m[:-1]) if x.endswith(",") and coupe_sure(m, k + 1)]
+        if not virgules:
+            return None
+        k = min(virgules, key=lambda k: abs(k - len(m) / 2))
         return " ".join(m[:k]).rstrip(",") + ".", " ".join(m[k:])
-    v1, v2 = coupe(mots); e1, e2 = coupe(ecrits)
-    return [dict(phrase, voix=v1, ecrit=e1), dict(phrase, voix=v2[:1].upper() + v2[1:], ecrit=e2[:1].upper() + e2[1:], ecran="")]
+    e = coupe(phrase["ecrit"].split())
+    if not e:
+        return [phrase]
+    e1, e2 = e
+    e2 = e2[:1].upper() + e2[1:]
+    if phrase.get("voix") in (None, "", phrase.get("ecrit")):
+        v1, v2 = e1, e2
+    else:
+        v = coupe(phrase["voix"].split())
+        v1, v2 = (v[0], v[1][:1].upper() + v[1][1:]) if v else (e1, e2)
+    return [dict(phrase, voix=v1, ecrit=e1), dict(phrase, voix=v2, ecrit=e2, ecran="")]
 
 
 QUESTION_TYPE = "Et toi, tu en penses quoi ? Dis-le en commentaire !"
@@ -887,6 +900,22 @@ def lien_en_ligne(url):
         return r.status < 400 and bool(r.read(1024))
 
 
+def regles_encore(v):
+    """(05/12, vidéo Nvidia : « écran 17 : vous au lieu de tu » alors que ce « vous » était dans une citation) : une règle de
+    TEXTE notée à la fabrication est relue sur le texte de la vidéo avec les règles d'aujourd'hui ; un faux blocage, corrigé
+    depuis dans le code, ne retient plus la vidéo. Les autres règles restent telles quelles."""
+    import re
+    from .regles import VOUVOIEMENT
+    texte = v.get("texte") or []
+    out = []
+    for m in v.get("regles_non_respectees") or []:
+        e = re.match(r"écran (\d+) : « vous » au lieu de « tu »", str(m))
+        if e and 0 < int(e.group(1)) <= len(texte) and not VOUVOIEMENT.search(texte[int(e.group(1)) - 1]):
+            continue
+        out.append(m)
+    return out
+
+
 def avant_publication(v, R, forcer=False):
     """Liste des problèmes qui empêchent la publication (vide = on peut publier)."""
     pb = []
@@ -899,8 +928,11 @@ def avant_publication(v, R, forcer=False):
     total = v.get("ecrans_total") or max(1, len(v.get("texte") or []) - 1)
     if (v.get("ecrans_illustres") or 0) < 0.7 * total:
         pb.append(f"trop peu de vraies images ({v.get('ecrans_illustres') or 0} écran(s) illustré(s) sur {total}) : à refaire")
-    if v.get("regles_non_respectees"):                    # règles de la vidéo (robot/regles.py) : jamais publiée sans elles
-        pb.append("règle(s) non respectée(s) : " + " ; ".join(v["regles_non_respectees"])[:200])
+    restantes = regles_encore(v)
+    if restantes != (v.get("regles_non_respectees") or []):
+        v["regles_non_respectees"] = restantes          # règle relue avec le code d'aujourd'hui : faux blocage levé
+    if restantes:                                         # règles de la vidéo (robot/regles.py) : jamais publiée sans elles
+        pb.append("règle(s) non respectée(s) : " + " ; ".join(restantes)[:200])
     if v.get("extraits_perdus"):                          # JAMAIS publiée avec des extraits perdus, même « quand même »
         pb.append(f"{v['extraits_perdus']} extrait(s) de l'événement perdu(s) : à refaire")
     if (v.get("duree") or 0) < 58:

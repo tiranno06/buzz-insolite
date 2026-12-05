@@ -245,7 +245,7 @@ class TestControleQualite(unittest.TestCase):
         from robot import controle
         s = {"phrases": [dict(voix="Accroche.", ecrit="Accroche.", ecran="", image="x"),
                          dict(voix="un, " * 20 + "deux trois quatre cinq six sept huit neuf dix onze douze treize.",
-                              ecrit="phrase longue", ecran="", image="x"),
+                              ecrit="un, " * 20 + "deux trois quatre cinq six sept huit neuf dix onze douze treize.", ecran="", image="x"),
                          dict(voix="Fin.", ecrit="Fin.", ecran="", image="x")]}
         pb = [(1, "phrase trop longue (plus de 32 mots)", False), (2, "la dernière phrase n'est pas une question au spectateur", False)]
         controle.solutions_garanties(s, pb)
@@ -2674,3 +2674,30 @@ class TestTop5DuBuzz(unittest.TestCase):
         ids = [x["id"] for x in garder_top(s, 5)]
         self.assertEqual(sorted(i for i in ids if i.startswith("n")), ["n4", "n5", "n6", "n7", "n8"])
         self.assertIn("u", ids); self.assertIn("i", ids)
+
+
+class TestCoupesSuresNvidia(unittest.TestCase):
+    """05/12 (vidéo Nvidia bloquée : « écran 17 : vous au lieu de tu ») : une phrase n'est jamais coupée dans une citation,
+    avant « qui… », ni au milieu d'un groupe (« commission. / Des Affaires étrangères, a menacé ») ; une fin de citation
+    seule n'est pas un vouvoiement."""
+    def test_coupes(self):
+        from robot import controle, coherence as C
+        for t in ["Tim Scott a averti Huang : « Si la sécurité nationale a été compromise, vous pourriez être tenu pour responsable. »",
+                  "Brian Mast, président de la commission des Affaires étrangères, a menacé de convoquer le conseil de Nvidia.",
+                  "Brian Mast note que Tim Teter maîtrisait les détails, contrairement à Jensen Huang, qui avait répondu « je ne sais pas »."]:
+            self.assertIsNone(C._point_de_coupe(t.split()))
+            self.assertEqual(len(controle.couper_en_deux({"ecrit": t, "voix": t})), 1)
+        t = "Le ministère a levé son niveau d'alerte, le procureur général a ouvert une instruction judiciaire sur les causes."
+        self.assertEqual(len(controle.couper_en_deux({"ecrit": t, "voix": t})), 2)
+
+    def test_fin_de_citation(self):
+        from robot.regles import VOUVOIEMENT
+        self.assertIsNone(VOUVOIEMENT.search("La sécurité a été compromise, vous pourriez être tenu responsable. »"))
+        self.assertIsNone(VOUVOIEMENT.search("Elle lance : « Je ne crois aucun mot de ce que vous"))
+        self.assertIsNotNone(VOUVOIEMENT.search("Et vous, qu'en pensez-vous ?"))
+
+    def test_subpoena(self):
+        from robot.coherence import style_propre
+        sc = {"phrases": [{"ecrit": t, "voix": t} for t in ["A.", "Il menace de convoquer sous suborna le conseil.", "Q ?"]]}
+        style_propre(sc, journal=lambda *a: None)
+        self.assertEqual(sc["phrases"][1]["ecrit"], "Il menace de convoquer par une assignation le conseil.")

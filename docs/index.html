@@ -104,7 +104,8 @@ details.card[open] > summary { margin-bottom: 10px; }
 .btn.grand.vert { background: var(--ok); border-color: var(--ok); color: #fff; }
 .btn.discret { background: transparent; }
 .btn:disabled { opacity: .5; cursor: default; }
-.valider { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; grid-column: 1 / -1; }
+.valider { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: 1 / -1; }
+.valider .btn.grand:first-child { grid-column: 1 / -1; }
 .valider .btn.grand { font-size: 15px; }
 /* Interrupteurs (comme jt-auto, demande de l'auteur du 25/11) : VIDES tant qu'ils ne sont pas activés, COLORÉS seulement
    une fois activés ; « en cours » pendant que l'ordre part au robot */
@@ -696,8 +697,11 @@ function carteVideo(v) {
     + ((v.regles_non_respectees || []).length ? `<p class="petit"><b>📏 Règle(s) non respectée(s)</b> (publication bloquée) : ${v.regles_non_respectees.map(esc).join(" ; ")}</p>` : "");
   // (28/11) VALIDATION EN UN GESTE depuis le téléphone : deux grands boutons sous la miniature d'une vidéo à valider
   const aValider = ["nouvelle", "a_verifier"].includes(v.statut) && !attente(v.id);
+  // (05/12) PUBLIER DIRECTEMENT, sans passer par la file : un appui puis « Confirmer ? »
+  const pub = v.statut === "a_verifier" ? "publier_force" : "publier_maintenant";
   const geste = aValider ? `<div class="valider">
-      <button class="btn grand vert" data-a="a_publier" data-id="${v.id}">✅ Valider</button>
+      <button class="btn grand vert" data-a="${pub}" data-id="${v.id}" title="Envoi tout de suite à TikTok (touche 2 fois pour confirmer)">🚀 Publier maintenant</button>
+      <button class="btn grand" data-a="a_publier" data-id="${v.id}" title="Publiée au prochain créneau (12 h 30 ou 19 h)">🕒 Mettre dans la file</button>
       <button class="btn grand" data-a="voir_refaire" data-id="${v.id}">🔁 À refaire</button></div>` : "";
   const apercu = v.apercu ? `<a class="btn mini" href="${lienApercu(v.apercu)}" target="_blank" rel="noopener">👁️ Aperçu 3D</a>` : "";
   const note = v.controles ? `<span class="note ${v.controles.note < 90 ? "moyen" : ""}" title="Note du contrôle qualité">${v.controles.note}/100</span>` : "";

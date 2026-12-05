@@ -24,7 +24,11 @@ class _Vouvoiement:
     @staticmethod
     def search(t):
         # (04/12, vidéo Nvidia : « ‘Vous avez vendu notre technologie…’ » de la sénatrice pris pour un vouvoiement)
-        return _VOUS.search(re.sub(r"«[^»]*»|\"[^\"]*\"|“[^”]*”|‘[^’]*’|(?<![A-Za-zÀ-ÿ])'[^']{8,}'(?![A-Za-zÀ-ÿ])", " ", t or ""))
+        t = re.sub(r"«[^»]*»|\"[^\"]*\"|“[^”]*”|‘[^’]*’|(?<![A-Za-zÀ-ÿ])'[^']{8,}'(?![A-Za-zÀ-ÿ])", " ", t or "")
+        # (05/12, Nvidia : une citation coupée en deux phrases) : la fin d'une citation ouverte avant (« … vous … » sans « au
+        # début) et le début d'une citation qui se ferme après (« … sans ») ne comptent pas non plus
+        t = re.sub(r"^[^«“]*[»”]|[«“][^»”]*$", " ", t)
+        return _VOUS.search(t)
 
 
 VOUVOIEMENT = _Vouvoiement()

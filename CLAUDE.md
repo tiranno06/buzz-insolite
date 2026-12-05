@@ -1426,3 +1426,16 @@ pour TOUTES les vidéos :
   action forte est remise après elle) ; `style_propre` (anglicismes en verbe : « il rush » → « il se rue » ; jargon « point
   kilométrique » retiré ; « Nom, N ans, il » → sans « il » ; âge déjà dit = pas redit), appelé par `decouper` ; règle
   « repetition » : freinage et côtes cassées dits deux fois. Tests : `TestReconstitutionIntegrale`, `TestTexteDaNang`.
+
+## Journal du 05/12 : vidéo Nvidia refusée à la publication, bouton « Publier maintenant » direct
+- Cause du refus (« écran 17 : vous au lieu de tu ») : une CITATION de sénateur coupée en deux phrases (« Si. » / « La sécurité
+  nationale… vous pourriez… ») par `decouper` / `couper_en_deux` ; le « vous » de la 2e moitié n'avait plus son « ouvrant.
+  Aussi « président de la commission. / Des Affaires étrangères, a menacé » et « …Huang. / Qui avait répondu… ». Corrigé :
+  `coherence.coupe_sure` (jamais dans une citation `dans_citation`, jamais avant un relatif ou un verbe sans sujet, jamais une
+  2e partie dont le seul verbe est après « qui ») utilisée par `_point_de_coupe` et `controle.couper_en_deux` (aucune coupe
+  sûre = phrase gardée entière) ; `VOUVOIEMENT` ignore une fin / un début de citation ; anglicisme « sous subpoena » →
+  « par une assignation ». **Patch des vieux blocages** : `controle.regles_encore` relit les règles de texte notées à la
+  fabrication avec le code du jour avant de refuser (un faux blocage corrigé depuis ne retient plus la vidéo).
+- Site : sur une vidéo à valider, « 🚀 Publier maintenant » (envoi direct, 2 appuis ; « quand même » pour une vidéo à
+  vérifier), « 🕒 Mettre dans la file », « 🔁 À refaire » ; « 🗑️ Supprimer la vidéo » visible sur chaque carte.
+  Tests : `TestCoupesSuresNvidia`.

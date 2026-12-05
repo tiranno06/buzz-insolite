@@ -334,9 +334,7 @@
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "écran 17 : « vous » au lieu de « tu »"
-   ],
+   "regles_non_respectees": [],
    "ecrans_illustres": 24,
    "ecrans_total": 24,
    "format": "buzz",
@@ -495,8 +493,7 @@
    "statut": "a_verifier",
    "apercu": "donnees/storyboards/20261205-093440-1.json",
    "force": true,
-   "coche_le": "2026-12-05T11:27:08+01:00",
-   "echec_publication": "2026-12-05T11:28:39+01:00 : contrôle avant publication : règle(s) non respectée(s) : écran 17 : « vous » au lieu de « tu »"
+   "coche_le": "2026-12-05T11:27:08+01:00"
   },
   {
    "id": "20261204-160140-1",

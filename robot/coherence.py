@@ -256,6 +256,39 @@ def sans_markdown(script, journal=print):
     return n
 
 
+OUVRE, FERME = ("«", "“"), ("»", "”")
+RELATIFS = {"qui", "que", "qu'", "qu’", "dont", "où", "lequel", "laquelle", "lesquels", "lesquelles", "et", "ou", "ni"}
+
+
+def dans_citation(mots):
+    """(05/12, vidéo Nvidia : « Si. » / « La sécurité nationale… vous pourriez… » : une citation coupée en deux phrases, le
+    « vous » de la sénatrice pris ensuite pour un vouvoiement et la vidéo bloquée) : pour chaque k, vrai si une coupe AVANT le
+    mot k tomberait entre des guillemets."""
+    out, ouverts = [], 0
+    for m in mots:
+        out.append(ouverts > 0)
+        ouverts += sum(m.count(c) for c in OUVRE) - sum(m.count(c) for c in FERME)
+        ouverts = max(0, ouverts)
+    return out
+
+
+def coupe_sure(mots, k):
+    """Une coupe avant le mot k laisse deux vraies phrases : jamais dans une citation, jamais avant « qui / que / dont… »,
+    jamais si la 2e partie commence par un groupe suivi d'une virgule puis d'un verbe sans sujet (« Des Affaires étrangères,
+    a menacé… » : la coupe tombait au milieu de « président de la commission des Affaires étrangères »)."""
+    if not 2 <= k <= len(mots) - 2 or dans_citation(mots)[k]:
+        return False
+    AUX = {"a", "ont", "est", "sont", "était", "étaient", "avait", "avaient", "va", "vont", "sera", "seront", "fut"}
+    if mots[k].lower().strip(",") in RELATIFS | AUX:     # « …des Affaires étrangères. | A menacé… » : verbe sans sujet
+        return False
+    reste = [m.lower().strip(",.;:") for m in mots[k:]]
+    rel = next((j for j, m in enumerate(reste) if m in RELATIFS - {"et", "ou", "ni"}), None)
+    if rel is not None and not any(m in AUX for m in reste[:rel]):
+        return False                                   # « Contrairement à Huang, qui avait répondu… » : pas de verbe à elle
+    suite = " ".join(mots[k:k + 8]).lower()
+    return not re.match(r"^[^,]{0,60},\s*(?:a|ont|est|sont|avait|avaient|va|vont|sera|a été)\b", suite)
+
+
 def _point_de_coupe(mots):
     """Où couper une phrase-fleuve : avant un article / pronom qui suit un mot qui n'est PAS un mot de liaison
     (« …l'état d'urgence | le procureur général a ouvert… »), le plus près du milieu ; sinon None."""
@@ -264,7 +297,8 @@ def _point_de_coupe(mots):
              if mots[k].lower() in DEBUTS and mots[k - 1].lower().strip(",") not in LIENS and not mots[k - 1].endswith((",", ":", "«", "“", "‘"))
              and mots[k - 1].lower() not in DIRE                     # « il reconnaît | des puces… » (vidéo Nvidia du 04/12)
              and not re.search(r"(?:é|ée|és|ées|er|ir|it|is|ait|ent)$", mots[k - 1].lower())     # « a arrêté | le conducteur »
-             and any(m.lower() in aux for m in mots[k + 1:k + 5])]    # une nouvelle phrase a son verbe juste après
+             and any(m.lower() in aux for m in mots[k + 1:k + 5])    # une nouvelle phrase a son verbe juste après
+             and coupe_sure(mots, k)]
     return min(cands, key=lambda k: abs(k - len(mots) / 2)) if cands else None
 
 
@@ -292,7 +326,9 @@ ANGLICISMES = ((r"\b(il|elle|on|qui) rush(?:e|es)?\b", r"\1 se rue"), (r"\b(ils|
                (r"\b(il|elle|on|qui) check(?:e|es)?\b", r"\1 vérifie"), (r"\ble rush\b", "la ruée"),
                (r"\bfake news\b", "fausses informations"), (r"\bbreaking news\b", "dernière minute"),
                (r"\bchallenge\b", "défi"), (r"\bchallenges\b", "défis"), (r"\bdeal\b", "accord"), (r"\btrend\b", "tendance"),
-               (r"\bsponsoris", "parrain"), (r"\bbackstage\b", "coulisses"), (r"\bhashtag officiel\b", "mot-clé officiel"))
+               (r"\bsponsoris", "parrain"), (r"\bbackstage\b", "coulisses"),
+               (r"\b(?:sous|par) (?:une )?(?:subpoena|suborna|sub-poena|subpœna)\b", "par une assignation"),
+               (r"\b(?:subpoena|suborna)\b", "assignation"), (r"\bhashtag officiel\b", "mot-clé officiel"))
 JARGON = r",?\s*(?:au|à hauteur du|au niveau du) (?:point kilométrique|PK)\b[^,.;]*"
 AGE = r"(?:\d{1,3}|[a-zéèêàâûîôç-]+(?:[- ][a-zéèêàâûîôç]+){0,3}) ans"
 
@@ -404,6 +440,8 @@ def decouper(script, journal=print):
                 i += 1; continue
             if k is None:
                 nouveaux = controle.couper_en_deux(p)
+                if len(nouveaux) == 1:                   # aucune coupe sûre : la phrase reste entière plutôt que cassée
+                    i += 1; continue
             else:
                 a, b2 = " ".join(mots[:k]).rstrip(",") + ".", " ".join(mots[k:])
                 nouveaux = [dict(p, ecrit=a, voix=a), dict(p, ecrit=b2[:1].upper() + b2[1:], voix=b2[:1].upper() + b2[1:], ecran="")]
