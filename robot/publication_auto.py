@@ -148,6 +148,16 @@ def demande_de(titre, job):
     return {"nombre": "1", "sujet": sujets, "format": format_, "origine": "reprise"}
 
 
+def deja_relancee(run, runs):
+    """(05/12) Une création annulée À LA MAIN pour être relancée avec un code plus récent n'est pas une machine coupée :
+    si une autre fabrication du MÊME titre a démarré après elle, on ne la reprend jamais (avant : la garde relançait la
+    même vidéo une 2e fois, deux fabrications identiques tournaient en même temps)."""
+    titre = run.get("display_title") or run.get("name")
+    debut = run.get("created_at") or ""
+    return any(r.get("id") != run.get("id") and (r.get("display_title") or r.get("name")) == titre
+               and (r.get("created_at") or "") > debut for r in runs)
+
+
 def creations_coupees(depuis):
     """Machines de création arrêtées avant la fin (04/12 : 4 créations sur 5 coupées par GitHub pendant la voix, « The
     runner has received a shutdown signal ») : [(n° de tâche, nom de la machine, demande)]. Une machine qui a fini
@@ -155,14 +165,16 @@ def creations_coupees(depuis):
     import json
     out = []
     try:
-        r = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/workflows/creer.yml/runs?status=completed&per_page=30"],
+        r = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/workflows/creer.yml/runs?per_page=40"],
                            capture_output=True, text=True, timeout=60)
         runs = json.loads(r.stdout or "{}").get("workflow_runs") or []
     except Exception:
         return out
     for run in runs:
         fin = run.get("updated_at") or ""
-        if run.get("conclusion") not in ("failure", "cancelled") or fin < depuis:
+        if run.get("status") != "completed" or run.get("conclusion") not in ("failure", "cancelled") or fin < depuis:
+            continue
+        if deja_relancee(run, runs):
             continue
         try:
             r = subprocess.run(["gh", "api", f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs"],

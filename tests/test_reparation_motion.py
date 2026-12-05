@@ -190,5 +190,17 @@ class TestMotionDesign(unittest.TestCase):
             self.assertIn("motion.appliquer", f.read())
 
 
+class TestPasDeDoubleFabrication(unittest.TestCase):
+    def test_annulee_puis_relancee_jamais_reprise(self):
+        pa = _r("publication_auto")
+        t = "Refaire 20261205-093440-1-r1 (texte)"
+        annulee = dict(id=1, display_title=t, created_at="2026-12-05T14:44:54Z", status="completed", conclusion="cancelled")
+        nouvelle = dict(id=2, display_title=t, created_at="2026-12-05T14:57:41Z", status="in_progress")
+        autre = dict(id=3, display_title="Refaire autre (texte)", created_at="2026-12-05T15:00:00Z")
+        self.assertTrue(pa.deja_relancee(annulee, [annulee, nouvelle]))
+        self.assertFalse(pa.deja_relancee(annulee, [annulee, autre]))
+        self.assertFalse(pa.deja_relancee(nouvelle, [annulee, nouvelle]))
+
+
 if __name__ == "__main__":
     unittest.main()
