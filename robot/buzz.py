@@ -397,8 +397,13 @@ def relever(journal=print):
         if s["tendance"]:                                     # le sujet monte aussi sur Google : vrai buzz, plus sûr
             s["score"] = round(s["score"] * 1.5)
         time.sleep(0.5)
-    tous = garder_top(doublons_par_ia(fusionner(ancien.get("sujets") or [], sujets), journal), int(B.get("sujets_max", 5)))
-    d = {"maj": iso(), "comptes": etat, "lues": len(toutes), "retenues": len(retenues),
+    tous = doublons_par_ia(fusionner(ancien.get("sujets") or [], sujets), journal)
+    if B.get("alertes", True):                              # alertes officielles USGS / GDACS (05/12, choix n° 1)
+        from . import alertes
+        alertes.ajouter(tous, alertes.relever(journal), journal)
+        tous.sort(key=lambda s: -(s.get("score") or 0))
+    tous = garder_top(tous, int(B.get("sujets_max", 5)))
+    d = {"maj": iso(), "alertes_maj": time.time(), "comptes": etat, "lues": len(toutes), "retenues": len(retenues),
          "sujets": tous, "_lues": lues}
     verifier_liens(d["sujets"], journal)                    # anciens sujets compris (vidéos supprimées depuis)
     return d, (len(toutes) == 0 and len(etat) >= 3)

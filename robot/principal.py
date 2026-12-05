@@ -223,6 +223,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         else:                                                 # jamais d'abandon : la recherche s'élargit si besoin
             E["articles"] = sources.chercher_large(sujet["titre"], sujet.get("mots_cles") or [], sujet.get("videos") or [], journal,
                                                    mots_en=sujet.get("mots_cles_en") or [])
+        if sujet.get("alerte") and not any(a.get("media", "").startswith("Alerte officielle") for a in E["articles"]):
+            from . import alertes                             # (05/12) les chiffres officiels deviennent une source vérifiée
+            E["articles"].append(alertes.article(sujet["alerte"], sujet.get("resume", "")))
         journal(f"  {len(E['articles'])} source(s) : " + ", ".join(f"{a['media']} ({len(a.get('texte') or '')} car.)" for a in E["articles"]))
     etape("articles", 5, articles)
 
@@ -417,6 +420,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 # (29/11) TÉMOINS VISUELS : les vidéos (TikTok des médias, vidéos des articles) et photos de presse de
                 # l'événement sont REGARDÉES par une IA (jamais montrées) ; ce qu'elles montrent guide la reconstitution
                 script["sujet_titre"] = sujet.get("titre", "")   # (le titre du sujet dit souvent « camion-citerne »)
+                if sujet.get("alerte"):
+                    script["alerte"] = sujet["alerte"]             # (05/12) données officielles pour la carte (n° 2)
                 if "_visuel" not in script:
                     try:
                         script["_visuel"] = temoins.observer(sujet, E["articles"], dossier, journal, script=script)
@@ -659,7 +664,19 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     # ---------- 7. rangement (Release GitHub = adresse publique pour Buffer)
     def rangement():
         os.makedirs(MINIATURES, exist_ok=True)
-        montage.miniature(fichier, os.path.join(MINIATURES, f"{vid}.jpg"))
+        # (05/12, choix n° 8) couverture DESSINÉE collée à la fin de la vidéo : TikTok la prend comme couverture
+        png = None
+        if anime and not simulation() and R["video"].get("couverture_dessinee", True) and "_couverture_ms" not in E:
+            from . import couverture
+            ms, png = couverture.fabriquer(fichier, script, ecrire.etiquette(script, "ACTUALITÉ"), dossier, journal)
+            if ms:
+                E["_couverture_ms"] = ms
+                E["duree"] = couverture.duree(fichier)
+        if png:
+            from . import couverture
+            couverture.miniature(png, os.path.join(MINIATURES, f"{vid}.jpg"))
+        else:
+            montage.miniature(fichier, os.path.join(MINIATURES, f"{vid}.jpg"))
         try:                                                  # tout le travail, pour pouvoir REFAIRE en corrigeant
             travail = [refaire.archiver(script, E["articles"], B.resume(), dossier, vid)]
         except Exception as e:
@@ -686,7 +703,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 famille=script.get("famille", ""), histoire=E.get("histoire"), temoins=dict(images=(script.get("_visuel") or {}).get("images", 0),
                                                     vu=temoins_resume(script.get("_visuel"))), conflits=script.get("_conflits", []), gabarit=(script.get("animation") or {}).get("gabarit", ""),
                 essai=simulation(), cree_le=iso(), ia_quotas={k: dict(v) for k, v in ia.QUOTAS.items()}, fabrication_s=round(time.time() - E["t0"]), controles=bulletin,
-                reprises=E.get("reprises", 0), preuves=preuves_licences(script), couverture_ms=couverture_ms(script),
+                reprises=E.get("reprises", 0), preuves=preuves_licences(script), couverture_ms=E.get("_couverture_ms") or couverture_ms(script),
                 durees=E.get("durees", {}), refaite=E.get("refaite"),
                 statut="a_verifier" if bulletin["graves_restants"] else
                        "a_publier" if (mode == "auto" and script.get("verifie")) else "nouvelle")

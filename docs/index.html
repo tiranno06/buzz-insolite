@@ -130,6 +130,7 @@ details.card[open] > summary { margin-bottom: 10px; }
 .tag.a_verifier { color: var(--warn); }
 .tag.a_publier { color: var(--ok-fg); }
 .tag.publiee, .tag.utilise { background: var(--ok); color: #fff; }
+.tag.alerte { background: #d62828; color: #fff; margin-left: 4px; }
 .tag.ecartee, .tag.ignore, .tag.echec, .tag.sans_source { color: var(--off); }
 .numero { font: 800 12px var(--f-display); border-radius: 8px; padding: 2px 8px; background: var(--line); color: var(--fg); }
 .numero.premier { background: var(--jaune); color: var(--bg); }
@@ -603,9 +604,9 @@ function carteSujet(s, rang = 0) {
   const lieu = [CATEG(s.categorie), s.ville_france].filter(Boolean).join(" · ");
   return `<article class="card sujet">
     <div class="haut">${rang ? `<span class="numero ${rang === 1 ? "premier" : ""}">N° ${rang}</span>` : ""}${statut !== "nouveau" ? `<span class="tag ${statut}">${LIB[statut] || statut}</span>` : ""}
-      ${lieu ? `<span>${esc(lieu)}</span>` : ""}${s.insolite >= 7 ? '<span>· 🤯 très insolite</span>' : ""}${s.tendance ? '<span title="aussi en tendance sur Google">· 🔎 Google</span>' : ""}${s.sous_seuils ? '<span title="Moins de vues que tes seuils : ajouté pour avoir toujours 5 sujets">· 📉 sous les seuils</span>' : ""}</div>
+      ${lieu ? `<span>${esc(lieu)}</span>` : ""}${s.insolite >= 7 ? '<span>· 🤯 très insolite</span>' : ""}${s.tendance ? '<span title="aussi en tendance sur Google">· 🔎 Google</span>' : ""}${s.sous_seuils ? '<span title="Moins de vues que tes seuils : ajouté pour avoir toujours 5 sujets">· 📉 sous les seuils</span>' : ""}${s.alerte ? `<span class="tag alerte" title="Alerte officielle ${esc(s.alerte.source)} : l'événement vient d'arriver, avant même qu'il buzze">🚨 Alerte officielle${s.alerte.niveau ? " " + esc(s.alerte.niveau) : ""}</span>` : ""}</div>
     <h3>${esc(s.titre)}</h3>
-    <div class="chiffres"><span><b>${nb(s.vues)}</b> vues</span><span><b>${nb(s.jaime)}</b> j'aime</span>${s.medias != null ? `<span><b>${s.medias}</b> média${s.medias > 1 ? "s" : ""}${s.medias < 3 ? " (peu)" : ""}</span>` : `<span><b>${nb(s.commentaires)}</b> comm.</span>`}</div>
+    ${s.alerte && !(s.videos || []).length ? `<div class="chiffres"><span>🚨 Source : <b>${esc(s.alerte.source)}</b></span>${s.alerte.magnitude ? `<span>Magnitude <b>${esc(String(s.alerte.magnitude).replace(".", ","))}</b></span>` : ""}<span>${s.medias != null ? `<b>${s.medias}</b> média${s.medias > 1 ? "s" : ""}` : "presse : à vérifier"}</span></div>` : `<div class="chiffres"><span><b>${nb(s.vues)}</b> vues</span><span><b>${nb(s.jaime)}</b> j'aime</span>${s.medias != null ? `<span><b>${s.medias}</b> média${s.medias > 1 ? "s" : ""}${s.medias < 3 ? " (peu)" : ""}</span>` : `<span><b>${nb(s.commentaires)}</b> comm.</span>`}</div>`}
     <div class="actions">
       ${statut === "utilise" && s.video_id ? `<button class="btn" data-voir="${esc(s.video_id)}">🎬 Voir la vidéo</button>` : ""}
       ${statut === "ignore" ? `<button class="btn" data-a="sujet_remettre" data-id="${esc(s.id)}">↩️ Remettre</button>`
@@ -614,7 +615,7 @@ function carteSujet(s, rang = 0) {
     <details class="repli"><summary>Résumé, sources, ignorer</summary>
       <p class="petit" style="margin:0 0 6px">${esc(s.resume)}</p>
       <div class="chiffres"><span>💬 <b>${nb(s.commentaires)}</b> commentaires</span><span>⚡ score <b>${nb(s.score)}</b></span>${s.tendance ? `<span>🔎 Google ${esc(s.tendance.pays)} : « ${esc(s.tendance.recherche)} » ${esc(s.tendance.trafic || "")}</span>` : ""}</div>
-      <p class="muted petit" style="margin:4px 0 8px">Vu chez ${esc(comptes) || "—"}${liens ? " · " + liens : ""}</p>
+      <p class="muted petit" style="margin:4px 0 8px">Vu chez ${esc(comptes) || "—"}${liens ? " · " + liens : ""}${s.alerte && s.alerte.url ? ` · <a href="${esc(s.alerte.url)}" target="_blank" rel="noopener">🚨 fiche officielle ${esc(s.alerte.source)}</a>` : ""}</p>
       ${statut === "ignore" ? "" : `<button class="btn mini discret" data-a="sujet_ignorer" data-id="${esc(s.id)}">🙈 Ignorer ce sujet</button>`}
     </details></article>`;
 }

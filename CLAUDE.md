@@ -1445,3 +1445,32 @@ pour TOUTES les vidéos :
 (`ORPHELINE_H`) ; archive de travail `travail-<id>.tar.gz` effacée pour les vidéos publiées (ou écartées) depuis 30 jours
 (`ARCHIVE_JOURS`, `archive_effacee_le` dans la fiche) ; le fichier vidéo reste (lien TikTok / Buffer). « Refaire » une
 vieille vidéo repart alors de zéro (archive absente = étape « tout »). Test : `TestMenageAutomatique`.
+
+## Vraies données officielles (05/12, choix 1, 2, 3, 4 et 8 de l'auteur)
+- **1. Alertes officielles comme sujets** (`robot/alertes.py`, réglage `buzz.alertes` vrai) : séismes de l'USGS (flux
+  significant / 4.5 / 2.5 : magnitude 6 au moins, ou alerte orange / rouge, ou ressenti par 2 000 personnes ; 48 h au plus ;
+  en pleine mer ou à plus de 300 km de profondeur = seulement si magnitude 7, tsunami ou alerte) et alertes ORANGE / ROUGE
+  du GDACS (cyclones, inondations, volcans, feux) → sujets « 🚨 Alerte officielle » sur le site, titres en français (`PAYS`,
+  `ETATS`, `lieu_usgs`). Un sujet du buzz qui parle du même événement (`meme_evenement` : même type + même lieu) prend
+  l'alerte au lieu d'un doublon. Relevé avec le buzz et chaque heure par la garde (`verifier_si_temps`). L'alerte devient un
+  article officiel (`alertes.article`, jamais compté comme « média » pour la richesse) et `script["alerte"]`.
+- **2. Vraies données sur la carte** (`robot/donnees_reelles.py`) : séisme = épicentre (ondes rouges) + courbes d'INTENSITÉ
+  RESSENTIE de la ShakeMap de l'USGS ; feu de forêt = foyers vus par satellite (NASA FIRMS, VIIRS NOAA-20, 7 jours, 120 km),
+  qui apparaissent dans l'ordre où ils ont été vus. La 1re carte reste alors à l'échelle de la région. Dessin : `moteur.js`
+  (scène carte, `sc.donnees`).
+- **3. Avant / après vu de l'espace** (`robot/satellite.py`, scène `satellite` de moteur.js) : vraies images Sentinel-2
+  (Copernicus, catalogue Earth Search sans clé, rasterio lit seulement le morceau utile : 5,4 × 9,6 km à 10 m), dernière
+  image sans nuages d'avant et la plus récente d'après ; gardé seulement si les deux sont nettes (< 15 % de nuages) ET si un
+  vrai changement se voit (`CHANGEMENT_MIN`) ; rideau jaune qui glisse AVANT → APRÈS avec les dates, crédit « Contient des
+  données Copernicus Sentinel modifiées ». Posé 4 à 7 s sur la phrase des dégâts, jamais sur l'accroche ni sur un encadré.
+  Images rangées DANS le storyboard (rendu réparti, aperçu du site).
+- **4. Vrai relief** (`robot/relief.py`, `scenes3d.poserRelief`) : Terrain Tiles d'AWS Open Data (Terrarium, z13), grille
+  65 × 65 sur 1,6 km pour les décors montagne, forêt, campagne, ferme, désert, rivière ; bande de l'action (|z| < 45 m) plate,
+  creux laissés au sol du décor, arbres / rochers remontés sur le terrain, brouillard éloigné ; terrain presque plat (< 12 m)
+  = rien. Les sommets inventés de la montagne disparaissent quand le vrai relief dépasse 40 m.
+- **8. Couverture dessinée** (`robot/couverture.py`, étape rangement, réglage `video.couverture_dessinee` vrai) : image
+  PROPRE de la reconstitution au moment le plus fort (`sans_habillage` dans le storyboard : sans titre, sous-titres, logo ni
+  étiquettes), accroche en très gros (jaune, contour noir, 3 lignes au plus), étiquette rouge, logo ; collée 0,4 s à la FIN
+  de la vidéo et `couverture_ms` pointe dessus (TikTok ne prend qu'une image de la vidéo) ; même image en miniature du site.
+- Ces téléchargements ne se font que sur GitHub (`GITHUB_ACTIONS`) ou avec `DONNEES_REELLES=1`, une seule fois par vidéo
+  (rangés dans `script["animation"]`) : les tests restent sans réseau. Tests : `tests/test_vraies_donnees.py`.

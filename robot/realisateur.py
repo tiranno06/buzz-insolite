@@ -881,6 +881,21 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         h = re.match(r"(\d{1,2})\s*[h:]\s*(\d{2})?", chrono[0]["heure"]) if chrono else None
         if h:
             sb["viseur_heure"] = int(h.group(1)) * 3600 + int(h.group(2) or 0) * 60
+    # (05/12, choix n° 2) VRAIES données de l'événement sur la carte : intensité du séisme (USGS), foyers de feu (NASA FIRMS)
+    from . import donnees_reelles
+    if "donnees_reelles" not in anim and (os.environ.get("GITHUB_ACTIONS") or os.environ.get("DONNEES_REELLES")):
+        anim["donnees_reelles"] = donnees_reelles.chercher(script, anim.get("lieu"))
+    donnees_reelles.appliquer(sb, anim)
+    # (05/12, choix n° 3) AVANT / APRÈS vu de l'espace (vraies images Sentinel-2) sur la phrase qui parle des dégâts
+    from . import satellite
+    if "satellite" not in anim and (os.environ.get("GITHUB_ACTIONS") or os.environ.get("DONNEES_REELLES")):
+        anim["satellite"] = satellite.chercher(script, anim.get("lieu"))
+    satellite.appliquer(sb, anim, script, debuts, total)
+    # (05/12, choix n° 4) VRAI relief du lieu sous les décors de nature (montagne, forêt, campagne, désert…)
+    from . import relief
+    if "relief" not in anim and anim.get("lieu") and relief.faut_il(anim, sb):
+        anim["relief"] = relief.chercher(anim["lieu"].get("lat"), anim["lieu"].get("lon"))
+    relief.appliquer(sb, anim)
     _etiquettes_sans_faute(sb, script)
     return sb
 

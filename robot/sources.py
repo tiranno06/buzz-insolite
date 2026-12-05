@@ -289,7 +289,8 @@ def richesse(articles):
     """(nombre de médias différents avec un vrai texte, nombre total de caractères) : un sujet trop maigre donne une vidéo
     courte ou bancale (demande de l'auteur du 24/11 : seulement des sujets sans problème, plusieurs sources réunies)."""
     vrais = [a for a in articles if len(a.get("texte") or "") >= 600 and a.get("media") not in
-             ("Google Actualités", "Wikipédia (contexte)", "Descriptions des vidéos TikTok virales", "Sujet du buzz")]
+             ("Google Actualités", "Wikipédia (contexte)", "Descriptions des vidéos TikTok virales", "Sujet du buzz")
+             and not str(a.get("media") or "").startswith("Alerte officielle")]
     return len({a["media"] for a in vrais}), sum(len(a["texte"]) for a in vrais)
 
 

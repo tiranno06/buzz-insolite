@@ -48,6 +48,11 @@ def main():
         if R["creation"].get("auto") else []
     reprendre_coupees(E)                                 # créations coupées par GitHub (machine arrêtée) : remises en file
     relancer_attente(E)                                  # créations en attente des IA : lancées dès qu'elles sont prêtes
+    try:                                                 # alertes officielles (séismes, cyclones…) : une fois par heure
+        from . import alertes
+        alertes.verifier_si_temps()
+    except Exception as e:
+        print(f"Alertes officielles impossibles : {str(e)[:120]}")
     if not pub_dus and not cre_dus:
         print("Rien à faire maintenant.")
         return
