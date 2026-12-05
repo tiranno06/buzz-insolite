@@ -1540,3 +1540,10 @@ trame qui glisse, poussière), planche qui arrive en glissant et repart à gauch
 actions en pastilles), `duree` (horloge qui tourne), `lieu` (pictogramme + 2 cartes), `contraste` (✗ / ✓), `duel`, et les formes
 de motion.js en grand (puce, serveurs, objet, flux avec `tampon`, bourse, chiffres, liste). Rendu : ~2 min pour 80 s (pas de 3D).
 Tests : `tests/test_explication.py`.
+
+## Jamais de doublon de vidéo (05/12, l'auteur : « tous les doublons doivent être supprimés à chaque fois qu'une vidéo est recréée »)
+Cause : deux fabrications de la même vidéo (annulation prise pour une machine coupée, relance automatique) donnaient deux
+« -r2 ». Remèdes : `principal.versions_remplacees` — une vidéo refaite remplace TOUTES les versions du même sujet (et toute
+copie au même identifiant), fichiers vidéo (Releases) et miniatures compris ; une version déjà PUBLIÉE est gardée (sauf si
+c'est elle qu'on refait). Chaque nuit, `sante.supprimer_doublons` retire ceux qui resteraient (version la plus récente
+gardée). `publication_auto.deja_relancee` : une création annulée puis relancée n'est jamais reprise une 2e fois.

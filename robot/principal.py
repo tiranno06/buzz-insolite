@@ -1030,6 +1030,16 @@ def reparer_tout_de_suite(v, journal=print):
             f"  réparation non lancée ({r.stderr[-120:]}) : la santé du robot la refera cette nuit")
 
 
+def versions_remplacees(F, nv, vid):
+    """Les versions qu'une vidéo refaite remplace : la vidéo refaite, toutes les autres versions du même sujet (même base
+    d'identifiant, -r1, -r2…) et toute copie qui porte le même identifiant que la nouvelle (fabrication en double). Une
+    version déjà PUBLIÉE sur TikTok est gardée (ses statistiques en dépendent), sauf si c'est elle qu'on refait."""
+    import re
+    base = re.sub(r"-r\d+$", "", nv["id"])
+    return [x for x in F.get("videos") or [] if x is not nv and re.sub(r"-r\d+$", "", str(x.get("id"))) == base
+            and (x.get("id") == vid or x.get("statut") != "publiee")]
+
+
 def refaire_video(vid, etape="auto", remarque="", journal=print):
     """Refait la vidéo `vid` EN CORRIGEANT ce qui n'allait pas (robot/refaire.py) ; la nouvelle remplace l'ancienne."""
     import re
@@ -1069,20 +1079,31 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         return None
     nv["refaite_de"] = vid
 
+    a_supprimer = []
+
     def appliquer():
+        # (05/12, l'auteur : « tous les doublons doivent être supprimés à chaque fois qu'une vidéo est recréée pour remplacer
+        # l'ancienne version ») : la nouvelle version remplace TOUTES les versions du même sujet (-r1, -r2… et une 2e copie
+        # du même numéro faite par une fabrication en double), avec leur fichier vidéo et leur miniature
         F = lire("file.json") or {"videos": []}
-        k = next((i for i, x in enumerate(F["videos"]) if x["id"] == vid), 0)
-        F["videos"] = [x for x in F["videos"] if x["id"] != vid]
-        F["videos"].insert(k, nv)
+        vieilles = versions_remplacees(F, nv, vid)
+        k = next((i for i, x in enumerate(F["videos"]) if x in vieilles), 0)
+        F["videos"] = [x for x in F["videos"] if x not in vieilles]
+        F["videos"].insert(min(k, len(F["videos"])), nv)
         ranger_apercu(nv, F)
         ecrire_donnees("file.json", F)
-        vieille = os.path.join(MINIATURES, f"{vid}.jpg")
-        if os.path.exists(vieille):
-            os.remove(vieille)
+        a_supprimer[:] = [x.get("tag") for x in vieilles if x.get("tag") and x.get("tag") != nv.get("tag")]
+        for x in vieilles:
+            vieille = os.path.join(MINIATURES, f"{x['id']}.jpg")
+            if os.path.exists(vieille) and x["id"] != nv["id"]:
+                os.remove(vieille)
         noter(f"🔁 « {nv['titre']} » refaite ({etape}) : note {nv['controles']['note']}/100"
-              + (f", corrige : « {remarque} »" if remarque else "") + " — l'ancienne version est remplacée")
+              + (f", corrige : « {remarque} »" if remarque else "") + " — l'ancienne version est remplacée"
+              + (f" ({len(vieilles) - 1} doublon(s) supprimé(s))" if len(vieilles) > 1 else ""))
     depot.enregistrer(appliquer, f"Vidéo refaite : {nv['titre']}")
-    depot.supprimer_release(v.get("tag"))
+    for tag in dict.fromkeys(a_supprimer + [v.get("tag")]):
+        if tag and tag != nv.get("tag"):
+            depot.supprimer_release(tag)
     avancement.finir(True, f"Vidéo refaite : {nv['titre']}")
     from . import reparation
     reparation.relancer(nv, journal)                     # (05/12) défaut grave restant : une nouvelle version, tout de suite

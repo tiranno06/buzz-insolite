@@ -301,6 +301,44 @@ def a_menager(videos, releases):
     return tags, archives
 
 
+def doublons(videos):
+    """(05/12, l'auteur : « tous les doublons doivent être supprimés ») Versions en trop d'une même vidéo sur le site : par
+    sujet (même identifiant sans « -rN »), seule la version la plus récente reste (numéro le plus haut, puis la plus
+    récemment créée) ; une version déjà PUBLIÉE n'est jamais retirée (ses statistiques en dépendent)."""
+    groupes = {}
+    for v in videos:
+        groupes.setdefault(re.sub(r"-r\d+$", "", str(v.get("id"))), []).append(v)
+    out = []
+    for vs in groupes.values():
+        if len(vs) < 2:
+            continue
+        num = lambda v: int((re.search(r"-r(\d+)$", str(v.get("id"))) or [0, 0])[1])
+        garde = max(vs, key=lambda v: (num(v), str(v.get("cree_le") or "")))
+        out += [v for v in vs if v is not garde and v.get("statut") != "publiee"]
+    return out
+
+
+def supprimer_doublons(journal=print):
+    """Retire du site les doublons (`doublons`), leur miniature et leur fichier vidéo."""
+    tags = []
+
+    def appliquer():
+        F = lire("file.json") or {"videos": []}
+        trop = doublons(F.get("videos") or [])
+        gardees = [v for v in F.get("videos") or [] if not any(v is x for x in trop)]
+        tags[:] = [x.get("tag") for x in trop if x.get("tag") and x.get("tag") not in {v.get("tag") for v in gardees}]
+        if trop:
+            F["videos"] = gardees
+            ecrire("file.json", F)
+            noter(f"🧹 {len(trop)} doublon(s) de vidéo supprimé(s) du site : " + ", ".join(str(x.get("id")) for x in trop))
+    if not doublons((lire("file.json") or {}).get("videos") or []):
+        return []
+    depot.enregistrer(appliquer, "Doublons de vidéos supprimés")
+    for t in dict.fromkeys(tags):
+        depot.supprimer_release(t)
+    return tags
+
+
 def menage_automatique(journal=print):
     """Ménage de l'espace GitHub : Releases orphelines (vidéos supprimées du site, rendus répartis abandonnés) et
     archives de travail (`travail-<id>.tar.gz`) des vidéos publiées ou écartées depuis 30 jours. Le fichier vidéo
@@ -335,6 +373,10 @@ def main():
     precedent = lire("sante.json") or {}
     journal = print
     reparer_brouillons(journal)
+    try:
+        supprimer_doublons(journal)
+    except Exception as e:
+        journal(f"  doublons non supprimés : {str(e)[:120]}")
     try:
         _, archives_effacees = menage_automatique(journal)
     except Exception as e:                      # le ménage ne bloque jamais la santé

@@ -94,5 +94,21 @@ class TestMotionDesignPleinEcran(unittest.TestCase):
         self.assertIn("explication", _r("realisateur").BASES)
 
 
+class TestDoublonsSupprimes(unittest.TestCase):
+    def test_la_nouvelle_version_remplace_toutes_les_autres(self):
+        pr = _r("principal")
+        nv = dict(id="20261205-1-r3", tag="v-20261205-1-r3")
+        F = dict(videos=[dict(id="20261205-1-r2", tag="v-a"), dict(id="20261205-1-r2", tag="v-b"),
+                         dict(id="20261205-1-r1", statut="publiee", tag="v-c"), dict(id="20261205-1-r3", tag="v-d"),
+                         dict(id="20261204-9", tag="v-e")])
+        vieilles = pr.versions_remplacees(F, nv, "20261205-1-r2")
+        self.assertEqual([x["tag"] for x in vieilles], ["v-a", "v-b", "v-d"])     # la publiée et l'autre sujet restent
+
+    def test_menage_de_la_nuit(self):
+        vs = [dict(id="a-r2", cree_le="1"), dict(id="a-r2", cree_le="2"), dict(id="a-r1", statut="publiee"),
+              dict(id="a"), dict(id="b")]
+        self.assertEqual([(x["id"], x.get("cree_le")) for x in _r("sante").doublons(vs)], [("a-r2", "1"), ("a", None)])
+
+
 if __name__ == "__main__":
     unittest.main()
