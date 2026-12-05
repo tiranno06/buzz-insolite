@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T16:31:13+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Nvidia : le patron avoue la contrebande » refaite (texte) : note 100/100 — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-05T16:01:19+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
