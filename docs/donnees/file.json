@@ -758,11 +758,11 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 324,
+    "vues": 332,
     "jaime": 6,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-05T19:47:28+01:00"
+    "maj": "2026-12-05T22:48:48+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@buzz.insolite/video/7715501020910079265",
    "stats_hist": [
@@ -813,6 +813,10 @@
     [
      "2026-12-05T19:47:28+01:00",
      324
+    ],
+    [
+     "2026-12-05T22:48:48+01:00",
+     332
     ]
    ]
   }
