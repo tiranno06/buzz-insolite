@@ -230,6 +230,13 @@ function flux(cx, sc, t, Y) {
     cx.globalAlpha = p; cx.font = `800 ${Math.round(40 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
     cx.shadowColor = "#000"; cx.shadowBlur = 12; cx.fillText(String(sc.quoi).slice(0, 30), W / 2, Y - haut - 90); cx.shadowBlur = 0;
   }
+  if (sc.tampon && t > tStop) {
+    const p = ease.ressort(prog(t, tStop, 0.35));
+    cx.save(); cx.globalAlpha = borne(prog(t, tStop, 0.15)); cx.translate(W / 2, Y + 360); cx.rotate(-0.08); cx.scale(mix(2.2, 1, p), mix(2.2, 1, p));
+    cx.font = "900 86px Poppins"; const lw = cx.measureText(sc.tampon).width + 60;
+    cx.strokeStyle = ROUGE; cx.lineWidth = 10; cx.strokeRect(-lw / 2, -70, lw, 100);
+    cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(sc.tampon, 0, 10); cx.restore();
+  }
   if (bloque && t > tStop) {                          // tampon « BLOQUÉ » qui s'abat
     const p = ease.ressort(prog(t, tStop, 0.35));
     cx.globalAlpha = borne(prog(t, tStop, 0.15));
@@ -312,7 +319,7 @@ function liste(cx, sc, t, Y) {
   });
 }
 
-const FORMES = { puce, serveurs, objet, flux, bourse, chiffres, liste };
+export const FORMES = { puce, serveurs, objet, flux, bourse, chiffres, liste };
 
 // ---------------------------------------------------------------- la carte : petite, dans un coin, la scène continue autour
 const CL = 450;                                       // largeur de la carte (moins de la moitié de l'écran)
