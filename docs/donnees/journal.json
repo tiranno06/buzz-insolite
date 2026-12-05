@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T13:15:52+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Nvidia : le patron avoue tout au Sénat » refaite (texte) : note 75/100 — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-05T12:53:00+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
