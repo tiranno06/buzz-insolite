@@ -1517,4 +1517,4 @@ anneau ; 2-3 = tuiles), `liste` (✓ / ✗). Une IA motion designer propose 2 à
 phrases qui se suivent ; secours sans IA d'après les mots (`secours` : puce, flux, bourse, serveurs, chiffres, dates
 écartées). `poser` : remplace une scène suite / icône / mot d'une seule phrase, sinon s'ajoute par-dessus ; jamais sur un
 encadré (fiche, citation…) ni sur un moment fort (choc, explosion, feu…). Contrôle 3D : un panneau de motion design n'est
-jamais un défaut « texte ». Tests : `tests/test_reparation_motion.py`.
+jamais un défaut « texte ». **PETIT et FONDU dans la scène** (05/12, l'auteur : « couvrir les 3/4 de l'écran, c'est stupide », « supprimer le fond bleuté ») : forme réduite (`VIGNETTE`) dans un coin (450 px de large, sous le titre, à droite ; `sc.cote` « gauche » possible), AUCUN fond ni cadre, ombre portée douce sur chaque trait et chaque texte (`fondu`), infos en lignes sous la forme, la 3D jamais assombrie (motion exclu de `voileDecor`). Tests : `tests/test_reparation_motion.py`.

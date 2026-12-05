@@ -725,7 +725,7 @@ let TITRE_MAX = 78, CHRONO = [];
 window.rendre = t => {
   const attentes = [];
   // encadré (chiffre, pictogramme, document…) affiché : le décor derrière s'assombrit un peu, sans jamais disparaître
-  const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !s.sc.sans_voile && !["question", "suite", "calendrier"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
+  const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !s.sc.sans_voile && !["question", "suite", "calendrier", "motion"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
     .map(s => Math.min(prog(t, s.sc.debut, FONDU), 1 - prog(t, s.sc.fin, FONDU))));
   SCENES.forEach(({ sc, couche, dessiner, etiqs, finDecor }, i) => {
     const base = BASES.has(sc.type), fin = base ? finDecor : sc.fin, visible = t >= sc.debut - 0.001 && t < fin + FONDU;

@@ -14,6 +14,9 @@ import { el, borne, prog, ease, mix, echapper } from "./moteur.js";
 const W = 1080, H = 1920, JAUNE = "#ffd600", ROUGE = "#e8323f", VERT = "#2ecc71", BLEU = "#3b8cff";
 const EMOJI = '"Noto Color Emoji", "Apple Color Emoji", sans-serif';
 const frac = x => x - Math.floor(x);
+// (05/12, l'auteur : « un motion design qui couvre les 3/4 de l'écran, c'est stupide ») : chaque forme est dessinée en
+// PETIT dans une carte posée dans un coin ; G grossit les textes pour qu'ils restent lisibles une fois la forme réduite.
+let G = 1, COMPACT = false, ombre = false;
 
 function panneau(cx, y0, y1, t, titre) {
   const a = ease.sortie(prog(t, 0, 0.45));
@@ -65,6 +68,7 @@ function texteCoupe(cx, s, x, y, larg, haut) {      // 2 lignes au plus
 
 // bulles d'information reliées à l'objet par un trait qui se dessine
 function bulles(cx, infos, t, centre, places, debut = 0.9) {
+  if (COMPACT) return;                               // en carte : les infos sont écrites en lignes sous la forme
   (infos || []).slice(0, places.length).forEach((inf, i) => {
     const a0 = debut + i * 0.55, p = ease.sortie(prog(t, a0, 0.5));
     if (p <= 0) return;
@@ -180,7 +184,7 @@ function objet(cx, sc, t, Y) {
   cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, 210 * k, 0, 0.6); cx.closePath(); cx.fill(); cx.restore();
   cx.font = `${Math.round(230 * k)}px ${EMOJI}`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle";
   cx.fillText(sc.emoji || "📦", 0, 10 + Math.sin(t * 1.8) * 8);
-  if (sc.nom) { cx.font = "900 46px Poppins"; cx.fillStyle = "#fff"; cx.fillText(String(sc.nom).toUpperCase().slice(0, 22), 0, 290 * k); }
+  if (sc.nom && !COMPACT) { cx.font = "900 46px Poppins"; cx.fillStyle = "#fff"; cx.fillText(String(sc.nom).toUpperCase().slice(0, 22), 0, 290 * k); }
   cx.restore();
   bulles(cx, sc.infos, t, i => [W / 2 + (i % 2 ? 1 : -1) * 170 * k, Y + (i < 2 ? -1 : 1) * 140 * k], PLACES(Y));
 }
@@ -191,8 +195,8 @@ function noeud(cx, n, x, y, t, a0) {
   cx.fillStyle = "rgba(255,255,255,.10)"; cx.strokeStyle = JAUNE; cx.lineWidth = 6;
   cx.beginPath(); cx.arc(0, 0, 120, 0, 7); cx.fill(); cx.stroke();
   cx.font = `130px ${EMOJI}`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(n.emoji || "🏢", 0, 6);
-  cx.font = "900 44px Poppins"; cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 10;
-  cx.fillText(String(n.nom || "").toUpperCase().slice(0, 14), 0, 180);
+  cx.font = `900 ${Math.round(44 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 10;
+  cx.fillText(String(n.nom || "").toUpperCase().slice(0, 14), 0, 150 + 30 * G);
   cx.restore();
 }
 
@@ -223,7 +227,7 @@ function flux(cx, sc, t, Y) {
   cx.globalAlpha = 1;
   if (sc.quoi) {
     const p = ease.sortie(prog(t, 0.9, 0.4));
-    cx.globalAlpha = p; cx.font = "800 40px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
+    cx.globalAlpha = p; cx.font = `800 ${Math.round(40 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
     cx.shadowColor = "#000"; cx.shadowBlur = 12; cx.fillText(String(sc.quoi).slice(0, 30), W / 2, Y - haut - 90); cx.shadowBlur = 0;
   }
   if (bloque && t > tStop) {                          // tampon « BLOQUÉ » qui s'abat
@@ -232,7 +236,7 @@ function flux(cx, sc, t, Y) {
     cx.translate(W / 2, Y - haut * 0.8); cx.rotate(-0.12); cx.scale(mix(2.2, 1, p), mix(2.2, 1, p));
     cx.strokeStyle = ROUGE; cx.lineWidth = 18; cx.lineCap = "round";
     cx.beginPath(); cx.moveTo(-60, -60); cx.lineTo(60, 60); cx.moveTo(60, -60); cx.lineTo(-60, 60); cx.stroke();
-    cx.font = "900 58px Poppins"; cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.fillText(String(sc.mot_bloque || "BLOQUÉ").toUpperCase().slice(0, 12), 0, 130);
+    cx.font = `900 ${Math.round(58 * G)}px Poppins`; cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.fillText(String(sc.mot_bloque || "BLOQUÉ").toUpperCase().slice(0, 12), 0, 130);
   }
   cx.restore();
 }
@@ -241,7 +245,7 @@ function bourse(cx, sc, t, Y) {
   const v = String(sc.variation || ""), baisse = /^[−-]/.test(v.trim()) || sc.sens === "baisse";
   const C = baisse ? ROUGE : VERT, p = ease.ressort(prog(t, 0.2, 0.6));
   cx.save(); cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.globalAlpha = borne(prog(t, 0.15, 0.3));
-  cx.font = "900 64px Poppins"; cx.fillStyle = "#fff"; cx.fillText(String(sc.nom || "").toUpperCase().slice(0, 18), W / 2, Y - 190);
+  cx.font = `900 ${Math.round(64 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.fillText(String(sc.nom || "").toUpperCase().slice(0, 18), W / 2, Y - 190);
   // grande flèche qui monte (ou descend) en boucle douce
   const dy = (baisse ? 1 : -1) * (20 + 14 * Math.sin(t * 2.2));
   cx.save(); cx.translate(W / 2, Y - 20 + dy); cx.scale(p, p); if (baisse) cx.rotate(Math.PI);
@@ -250,6 +254,7 @@ function bourse(cx, sc, t, Y) {
   cx.restore();
   cx.font = "900 150px Poppins"; cx.fillStyle = C; cx.shadowColor = "#000"; cx.shadowBlur = 16;
   cx.fillText(compte(v.replace(/^-/, "−"), ease.sortie(prog(t, 0.4, 1.0))), W / 2, Y + 230); cx.shadowBlur = 0;
+  if (COMPACT) { cx.restore(); return; }              // en carte : ni phrase ni bandeau, la forme seule
   if (sc.texte) { cx.font = "700 36px Poppins"; cx.fillStyle = "rgba(255,255,255,.85)"; texteCoupe(cx, sc.texte, W / 2, Y + 300, 820, 44); }
   // bandeau qui défile
   cx.globalAlpha = borne(prog(t, 0.8, 0.4));
@@ -309,19 +314,81 @@ function liste(cx, sc, t, Y) {
 
 const FORMES = { puce, serveurs, objet, flux, bourse, chiffres, liste };
 
+// ---------------------------------------------------------------- la carte : petite, dans un coin, la scène continue autour
+const CL = 450;                                       // largeur de la carte (moins de la moitié de l'écran)
+// forme dessinée en petit : [échelle, hauteur de la zone, centre vertical de la forme par rapport à Y]
+const VIGNETTE = { puce: [0.36, 290, 0], serveurs: [0.46, 230, 30], objet: [0.4, 230, 20], flux: [0.48, 250, -40], bourse: [0.46, 250, -10] };
+
+function lignes(sc) {
+  if (sc.forme === "liste") return (sc.points || []).slice(0, 3).map(q => ({ liste: true, ok: q.ok !== false, texte: q.texte }));
+  const infos = (sc.infos || []).filter(i => i && (i.valeur || i.texte));
+  return infos.slice(0, sc.forme === "chiffres" ? 3 : 2);
+}
+
+function ligne(cx, l, i, x, y, t, a0) {
+  const p = ease.sortie(prog(t, a0, 0.4));
+  if (p <= 0) return;
+  cx.save(); cx.globalAlpha = p; cx.translate((1 - p) * 30, 0); cx.textBaseline = "alphabetic"; cx.textAlign = "left";
+  if (l.liste) {
+    cx.fillStyle = l.ok ? VERT : ROUGE; cx.beginPath(); cx.arc(x + 22, y + 34, 20, 0, 7); cx.fill();
+    cx.font = "900 26px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.fillText(l.ok ? "✓" : "✗", x + 22, y + 44);
+    cx.textAlign = "left"; cx.font = "800 28px Poppins"; texteCoupe(cx, l.texte, x + 56, y + 32, CL - 100, 32);
+  } else {
+    cx.fillStyle = [JAUNE, BLEU, ROUGE][i % 3]; cx.fillRect(x, y + 8, 7, 62);
+    cx.font = "900 40px Poppins"; cx.fillStyle = "#fff";
+    cx.fillText(compte(l.valeur, ease.sortie(prog(t, a0 + 0.1, 0.9))), x + 20, y + 44);
+    if (l.texte) { cx.font = "700 23px Poppins"; cx.fillStyle = "rgba(255,255,255,.85)"; texteCoupe(cx, l.texte, x + 20, y + 72, CL - 70, 26); }
+  }
+  cx.restore();
+}
+
+// contexte de dessin dont l'ombre ne peut pas être retirée par les formes : chaque trait, chaque texte garde son ombre
+function fondu(cx) {
+  return new Proxy(cx, {
+    get(o, k) { const v = o[k]; return typeof v === "function" ? v.bind(o) : v; },
+    set(o, k, v) {
+      if (ombre && k === "shadowBlur") { o.shadowBlur = Math.max(v, 14); o.shadowColor = "rgba(0,0,0,.85)"; return true; }
+      if (ombre && k === "shadowColor") return true;
+      o[k] = v; return true;
+    },
+  });
+}
+
 export const motion = async (sc, couche) => {
-  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
-  const y0 = sc.y0 ?? 470, y1 = sc.y1 ?? 1260, Y = (y0 + y1) / 2 + 40;
-  const dessin = FORMES[sc.forme] || objet;
-  const credit = sc.texte_bas ? el("div", "jauge-texte", couche, echapper(sc.texte_bas)) : null;
-  if (credit) credit.style.top = (y1 + 20) + "px";
+  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = fondu(cv.getContext("2d"));
+  const gauche = sc.cote === "gauche", x0 = gauche ? 34 : W - 34 - CL, y0 = sc.y0 ?? 430;
+  const v = VIGNETTE[sc.forme], rangs = lignes(sc), hLigne = rangs[0]?.liste ? 74 : 86;
+  const hTitre = sc.titre ? 62 : 18, hForme = v ? v[1] : 0;
+  const hNom = sc.nom && ["puce", "serveurs"].includes(sc.forme) ? 40 : 0;
+  const haut = hTitre + hForme + hNom + rangs.length * hLigne + 22;
   return t => {
     cx.clearRect(0, 0, W, H);
-    cx.fillStyle = `rgba(5,9,20,${0.35 * borne(prog(t, 0, 0.3))})`; cx.fillRect(0, 0, W, H);   // le décor reste visible derrière
-    panneau(cx, y0, y1, t, sc.titre);
-    cx.save(); cx.beginPath(); cx.roundRect(60, y0, W - 120, y1 - y0, 36); cx.clip();
-    dessin(cx, sc, t, Y);
+    ombre = false; cx.shadowBlur = 0; ombre = true; cx.shadowBlur = 14; cx.shadowOffsetY = 3;
+    const a = ease.sortie(prog(t, 0, 0.45)), glisse = (1 - a) * (gauche ? -60 : 60);
+    cx.save(); cx.translate(glisse, 0); cx.globalAlpha = a;
+    // (05/12, l'auteur) PLUS AUCUN FOND : le motion design est posé directement sur la scène, fondu avec elle ; seule une
+    // ombre portée douce sous chaque trait et chaque texte le garde lisible sur un décor clair
+    ombre = true;
+    if (sc.titre) {
+      cx.font = "900 32px Poppins"; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; cx.fillStyle = JAUNE;
+      const titre = String(sc.titre).toUpperCase().slice(0, 24); cx.fillText(titre, x0 + 26, y0 + 46);
+      cx.fillStyle = ROUGE; cx.fillRect(x0 + 26, y0 + 56, Math.min(CL - 52, cx.measureText(titre).width) * ease.douce(prog(t, 0.2, 0.5)), 4);
+    }
+    let y = y0 + hTitre;
+    if (v) {                                          // la forme, en petit, qui reste animée
+      cx.save(); cx.beginPath(); cx.rect(x0 + 6, y, CL - 12, hForme); cx.clip();
+      const Yf = 960; cx.translate(x0 + CL / 2, y + hForme / 2 + v[2]); cx.scale(v[0], v[0]); cx.translate(-W / 2, -Yf);
+      G = 1 / v[0] * 0.55; COMPACT = true;
+      try { (FORMES[sc.forme] || objet)(cx, sc, t, Yf); } finally { G = 1; COMPACT = false; }
+      cx.restore();
+      y += hForme;
+    }
+    if (hNom) {
+      cx.font = "900 30px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
+      cx.fillText(String(sc.nom).toUpperCase().slice(0, 20), x0 + CL / 2, y + 30); y += hNom;
+    }
+    rangs.forEach((l, i) => ligne(cx, l, i, x0 + 22, y + i * hLigne, t, 0.6 + i * 0.45));
     cx.restore();
-    if (credit) credit.style.opacity = String(borne(prog(t, 1.0, 0.4)));
+    ombre = false;
   };
 };
