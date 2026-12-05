@@ -643,7 +643,7 @@
    "jaime": 0,
    "commentaires": 0,
    "score": 242,
-   "derniere_vue": 1796481319.73894,
+   "derniere_vue": 1796484653.7296686,
    "alerte": {
     "source": "USGS",
     "type": "seisme",
@@ -718,5 +718,5 @@
    "vu_le": "2026-12-04T15:34:18+01:00"
   }
  ],
- "alertes_maj": 1796481350.2945418
+ "alertes_maj": 1796484679.703477
 }
