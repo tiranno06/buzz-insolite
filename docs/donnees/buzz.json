@@ -1,344 +1,174 @@
 {
- "maj": "2026-12-05T06:06:09+01:00",
+ "maj": "2026-12-05T22:44:13+01:00",
+ "alertes_maj": 1796507053.6520674,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:31+01:00"
+   "le": "2026-12-05T22:39:23+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:35+01:00"
+   "le": "2026-12-05T22:39:26+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:39+01:00"
+   "le": "2026-12-05T22:39:30+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:42+01:00"
+   "le": "2026-12-05T22:39:34+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:46+01:00"
+   "le": "2026-12-05T22:39:37+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-05T06:01:49+01:00"
+   "le": "2026-12-05T22:39:40+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:53+01:00"
+   "le": "2026-12-05T22:39:44+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:01:56+01:00"
+   "le": "2026-12-05T22:39:48+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:00+01:00"
+   "le": "2026-12-05T22:39:52+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:04+01:00"
+   "le": "2026-12-05T22:39:55+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:08+01:00"
+   "le": "2026-12-05T22:39:59+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:12+01:00"
+   "le": "2026-12-05T22:40:03+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:16+01:00"
+   "le": "2026-12-05T22:40:07+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-05T06:02:20+01:00"
+   "le": "2026-12-05T22:40:10+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:23+01:00"
+   "le": "2026-12-05T22:40:14+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:27+01:00"
+   "le": "2026-12-05T22:40:17+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:31+01:00"
+   "le": "2026-12-05T22:40:21+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:35+01:00"
+   "le": "2026-12-05T22:40:25+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:39+01:00"
+   "le": "2026-12-05T22:40:29+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:42+01:00"
+   "le": "2026-12-05T22:40:32+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:46+01:00"
+   "le": "2026-12-05T22:40:36+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:50+01:00"
+   "le": "2026-12-05T22:40:40+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:54+01:00"
+   "le": "2026-12-05T22:40:44+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:02:57+01:00"
+   "le": "2026-12-05T22:40:47+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:03:01+01:00"
+   "le": "2026-12-05T22:40:51+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:03:05+01:00"
+   "le": "2026-12-05T22:40:54+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:03:08+01:00"
+   "le": "2026-12-05T22:40:58+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T06:03:12+01:00"
+   "le": "2026-12-05T22:41:02+01:00"
   }
  },
  "lues": 809,
- "retenues": 2,
+ "retenues": 3,
  "sujets": [
-  {
-   "titre": "Vietnam : ami sauve motorcycliste des rails",
-   "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées au Vietnam, quelques secondes avant l’arrivée d’un train. Le sauveur a découvert que la victime était un ami proche, tous deux blessés dans l’opération.",
-   "mots_cles": [
-    "sauvetage",
-    "Vietnam",
-    "rails",
-    "ami",
-    "train",
-    "motocycliste"
-   ],
-   "mots_cles_en": [
-    "rescue",
-    "Vietnam",
-    "railway",
-    "friend",
-    "train",
-    "motorcyclist"
-   ],
-   "hashtags": [
-    "sauvetage",
-    "vietnam",
-    "ami",
-    "train",
-    "héroïsme"
-   ],
-   "insolite": 9,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715374878098033951",
-     "compte": "aljazeeraenglish",
-     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7715374878098033951",
-     "vues": 2300000,
-     "jaime": 126400,
-     "commentaires": 2663,
-     "partages": 8899,
-     "date": 1796375721,
-     "texte": "A man in Vietnam risked his life to pull an unconscious motorcyclist from railway tracks seconds before a train passed.  He later discovered the man he had rescued was his friend.  The motorcyclist suffered three broken ribs, while the rescuer also sustained minor injuries. #news",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715374878098033951?description=1&music_info=1"
-    },
-    {
-     "id": "7715437067999644967",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
-     "vues": 940200,
-     "jaime": 72600,
-     "commentaires": 473,
-     "partages": 4216,
-     "date": 1796390174,
-     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
-    },
-    {
-     "id": "7715245507714534670",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715245507714534670",
-     "vues": 6200000,
-     "jaime": 493500,
-     "commentaires": 4467,
-     "partages": 14400,
-     "date": 1796345589,
-     "texte": "A man rescued a dazed motorcyclist from train tracks just moments before a train rushed past. The motorcyclist attempted to cross while the barrier was lowered and collided with it. #train #vietnam ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715245507714534670?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "64e9033e52",
-   "score": 1561,
-   "derniere_vue": 1796447094.5703328,
-   "vues": 9440200,
-   "jaime": 692500,
-   "commentaires": 7603,
-   "hashtags_viraux": [
-    "news",
-    "sinformersurtiktok",
-    "leparisien"
-   ],
-   "medias": 13,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "5327f25532",
-    "4e6b76c4d3",
-    "a6a4c45451"
-   ],
-   "video_id": "20261204-214127-1"
-  },
-  {
-   "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
-   "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
-   "mots_cles": [
-    "Nvidia",
-    "espionnage",
-    "Chine",
-    "audition",
-    "sénat",
-    "Jensen Huang"
-   ],
-   "mots_cles_en": [
-    "Nvidia",
-    "espionage",
-    "China",
-    "hearing",
-    "Senate",
-    "Jensen Huang"
-   ],
-   "hashtags": [
-    "nvidiaespionnagetechpolitiqueusa",
-    "chine"
-   ],
-   "insolite": 7,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715108982876114190",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 4000000,
-     "jaime": 283900,
-     "commentaires": 9628,
-     "partages": 14400,
-     "date": 1796313806,
-     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
-    },
-    {
-     "id": "7715246572430183694",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715246572430183694",
-     "vues": 1400000,
-     "jaime": 99900,
-     "commentaires": 2367,
-     "partages": 7751,
-     "date": 1796345845,
-     "texte": "Nvidia CEO Jensen Huang faced intense questioning at Thursday’s Senate Banking Committee hearing. It was a rare bipartisan show of unity with senators seemingly skeptical of Huang’s explanations and answers about his company’s practices and his affair with former Megaspeed executive Alice Huang, who US officials fear was a potential Chinese intelligence asset.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715246572430183694?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "ce7d12b9e5",
-   "score": 1426,
-   "derniere_vue": 1796447094.5703328,
-   "vues": 5400000,
-   "jaime": 383800,
-   "commentaires": 11995,
-   "hashtags_viraux": [],
-   "medias": 19,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T18:26:51+01:00",
-   "alias": [
-    "1a6790d876",
-    "1a6285202f"
-   ],
-   "video_id": "20261205-093440-1"
-  },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
    "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original, Orange County Airport, après des révélations sur des propos racistes et homophobes de John Wayne dans un entretien de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
    "mots_cles": [
-    "John Wayne",
     "aéroport",
+    "John Wayne",
     "racisme",
-    "homophobie",
     "Californie",
     "renommage"
    ],
    "mots_cles_en": [
-    "John Wayne",
     "airport",
+    "John Wayne",
     "racist remarks",
-    "homophobic slur",
     "Orange County",
     "renaming"
    ],
    "hashtags": [
-    "aéroportrenommé",
-    "johnwayne",
-    "racisme",
+    "aeroportrenomme",
+    "johnwaynecontroversy",
+    "racismehistorique",
     "californie",
-    "histoirecontroversée"
+    "aviation"
    ],
    "insolite": 7,
    "categorie": "societe",
@@ -348,10 +178,10 @@
      "id": "7715464404153732374",
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7715464404153732374",
-     "vues": 5200000,
-     "jaime": 293800,
-     "commentaires": 17200,
-     "partages": 10900,
+     "vues": 7400000,
+     "jaime": 404100,
+     "commentaires": 22800,
+     "partages": 15100,
      "date": 1796396527,
      "texte": "The decision to restore John Wayne Airport (SNA) to its original name, Orange County Airport, stems from a 1971 Playboy interview in which the actor made racist comments about black people and Native Americans, and used a homophobic slur to disparage the gay community. #JohnWayne #Airport #OrangeCounty #California #BBCNews",
      "indisponible": false,
@@ -360,11 +190,11 @@
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
-   "score": 1412,
-   "derniere_vue": 1796447094.5703328,
-   "vues": 5200000,
-   "jaime": 293800,
-   "commentaires": 17200,
+   "score": 1151,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 7400000,
+   "jaime": 404100,
+   "commentaires": 22800,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -372,12 +202,96 @@
     "california",
     "bbcnews"
    ],
-   "medias": null,
+   "medias": 19,
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-04T20:25:45+01:00",
    "alias": [],
    "video_id": "20261205-093626-1"
+  },
+  {
+   "titre": "Exécution historique de Nidal Hasan par peloton",
+   "resume": "Nidal Hasan, condamné pour le massacre de Fort Hood en 2009, doit être exécuté par peloton ce samedi, une première depuis 1961. L'exécution coïncide avec l'anniversaire de l'attentat.",
+   "mots_cles": [
+    "Nidal Hasan",
+    "exécution",
+    "Fort Hood",
+    "peloton",
+    "États-Unis"
+   ],
+   "mots_cles_en": [
+    "Nidal Hasan",
+    "execution",
+    "Fort Hood",
+    "firing squad",
+    "USA"
+   ],
+   "hashtags": [
+    "executionhasan",
+    "forthood",
+    "pelotondexecution",
+    "justiceusa",
+    "histoire"
+   ],
+   "insolite": 5,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715029736845528333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715029736845528333",
+     "vues": 1500000,
+     "jaime": 117400,
+     "commentaires": 2801,
+     "partages": 2853,
+     "date": 1796295353,
+     "texte": "Nidal Hasan is set to face a historic execution this Saturday, more than 17 years after the deadly Fort Hood shooting. The former US Army psychiatrist is scheduled to be put to death by firing squad, which would make him the first person executed by the US military since 1961. The execution was cleared to proceed following a federal appeals court ruling, overturning an earlier decision to put it o",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715029736845528333?description=1&music_info=1"
+    },
+    {
+     "id": "7715870644981763358",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7715870644981763358",
+     "vues": 1400000,
+     "jaime": 84700,
+     "commentaires": 1552,
+     "partages": 9769,
+     "date": 1796491143,
+     "texte": "The U.S. military is just hours away from carrying out its first execution by firing squad since World War II as Fort Hood shooter Nidal Hasan faces death at 1 p.m. Central time. The execution is set to unfold at Fort Hood around the exact hour Hasan launched his deadly massacre 17 years ago, killing 13 people. Up to 90 victims and loved ones are expected to witness it alongside two media represen",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715870644981763358?description=1&music_info=1"
+    },
+    {
+     "id": "7715762648226237719",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7715762648226237719",
+     "vues": 1300000,
+     "jaime": 96600,
+     "commentaires": 869,
+     "partages": 3527,
+     "date": 1796465993,
+     "texte": "🔴 L'auteur d'un att*ntat m0rtel contre des soldats américains est sur le point d'être fusillé au Texas ⤴️. Le dernier peloton d'exécution pour un condamné par la justice militaire des États-Unis remonte à 1945. Explications.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715762648226237719?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "912e4681fd",
+   "score": 1065,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 4200000,
+   "jaime": 298700,
+   "commentaires": 5222,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-05T22:43:05+01:00"
   },
   {
    "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
@@ -460,159 +374,180 @@
    ]
   },
   {
-   "titre": "Spotify Wrapped 2026 : tendances musicales en France",
-   "resume": "Les 10 sons les plus écoutés sur Spotify en France pour 2026 ont été révélés. Les utilisateurs découvrent aussi des outils pour trouver leurs 'Audio Twins' grâce à leurs goûts musicaux partagés.",
+   "titre": "Trump visite usine TSMC pour la course aux puces AI",
+   "resume": "Donald Trump a participé à une cérémonie de pose de première pierre pour une usine TSMC à Phoenix, soulignant l'importance des puces électroniques dans la compétition technologique avec la Chine. Il a creusé symboliquement avec des représentants de l'entreprise.",
    "mots_cles": [
-    "Spotify",
-    "Wrapped",
-    "musique",
-    "France",
-    "2026",
-    "Audio Twins"
+    "Trump",
+    "TSMC",
+    "puces électroniques",
+    "AI",
+    "Arizona"
    ],
    "mots_cles_en": [
-    "Spotify",
-    "Wrapped",
-    "music",
-    "France",
-    "2026",
-    "Audio Twins"
+    "Trump",
+    "TSMC",
+    "semiconductors",
+    "AI",
+    "Phoenix"
    ],
    "hashtags": [
-    "spotifywrapped",
-    "musique",
-    "france",
-    "2026",
-    "tendances"
-   ],
-   "insolite": 5,
-   "categorie": "culture",
-   "ville_france": "France",
-   "videos": [
-    {
-     "id": "7714747585428311329",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7714747585428311329",
-     "vues": 2000000,
-     "jaime": 267900,
-     "commentaires": 3477,
-     "partages": 13500,
-     "date": 1796229652,
-     "texte": "Voici les 10 sons les plus écoutés sur Spotlify en France en 2026 ⬆️",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714747585428311329?description=1&music_info=1"
-    },
-    {
-     "id": "7715045452936252686",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
-     "vues": 2000000,
-     "jaime": 189600,
-     "commentaires": 2944,
-     "partages": 14200,
-     "date": 1796299013,
-     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
-    },
-    {
-     "id": "7715101372097613069",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
-     "vues": 1800000,
-     "jaime": 196600,
-     "commentaires": 702,
-     "partages": 5053,
-     "date": 1796312035,
-     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "f92c87ef6f",
-   "score": 497,
-   "derniere_vue": 1796447094.5703328,
-   "vues": 5800000,
-   "jaime": 654100,
-   "commentaires": 7123,
-   "hashtags_viraux": [
-    "mamdani",
-    "nyc",
-    "newyork",
-    "spotify",
-    "spotifywrapped"
-   ],
-   "medias": 19,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "83a933682b"
-   ]
-  },
-  {
-   "titre": "Mort de Warren Buffett et héritage philanthropique",
-   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
-   "mots_cles": [
-    "Warren Buffett",
-    "mort",
-    "héritage",
-    "philanthropie",
-    "fortune",
-    "charité"
-   ],
-   "mots_cles_en": [
-    "Warren Buffett",
-    "death",
-    "inheritance",
-    "philanthropy",
-    "wealth",
-    "charity"
-   ],
-   "hashtags": [
-    "warrenbuffett",
-    "philanthropie",
-    "mort",
-    "fortune",
-    "charité"
+    "trumptech",
+    "tsmcusa",
+    "pucesai",
+    "competitionchinoise",
+    "electronique"
    ],
    "insolite": 3,
-   "categorie": "economie",
+   "categorie": "tech",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715040833627606285",
+     "id": "7715559846854135053",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715559846854135053",
+     "vues": 3100000,
+     "jaime": 103800,
+     "commentaires": 10900,
+     "partages": 10400,
+     "date": 1796418781,
+     "texte": "President Trump attended a groundbreaking ceremony Thursday at a Taiwan Semiconductor Manufacturing Company facility in Phoenix, Arizona, where he spoke on the importance of computer chips in the AI race. While digging alongside TSMC’s president and other representatives, Trump pointed out the golden shovels the group was using: “That’s a beautiful-looking shovel. I’m going to keep it.”",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715559846854135053?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "1b4e98b26f",
+   "score": 458,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 3100000,
+   "jaime": 103800,
+   "commentaires": 10900,
+   "hashtags_viraux": [],
+   "medias": 21,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-05T22:43:05+01:00"
+  },
+  {
+   "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
+   "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
+   "mots_cles": [
+    "Nvidia",
+    "Jensen Huang",
+    "espionnage",
+    "Chine",
+    "audition"
+   ],
+   "mots_cles_en": [
+    "Nvidia",
+    "Jensen Huang",
+    "espionage",
+    "China",
+    "Senate hearing"
+   ],
+   "hashtags": [
+    "nvidiaespionnage",
+    "techchine",
+    "auditionsenat",
+    "jensenhuang",
+    "souponsexterieures"
+   ],
+   "insolite": 5,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715108982876114190",
      "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
+     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
      "vues": 4300000,
-     "jaime": 406100,
-     "commentaires": 3512,
-     "partages": 6983,
-     "date": 1796297943,
-     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
+     "jaime": 302000,
+     "commentaires": 10300,
+     "partages": 15400,
+     "date": 1796313806,
+     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "ce7d12b9e5",
+   "score": 444,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 4300000,
+   "jaime": 302000,
+   "commentaires": 10300,
+   "hashtags_viraux": [],
+   "medias": 17,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-04T18:26:51+01:00",
+   "alias": [
+    "1a6790d876",
+    "1a6285202f"
+   ],
+   "video_id": "20261205-093440-1"
+  },
+  {
+   "titre": "Mort par méthanol dans limoncello au Vietnam",
+   "resume": "Deux touristes, Greta Otteson et Arno Els, sont morts après avoir bu un limoncello contaminé au méthanol à Hoi An (Vietnam). Leurs familles réclament des explications aux autorités locales.",
+   "mots_cles": [
+    "méthanol",
+    "limoncello",
+    "empoisonnement",
+    "Vietnam",
+    "tourisme"
+   ],
+   "mots_cles_en": [
+    "methanol",
+    "limoncello",
+    "poisoning",
+    "Vietnam",
+    "tourism"
+   ],
+   "hashtags": [
+    "empoisonnementvietnam",
+    "methanollimoncello",
+    "tourismemortel",
+    "hoian",
+    "sante"
+   ],
+   "insolite": 8,
+   "categorie": "sante",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715695745181027606",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7715695745181027606",
+     "vues": 2400000,
+     "jaime": 196600,
+     "commentaires": 812,
+     "partages": 29500,
+     "date": 1796450409,
+     "texte": "In 2024, Greta Otteson and her fiancé Arno Els drank limoncello made at a restaurant in the Vietnamese tourist town of Hoi An. The limoncello contained methanol - and within 48 hours of drinking it, they were dead. Greta’s father, Paul, has been pushing the Vietnamese authorities to find out why the limoncello contained methanol, and hold those responsible to account. #Vietnam #Methanol #HoiAn #Ne",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715695745181027606?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "2bef8ba617",
-   "score": 264,
-   "derniere_vue": 1796447094.5703328,
-   "vues": 4300000,
-   "jaime": 406100,
-   "commentaires": 3512,
-   "hashtags_viraux": [],
-   "medias": 19,
+   "id": "9d0d75eb1c",
+   "score": 326,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 2400000,
+   "jaime": 196600,
+   "commentaires": 812,
+   "hashtags_viraux": [
+    "vietnam",
+    "methanol",
+    "hoian",
+    "ne"
+   ],
+   "medias": 8,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [],
-   "video_id": "20261204-160140-1"
+   "statut": "nouveau",
+   "vu_le": "2026-12-05T22:43:05+01:00"
   },
   {
    "id": "al-5e9420fe",
@@ -663,60 +598,127 @@
    "vu_le": "2026-12-05T14:34:53+01:00"
   },
   {
-   "titre": "Police américaine réduite à deux agents après vote",
-   "resume": "Un chef de police en Pennsylvanie a démissionné après qu’une ville ait voté pour réduire son effectif à seulement deux officiers. Les habitants ont critiqué cette décision jugée dangereuse pour la sécurité locale.",
+   "titre": "Mort de Warren Buffett et héritage philanthropique",
+   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
    "mots_cles": [
-    "police",
-    "Pennsylvanie",
-    "réduction",
-    "sécurité",
-    "démission"
+    "Warren Buffett",
+    "mort",
+    "héritage",
+    "philanthropie",
+    "fortune"
    ],
    "mots_cles_en": [
-    "police",
-    "Pennsylvania",
-    "layoffs",
-    "safety",
-    "resignation"
+    "Warren Buffett",
+    "death",
+    "inheritance",
+    "philanthropy",
+    "wealth"
    ],
    "hashtags": [
-    "policeusa",
-    "sécuritécommunale",
-    "démission",
-    "petitesvilles",
-    "societe"
+    "buffettmort",
+    "philanthropie",
+    "milliardaires",
+    "héritage",
+    "fortune"
    ],
-   "insolite": 4,
-   "categorie": "societe",
+   "insolite": 2,
+   "categorie": "economie",
    "ville_france": "",
    "videos": [
     {
-     "id": "7714837454276152589",
+     "id": "7715040833627606285",
      "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7714837454276152589",
-     "vues": 6800000,
-     "jaime": 697900,
-     "commentaires": 6616,
-     "partages": 19700,
-     "date": 1796250599,
-     "texte": "A small-town police chief has dramatically quit in a blaze of glory after 'dumb people' voted to downsize his force to just two officers.  At a public meeting on Monday evening that turned into a shouting match, leaders of Masontown, Fayette County, in Pennsylvania voted to get rid of its four part-time officers, leaving the force with just two full-time officers to cover all shifts.  The meeting ",
+     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
+     "vues": 4500000,
+     "jaime": 423100,
+     "commentaires": 3589,
+     "partages": 7269,
+     "date": 1796297943,
+     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
+     "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7714837454276152589?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
     }
    ],
-   "sous_seuils": false,
-   "id": "32a39f2d44",
-   "score": 228,
-   "derniere_vue": 1796394848.8603554,
-   "vues": 6800000,
-   "jaime": 697900,
-   "commentaires": 6616,
+   "sous_seuils": true,
+   "id": "2bef8ba617",
+   "score": 210,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 4500000,
+   "jaime": 423100,
+   "commentaires": 3589,
    "hashtags_viraux": [],
-   "medias": 0,
+   "medias": 19,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-04T15:34:18+01:00"
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [],
+   "video_id": "20261204-160140-1"
+  },
+  {
+   "titre": "Vietnam : ami sauve motorcycliste des rails",
+   "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées au Vietnam, quelques secondes avant l’arrivée d’un train. Le sauveur a découvert que la victime était un ami proche, tous deux blessés dans l’opération.",
+   "mots_cles": [
+    "sauvetage",
+    "motocycliste",
+    "train",
+    "Vietnam",
+    "Da Nang"
+   ],
+   "mots_cles_en": [
+    "rescue",
+    "motorcyclist",
+    "train",
+    "Vietnam",
+    "Da Nang"
+   ],
+   "hashtags": [
+    "sauvetagevietnam",
+    "motardtrain",
+    "herosduquotidien",
+    "danang",
+    "insolite"
+   ],
+   "insolite": 9,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715437067999644967",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
+     "vues": 1200000,
+     "jaime": 94300,
+     "commentaires": 629,
+     "partages": 5444,
+     "date": 1796390174,
+     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "64e9033e52",
+   "score": 100,
+   "derniere_vue": 1796506971.6745412,
+   "vues": 1200000,
+   "jaime": 94300,
+   "commentaires": 629,
+   "hashtags_viraux": [
+    "sinformersurtiktok",
+    "leparisien"
+   ],
+   "medias": 12,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "5327f25532",
+    "4e6b76c4d3",
+    "a6a4c45451"
+   ],
+   "video_id": "20261204-214127-1"
   }
- ],
- "alertes_maj": 1796506428.705336
+ ]
 }
