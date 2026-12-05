@@ -397,11 +397,19 @@ def relever(journal=print):
         if s["tendance"]:                                     # le sujet monte aussi sur Google : vrai buzz, plus sûr
             s["score"] = round(s["score"] * 1.5)
         time.sleep(0.5)
-    tous = doublons_par_ia(fusionner(ancien.get("sujets") or [], sujets), journal)
+    tous = garder_top(doublons_par_ia(fusionner(ancien.get("sujets") or [], sujets), journal), int(B.get("sujets_max", 5)))
     d = {"maj": iso(), "comptes": etat, "lues": len(toutes), "retenues": len(retenues),
          "sujets": tous, "_lues": lues}
     verifier_liens(d["sujets"], journal)                    # anciens sujets compris (vidéos supprimées depuis)
     return d, (len(toutes) == 0 and len(etat) >= 3)
+
+
+def garder_top(sujets, n=5):
+    """(05/12, l'auteur : « laisse-moi juste un top 5 ») : seuls les n sujets NOUVEAUX qui buzzent le plus restent dans la
+    liste ; ceux déjà utilisés, en cours, ignorés ou sans source sont gardés (ils servent à ne pas refaire un sujet)."""
+    nouveaux = sorted([s for s in sujets if s.get("statut", "nouveau") == "nouveau"], key=lambda s: -(s.get("score") or 0))
+    gardes = {id(s) for s in nouveaux[:max(1, n)]}
+    return [s for s in sujets if s.get("statut", "nouveau") != "nouveau" or id(s) in gardes]
 
 
 def releve_du_jour_a_faire(maj, now=None):

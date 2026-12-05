@@ -2663,3 +2663,14 @@ class TestTexteDaNang(unittest.TestCase):
         ph = [{"ecrit": t} for t in ["A.", "Le train arrive.", "Son freinage d'urgence évite une catastrophe.",
                                        "Le train freine en urgence, évitant le pire.", "Et toi ?"]]
         self.assertEqual(repetitions(ph), [(3, 2)])
+
+
+class TestTop5DuBuzz(unittest.TestCase):
+    """05/12 : la liste des sujets ne garde que le top 5 des nouveaux sujets (les sujets déjà utilisés restent)."""
+    def test_top5(self):
+        from robot.buzz import garder_top
+        s = [dict(id=f"n{k}", statut="nouveau", score=k) for k in range(9)] + [dict(id="u", statut="utilise", score=0),
+                                                                                 dict(id="i", statut="ignore", score=1)]
+        ids = [x["id"] for x in garder_top(s, 5)]
+        self.assertEqual(sorted(i for i in ids if i.startswith("n")), ["n4", "n5", "n6", "n7", "n8"])
+        self.assertIn("u", ids); self.assertIn("i", ids)

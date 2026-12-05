@@ -714,6 +714,7 @@ function carteVideo(v) {
     ${geste}
     ${perdus ? `<div class="plein">${perdus}</div>` : ""}
     ${v.echec_publication ? `<p class="petit plein" style="color:var(--accent);margin:0">❌ ${esc(v.echec_publication)}</p>` : ""}
+    <div class="plein rang" style="justify-content:flex-end"><button class="btn mini discret" data-a="supprimer" data-id="${v.id}" title="Retire la vidéo du site et son fichier (touche 2 fois pour confirmer)">🗑️ Supprimer la vidéo</button></div>
     <details class="repli plein"><summary>Plus d'options : description, contrôle, refaire…</summary>
       ${aValider ? rangBoutons : ""}
       <div class="desc">${esc(v.description)}\n\n${esc(v.question)}\n\n${esc((v.hashtags || []).join(" "))}</div>
@@ -735,8 +736,7 @@ function carteVideo(v) {
         <label class="champ petit">Description<textarea id="d-${v.id}">${esc(v.description)}</textarea></label>
         <label class="champ petit">Question<input type="text" id="q-${v.id}" value="${esc(v.question)}"></label>
         <label class="champ petit">Hashtags<input type="text" id="h-${v.id}" value="${esc((v.hashtags || []).join(" "))}"></label>
-        <div class="rang"><button class="btn mini" data-a="texte" data-id="${v.id}">💾 Enregistrer le texte</button>
-          <button class="btn mini" data-a="supprimer" data-id="${v.id}">🗑️ Supprimer</button></div>
+        <div class="rang"><button class="btn mini" data-a="texte" data-id="${v.id}">💾 Enregistrer le texte</button></div>
       </details>
     </details></article>`;
 }
