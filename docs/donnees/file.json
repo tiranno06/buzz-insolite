@@ -1,6 +1,244 @@
 {
  "videos": [
   {
+   "id": "20261205-093626-1",
+   "tag": "v-20261205-093626-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093626-1/buzz-20261205-093626-1.mp4",
+   "titre": "John Wayne effacé du nom",
+   "accroche": "NOM RETIRÉ",
+   "sujet_id": "d19dd7a2f0",
+   "sujet": "Aéroport John Wayne renommé pour propos racistes",
+   "buzz": {
+    "vues": 5200000,
+    "jaime": 293800,
+    "commentaires": 17200,
+    "score": 1412
+   },
+   "description": "L'aéroport d'Orange County retrouve son nom d'origine après un vote historique. ✈️",
+   "question": "Pour ou contre ce changement ?",
+   "hashtags": [
+    "#johnwayne",
+    "#orangecounty",
+    "#airport",
+    "#aéroportrenommé",
+    "#racisme",
+    "#californie",
+    "#histoirecontroversée",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 66.6,
+   "sources": [
+    {
+     "media": "yahoo.com",
+     "titre": "John Wayne’s name stripped from Orange County airport following outcry over racist comments he made in 1971",
+     "lien": "https://www.yahoo.com/news/us/articles/john-wayne-name-stripped-orange-001228948.html"
+    },
+    {
+     "media": "nypost.com",
+     "titre": "Orange County officials vote to scrub John Wayne’s name from airport over ‘racist’ remarks",
+     "lien": "https://nypost.com/2026/12/01/us-news/orange-county-votes-to-remove-john-wayne-from-airport-name/"
+    },
+    {
+     "media": "yahoo.com",
+     "titre": "John Wayne’s name to be removed from airport over racist comments",
+     "lien": "https://www.yahoo.com/news/us/articles/john-wayne-name-removed-airport-235058057.html"
+    },
+    {
+     "media": "uinterview.com",
+     "titre": "Orange County Votes To Strip John Wayne’s Name From Airport Over Racist & Homophobic Comments",
+     "lien": "https://uinterview.com/news/orange-county-votes-to-strip-john-waynes-name-from-airport-over-racist-comments/"
+    },
+    {
+     "media": "nbcnews.com",
+     "titre": "John Wayne’s name to be stripped from California airport over actor’s racist comments",
+     "lien": "https://www.nbcnews.com/news/us-news/john-waynes-name-stripped-california-airport-actors-racist-comments-rcna612264"
+    },
+    {
+     "media": "baltimoresun.com",
+     "titre": "California officials vote to drop John Wayne’s name from airport over racist remarks",
+     "lien": "https://www.baltimoresun.com/2026/12/02/california-officials-vote-to-drop-john-waynes-name-from-airport-over-racist-remarks/"
+    },
+    {
+     "media": "msn.com",
+     "titre": "'The View' hosts rip John Wayne after airport votes to remove Hollywood legend's name over racist remarks: 'He was a lousy actor'",
+     "lien": "https://www.msn.com/en-au/news/other/the-view-hosts-rip-john-wayne-after-airport-votes-to-remove-hollywood-legend-s-name-over-racist-remarks-he-was-a-lousy-actor/ar-AA2iIQKy"
+    }
+   ],
+   "verification": {
+    "par": "groq:openai/gpt-oss-120b",
+    "corrigees": 2,
+    "retirees": 5,
+    "problemes": [
+     "Aucun article ne mentionne le sénateur républicain Ken Calvert ni un projet de loi John Wayne Airport Preservation Act.",
+     "Ethan Wayne a exprimé sa déception et s’est opposé au changement, il n’a pas accepté la décision.",
+     "Aucun article ne rapporte de commentaire de Donald Trump sur le vote.",
+     "Les articles indiquent que la statue de bronze de 9 pieds a été installée en 1982 devant le terminal Eddie Martin, mais ne précisent pas si elle restera.",
+     "Le nombre de citoyens témoignant n’est pas indiqué dans les articles.",
+     "Aucun article ne mentionne un calendrier de remplacement de la signalétique.",
+     "Aucun article ne cite un John Wayne Airport Preservation Act examiné au Congrès."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Santa Ana, Californie",
+   "humeur": "tension",
+   "categorie": "societe",
+   "texte": [
+    "John Wayne a enfin disparu du ciel au-dessus du comté d'Orange.",
+    "Mardi 1 décembre, le conseil se réunit.",
+    "Le conseil vote 3 contre 2 pour renommer l’aéroport.",
+    "Il redevient Orange County Airport, son nom géographique.",
+    "L’aéroport accueille près de 12 000 000 de passagers chaque année.",
+    "« Notre aéroport régional sert 11,7 millions de passagers et génère plus de 5,7 milliards de dollars chaque année », déclare Doug Chaffee.",
+    "Les propos racistes et homophobes de Wayne, révélés dans une interview Playboy 1971, ont déclenché la polémique.",
+    "« I believe in white supremacy until the blacks are educated to a point of responsibility », a déclaré John Wayne.",
+    "Ethan Wayne, fils du Duc, a exprimé sa déception et a demandé aux responsables de ne pas renommer l’aéroport.",
+    "« I want visitors arriving at our airport to immediately know where they are », affirme Doug Chaffee.",
+    "« Je vois cette discussion comme une opportunité économique », ajoute Katrina Foley.",
+    "La statue de bronze de 2,7 m, installée en 1982 devant le terminal Eddie Martin, demeure sur le site.",
+    "Novembre 2026, le conseil a rejeté l’induction de Wayne au Hall of Fame.",
+    "La FAA laisse le renommage à la décision du gouvernement local.",
+    "Pour ou contre ce changement ? Dis-le en commentaire !"
+   ],
+   "famille": "decision",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 43,
+    "vu": "en plein jour ; ville ; immeubles moyens autour ; repères visibles : « JOHN », « JOHN WAYNE AIRPORT ORANGE COUNTY », « JOHN WAYNE MEMORIAL ASSOCIATES », « KCBS » ; avant :  ; pendant :  ; apres : "
+   },
+   "conflits": [],
+   "gabarit": "decision",
+   "essai": false,
+   "cree_le": "2026-12-05T11:23:39+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 4,
+     "refus": 3,
+     "erreurs": 4,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "3137"
+    },
+    "gemini": {
+     "appels": 37,
+     "refus": 1,
+     "erreurs": 3
+    },
+    "mistral": {
+     "appels": 41,
+     "refus": 251,
+     "erreurs": 1,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 6433,
+   "controles": {
+    "note": 55,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 6,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 15,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 22,
+      "gravite": "moyen",
+      "probleme": "voix et sous-titres ne correspondent pas (39%)",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 24,
+      "gravite": "moyen",
+      "probleme": "voix et sous-titres ne correspondent pas (35%)",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le texte indique mardi 1 décembre, mais l'image affiche en haut à gauche 'Mercredi 1 décembre 2026',",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 4,
+    "restants": 3,
+    "graves_restants": 3
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 800,
+   "durees": {
+    "articles": 0,
+    "ecriture": 44,
+    "texte": 295,
+    "images": 938,
+    "voix": 1290,
+    "montage": 273,
+    "controle_final": 4069,
+    "regles": 420,
+    "chef": 13,
+    "rangement": 6
+   },
+   "refaite": null,
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261205-093626-1.json"
+  },
+  {
    "id": "20261205-093440-1",
    "tag": "v-20261205-093440-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1/buzz-20261205-093440-1.mp4",

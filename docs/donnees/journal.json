@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T11:23:40+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « John Wayne effacé du nom » (67 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-05T11:20:18+01:00",
    "niveau": "attention",
    "texte": "🛡️ « Nvidia espionnage chinois » non publiée : contrôle avant publication : règle(s) non respectée(s) : écran 17 : « vous » au lieu de « tu »"
