@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T11:20:18+01:00",
+   "niveau": "attention",
+   "texte": "🛡️ « Nvidia espionnage chinois » non publiée : contrôle avant publication : règle(s) non respectée(s) : écran 17 : « vous » au lieu de « tu »"
+  },
+  {
    "date": "2026-12-05T11:20:08+01:00",
    "niveau": "info",
    "texte": "✅ « Nvidia espionnage chinois » ajoutée à la file de publication."
