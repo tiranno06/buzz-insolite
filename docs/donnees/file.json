@@ -1,6 +1,278 @@
 {
  "videos": [
   {
+   "id": "20261205-093440-1-r2",
+   "tag": "v-20261205-093440-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r2/buzz-20261205-093440-1-r2.mp4",
+   "titre": "Nvidia : le patron avoue tout au Sénat",
+   "accroche": "DES PUCES ESPIONNES EN CHINE",
+   "sujet_id": "ce7d12b9e5",
+   "sujet": "Nvidia : audition sénatoriale sur espionnage chinois",
+   "buzz": {
+    "vues": 5400000,
+    "jaime": 383800,
+    "commentaires": 11995,
+    "score": 1426
+   },
+   "description": "Le patron de Nvidia auditionné au Sénat américain après des soupçons de contrebande et d'espionnage. 🤯",
+   "question": "Et toi, penses-tu que Jensen Huang savait pour la contrebande de puces ?",
+   "hashtags": [
+    "#nvidia",
+    "#jensenhuang",
+    "#nvidiaespionnagetechpolitiqueusa",
+    "#chine",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 79.5,
+   "sources": [
+    {
+     "media": "Euronews",
+     "titre": "Nvidia sous pression après l’audition de Jensen Huang, avant un rapport clé aux régulateurs US",
+     "lien": "https://fr.euronews.com/2026/12/04/nvidia-sous-pression-apres-laudition-de-jensen-huang-avant-un-rapport-cle-aux-regulateurs"
+    },
+    {
+     "media": "techcrunch.com",
+     "titre": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
+     "lien": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/"
+    },
+    {
+     "media": "npr.org",
+     "titre": "What we learned from Nvidia CEO Jensen Huang's Senate testimony",
+     "lien": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony"
+    },
+    {
+     "media": "orlandosentinel.com",
+     "titre": "Nvidia CEO faces bruising questions over affairs, chip smuggling at contentious Senate hearing",
+     "lien": "https://www.orlandosentinel.com/2026/12/03/jensen-huang-public-testimony/"
+    },
+    {
+     "media": "android-mt.ouest-france.fr",
+     "titre": "Au Sénat américain, Jensen Huang peine à convaincre sur les puces Nvidia en Chine",
+     "lien": "https://android-mt.ouest-france.fr/news/au-senat-americain-jensen-huang-peine-a-convaincre-sur-les-puces-nvidia-en-chine/233940/"
+    },
+    {
+     "media": "midilibre.fr",
+     "titre": "Scandale d’adultère et d’espionnage chez Nvidia : Alice Huang a sollicité un poste auprès de Jensen Huang, selon ces dernières révélations",
+     "lien": "https://www.midilibre.fr/2026/12/03/scandale-dadultere-et-despionnage-chez-nvidia-alice-huang-a-sollicite-un-poste-aupres-de-jensen-huang-selon-ces-dernieres-revelations-13684188.php"
+    },
+    {
+     "media": "journaldunet.com",
+     "titre": "Jensen Huang reconnaît des détournements de puces Nvidia vers la Chine",
+     "lien": "https://www.journaldunet.com/intelligence-artificielle/1559719-jensen-huang-reconnait-des-detournements-de-puces-nvidia-vers-la-chine/"
+    },
+    {
+     "media": "tbsnews.net",
+     "titre": "NVIDIA CEO Jensen Huang faces US Congress hearing over China espionage allegations",
+     "lien": "https://www.tbsnews.net/videos/tbs-english/nvidia-ceo-jensen-huang-faces-us-congress-hearing-over-china-espionage"
+    },
+    {
+     "media": "leparisien.fr",
+     "titre": "Affaire Nvidia : contrebande de puces électroniques, suspicion d’espionnage chinois… Jensen Huang auditionné devant le Congrès américain",
+     "lien": "https://www.leparisien.fr/international/etats-unis/affaire-nvidia-contrebande-de-puces-electroniques-suspicion-despionnage-chinois-jensen-huang-auditionne-devant-le-congres-americain-01-12-2026-2Z5QTAVQDZFUFG7LI5GG4TOSAM.php"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 6,
+    "retirees": 6,
+    "problemes": [
+     "Brian Mast a critiqué Jensen Huang lors de l'audition de la Chambre des représentants (mardi), non celle du Sénat où s'exprimait le patron.",
+     "Les articles ne mentionnent pas une enquête du département du Commerce sur Megaspeed dans ces termes exacts, mais évoquent Megaspeed comme partenaire cloud de N",
+     "La phrase utilise 'diverties en Chine en secret', ce qui est partiellement inexact. Les articles confirment que des puces ont été détournées vers la Chine, mais",
+     "Les articles mentionnent une liaison entre Jensen Huang et Alice Huang, mais ils précisent qu'elle est une **exécutive** et non simplement une personne 'soupçon",
+     "Cette phrase est hors sujet. Elle ne concerne pas les auditions ou les révélations sur la contrebande de puces ou les affaires de Jensen Huang. Elle parle d'une",
+     "Cette phrase est une question rhétorique ou une incitation à la discussion, ce qui est hors du cadre des faits à vérifier. Elle ne relève pas d'une affirmation ",
+     "La phrase est correcte mais redondante avec les articles qui mentionnent déjà que Nvidia a créé des postes et déployé Fleet Intelligence. La formulation est aus",
+     "La phrase est correcte mais incomplète : les articles précisent que le sénateur Tim Scott a évoqué une subpoena pour le conseil d'administration, mais pas pour ",
+     "Les articles ne mentionnent pas que le sénateur Tim Scott a menacé de subpoena le secrétaire au Commerce Howard Lutnick. Cette information est absente des sourc",
+     "Les articles ne mentionnent pas que Nvidia doit déposer son rapport financier trimestriel auprès de la SEC le 5 décembre 2026. Cette information est absente des"
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "OversightDems, (Committee on Oversight a / Wikimedia Commons, Public domain",
+    "Wikipédia, article « Nvidia »"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Washington, États-Unis",
+   "humeur": "tension",
+   "categorie": "tech",
+   "texte": [
+    "Des puces Nvidia ont été détournées vers la Chine via des opérations de contrebande.",
+    "Jeudi 3 décembre 2026, Jensen Huang, le directeur général de Nvidia, comparaît devant la commission bancaire du Sénat.",
+    "Le PDG a admis sous serment que des composants avaient fini en Chine.",
+    "Jensen Huang a reconnu sous serment devant le Sénat que certaines puces Nvidia avancées ont bel et bien été détournées vers la Chine, malgré ses dénégations précédentes.",
+    "La sénatrice Elizabeth Warren l'a accusé d'avoir menti et réclame des poursuites.",
+    "Plusieurs sénateurs doutent de l'ignorance affichée par le dirigeant.",
+    "Le sénateur Tim Scott a menacé de assignation le conseil d'administration de Nvidia.",
+    "Le directeur juridique Tim Teter a contredit certains points de la version de son patron.",
+    "L’État de Californie a lancé une enquête indépendante avec une assignation judiciaire contre Nvidia, tandis que le Congrès examine le projet de loi Chip Security Act pour renforcer le suivi des exportations.",
+    "Nvidia a créé 2 nouveaux postes (directeur de la conformité et vice-président du renseignement mondial) et déployé une technologie appelée Fleet Intelligence.",
+    "Le représentant Brian Mast a reproché au patron un aveuglement volontaire lors de son audition.",
+    "Le directeur juridique Tim Teter, pointé du doigt par Huang, sera interrogé mercredi sur les failles en matière de conformité et de due diligence.",
+    "Jensen Huang a rejeté la faute sur une chaîne d'approvisionnement trop complexe.",
+    "Nvidia doit déposer son rapport trimestriel auprès des autorités de régulation américaines.",
+    "Le président Donald Trump a soutenu le retour aux affaires du dirigeant.",
+    "Et toi, penses-tu que Jensen Huang savait pour la contrebande de puces ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 64,
+    "vu": "en plein jour ; repères visibles : « MR. JENSEN HUANG », « MS. WARREN », « MR. KENNEDY », « FOX NEWS » ; pendant : "
+   },
+   "conflits": [],
+   "gabarit": "police_justice",
+   "essai": false,
+   "cree_le": "2026-12-05T17:05:51+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 5,
+     "restant_demandes": "992",
+     "limite_demandes": "1000",
+     "restant_mots": "8000"
+    },
+    "gemini": {
+     "appels": 42,
+     "refus": 1,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 16,
+     "refus": 98,
+     "erreurs": 0,
+     "restant_minute": "1"
+    }
+   },
+   "fabrication_s": 3676,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 1,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 61 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "2 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : La phrase mentionne une liaison fictive et diffamante avec une certaine Alice Huang, ce qui est un f ; La phrase mentionne une liaison fictive et diffâmante entre Jensen Huang et u",
+      "corrige": true,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 3,
+        "nature": "texte",
+        "explication": "La phrase mentionne une liaison fictive et diffamante avec une certaine Alice Huang, ce qui est un fait totalement faux, absurde et inventé."
+       },
+       {
+        "phrase": 3,
+        "nature": "texte",
+        "explication": "La phrase mentionne une liaison fictive et diffâmante entre Jensen Huang et une personne nommée Alice Huang, ce qui constitue une information fausse et absurde dans un contexte sénatorial."
+       }
+      ],
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : L'image 4 présente un encadré sur Brian Mast avec le drapeau de Taïwan, ce qui est une erreur visuel",
+      "corrige": false,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": null,
+        "nature": "image",
+        "explication": "L'image 4 présente un encadré sur Brian Mast avec le drapeau de Taïwan, ce qui est une erreur visuelle inappropriée pour représenter un représentant américain."
+       }
+      ]
+     }
+    ],
+    "sautes": [],
+    "corriges": 4,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 9,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3ANVIDIA_Headquarters.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Nvidia »",
+     "releve_le": "2026-12-05T17:05:51+01:00"
+    },
+    {
+     "ecran": 12,
+     "page": "https://commons.wikimedia.org/?curid=18601234",
+     "licence": "Public domain",
+     "auteur": "OversightDems, (Committee on Oversight a",
+     "titre": "",
+     "credit": "OversightDems, (Committee on Oversight a / Wikimedia Commons, Public domain",
+     "releve_le": "2026-12-05T17:05:51+01:00"
+    }
+   ],
+   "couverture_ms": 79266,
+   "durees": {
+    "texte": 476,
+    "images": 651,
+    "voix": 846,
+    "montage": 555,
+    "controle_final": 966,
+    "regles": 303,
+    "chef": 9,
+    "reparation": 467,
+    "rangement": 41
+   },
+   "refaite": {
+    "de": "20261205-093440-1-r1",
+    "etape": "texte",
+    "remarque": ""
+   },
+   "statut": "a_verifier",
+   "refaite_de": "20261205-093440-1-r1",
+   "apercu": "donnees/storyboards/20261205-093440-1-r2.json"
+  },
+  {
    "id": "20261205-093626-1",
    "tag": "v-20261205-093626-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093626-1/buzz-20261205-093626-1.mp4",
