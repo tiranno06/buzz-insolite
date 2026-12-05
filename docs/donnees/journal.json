@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T17:29:55+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Nvidia : le patron avoue la contrebande » refaite (images) : note 100/100, corrige : « Réparation automatique d'un défaut grave : Rédacteur en chef : L'image 4 présente un encadré sur Brian Mast avec le drapeau de Taïwan » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-05T17:05:52+01:00",
    "niveau": "info",
    "texte": "🔁 « Nvidia : le patron avoue tout au Sénat » refaite (texte) : note 49/100 — l'ancienne version est remplacée"
