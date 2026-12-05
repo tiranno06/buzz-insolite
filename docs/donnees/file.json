@@ -1,6 +1,261 @@
 {
  "videos": [
   {
+   "id": "20261205-093440-1",
+   "tag": "v-20261205-093440-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1/buzz-20261205-093440-1.mp4",
+   "titre": "Nvidia espionnage chinois",
+   "accroche": "NVIDIA ESPIONNAGE CHINOIS",
+   "sujet_id": "ce7d12b9e5",
+   "sujet": "Nvidia : audition sénatoriale sur espionnage chinois",
+   "buzz": {
+    "vues": 5400000,
+    "jaime": 383800,
+    "commentaires": 11995,
+    "score": 1426
+   },
+   "description": "Découvre l'énorme scandale qui secoue Nvidia. 🚨",
+   "question": "Et toi, comment réagirais-tu si ta société était accusée d’espionnage ?",
+   "hashtags": [
+    "#nvidia",
+    "#espionnage",
+    "#nvidiaespionnagetechpolitiqueusa",
+    "#chine",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 126.8,
+   "sources": [
+    {
+     "media": "Euronews",
+     "titre": "Nvidia sous pression après l’audition de Jensen Huang, avant un rapport clé aux régulateurs US",
+     "lien": "https://fr.euronews.com/2026/12/04/nvidia-sous-pression-apres-laudition-de-jensen-huang-avant-un-rapport-cle-aux-regulateurs"
+    },
+    {
+     "media": "techcrunch.com",
+     "titre": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
+     "lien": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/"
+    },
+    {
+     "media": "npr.org",
+     "titre": "What we learned from Nvidia CEO Jensen Huang's Senate testimony",
+     "lien": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony"
+    },
+    {
+     "media": "orlandosentinel.com",
+     "titre": "Nvidia CEO faces bruising questions over affairs, chip smuggling at contentious Senate hearing",
+     "lien": "https://www.orlandosentinel.com/2026/12/03/jensen-huang-public-testimony/"
+    },
+    {
+     "media": "android-mt.ouest-france.fr",
+     "titre": "Au Sénat américain, Jensen Huang peine à convaincre sur les puces Nvidia en Chine",
+     "lien": "https://android-mt.ouest-france.fr/news/au-senat-americain-jensen-huang-peine-a-convaincre-sur-les-puces-nvidia-en-chine/233940/"
+    },
+    {
+     "media": "midilibre.fr",
+     "titre": "Scandale d’adultère et d’espionnage chez Nvidia : Alice Huang a sollicité un poste auprès de Jensen Huang, selon ces dernières révélations",
+     "lien": "https://www.midilibre.fr/2026/12/03/scandale-dadultere-et-despionnage-chez-nvidia-alice-huang-a-sollicite-un-poste-aupres-de-jensen-huang-selon-ces-dernieres-revelations-13684188.php"
+    },
+    {
+     "media": "journaldunet.com",
+     "titre": "Jensen Huang reconnaît des détournements de puces Nvidia vers la Chine",
+     "lien": "https://www.journaldunet.com/intelligence-artificielle/1559719-jensen-huang-reconnait-des-detournements-de-puces-nvidia-vers-la-chine/"
+    },
+    {
+     "media": "tbsnews.net",
+     "titre": "NVIDIA CEO Jensen Huang faces US Congress hearing over China espionage allegations",
+     "lien": "https://www.tbsnews.net/videos/tbs-english/nvidia-ceo-jensen-huang-faces-us-congress-hearing-over-china-espionage"
+    },
+    {
+     "media": "leparisien.fr",
+     "titre": "Affaire Nvidia : contrebande de puces électroniques, suspicion d’espionnage chinois… Jensen Huang auditionné devant le Congrès américain",
+     "lien": "https://www.leparisien.fr/international/etats-unis/affaire-nvidia-contrebande-de-puces-electroniques-suspicion-despionnage-chinois-jensen-huang-auditionne-devant-le-congres-americain-01-12-2026-2Z5QTAVQDZFUFG7LI5GG4TOSAM.php"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-latest",
+    "corrigees": 22,
+    "retirees": 10,
+    "problemes": [
+     "Anglicisme erroné (« smuggles » au lieu de passées en contrebande).",
+     "Les articles indiquent que le président de la commission s'est dit prêt à assigner le conseil d'administration (subpoena), non que les sénateurs l'exigent.",
+     "Les articles ne disent pas qu'Alice Huang dirige Megaspeed, mais qu'elle est cadre chez un client de Nvidia.",
+     "Les articles ne mentionnent aucun retard du rapport trimestriel au 4 décembre, mais simplement un dépôt prévu le vendredi.",
+     "Ce chiffre de marge de 75 % ne figure nulle part dans les articles.",
+     "L'exclusion de Megaspeed après une enquête interne n'est pas mentionnée dans les articles.",
+     "Erreur de conjugaison (« a rétorqua »).",
+     "Cette citation textuelle en anglais n'apparaît pas dans les articles.",
+     "Cette citation en anglais n'est pas dans les textes et répète l'information déjà donnée dans la phrase 10.",
+     "Phrase hors sujet : elle est une accroche générale mais ne correspond pas aux faits précis des articles (pas d'« explosion » ou de révélation soudaine dans les "
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "écran 17 : « vous » au lieu de « tu »"
+   ],
+   "ecrans_illustres": 24,
+   "ecrans_total": 24,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Washington, DC",
+   "humeur": "tension",
+   "categorie": "tech",
+   "texte": [
+    "Des puces Nvidia passées en contrebande en Chine : l'audition éclate.",
+    "Mardi 1er décembre, Jensen Huang a été interrogé pendant 11 heures devant les commissions des Affaires étrangères et de la Chine.",
+    "Brian Mast, président de la commission.",
+    "Des Affaires étrangères, a menacé de convoquer sous suborna le conseil d'administration de Nvidia.",
+    "Alice Huang, exécutive chez Megaspeed (un client de Nvidia), est soupçonnée d’avoir eu des contacts avec un service de renseignement chinois.",
+    "Nvidia a créé deux postes clés (directeur de la conformité et vice-président du renseignement mondial) et déployé la technologie Fleet Intelligence pour traquer les détournements, à la suite des auditions.",
+    "Nvidia devait aussi déposer son rapport trimestriel vendredi auprès des régulateurs américains.",
+    "La technologie Fleet Intelligence vise à détecter la contrebande.",
+    "Tim Scott, président de la commission bancaire du Sénat, a déclaré : « Notre sécurité nationale a été menacée. »",
+    "Elizabeth Warren a accusé Huang de mensonge et a réclamé des poursuites.",
+    "Brian Mast a critiqué Jensen Huang pour « aveuglement volontaire » (tilleul blindées), soulignant son incapacité à répondre à des questions basiques.",
+    "Huang a expliqué que les détournements se produisent chez les clients des clients.",
+    "Les actions Nvidia ont rebondi de 2,7 % en Bourse après les auditions, malgré les vives critiques contre son management.",
+    "Mercredi 2 décembre, Tim Teter, directeur juridique de Nvidia, a fourni des réponses plus détaillées, mais contradictoires avec celles de Huang, notamment sur les liens entre Megaspeed et le gouvernement chinois.",
+    "La sénatrice démocrate Catherine Cortez Masto a déclaré : « Votre jugement, votre crédibilité et votre honnêteté sont aujourd’hui gravement remis en question. »",
+    "Tim Scott a averti Huang : « Si.",
+    "La sécurité nationale a été compromise, vous pourriez être tenu pour responsable des conséquences. »",
+    "Le sénateur républicain Pete Ricketts a lancé : « Je ne crois aucun mot de ce que vous dites. »",
+    "Jensen Huang a admis : « Malheureusement, je crois que certains ordinateurs équipés de nos puces sont bien passés en contrebande. »",
+    "Brian Mast a noté que Tim Teter maîtrisait les détails, contrairement à Jensen Huang.",
+    "Qui avait répondu « je ne sais pas » ou « je ne me souviens pas » à des questions similaires.",
+    "En 2025, Huang jurait ‘aucune preuve de détournement’.",
+    "Aujourd’hui, il reconnaît des puces détournées vers la Chine.",
+    "Le président de la commission s'est dit prêt à assigner le conseil d'administration de Nvidia, tandis qu'Elizabeth Warren réclame des poursuites pénales.",
+    "Et toi, comment réagirais-tu si ta société était accusée d’espionnage ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 64,
+    "vu": "en plein jour ; immeubles moyens autour ; repères visibles : « MR. JENSEN HUANG », « MS. WARREN », « WASHINGTON, DC LIVE », « MR. KENNEDY » ; pendant : "
+   },
+   "conflits": [],
+   "gabarit": "police_justice",
+   "essai": false,
+   "cree_le": "2026-12-05T10:43:17+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 5,
+     "refus": 6,
+     "erreurs": 7,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "3408"
+    },
+    "gemini": {
+     "appels": 46,
+     "refus": 2,
+     "erreurs": 3
+    },
+    "mistral": {
+     "appels": 13,
+     "refus": 78,
+     "erreurs": 0,
+     "restant_minute": "1"
+    }
+   },
+   "fabrication_s": 4118,
+   "controles": {
+    "note": 50,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 1,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 11,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "2 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "LanguageTool + IA"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 41,
+      "gravite": "grave",
+      "probleme": "écran 17 : « vous » au lieu de « tu »",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le texte comporte des erreurs aberrantes issues de fautes de reconnaissance vocale ou de traduction  ; L'image indique 'Washington D.C.' en haut et mentionne une audience liée à Nv",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 5,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 800,
+   "durees": {
+    "articles": 0,
+    "ecriture": 44,
+    "texte": 948,
+    "images": 629,
+    "voix": 1795,
+    "montage": 434,
+    "controle_final": 163,
+    "regles": 619,
+    "chef": 80,
+    "rangement": 11
+   },
+   "refaite": null,
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261205-093440-1.json"
+  },
+  {
    "id": "20261204-160140-1",
    "tag": "v-20261204-160140-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261204-160140-1/buzz-20261204-160140-1.mp4",

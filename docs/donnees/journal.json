@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T10:43:18+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Nvidia espionnage chinois » (127 s, 24 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-05T09:29:48+01:00",
    "niveau": "info",
    "texte": "🗑️ « Un héros sauve un ami des rails » supprimée."
