@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-05T12:53:00+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
+  },
+  {
    "date": "2026-12-05T11:28:50+01:00",
    "niveau": "info",
    "texte": "✅ « John Wayne effacé du nom » ajoutée à la file de publication."

@@ -34,7 +34,8 @@
   "jaime_min": 10000,
   "commentaires_min": 5000,
   "heures": 72,
-  "en_pause": {}
+  "en_pause": {},
+  "sujets_max": 5
  },
  "video": {
   "voix": "qwen-narrateur",
@@ -50,7 +51,10 @@
   "citations_photos": 6,
   "style": "anime",
   "rendu_machines": 12,
-  "echelle_3d": 0.6667
+  "echelle_3d": 0.6667,
+  "qwen_modele": "0.6B",
+  "qwen_clonage": "complet",
+  "valider_scenario": 0
  },
  "publication": {
   "mode": "cocher",
