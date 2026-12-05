@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { creer3d } from "./scenes3d.js";
 import { creerPlan } from "./plan.js";
+import { motion } from "./motion.js";
 
 const W = 1080, H = 1920, FONDU = 0.35;
 // zone où l'on dessine les cartes et les objets : sous le titre, au-dessus des sous-titres
@@ -636,6 +637,9 @@ TYPES.jauge = async (sc, couche) => {
     if (tx) apparition(tx, t, 1.2, { echelle: false });
   };
 };
+
+// ---- MOTION DESIGN (05/12) : animation qui explique la phrase (puce, serveurs, objet, flux A → B, bourse, chiffres, liste)
+TYPES.motion = (sc, couche) => motion(sc, couche);
 
 // ---- SUITE : rien par-dessus, on revoit le décor (la 3D qui reprend après un encadré)
 TYPES.suite = async () => () => {};
