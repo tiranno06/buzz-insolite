@@ -11,6 +11,15 @@
    },
    "demande_le": "2026-12-06T19:19:24+01:00",
    "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  },
+  {
+   "inputs": {
+    "refaire": "20261206-153119-1-r1",
+    "etape": "auto",
+    "origine": "reprise"
+   },
+   "demande_le": "2026-12-06T21:24:49+01:00",
+   "raison": "reprise après une machine arrêtée"
   }
  ],
  "credits": {
@@ -101,6 +110,11 @@
    "le": "2026-12-06T21:21:12+01:00",
    "quoi": "20261206-072558-1",
    "relance": false
+  },
+  "47693929156/creer (1)": {
+   "le": "2026-12-06T21:24:49+01:00",
+   "quoi": "20261206-153119-1-r1",
+   "relance": true
   }
  }
 }
