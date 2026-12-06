@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T20:50:48+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-06T20:50:15+01:00",
    "niveau": "erreur",
    "texte": "❌ « Les 3 actus les plus folles de la semaine » : vidéo impossible après 4 tentatives (sujet suivant)"

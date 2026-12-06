@@ -2,18 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "buzz",
-    "refaire": "20261206-153119-1-r1",
-    "etape": "auto",
-    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-06T17:40:49+01:00",
-   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
     "refaire": "20261206-142056-1",
     "etape": "auto",
     "origine": "reprise"
@@ -35,8 +23,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-06T20:38:37+01:00",
-  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini"
+  "le": "2026-12-06T20:50:48+01:00",
+  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {
   "2026-11-25": [
