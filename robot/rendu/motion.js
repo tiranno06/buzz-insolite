@@ -9,7 +9,7 @@
 //   chiffres  : 2 ou 3 chiffres clés qui défilent, chacun avec sa barre ;
 //   liste     : 2 à 4 points clés qui s'affichent avec ✓ ou ✗.
 // Tout ce qui est écrit vient du texte DIT (contrôlé par robot/motion.py). Rien ne dépend de l'horloge : image = f(t).
-import { el, borne, prog, ease, mix, echapper } from "./moteur.js";
+import { el, borne, prog, ease, mix, echapper, auMot } from "./moteur.js";
 
 const W = 1080, H = 1920, JAUNE = "#ffd600", ROUGE = "#e8323f", VERT = "#2ecc71", BLEU = "#3b8cff";
 const EMOJI = '"Noto Color Emoji", "Apple Color Emoji", sans-serif';
@@ -41,9 +41,9 @@ function panneau(cx, y0, y1, t, titre) {
     cx.font = "900 50px Poppins"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = JAUNE;
     cx.shadowColor = "#000"; cx.shadowBlur = 14;
     const p = ease.sortie(prog(t, 0.1, 0.5));
-    cx.fillText(titre.toUpperCase().slice(0, 28), W / 2, y0 + 78 + (1 - p) * 20);
+    cx.fillText(auMot(titre.toUpperCase(), 28), W / 2, y0 + 78 + (1 - p) * 20);
     cx.shadowBlur = 0;
-    const lw = cx.measureText(titre.toUpperCase().slice(0, 28)).width * ease.douce(prog(t, 0.3, 0.6));
+    const lw = cx.measureText(auMot(titre.toUpperCase(), 28)).width * ease.douce(prog(t, 0.3, 0.6));
     cx.fillStyle = ROUGE; cx.fillRect(W / 2 - lw / 2, y0 + 96, lw, 6);
   }
   cx.restore();
@@ -57,6 +57,8 @@ function compte(valeur, p) {
   const s = String(valeur ?? ""), m = s.match(/^([^\d]*)(\d+(?:[\s ]\d{3})*(?:[.,]\d+)?)(.*)$/);
   if (!m) return s;
   const brut = m[2].replace(/\s/g, ""), dec = (brut.split(/[.,]/)[1] || "").length, n = parseFloat(brut.replace(",", "."));
+  // (06/12, Fort Hood : « 2 magistrats » et « 29+ » vus en train de défiler) : un petit nombre (12 au plus) s'affiche tout de suite
+  if (n <= 12 && !dec) return s.replace(/[\u202f\u00a0]/g, " ");
   // espaces des milliers ordinaires (l'espace fine insécable de toLocaleString n'existe pas dans la police)
   return m[1] + (n * p).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\u202f\u00a0]/g, " ") + m[3];
 }
@@ -134,7 +136,7 @@ function puce(cx, sc, t, Y) {
   cx.save(); cx.beginPath(); cx.roundRect(-S / 2, -S / 2, S, S, 14); cx.clip(); cx.fillStyle = r; cx.fillRect(-S / 2, -S / 2, S, S); cx.restore();
   // nom gravé
   if (sc.nom) {
-    const nom = String(sc.nom).slice(0, 10);
+    const nom = auMot(String(sc.nom), 10);
     let taille = 84; cx.font = "900 84px Poppins";
     const largeur = cx.measureText(nom).width, place = S - 60;
     if (largeur > place) { taille = Math.max(30, Math.floor(84 * place / largeur)); cx.font = "900 " + taille + "px Poppins"; }
@@ -188,7 +190,7 @@ function objet(cx, sc, t, Y) {
   cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, 210 * k, 0, 0.6); cx.closePath(); cx.fill(); cx.restore();
   cx.font = `${Math.round(230 * k)}px ${EMOJI}`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle";
   cx.fillText(sc.emoji || "📦", 0, 10 + Math.sin(t * 1.8) * 8);
-  if (sc.nom && !COMPACT) { cx.font = "900 46px Poppins"; cx.fillStyle = "#fff"; cx.fillText(String(sc.nom).toUpperCase().slice(0, 22), 0, 290 * k); }
+  if (sc.nom && !COMPACT) { cx.font = "900 46px Poppins"; cx.fillStyle = "#fff"; cx.fillText(auMot(String(sc.nom).toUpperCase(), 22), 0, 290 * k); }
   cx.restore();
   bulles(cx, sc.infos, t, i => [W / 2 + (i % 2 ? 1 : -1) * 170 * k, Y + (i < 2 ? -1 : 1) * 140 * k], PLACES(Y));
 }
@@ -200,7 +202,7 @@ function noeud(cx, n, x, y, t, a0) {
   cx.beginPath(); cx.arc(0, 0, 120, 0, 7); cx.fill(); cx.stroke();
   cx.font = `130px ${EMOJI}`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(n.emoji || "🏢", 0, 6);
   cx.font = `900 ${Math.round(44 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 10;
-  cx.fillText(String(n.nom || "").toUpperCase().slice(0, 14), 0, 150 + 30 * G);
+  cx.fillText(auMot(String(n.nom || "").toUpperCase(), 14), 0, 150 + 30 * G);
   cx.restore();
 }
 
@@ -232,7 +234,7 @@ function flux(cx, sc, t, Y) {
   if (sc.quoi) {
     const p = ease.sortie(prog(t, 0.9, 0.4));
     cx.globalAlpha = p; cx.font = `800 ${Math.round(40 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
-    cx.shadowColor = "#000"; cx.shadowBlur = 12; cx.fillText(String(sc.quoi).slice(0, 30), W / 2, Y - haut - 90); cx.shadowBlur = 0;
+    cx.shadowColor = "#000"; cx.shadowBlur = 12; cx.fillText(auMot(String(sc.quoi), 30), W / 2, Y - haut - 90); cx.shadowBlur = 0;
   }
   if (sc.tampon && t > tStop) {
     const p = ease.ressort(prog(t, tStop, 0.35));
@@ -247,7 +249,7 @@ function flux(cx, sc, t, Y) {
     cx.translate(W / 2, Y - haut * 0.8); cx.rotate(-0.12); cx.scale(mix(2.2, 1, p), mix(2.2, 1, p));
     cx.strokeStyle = ROUGE; cx.lineWidth = 18; cx.lineCap = "round";
     cx.beginPath(); cx.moveTo(-60, -60); cx.lineTo(60, 60); cx.moveTo(60, -60); cx.lineTo(-60, 60); cx.stroke();
-    cx.font = `900 ${Math.round(58 * G)}px Poppins`; cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.fillText(String(sc.mot_bloque || "BLOQUÉ").toUpperCase().slice(0, 12), 0, 130);
+    cx.font = `900 ${Math.round(58 * G)}px Poppins`; cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.fillText(auMot(String(sc.mot_bloque || "BLOQUÉ").toUpperCase(), 12), 0, 130);
   }
   cx.restore();
 }
@@ -256,7 +258,7 @@ function bourse(cx, sc, t, Y) {
   const v = String(sc.variation || ""), baisse = /^[−-]/.test(v.trim()) || sc.sens === "baisse";
   const C = baisse ? ROUGE : VERT, p = ease.ressort(prog(t, 0.2, 0.6));
   cx.save(); cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.globalAlpha = borne(prog(t, 0.15, 0.3));
-  cx.font = `900 ${Math.round(64 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.fillText(String(sc.nom || "").toUpperCase().slice(0, 18), W / 2, Y - 190);
+  cx.font = `900 ${Math.round(64 * G)}px Poppins`; cx.fillStyle = "#fff"; cx.fillText(auMot(String(sc.nom || "").toUpperCase(), 18), W / 2, Y - 190);
   // grande flèche qui monte (ou descend) en boucle douce
   const dy = (baisse ? 1 : -1) * (20 + 14 * Math.sin(t * 2.2));
   cx.save(); cx.translate(W / 2, Y - 20 + dy); cx.scale(p, p); if (baisse) cx.rotate(Math.PI);
@@ -288,7 +290,7 @@ function chiffres(cx, sc, t, Y) {
     const v = compte(inf.valeur, ease.sortie(prog(t, a1 + 0.1, 1.0))), m = String(v).match(/^(\S+)\s*(.*)$/) || [0, v, ""];
     cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#fff";
     cx.font = "900 150px Poppins"; cx.fillText(m[1], W / 2, Y + 30);
-    cx.font = "800 52px Poppins"; cx.fillStyle = JAUNE; cx.fillText(String(m[2]).toUpperCase().slice(0, 16), W / 2, Y + 100);
+    cx.font = "800 52px Poppins"; cx.fillStyle = JAUNE; cx.fillText(auMot(String(m[2]).toUpperCase(), 16), W / 2, Y + 100);
     cx.font = "700 38px Poppins"; cx.fillStyle = "rgba(255,255,255,.9)"; texteCoupe(cx, inf.texte, W / 2, Y + r + 90, W - 260, 44);
     cx.restore();
     return;
@@ -354,7 +356,8 @@ function ligne(cx, l, i, x, y, t, a0) {
     const juge = l.ok === true || l.ok === false;
     cx.fillStyle = !juge ? JAUNE : l.ok ? VERT : ROUGE; cx.beginPath(); cx.arc(x + 22, y + 34, 20, 0, 7); cx.fill();
     cx.font = "900 26px Poppins"; cx.fillStyle = juge ? "#fff" : "#111"; cx.textAlign = "center"; cx.fillText(!juge ? String(l.n) : l.ok ? "✓" : "✗", x + 22, y + 44);
-    cx.textAlign = "left"; cx.font = "800 28px Poppins"; texteCoupe(cx, l.texte, x + 56, y + 32, CL - 100, 32);
+    // (06/12, Fort Hood : texte des points écrit en noir sur la scène, illisible) : le texte est toujours BLANC
+    cx.textAlign = "left"; cx.font = "800 28px Poppins"; cx.fillStyle = "#fff"; texteCoupe(cx, l.texte, x + 56, y + 32, CL - 100, 32);
   } else {
     cx.fillStyle = [JAUNE, BLEU, ROUGE][i % 3]; cx.fillRect(x, y + 8, 7, 62);
     cx.font = "900 40px Poppins"; cx.fillStyle = "#fff";
@@ -393,7 +396,10 @@ export const motion = async (sc, couche) => {
     ombre = true;
     if (sc.titre) {
       cx.font = "900 32px Poppins"; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; cx.fillStyle = JAUNE;
-      const titre = String(sc.titre).toUpperCase().slice(0, 24); cx.fillText(titre, x0 + 26, y0 + 46);
+      const titre = auMot(String(sc.titre).toUpperCase(), 24);
+      // (06/12, Fort Hood : « CHEFS D'ACCUSATION LOUR » coupé par le bord) : la police rétrécit jusqu'à tenir dans la carte
+      for (let f = 32; f > 20 && cx.measureText(titre).width > CL - 52; f -= 2) cx.font = `900 ${f}px Poppins`;
+      cx.fillText(titre, x0 + 26, y0 + 46);
       cx.fillStyle = ROUGE; cx.fillRect(x0 + 26, y0 + 56, Math.min(CL - 52, cx.measureText(titre).width) * ease.douce(prog(t, 0.2, 0.5)), 4);
     }
     let y = y0 + hTitre;
@@ -407,7 +413,7 @@ export const motion = async (sc, couche) => {
     }
     if (hNom) {
       cx.font = "900 30px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
-      cx.fillText(String(sc.nom).toUpperCase().slice(0, 20), x0 + CL / 2, y + 30); y += hNom;
+      cx.fillText(auMot(String(sc.nom).toUpperCase(), 20), x0 + CL / 2, y + 30); y += hNom;
     }
     rangs.forEach((l, i) => ligne(cx, l, i, x0 + 22, y + i * hLigne, t, 0.6 + i * 0.45));
     cx.restore();

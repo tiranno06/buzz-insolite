@@ -273,6 +273,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         coherence.decouper(script, journal)                   # (30/11, r18) jamais de phrases collées sans point
         from . import texte_propre                            # (06/12, Nvidia r5) redites, citations en anglais, vie privée,
         texte_propre.appliquer(script, articles_, journal)    # remplissage, dates ; faits des articles si trop court
+        from . import liste_controle                          # (06/12, Fort Hood) faux amis, raisons inventées, famille,
+        liste_controle.nettoyer(script, articles_, journal)   # hashtags légers, commentaires de lecteurs dans les articles
         coherence.decouper(script, journal)
         n = langue.corriger(script, journal)                  # orthographe et grammaire des sous-titres (LanguageTool)
         if n:

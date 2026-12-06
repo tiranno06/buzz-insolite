@@ -87,7 +87,7 @@ def non_montrees(script):
     return out
 
 
-def _coin(pl, k):
+def _coin(pl, k, phrase=""):
     """Une planche du motion design plein écran → une petite animation de coin (formes de motion.js)."""
     f = pl.get("forme")
     if f in MO.FORMES:
@@ -106,15 +106,22 @@ def _coin(pl, k):
     elif f in ("personne", "audition"):
         qui = pl.get("nom") or pl.get("orateur") or (pl.get("temoin") or {}).get("nom") or ""
         dit = (pl.get("points") or [""])[0] or pl.get("propos") or pl.get("citation") or pl.get("role") or ""
-        m = dict(forme="objet", emoji=pl.get("emoji") or "🗣️", nom=qui, titre=str(dit)[:24], infos=[])
+        from .affichage import couper_au_mot           # (06/12, Fort Hood : « propose d'abord de diffu ») au mot entier
+        m = dict(forme="objet", emoji=pl.get("emoji") or "🗣️", nom=qui, titre=couper_au_mot(str(dit), 24), infos=[])
     elif f == "document":
         m = dict(forme="objet", emoji=pl.get("emoji") or "📄", nom=pl.get("titre") or "", titre=pl.get("tampon") or "", infos=[])
     elif f == "lieu":
         m = dict(forme="objet", emoji=pl.get("emoji") or "📍", nom=pl.get("titre") or "",
                  infos=[dict(valeur=c.get("grand"), texte=c.get("petit") or "") for c in pl.get("cartes") or []][:2])
     else:                                           # mots forts, chronologie, contraste, duel…
+        # (06/12, Fort Hood : « NOVEMBRE PÉNÈTRE », « PEINE NATURE », 📌 trois fois) : un groupe de mots qui SE SUIVENT dans la
+        # phrase, et le pictogramme de la phrase (aucun plutôt qu'une punaise passe-partout)
+        from .liste_controle import groupe_contigu, GENERIQUES
         mots = pl.get("mots") or [x for x in EX._textes(pl)][:2]
-        m = dict(forme="objet", emoji=pl.get("emoji") or "📌", nom="", titre=" ".join(mots)[:24], infos=[])
+        titre = groupe_contigu(phrase) if phrase else " ".join(mots)
+        emoji = pl.get("emoji") if pl.get("emoji") not in GENERIQUES else ""
+        from .affichage import couper_au_mot
+        m = dict(forme="objet", emoji=emoji or "", nom="", titre=couper_au_mot(titre, 28), infos=[])
     m["phrase"] = k
     return m
 
@@ -129,7 +136,8 @@ def montrer(script, ks, journal=print):
     if anim.get("style") == "explication":
         return len(ks) if EX.refaire_planches(script, ks, journal) else 0
     sures = {pl["phrases"][0]: pl for pl in EX.secours(script)}
-    motions = [_coin(sures[k], k) for k in ks if k in sures]
+    ph = [p.get("ecrit") or "" for p in script.get("phrases") or []]
+    motions = [_coin(sures[k], k, ph[k] if k < len(ph) else "") for k in ks if k in sures]
     poses = MO.poser(script, motions, lambda *a: None)
     for m in motions:
         journal(f"  👁️ phrase {m['phrase'] + 1} : rien ne la montrait, animation « {m['forme']} » posée (« {m.get('titre') or m.get('nom') or ''} »)")

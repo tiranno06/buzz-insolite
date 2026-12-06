@@ -117,7 +117,7 @@ def famille_du_texte(texte):
     for k, (nom, f) in enumerate(FAMILLES.items()):
         if not f["mots"]:
             continue
-        n = len(re.findall(f["mots"], t))
+        n = len(re.findall(motif(nom), t))
         if n:
             scores.append((n + (0.5 if f["images"] == "3d" else 0), -k, nom))
     return max(scores)[2] if scores else "insolite"
@@ -130,8 +130,27 @@ def famille_de(script_ou_sujet, type_ia=None):
                      [str(p.get("ecrit") or "") for p in d.get("phrases") or [] if isinstance(p, dict)])
     par_mots = famille_du_texte(texte)
     par_ia = TYPE_VERS_FAMILLE.get(type_ia or "")
-    if par_ia and (par_ia == par_mots or re.search(FAMILLES[par_ia]["mots"], texte.lower())):
+    if par_ia and (par_ia == par_mots or re.search(motif(par_ia), texte.lower())):
         return par_ia
+    return par_mots
+
+
+def motif(famille):
+    """Mots d'une famille, cherchés au DÉBUT d'un mot (06/12, Fort Hood : « ours » trouvé dans « toujours » et « recours »,
+    « lion » dans « million », « chat » dans « achat » → un procès classé « animal »)."""
+    m = FAMILLES.get(famille, {}).get("mots") or ""
+    return r"\b(?:" + m + ")" if m else r"(?!x)x"
+
+
+def famille_verifiee(famille_ia, script_ou_sujet):
+    """La famille donnée par l'IA n'est gardée que si les mots du texte la soutiennent (ou si le texte ne dit rien de plus
+    précis) ; sinon la famille d'après les mots (06/12, Fort Hood : exécution d'un tireur classée « animal » par l'IA)."""
+    d = script_ou_sujet or {}
+    texte = " ".join([str(d.get("titre") or ""), str(d.get("resume") or "")] +
+                     [str(p.get("ecrit") or "") for p in d.get("phrases") or [] if isinstance(p, dict)]).lower()
+    par_mots = famille_du_texte(texte)
+    if famille_ia in FAMILLES and (famille_ia == par_mots or par_mots == "insolite" or re.search(motif(famille_ia), texte)):
+        return famille_ia
     return par_mots
 
 

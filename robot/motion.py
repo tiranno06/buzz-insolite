@@ -124,7 +124,9 @@ def valider(motions, script, journal=print):
 
 
 def _court(x, n=30):
-    return re.sub(r"\s{2,}", " ", str(x or "").replace("**", "")).strip()[:n]
+    # (06/12, Fort Hood : « PRÉCIPITATIO », « DIFFU ») : toujours coupé au MOT entier
+    from .affichage import couper_au_mot
+    return couper_au_mot(re.sub(r"\s{2,}", " ", str(x or "").replace("**", "")).strip(), n)
 
 
 def _propre(m, k, forme):

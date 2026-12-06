@@ -1425,7 +1425,7 @@ pour TOUTES les vidéos :
   glissière, mur, arbre, poteau, pilier ; un autre véhicule seulement s'il est NOMMÉ ou si le texte dit « collision » ; sinon
   rien n'est inventé (« perd le contrôle » seul = dérapage).
 - Règle **E9** (physique) : un lieu d'APRÈS (hôpital) n'est jamais posé dans la scène s'il n'y joue aucun rôle ; E2 : un
-  bâtiment sans place est posé à côté des voies (z = -26). 46 règles.
+  bâtiment sans place est posé à côté des voies (z = -26). 46 règles (48 depuis le 06/12 : E10, P13).
 - **Texte** (`coherence`) : `ordre_du_recit` (une IA remet le récit dans l'ordre des faits, même ensemble de phrases, la moitié
   au plus déplacée ; sans IA, une phrase d'après-coup — hôpital, diagnostic, départ, distinction — placée avant la dernière
   action forte est remise après elle) ; `style_propre` (anglicismes en verbe : « il rush » → « il se rue » ; jargon « point
@@ -1682,3 +1682,30 @@ avance selon ce qu'elle annonce (`progres_etape(nom, fraction)` : phrase k/nb, �
 au plus) ; voix et images (en même temps) comptent pour la plus longue des deux ; étape déjà faite (reprise, correction) ou
 sautée = poids nul. `principal.fabriquer` annonce chaque étape avec `nom=` et `etape_finie`. Site : « N % de la vidéo ».
 Tests : `tests/test_avancement_total.py`.
+
+## Analyse de la vidéo Fort Hood (06/12) et LISTE DE CONTRÔLE complète (l'auteur : « plus le moindre problème dans les créations 3D et motion design »)
+Vidéo : exécution du tireur de Fort Hood. Défauts vus : sujet classé « animal » (« ours » dans « toujours », « lion » dans
+« million »), épingle posée sur « October », « DÉCEMBRE 202 » et « SAMEDI 6 DÉCEMBRE » (un dimanche), titres coupés
+(« PRÉCIPITATIO », « DIFFU ») ou décousus (« NOVEMBRE PÉNÈTRE »), 📌 passe-partout, 🎖️ sur un condamné à mort, même
+pictogramme partout, deux animations l'une sur l'autre, juge debout sur la base militaire, tireur paralysé qui marche, « le juge
+federal Anthony », « Et toi » écrit deux fois, mention du bas sur 2 lignes, « firing squad » traduit « fusillade », raison
+inventée (« pour éviter un scandale »), #insolite sur un drame, commentaires des lecteurs pris pour l'article, récit judiciaire
+fait en 3D (figurines immobiles), compteur qui fait défiler « 2 magistrats ». Corrigé À LA SOURCE et contrôlé :
+- **`robot/liste_controle.py`** : `CONTROLES` = 24 contrôles (texte_tronque, titre_decousu, emoji_generique, emoji_repete,
+  emoji_deplace, motion_superposees, motion_vide, etiquette_doublon, chiffre_absent, repere_incomplet, personne_absente,
+  paralyse_marche, scene_3d_vide, style_inadapte, date_tronquee, jour_faux, lieu_faux, question_double, mention_longue,
+  faux_ami, motif_invente, hashtag_leger, famille_douteuse, commentaires_lecteurs) ; `verifier` (dans `regles.verifier`,
+  bloquants au catalogue `defauts.CATALOGUE`) ; `nettoyer` répare sans rien inventer (étape texte de `principal`, et
+  `realisateur.pour_rendu` sur le storyboard final). **Tout nouveau défaut vu = un contrôle ici + son exemple dans le test.**
+- Sources : mots des familles au début d'un mot (`familles.motif`), famille de l'IA revérifiée (`famille_verifiee`) ; jamais un
+  mois / jour pour un lieu (`osm.lieu_valable`) ; commentaires des lecteurs retirés (`sources.sans_commentaires`) ; récit
+  surtout judiciaire (moins de 30 % de phrases physiques) = motion design (`explication.choisir`) ; titres coupés au mot
+  (`motion._court`, `tout_montre._coin`, `auMot` dans moteur.js / motion.js / explication.js) ; pas de hashtag léger sur un
+  drame (`ecrire.hashtags`) ; consignes d'écriture (faux amis, raison jamais inventée).
+- Règles physiques **E10** (juge, ministre, avocat… absent du lieu de l'événement) et **P13** (personne paralysée ne marche
+  plus) : 48 règles.
+- Dessin : petit nombre (12 au plus) affiché sans défilement, texte des listes toujours blanc, « Et toi » une seule fois,
+  mention sur une ligne (`ajusterMention`), fenêtres éteintes le jour.
+- Test `tests/test_liste_controle.py` : un exemple minimal par contrôle (trouvé, puis réparé), rejeu de la vraie vidéo
+  (`tests/donnees/rejeu_fort_hood` : 16 défauts trouvés, zéro bloquant après réparation, réparer deux fois ne change rien),
+  dessin vérifié avec node. **Toute modification doit garder ce rejeu au vert.**

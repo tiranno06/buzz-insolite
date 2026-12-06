@@ -123,6 +123,9 @@ def hors_sujet(ph, articles, script=None):
     return out
 
 
+from .liste_controle import CODES as LC_CODES
+
+
 def verifier(script, articles, hashtags=None, duree=None, description=None, question=None, video=None):
     """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon.
     `video` : la vidéo finie (règle « écran figé »)."""
@@ -241,6 +244,16 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
         pb.append(dict(regle="contexte", ecran=i, message=f"écran {i + 1} : parle d'un retour (réintégration) sans dire le départ d'avant"))
     for regle, k, k0, msg in DF.planches_fautives(script, articles):
         pb.append(dict(regle=regle, ecran=k0, planche=k, message=f"planche {k + 1} : {msg}"))
+    # (06/12, Fort Hood) liste de contrôle complète de la 3D, du motion design, de l'habillage et du texte (liste_controle.py) :
+    # un défaut bloquant = une règle ; un simple avis est seulement écrit au journal
+    from . import liste_controle as LC
+    for x in LC.verifier(script, articles):
+        if x.get("bloquant"):
+            pb.append({k: v for k, v in x.items() if k != "bloquant"})
+    if hashtags and LC.est_grave(script) and any(LC.hashtag_leger(h) for h in hashtags) \
+            and not any(x["regle"] == "hashtag_leger" for x in pb):
+        pb.append(dict(regle="hashtag_leger", ecran=None,
+                       message=f"hashtag(s) léger(s) sur un sujet grave : {' '.join(h for h in hashtags if LC.hashtag_leger(h))}"))
     fin = (ph[-1].get("ecrit") or "") if ph else ""
     if "?" not in fin and "commentaire" not in fin.lower():
         pb.append(dict(regle="question_finale", ecran=len(ph) - 1, message="la dernière phrase ne pose pas de question"))
@@ -430,6 +443,16 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             images_.add(-1)
         elif r == "hashtags":
             champs.add("hashtags")                              # recalculés par l'appelant (ecrire.hashtags, déjà corrigé)
+        elif r in LC_CODES:
+            # (06/12, Fort Hood) toute la liste de contrôle est réparée d'un coup (rien d'inventé), puis tout est revérifié
+            from . import liste_controle as LC
+            n, changes = LC.nettoyer(script, articles, journal)
+            textes |= changes
+            if n:
+                images_.add(-1)
+            if r == "hashtag_leger":
+                champs.add("hashtags")
+            return textes, images_, champs
         # ---- (06/12, Nvidia r6)
         elif r == "titre_accusateur":
             from . import defauts as DF

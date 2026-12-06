@@ -129,10 +129,31 @@ def choisir(script, reglages=None):
         return False
     if script.get("format") in ("semaine", "monde60"):
         return False
-    texte = " ".join(p["ecrit"] for p in script.get("phrases") or [])
+    phrases = [p["ecrit"] for p in script.get("phrases") or []]
+    texte = " ".join(phrases)
+    famille = script.get("famille")
+    if famille in JUDICIAIRES and part_physique(phrases) <= PART_PHYSIQUE_MAX:
+        return True                                 # (06/12, Fort Hood) un récit surtout judiciaire : motion design
     if physique(texte):                             # un choc, un feu, une explosion racontés : la 3D les montre
         return False
-    return script.get("famille") in FAMILLES_MOTION
+    return famille in FAMILLES_MOTION
+
+
+# (06/12, Fort Hood : 17 phrases dont 1 seule raconte la fusillade de 2009, le reste = condamnation, appels, Cour suprême ;
+# faite en 3D : 4 figurines immobiles dans un champ) : un crime ou un procès raconté SURTOUT par la justice est en motion
+# design ; la 3D reste pour un crime dont l'action physique est le cœur du récit
+JUDICIAIRES = {"crime", "proces", "disparition"}
+PART_PHYSIQUE_MAX = 0.3
+ACTION_CRIME = re.compile(r"\b(?:tir[ée]?s?|tire|abat|abattu|poignard|frapp|braqu|fusillade|attaque|course-poursuite|"
+                          r"s'enfui|prend la fuite|percut|explos|incendi|en feu|agress|enl[èe]v)", re.I)
+
+
+def part_physique(phrases):
+    """Part des phrases (sans la question) qui racontent une action physique (choc, tir, fuite, feu…)."""
+    ph = [p for p in phrases[:-1] if p] if len(phrases) > 1 else list(phrases)
+    if not ph:
+        return 0.0
+    return sum(1 for p in ph if physique(p) or ACTION_CRIME.search(p)) / len(ph)
 
 
 # ---------------------------------------------------------------- contrôles
@@ -644,7 +665,7 @@ def _role_de(nom, t, gens, roles_dits):
     return next((g.get("qui", "") for g in gens if _plat(g["nom"]) == _plat(nom)), "")
 
 
-EMOJI_ROLES = [(r"s[ée]nat|d[ée]put|[ée]lu|parlement|repr[ée]sentant|congr", "🏛️"), (r"pr[ée]sident|gouvern|ministre|roi|reine", "🎖️"),
+EMOJI_ROLES = [(r"s[ée]nat|d[ée]put|[ée]lu|parlement|repr[ée]sentant|congr", "🏛️"), (r"pr[ée]sident|gouvern|ministre|roi|reine", "🏛️"),
                (r"juge|procureur|avocat|tribunal|justice|juridique", "⚖️"), (r"PDG|patron|directeur|directrice|fondat|chef d'entreprise|dirigeant", "💼"),
                (r"porte-parole|journalist", "🎤"), (r"m[ée]decin|chercheu|scientifi|professeur", "🔬"), (r"polic|enqu[êe]t|espion|agent", "🕵️"),
                (r"sportif|joueu|athl[èe]te|entra[iî]neu", "🏅"), (r"chanteu|acteu|actrice|artiste|musicien", "🎬")]
@@ -1077,7 +1098,13 @@ def realiser(script, articles=None, journal=print):
     if source and not source.lower().startswith("source"):
         source = "Source : " + source
     return dict(style="explication", famille=script.get("famille", ""), titre=titre, cles=cles, lieu=None, nuit=False,
-                lieu_date=str(r.get("lieu_date") or "")[:40].upper(), source=source[:110],
+                lieu_date=_lieu_date(r.get("lieu_date")), source=source[:110],
                 scenes=[dict(type="explication", phrases=list(range(n - 1)), planches=planches, etiquettes=[]),
                         dict(type="question", phrases=[n - 1], etiquettes=[],
                               texte=question_finale(script) or script.get("question") or ph[-1]["ecrit"])])
+
+
+def _lieu_date(x):
+    """(06/12, Fort Hood : « …SAMEDI 6 DÉCEMBRE 202 », coupé à 40 signes au milieu de l'année) lieu et date coupés au MOT."""
+    from .affichage import couper_au_mot
+    return couper_au_mot(str(x or "").upper(), 48)

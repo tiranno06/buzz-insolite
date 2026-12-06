@@ -2,7 +2,7 @@
 // SANS action physique (procès, économie, décision, techno, science, santé…) ; la 3D reste pour les accidents, feux, catastrophes.
 // Un fond animé reste toute la vidéo ; chaque « planche » raconte une étape du récit (entrée qui glisse, sortie vers la
 // gauche), un chapitre « 2 · L'AUDITION » sous le titre. Rien ne dépend de l'horloge : image = f(t).
-import { el, borne, prog, ease, mix } from "./moteur.js";
+import { el, borne, prog, ease, mix, auMot } from "./moteur.js";
 import { FORMES } from "./motion.js";
 
 const W = 1080, H = 1920, JAUNE = "#ffd600", ROUGE = "#e8323f", VERT = "#2ecc71", BLEU = "#3b8cff";
@@ -143,7 +143,7 @@ function noeud(cx, n, x, y, t, a0, r = 95, couleur = JAUNE) {
   cx.save(); cx.globalAlpha *= borne(prog(t, a0 + 0.2, 0.3));
   cx.font = "900 40px Poppins"; const ls = lignesDe(cx, String(n.nom || "").toUpperCase(), 360).slice(0, 2);
   ls.forEach((l, i) => texte(cx, l, x, y + r + 52 + i * 44 + b, 40, 900, "#fff"));
-  if (n.role) { cx.font = "700 30px Poppins"; texte(cx, String(n.role).slice(0, 30), x, y + r + 52 + ls.length * 44 - 6 + b, 30, 700, "rgba(255,255,255,.8)"); }
+  if (n.role) { cx.font = "700 30px Poppins"; texte(cx, auMot(String(n.role), 30), x, y + r + 52 + ls.length * 44 - 6 + b, 30, 700, "rgba(255,255,255,.8)"); }
   cx.restore();
 }
 function bulleSimple(cx, s, x, y, larg, t, a0, pointe = "bas", guillemets = true, maxi = 4) {   // bulle qui s'écrit, pointe vers celui qui parle
@@ -166,7 +166,7 @@ const SYMBOLE = v => /euro|€/i.test(v) ? "€" : /livre/i.test(v) ? "£" : /yu
 const PLANCHES = {
   personne(cx, pl, t) {
     avatar(cx, W / 2, Y - 170, 150, pl.couleur || JAUNE, t, 0);
-    apparait(cx, t, At(pl, "nom", 0.15), W / 2, Y + 60, () => texte(cx, String(pl.nom || "").toUpperCase().slice(0, 22), 0, 0, 76, 900, "#fff"), 25);
+    apparait(cx, t, At(pl, "nom", 0.15), W / 2, Y + 60, () => texte(cx, auMot(String(pl.nom || "").toUpperCase(), 22), 0, 0, 76, 900, "#fff"), 25);
     cx.font = "700 40px Poppins";
     lignesDe(cx, pl.role || "", W - 240).slice(0, 2).forEach((l, i) => apparait(cx, t, At(pl, "role", 0.4), W / 2, Y + 120 + i * 48,
       () => texte(cx, l, 0, 0, 40, 700, "rgba(255,255,255,.85)"), 15));
@@ -182,26 +182,26 @@ const PLANCHES = {
     const h = Math.max(1, Math.min(48, parseFloat(String(pl.valeur).replace(",", ".")) || 1)), av = At(pl, "valeur", 0.4);
     if (pl.nom) {
       avatar(cx, 290, Y - 150, 130, pl.couleur || JAUNE, t, 0);
-      texte(cx, String(pl.nom).toUpperCase().slice(0, 18), 290, Y + 40, 50);
-      if (pl.role) texte(cx, String(pl.role).slice(0, 26), 290, Y + 90, 34, 700, "rgba(255,255,255,.85)");
+      texte(cx, auMot(String(pl.nom).toUpperCase(), 18), 290, Y + 40, 50);
+      if (pl.role) texte(cx, auMot(String(pl.role), 26), 290, Y + 90, 34, 700, "rgba(255,255,255,.85)");
     }
     const x = pl.nom ? 790 : W / 2;
     horloge(cx, x, Y - 150, 170, t - av + 0.3, /heure/i.test(pl.valeur) ? h : 12);
     const p = ease.sortie(prog(t, av, 2.6)), num = String(pl.valeur).match(/[\d,.]+/);
     if (t >= av) texte(cx, (num ? String(Math.round(parseFloat(num[0].replace(",", ".")) * p)) : "") + String(pl.valeur).replace(/^[\d,.\s]+/, " ").toUpperCase().slice(0, 14), x, Y + 100, 74, 900, JAUNE);
-    if (pl.texte) texte(cx, String(pl.texte).slice(0, 24), x, Y + 150, 36, 700);
+    if (pl.texte) texte(cx, auMot(String(pl.texte), 24), x, Y + 150, 36, 700);
     if (pl.mention) apparait(cx, t, At(pl, "mention", av + 1.2), W / 2, Y + 320, () => pastille(cx, "🔒 " + String(pl.mention).toUpperCase(), 0, 0, ROUGE, 52));
   },
   lieu(cx, pl, t) {                                   // un lieu (pictogramme) + 1 ou 2 cartes d'infos (date, durée…)
     cx.font = `260px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 0, 0.3));
     cx.fillText(pl.emoji || "🏛️", W / 2, Y - 60 + Math.sin(t * 1.4) * 6); cx.globalAlpha = 1;
-    if (pl.titre) apparait(cx, t, At(pl, "titre", 0.2), W / 2, Y + 50, () => texte(cx, String(pl.titre).toUpperCase().slice(0, 32), 0, 0, 46, 900, JAUNE));
+    if (pl.titre) apparait(cx, t, At(pl, "titre", 0.2), W / 2, Y + 50, () => texte(cx, auMot(String(pl.titre).toUpperCase(), 32), 0, 0, 46, 900, JAUNE));
     const cartes = (pl.cartes || []).slice(0, 2), n = cartes.length;
     cartes.forEach((c, i) => apparait(cx, t, At(pl, `cartes.${i}`, 0.6 + i * 0.4), n === 1 ? W / 2 : 300 + i * 480, Y + 220, () => {
       cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.roundRect(-210, -90, 420, 190, 26); cx.fill();
       cx.fillStyle = [BLEU, ROUGE][i]; cx.fillRect(-210, -90, 420, 14);
-      texte(cx, String(c.grand || "").toUpperCase().slice(0, 10), 0, 25, 72);
-      texte(cx, String(c.petit || "").toUpperCase().slice(0, 22), 0, 75, 28, 700, "rgba(255,255,255,.85)");
+      texte(cx, auMot(String(c.grand || "").toUpperCase(), 10), 0, 25, 72);
+      texte(cx, auMot(String(c.petit || "").toUpperCase(), 22), 0, 75, 28, 700, "rgba(255,255,255,.85)");
     }));
   },
   contraste(cx, pl, t) {                              // avant / après : ce qui était dit (✗) puis ce qui est vrai (✓)
@@ -212,22 +212,22 @@ const PLANCHES = {
       cx.fillStyle = "rgba(255,255,255,.07)"; cx.beginPath(); cx.roundRect(110, y, W - 220, 230, 28); cx.fill();
       cx.fillStyle = ok ? VERT : ROUGE; cx.beginPath(); cx.arc(210, y + 115, 58, 0, 7); cx.fill();
       texte(cx, ok ? "✓" : "✗", 210, y + 140, 72, 900, "#fff");
-      texte(cx, String(l.quand || "").toUpperCase().slice(0, 22), 300, y + 85, 40, 900, ok ? VERT : ROUGE, "left");
+      texte(cx, auMot(String(l.quand || "").toUpperCase(), 22), 300, y + 85, 40, 900, ok ? VERT : ROUGE, "left");
       cx.font = "800 44px Poppins"; lignesDe(cx, l.quoi, W - 460).slice(0, 2).forEach((x, k) => texte(cx, x, 300, y + 145 + k * 52, 44, 800, "#fff", "left"));
       cx.restore();
     });
-    if (pl.conclusion) apparait(cx, t, At(pl, "conclusion", 2.3), W / 2, Y + 400, () => texte(cx, String(pl.conclusion).toUpperCase().slice(0, 18), 0, 0, 92, 900, JAUNE));
+    if (pl.conclusion) apparait(cx, t, At(pl, "conclusion", 2.3), W / 2, Y + 400, () => texte(cx, auMot(String(pl.conclusion).toUpperCase(), 18), 0, 0, 92, 900, JAUNE));
   },
   duel(cx, pl, t) {                                   // deux personnes face à face (vert = soutient, rouge = s'oppose)
     (pl.gens || []).slice(0, 2).forEach((g, i) => {
       const x = 290 + i * 500, c = g.couleur || (g.plus ? VERT : ROUGE), a0 = At(pl, `gens.${i}`, i * 0.5);
       if (t < a0) return;
       avatar(cx, x, Y - 120 + Math.sin(t * 1.5 + i) * 6, 130, c, t, a0);
-      texte(cx, String(g.nom || "").toUpperCase().slice(0, 16), x, Y + 70, 48); texte(cx, String(g.role || "").slice(0, 24), x, Y + 118, 32, 700, "rgba(255,255,255,.85)");
+      texte(cx, auMot(String(g.nom || "").toUpperCase(), 16), x, Y + 70, 48); texte(cx, auMot(String(g.role || ""), 24), x, Y + 118, 32, 700, "rgba(255,255,255,.85)");
     });
     const a1 = Math.max(At(pl, "gens.1", 0.5), 0.5) + 0.3, p = ease.ressort(prog(t, a1, 0.45));
     if (p > 0) { cx.save(); cx.translate(W / 2 + 15, Y - 120); cx.scale(p * (1 + 0.06 * Math.sin(t * 6)), p * (1 + 0.06 * Math.sin(t * 6))); texte(cx, "VS", 0, 30, 90, 900, JAUNE); cx.restore(); }
-    if (pl.titre) apparait(cx, t, At(pl, "titre", a1 + 0.4), W / 2, Y + 300, () => texte(cx, String(pl.titre).toUpperCase().slice(0, 26), 0, 0, 50, 900, JAUNE));
+    if (pl.titre) apparait(cx, t, At(pl, "titre", a1 + 0.4), W / 2, Y + 300, () => texte(cx, auMot(String(pl.titre).toUpperCase(), 26), 0, 0, 50, 900, JAUNE));
   },
   // ------------------------------------------------ (06/12) formes qui RACONTENT ce qui est dit
   trajet(cx, pl, t) {                                 // quelque chose part de A vers B (contrebande, exportation…)
@@ -290,7 +290,7 @@ const PLANCHES = {
     if (face.nom) { cx.font = "900 36px Poppins"; lignesDe(cx, String(face.nom).toUpperCase(), W - 220).slice(0, 2)
       .forEach((l, i, ls) => apparait(cx, t, At(pl, "face", 0.2), W / 2, Y - 315 - (ls.length - 1 - i) * 40, () => texte(cx, l, 0, 0, 36, 900, parleFace ? JAUNE : "#fff"), 10)); }
     if (parleFace && pl.orateur) apparait(cx, t, aP, W / 2, Y - 140, () =>
-      texte(cx, String(pl.orateur).toUpperCase().slice(0, 24) + (pl.role_orateur ? " · " + String(pl.role_orateur).toUpperCase().slice(0, 18) : ""), 0, 0, 34, 900, JAUNE), 8);
+      texte(cx, auMot(String(pl.orateur).toUpperCase(), 24) + (pl.role_orateur ? " · " + auMot(String(pl.role_orateur).toUpperCase(), 18) : ""), 0, 0, 34, 900, JAUNE), 8);
     // le témoin à sa table, micro devant lui (plus petit quand une bulle parle au-dessus)
     const xt = W / 2, yt = Y + 190, rt = dit ? 78 : 100;
     avatar(cx, xt, yt - 30 + Math.sin(t * 1.4) * 3, rt, !parleFace && t >= aP ? JAUNE : "rgba(255,255,255,.6)", t, At(pl, "temoin", 0.1));
@@ -298,8 +298,8 @@ const PLANCHES = {
     cx.strokeStyle = "#ccc"; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(xt + 95, yt + 40); cx.lineTo(xt + 70, yt); cx.stroke();
     cx.fillStyle = "#222"; cx.beginPath(); cx.ellipse(xt + 66, yt - 8, 13, 19, -0.4, 0, 7); cx.fill();
     if (tem.nom) apparait(cx, t, At(pl, "temoin", 0.3), xt, yt + 140, () => {
-      texte(cx, String(tem.nom).toUpperCase().slice(0, 24), 0, 0, 46, 900, "#fff");
-      if (tem.role) texte(cx, String(tem.role).slice(0, 30), 0, 40, 30, 700, "rgba(255,255,255,.85)");
+      texte(cx, auMot(String(tem.nom).toUpperCase(), 24), 0, 0, 46, 900, "#fff");
+      if (tem.role) texte(cx, auMot(String(tem.role), 30), 0, 40, 30, 700, "rgba(255,255,255,.85)");
     }, 8);
     if (dit) bulleSimple(cx, dit, W / 2, Y - 105, W - 180, t, At(pl, pl.citation ? "citation" : "propos", aP + 0.4), parleFace ? "haut" : "bas", !!pl.citation, 3);
     if (pl.valeur) {                                  // la durée : une petite horloge à côté du témoin
@@ -314,7 +314,7 @@ const PLANCHES = {
   argent(cx, pl, t) {                                 // une somme : la pile de billets monte avec le compteur
     const av = At(pl, "valeur", 0.4), sym = SYMBOLE(pl.valeur), p = ease.sortie(prog(t, av, 2.4)), xp = pl.nom ? 690 : W / 2;
     if (pl.nom) { avatar(cx, 260, Y - 40, 110, JAUNE, t, At(pl, "nom", 0)); apparait(cx, t, At(pl, "nom", 0.1), 260, Y + 140, () => {
-      texte(cx, String(pl.nom).toUpperCase().slice(0, 18), 0, 0, 46); if (pl.role) texte(cx, String(pl.role).slice(0, 26), 0, 44, 28, 700, "rgba(255,255,255,.85)"); }, 10); }
+      texte(cx, auMot(String(pl.nom).toUpperCase(), 18), 0, 0, 46); if (pl.role) texte(cx, auMot(String(pl.role), 26), 0, 44, 28, 700, "rgba(255,255,255,.85)"); }, 10); }
     const nb = Math.round(16 * p);
     for (let i = 0; i < nb; i++) {                    // les billets s'empilent
       const y = Y + 300 - i * 24, dx = Math.sin(i * 1.7) * 14;
@@ -345,8 +345,8 @@ const PLANCHES = {
     const tt = String(pl.titre || "").toUpperCase(), at = At(pl, "titre", 0.3), nt = Math.floor(tt.length * borne(prog(t, at, Math.max(0.6, tt.length * 0.04))));
     cx.font = "900 42px Poppins"; lignesDe(cx, tt, 400).slice(0, 2).reduce((reste, l, i) => { cx.fillText(l.slice(0, Math.max(0, reste)), -150, -HF + 75 + i * 48); return reste - l.length - 1; }, nt);
     cx.font = "700 28px Poppins"; cx.fillStyle = "#555";
-    if (pl.nom && t >= At(pl, "nom", 0.3)) cx.fillText(("DE : " + pl.nom).toUpperCase().slice(0, 32), -255, -HF + 175);
-    if (pl.vers && t >= At(pl, "vers", 0.8)) cx.fillText(("À : " + pl.vers).toUpperCase().slice(0, 32), -255, -HF + 215);
+    if (pl.nom && t >= At(pl, "nom", 0.3)) cx.fillText(auMot(("DE : " + pl.nom).toUpperCase(), 32), -255, -HF + 175);
+    if (pl.vers && t >= At(pl, "vers", 0.8)) cx.fillText(auMot(("À : " + pl.vers).toUpperCase(), 32), -255, -HF + 215);
     const lignes = pl.lignes || [];
     for (let i = 0; i < 7; i++) {                      // des lignes qui s'écrivent l'une après l'autre
       const ya = -HF + 285 + i * 50, vraie = lignes[i], ai = vraie ? At(pl, `lignes.${i}`, 0.9 + i * 0.4) : 0.9 + i * 0.35, d = ease.douce(prog(t, ai, 0.6));

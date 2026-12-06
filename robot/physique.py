@@ -115,8 +115,41 @@ REGLES = [
     ("V7", "Un véhicule qui se renverse ne prend feu qu'une fois couché : on voit le renversement, puis le feu."),
     ("C11", "Une foule, un témoin, un engin de chantier n'apparaissent qu'au moment où le texte en parle (jamais dans l'accroche)."),
     ("V8", "Un bulldozer qui dégage les carcasses va jusqu'à l'épave principale."),
+    ("E10", "Une personne qui n'était PAS sur le lieu (juge, président, ministre, secrétaire d'État, élu, avocat, procureur, "
+            "directeur, porte-parole) n'est jamais posée dans une scène dehors : elle agit ailleurs (tribunal, bureau)."),
+    ("P13", "Une personne PARALYSÉE (le texte le dit) ne marche plus, ne court plus : ni dans l'accroche, ni après la phrase qui le dit."),
     ("V9", "Route ROUVERTE (quand le texte le dit) : épaves, foule, engins et secours sont enlevés, la circulation reprend sur toutes les voies."),
 ]
+
+
+ABSENTS = re.compile(r"\b(?:juges?|magistrat|pr[ée]sident|ministre|secr[ée]taire|s[ée]nat|d[ée]put|[ée]lu|gouverneur|avocat|"
+                     r"procureur|directeur|directrice|porte-parole|PDG|patron|ambassadeur|judge|president|secretary|senator|"
+                     r"attorney|lawyer|prosecutor|director|spokes|governor|congress)", re.I)
+MARCHE = {"avancer", "fuir", "rejoindre", "emmener", "courir", "marcher"}
+PARALYSE = re.compile(r"paralys|t[ée]trapl[ée]g|parapl[ée]g|fauteuil roulant|ne (?:peut|pourra) plus marcher", re.I)
+
+
+def absent_du_lieu(o):
+    """Le rôle d'une personne dit qu'elle agit ailleurs (tribunal, bureau, gouvernement), jamais sur le lieu de l'événement."""
+    return bool(ABSENTS.search(" ".join(str(o.get(k) or "") for k in ("role", "nom", "id")).replace("_", " ")))
+
+
+def phrase_paralysie(phrases):
+    return next((k for k, p in enumerate(phrases) if PARALYSE.search(p or "")), None)
+
+
+def personne_paralysee(objets, actions, phrases, k):
+    """La personne paralysée : celle que nomme la phrase, sinon la personne principale (la plus active)."""
+    gens = [o for o in objets if o.get("type") == "personne"]
+    if not gens:
+        return None
+    t = (phrases[k] or "").lower()
+    for o in gens:
+        noms = [w for w in re.split(r"[\s_]+", str(o.get("role") or o.get("id") or "").lower()) if len(w) >= 4]
+        if any(w in t for w in noms):
+            return o["id"]
+    actif = {o["id"]: sum(1 for a in actions if a["objet"] == o["id"]) for o in gens}
+    return max(actif, key=actif.get)
 
 
 def _t(a):
@@ -398,6 +431,24 @@ def appliquer(sc, journal=print, texte="", phrases=None):
             if not role:
                 objets.remove(o); actions = [a for a in actions if a["objet"] != o["id"]]
                 note("E9", f"{o['id']} : l'hôpital où l'on soigne ensuite n'est pas sur le lieu de l'événement")
+    # ---- E10 : (06/12, Fort Hood : le juge fédéral et le « peloton » debout dans le champ de la fusillade) une personne qui
+    # agit AILLEURS n'est pas posée dans une scène dehors
+    if sc.get("decor") not in ("interieur", "tribunal"):
+        for o in [o for o in objets if o.get("type") in HUMAINS and absent_du_lieu(o)
+                  and {a.get("faire") for a in actions if a["objet"] == o["id"]} <= {"parler", "apparaitre", "avancer"}]:
+            objets.remove(o); actions = [a for a in actions if a["objet"] != o["id"] and a.get("cible") != o["id"]]
+            note("E10", f"{o['id']} ({o.get('role') or o.get('nom') or ''}) n'était pas sur le lieu : retiré de la scène")
+    # ---- P13 : (06/12, Fort Hood : le tireur « reste paralysé à vie » mais marche dans l'accroche) une personne paralysée ne
+    # marche plus
+    k_par = phrase_paralysie(phrases or [])
+    if k_par is not None:
+        qui = personne_paralysee(objets, actions, phrases or [], k_par)
+        if qui:
+            avant = len(actions)
+            actions = [a for a in actions if not (a["objet"] == qui and a.get("faire") in MARCHE
+                                                  and (sc.get("accroche") or int(a.get("phrase") or 0) >= k_par))]
+            if len(actions) < avant:
+                note("P13", f"{qui} est paralysé (phrase {k_par + 1}) : il ne marche plus")
     # ---- E : l'espace
     voies, batis = {}, []
     taille = lambda t: TAILLE.get(t, 6)

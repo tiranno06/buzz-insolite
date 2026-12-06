@@ -370,7 +370,7 @@ def valider(d, script, articles, journal=print):
     source = re.sub(r"[\[\]'\"]", "", str(source)).strip()
     if source and not source.lower().startswith("source"):
         source = "Source : " + source
-    return dict(titre=titre, lieu_date=str(d.get("lieu_date") or "")[:40].upper(), source=source[:110].rsplit(",", 1)[0] if len(source) > 110 else source,
+    return dict(titre=titre, lieu_date=_lieu_date(d.get("lieu_date")), source=source[:110].rsplit(",", 1)[0] if len(source) > 110 else source,
                 cles=cles, scenes=scenes, lieu=lieu, nuit=nuit)
 
 
@@ -769,7 +769,11 @@ def plan_du_lieu(s, anim, debut):
 
 def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     """Storyboard pour rendre.mjs : `debuts` = début de chaque phrase (s), `mots` = [{m, d, f, cle}] de toute la vidéo."""
-    from . import affichage                            # (06/12) la réalisation elle-même nettoyée (gardée pour les reprises)
+    from . import affichage, liste_controle            # (06/12) la réalisation elle-même nettoyée (gardée pour les reprises)
+    if script.get("animation") is anim:                # (06/12, Fort Hood) liste de contrôle de la 3D et du motion design
+        liste_controle.nettoyer(script, None, lambda *_: None)
+    else:
+        liste_controle.nettoyer(dict(script, animation=anim), None, lambda *_: None)
     affichage.nettoyer(anim, lambda *_: None)
     scenes = []
     # la VRAIE lumière du moment (soleil.py, 28/11) : calculée d'après la date, l'heure et le lieu de l'événement
@@ -1230,3 +1234,9 @@ def rendre(sb, sortie, journal=print):
         except Exception as e:                                         # secours : tout ici, comme avant
             journal(f"  rendu réparti impossible ({str(e)[:120]}) : rendu sur cette machine")
     return _rendre_local(fichier, sortie, journal)
+
+
+def _lieu_date(x):
+    """(06/12, Fort Hood : « …SAMEDI 6 DÉCEMBRE 202 », coupé à 40 signes au milieu de l'année) lieu et date coupés au MOT."""
+    from .affichage import couper_au_mot
+    return couper_au_mot(str(x or "").upper(), 48)

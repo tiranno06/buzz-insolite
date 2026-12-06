@@ -188,6 +188,24 @@ GENERIQUES = {"peripherique": ["peripherique", "ring road", "ring", "periferico"
               "ring road": ["ring road", "peripherique"]}
 
 
+# (06/12, Fort Hood : « in October » pris pour un quartier → épingle « October » sur la carte) jamais un mois, un jour, une
+# saison ni un mot courant
+NON_LIEUX = {"janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre",
+             "decembre", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+             "november", "december", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "monday",
+             "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "printemps", "ete", "automne", "hiver",
+             "spring", "summer", "fall", "autumn", "winter", "the", "this", "that", "these", "those", "his", "her", "their",
+             "its", "our", "a", "an", "which", "what", "when", "where", "who", "it", "he", "she", "they", "we", "you", "i",
+             "le", "la", "les", "un", "une", "ce", "cette", "son", "sa", "ses", "leur", "il", "elle", "ils", "elles", "noel",
+             "christmas", "court", "congress", "senate", "parliament", "today", "tomorrow", "yesterday", "midnight", "noon"}
+
+
+def lieu_valable(nom):
+    """Un nom de lieu possible : aucun de ses mots n'est un mois, un jour, une saison ou un mot courant, ni un nombre."""
+    mots = norm(nom).split()
+    return bool(mots) and not any(m in NON_LIEUX or m.isdigit() for m in mots)
+
+
 def candidats(textes):
     """Noms de routes cités (le plus souvent d'abord) et lieux plus précis que la ville."""
     routes, lieux = {}, {}
@@ -197,7 +215,8 @@ def candidats(textes):
             r = re.sub(r"^(A|N|D|RN|RD) ?(\d+)$", r"\1\2", r)
             routes[r] = routes.get(r, 0) + 1
         for m in LIEUX.finditer(t or ""):
-            lieux[m.group(1)] = lieux.get(m.group(1), 0) + 1
+            if lieu_valable(m.group(1)):
+                lieux[m.group(1)] = lieux.get(m.group(1), 0) + 1
     return sorted(routes, key=lambda k: -routes[k]), sorted(lieux, key=lambda k: -lieux[k])
 
 
@@ -270,7 +289,7 @@ def placer(script, articles=(), journal=print, trouver=None, chercher=chercher_r
     centre = (float(ville["lon"]), float(ville["lat"]))
     ancre, quartier = centre, None
     for nom in lieux[:5]:                                   # un lieu plus précis que la ville, à moins de 40 km d'elle
-        if norm(nom) in norm(ville.get("nom", "")):
+        if norm(nom) in norm(ville.get("nom", "")) or not lieu_valable(nom):
             continue
         try:
             q = trouver(f"{nom}, {ville.get('nom', '')}") or trouver(nom)

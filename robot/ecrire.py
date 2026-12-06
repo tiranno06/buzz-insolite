@@ -17,6 +17,9 @@ REGLES_SUJET = """Règles à respecter quel que soit le sujet :
 CONSIGNE = """Tu écris le texte d'une vidéo TikTok de 60 à 75 secondes pour la chaîne française « Buzz et insolite ».
 Public : francophones de 15 à 40 ans. Style : rythmé, phrases courtes, langage simple, effet « tu savais ? ».
 On TUTOIE toujours le spectateur (« tu », « imagine », « et toi ? »), jamais « vous » ni « imaginez ».
+Traduis fidèlement les articles anglais (« firing squad » = « peloton d'exécution », jamais « fusillade ») ; n'invente jamais
+une raison (« pour éviter un scandale ») ; dis QUI agit (« Trump annule le projet », pas « le projet est annulé ») ; chaque
+citation ou jugement est attribué à la personne qui l'a vraiment dit ; un fait ancien (2009) est raconté au passé, à sa place.
 Reste centré sur le SUJET qui buzze : chaque phrase doit en parler (pas de digression sur un autre thème).
 Chaque chiffre, score ou date n'est dit qu'UNE fois (vidéo CAN du 25/11 : « 1-0 » répété dans 3 phrases).
 Chaque FAIT n'est raconté qu'une fois : jamais deux phrases qui disent la même chose (« le camion se renverse à Warraq. Le
@@ -72,7 +75,11 @@ Contrôle aussi les LIEUX : la position d'un lieu reste exactement celle des art
 ne devient jamais « sous Manhattan Beach » ni « en mer » si les articles ne le disent pas ; séisme de LA du 30/11).
 Contrôle aussi la TRADUCTION des mots anglais des articles (faux amis : « security clearance » = « habilitation de
 sécurité », jamais « clé de sécurité » ; « to subpoena » = « assigner en justice » ; « chips » = « puces ») et toute citation
-laissée en anglais (à traduire en français, fidèlement).
+laissée en anglais (à traduire en français, fidèlement). (06/12, Fort Hood) « firing squad » = « peloton d'exécution »
+(jamais « fusillade ») ; « livestream the execution » = diffuser l'EXÉCUTION (pas « la sentence ») ; « eventually » =
+« finalement ». Une RAISON (« pour éviter un scandale », « afin de… ») que les articles ne donnent pas est à retirer ; une
+phrase au passif qui CACHE qui a agi (« le projet est annulé ») nomme l'auteur si les articles le disent (« Trump annule ») ;
+chaque mot entre guillemets ou chaque jugement (« barbare ») est attribué à la personne qui l'a VRAIMENT dit.
 Une phrase HORS SUJET est à RETIRER (correction "") même si elle est vraie : un article mélange parfois plusieurs actualités
 (vidéo Macy's du 27/11 : « une attaque iranienne sur un complexe gazier au Qatar » dans une vidéo sur une parade à New York).
 Une phrase est à CORRIGER si un fait est faux, exagéré ou absent des articles : donne alors une CORRECTION fidèle aux articles
@@ -235,7 +242,7 @@ def normaliser(d, sujet, format_, qui, journal=print):
     d["phrases"] = phrases
     d["format"] = format_
     texte_dit = " ".join(p["ecrit"] for p in phrases)
-    d["famille"] = d.get("famille") if d.get("famille") in familles.FAMILLES else familles.famille_de(d)
+    d["famille"] = familles.famille_verifiee(d.get("famille"), d)
     d["humeur"] = familles.humeur(d["famille"], texte_dit, d.get("humeur"))   # jamais de musique joyeuse sur un drame
     d["auteur_ia"] = qui
     d["hashtags"] = liste_hashtags(d.get("hashtags"))
@@ -301,6 +308,10 @@ def hashtags(script, sujet, R):
     tags += [h for h in liste_hashtags(sujet.get("hashtags_viraux")) if h not in ("fyp", "pourtoi", "foryou", "viral")][:2]
     tags += liste_hashtags(sujet.get("hashtags"))
     fixes = [nettoyer_hashtag(h) for h in R["hashtags"].get("fixes") or []]
+    from .liste_controle import hashtag_leger, est_grave
+    if est_grave(script):                     # (06/12, Fort Hood : #insolite #buzz sur une exécution) jamais sur un drame
+        fixes = [f for f in fixes if not hashtag_leger(f)]
+        tags = [t for t in tags if not hashtag_leger(t)]
     garde = []
     for t in tags:
         if t and t not in garde and t not in fixes and len(garde) < nb - len(fixes[:2]):

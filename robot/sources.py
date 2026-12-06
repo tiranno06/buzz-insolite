@@ -79,11 +79,34 @@ class _Paragraphes(HTMLParser):
         if self.dans: self.courant.append(data)
 
 
+# (06/12, Fort Hood : la page de military.com finissait par les COMMENTAIRES des lecteurs, « No sympathy for the Devil.
+# Rigo 😣 », lus comme l'article) : l'article s'arrête aux commentaires ; abonnements, quiz et publicités sont retirés
+DEBUT_COMMENTAIRES = re.compile(
+    r"share your thoughts|commenting policy|leave a (?:comment|reply)|join the (?:conversation|discussion)|\bcomments?\s*\(\d|"
+    r"^\s*\d+\s+comments?\b|reader comments|what do you think\?|laisser un commentaire|r[ée]agir [àa] cet article|"
+    r"\bcommentaires?\s*\(\d|^\s*\d+\s+commentaires?\b|vos r[ée]actions|charte de mod[ée]ration|signaler un abus", re.I)
+BRUIT = re.compile(r"by signing up|sign up for|subscribe (?:to|now)|newsletter|get the latest .{0,100}(?:delivered|in your inbox)|"
+                   r"terms of use|privacy policy|unsubscribe|abonnez-vous|inscrivez-vous|recevez (?:nos|notre)|"
+                   r"publicit[ée]|advertisement|cookies?\b|tous droits r[ée]serv|all rights reserved|"
+                   r"^(?:in|dans) (?:the|le|la) .{0,160}\?$", re.I)
+
+
+def sans_commentaires(morceaux):
+    """Les paragraphes de l'article seul : on s'arrête aux commentaires des lecteurs, sans abonnements ni quiz."""
+    out = []
+    for m in morceaux:
+        if DEBUT_COMMENTAIRES.search(m):
+            break
+        if not BRUIT.search(m):
+            out.append(m)
+    return out
+
+
 def texte_article(url, maxi=6000, avec_images=False):
     page = _ouvrir(url).decode("utf-8", "ignore")
     p = _Paragraphes()
     p.feed(page)
-    texte = "\n".join(p.morceaux)[:maxi]
+    texte = "\n".join(sans_commentaires(p.morceaux))[:maxi]
     return (texte, images_de_page(page, url)) if avec_images else texte
 
 
