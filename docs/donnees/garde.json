@@ -39,10 +39,22 @@
    },
    "demande_le": "2026-12-06T16:16:14+01:00",
    "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  },
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261206-153119-1-r1",
+    "etape": "auto",
+    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila",
+    "origine": "reparation",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-06T17:40:49+01:00",
+   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
   }
  ],
  "credits": {
-  "le": "2026-12-06T17:06:34+01:00",
+  "le": "2026-12-06T17:40:49+01:00",
   "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
