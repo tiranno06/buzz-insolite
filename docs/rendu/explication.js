@@ -35,8 +35,10 @@ function fond(cx, t, points) {
 }
 
 // ---------------------------------------------------------------- petits outils
-function texte(cx, s, x, y, taille, poids = 900, couleur = "#fff", align = "center") {
-  cx.font = `${poids} ${taille}px Poppins`; cx.fillStyle = couleur; cx.textAlign = align; cx.textBaseline = "alphabetic";
+function texte(cx, s, x, y, taille, poids = 900, couleur = "#fff", align = "center", maxw = W - 140) {
+  cx.font = `${poids} ${taille}px Poppins`;
+  const lw = cx.measureText(s).width;                // (06/12, r10 : « CATHERINE CORTEZ MASTO » sortait de l'écran) : la taille s'adapte
+  if (lw > maxw) { taille = Math.max(18, Math.floor(taille * maxw / lw)); cx.font = `${poids} ${taille}px Poppins`; } cx.fillStyle = couleur; cx.textAlign = align; cx.textBaseline = "alphabetic";
   cx.shadowColor = "rgba(0,0,0,.8)"; cx.shadowBlur = 14; cx.fillText(s, x, y); cx.shadowBlur = 0;
 }
 function lignesDe(cx, s, larg) {
@@ -102,7 +104,9 @@ function apparait(cx, t, a0, x, y, fn, glisse = 40) {
   cx.scale(mix(0.7, 1, p), mix(0.7, 1, p)); fn(); cx.restore();
 }
 function pastille(cx, s, x, y, couleur = ROUGE, taille = 46) {
-  cx.font = `900 ${taille}px Poppins`; const lw = Math.min(W - 120, cx.measureText(s).width + 64);
+  cx.font = `900 ${taille}px Poppins`;
+  const lw0 = cx.measureText(s).width + 64;
+  if (lw0 > W - 120) { taille = Math.max(18, Math.floor(taille * (W - 184) / (lw0 - 64))); cx.font = `900 ${taille}px Poppins`; } const lw = Math.min(W - 120, cx.measureText(s).width + 64);
   cx.fillStyle = couleur; cx.beginPath(); cx.roundRect(x - lw / 2, y - taille - 4, lw, taille * 1.75, taille); cx.fill();
   cx.fillStyle = couleur === JAUNE ? "#111" : "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(s, x, y + taille * 0.38);
 }
@@ -229,7 +233,7 @@ const PLANCHES = {
   trajet(cx, pl, t) {                                 // quelque chose part de A vers B (contrebande, exportation…)
     const A = [230, Y + 150], B = [850, Y - 170], C = [520, Y - 360], aA = At(pl, "depuis", 0.1), aB = Math.max(aA + 0.6, At(pl, "vers", 0.9));
     const pt = u => [(1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * C[0] + u * u * B[0], (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * C[1] + u * u * B[1]];
-    if (pl.titre) apparait(cx, t, At(pl, "titre", 0), 300, Y - 310, () => texte(cx, String(pl.titre).toUpperCase(), 0, 0, 50, 900, JAUNE));
+    if (pl.titre) apparait(cx, t, At(pl, "titre", 0), W / 2, Y - 290, () => texte(cx, String(pl.titre).toUpperCase(), 0, 0, 50, 900, JAUNE));
     const d = ease.douce(prog(t, aA + 0.3, Math.max(0.8, aB - aA)));
     if (d > 0) {                                      // la route qui se dessine, pointillés qui avancent
       cx.save(); cx.strokeStyle = "rgba(255,214,0,.85)"; cx.lineWidth = 9; cx.setLineDash([22, 18]); cx.lineDashOffset = -t * 60; cx.beginPath();
@@ -255,7 +259,7 @@ const PLANCHES = {
   reseau(cx, pl, t) {                                 // qui est lié à qui ; un lien suspect est rouge, en pointillés, avec « ? »
     const ns = (pl.noeuds || []).slice(0, 4), n = ns.length;
     const pos = n === 2 ? [[290, Y - 40], [790, Y - 40]] : n === 3 ? [[290, Y - 200], [790, Y - 200], [540, Y + 130]] : [[290, Y - 210], [790, Y - 210], [290, Y + 130], [790, Y + 130]];
-    if (pl.titre) apparait(cx, t, At(pl, "titre", 0.2), W / 2, Y - 330, () => pastille(cx, String(pl.titre).toUpperCase(), 0, 0, BLEU, 40));
+    if (pl.titre) apparait(cx, t, At(pl, "titre", 0.2), W / 2, Y - 300, () => pastille(cx, String(pl.titre).toUpperCase(), 0, 0, BLEU, 40));
     const aN = ns.map((x, i) => At(pl, `noeuds.${i}`, i * 0.6));
     for (let i = 1; i < n; i++) aN[i] = Math.max(aN[i], aN[i - 1] + 0.3);
     (pl.liens || []).forEach((l, j) => {               // les liens SOUS les nœuds
@@ -284,7 +288,7 @@ const PLANCHES = {
       avatar(cx, x, Y - 250 + Math.sin(t * 1.2 + i) * 3 - (central ? 8 : 0), r, central && t >= aP ? JAUNE : "rgba(143,182,255,.7)", t, i * 0.06);
     }
     if (face.nom) { cx.font = "900 36px Poppins"; lignesDe(cx, String(face.nom).toUpperCase(), W - 220).slice(0, 2)
-      .forEach((l, i, ls) => apparait(cx, t, At(pl, "face", 0.2), W / 2, Y - 345 - (ls.length - 1 - i) * 40, () => texte(cx, l, 0, 0, 36, 900, parleFace ? JAUNE : "#fff"), 10)); }
+      .forEach((l, i, ls) => apparait(cx, t, At(pl, "face", 0.2), W / 2, Y - 315 - (ls.length - 1 - i) * 40, () => texte(cx, l, 0, 0, 36, 900, parleFace ? JAUNE : "#fff"), 10)); }
     if (parleFace && pl.orateur) apparait(cx, t, aP, W / 2, Y - 140, () =>
       texte(cx, String(pl.orateur).toUpperCase().slice(0, 24) + (pl.role_orateur ? " · " + String(pl.role_orateur).toUpperCase().slice(0, 18) : ""), 0, 0, 34, 900, JAUNE), 8);
     // le témoin à sa table, micro devant lui (plus petit quand une bulle parle au-dessus)
@@ -421,9 +425,9 @@ export const explication = async (sc, couche) => {
       // chapitre (fixe)
       if (pl.chapitre) {
         cx.globalAlpha = Math.min(ent, 1 - sor);
-        cx.font = "900 34px Poppins"; const s = pl.chapitre.toUpperCase(), lw = cx.measureText(s).width + 50;
-        cx.fillStyle = ROUGE; cx.beginPath(); cx.roundRect(70, 440, lw, 58, 14); cx.fill();
-        cx.fillStyle = "#fff"; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; cx.fillText(s, 95, 481);
+        cx.font = "900 32px Poppins"; const s = pl.chapitre.toUpperCase(), lw = cx.measureText(s).width + 50;
+        cx.fillStyle = ROUGE; cx.beginPath(); cx.roundRect(70, 400, lw, 54, 14); cx.fill();
+        cx.fillStyle = "#fff"; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; cx.fillText(s, 95, 439);
       }
       cx.globalAlpha = mode === "rideau" ? 1 - sor : Math.min(ent, 1 - sor);
       if (mode === "rideau") { cx.beginPath(); cx.rect(sor * W, 0, W * ent, H); cx.clip(); }

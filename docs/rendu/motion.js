@@ -74,7 +74,7 @@ function texteCoupe(cx, s, x, y, larg, haut) {      // 2 lignes au plus
 function bulles(cx, infos, t, centre, places, debut = 0.9) {
   if (COMPACT) return;                               // en carte : les infos sont écrites en lignes sous la forme
   (infos || []).slice(0, places.length).forEach((inf, i) => {
-    const a0 = inf.a ?? (debut + i * 0.55), p = ease.sortie(prog(t, a0, 0.5));
+    const a0 = inf.quand ?? (debut + i * 0.55), p = ease.sortie(prog(t, a0, 0.5));
     if (p <= 0) return;
     const [bx, by, cote] = places[i], [ox, oy] = centre(i);
     cx.save(); cx.globalAlpha = p;
@@ -280,7 +280,7 @@ function bourse(cx, sc, t, Y) {
 function chiffres(cx, sc, t, Y) {
   const items = (sc.infos || []).slice(0, 3), h = 190, y0 = Y - (items.length * h) / 2 + 20;
   if (items.length === 1) {                            // un seul chiffre clé : en très grand, au centre, avec un anneau qui se remplit
-    const inf = items[0], a1 = inf.a ?? 0.3, p = ease.sortie(prog(t, a1, 0.5)), r = 230;
+    const inf = items[0], a1 = inf.quand ?? 0.3, p = ease.sortie(prog(t, a1, 0.5)), r = 230;
     cx.save(); cx.globalAlpha = p;
     cx.lineWidth = 22; cx.strokeStyle = "rgba(255,255,255,.10)"; cx.beginPath(); cx.arc(W / 2, Y, r, 0, 7); cx.stroke();
     cx.strokeStyle = JAUNE; cx.lineCap = "round"; cx.beginPath();
@@ -294,7 +294,7 @@ function chiffres(cx, sc, t, Y) {
     return;
   }
   items.forEach((inf, i) => {
-    const a0 = inf.a ?? (0.3 + i * 0.5), p = ease.sortie(prog(t, a0, 0.5)), y = y0 + i * h;
+    const a0 = inf.quand ?? (0.3 + i * 0.5), p = ease.sortie(prog(t, a0, 0.5)), y = y0 + i * h;
     cx.save(); cx.globalAlpha = p; cx.translate((1 - p) * -80, 0);
     cx.fillStyle = "rgba(255,255,255,.07)"; cx.beginPath(); cx.roundRect(110, y, W - 220, h - 30, 24); cx.fill();
     cx.fillStyle = [JAUNE, BLEU, ROUGE][i]; cx.fillRect(110, y, 12, h - 30);
@@ -308,7 +308,7 @@ function chiffres(cx, sc, t, Y) {
 function liste(cx, sc, t, Y) {
   const pts = (sc.points || []).slice(0, 4), h = 150, y0 = Y - (pts.length * h) / 2 + 30;
   pts.forEach((q, i) => {
-    const a0 = q.a ?? (0.3 + i * 0.6), p = ease.sortie(prog(t, a0, 0.45)), y = y0 + i * h, ok = q.ok !== false;
+    const a0 = q.quand ?? (0.3 + i * 0.6), p = ease.sortie(prog(t, a0, 0.45)), y = y0 + i * h, ok = q.ok !== false;
     cx.save(); cx.globalAlpha = p;
     if (q.ok !== true && q.ok !== false) {               // (06/12) liste qui ne juge pas : un numéro, jamais une coche
       cx.fillStyle = JAUNE; cx.beginPath(); cx.arc(170, y + 40, 44, 0, 7); cx.fill();
