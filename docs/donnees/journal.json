@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T04:47:26+01:00",
+   "niveau": "info",
+   "texte": "✅ « PDG NVIDIA : Espionnage en Chine » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-06T04:46:44+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."

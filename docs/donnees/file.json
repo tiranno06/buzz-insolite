@@ -239,9 +239,10 @@
     "etape": "tout",
     "remarque": "Corrections du 06/12 : motion design (sens figuré), redites, citations traduites, vie privée vérifiée, remplissage, écran propre"
    },
-   "statut": "nouvelle",
+   "statut": "a_publier",
    "refaite_de": "20261205-093440-1-r5",
-   "apercu": "donnees/storyboards/20261205-093440-1-r6.json"
+   "apercu": "donnees/storyboards/20261205-093440-1-r6.json",
+   "coche_le": "2026-12-06T04:47:26+01:00"
   },
   {
    "id": "20261205-093626-1",
