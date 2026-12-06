@@ -1,146 +1,146 @@
 {
- "maj": "2026-12-06T04:53:44+01:00",
- "alertes_maj": 1796533336.5858245,
+ "maj": "2026-12-06T06:07:43+01:00",
+ "alertes_maj": 1796533663.3005815,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:02+01:00"
+   "le": "2026-12-06T06:01:44+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:08+01:00"
+   "le": "2026-12-06T06:01:50+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:12+01:00"
+   "le": "2026-12-06T06:01:54+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:17+01:00"
+   "le": "2026-12-06T06:02:00+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:22+01:00"
+   "le": "2026-12-06T06:02:05+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-06T04:48:27+01:00"
+   "le": "2026-12-06T06:02:10+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:33+01:00"
+   "le": "2026-12-06T06:02:15+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:38+01:00"
+   "le": "2026-12-06T06:02:21+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:43+01:00"
+   "le": "2026-12-06T06:02:27+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:49+01:00"
+   "le": "2026-12-06T06:02:33+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:48:55+01:00"
+   "le": "2026-12-06T06:02:39+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:02+01:00"
+   "le": "2026-12-06T06:02:45+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:08+01:00"
+   "le": "2026-12-06T06:02:52+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-06T04:49:13+01:00"
+   "le": "2026-12-06T06:02:56+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:19+01:00"
+   "le": "2026-12-06T06:03:02+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:25+01:00"
+   "le": "2026-12-06T06:03:08+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:30+01:00"
+   "le": "2026-12-06T06:03:13+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:38+01:00"
+   "le": "2026-12-06T06:03:19+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:44+01:00"
+   "le": "2026-12-06T06:03:25+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:50+01:00"
+   "le": "2026-12-06T06:03:30+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:49:56+01:00"
+   "le": "2026-12-06T06:03:36+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:03+01:00"
+   "le": "2026-12-06T06:03:42+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:08+01:00"
+   "le": "2026-12-06T06:03:47+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:14+01:00"
+   "le": "2026-12-06T06:03:52+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:19+01:00"
+   "le": "2026-12-06T06:03:59+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:25+01:00"
+   "le": "2026-12-06T06:04:03+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:32+01:00"
+   "le": "2026-12-06T06:04:08+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T04:50:37+01:00"
+   "le": "2026-12-06T06:04:13+01:00"
   }
  },
  "lues": 809,
@@ -256,15 +256,28 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715492401934028071?description=1&music_info=1"
+    },
+    {
+     "id": "7715559846854135053",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715559846854135053",
+     "vues": 3100000,
+     "jaime": 103800,
+     "commentaires": 10900,
+     "partages": 10400,
+     "date": 1796418781,
+     "texte": "President Trump attended a groundbreaking ceremony Thursday at a Taiwan Semiconductor Manufacturing Company facility in Phoenix, Arizona, where he spoke on the importance of computer chips in the AI race. While digging alongside TSMC’s president and other representatives, Trump pointed out the golden shovels the group was using: “That’s a beautiful-looking shovel. I’m going to keep it.”",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715559846854135053?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
    "score": 1465,
-   "derniere_vue": 1796529149.40415,
-   "vues": 15200000,
-   "jaime": 1022300,
-   "commentaires": 33520,
+   "derniere_vue": 1796533584.048865,
+   "vues": 18300000,
+   "jaime": 1126100,
+   "commentaires": 44420,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -277,7 +290,13 @@
    "statut": "utilise",
    "vu_le": "2026-12-04T20:25:45+01:00",
    "alias": [
-    "912e4681fd"
+    "912e4681fd",
+    "d309603a98",
+    "97b08d443e",
+    "b904de1d1f",
+    "b8aa725e6f",
+    "1f30a1ea9b",
+    "1b4e98b26f"
    ],
    "video_id": "20261205-093626-1"
   },
@@ -341,7 +360,7 @@
    "sous_seuils": true,
    "id": "2fbdf791c1",
    "score": 844,
-   "derniere_vue": 1796447094.5703328,
+   "derniere_vue": 1796499155.7287066,
    "vues": 3800000,
    "jaime": 228800,
    "commentaires": 1605,
@@ -358,63 +377,85 @@
    "statut": "nouveau",
    "vu_le": "2026-12-04T20:25:45+01:00",
    "alias": [
-    "11fd8c2f50"
+    "11fd8c2f50",
+    "al-5e9420fe"
    ]
   },
   {
-   "titre": "Trump visite usine TSMC pour la course aux puces AI",
-   "resume": "Donald Trump a participé à une cérémonie de pose de première pierre pour une usine TSMC à Phoenix, soulignant l'importance des puces électroniques dans la compétition technologique avec la Chine. Il a creusé symboliquement avec des représentants de l'entreprise.",
+   "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
+   "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
    "mots_cles": [
-    "Trump",
-    "TSMC",
-    "puces électroniques",
-    "AI",
-    "Arizona"
+    "Nvidia",
+    "Jensen Huang",
+    "espionnage",
+    "Chine",
+    "Sénat"
    ],
    "mots_cles_en": [
-    "Trump",
-    "TSMC",
-    "semiconductors",
-    "AI",
-    "Phoenix"
+    "Nvidia",
+    "Jensen Huang",
+    "espionage",
+    "China",
+    "Senate"
    ],
    "hashtags": [
-    "trumptech",
-    "tsmcusa",
-    "pucesai",
-    "competitionchinoise",
-    "electronique"
+    "nvidia",
+    "espionnage",
+    "chine",
+    "tech",
+    "politique"
    ],
-   "insolite": 3,
+   "insolite": 5,
    "categorie": "tech",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715559846854135053",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715559846854135053",
-     "vues": 3100000,
-     "jaime": 103800,
-     "commentaires": 10900,
-     "partages": 10400,
-     "date": 1796418781,
-     "texte": "President Trump attended a groundbreaking ceremony Thursday at a Taiwan Semiconductor Manufacturing Company facility in Phoenix, Arizona, where he spoke on the importance of computer chips in the AI race. While digging alongside TSMC’s president and other representatives, Trump pointed out the golden shovels the group was using: “That’s a beautiful-looking shovel. I’m going to keep it.”",
+     "id": "7715040833627606285",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
+     "vues": 4600000,
+     "jaime": 426700,
+     "commentaires": 3632,
+     "partages": 7336,
+     "date": 1796297943,
+     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
+     "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715559846854135053?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
+    },
+    {
+     "id": "7715108982876114190",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
+     "vues": 4400000,
+     "jaime": 303300,
+     "commentaires": 10400,
+     "partages": 15500,
+     "date": 1796313806,
+     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
     }
    ],
-   "sous_seuils": false,
-   "id": "1b4e98b26f",
-   "score": 458,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 3100000,
-   "jaime": 103800,
-   "commentaires": 10900,
+   "sous_seuils": true,
+   "id": "ce7d12b9e5",
+   "score": 413,
+   "derniere_vue": 1796533584.048865,
+   "vues": 9000000,
+   "jaime": 730000,
+   "commentaires": 14032,
    "hashtags_viraux": [],
-   "medias": 21,
+   "medias": null,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-05T22:43:05+01:00"
+   "statut": "utilise",
+   "vu_le": "2026-12-04T18:26:51+01:00",
+   "alias": [
+    "1a6790d876",
+    "1a6285202f",
+    "ec66ce8674",
+    "05d4f11cae"
+   ],
+   "video_id": "20261205-093440-1"
   },
   {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
@@ -462,7 +503,7 @@
    "sous_seuils": true,
    "id": "2bef8ba617",
    "score": 256,
-   "derniere_vue": 1796529149.40415,
+   "derniere_vue": 1796533584.048865,
    "vues": 2900000,
    "jaime": 240000,
    "commentaires": 946,
@@ -476,7 +517,9 @@
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [],
+   "alias": [
+    "8d68d3cd76"
+   ],
    "video_id": "20261204-160140-1"
   },
   {
@@ -520,15 +563,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715911272331496717?description=1&music_info=1"
+    },
+    {
+     "id": "7715437067999644967",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
+     "vues": 1300000,
+     "jaime": 97800,
+     "commentaires": 661,
+     "partages": 5649,
+     "date": 1796390174,
+     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "64e9033e52",
    "score": 253,
-   "derniere_vue": 1796529149.40415,
-   "vues": 1200000,
-   "jaime": 65200,
-   "commentaires": 3069,
+   "derniere_vue": 1796533584.048865,
+   "vues": 2500000,
+   "jaime": 163000,
+   "commentaires": 3730,
    "hashtags_viraux": [],
    "medias": 10,
    "tendance": null,
@@ -537,118 +594,46 @@
    "alias": [
     "5327f25532",
     "4e6b76c4d3",
-    "a6a4c45451"
+    "a6a4c45451",
+    "5e8c093fe8",
+    "6dd4114277"
    ],
    "video_id": "20261204-214127-1"
   },
   {
-   "id": "al-5e9420fe",
-   "titre": "Séisme de magnitude 4,0 près de Manhattan Beach (Californie)",
-   "resume": "Un séisme de magnitude 4,0 a frappé près de Manhattan Beach (Californie) le 03/12 à 20 h 05 (heure universelle), à 13 km de profondeur, selon l'USGS. Ressenti par plus de 3080 personnes.",
-   "mots_cles": [
-    "séisme",
-    "tremblement de terre",
-    "Manhattan Beach",
-    "Californie"
-   ],
-   "mots_cles_en": [
-    "earthquake",
-    "magnitude 4.01",
-    "Manhattan Beach",
-    "CA"
-   ],
-   "hashtags": [
-    "seisme",
-    "tremblementdeterre",
-    "californie"
-   ],
-   "insolite": 3,
-   "categorie": "catastrophe",
-   "ville_france": "",
-   "videos": [],
-   "vues": 0,
-   "jaime": 0,
-   "commentaires": 0,
-   "score": 242,
-   "derniere_vue": 1796499155.7287066,
-   "alerte": {
-    "source": "USGS",
-    "type": "seisme",
-    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41584824",
-    "id": "ci41584824",
-    "lat": 33.84967,
-    "lon": -118.47667,
-    "date": "2026-12-03T20:05:50.510000+00:00",
-    "magnitude": 4.01,
-    "profondeur_km": 12.7,
-    "niveau": "",
-    "tsunami": false,
-    "lieu": "Manhattan Beach, Californie",
-    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41584824.geojson"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-05T14:34:53+01:00"
-  },
-  {
-   "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
-   "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
-   "mots_cles": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionnage",
-    "Chine",
-    "Sénat"
-   ],
-   "mots_cles_en": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionage",
-    "China",
-    "Senate"
-   ],
-   "hashtags": [
-    "nvidia",
-    "espionnage",
-    "chine",
-    "tech",
-    "politique"
-   ],
+   "titre": "JUST IN: The U.S. Supreme Court just rejected Fort Hood shooter Nidal Hasan’s final last-d",
+   "resume": "JUST IN: The U.S. Supreme Court just rejected Fort Hood shooter Nidal Hasan’s final last-ditch emergency appeal, clearing the way for his execution to proceed within moments. The sentence is set to be carried out at the same military base where Hasan opened fire 17 years ago, killing 13 people and wounding more than 30 others in the 2009 rampage. With no legal roadblocks remaining, the execution i",
+   "mots_cles": [],
+   "hashtags": [],
    "insolite": 5,
-   "categorie": "tech",
-   "ville_france": "",
    "videos": [
     {
-     "id": "7715040833627606285",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 4600000,
-     "jaime": 426700,
-     "commentaires": 3632,
-     "partages": 7336,
-     "date": 1796297943,
-     "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
+     "id": "7715904073819491614",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7715904073819491614",
+     "vues": 1300000,
+     "jaime": 85100,
+     "commentaires": 1121,
+     "partages": 2143,
+     "date": 1796498923,
+     "texte": "JUST IN: The U.S. Supreme Court just rejected Fort Hood shooter Nidal Hasan’s final last-ditch emergency appeal, clearing the way for his execution to proceed within moments. The sentence is set to be carried out at the same military base where Hasan opened fire 17 years ago, killing 13 people and wounding more than 30 others in the 2009 rampage. With no legal roadblocks remaining, the execution i",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715040833627606285?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715904073819491614?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "ce7d12b9e5",
-   "score": 221,
-   "derniere_vue": 1796529149.40415,
-   "vues": 4600000,
-   "jaime": 426700,
-   "commentaires": 3632,
+   "id": "2e99e3e77d",
+   "score": 215,
+   "derniere_vue": 1796533584.048865,
+   "vues": 1300000,
+   "jaime": 85100,
+   "commentaires": 1121,
    "hashtags_viraux": [],
-   "medias": null,
+   "medias": 9,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T18:26:51+01:00",
-   "alias": [
-    "1a6790d876",
-    "1a6285202f"
-   ],
-   "video_id": "20261205-093440-1"
+   "statut": "nouveau",
+   "vu_le": "2026-12-06T06:06:36+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -696,7 +681,7 @@
    "sous_seuils": true,
    "id": "45a81d06b0",
    "score": 103,
-   "derniere_vue": 1796529149.40415,
+   "derniere_vue": 1796533584.048865,
    "vues": 1900000,
    "jaime": 204300,
    "commentaires": 720,
@@ -710,7 +695,10 @@
    "medias": 9,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-06T04:52:36+01:00"
+   "vu_le": "2026-12-06T04:52:36+01:00",
+   "alias": [
+    "398070c698"
+   ]
   },
   {
    "titre": "Mort par méthanol dans limoncello au Vietnam",
@@ -758,7 +746,7 @@
    "sous_seuils": true,
    "id": "9d0d75eb1c",
    "score": 99,
-   "derniere_vue": 1796529149.40415,
+   "derniere_vue": 1796533584.048865,
    "vues": 2300000,
    "jaime": 156000,
    "commentaires": 2232,
@@ -767,7 +755,56 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-05T22:43:05+01:00",
-   "alias": []
+   "alias": [
+    "5c7ab647a6"
+   ]
+  },
+  {
+   "titre": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discov",
+   "resume": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
+   "mots_cles": [],
+   "hashtags": [
+    "delivery",
+    "wholesome",
+    "viral",
+    "feelgood",
+    "usa"
+   ],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7715067748547644685",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715067748547644685",
+     "vues": 1500000,
+     "jaime": 300300,
+     "commentaires": 3137,
+     "partages": 14800,
+     "date": 1796304203,
+     "texte": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715067748547644685?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "3fe7afbb37",
+   "score": 25,
+   "derniere_vue": 1796533584.048865,
+   "vues": 1500000,
+   "jaime": 300300,
+   "commentaires": 3137,
+   "hashtags_viraux": [
+    "delivery",
+    "wholesome",
+    "viral",
+    "feelgood",
+    "usa"
+   ],
+   "medias": 0,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-06T06:06:36+01:00"
   }
  ]
 }
