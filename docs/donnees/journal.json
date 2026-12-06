@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T04:53:48+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Étudiant condamné pour meurtre inspiré par Dexter »"
+  },
+  {
+   "date": "2026-12-06T04:53:45+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Étudiant condamné pour meurtre inspiré par Dexter »"
+  },
+  {
    "date": "2026-12-06T04:52:26+01:00",
    "niveau": "info",
    "texte": "↩️ « PDG NVIDIA : Espionnage en Chine » retirée de la file de publication."

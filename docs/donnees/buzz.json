@@ -1,150 +1,150 @@
 {
- "maj": "2026-12-05T22:44:13+01:00",
- "alertes_maj": 1796526095.05066,
+ "maj": "2026-12-06T04:53:44+01:00",
+ "alertes_maj": 1796529224.3982334,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:23+01:00"
+   "le": "2026-12-06T04:48:02+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:26+01:00"
+   "le": "2026-12-06T04:48:08+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:30+01:00"
+   "le": "2026-12-06T04:48:12+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:34+01:00"
+   "le": "2026-12-06T04:48:17+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:37+01:00"
+   "le": "2026-12-06T04:48:22+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-05T22:39:40+01:00"
+   "le": "2026-12-06T04:48:27+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:44+01:00"
+   "le": "2026-12-06T04:48:33+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:48+01:00"
+   "le": "2026-12-06T04:48:38+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:52+01:00"
+   "le": "2026-12-06T04:48:43+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:55+01:00"
+   "le": "2026-12-06T04:48:49+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:39:59+01:00"
+   "le": "2026-12-06T04:48:55+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:03+01:00"
+   "le": "2026-12-06T04:49:02+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:07+01:00"
+   "le": "2026-12-06T04:49:08+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-05T22:40:10+01:00"
+   "le": "2026-12-06T04:49:13+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:14+01:00"
+   "le": "2026-12-06T04:49:19+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:17+01:00"
+   "le": "2026-12-06T04:49:25+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:21+01:00"
+   "le": "2026-12-06T04:49:30+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:25+01:00"
+   "le": "2026-12-06T04:49:38+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:29+01:00"
+   "le": "2026-12-06T04:49:44+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:32+01:00"
+   "le": "2026-12-06T04:49:50+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:36+01:00"
+   "le": "2026-12-06T04:49:56+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:40+01:00"
+   "le": "2026-12-06T04:50:03+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:44+01:00"
+   "le": "2026-12-06T04:50:08+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:47+01:00"
+   "le": "2026-12-06T04:50:14+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:51+01:00"
+   "le": "2026-12-06T04:50:19+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:54+01:00"
+   "le": "2026-12-06T04:50:25+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:40:58+01:00"
+   "le": "2026-12-06T04:50:32+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-05T22:41:02+01:00"
+   "le": "2026-12-06T04:50:37+01:00"
   }
  },
  "lues": 809,
- "retenues": 3,
+ "retenues": 2,
  "sujets": [
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
@@ -186,15 +186,85 @@
      "texte": "The decision to restore John Wayne Airport (SNA) to its original name, Orange County Airport, stems from a 1971 Playboy interview in which the actor made racist comments about black people and Native Americans, and used a homophobic slur to disparage the gay community. #JohnWayne #Airport #OrangeCounty #California #BBCNews",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715464404153732374?description=1&music_info=1"
+    },
+    {
+     "id": "7715045452936252686",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715045452936252686",
+     "vues": 2100000,
+     "jaime": 196600,
+     "commentaires": 3046,
+     "partages": 14700,
+     "date": 1796299013,
+     "texte": "A new website is helping Spotify users track down their mystery Audio Twins after the feature sparked a wave of online interest. Developer Saba Momtselidze launched Audio Twin, a web app that lets users upload their Spotify Wrapped results and find strangers with matching music tastes. The site claims to have already received more than 95,000 submissions, with contact details only exchanged if bot",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715045452936252686?description=1&music_info=1"
+    },
+    {
+     "id": "7715762648226237719",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7715762648226237719",
+     "vues": 1600000,
+     "jaime": 111400,
+     "commentaires": 1012,
+     "partages": 3994,
+     "date": 1796465993,
+     "texte": "🔴 L'auteur d'un att*ntat m0rtel contre des soldats américains est sur le point d'être fusillé au Texas ⤴️. Le dernier peloton d'exécution pour un condamné par la justice militaire des États-Unis remonte à 1945. Explications.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715762648226237719?description=1&music_info=1"
+    },
+    {
+     "id": "7715029736845528333",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715029736845528333",
+     "vues": 1500000,
+     "jaime": 120600,
+     "commentaires": 2704,
+     "partages": 2883,
+     "date": 1796295353,
+     "texte": "Nidal Hasan is set to face a historic execution this Saturday, more than 17 years after the deadly Fort Hood shooting. The former US Army psychiatrist is scheduled to be put to death by firing squad, which would make him the first person executed by the US military since 1961. The execution was cleared to proceed following a federal appeals court ruling, overturning an earlier decision to put it o",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715029736845528333?description=1&music_info=1"
+    },
+    {
+     "id": "7715923093612432653",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715923093612432653",
+     "vues": 1400000,
+     "jaime": 93900,
+     "commentaires": 2223,
+     "partages": 3626,
+     "date": 1796503368,
+     "texte": "Nidal Hasan, the former U.S. Army soldier who killed 13 people and wounded dozens more in a 2009 mass shooting at the Army post in Fort Hood, Texas, was executed by firing squad on Saturday, after court battles delayed his execution by two days. Here’s what we know so far about the execution. #breakingnews #texas #forthood ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715923093612432653?description=1&music_info=1"
+    },
+    {
+     "id": "7715492401934028071",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7715492401934028071",
+     "vues": 1200000,
+     "jaime": 95700,
+     "commentaires": 1735,
+     "partages": 12500,
+     "date": 1796403054,
+     "texte": "Chat GPT: Gabriel Attal raconte le moment où il a envoyé une photo à l'intelligence artificielle. Réunis au Grand Palais pour un débat organisé par BFMTV en marge du sommet Adopt AI, cinq candidats ont présenté leurs visions de l’intelligence artificielle. #sinformersurtiktok #IA #présidentielle #2027 #programmes #chatgpt #santé #attal",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715492401934028071?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
-   "score": 1151,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 7400000,
-   "jaime": 404100,
-   "commentaires": 22800,
+   "score": 1465,
+   "derniere_vue": 1796529149.40415,
+   "vues": 15200000,
+   "jaime": 1022300,
+   "commentaires": 33520,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -206,92 +276,10 @@
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-04T20:25:45+01:00",
-   "alias": [],
+   "alias": [
+    "912e4681fd"
+   ],
    "video_id": "20261205-093626-1"
-  },
-  {
-   "titre": "Exécution historique de Nidal Hasan par peloton",
-   "resume": "Nidal Hasan, condamné pour le massacre de Fort Hood en 2009, doit être exécuté par peloton ce samedi, une première depuis 1961. L'exécution coïncide avec l'anniversaire de l'attentat.",
-   "mots_cles": [
-    "Nidal Hasan",
-    "exécution",
-    "Fort Hood",
-    "peloton",
-    "États-Unis"
-   ],
-   "mots_cles_en": [
-    "Nidal Hasan",
-    "execution",
-    "Fort Hood",
-    "firing squad",
-    "USA"
-   ],
-   "hashtags": [
-    "executionhasan",
-    "forthood",
-    "pelotondexecution",
-    "justiceusa",
-    "histoire"
-   ],
-   "insolite": 5,
-   "categorie": "societe",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715029736845528333",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715029736845528333",
-     "vues": 1500000,
-     "jaime": 117400,
-     "commentaires": 2801,
-     "partages": 2853,
-     "date": 1796295353,
-     "texte": "Nidal Hasan is set to face a historic execution this Saturday, more than 17 years after the deadly Fort Hood shooting. The former US Army psychiatrist is scheduled to be put to death by firing squad, which would make him the first person executed by the US military since 1961. The execution was cleared to proceed following a federal appeals court ruling, overturning an earlier decision to put it o",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715029736845528333?description=1&music_info=1"
-    },
-    {
-     "id": "7715870644981763358",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7715870644981763358",
-     "vues": 1400000,
-     "jaime": 84700,
-     "commentaires": 1552,
-     "partages": 9769,
-     "date": 1796491143,
-     "texte": "The U.S. military is just hours away from carrying out its first execution by firing squad since World War II as Fort Hood shooter Nidal Hasan faces death at 1 p.m. Central time. The execution is set to unfold at Fort Hood around the exact hour Hasan launched his deadly massacre 17 years ago, killing 13 people. Up to 90 victims and loved ones are expected to witness it alongside two media represen",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715870644981763358?description=1&music_info=1"
-    },
-    {
-     "id": "7715762648226237719",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7715762648226237719",
-     "vues": 1300000,
-     "jaime": 96600,
-     "commentaires": 869,
-     "partages": 3527,
-     "date": 1796465993,
-     "texte": "🔴 L'auteur d'un att*ntat m0rtel contre des soldats américains est sur le point d'être fusillé au Texas ⤴️. Le dernier peloton d'exécution pour un condamné par la justice militaire des États-Unis remonte à 1945. Explications.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715762648226237719?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "912e4681fd",
-   "score": 1065,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 4200000,
-   "jaime": 298700,
-   "commentaires": 5222,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-05T22:43:05+01:00"
   },
   {
    "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
@@ -429,101 +417,41 @@
    "vu_le": "2026-12-05T22:43:05+01:00"
   },
   {
-   "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
-   "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
+   "titre": "Mort de Warren Buffett et héritage philanthropique",
+   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
    "mots_cles": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionnage",
-    "Chine",
-    "audition"
+    "Warren Buffett",
+    "mort",
+    "héritage",
+    "philanthropie",
+    "fortune"
    ],
    "mots_cles_en": [
-    "Nvidia",
-    "Jensen Huang",
-    "espionage",
-    "China",
-    "Senate hearing"
+    "Warren Buffett",
+    "death",
+    "inheritance",
+    "philanthropy",
+    "wealth"
    ],
    "hashtags": [
-    "nvidiaespionnage",
-    "techchine",
-    "auditionsenat",
-    "jensenhuang",
-    "souponsexterieures"
+    "warrenbuffett",
+    "philanthropie",
+    "milliardaires",
+    "héritage",
+    "fortune"
    ],
-   "insolite": 5,
-   "categorie": "tech",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715108982876114190",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715108982876114190",
-     "vues": 4300000,
-     "jaime": 302000,
-     "commentaires": 10300,
-     "partages": 15400,
-     "date": 1796313806,
-     "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "ce7d12b9e5",
-   "score": 444,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 4300000,
-   "jaime": 302000,
-   "commentaires": 10300,
-   "hashtags_viraux": [],
-   "medias": 17,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T18:26:51+01:00",
-   "alias": [
-    "1a6790d876",
-    "1a6285202f"
-   ],
-   "video_id": "20261205-093440-1"
-  },
-  {
-   "titre": "Mort par méthanol dans limoncello au Vietnam",
-   "resume": "Deux touristes, Greta Otteson et Arno Els, sont morts après avoir bu un limoncello contaminé au méthanol à Hoi An (Vietnam). Leurs familles réclament des explications aux autorités locales.",
-   "mots_cles": [
-    "méthanol",
-    "limoncello",
-    "empoisonnement",
-    "Vietnam",
-    "tourisme"
-   ],
-   "mots_cles_en": [
-    "methanol",
-    "limoncello",
-    "poisoning",
-    "Vietnam",
-    "tourism"
-   ],
-   "hashtags": [
-    "empoisonnementvietnam",
-    "methanollimoncello",
-    "tourismemortel",
-    "hoian",
-    "sante"
-   ],
-   "insolite": 8,
-   "categorie": "sante",
+   "insolite": 2,
+   "categorie": "economie",
    "ville_france": "",
    "videos": [
     {
      "id": "7715695745181027606",
      "compte": "bbcnews",
      "url": "https://www.tiktok.com/@bbcnews/video/7715695745181027606",
-     "vues": 2400000,
-     "jaime": 196600,
-     "commentaires": 812,
-     "partages": 29500,
+     "vues": 2900000,
+     "jaime": 240000,
+     "commentaires": 946,
+     "partages": 35200,
      "date": 1796450409,
      "texte": "In 2024, Greta Otteson and her fiancé Arno Els drank limoncello made at a restaurant in the Vietnamese tourist town of Hoi An. The limoncello contained methanol - and within 48 hours of drinking it, they were dead. Greta’s father, Paul, has been pushing the Vietnamese authorities to find out why the limoncello contained methanol, and hold those responsible to account. #Vietnam #Methanol #HoiAn #Ne",
      "sous_seuils": true,
@@ -532,22 +460,86 @@
     }
    ],
    "sous_seuils": true,
-   "id": "9d0d75eb1c",
-   "score": 326,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 2400000,
-   "jaime": 196600,
-   "commentaires": 812,
+   "id": "2bef8ba617",
+   "score": 256,
+   "derniere_vue": 1796529149.40415,
+   "vues": 2900000,
+   "jaime": 240000,
+   "commentaires": 946,
    "hashtags_viraux": [
     "vietnam",
     "methanol",
     "hoian",
     "ne"
    ],
-   "medias": 8,
+   "medias": 11,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-05T22:43:05+01:00"
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [],
+   "video_id": "20261204-160140-1"
+  },
+  {
+   "titre": "Vietnam : ami sauve motorcycliste des rails",
+   "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées à Da Nang, quelques secondes avant l'arrivée d'un train. Les images de vidéosurveillance montrent l'intervention spectaculaire.",
+   "mots_cles": [
+    "sauvetage",
+    "train",
+    "motocycliste",
+    "Da Nang",
+    "héroïsme"
+   ],
+   "mots_cles_en": [
+    "rescue",
+    "train",
+    "motorcyclist",
+    "Da Nang",
+    "heroism"
+   ],
+   "hashtags": [
+    "sauvetage",
+    "vietnam",
+    "héroïsme",
+    "train",
+    "faits_divers"
+   ],
+   "insolite": 9,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715911272331496717",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7715911272331496717",
+     "vues": 1200000,
+     "jaime": 65200,
+     "commentaires": 3069,
+     "partages": 5505,
+     "date": 1796500599,
+     "texte": "14 soldiers, five live rounds, and roughly 55 witnesses on hand to close a 17-year chapter. Fort Hood gunman Nidal Hasan was pronounced dead at 1:17 p.m. CT after a U.S. military firing squad, including one female soldier, carried out his death sentence. Paralyzed since the day law enforcement shot him to end the 2009 massacre, Hasan remained seated during the execution as one officer led the deta",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715911272331496717?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "64e9033e52",
+   "score": 253,
+   "derniere_vue": 1796529149.40415,
+   "vues": 1200000,
+   "jaime": 65200,
+   "commentaires": 3069,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "5327f25532",
+    "4e6b76c4d3",
+    "a6a4c45451"
+   ],
+   "video_id": "20261204-214127-1"
   },
   {
    "id": "al-5e9420fe",
@@ -598,41 +590,41 @@
    "vu_le": "2026-12-05T14:34:53+01:00"
   },
   {
-   "titre": "Mort de Warren Buffett et héritage philanthropique",
-   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
+   "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
+   "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
    "mots_cles": [
-    "Warren Buffett",
-    "mort",
-    "héritage",
-    "philanthropie",
-    "fortune"
+    "Nvidia",
+    "Jensen Huang",
+    "espionnage",
+    "Chine",
+    "Sénat"
    ],
    "mots_cles_en": [
-    "Warren Buffett",
-    "death",
-    "inheritance",
-    "philanthropy",
-    "wealth"
+    "Nvidia",
+    "Jensen Huang",
+    "espionage",
+    "China",
+    "Senate"
    ],
    "hashtags": [
-    "buffettmort",
-    "philanthropie",
-    "milliardaires",
-    "héritage",
-    "fortune"
+    "nvidia",
+    "espionnage",
+    "chine",
+    "tech",
+    "politique"
    ],
-   "insolite": 2,
-   "categorie": "economie",
+   "insolite": 5,
+   "categorie": "tech",
    "ville_france": "",
    "videos": [
     {
      "id": "7715040833627606285",
      "compte": "dailymail",
      "url": "https://www.tiktok.com/@dailymail/video/7715040833627606285",
-     "vues": 4500000,
-     "jaime": 423100,
-     "commentaires": 3589,
-     "partages": 7269,
+     "vues": 4600000,
+     "jaime": 426700,
+     "commentaires": 3632,
+     "partages": 7336,
      "date": 1796297943,
      "texte": "Following Warren Buffett’s death at 96, attention has turned to what will happen to his staggering $160 billion fortune. The billionaire investor leaves behind three children, who are set to oversee the distribution of almost his entire remaining wealth to charitable causes. Under his final plans, his remaining Berkshire Hathaway shares are to be transferred to four family foundations by the end o",
      "sous_seuils": true,
@@ -641,84 +633,141 @@
     }
    ],
    "sous_seuils": true,
-   "id": "2bef8ba617",
-   "score": 210,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 4500000,
-   "jaime": 423100,
-   "commentaires": 3589,
+   "id": "ce7d12b9e5",
+   "score": 221,
+   "derniere_vue": 1796529149.40415,
+   "vues": 4600000,
+   "jaime": 426700,
+   "commentaires": 3632,
    "hashtags_viraux": [],
-   "medias": 19,
+   "medias": null,
    "tendance": null,
    "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [],
-   "video_id": "20261204-160140-1"
+   "vu_le": "2026-12-04T18:26:51+01:00",
+   "alias": [
+    "1a6790d876",
+    "1a6285202f"
+   ],
+   "video_id": "20261205-093440-1"
   },
   {
-   "titre": "Vietnam : ami sauve motorcycliste des rails",
-   "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées au Vietnam, quelques secondes avant l’arrivée d’un train. Le sauveur a découvert que la victime était un ami proche, tous deux blessés dans l’opération.",
+   "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
+   "resume": "Un développeur a créé une application permettant aux utilisateurs de Spotify de trouver des 'Audio Twins', des inconnus partageant les mêmes goûts musicaux via leurs résultats Spotify Wrapped. Le site rencontre un vif succès.",
    "mots_cles": [
-    "sauvetage",
-    "motocycliste",
-    "train",
-    "Vietnam",
-    "Da Nang"
+    "Spotify",
+    "Audio Twins",
+    "musique",
+    "Wrapped",
+    "réseaux sociaux"
    ],
    "mots_cles_en": [
-    "rescue",
-    "motorcyclist",
-    "train",
-    "Vietnam",
-    "Da Nang"
+    "Spotify",
+    "Audio Twins",
+    "music",
+    "Wrapped",
+    "social media"
    ],
    "hashtags": [
-    "sauvetagevietnam",
-    "motardtrain",
-    "herosduquotidien",
-    "danang",
-    "insolite"
+    "spotify",
+    "audiotwins",
+    "musique",
+    "réseaux",
+    "culture"
    ],
-   "insolite": 9,
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1900000,
+     "jaime": 204300,
+     "commentaires": 720,
+     "partages": 5218,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "45a81d06b0",
+   "score": 103,
+   "derniere_vue": 1796529149.40415,
+   "vues": 1900000,
+   "jaime": 204300,
+   "commentaires": 720,
+   "hashtags_viraux": [
+    "mamdani",
+    "nyc",
+    "newyork",
+    "spotify",
+    "spotifywrapped"
+   ],
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-06T04:52:36+01:00"
+  },
+  {
+   "titre": "Mort par méthanol dans limoncello au Vietnam",
+   "resume": "Deux touristes, Greta Otteson et Arno Els, sont morts après avoir bu un limoncello contaminé au méthanol à Hoi An (Vietnam). Leurs familles réclament des explications aux autorités locales.",
+   "mots_cles": [
+    "méthanol",
+    "limoncello",
+    "empoisonnement",
+    "Hoi An",
+    "touristes"
+   ],
+   "mots_cles_en": [
+    "methanol",
+    "limoncello",
+    "poisoning",
+    "Hoi An",
+    "tourists"
+   ],
+   "hashtags": [
+    "empoisonnement",
+    "limoncello",
+    "vietnam",
+    "tourisme",
+    "sante"
+   ],
+   "insolite": 8,
    "categorie": "faits_divers",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715437067999644967",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
-     "vues": 1200000,
-     "jaime": 94300,
-     "commentaires": 629,
-     "partages": 5444,
-     "date": 1796390174,
-     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
+     "id": "7715870644981763358",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7715870644981763358",
+     "vues": 2300000,
+     "jaime": 156000,
+     "commentaires": 2232,
+     "partages": 20600,
+     "date": 1796491143,
+     "texte": "The U.S. military is just hours away from carrying out its first execution by firing squad since World War II as Fort Hood shooter Nidal Hasan faces death at 1 p.m. Central time. The execution is set to unfold at Fort Hood around the exact hour Hasan launched his deadly massacre 17 years ago, killing 13 people. Up to 90 victims and loved ones are expected to witness it alongside two media represen",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715870644981763358?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "64e9033e52",
-   "score": 100,
-   "derniere_vue": 1796506971.6745412,
-   "vues": 1200000,
-   "jaime": 94300,
-   "commentaires": 629,
-   "hashtags_viraux": [
-    "sinformersurtiktok",
-    "leparisien"
-   ],
-   "medias": 12,
+   "id": "9d0d75eb1c",
+   "score": 99,
+   "derniere_vue": 1796529149.40415,
+   "vues": 2300000,
+   "jaime": 156000,
+   "commentaires": 2232,
+   "hashtags_viraux": [],
+   "medias": 2,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "5327f25532",
-    "4e6b76c4d3",
-    "a6a4c45451"
-   ],
-   "video_id": "20261204-214127-1"
+   "statut": "nouveau",
+   "vu_le": "2026-12-05T22:43:05+01:00",
+   "alias": []
   }
  ]
 }
