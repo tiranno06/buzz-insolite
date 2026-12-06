@@ -34,7 +34,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Retrouver ffmpeg et les tuiles de carte déjà téléchargés
         uses: actions/cache/restore@v4
         with:
