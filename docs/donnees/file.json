@@ -294,9 +294,9 @@
    "apercu": "donnees/storyboards/20261206-174512-1.json"
   },
   {
-   "id": "20261206-153119-1-r2",
-   "tag": "v-20261206-153119-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r2/buzz-20261206-153119-1-r2.mp4",
+   "id": "20261206-153119-1-r3",
+   "tag": "v-20261206-153119-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r3/buzz-20261206-153119-1-r3.mp4",
    "titre": "Audio Twin : Vrai ou Faux ?",
    "accroche": "AUDIO TWIN : VRAI",
    "sujet_id": "45a81d06b0",
@@ -423,24 +423,24 @@
    "conflits": [],
    "gabarit": "decouverte",
    "essai": false,
-   "cree_le": "2026-12-06T23:37:20+01:00",
+   "cree_le": "2026-12-07T00:53:51+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
      "refus": 0,
-     "erreurs": 35,
-     "restant_demandes": "995",
+     "erreurs": 25,
+     "restant_demandes": "996",
      "limite_demandes": "1000",
      "restant_mots": "7639"
     },
     "gemini": {
-     "appels": 4,
+     "appels": 0,
      "refus": 2,
      "erreurs": 2
     },
     "mistral": {
-     "appels": 21,
-     "refus": 108,
+     "appels": 20,
+     "refus": 100,
      "erreurs": 0,
      "restant_minute": "1"
     },
@@ -455,7 +455,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 2292,
+   "fabrication_s": 3080,
    "controles": {
     "note": 49,
     "lignes": [
@@ -478,24 +478,24 @@
    "couverture_ms": 64133,
    "durees": {
     "images": 0,
-    "voix": 107,
-    "montage": 917,
-    "controle_final": 207,
-    "regles": 637,
-    "chef": 108,
+    "voix": 66,
+    "montage": 1838,
+    "controle_final": 432,
+    "regles": 187,
+    "chef": 215,
     "reparation": 0,
-    "comparaison": 257,
-    "rangement": 45
+    "comparaison": 263,
+    "rangement": 60
    },
    "refaite": {
-    "de": "20261206-153119-1-r1",
+    "de": "20261206-153119-1-r2",
     "etape": "corriger",
-    "remarque": ""
+    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261206-153119-1-r1",
-   "apercu": "donnees/storyboards/20261206-153119-1-r2.json"
+   "refaite_de": "20261206-153119-1-r2",
+   "apercu": "donnees/storyboards/20261206-153119-1-r3.json"
   },
   {
    "id": "20261206-142056-1",
