@@ -1,6 +1,355 @@
 {
  "videos": [
   {
+   "id": "20261206-131459-1",
+   "tag": "v-20261206-131459-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-131459-1/buzz-20261206-131459-1.mp4",
+   "titre": "Nouvelle étape IA: Proactivité",
+   "accroche": "IA PROACTIVE DÉBARQUE",
+   "sujet_id": "89bcf840ad",
+   "sujet": "L'intelligence artificielle franchit une nouvelle étape",
+   "buzz": {
+    "vues": 1200000,
+    "jaime": 108000,
+    "commentaires": 816,
+    "score": 133
+   },
+   "description": "L'IA passe à l'agente proactif, révolutionnant la logistique, la santé et l'innovation mondiale 🌍🚀",
+   "question": "Et toi, quelle étape de l'IA vas-tu suivre ?",
+   "hashtags": [
+    "#siftedai",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 49.3,
+   "sources": [
+    {
+     "media": "finance.yahoo.com",
+     "titre": "Sifted Wins \"Artificial Intelligence Innovation Award\" in 2026 SupplyTech Breakthrough Awards Program",
+     "lien": "https://finance.yahoo.com/technology/ai/articles/sifted-wins-artificial-intelligence-innovation-130000336.html"
+    },
+    {
+     "media": "lapresse.ca",
+     "titre": "Traitements à distance « L’intelligence artificielle surveille vos progrès »",
+     "lien": "https://www.lapresse.ca/societe/sante/traitements-a-distance/un-physiotherapeute-dans-votre-tablette/2026-12-06/traitements-a-distance/l-intelligence-artificielle-surveille-vos-progres.php"
+    },
+    {
+     "media": "journaldunet.com",
+     "titre": "Notre système de santé ne se sauvera pas sans l'innovation",
+     "lien": "https://www.journaldunet.com/intelligence-artificielle/1559265-notre-systeme-de-sante-ne-se-sauvera-pas-sans-l-innovation/"
+    },
+    {
+     "media": "koaci.com",
+     "titre": "Côte d'Ivoire : Le ministre Djibril Ouattara veut former plus de 3 830 décideurs et élus à l'intelligence artificielle",
+     "lien": "https://www.koaci.com/article/2026/11/27/cote-divoire/technologie/cote-divoire-le-ministre-djibril-ouattara-veut-former-plus-de-3-830-decideurs-et-elus-a-lintelligence-artificielle_203124.html"
+    },
+    {
+     "media": "finance.yahoo.com",
+     "titre": "Ninth Annual AI Breakthrough Awards Program Recognizes the World's Most Innovative Artificial Intelligence Technologies and Companies",
+     "lien": "https://finance.yahoo.com/technology/ai/articles/ninth-annual-ai-breakthrough-awards-140000624.html"
+    },
+    {
+     "media": "bioengineer.org",
+     "titre": "Digital Production Channels Artificial Intelligence Capabilities Into Corporate Green Innovation Outcomes",
+     "lien": "https://bioengineer.org/digital-production-channels-artificial-intelligence-capabilities-into-corporate-green-innovation-outcomes/"
+    },
+    {
+     "media": "larevuetech.fr",
+     "titre": "OpenAI souhaite ralentir la progression vers la superintelligence artificielle",
+     "lien": "https://larevuetech.fr/openai-souhaite-ralentir-la-progression-vers-la-superintelligence-artificielle/"
+    },
+    {
+     "media": "fr.allafrica.com",
+     "titre": "Ethiopie: Les grands acteurs mondiaux du secteur technologique saluent les avancées rapides du pays dans le domaine de l'intelligence artificielle et appellent à intensifier ...",
+     "lien": "https://fr.allafrica.com/stories/202604050153.html"
+    },
+    {
+     "media": "forbes.com",
+     "titre": "From Data To Discovery: How Research-Driven Organizations Are Shaping The Next Decade Of Breakthrough Innovation",
+     "lien": "https://www.forbes.com/sites/delltechnologies/2026/04/29/from-data-to-discovery-how-research-driven-organizations-are-shaping-the-next-decade-of-breakthrough-innovation/"
+    },
+    {
+     "media": "usatoday.com",
+     "titre": "SMX Brings American Innovation to the Next Frontier of Artificial Intelligence",
+     "lien": "https://www.usatoday.com/press-release/story/57566/smx-brings-american-innovation-to-the-next-frontier-of-artificial-intelligence/"
+    }
+   ],
+   "verification": {
+    "par": "groq:openai/gpt-oss-120b",
+    "corrigees": 5,
+    "retirees": 2,
+    "problemes": [
+     "La date du 4 décembre n'est mentionnée nulle part dans les articles pour cette transition vers l'IA agente.",
+     "Aucun pourcentage de réduction des coûts logistiques n'est mentionné dans les articles.",
+     "L'expression exacte « Des garde-fous seraient activés à chaque franchissement de palier significatif » n'est pas dans les textes, qui parlent plutôt de balises ",
+     "Le chiffre de 23 % concerne les assurés en affection longue durée en France, pas une augmentation des innovations vertes par l'IA.",
+     "La date de mi-2027 n'apparaît dans aucun article.",
+     "Fait non confirmé : affirmation générale non présente dans les articles",
+     "Chiffre légèrement imprécis : les articles indiquent « plus de 3 830 » décideurs",
+     "Formulation non attestée : les articles ne disent pas que TCS est « attiré » mais qu’il loue les avancées éthiopiennes"
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 49 s : il faut PLUS d'1 minute",
+    "planche 12 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 13,
+   "ecrans_total": 13,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "actualite",
+   "texte": [
+    "L'IA passe à l'agente proactif.",
+    "SiftedAI Copilot passe d’assistant réactif à analyste proactif.",
+    "Il surveille les opérations logistiques en continu, détecte anomalies et suggère actions.",
+    "Sifted affirme être « votre analyseur logistique toujours-en-ligne ».",
+    "OpenAI appelle à freiner la course à la superintelligence.",
+    "Sam Altman propose des balises évolutives pour contrôler les performances.",
+    "Des seuils mesurables permettraient aux laboratoires de démontrer qu'ils gardent le contrôle.",
+    "Djibril Ouattara a lancé la formation en novembre à Abidjan.",
+    "Au Canada, l'IA surveille les progrès de la physiothérapie à distance.",
+    "La France vise une troisième révolution sanitaire grâce à l'IA, avec douze propositions clés.",
+    "L'Éthiopie se distingue sur la scène internationale en IA, avec le soutien de TCS.",
+    "James David de TCS loue l'essor de l'IA en Éthiopie.",
+    "Edwin Vollanoor de AppFace qualifie l'Institut éthiopien d'un centre d'excellence.",
+    "Et toi, quelle étape de l'IA vas-tu suivre ? Dis-le en commentaire !"
+   ],
+   "famille": "techno",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-06T15:19:08+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 5,
+     "refus": 3,
+     "erreurs": 7,
+     "restant_demandes": "993",
+     "limite_demandes": "1000",
+     "restant_mots": "5729"
+    },
+    "gemini": {
+     "appels": 13,
+     "refus": 1,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 20,
+     "refus": 140,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 7449,
+   "controles": {
+    "note": 40,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 12,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 21,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": false,
+      "essais": 5,
+      "prises": 6,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 30,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 3,
+      "prises": 5,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 58 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 28,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 29,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 15 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 54 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 28,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 29,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 14 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 52 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 29,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 13 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 49 s : il faut PLUS d'1 minute",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 14,
+    "restants": 3,
+    "graves_restants": 3
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 49066,
+   "durees": {
+    "articles": 0,
+    "ecriture": 40,
+    "texte": 149,
+    "images": 12,
+    "voix": 715,
+    "montage": 484,
+    "controle_final": 2463,
+    "regles": 1090,
+    "chef": 154,
+    "reparation": 2307,
+    "rangement": 26
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261206-131459-1.json"
+  },
+  {
    "id": "20261206-132627-1",
    "tag": "v-20261206-132627-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-132627-1/buzz-20261206-132627-1.mp4",
