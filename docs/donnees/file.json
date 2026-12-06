@@ -1463,17 +1463,21 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 161,
+    "vues": 236,
     "jaime": 1,
     "commentaires": 1,
     "partages": 0,
-    "maj": "2026-12-06T14:45:20+01:00"
+    "maj": "2026-12-06T17:46:21+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@buzz.insolite/video/7716148547242003745",
    "stats_hist": [
     [
      "2026-12-06T14:45:20+01:00",
      161
+    ],
+    [
+     "2026-12-06T17:46:21+01:00",
+     236
     ]
    ]
   },
@@ -1724,11 +1728,11 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 399,
+    "vues": 406,
     "jaime": 1,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-06T14:45:20+01:00"
+    "maj": "2026-12-06T17:46:21+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@buzz.insolite/video/7716067353095671079",
    "stats_hist": [
@@ -1747,6 +1751,10 @@
     [
      "2026-12-06T14:45:20+01:00",
      399
+    ],
+    [
+     "2026-12-06T17:46:21+01:00",
+     406
     ]
    ]
   },
@@ -2089,11 +2097,11 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 355,
+    "vues": 359,
     "jaime": 6,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-06T14:45:20+01:00"
+    "maj": "2026-12-06T17:46:21+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@buzz.insolite/video/7715501020910079265",
    "stats_hist": [
@@ -2176,6 +2184,10 @@
     [
      "2026-12-06T14:45:20+01:00",
      355
+    ],
+    [
+     "2026-12-06T17:46:21+01:00",
+     359
     ]
    ]
   }
