@@ -1650,3 +1650,20 @@ montrés ; Nvidia illustré par 📰 ; ✓ sur Tim Teter. Valable pour la 3D ET 
   Règles « non_montre » et « ecran_fige » (`regles.verifier(video=)`) : graves, réparées, sinon jamais publiée.
 - Petits défauts : coupe de phrase après une citation fermée (« … nettoyage. » Tim Teter… ») ; ✓ / ✗ seulement sur un mot
   entier (« pour » ≠ « pourrait ») ; « 1er décembre ». Tests : `tests/test_tout_montre.py`.
+
+## Phonétique de TOUS les noms du monde (06/12, l'auteur après la Nvidia : « plus jamais ce problème », « un paquet complet d'absolument tout »)
+Cause des noms chinois mal dits : les dictionnaires rangent ces noms dans leur écriture d'origine (caractères, kana, hangeul),
+jamais en pinyin → « Zheng », « Xu », « Cao » prenaient la prononciation ANGLAISE de CMUdict (« zèng », « zou », « kaou »).
+- **Tables officielles de transcription** (`robot/romanisations.py`) : les ~410 syllabes du pinyin (TOUT nom chinois),
+  Hepburn (japonais), romanisation coréenne (+ McCune-Reischauer « Kim Jong-un ») → écriture française (« Zheng » →
+  « Djeung », « Xu » → « Chu », « Xiaoping » → « Chiao-pinng », « Huang » → « Ouang », « Fukushima » → « Foukouchima »).
+  Un mot déjà connu d'un dictionnaire (« Alice », « Lee ») exige un indice fort (nom chinois courant, x / q / zh, contexte).
+  Ordre de `phonetique.nom_en_francais(mot, texte)` : dictionnaire mondial → Wiktionnaire FR → tables asiatiques → CMUdict
+  → Wiktionnaire anglais → **noms du monde** ; le texte de la vidéo est passé (`preparer_etrangers` → `nom_par_dictionnaire`).
+- **Paquet complet** (`outils/dictionnaires_phonetiques.py`, `dictionnaires.yml` chaque mois, 330 min au plus) : Wiktionnaire
+  FRANÇAIS entier + Wiktionnaire ANGLAIS entier (~10 millions de pages, ~4 000 langues, CC BY-SA 4.0, kaikki.org) →
+  `phon_<langue>.tsv.gz` (900 langues au plus : limite de 1 000 fichiers par Release) et `noms_monde.tsv.gz` (chaque nom propre
+  en lettres latines de toutes les langues, ET l'écriture latine officielle des noms écrits en russe, arabe, japonais, coréen,
+  hindi, grec, géorgien… avec leur prononciation d'origine ; clé sans accents `phonetique.plat`) ; prononciation étrangère →
+  écriture française par `phonetique.ipa_monde_vers_ecrit`. Cache creer.yml `phonetique-v5`. eSpeak-NG reste le dernier secours.
+  Tests : `tests/test_romanisations.py`.

@@ -226,7 +226,7 @@ def api_fr_vers_ecrit(api):
 NON_FRANCAIS = re.compile(r"[ɪæʌɹθðʊɒɝɜˈ]|aɪ|eɪ|oʊ")
 
 
-def nom_en_francais(mot):
+def nom_en_francais(mot, texte=""):
     """(06/12) Comment une voix FRANÇAISE doit écrire ce nom pour le dire comme un journaliste français, d'après les
     DICTIONNAIRES COMPLETS (jamais deviné) : 1. dictionnaire mondial écrit à la main ; 2. Wiktionnaire français entier (comment
     les Français le prononcent) ; 3. CMUdict, l'anglais complet (135 000 mots et noms) ; 4. Wiktionnaire anglais. « » si le
@@ -236,6 +236,12 @@ def nom_en_francais(mot):
     fr = api_fr(mot)
     if fr and not NON_FRANCAIS.search(fr):
         return api_fr_vers_ecrit(fr)
+    # (06/12) noms chinois / coréens / japonais en lettres latines : tables OFFICIELLES de transcription (pinyin complet,
+    # Hepburn, romanisation coréenne) AVANT l'anglais (« Zheng » n'est plus « zèng », ni « Xu » « zou »)
+    from . import romanisations
+    asie = romanisations.transcrire(mot, texte, connu=bool(cmu_phonemes(mot) or mot_courant(mot)))
+    if asie:
+        return asie
     en = anglais_vers_francais(mot)
     if en:
         return en
@@ -243,7 +249,68 @@ def nom_en_francais(mot):
     if api:
         from .prononciation import ipa_vers_francais
         return ipa_vers_francais(api)
+    trouve = noms_monde().get(plat(mot))                # (06/12) noms de TOUTES les langues (Wiktionnaires FR + EN entiers)
+    if trouve:
+        return ipa_monde_vers_ecrit(trouve[1])
     return ""
+
+
+# ------------------------------------------------------------------ (06/12) noms du MONDE ENTIER
+# L'auteur : « un paquet complet d'absolument tout, pour tout ce qui est phonétique de tous les mots et noms ».
+# noms_monde.tsv.gz (Release « dictionnaires », outils/dictionnaires_phonetiques.py) : chaque nom propre en lettres latines
+# des Wiktionnaires français ET anglais entiers (~4 000 langues), et l'écriture latine officielle des noms écrits en russe,
+# arabe, japonais, coréen, hindi, grec, géorgien… (« Kharkiv », « Wałęsa », « Erdoğan »), avec leur prononciation d'origine.
+NOMS_MONDE = "https://github.com/tiranno06/buzz-insolite/releases/download/dictionnaires/noms_monde.tsv.gz"
+_NOMS_MONDE = None
+
+
+def plat(t):
+    """Clé de recherche : minuscules, sans accents (« Wałęsa » → « walesa »), comme dans noms_monde.tsv.gz."""
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.replace("ł", "l").replace("Ł", "L").replace("ø", "o").replace("đ", "d"))
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+
+
+def noms_monde():
+    """{clé latine: (langue, prononciation)} ; {} hors ligne. Lu une seule fois, seulement si un nom manque ailleurs."""
+    global _NOMS_MONDE
+    if _NOMS_MONDE is None:
+        import gzip
+        _NOMS_MONDE = {}
+        p = os.path.join(CACHE, "noms_monde.tsv.gz")
+        if _telecharger(NOMS_MONDE, p):
+            try:
+                with gzip.open(p, "rt", encoding="utf-8") as f:
+                    for ligne in f:
+                        k, langue, api = (ligne.rstrip("\n").split("\t") + ["", ""])[:3]
+                        if k and api:
+                            _NOMS_MONDE[k] = (langue, api)
+            except Exception:
+                _NOMS_MONDE = {}
+    return _NOMS_MONDE
+
+
+# sons des autres langues rapprochés de ce qu'un Français dirait (avant la table française)
+_MONDE_VERS_FR = [("t͡ʃ", "ʃ"), ("d͡ʒ", "dʒ"), ("t͡s", "ts"), ("d͡z", "dz"), ("d͡ʑ", "dʒ"), ("t͡ɕ", "tʃ"), ("ʋ", "v"),
+                  ("ɾ", "ʁ"), ("r", "ʁ"), ("ɽ", "ʁ"), ("ɻ", "ʁ"), ("ɹ", "ʁ"), ("ɫ", "l"), ("ɭ", "l"), ("ʎ", "lj"), ("ʑ", "ʒ"),
+                  ("ɕ", "ʃ"), ("ʂ", "ʃ"), ("ʐ", "ʒ"), ("ɟ", "ɡ"), ("ɦ", ""), ("h", ""), ("ʈ", "t"), ("ɖ", "d"), ("ɳ", "n"),
+                  ("ɐ", "a"), ("ä", "a"), ("ɘ", "ə"), ("ɵ", "ø"), ("ɤ", "ə"), ("ʉ", "u"), ("ɞ", "œ"), ("ɒ", "ɔ"), ("ʏ", "y"),
+                  ("ɪ", "i"), ("ʊ", "u"), ("ɯ", "u"), ("ɨ", "i"), ("æ", "a"), ("ʌ", "œ"), ("ɜ", "œ"), ("x", "k"), ("χ", "ʁ"),
+                  ("ɣ", "ʁ"), ("ħ", ""), ("ʕ", ""), ("ʔ", ""), ("ʰ", ""), ("ʲ", ""), ("ʷ", ""), ("ɸ", "f"), ("β", "b"),
+                  ("θ", "s"), ("ð", "z"), ("ç", "ʃ"), ("ʝ", "j"), ("c", "k"), ("q", "k"), ("ɰ", ""), ("ʍ", "w"), ("ɬ", "l")]
+
+
+def ipa_monde_vers_ecrit(api):
+    """Prononciation d'une langue étrangère (alphabet phonétique) → écriture qu'une voix FRANÇAISE lit correctement."""
+    import unicodedata
+    api = re.split(r"[,~/]", api)[0]
+    api = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹˥˦˧˨˩()\[\]\-]", "", api)               # tons, parenthèses
+    api = "".join(c for c in unicodedata.normalize("NFD", api)
+                  if not unicodedata.category(c) == "Mn" or c in "\u0303\u0361")   # accents phonétiques retirés (nasale gardée)
+    for a, b in _MONDE_VERS_FR:
+        api = api.replace(a, b)
+    api = api.replace("\u0361", "")
+    return api_fr_vers_ecrit(api)
 
 
 # ------------------------------------------------------------------ (06/12) anglais COMPLET : CMUdict

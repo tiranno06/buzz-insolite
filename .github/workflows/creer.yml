@@ -123,7 +123,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/buzz-phonetique
-          key: phonetique-v4-${{ steps.mois.outputs.mois }}
+          key: phonetique-v5-${{ steps.mois.outputs.mois }}
       - name: Installer ffmpeg
         timeout-minutes: 25
         run: bash outils/installer_ffmpeg.sh

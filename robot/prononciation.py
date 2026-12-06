@@ -208,7 +208,7 @@ def respeller(mot, phrase="", journal=print, langue=None):
     if mot in phonetique.monde():                       # dictionnaire mondial : jamais deviné autrement
         return phonetique.monde()[mot]
     if mot[:1].isupper() and not phonetique.mot_courant(mot):   # (06/12) un NOM : les dictionnaires complets d'abord
-        d = phonetique.nom_en_francais(mot)
+        d = phonetique.nom_en_francais(mot, phrase)
         if d and d.lower() != mot.lower():
             return d
     ref_fr = phonetique.api_fr(mot)                    # comment un Français le dit (noms étrangers compris)
@@ -282,7 +282,7 @@ def _lisible(dire):
     return bool(re.fullmatch(r"[a-zA-ZàâçéèêëîïôûùüÿœÀÂÇÉÈÊËÎÏÔÛÙÜŸŒ' -]+", dire or "")) and not re.search(r"(?<![a-zà-ÿ])-|-(?![a-zà-ÿ])", dire)
 
 
-def nom_par_dictionnaire(groupe, secours=False):
+def nom_par_dictionnaire(groupe, secours=False, texte=""):
     """Écriture française d'un nom (un ou plusieurs mots) d'après les dictionnaires complets ; None si un mot y manque
     (avec `secours` : ce mot reste tel qu'il est écrit, ou eSpeak s'il a l'allure anglaise). Les mots français courants du
     groupe (« Maison », « Blanche ») restent tels quels."""
@@ -293,7 +293,7 @@ def nom_par_dictionnaire(groupe, secours=False):
     for w in groupe.split():
         if phonetique.mot_courant(w) and not phonetique.cmu_phonemes(w) or w in phonetique.monde():
             out.append(phonetique.monde().get(w, w)); continue
-        d = phonetique.nom_en_francais(w)
+        d = phonetique.nom_en_francais(w, texte)
         if not d:
             if not secours:
                 return None
@@ -318,7 +318,7 @@ def preparer_etrangers(textes, journal=print):
         return {}
     trouves, reste = {}, []
     for n in noms:
-        d = nom_par_dictionnaire(n)
+        d = nom_par_dictionnaire(n, texte=" ".join(textes))
         if d and d.lower() != n.lower():
             trouves[n] = d
         elif d is None:
@@ -337,7 +337,7 @@ def preparer_etrangers(textes, journal=print):
             journal(f"  prononciation des noms étrangers : IA indisponible ({str(e)[:60]}), eSpeak seul")
         for n in reste:                                     # secours : les mots connus des dictionnaires, le reste tel quel
             if n not in trouves:
-                d = nom_par_dictionnaire(n, secours=True)
+                d = nom_par_dictionnaire(n, secours=True, texte=" ".join(textes))
                 if d and d.lower() != n.lower():
                     trouves[n] = d
     APPRIS.update(trouves)
