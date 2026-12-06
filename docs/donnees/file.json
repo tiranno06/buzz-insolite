@@ -1,6 +1,256 @@
 {
  "videos": [
   {
+   "id": "20261206-142056-1",
+   "tag": "v-20261206-142056-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-142056-1/buzz-20261206-142056-1.mp4",
+   "titre": "Manifestation sur le Brooklyn Bridge",
+   "accroche": "INDIGNATION SUR LE BRIDGE",
+   "sujet_id": "4253d75703",
+   "sujet": "Manifestation après attaque du métro de New York",
+   "buzz": {
+    "vues": 1300000,
+    "jaime": 168400,
+    "commentaires": 3598,
+    "score": 223
+   },
+   "description": "Une marche émouvante après la mort d’un cuisinier. 🗽",
+   "question": "Et toi, que penses-tu de ces manifestations ?",
+   "hashtags": [
+    "#brooklynbridge",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 77.7,
+   "sources": [
+    {
+     "media": "chine.in",
+     "titre": "Liang Jiecai, 42 ans, frappé à mort dans le métro de New York",
+     "lien": "https://chine.in/actualite/liang-jiecai-ans-frappe-mort-dans-metro_178232.html"
+    },
+    {
+     "media": "newyorktoutsimplement.com",
+     "titre": "Visiter New York quand on marche difficilement : conseils pour un séjour à votre rythme",
+     "lien": "https://newyorktoutsimplement.com/visiter-new-york-quand-on-marche-difficilement/"
+    },
+    {
+     "media": "ici.fr",
+     "titre": "New York : l'homme soupçonné d'avoir tiré dans le métro arrêté et poursuivi pour \"attaque terroriste\"",
+     "lien": "https://www.ici.fr/infos/faits-divers-justice/new-york-l-homme-soupconne-d-avoir-tire-dans-le-metro-arrete-et-poursuivi-pour-attaque-terroriste-1649879704"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "À New York, grimper dans le métro et remonter le temps - lecourrier.vn",
+     "lien": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYjZzaFNWdnl6MTNjcjZqS2tXb1Q0TUhRYXhOMlB3WkdocFhDSTU1R3BkbWdKa2d1T0FQckF6WDhXUU9nS0pxQ1J3bHhMbHR1Z1c5QTR4MzZRa0ptdUdaZXd0T2ZjSjVqSWVTQ2xfZnJldlBOMzdXMVJsVGhRcUpYV25BZ2wyLUpMMk1yWjBJNThpQQ?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Des militaires bientôt déployés dans le métro à New York pour lutter contre la criminalité - TF1 Info",
+     "lien": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQQnJSNUh6eC0wM3QwQWVkZF81TDVFNjJUcFJfdU5IcFZqbEh4dEZhT0p2VnFQcEk3eDZNbEtRd0tHU1AwSU5uNlhzVGxVWnlCZXR5cE5UN2UySDZuRUVFYUotOHRZMk1DZDI0SHM4WW54aXNteHFVNERZUmNCel9XLUpBbm5YRkx5OG40YmZ6ejhqWkh2TXVsclhyTFR0RWthQzZheE5YU1FCSUM1OC1ZY3RJME0wTWk3eG9LRzA3UWkwUDA1VFFaaGlxaThkZ3JwVjlNa2d4MEZob0pPMERWNjBLaFZ3QQ?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "New-York : fusillade dans le métro, au moins 13 blessés - Imaz Press",
+     "lien": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQ3NQcXJFakVIeHNWY2puV25LTzhjR29qUW8xUV9VdU41VktwU1R3Vm4yelFPaVB3SnMxVjRqbnAyQkttekFFdFU0Nmh3akdjZlY1R0FiVDhfUnRxbFBDQ1FkeHdPakRKLVZDMHpJWW1pMVFIamdwUWF4aXg2aHducm5ITEhTTzl6ajQzRTh4Qjc?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Poussé sur les rails du métro de New York, il survit au passage du train - BFM",
+     "lien": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaFZFckJlVHZOOTh3VVMzYkZLaHJDN0ppck00bHhkY0VURmREVDhvalV3Z1FXeEhjZnlkaEJaLU1kOFdJdjk0eDBYODBWVzFvWnBVQXhNSGJ5MDJNMWVhenY1dzVlT0xyek9fLWtWUVB5VjhiY0ZlU1k3MFdGeHNlVW1IbGIyQ2VraWxvQTQ4VXdPd1dSeG5RUFRsWkZITi15dFlPeGhZcGxPMHc4cHNoazNiN1RhbFNMOVI5MGcyR2xPTDJlTTQ1bHNYRGxPTXRaZ2hYU2U5TU54X1lWWV9zOWhDWnFnbnND?oc=5"
+    },
+    {
+     "media": "zonebourse.com",
+     "titre": "Boldyn Networks et Verizon étendent la couverture 5G dans des tunnels stratégiques du métro de New York",
+     "lien": "https://www.zonebourse.com/actualite-bourse/boldyn-networks-et-verizon-etendent-la-couverture-5g-dans-des-tunnels-strategiques-du-metro-de-new-y-ce7851dddd8ef027"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 2,
+    "retirees": 10,
+    "problemes": [
+     "Aucune jeune fille de 15 ans n'est mentionnée dans les articles concernant cette affaire.",
+     "Le nom du maire mentionné ne figure pas dans les articles fournis.",
+     "Aucune manifestation sur le Brooklyn Bridge n'est mentionnée dans les articles.",
+     "Ce pourcentage de 30 % n'est présent dans aucun des articles.",
+     "Ces statistiques sur le MTA ne se trouvent pas dans les sources fournies.",
+     "Les détails sur le début du procès en 2027 et les peines maximales ne sont pas dans les articles.",
+     "fait incorrect: indique que la victime est frappée à mort sur le quai, alors qu'elle est frappée puis décède plus tard",
+     "citation non confirmée dans les articles",
+     "Aucun article ne mentionne une manifestation de la communauté chinoise à Brooklyn.",
+     "Le chiffre d'une augmentation de 88 % des agressions dans le métro n'est présent dans aucun des articles fournis."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "écran 14 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 16 : rien de ce qui est dit n'est montré à l'écran"
+   ],
+   "ecrans_illustres": 13,
+   "ecrans_total": 13,
+   "format": "chiffre",
+   "voix": "qwen-narrateur",
+   "lieu": "Brooklyn Bridge, New York, États‑Unis",
+   "humeur": "tension",
+   "categorie": "actualite",
+   "texte": [
+    "Le 25 novembre 2026, veille de Thanksgiving.",
+    "Un cuisinier chinois meurt dans le métro de Brooklyn.",
+    "Sa mort déclenche une vague d'indignation sur les réseaux sociaux chinois.",
+    "Le grand jury doit se reconvoquer pour envisager une inculpation pour meurtre au deuxième degré.",
+    "Les vidéos de l'agression ont largement circulé, montrant le saut sur la tête de la victime.",
+    "Liang Jiecai quitte son restaurant après onze heures de travail et prend la ligne D du métro pour rentrer.",
+    "Liang Jiecai, 42 ans, originaire du Guangdong, était cuisinier et rentrait chez lui après une longue journée.",
+    "Un adolescent de 12 ans lui fait tomber sa casquette dans le métro, déclenchant une altercation.",
+    "Le procureur de Brooklyn inculpe le jeune de 17 ans pour tentative de meurtre.",
+    "Son état critique suscite une vive indignation, en particulier sur les réseaux sociaux chinois.",
+    "Deux autres jeunes, dont un de 17 ans, le frappent à coups de poings et de pieds sur le quai.",
+    "Son crâne fracturé et son hémorragie interne le plongent dans le coma pendant neuf jours.",
+    "4 décembre, Liang Jiecai décède à l'hôpital après 9 jours de soins intensifs.",
+    "Et toi, que penses-tu de ces manifestations ? Dis-le en commentaire !"
+   ],
+   "famille": "crime",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 23,
+    "vu": "en plein jour ; immeubles moyens autour ; foule sur place (dizaines) ; pendant :  ; apres : "
+   },
+   "conflits": [],
+   "gabarit": "police_justice",
+   "essai": false,
+   "cree_le": "2026-12-06T15:27:26+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 4,
+     "refus": 4,
+     "erreurs": 14,
+     "restant_demandes": "995",
+     "limite_demandes": "1000",
+     "restant_mots": "7647"
+    },
+    "gemini": {
+     "appels": 32,
+     "refus": 1,
+     "erreurs": 3
+    },
+    "mistral": {
+     "appels": 21,
+     "refus": 130,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 3989,
+   "controles": {
+    "note": 25,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 4,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 44 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 59 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 1,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 30,
+      "gravite": "grave",
+      "probleme": "écran 14 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 32,
+      "gravite": "grave",
+      "probleme": "écran 16 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 4,
+    "restants": 3,
+    "graves_restants": 3
+   },
+   "reprises": 1,
+   "preuves": [],
+   "couverture_ms": 77509,
+   "durees": {
+    "articles": 0,
+    "ecriture": 44,
+    "texte": 383,
+    "images": 610,
+    "voix": 769,
+    "montage": 266,
+    "controle_final": 1753,
+    "regles": 10,
+    "chef": 278,
+    "reparation": 65,
+    "rangement": 57
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261206-142056-1.json"
+  },
+  {
    "id": "20261206-131459-1",
    "tag": "v-20261206-131459-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-131459-1/buzz-20261206-131459-1.mp4",
