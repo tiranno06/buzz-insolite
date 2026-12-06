@@ -30,4 +30,15 @@ jobs:
         run: |
           gh release view dictionnaires >/dev/null 2>&1 || gh release create dictionnaires --title "Dictionnaires phonétiques" \
             --notes "Prononciations des Wiktionnaires français et anglais entiers (CC BY-SA 4.0, via kaikki.org), refaites chaque mois. Utilisées par la voix du robot."
-          gh release upload dictionnaires /tmp/dicos/*.tsv.gz /tmp/dicos/resume.json --clobber
+          # (06/12) envoyés UN PAR UN, les plus gros d'abord, 2 s d'écart : tout d'un coup (~900 fichiers), GitHub répondait
+          # « secondary rate limit » (403). Un refus = pause croissante (1, 2, 4, 8 min) puis nouvel essai.
+          for f in /tmp/dicos/noms_monde.tsv.gz /tmp/dicos/resume.json $(ls -S /tmp/dicos/phon_*.tsv.gz); do
+            [ -f "$f" ] || continue
+            for essai in 1 2 3 4 5; do
+              if gh release upload dictionnaires "$f" --clobber; then break; fi
+              [ "$essai" = 5 ] && { echo "::error::$(basename "$f") non envoyé"; exit 1; }
+              echo "refus pour $(basename "$f") : pause de $((60 * (1 << (essai - 1)))) s"
+              sleep $((60 * (1 << (essai - 1))))
+            done
+            sleep 2
+          done
