@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T14:17:06+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-06T14:16:34+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Fort Hood : le tireur fusillé » (84 s, 17 écrans illustrés) — à regarder puis cocher « À publier »"

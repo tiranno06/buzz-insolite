@@ -2,16 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "chiffre",
-    "etape": "auto",
-    "origine": "site",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-06T13:12:03+01:00",
-   "raison": "déjà 4 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
     "format": "vrai_faux",
     "etape": "auto",
     "origine": "site",
@@ -41,7 +31,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-06T13:23:17+01:00",
+  "le": "2026-12-06T14:17:06+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {
