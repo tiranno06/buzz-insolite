@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T08:54:15+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Meurtre Dexter : 78 coups, vie » (62 s, 16 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-06T07:07:43+01:00",
    "niveau": "info",
    "texte": "🔁 « Jensen Huang visé par des soupçons d'espionnage (Alice Huang) » refaite (corriger) : note 100/100 — l'ancienne version est remplacée"

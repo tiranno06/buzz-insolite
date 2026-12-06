@@ -1,6 +1,251 @@
 {
  "videos": [
   {
+   "id": "20261206-072558-1",
+   "tag": "v-20261206-072558-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-072558-1/buzz-20261206-072558-1.mp4",
+   "titre": "Meurtre Dexter : 78 coups, vie",
+   "accroche": "KILL ROOM REPRODUITE",
+   "sujet_id": "2fbdf791c1",
+   "sujet": "Étudiant condamné pour meurtre inspiré par Dexter",
+   "buzz": {
+    "vues": 3800000,
+    "jaime": 228800,
+    "commentaires": 1605,
+    "score": 844
+   },
+   "description": "Un étudiant a imité la scène de Dexter et a été condamné à la vie. ⚖️",
+   "question": "Et toi, que penses-tu des crimes inspirés par la fiction ?",
+   "hashtags": [
+    "#dexter",
+    "#meurtre",
+    "#justice",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 62.3,
+   "sources": [
+    {
+     "media": "ledauphine.com",
+     "titre": "Royaume-Uni Il voulait imiter la série Dexter : un homme condamné pour avoir poignardé 78 fois une jeune femme",
+     "lien": "https://www.ledauphine.com/faits-divers-justice/2026/12/05/il-voulait-imiter-la-serie-dexter-un-homme-condamne-pour-avoir-poignarde-78-fois-une-jeune-femme"
+    },
+    {
+     "media": "news.jkn.co.kr",
+     "titre": "Un étudiant britannique condamné à la perpétuité pour un meurtre inspiré de \"Dexter\"",
+     "lien": "https://news.jkn.co.kr/editions/french/post/1147009"
+    },
+    {
+     "media": "cnews.fr",
+     "titre": "Un meurtrier s'inspire de la série Dexter, il est condamné a la prison à vie",
+     "lien": "https://www.cnews.fr/monde/2026-12-05/un-meurtrier-sinspire-de-la-serie-dexter-il-est-condamne-la-prison-vie-1966833"
+    },
+    {
+     "media": "noovo.info",
+     "titre": "Un Britannique qui s’est inspiré de la série «Dexter» condamné à une peine de prison pour un meurtre atroce",
+     "lien": "https://www.noovo.info/nouvelles/justice/article/un-britannique-qui-sest-inspire-de-la-serie-dexter-condamne-a-une-peine-de-prison-pour-un-meurtre-atroce/"
+    },
+    {
+     "media": "aa.com.tr",
+     "titre": "UK student sentenced to life in prison for murder inspired by TV show Dexter",
+     "lien": "https://www.aa.com.tr/en/europe/uk-student-sentenced-to-life-in-prison-for-murder-inspired-by-tv-show-dexter/4148015"
+    },
+    {
+     "media": "birminghammail.co.uk",
+     "titre": "'Dexter' kill room sentencing LIVE as sick fantasist gets life for Airbnb murder",
+     "lien": "https://www.birminghammail.co.uk/news/midlands-news/dexter-kill-room-sentencing-live-35009528"
+    },
+    {
+     "media": "lavoixdunord.fr",
+     "titre": "« Une sorte de fantasme d’imitation » : un jeune meurtrier obsédé par la série « Dexter » condamné à la prison à vie",
+     "lien": "https://www.lavoixdunord.fr/1760977/article/2026-12-04/une-sorte-de-fantasme-d-imitation-un-jeune-meurtrier-obsede-par-la-serie-dexter"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 6,
+    "retirees": 0,
+    "problemes": [
+     "La condamnation a eu lieu le vendredi 4 décembre (en 2026 selon la source, ou fin 2025/2026), mais les articles indiquent que le jugement a été prononcé un vend",
+     "L'université de Worcester n'est pas mentionnée dans les articles fournis.",
+     "La phrase indique que les masques étaient utilisés pour démembrer le corps, mais les articles ne précisent pas cette fonction ; ils mentionnent seulement des ma",
+     "La phrase est fausse et hors sujet : les articles confirment que la chambre était *inspirée* de la *kill room* de Dexter, avec des détails similaires (bâches pl",
+     "Hors sujet : appel à l'interaction avec le spectateur, sans lien avec les faits vérifiables.",
+     "Hors sujet : accroche vide sans lien avec les faits.",
+     "Hors sujet : question rhétorique sans lien avec les faits vérifiables.",
+     "Les articles mentionnent des **sacs poubelles** et des **morceaux de papier pour masquer les plaques d'immatriculation**, mais pas de **masques** pour le démemb",
+     "Redite exacte de la phrase 7 (sacs poubelles et masques), déjà corrigée. À retirer pour éviter la répétition.",
+     "Les articles ne mentionnent **ni appel ni révision de peine** comme étant *annoncés* ou exclus. Seule la **période de sûreté minimale** (25 ans et 8 mois) est c"
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Mostafameraji / Wikimedia Commons, CC0",
+    "The White House / Wikimedia Commons, Public domain"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "titre qui présente une accusation grave comme un fait : « Meurtre Dexter : 78 coups, vie »"
+   ],
+   "ecrans_illustres": 16,
+   "ecrans_total": 16,
+   "format": "vrai_faux",
+   "voix": "qwen-narrateur",
+   "lieu": "Tividale, West Midlands, Royaume-Uni",
+   "humeur": "tension",
+   "categorie": "faits_divers",
+   "texte": [
+    "Faux : la chambre Airbnb n'était pas exactement comme la kill room de Dexter.",
+    "Réponds en commentaire avant la fin !",
+    "Il a infligé 78 coups de couteau à la victime.",
+    "Le crime s’est déroulé dans une chambre Airbnb à Tividale, recouverte de bâches plastiques.",
+    "Il avait placé couteaux, masques, gants jetables, ruban adhésif et une agrafeuse dans la pièce.",
+    "Il avait préparé des sacs poubelles et des morceaux de papier pour tenter de démembrer le corps et le jeter, comme dans Dexter.",
+    "Après le meurtre, il a prélevé une goutte de sang comme trophée.",
+    "Il a contacté la victime avec un téléphone prépayé, un burner.",
+    "Le juge a qualifié le meurtre d’horrifique, prémédité et méticuleusement planifié.",
+    "Entre juin et juillet 2025, il a regardé toutes les saisons de Dexter.",
+    "Il est passé d'un programme en journalisme à un programme en sciences judiciaires.",
+    "Il a affirmé avoir été attaqué par un renard, version rejetée par la police.",
+    "Après le crime, il s’est rendu aux urgences pour une blessure à la main.",
+    "Benjamin Day ne pourra demander une libération conditionnelle qu'après avoir purgé vingt-cinq ans et huit mois de sûreté minimale, conformément à la peine prononcée.",
+    "une personne sans abri, puis une travailleuse du sexe",
+    "Maria, aimée de tous, absente pour Noël",
+    "Et toi, que penses-tu des crimes inspirés par la fiction ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-06T08:54:14+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 3,
+     "refus": 2,
+     "erreurs": 4,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "3515"
+    },
+    "gemini": {
+     "appels": 1,
+     "refus": 2,
+     "erreurs": 2
+    },
+    "mistral": {
+     "appels": 24,
+     "refus": 146,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 3,
+     "refus": 0,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 5296,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 18,
+      "gravite": "moyen",
+      "probleme": "voix et sous-titres ne correspondent pas (40%)",
+      "corrige": true,
+      "essais": 5,
+      "prises": 6,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 58 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "2 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "titre qui présente une accusation grave comme un fait : « Meurtre Dexter : 78 coups, vie »",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 3,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 15,
+     "page": "https://commons.wikimedia.org/?curid=126141945",
+     "licence": "CC0",
+     "auteur": "Mostafameraji",
+     "titre": "",
+     "credit": "Mostafameraji / Wikimedia Commons, CC0",
+     "releve_le": "2026-12-06T08:54:14+01:00"
+    },
+    {
+     "ecran": 16,
+     "page": "https://commons.wikimedia.org/?curid=190721481",
+     "licence": "Public domain",
+     "auteur": "The White House",
+     "titre": "",
+     "credit": "The White House / Wikimedia Commons, Public domain",
+     "releve_le": "2026-12-06T08:54:14+01:00"
+    }
+   ],
+   "couverture_ms": 62133,
+   "durees": {
+    "articles": 0,
+    "ecriture": 43,
+    "texte": 671,
+    "images": 217,
+    "voix": 789,
+    "montage": 402,
+    "controle_final": 2110,
+    "regles": 1062,
+    "chef": 168,
+    "reparation": 0,
+    "rangement": 27
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261206-072558-1.json"
+  },
+  {
    "id": "20261205-093440-1-r9",
    "tag": "v-20261205-093440-1-r9",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r9/buzz-20261205-093440-1-r9.mp4",

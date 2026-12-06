@@ -374,13 +374,14 @@
    ],
    "medias": 7,
    "tendance": null,
-   "statut": "en_cours",
+   "statut": "utilise",
    "vu_le": "2026-12-04T20:25:45+01:00",
    "alias": [
     "11fd8c2f50",
     "al-5e9420fe"
    ],
-   "reserve_le": "2026-12-06T07:23:10+01:00"
+   "reserve_le": "2026-12-06T07:23:10+01:00",
+   "video_id": "20261206-072558-1"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
