@@ -194,10 +194,17 @@ def textes_affiches(pl):
 def _court(x, n):
     """Texte borné à n signes, coupé au MOT entier (« directeur général de Nvidi » faisait croire à un nom inventé)."""
     t = re.sub(r"\s{2,}", " ", str(x or "").replace("**", "")).strip()
-    if len(t) <= n:
-        return t
-    coupe = t[:n + 1].rsplit(" ", 1)[0]
-    return re.sub(r"\s+(?:de|du|des|d'|la|le|les|l'|à|au|aux|et|en)$", "", coupe if len(coupe) >= n // 2 else t[:n]).rstrip(" ,;:")
+    if len(t) > n:
+        coupe = t[:n + 1].rsplit(" ", 1)[0]
+        t = coupe if len(coupe) >= n // 2 else t[:n]
+    # (06/12, r10 : « DÉFENDU JENSEN HUANG EN », « RÉPONSES PLUS FRANCHES QUE ») : jamais un petit mot qui pend à la fin
+    for _ in range(3):
+        u = re.sub(r"\s+(?:de|du|des|d'|d’|la|le|les|l'|l’|à|au|aux|et|en|ou|par|pour|sur|sous|avec|dans|vers|un|une|ce|ces|"
+                   r"son|sa|ses|leur|que|qu'|qui|dont|plus|moins|très|si|ni|mais|car)$", "", t, flags=re.I).rstrip(" ,;:")
+        if u == t or len(u.split()) < 1:
+            break
+        t = u
+    return t
 
 
 PAYS = {"chine": "🇨🇳", "russie": "🇷🇺", "etats-unis": "🇺🇸", "amerique": "🇺🇸", "usa": "🇺🇸", "france": "🇫🇷", "iran": "🇮🇷",
@@ -974,7 +981,7 @@ def _texte_de(x):
 
 
 def caler(pl, mots, duree):
-    """Pose pl["a"] = {champ: seconde depuis le début de la planche} (et item["a"] dans les listes) : l'instant où la voix
+    """Pose pl["a"] = {champ: seconde depuis le début de la planche} (et item["quand"] dans les listes) : l'instant où la voix
     dit le premier mot fort de chaque élément. `mots` = [{m, d}] en secondes depuis le début de la planche."""
     def quand(txt):
         cles = [w[:5] for w in _mots(txt) if w not in VIDES] + sorted(MO._nombres(txt))
@@ -1007,7 +1014,7 @@ def caler(pl, mots, duree):
                 continue
             a[f"{c}.{i}"] = q
             if isinstance(x, dict):
-                x["a"] = q
+                x["quand"] = q                      # (jamais « a » : un lien du réseau y garde le n° du nœud visé)
     pl["a"] = a
     pl["duree"] = round(duree, 2)
     return pl
