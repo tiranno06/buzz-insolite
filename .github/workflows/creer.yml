@@ -109,7 +109,7 @@ jobs:
           cache: pip
       - uses: astral-sh/setup-uv@v6   # installation des outils bien plus rapide (amélioration 12 du 25/11)
       - name: Retrouver ffmpeg, voix et Whisper déjà téléchargés
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/paquets-ffmpeg
@@ -120,12 +120,12 @@ jobs:
         id: mois
         run: echo "mois=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
       - name: Retrouver les dictionnaires de prononciation (Wiktionnaire complet, WikiPron, Lexique 3.83)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/buzz-phonetique
           key: phonetique-v5-${{ steps.mois.outputs.mois }}
       - name: Retrouver Grammalecte (relecture du français, GPL 3, outil à part)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/buzz-grammalecte
           key: grammalecte-2.3.0
@@ -143,7 +143,7 @@ jobs:
         with:
           node-version: 22
       - name: Retrouver le navigateur du rendu animé
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('robot/rendu/package.json') }}
@@ -172,7 +172,7 @@ jobs:
           deno-version: v2.x
       - name: Retrouver la voix d'homme Qwen3 déjà installée (voix par défaut depuis le 28/11)
         id: cache-qwen
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/venv-qwen
@@ -188,7 +188,7 @@ jobs:
           HF_HOME="$HOME/.cache/hf-qwen" ~/venv-qwen/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base')"
       - name: Retrouver la voix d'homme déjà installée (Chatterbox et son modèle)
         id: cache-chatterbox
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/venv-chatterbox
