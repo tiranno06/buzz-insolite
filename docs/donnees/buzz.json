@@ -374,12 +374,13 @@
    ],
    "medias": 7,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-04T20:25:45+01:00",
    "alias": [
     "11fd8c2f50",
     "al-5e9420fe"
-   ]
+   ],
+   "reserve_le": "2026-12-06T07:23:10+01:00"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
@@ -632,8 +633,9 @@
    "hashtags_viraux": [],
    "medias": 9,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-06T06:06:36+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-06T06:06:36+01:00",
+   "reserve_le": "2026-12-06T07:23:10+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -694,11 +696,12 @@
    ],
    "medias": 9,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-06T04:52:36+01:00",
    "alias": [
     "398070c698"
-   ]
+   ],
+   "reserve_le": "2026-12-06T07:23:10+01:00"
   },
   {
    "titre": "Mort par méthanol dans limoncello au Vietnam",
