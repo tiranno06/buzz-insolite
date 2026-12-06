@@ -744,10 +744,22 @@ class TestVideoComplete(unittest.TestCase):
     def test_essai_sans_reseau(self):
         env = dict(os.environ, SIMULATION="1")
         env.pop("GITHUB_ACTIONS", None)                  # sur GitHub aussi : ni Release, ni envoi dans le dépôt
+        # (06/12) le robot lancé ici écrit dans le dossier de test de CE fichier (env ROBOT_DOCS) ; dans la série complète,
+        # `lire` peut viser un autre dossier (robot.commun chargé avant par un autre fichier de tests) : on lit donc le fichier
+        # directement, et on prend la vidéo NOUVELLE (d'autres tests laissent les leurs dans la file)
+        file_json = os.path.join(env["ROBOT_DOCS"], "donnees", "file.json")
+
+        def videos():
+            try:
+                with open(file_json, encoding="utf-8") as f:
+                    return json.load(f).get("videos") or []
+            except (OSError, ValueError):
+                return []
+        avant = {x.get("id") for x in videos()}
         r = subprocess.run([sys.executable, "-m", "robot.principal", "--libre", "Essai"], cwd=RACINE, env=env,
                            capture_output=True, text=True, timeout=900)
         self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
-        v = lire("file.json")["videos"][0]
+        v = next(x for x in videos() if x.get("id") not in avant)
         self.assertTrue(v["essai"]); self.assertGreater(v["duree"], 15)
         mp4 = glob.glob(os.path.join(TMP, "sortie", v["id"], "*.mp4"))
         self.assertTrue(mp4)
