@@ -603,9 +603,14 @@
    "video_id": "20261204-214127-1"
   },
   {
-   "titre": "JUST IN: The U.S. Supreme Court just rejected Fort Hood shooter Nidal Hasan’s final last-d",
-   "resume": "JUST IN: The U.S. Supreme Court just rejected Fort Hood shooter Nidal Hasan’s final last-ditch emergency appeal, clearing the way for his execution to proceed within moments. The sentence is set to be carried out at the same military base where Hasan opened fire 17 years ago, killing 13 people and wounding more than 30 others in the 2009 rampage. With no legal roadblocks remaining, the execution i",
-   "mots_cles": [],
+   "titre": "Fort Hood : la Cour suprême rejette le dernier recours du tireur",
+   "resume": "La Cour suprême des États-Unis a rejeté le dernier recours de Nidal Hasan, auteur de la fusillade de Fort Hood en 2009 (13 morts, plus de 30 blessés). Son exécution doit avoir lieu sur la base militaire où il avait tiré.",
+   "mots_cles": [
+    "Fort Hood",
+    "Nidal Hasan",
+    "exécution",
+    "Cour suprême"
+   ],
    "hashtags": [],
    "insolite": 5,
    "videos": [
@@ -635,7 +640,13 @@
    "medias": 9,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-06T06:06:36+01:00"
+   "vu_le": "2026-12-06T06:06:36+01:00",
+   "mots_cles_en": [
+    "Fort Hood",
+    "Nidal Hasan",
+    "execution",
+    "Supreme Court"
+   ]
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -762,9 +773,14 @@
    ]
   },
   {
-   "titre": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discov",
-   "resume": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
-   "mots_cles": [],
+   "titre": "Une livreuse émue par des cadeaux laissés devant une porte",
+   "resume": "Une livreuse n'a pas caché sa joie en découvrant une sélection de friandises laissées devant une maison pour les livreurs pendant les fêtes. La vidéo a été vue plus d'un million de fois.",
+   "mots_cles": [
+    "livreuse",
+    "cadeaux",
+    "livreurs",
+    "fêtes"
+   ],
    "hashtags": [
     "delivery",
     "wholesome",
@@ -806,7 +822,13 @@
    "medias": 0,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-06T06:06:36+01:00"
+   "vu_le": "2026-12-06T06:06:36+01:00",
+   "mots_cles_en": [
+    "delivery driver",
+    "treats",
+    "holiday",
+    "doorstep"
+   ]
   }
  ]
 }

@@ -143,7 +143,81 @@ def grouper(liste, journal=print, connus=()):
     except Exception as e:
         journal(f"  regroupement par l'IA impossible ({str(e)[:120]}) : une vidéo = un sujet")
     return [dict(titre=v["texte"][:90] or f"Vidéo de @{v['compte']}", resume=v["texte"][:400], mots_cles=[],
-                 hashtags=hashtags_de(v["texte"])[:5], insolite=5, videos=[v]) for v in liste]
+                 hashtags=hashtags_de(v["texte"])[:5], insolite=5, videos=[v], titre_brut=True) for v in liste]
+
+
+# ------------------------------------------------------------------ (06/12) titres TOUJOURS en français
+# L'auteur : « dans les sujets à traiter sur le site, les titres sont en anglais ». Cause : le 06/12 au matin, l'IA du
+# regroupement n'a pas répondu → « une vidéo = un sujet » avec la DESCRIPTION TikTok brute comme titre (« JUST IN: The U.S.
+# Supreme Court… », « Her reaction is everything 😭… ») ; et un titre déjà affiché ne changeait plus jamais (`fusionner`).
+# Maintenant : tout titre brut ou étranger est retitré en français par l'IA, à chaque relevé (anciens sujets compris) ; sans
+# IA, un titre nettoyé (sans « JUST IN », émojis, hashtags) marqué `titre_brut`, retenté au relevé suivant.
+MOTS_EN = set("""the a an and of to in on is are was were be been just her his their its with for after from this that these
+those it he she they we you who what when how why will would has have had not no new our your by at as about into over
+than more most can could should after before during while out up down off finally reaction everything video watch""".split())
+MOTS_FR = set("""le la les un une des du de et à au aux en est sont été pour par sur dans avec après avant qui que quoi
+son sa ses leur leurs ce cette ces il elle ils elles nous vous on pas plus mort morte morts""".split())
+
+
+def etranger(titre):
+    """Vrai si le titre a l'air d'être en anglais (ou une description brute) plutôt qu'en français."""
+    mots = re.findall(r"[a-zà-ÿ']+", (titre or "").lower())
+    if not mots:
+        return False
+    en = sum(m in MOTS_EN for m in mots)
+    fr = sum(m in MOTS_FR for m in mots) + 2 * len(re.findall(r"[éèêàùçôîû]", (titre or "").lower()))
+    return en >= 2 and en > fr
+
+
+def nettoyer_titre(t):
+    """Titre de secours : sans « JUST IN / BREAKING », émojis, hashtags ni @, coupé au mot entier (70 signes)."""
+    t = re.sub(r"^\s*(?:JUST IN|BREAKING(?: NEWS)?|UPDATE|NEW|WATCH|LIVE)\s*[:!\-–]\s*", "", t or "", flags=re.I)
+    t = re.sub(r"[#@]\w+", "", t)
+    t = "".join(c for c in t if unicodedata.category(c)[0] in "LNPZ" or c in " '’-:,")
+    t = re.sub(r"\s+", " ", t).strip(" -–:,")
+    if len(t) > 70:
+        t = t[:70].rsplit(" ", 1)[0].rstrip(" ,;:-–")
+    return t
+
+
+CONSIGNE_TITRES = """Pour chaque sujet d'actualité ci-dessous (souvent une description TikTok en anglais), écris EN FRANÇAIS :
+- "titre" : 8 mots maximum, factuel, sans émoji ni hashtag (ex. « Fort Hood : la Cour suprême rejette le dernier recours ») ;
+- "resume" : 2 phrases neutres sur ce qu'on sait ;
+- "mots_cles" : 3 à 6 mots-clés en français ; "mots_cles_en" : les mêmes en anglais.
+Ne change rien aux faits. Réponds uniquement en JSON : {"sujets": [{"n": numéro, "titre": "...", "resume": "...",
+"mots_cles": [...], "mots_cles_en": [...]}]}"""
+
+
+def titres_en_francais(sujets, journal=print):
+    """Retitre en français les sujets au titre brut ou étranger. Renvoie le nombre de titres corrigés."""
+    a_faire = [s for s in sujets if s.get("titre_brut") or etranger(s.get("titre"))]
+    if not a_faire:
+        return 0
+    texte = "\n".join(f"{i}. {s.get('titre')} — {str(s.get('resume') or '')[:400]}" for i, s in enumerate(a_faire))
+    faits = 0
+    try:
+        d, qui = ia.demander_json(CONSIGNE_TITRES, texte, temperature=0.2, journal=journal)
+        for x in d.get("sujets") or []:
+            n = int(x.get("n", -1)) if str(x.get("n", "")).lstrip("-").isdigit() else -1
+            titre = nettoyer_titre(str(x.get("titre") or ""))
+            if 0 <= n < len(a_faire) and titre and not etranger(titre):
+                s = a_faire[n]
+                journal(f"  🇫🇷 titre en français : « {str(s.get('titre'))[:60]} » → « {titre} »")
+                s["titre"] = titre
+                if str(x.get("resume") or "").strip():
+                    s["resume"] = str(x["resume"]).strip()[:400]
+                for k in ("mots_cles", "mots_cles_en"):
+                    if x.get(k) and not s.get(k):
+                        s[k] = [str(m) for m in x[k]][:6]
+                s.pop("titre_brut", None)
+                faits += 1
+    except Exception as e:
+        journal(f"  titres en français : IA indisponible ({str(e)[:100]}), titre nettoyé en attendant")
+    for s in a_faire:
+        if s.get("titre_brut") or etranger(s.get("titre")):
+            s["titre"] = nettoyer_titre(s.get("titre")) or s.get("titre")
+            s["titre_brut"] = True                          # retenté au prochain relevé
+    return faits
 
 
 def score(s, now=None):
@@ -259,7 +333,8 @@ def fusionner(anciens, nouveaux):
         s["statut"] = vieux.get("statut", "nouveau")
         s["vu_le"] = vieux.get("vu_le", iso())
         if vieux:
-            s["titre"] = vieux.get("titre", s["titre"])        # le titre déjà affiché ne change pas
+            if not (vieux.get("titre_brut") or etranger(vieux.get("titre"))):
+                s["titre"] = vieux.get("titre", s["titre"])    # le titre déjà affiché ne change pas (sauf s'il était brut)
             s["alias"] = list(dict.fromkeys([*(vieux.get("alias") or []), *(s.get("alias") or [])]))
         for k in ("video_id",):
             if k in vieux:
@@ -368,6 +443,7 @@ def relever(journal=print):
     ancien = lire("buzz.json") or {}
     connus = [s for s in ancien.get("sujets") or [] if s.get("derniere_vue", 0) >= time.time() - 4 * 86400][:60]
     sujets = grouper(retenues + complement, journal, connus) if retenues or complement else []
+    titres_en_francais(sujets, journal)                     # (06/12) jamais un titre en anglais sur le site
     par_id = {s["id"]: s for s in connus}
     for s in sujets:
         s["sous_seuils"] = all(v.get("sous_seuils") for v in s["videos"])
@@ -398,6 +474,7 @@ def relever(journal=print):
             s["score"] = round(s["score"] * 1.5)
         time.sleep(0.5)
     tous = doublons_par_ia(fusionner(ancien.get("sujets") or [], sujets), journal)
+    titres_en_francais([x for x in tous if x.get("statut", "nouveau") == "nouveau"], journal)   # anciens titres restés bruts
     if B.get("alertes", True):                              # alertes officielles USGS / GDACS (05/12, choix n° 1)
         from . import alertes
         alertes.ajouter(tous, alertes.relever(journal), journal)

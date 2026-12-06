@@ -1667,3 +1667,10 @@ jamais en pinyin → « Zheng », « Xu », « Cao » prenaient la prononciation
   hindi, grec, géorgien… avec leur prononciation d'origine ; clé sans accents `phonetique.plat`) ; prononciation étrangère →
   écriture française par `phonetique.ipa_monde_vers_ecrit`. Cache creer.yml `phonetique-v5`. eSpeak-NG reste le dernier secours.
   Tests : `tests/test_romanisations.py`.
+
+## Titres des sujets TOUJOURS en français (06/12, l'auteur : « les titres sont en anglais au lieu de français »)
+Cause : l'IA du regroupement n'a pas répondu au relevé du 06/12 → « une vidéo = un sujet » avec la description TikTok brute
+comme titre (« JUST IN: The U.S. Supreme Court… »), et un titre déjà affiché ne changeait plus (`fusionner`). Corrigé :
+`buzz.titres_en_francais` (après le regroupement ET sur tous les sujets nouveaux du site) retitre en français par l'IA tout
+titre brut (`titre_brut`) ou étranger (`etranger` : mots anglais courants) ; sans IA, `nettoyer_titre` (sans « JUST IN »,
+émojis, hashtags) et nouvel essai au relevé suivant ; `fusionner` remplace un ancien titre brut. Tests : `tests/test_titres_francais.py`.
