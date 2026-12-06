@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T21:21:12+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « 20261206-072558-1 » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
+  },
+  {
    "date": "2026-12-06T20:50:48+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
