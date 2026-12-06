@@ -21,6 +21,17 @@ export const ease = {
   ressort: x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
 };
 export const mix = (a, b, x) => a + (b - a) * x;
+// (06/12, Fort Hood : « DÉNONCE UNE PRÉCIPITATIO », « PROPOSE D'ABORD DE DIFFU ») un texte trop long est coupé au MOT entier,
+// jamais en plein mot, sans petit mot qui pend à la fin
+const PETITS = /\s+(?:de|du|des|d'|d’|la|le|les|l'|l’|à|au|aux|et|en|ou|par|pour|sur|sous|un|une|ce|ces|son|sa|ses|leur|avec|dans|vers|après|avant)$/i;
+export function auMot(s, n) {
+  s = String(s ?? "").replace(/\s+/g, " ").trim();
+  if (s.length <= n) return s;
+  let c = s.slice(0, n + 1);
+  c = c.includes(" ") ? c.slice(0, c.lastIndexOf(" ")) : s.slice(0, n);
+  for (let i = 0; i < 3; i++) c = c.replace(PETITS, "").replace(/[\s,;:–—-]+$/, "");
+  return c;
+}
 export function hasard(graine) {          // nombres « au hasard » mais toujours les mêmes (même vidéo = mêmes images)
   let s = graine >>> 0 || 1;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -342,7 +353,9 @@ TYPES.citation = async (sc, couche) => {
   return (t, duree) => { apparition(c, t, 0.15); c.style.rotate = `${-1.5 + 1.5 * ease.sortie(prog(t, 0, 0.6))}deg`; };
 };
 TYPES.question = async (sc, couche) => {
-  const c = el("div", "carte-texte question", couche, `<div class="titre">${echapper(sc.titre || "Et toi ?")}</div><div class="gros" style="margin-top:22px">${marques(sc.texte)}</div><div class="petit" style="color:#333">${echapper(sc.petit || "Dis-le en commentaire 👇")}</div><div class="abonne">＋ ABONNE-TOI POUR LA SUITE</div>`);
+  // (06/12, Fort Hood : « Et toi ? » en titre puis « Et toi, que penses-tu… ») : jamais deux fois « Et toi »
+  const qTexte = sansEtToi(sc.texte, sc.titre);
+  const c = el("div", "carte-texte question", couche, `<div class="titre">${echapper(sc.titre || "Et toi ?")}</div><div class="gros" style="margin-top:22px">${marques(qTexte)}</div><div class="petit" style="color:#333">${echapper(sc.petit || "Dis-le en commentaire 👇")}</div><div class="abonne">＋ ABONNE-TOI POUR LA SUITE</div>`);
   c.style.top = (sc.y ?? 560) + "px";
   return t => { apparition(c, t, 0.1); c.style.scale = String(1 + 0.025 * Math.sin(t * 2.2)); };
 };
@@ -518,7 +531,7 @@ TYPES.echelle = async (sc, couche) => {
       cx.fillText(c.emoji, x + w / 2, BAS - h - 18 + Math.sin(t * 2 + i) * 6);
       cx.font = "900 60px Poppins"; cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 14;
       cx.fillText(Math.round(c.v * p).toLocaleString("fr-FR") + (c.unite ? " " + c.unite : ""), x + w / 2, Math.max(ZONE.haut + 150, BAS - h - 140));
-      cx.font = "900 46px Poppins"; cx.fillStyle = i ? "#cfd8ea" : "#ffd600"; cx.fillText(c.nom.toUpperCase().slice(0, 16), x + w / 2, BAS + 58);
+      cx.font = "900 46px Poppins"; cx.fillStyle = i ? "#cfd8ea" : "#ffd600"; cx.fillText(auMot(c.nom.toUpperCase(), 16), x + w / 2, BAS + 58);
       cx.shadowBlur = 0; cx.globalAlpha = 1;
     });
     cx.fillStyle = "rgba(255,255,255,.35)"; cx.fillRect(110, BAS, W - 300, 4);
@@ -602,7 +615,7 @@ TYPES.courbe = async (sc, couche) => {
       if (i > p + 0.01) return;
       const [x, y] = xy(i, q.v), dernier = i === pts.length - 1;
       cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(x, y, dernier ? 16 : 10, 0, 7); cx.fill();
-      cx.font = "800 40px Poppins"; cx.textAlign = "center"; cx.fillStyle = "rgba(255,255,255,.85)"; cx.fillText(q.l.slice(0, 10), x, Y0 + 56);
+      cx.font = "800 40px Poppins"; cx.textAlign = "center"; cx.fillStyle = "rgba(255,255,255,.85)"; cx.fillText(auMot(q.l, 10), x, Y0 + 56);
       cx.font = (dernier ? "900 76px" : "800 48px") + " Poppins"; cx.fillStyle = dernier ? "#ffd600" : "#fff";
       cx.fillText(q.v.toLocaleString("fr-FR") + (dernier && sc.unite ? " " + sc.unite : ""), x, y - (dernier ? 34 : 22));
     });
@@ -757,7 +770,7 @@ window.rendre = t => {
   ti.style.opacity = borne(prog(t, 0, 0.3));
   ti.style.transform = `scale(${mix(0.9, 1, ease.ressort(prog(t, 0, 0.5)))})`;
   $("#entete").style.opacity = borne(prog(t, 0, 0.25));
-  $("#mention").textContent = (SCENES.find(s => t >= s.sc.debut && t < s.sc.fin) || SCENES[0])?.sc.mention || "";
+  ajusterMention((SCENES.find(s => t >= s.sc.debut && t < s.sc.fin) || SCENES[0])?.sc.mention || "");
   // horloge des faits + chapitres : l'heure change avec la phrase qui la dit, la barre avance d'étape en étape
   if (CHRONO.length) {
     let i = -1; CHRONO.forEach((c, k) => { if (t >= c.a - 0.05) i = k; });
@@ -784,3 +797,22 @@ window.rendre = t => {
   soustitres(t);
   return attentes.length ? Promise.all(attentes).then(() => true) : true;
 };
+
+
+// (06/12, Fort Hood) la question sans son « Et toi, » quand le titre de la carte le dit déjà
+export function sansEtToi(texte, titre) {
+  const q = String(texte || "");
+  if (titre && !/^\s*et toi/i.test(titre)) return q;
+  const r = q.replace(/^\s*et toi\s*[,?!:…-]*\s*/i, "");
+  return r ? r[0].toUpperCase() + r.slice(1) : q;
+}
+
+// (06/12, Fort Hood : « … RELIEF : TERRAIN TILES (MAPZEN, AWS OPEN DATA) » sur 2 lignes, par-dessus « Source : … ») :
+// la mention tient sur UNE ligne, police réduite s'il le faut
+let _mentionVue = null;
+function ajusterMention(txt) {
+  const m = $("#mention");
+  if (!m || _mentionVue === txt) return;
+  _mentionVue = txt; m.textContent = txt; m.style.fontSize = "";
+  for (let f = 20; f >= 12 && m.scrollWidth > m.clientWidth + 1; f--) m.style.fontSize = f + "px";
+}

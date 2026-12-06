@@ -503,7 +503,7 @@ function decor(T, scene, sc) {
     const cle = ["ville", "place", "usine", "port", "gare", "aeroport"].includes(d) ? "beton" : ["autoroute", "route", "campagne", "ferme"].includes(d) ? "herbe" : null;
     const map = cle ? texMatiere(T, cle, [w / 24, h / 24]) : null;
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshLambertMaterial({ color: map ? new T.Color(c).lerp(new T.Color(0xffffff), 0.35) : c, map }));
-    m.rotation.x = -Math.PI / 2; m.position.y = -0.02; scene.add(m); return m; };
+    m.rotation.x = -Math.PI / 2; m.position.y = -0.02; m.userData.sol = true; scene.add(m); return m; };
   const r = hasard(sc.graine || 11);
   if (d === "autoroute" || d === "route" || d === "ville") {
     sol(d === "ville" ? (nuit ? 0x3a4257 : 0x2a2f38) : (nuit ? 0x34402f : 0x2f3a2f));
@@ -1047,6 +1047,8 @@ function poserRelief(T, scene, sc) {
   geo.setAttribute("color", new T.Float32BufferAttribute(coul, 3)); geo.computeVertexNormals();
   const terrain = new T.Mesh(geo, new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
   terrain.receiveShadow = true; terrain.userData.relief = true;
+  // (06/12, Fort Hood : grande dalle verte plate posée par-dessus le relief brun) : le sol plat du décor passe SOUS le terrain
+  for (const o of scene.children) if (o.userData.sol) o.position.y = -2;
   for (const o of scene.children) {                  // ce que le décor a posé sur le sol suit le terrain
     if (!o.isLight && !o.userData.relief && o.position.y < 3 && !(o.geometry && o.geometry.type === "PlaneGeometry")) o.position.y += hauteurRelief(rel, o.position.x, o.position.z);
   }
@@ -1104,7 +1106,8 @@ export async function creer3d(sc, couche, T) {
       }
       g.userData.taille = [R * 3, 1.8, R * 2];
     } else g = modelePret(o.type) ? modele(T, o.type, o, (o.id || "").length * 7 + objets.indexOf(o))
-      : (FABRIQUES[o.type] || FABRIQUES.voiture)(T, o);
+      // (06/12, Fort Hood : fenêtres allumées en plein jour) : un bâtiment s'allume seulement la nuit
+      : (FABRIQUES[o.type] || FABRIQUES.voiture)(T, { ...o, nuit: o.nuit ?? ((sc.moment || "soir") !== "jour") });
     scene.add(g); groupes[o.id] = g;
     const ombre = new T.Mesh(new T.CircleGeometry(1, 24), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
     ombre.rotation.x = -Math.PI / 2; ombre.position.y = 0.03; const ta = g.userData.taille || [4, 2, 2]; ombre.scale.set(ta[0] * 0.6, ta[2] * 0.75, 1); scene.add(ombre); g.userData.ombre = ombre;
