@@ -463,6 +463,10 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 # (05/12, demande de l'auteur) MOTION DESIGN : l'objet central, les chiffres clés, qui vend quoi à qui…
                 from . import motion
                 coherence.garde(script, "motion design", lambda: motion.appliquer(script, journal), journal)
+                # (06/12, RÈGLE PRINCIPALE de l'auteur) tout ce qui est dit est reconstruit en 3D ou fait en motion design
+                from . import tout_montre
+                coherence.garde(script, "tout ce qui est dit est montré",
+                                lambda: tout_montre.montrer(script, tout_montre.non_montrees(script), journal), journal)
                 coherence.garde(script, "règles physiques (après la mise en scène)",
                                 lambda: physique.appliquer_storyboard(script["animation"], script, journal), journal)
                 h = coherence.note(script)
@@ -606,7 +610,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     def regles_():
         def etat_regles():
             tags = ([f"#{script['serie_hashtag']}"] if script.get("serie_hashtag") else []) + ecrire.hashtags(script, sujet, R)
-            return regles.verifier(script, E["articles"], tags, E.get("duree"), script.get("description") or "", script.get("question"))
+            return regles.verifier(script, E["articles"], tags, E.get("duree"), script.get("description") or "", script.get("question"),
+                                   video=fichier if (anime and not simulation()) else None)
         pbs = etat_regles()
         for tour in range(2):
             if not pbs:

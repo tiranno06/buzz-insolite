@@ -1627,3 +1627,26 @@ garder ce rejeu au vert.**
   l'IA seulement pour les noms qu'aucun dictionnaire ne connaît, réponse gardée si une voix française sait la lire
   (`prononciation._lisible`) ; un nom avec majuscule n'est jamais pris pour un mot ordinaire (« Teter » ≠ « téter »).
   Cache creer.yml `phonetique-v4`.
+
+## RÈGLE PRINCIPALE : tout ce qui est dit est MONTRÉ (06/12, l'auteur après la vidéo Nvidia r9 : « tout ce qui est dit doit être reconstruit en 3D ou fait en motion design »)
+Nvidia r9 (100/100) : 7 planches pour 68 s, figées 10 à 15 s ; contrebande, 11 heures, Alice Huang, 53 M$, assignation jamais
+montrés ; Nvidia illustré par 📰 ; ✓ sur Tim Teter. Valable pour la 3D ET le motion design, pour TOUTES les vidéos :
+- `explication.montre(planche, phrase)` : une planche montre la phrase si elle affiche un nombre dit ou un MOT FORT de la phrase
+  (racine de 5 lettres, hors mots creux `VIDES` et noms) ; un nom seul ne suffit que pour une phrase presque vide. `valider`
+  refuse une planche qui ne montre aucune de ses phrases, `couvrir` la remplace par la planche sûre.
+- **Une planche par phrase** (2 si très courtes, 26 mots au plus) ; consigne de l'IA réécrite (« TOUT CE QUI EST DIT EST MONTRÉ »).
+- **Nouvelles planches qui racontent** (`explication.js`) : `trajet` (A → pays avec drapeau, objets qui voyagent, tampon
+  CONTREBANDE), `reseau` (qui est lié à qui, lien suspect rouge « ? »), `audition` (tribune d'élus, témoin, bulle de la vraie
+  phrase, horloge de la durée, À HUIS CLOS), `argent` (billets, compteur de la somme), `document` (feuille qui s'écrit, DE / À,
+  tampon), `chronologie`, `mot` (mots forts surlignés). Le secours sans IA (`secours`) les choisit d'après le texte (bilan →
+  argent → justice → trajet → réseau → audition → élu qui parle → document → formes du motion design → durée → personne →
+  date → mots) ; « Il / Elle » = la personne d'avant ; deux planches de suite jamais identiques (`identique` compare tout).
+- **Calé sur la voix** (`explication.caler`, `realisateur.pour_rendu`) : chaque morceau d'une planche apparaît quand son mot est
+  dit (`pl["a"]`, aussi dans motion.js) ; caméra qui avance et dérive, 4 transitions (glisse, zoom, monte, rideau), éclair.
+- `robot/tout_montre.py` : `non_montrees` (phrase sans planche qui la montre ; en 3D : ni geste, ni étiquette, ni encadré) →
+  `montrer` (planche refaite ; en 3D animation de coin posée, appliqué aussi d'office après le motion design, SOUS GARDE) ;
+  `ecrans_figes` sur la vidéo FINIE (ffmpeg, zone de l'action y 430-1230, écart < 3,0 en motion design / < 1,0 en 3D pendant
+  4 s ou plus ; r9 : 4 passages figés, nouvelle version : 0) → `relancer` (2e image au milieu de la phrase).
+  Règles « non_montre » et « ecran_fige » (`regles.verifier(video=)`) : graves, réparées, sinon jamais publiée.
+- Petits défauts : coupe de phrase après une citation fermée (« … nettoyage. » Tim Teter… ») ; ✓ / ✗ seulement sur un mot
+  entier (« pour » ≠ « pourrait ») ; « 1er décembre ». Tests : `tests/test_tout_montre.py`.

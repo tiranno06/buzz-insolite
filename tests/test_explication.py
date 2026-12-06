@@ -41,9 +41,11 @@ class TestMotionDesignPleinEcran(unittest.TestCase):
         pls = a["scenes"][0]["planches"]
         self.assertEqual(sorted(k for p in pls for k in p["phrases"]), list(range(len(T) - 1)))
         formes = {p["phrases"][0]: p["forme"] for p in pls}
-        self.assertEqual(formes[1], "duree")
+        self.assertIn(formes[1], ("duree", "audition"))     # (06/12) l'audition montre aussi l'horloge des 11 heures
+        if formes[1] == "audition":
+            self.assertIn("11", str([p for p in pls if p["phrases"][0] == 1][0].get("valeur")))
         self.assertEqual(formes[4], "bourse")
-        self.assertEqual(formes[5], "personne")
+        self.assertIn(formes[5], ("personne", "audition"))   # (06/12) la sénatrice qui accuse, face au témoin
         self.assertEqual(a["scenes"][-1]["type"], "question")
 
     def test_rien_d_invente(self):

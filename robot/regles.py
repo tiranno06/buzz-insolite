@@ -12,6 +12,7 @@ que la police n'affiche pas (« 1☒0 », vidéo CAN r11) ; phrase absurde (« 1
 description ; citation en anglais, redite, vie privée non confirmée, remplissage, texte technique à l'écran (06/12).
 """
 import re
+import os
 
 from . import commun, controle, ecrire, ia, nombres
 
@@ -122,10 +123,18 @@ def hors_sujet(ph, articles, script=None):
     return out
 
 
-def verifier(script, articles, hashtags=None, duree=None, description=None, question=None):
-    """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon."""
+def verifier(script, articles, hashtags=None, duree=None, description=None, question=None, video=None):
+    """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon.
+    `video` : la vidéo finie (règle « écran figé »)."""
     ph = script["phrases"]
     pb = []
+    # RÈGLE PRINCIPALE de l'auteur (06/12) : tout ce qui est dit est reconstruit en 3D ou fait en motion design
+    from . import tout_montre as TM
+    for i in TM.non_montrees(script):
+        pb.append(dict(regle="non_montre", ecran=i, message=f"écran {i + 1} : rien de ce qui est dit n'est montré à l'écran"))
+    if video and os.path.exists(video):
+        for i, a, b in TM.ecrans_figes(video, script):
+            pb.append(dict(regle="ecran_fige", ecran=i, message=f"écran {i + 1} : image figée de {a:.0f} à {b:.0f} s"))
     if controle.extraits_perdus(script):
         pb.append(dict(regle="extraits_perdus", ecran=None,
                        message=f"{len(controle.extraits_perdus(script))} extrait(s) de l'événement perdu(s)"))
@@ -303,6 +312,13 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
     a changé, champs changés {"hashtags", "question", "description"})."""
     ph = script["phrases"]
     textes, images_, champs = set(), set(), set()
+    from . import tout_montre as TM
+    a_montrer = sorted({x["ecran"] for x in problemes if x["regle"] == "non_montre" and x.get("ecran") is not None})
+    if a_montrer and TM.montrer(script, a_montrer, journal):
+        images_.add(-1)
+    figes = sorted({x["ecran"] for x in problemes if x["regle"] == "ecran_fige" and x.get("ecran") is not None})
+    if figes and TM.relancer(script, figes, journal):
+        images_.add(-1)
     for pb in problemes:
         r, i = pb["regle"], pb.get("ecran")
         if r == "extraits_perdus":

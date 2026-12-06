@@ -521,7 +521,10 @@ def decouper(script, journal=print):
         if e and e[0].islower():
             p["ecrit"] = e = e[0].upper() + e[1:]
             p["voix"] = (p.get("voix") or e)[:1].upper() + (p.get("voix") or e)[1:]
-        morceaux = _sans_fragments([m for m in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«])", e) if m.strip()])
+        # (06/12, Nvidia r9 : « …l'équipe de nettoyage. » Tim Teter, directeur juridique, a donné… » restait UNE phrase) : une
+        # citation qui se FERME sur un point (« … . » ») est aussi une fin de phrase
+        morceaux = _sans_fragments([m for m in re.split(r"(?:(?<=[.!?])|(?<=[.!?] »)|(?<=[.!?]»)|(?<=[.!?]”))\s+(?=[A-ZÀ-Ý0-9«])", e)
+                                    if m.strip()])
         if len(morceaux) == 1:
             mots = e.split()
             k = _point_de_coupe(mots) if len(mots) > 12 else None

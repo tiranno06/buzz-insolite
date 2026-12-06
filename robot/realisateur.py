@@ -798,8 +798,28 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                 if not ks:
                     continue
                 fin_pl = debuts[ks[-1] + 1] if ks[-1] + 1 < len(debuts) else total
-                pls.append(dict({k2: v for k2, v in pl.items() if k2 != "phrases"},
+                pls.append(dict({k2: v for k2, v in pl.items() if k2 != "phrases"}, _ks=ks,
                                 debut=round(max(0.0, debuts[ks[0]] - a), 3), fin=round(max(0.0, fin_pl - a), 3)))
+            # (06/12) une même phrase partagée par plusieurs planches (relance d'un écran figé) : la phrase est partagée
+            # en parts égales, chaque planche a la sienne
+            i = 0
+            while i < len(pls):
+                j = i
+                while j + 1 < len(pls) and pls[j + 1]["_ks"] == pls[i]["_ks"]:
+                    j += 1
+                if j > i:
+                    d0, d1 = pls[i]["debut"], pls[j]["fin"]
+                    pas = (d1 - d0) / (j - i + 1)
+                    for x in range(i, j + 1):
+                        pls[x]["debut"], pls[x]["fin"] = round(d0 + pas * (x - i), 3), round(d0 + pas * (x - i + 1), 3)
+                i = j + 1
+            from . import explication as EX
+            for pl in pls:                              # (06/12) chaque élément apparaît sur le mot qui le dit
+                pl.pop("_ks", None)
+                d0 = a + pl["debut"]
+                ici = [dict(m=m.get("m"), d=round(float(m.get("d") or 0) - d0, 2)) for m in mots or []
+                       if d0 - 0.05 <= float(m.get("d") or 0) < a + pl["fin"]]
+                EX.caler(pl, ici, pl["fin"] - pl["debut"])
             s["planches"] = pls
             s["mention"] = "Motion design" + (f" · d'après {mention_source}" if mention_source else "")
         if sc["type"] == "carte":

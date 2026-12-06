@@ -155,7 +155,7 @@ def _propre(m, k, forme):
 
 
 VERDICT = re.compile(r"\b(?:vrai|faux|oui|non|autoris|interdit|permis|tenue?s?|r[ée]ussi|[ée]chou|respect|promesses?|"
-                     r"pour|contre|avantages?|inconv[ée]nients?|mythes?|r[ée]alit[ée])", re.I)
+                     r"pour|contre|avantages?|inconv[ée]nients?|mythes?|r[ée]alit[ée])\b", re.I)
 
 
 # ---------------------------------------------------------------- secours sans IA : d'après les mots du texte
