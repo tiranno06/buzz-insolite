@@ -1611,6 +1611,13 @@ export async function creer3d(sc, couche, T) {
       }
       let x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
       x = Math.max(40, Math.min(W - 330, x)); y = Math.max(330, Math.min(H - 520, y));   // jamais coupée au bord de l'écran
+      // (06/12, Nvidia r5 : « voix_off » écrit par-dessus la petite animation « flux ») : pendant qu'une animation occupe un
+      // coin (450 px de large, sous le titre), l'étiquette passe de l'autre côté
+      const zm = (sc.zones_motion || []).find(z => t >= z.debut && t < z.fin);
+      if (zm && y < 1000) {
+        if (zm.cote === "gauche" && x < 34 + 450 + 20) x = 34 + 450 + 30;
+        if (zm.cote !== "gauche" && x + 300 > W - 34 - 450 - 20) x = Math.max(40, W - 34 - 450 - 330);
+      }
       for (let essai = 0; essai < 8; essai++) {
         const gene = places.find(p => Math.abs(p[0] - x) < 260 && Math.abs(p[1] - y) < 44);
         if (!gene) break;
