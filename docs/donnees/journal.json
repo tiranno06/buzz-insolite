@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T04:45:29+01:00",
+   "niveau": "info",
+   "texte": "⚙️ Réglages enregistrés."
+  },
+  {
    "date": "2026-12-06T03:12:32+01:00",
    "niveau": "info",
    "texte": "🔁 « PDG NVIDIA : Espionnage en Chine » refaite (tout) : note 100/100, corrige : « Corrections du 06/12 : motion design (sens figuré), redites, citations traduites, vie privée vérifiée, remplissage, écran propre » — l'ancienne version est remplacée"

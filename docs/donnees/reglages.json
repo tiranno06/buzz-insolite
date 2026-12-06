@@ -35,7 +35,8 @@
   "commentaires_min": 5000,
   "heures": 72,
   "en_pause": {},
-  "sujets_max": 5
+  "sujets_max": 5,
+  "alertes": true
  },
  "video": {
   "voix": "qwen-narrateur",
@@ -58,10 +59,10 @@
  },
  "publication": {
   "mode": "cocher",
-  "auto": false,
+  "auto": true,
   "heures": [
-   "12:30",
-   "19:00"
+   "07:00",
+   "12:00"
   ],
   "compte": "buzz.insolite",
   "chaine": "buzz.insolite",
