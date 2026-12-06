@@ -721,7 +721,7 @@
    "hashtags_viraux": [],
    "medias": 9,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "utilise",
    "vu_le": "2026-12-06T06:06:36+01:00",
    "mots_cles_en": [
     "Fort Hood",
@@ -733,7 +733,8 @@
     "3a74859c97",
     "cefe90e931",
     "32559d1b89"
-   ]
+   ],
+   "video_id": "20261206-132627-1"
   },
   {
    "titre": "L'intelligence artificielle franchit une nouvelle étape",

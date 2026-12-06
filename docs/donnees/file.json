@@ -1,6 +1,200 @@
 {
  "videos": [
   {
+   "id": "20261206-132627-1",
+   "tag": "v-20261206-132627-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-132627-1/buzz-20261206-132627-1.mp4",
+   "titre": "Fort Hood : le tireur fusillé",
+   "accroche": "LE TIREUR FUSILLÉ",
+   "sujet_id": "2e99e3e77d",
+   "sujet": "Fort Hood : la Cour suprême rejette le dernier recours du tireur",
+   "buzz": {
+    "vues": 3323500,
+    "jaime": 190300,
+    "commentaires": 3822,
+    "score": 215
+   },
+   "description": "La Cour suprême américaine a rejeté l'ultime recours de Nidal Hasan, fusillé pour le massacre de Fort Hood. ⚖️",
+   "question": "Et toi, que penses-tu du retour du peloton d'exécution militaire aux États-Unis ?",
+   "hashtags": [
+    "#forthood",
+    "#justice",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 83.5,
+   "sources": [
+    {
+     "media": "military.com",
+     "titre": "Fort Hood Shooter Nidal Hasan Asks Supreme Court to Stop Firing Squad Execution",
+     "lien": "https://www.military.com/fort-hood-shooter-nidal-hasan-asks-supreme-court-to-stop-firing-squad-execution"
+    },
+    {
+     "media": "newsweek.com",
+     "titre": "Supreme Court Clears Way for Execution of Fort Hood Shooter Nidal Hasan",
+     "lien": "https://www.newsweek.com/army-cites-extensive-plans-as-it-urges-scotus-on-fort-hood-execution-12793221"
+    },
+    {
+     "media": "nypost.com",
+     "titre": "Fort Hood terrorist Nidal Hasan’s execution set for Saturday as Supreme Court weighs emergency appeal",
+     "lien": "https://nypost.com/2026/12/03/us-news/fort-hood-terrorist-nidal-hasans-execution-set-for-saturday-as-supreme-court-weighs-emergency-appeal/"
+    },
+    {
+     "media": "stephanelarue.com",
+     "titre": "Nidal Hasan : la cour d’appel relance l’exécution par peloton du tireur de Fort Hood",
+     "lien": "https://stephanelarue.com/nidal-hasan-la-cour-dappel-relance-lexecution-par-peloton-du-tireur-de-fort-hood/"
+    },
+    {
+     "media": "infovaticana.com",
+     "titre": "Nidal Hasan, abattu à Fort Hood après le refus de la Cour suprême d'arrêter l'exécution, la première militaire depuis 1961",
+     "lien": "https://infovaticana.com/fr/2026/12/06/nidal-hasan-fusille-a-fort-hood-apres-le-refus-de-la-cour-supreme-darreter-lexecution-la-premiere-militaire-depuis-1961/"
+    },
+    {
+     "media": "boursorama.com",
+     "titre": "USA-La Cour suprême refuse de suspendre l'exécution du tireur de Fort Hood",
+     "lien": "https://www.boursorama.com/actualite-economique/actualites/usa-la-cour-supreme-refuse-de-suspendre-l-execution-du-tireur-de-fort-hood-56f660a55645305efedb6ca678ebb0f8"
+    },
+    {
+     "media": "ilmessaggero.it",
+     "titre": "Nidal Hasan face à l'exécution à Fort Hood",
+     "lien": "https://www.ilmessaggero.it/fr/nidal_hasan_face_a_l_execution_a_fort_hood-9933150.html"
+    },
+    {
+     "media": "tbsnews.net",
+     "titre": "Fort Hood shooter Nidal Hasan executed after Supreme Court rejects final appeal",
+     "lien": "https://www.tbsnews.net/videos/fort-hood-shooter-nidal-hasan-executed-after-supreme-court-rejects-final-appeal-1624781"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 3,
+    "retirees": 1,
+    "problemes": [
+     "Nombre de chefs d'accusation incorrect (42 au lieu de 45).",
+     "Nom de l'opération non mentionné dans les articles.",
+     "Le tribunal militaire l'a condamné pour 13 counts of premeditated murder et 32 counts of attempted premeditated murder (soit 45 chefs au total, mais le libellé ",
+     "Donald Trump est l'actuel président des États-Unis (et non 'l'ancien' président en 2026 selon les articles)."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 17,
+   "ecrans_total": 17,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Fort Hood, États-Unis",
+   "humeur": "tension",
+   "categorie": "actualite",
+   "texte": [
+    "Il vient d'être passé par les armes sur la base même de son carnage.",
+    "Le 5 novembre 2009, il pénètre armé dans le centre de préparation des soldats au Texas.",
+    "En 10 minutes de folie meurtrière, il abat 13 personnes et blesse plus de 30 camarades.",
+    "Et c'est la toute première fusillade militaire menée par le pays depuis 1945.",
+    "Touché par des policiers civils, il reste paralysé à vie mais n'a jamais exprimé le moindre regret.",
+    "Cet homme, c'est Nidal Hasan, un ancien psychiatre de l'armée américaine âgé de 56 ans.",
+    "En 2013, un tribunal militaire le condamne à mort pour 45 chefs d'accusation, dont 13 de meurtre prémédité et 32 de tentative de meurtre prémédité.",
+    "C'est la première exécution militaire aux États-Unis depuis 1961.",
+    "Le président Donald Trump approuve sa sentence de mort à l'automne 2026.",
+    "Pete Hegseth, le secrétaire à la Défense, propose d'abord de diffuser la sentence en direct.",
+    "Le projet de diffusion est finalement annulé pour éviter un scandale public.",
+    "Un juge fédéral, Anthony Mattivi, suspend d'abord l'ordre pour examiner son droit de contester sa détention.",
+    "Mais 3 magistrats de la cour d'appel annulent ce sursis 2 jours plus tard.",
+    "Ils écrivent : « L'intérêt du gouvernement à exécuter la peine est amplifié par la nature odieuse de ses crimes. »",
+    "L'ACLU, puissante organisation de défense des droits, saisit alors la Cour suprême en catastrophe.",
+    "Son directeur Anthony Romero dénonce une précipitation barbare et une atteinte grave à l'État de droit.",
+    "La Cour suprême des États-Unis rejette pourtant son tout dernier appel sans donner d'explication.",
+    "Et toi, que penses-tu du retour du peloton d'exécution militaire aux États-Unis ? Dis-le en commentaire !"
+   ],
+   "famille": "animal",
+   "histoire": {
+    "faits": 4,
+    "montres": 4
+   },
+   "temoins": {
+    "images": 22,
+    "vu": "en plein jour ; ville, glissières, pont ou échangeur ; végétation : arbres ; camion gris intact (bas cote) ; 2 × police blanc intact (voie droite) ; repères visibles : « BERNIE BECK GATE », « FORT HOOD, TX », « AMERICA'S HAMMER » ; apres : "
+   },
+   "conflits": [],
+   "gabarit": "police_justice",
+   "essai": false,
+   "cree_le": "2026-12-06T14:16:33+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 2,
+     "refus": 4,
+     "erreurs": 8,
+     "restant_demandes": "995",
+     "limite_demandes": "1000",
+     "restant_mots": "1844"
+    },
+    "gemini": {
+     "appels": 41,
+     "refus": 1,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 11,
+     "refus": 70,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 3006,
+   "controles": {
+    "note": 100,
+    "lignes": [
+     {
+      "niveau": "voix",
+      "ecran": 36,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     }
+    ],
+    "sautes": [],
+    "corriges": 1,
+    "restants": 0,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 83313,
+   "durees": {
+    "articles": 0,
+    "ecriture": 154,
+    "texte": 82,
+    "images": 672,
+    "voix": 1333,
+    "montage": 268,
+    "controle_final": 936,
+    "regles": 10,
+    "chef": 145,
+    "reparation": 0,
+    "rangement": 51
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261206-132627-1.json"
+  },
+  {
    "id": "20261206-072558-1",
    "tag": "v-20261206-072558-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-072558-1/buzz-20261206-072558-1.mp4",
