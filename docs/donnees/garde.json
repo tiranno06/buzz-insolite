@@ -2,25 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "monde60",
-    "etape": "auto",
-    "origine": "site",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-06T13:12:21+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
-    "refaire": "20261206-072558-1",
-    "etape": "auto",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-06T13:23:06+01:00",
-   "raison": "reprise après une machine arrêtée"
-  },
-  {
-   "inputs": {
     "format": "buzz",
     "refaire": "20261206-131459-1",
     "etape": "auto",
@@ -63,8 +44,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-06T17:40:49+01:00",
-  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  "le": "2026-12-06T17:43:02+01:00",
+  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {
   "2026-11-25": [
