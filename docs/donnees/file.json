@@ -246,9 +246,9 @@
    "apercu": "donnees/storyboards/20261206-072558-1.json"
   },
   {
-   "id": "20261205-093440-1-r10",
-   "tag": "v-20261205-093440-1-r10",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r10/buzz-20261205-093440-1-r10.mp4",
+   "id": "20261205-093440-1-r11",
+   "tag": "v-20261205-093440-1-r11",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r11/buzz-20261205-093440-1-r11.mp4",
    "titre": "Jensen Huang visé par des soupçons d'espionnage (Alice Huang)",
    "accroche": "JENSEN HUANG VISÉ PAR",
    "sujet_id": "ce7d12b9e5",
@@ -271,7 +271,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 68.1,
+   "duree": 67.9,
    "sources": [
     {
      "media": "Euronews",
@@ -376,26 +376,26 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-06T11:30:58+01:00",
+   "cree_le": "2026-12-06T12:10:57+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 3,
-     "refus": 3,
-     "erreurs": 3,
-     "restant_demandes": "999",
+     "appels": 2,
+     "refus": 0,
+     "erreurs": 0,
+     "restant_demandes": "998",
      "limite_demandes": "1000",
-     "restant_mots": "5566"
+     "restant_mots": "1218"
     },
     "mistral": {
-     "appels": 1,
-     "refus": 14,
+     "appels": 3,
+     "refus": 22,
      "erreurs": 0,
-     "restant_minute": "0"
+     "restant_minute": "1"
     },
     "gemini": {
      "appels": 5,
      "refus": 1,
-     "erreurs": 5
+     "erreurs": 1
     },
     "github": {
      "appels": 0,
@@ -403,12 +403,12 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 2,
-     "refus": 3,
+     "appels": 0,
+     "refus": 1,
      "erreurs": 0
     }
    },
-   "fabrication_s": 2893,
+   "fabrication_s": 1744,
    "controles": {
     "note": 100,
     "lignes": [],
@@ -419,26 +419,26 @@
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 67933,
+   "couverture_ms": 67640,
    "durees": {
-    "images": 48,
-    "voix": 72,
-    "montage": 971,
-    "controle_final": 1621,
-    "regles": 10,
-    "chef": 153,
+    "images": 15,
+    "voix": 113,
+    "montage": 590,
+    "controle_final": 835,
+    "regles": 7,
+    "chef": 145,
     "reparation": 0,
-    "rangement": 46
+    "rangement": 37
    },
    "refaite": {
-    "de": "20261205-093440-1-r9",
+    "de": "20261205-093440-1-r10",
     "etape": "images",
-    "remarque": "Règle principale : tout ce qui est dit est montré, une planche par phrase"
+    "remarque": "Liens du réseau et mise en page corrigés"
    },
    "pire": [],
    "statut": "nouvelle",
-   "refaite_de": "20261205-093440-1-r9",
-   "apercu": "donnees/storyboards/20261205-093440-1-r10.json"
+   "refaite_de": "20261205-093440-1-r10",
+   "apercu": "donnees/storyboards/20261205-093440-1-r11.json"
   },
   {
    "id": "20261205-093626-1",
