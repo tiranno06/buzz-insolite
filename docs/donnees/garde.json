@@ -2,18 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "buzz",
-    "refaire": "20261206-131459-1",
-    "etape": "auto",
-    "remarque": "Réparation automatique d'un défaut grave : vidéo de 49 s : il faut PLUS d'1 minute ; planche 12 : deux planches identiques de suite",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-06T19:19:24+01:00",
-   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
     "refaire": "20261206-153119-1-r1",
     "etape": "auto",
     "origine": "reprise"
@@ -23,7 +11,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-06T21:21:33+01:00",
+  "le": "2026-12-06T21:24:58+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {
