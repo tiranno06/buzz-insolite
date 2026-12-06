@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261206-153119-1",
-   "tag": "v-20261206-153119-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1/buzz-20261206-153119-1.mp4",
+   "id": "20261206-153119-1-r1",
+   "tag": "v-20261206-153119-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r1/buzz-20261206-153119-1-r1.mp4",
    "titre": "Audio Twin : Vrai ou Faux ?",
    "accroche": "AUDIO TWIN : VRAI",
    "sujet_id": "45a81d06b0",
@@ -25,7 +25,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 78.0,
+   "duree": 71.0,
    "sources": [
     {
      "media": "franceinfo.fr",
@@ -90,15 +90,14 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
-    "écran 8 : rien de ce qui est dit n'est montré à l'écran",
     "2 questions dans la vidéo (une seule, à la fin)",
     "chiffre du bilan jamais affiché : 185000 personnes",
     "« 185000 personnes » affiché (phrase 3)",
-    "une seule question, à la fin (phrase 14)",
+    "une seule question, à la fin (phrase 13)",
     "fait introuvable dans les articles : « 185000 personnes » affiché"
    ],
-   "ecrans_illustres": 14,
-   "ecrans_total": 14,
+   "ecrans_illustres": 13,
+   "ecrans_total": 13,
    "format": "vrai_faux",
    "voix": "qwen-narrateur",
    "lieu": "France",
@@ -112,7 +111,6 @@
     "Plus de 185 000 personnes cherchent leur double sur des sites dédiés en quelques jours",
     "Le Wrapped 2026 lance l’Audio Twin le 2 décembre 2026 : un bilan annuel personnalisé des écoutes Spotify proposant un alter ego musical anonyme partageant tes goûts, sans contact possible.",
     "Audio Twin associe anonymement deux auditeurs de pays différents",
-    "Ton Audio Twin est basé sur un artiste principal que tu écoutes souvent et un autre rare dans tes playlists, selon les analyses de Spotify.",
     "Astrid, 31 ans, découvre son Audio Twin à Johannesburg : même 8 artistes écoutés, mais anonymat total.",
     "Spotify utilise des critères précis pour créer ton Audio Twin, mais ne révèle pas tous les détails techniques.",
     "Le Wrapped 2026 ajoute aussi des cartes artistes, un quiz musical et une machine à remonter le temps.",
@@ -127,30 +125,30 @@
     "montres": 1
    },
    "temoins": {
-    "images": 20,
-    "vu": "en plein jour, éclairage public allumé ; ville ; immeubles moyens autour ; végétation : arbres ; repères visibles : « PARK », « enseigne 'PARK' visible », « arc de pierre monumental en arrière-plan » ; pendant : "
+    "images": 0,
+    "vu": ""
    },
    "conflits": [],
    "gabarit": "decouverte",
    "essai": false,
-   "cree_le": "2026-12-06T17:03:34+01:00",
+   "cree_le": "2026-12-06T17:40:12+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 2,
-     "refus": 3,
-     "erreurs": 5,
-     "restant_demandes": "992",
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 62,
+     "restant_demandes": "966",
      "limite_demandes": "1000",
-     "restant_mots": "4552"
+     "restant_mots": "7052"
     },
     "gemini": {
-     "appels": 100,
-     "refus": 5,
-     "erreurs": 2
+     "appels": 38,
+     "refus": 1,
+     "erreurs": 1
     },
     "mistral": {
-     "appels": 17,
-     "refus": 130,
+     "appels": 2,
+     "refus": 31,
      "erreurs": 0,
      "restant_minute": "0"
     },
@@ -165,136 +163,10 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 5535,
+   "fabrication_s": 2021,
    "controles": {
     "note": 49,
     "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 40 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 6,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 7,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 8,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 9,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 10,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "LanguageTool + IA"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 18,
-      "gravite": "grave",
-      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 21,
-      "gravite": "grave",
-      "probleme": "écran 5 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 10 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bilan jamais affiché : 185000 personnes ; « 185000 personnes » affiché (phrase 5) ; une seule question, à la fin (",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 21,
-      "gravite": "grave",
-      "probleme": "écran 4 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bilan jamais affiché : 185000 personnes ; « 185000 personnes » affiché (phrase 4) ; une seule question, à la fin (",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
      {
       "niveau": "regles",
       "ecran": 26,
@@ -312,14 +184,6 @@
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
      },
      {
       "niveau": "histoire",
@@ -331,30 +195,33 @@
      }
     ],
     "sautes": [],
-    "corriges": 16,
-    "restants": 2,
-    "graves_restants": 2
+    "corriges": 2,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 77766,
+   "couverture_ms": 70766,
    "durees": {
-    "articles": 0,
-    "ecriture": 13,
-    "texte": 399,
-    "images": 707,
-    "voix": 1285,
-    "montage": 1321,
-    "controle_final": 127,
-    "regles": 48,
-    "chef": 203,
-    "reparation": 2068,
-    "rangement": 53
+    "images": 0,
+    "voix": 68,
+    "montage": 273,
+    "controle_final": 132,
+    "regles": 247,
+    "chef": 100,
+    "reparation": 1110,
+    "comparaison": 14,
+    "rangement": 60
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261206-153119-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : écran 8 : rien de ce qui est dit n'est montré à l'écran ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261206-153119-1.json"
+   "refaite_de": "20261206-153119-1",
+   "apercu": "donnees/storyboards/20261206-153119-1-r1.json"
   },
   {
    "id": "20261206-142056-1",
