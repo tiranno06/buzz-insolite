@@ -72,6 +72,10 @@ function bulle(cx, s, x, y, larg, t, a0, couleur = "#fff") {
   cx.fillStyle = "#111"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
   ls.forEach((l, i) => { const v = l.slice(0, Math.max(0, reste)); reste -= l.length + 1; cx.fillText(v, x, y + 70 + i * 62); });
   cx.restore();
+  return h;
+}
+function hauteurBulle(cx, s, larg) {
+  cx.save(); cx.font = "800 50px Poppins"; const h = lignesDe(cx, "« " + s + " »", larg - 70).length * 62 + 50; cx.restore(); return h;
 }
 function horloge(cx, x, y, r, t, heures) {
   const p = ease.sortie(prog(t, 0.3, 0.4));
@@ -95,6 +99,8 @@ const PLANCHES = {
     texte(cx, String(pl.nom || "").toUpperCase().slice(0, 22), W / 2, Y + 60, 76, 900, "#fff");
     cx.font = "700 40px Poppins"; lignesDe(cx, pl.role || "", W - 240).slice(0, 2).forEach((l, i) => texte(cx, l, W / 2, Y + 120 + i * 48, 40, 700, "rgba(255,255,255,.85)"));
     if (pl.citation) bulle(cx, pl.citation, W / 2, Y + 240, W - 200, t, 0.8, pl.bulle || "#fff");
+    // (06/12, Nvidia r6 : la pastille « PASSE 11 HEURES D'AUDITION » cachait la bulle) : les pastilles passent SOUS la bulle
+    const yPoints = pl.citation ? Y + 240 + hauteurBulle(cx, pl.citation, W - 200) + 90 : Y + 270;
     if (pl.tampon) {
       const p = ease.ressort(prog(t, 1.3, 0.35)); if (t > 1.3) {
         cx.save(); cx.globalAlpha = borne(prog(t, 1.3, 0.15)); cx.translate(W / 2, Y + 300); cx.rotate(-0.07); cx.scale(mix(2, 1, p), mix(2, 1, p));
@@ -105,7 +111,7 @@ const PLANCHES = {
     }
     (pl.points || []).forEach((q, i) => {           // ce qu'il ou elle fait (accuse, réclame, soutient…)
       const a0 = 0.8 + i * 0.6, p = ease.ressort(prog(t, a0, 0.45)); if (t < a0) return;
-      cx.save(); cx.translate(W / 2, Y + 270 + i * 120); cx.scale(p, p); cx.globalAlpha = borne(prog(t, a0, 0.2));
+      cx.save(); cx.translate(W / 2, yPoints + i * 120); cx.scale(p, p); cx.globalAlpha = borne(prog(t, a0, 0.2));
       cx.font = "900 50px Poppins"; const lw = cx.measureText(q.toUpperCase()).width + 70;
       cx.fillStyle = pl.couleur || ROUGE; cx.beginPath(); cx.roundRect(-lw / 2, -55, lw, 90, 45); cx.fill();
       cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(q.toUpperCase(), 0, 8); cx.restore();
@@ -160,18 +166,17 @@ const PLANCHES = {
     if (pl.conclusion && t > 2.3) { const p = ease.ressort(prog(t, 2.3, 0.4)); cx.save(); cx.translate(W / 2, Y + 400); cx.scale(p, p);
       texte(cx, String(pl.conclusion).toUpperCase().slice(0, 18), 0, 0, 92, 900, JAUNE); cx.restore(); }
   },
-  duel(cx, pl, t) {                                   // deux personnes face à face (barres : qui en fait le plus, sans chiffre)
+  duel(cx, pl, t) {                                   // deux personnes face à face
+    // (06/12, Nvidia r6 : deux barres jaune et bleue qui ne mesuraient RIEN) : plus de barres ; un éclair « face à face »
+    // entre les deux, la couleur dit le camp (vert = soutient, rouge = s'oppose)
     (pl.gens || []).slice(0, 2).forEach((g, i) => {
-      const x = 290 + i * 500, c = g.couleur || [JAUNE, BLEU][i];
-      avatar(cx, x, Y - 200, 110, c, t, i * 0.3);
-      texte(cx, String(g.nom || "").toUpperCase().slice(0, 16), x, Y - 30, 44); texte(cx, String(g.role || "").slice(0, 24), x, Y + 15, 30, 700, "rgba(255,255,255,.85)");
-      if (pl.titre) {
-        const h = 300, p = ease.douce(prog(t, 1 + i * 0.3, 1.2)) * (g.plus ? 0.9 : 0.35);
-        cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.roundRect(x - 60, Y + 60, 120, h, 18); cx.fill();
-        cx.fillStyle = c; cx.beginPath(); cx.roundRect(x - 60, Y + 60 + h * (1 - p), 120, h * p, 18); cx.fill();
-      }
+      const x = 290 + i * 500, c = g.couleur || (g.plus ? VERT : ROUGE);
+      avatar(cx, x, Y - 120, 130, c, t, i * 0.3);
+      texte(cx, String(g.nom || "").toUpperCase().slice(0, 16), x, Y + 70, 48); texte(cx, String(g.role || "").slice(0, 24), x, Y + 118, 32, 700, "rgba(255,255,255,.85)");
     });
-    if (pl.titre) texte(cx, String(pl.titre).toUpperCase().slice(0, 26), W / 2, Y + 430, 50, 900, JAUNE);
+    const p = ease.ressort(prog(t, 0.9, 0.45));
+    if (p > 0) { cx.save(); cx.translate(W / 2 + 15, Y - 120); cx.scale(p, p); texte(cx, "VS", 0, 30, 90, 900, JAUNE); cx.restore(); }
+    if (pl.titre) texte(cx, String(pl.titre).toUpperCase().slice(0, 26), W / 2, Y + 300, 50, 900, JAUNE);
   },
   question(cx, pl, t) {},
 };
