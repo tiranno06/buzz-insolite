@@ -436,9 +436,16 @@
     "remarque": "Liens du réseau et mise en page corrigés"
    },
    "pire": [],
-   "statut": "nouvelle",
+   "statut": "publiee",
    "refaite_de": "20261205-093440-1-r10",
-   "apercu": "donnees/storyboards/20261205-093440-1-r11.json"
+   "apercu": "donnees/storyboards/20261205-093440-1-r11.json",
+   "publiee_le": "2026-12-06T12:17:08+01:00",
+   "buffer": {
+    "id": "6b1544296f7991d6c53be204",
+    "compte": "buzz.insolite",
+    "quand": null,
+    "etiquette_ia": true
+   }
   },
   {
    "id": "20261205-093626-1",
