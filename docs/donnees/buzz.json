@@ -653,8 +653,9 @@
    "hashtags_viraux": [],
    "medias": null,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-06T12:59:54+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-06T12:59:54+01:00",
+   "reserve_le": "2026-12-06T14:17:39+01:00"
   },
   {
    "titre": "Fort Hood : la Cour suprême rejette le dernier recours du tireur",
@@ -779,8 +780,9 @@
    "hashtags_viraux": [],
    "medias": 15,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-06T12:59:54+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-06T12:59:54+01:00",
+   "reserve_le": "2026-12-06T14:17:39+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -841,12 +843,13 @@
    ],
    "medias": 9,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-06T04:52:36+01:00",
    "alias": [
     "398070c698",
     "1a22667a50"
-   ]
+   ],
+   "reserve_le": "2026-12-06T14:17:39+01:00"
   },
   {
    "titre": "Mort par méthanol dans limoncello au Vietnam",
