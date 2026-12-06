@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T13:01:30+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Manifestation après attaque du métro de New York »"
+  },
+  {
    "date": "2026-12-06T12:48:57+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."

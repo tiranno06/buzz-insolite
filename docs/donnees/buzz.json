@@ -1,150 +1,150 @@
 {
- "maj": "2026-12-06T06:07:43+01:00",
- "alertes_maj": 1796556551.280337,
+ "maj": "2026-12-06T13:01:29+01:00",
+ "alertes_maj": 1796558489.9040084,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:01:44+01:00"
+   "le": "2026-12-06T12:55:29+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:01:50+01:00"
+   "le": "2026-12-06T12:55:33+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:01:54+01:00"
+   "le": "2026-12-06T12:55:36+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:00+01:00"
+   "le": "2026-12-06T12:55:40+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:05+01:00"
+   "le": "2026-12-06T12:55:44+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-06T06:02:10+01:00"
+   "le": "2026-12-06T12:55:46+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:15+01:00"
+   "le": "2026-12-06T12:55:50+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:21+01:00"
+   "le": "2026-12-06T12:55:53+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:27+01:00"
+   "le": "2026-12-06T12:55:57+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:33+01:00"
+   "le": "2026-12-06T12:56:00+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:39+01:00"
+   "le": "2026-12-06T12:56:04+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:45+01:00"
+   "le": "2026-12-06T12:56:08+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:02:52+01:00"
+   "le": "2026-12-06T12:56:11+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-06T06:02:56+01:00"
+   "le": "2026-12-06T12:56:14+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:02+01:00"
+   "le": "2026-12-06T12:56:18+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:08+01:00"
+   "le": "2026-12-06T12:56:21+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:13+01:00"
+   "le": "2026-12-06T12:56:24+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:19+01:00"
+   "le": "2026-12-06T12:56:28+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:25+01:00"
+   "le": "2026-12-06T12:56:32+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:30+01:00"
+   "le": "2026-12-06T12:56:35+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:36+01:00"
+   "le": "2026-12-06T12:56:39+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:42+01:00"
+   "le": "2026-12-06T12:56:42+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:47+01:00"
+   "le": "2026-12-06T12:56:45+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:52+01:00"
+   "le": "2026-12-06T12:56:49+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:03:59+01:00"
+   "le": "2026-12-06T12:56:52+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:04:03+01:00"
+   "le": "2026-12-06T12:56:56+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:04:08+01:00"
+   "le": "2026-12-06T12:56:59+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T06:04:13+01:00"
+   "le": "2026-12-06T12:57:02+01:00"
   }
  },
  "lues": 809,
- "retenues": 2,
+ "retenues": 1,
  "sujets": [
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
@@ -274,7 +274,7 @@
    "sous_seuils": false,
    "id": "d19dd7a2f0",
    "score": 1465,
-   "derniere_vue": 1796533584.048865,
+   "derniere_vue": 1796558379.0154173,
    "vues": 18300000,
    "jaime": 1126100,
    "commentaires": 44420,
@@ -296,7 +296,9 @@
     "b904de1d1f",
     "b8aa725e6f",
     "1f30a1ea9b",
-    "1b4e98b26f"
+    "1b4e98b26f",
+    "3e79dcb665",
+    "846d90f0fc"
    ],
    "video_id": "20261205-093626-1"
   },
@@ -442,7 +444,7 @@
    "sous_seuils": true,
    "id": "ce7d12b9e5",
    "score": 413,
-   "derniere_vue": 1796533584.048865,
+   "derniere_vue": 1796558379.0154173,
    "vues": 9000000,
    "jaime": 730000,
    "commentaires": 14032,
@@ -455,7 +457,8 @@
     "1a6790d876",
     "1a6285202f",
     "ec66ce8674",
-    "05d4f11cae"
+    "05d4f11cae",
+    "da39dd2948"
    ],
    "video_id": "20261205-093440-1"
   },
@@ -504,8 +507,8 @@
    ],
    "sous_seuils": true,
    "id": "2bef8ba617",
-   "score": 256,
-   "derniere_vue": 1796533584.048865,
+   "score": 260,
+   "derniere_vue": 1796558379.0154173,
    "vues": 2900000,
    "jaime": 240000,
    "commentaires": 946,
@@ -520,7 +523,8 @@
    "statut": "utilise",
    "vu_le": "2026-12-04T15:34:18+01:00",
    "alias": [
-    "8d68d3cd76"
+    "8d68d3cd76",
+    "386a4b7acd"
    ],
    "video_id": "20261204-160140-1"
   },
@@ -584,7 +588,7 @@
    "sous_seuils": true,
    "id": "64e9033e52",
    "score": 253,
-   "derniere_vue": 1796533584.048865,
+   "derniere_vue": 1796558379.0154173,
    "vues": 2500000,
    "jaime": 163000,
    "commentaires": 3730,
@@ -598,9 +602,59 @@
     "4e6b76c4d3",
     "a6a4c45451",
     "5e8c093fe8",
-    "6dd4114277"
+    "6dd4114277",
+    "db2bd6ccd2",
+    "980d20bed1"
    ],
    "video_id": "20261204-214127-1"
+  },
+  {
+   "titre": "Manifestation après attaque du métro de New York",
+   "resume": "Des protestataires marchent sur le Brooklyn Bridge en hommage à Liang Jie Cai, mort après une attaque dans le métro. L’événement suit sa disparition.",
+   "mots_cles": [
+    "New York",
+    "métro",
+    "protestation",
+    "hommage",
+    "attaque"
+   ],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7715962169002691853",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715962169002691853",
+     "vues": 1300000,
+     "jaime": 168400,
+     "commentaires": 3598,
+     "partages": 4311,
+     "date": 1796512462,
+     "texte": "Protesters rallied together to walk across the Brooklyn Bridge in response to the New York City subway attack that claimed the life of Brooklyn chef Liang Jie Cai, one day after he died from his injuries. CNN’s Mark Morales reports.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715962169002691853?description=1&music_info=1"
+    }
+   ],
+   "mots_cles_en": [
+    "New York",
+    "subway",
+    "protest",
+    "tribute",
+    "attack"
+   ],
+   "sous_seuils": true,
+   "id": "4253d75703",
+   "score": 223,
+   "derniere_vue": 1796558379.0154173,
+   "vues": 1300000,
+   "jaime": 168400,
+   "commentaires": 3598,
+   "hashtags_viraux": [],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-06T12:59:54+01:00"
   },
   {
    "titre": "Fort Hood : la Cour suprême rejette le dernier recours du tireur",
@@ -627,15 +681,43 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715904073819491614?description=1&music_info=1"
+    },
+    {
+     "id": "7715622129810656525",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715622129810656525",
+     "vues": 1100000,
+     "jaime": 73200,
+     "commentaires": 743,
+     "partages": 1147,
+     "date": 1796433288,
+     "texte": "Nidal Hasan, the former Army psychiatrist who killed 13 people and wounded 32 others at Fort Hood in November 2009, is set to be executed by firing squad on Saturday.  One mother tells CNN’s Ed Lavandera she plans to hold a photo of her son, one of those murdered by Hasan, during the execution but has not yet decided if she will watch him die.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715622129810656525?description=1&music_info=1"
+    },
+    {
+     "id": "7715946576778251542",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7715946576778251542",
+     "vues": 923500,
+     "jaime": 32000,
+     "commentaires": 1958,
+     "partages": 1293,
+     "date": 1796508792,
+     "texte": "A US military firing squad has executed Nidal Hasan, who shot dead 13 unarmed US military personnel and injured more than 30 others, at the Fort Hood army base in Texas in 2009. Of those who witnessed the execution, only two members of the media were permitted. The journalists, reporters for Reuters and Fox News, were chosen by Secretary of Defense Pete Hegseth. #USArmy #Military #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715946576778251542?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "2e99e3e77d",
    "score": 215,
-   "derniere_vue": 1796533584.048865,
-   "vues": 1300000,
-   "jaime": 85100,
-   "commentaires": 1121,
+   "derniere_vue": 1796558379.0154173,
+   "vues": 3323500,
+   "jaime": 190300,
+   "commentaires": 3822,
    "hashtags_viraux": [],
    "medias": 9,
    "tendance": null,
@@ -646,7 +728,58 @@
     "Nidal Hasan",
     "execution",
     "Supreme Court"
+   ],
+   "alias": [
+    "3a74859c97",
+    "cefe90e931",
+    "32559d1b89"
    ]
+  },
+  {
+   "titre": "L'intelligence artificielle franchit une nouvelle étape",
+   "resume": "Un progrès significatif dans le domaine de l’IA a été annoncé le 4 décembre. Les détails techniques et implications restent à préciser.",
+   "mots_cles": [
+    "intelligence artificielle",
+    "progrès",
+    "technologie",
+    "innovation"
+   ],
+   "hashtags": [],
+   "insolite": 5,
+   "videos": [
+    {
+     "id": "7715864043356982567",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7715864043356982567",
+     "vues": 1200000,
+     "jaime": 108000,
+     "commentaires": 816,
+     "partages": 6915,
+     "date": 1796489596,
+     "texte": "(04/12) L’IA vient de franchir un cap",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715864043356982567?description=1&music_info=1"
+    }
+   ],
+   "mots_cles_en": [
+    "artificial intelligence",
+    "breakthrough",
+    "technology",
+    "innovation"
+   ],
+   "sous_seuils": true,
+   "id": "89bcf840ad",
+   "score": 133,
+   "derniere_vue": 1796558379.0154173,
+   "vues": 1200000,
+   "jaime": 108000,
+   "commentaires": 816,
+   "hashtags_viraux": [],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-06T12:59:54+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -694,7 +827,7 @@
    "sous_seuils": true,
    "id": "45a81d06b0",
    "score": 103,
-   "derniere_vue": 1796533584.048865,
+   "derniere_vue": 1796558379.0154173,
    "vues": 1900000,
    "jaime": 204300,
    "commentaires": 720,
@@ -710,7 +843,8 @@
    "statut": "nouveau",
    "vu_le": "2026-12-06T04:52:36+01:00",
    "alias": [
-    "398070c698"
+    "398070c698",
+    "1a22667a50"
    ]
   },
   {
@@ -770,64 +904,6 @@
    "vu_le": "2026-12-05T22:43:05+01:00",
    "alias": [
     "5c7ab647a6"
-   ]
-  },
-  {
-   "titre": "Une livreuse émue par des cadeaux laissés devant une porte",
-   "resume": "Une livreuse n'a pas caché sa joie en découvrant une sélection de friandises laissées devant une maison pour les livreurs pendant les fêtes. La vidéo a été vue plus d'un million de fois.",
-   "mots_cles": [
-    "livreuse",
-    "cadeaux",
-    "livreurs",
-    "fêtes"
-   ],
-   "hashtags": [
-    "delivery",
-    "wholesome",
-    "viral",
-    "feelgood",
-    "usa"
-   ],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7715067748547644685",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715067748547644685",
-     "vues": 1500000,
-     "jaime": 300300,
-     "commentaires": 3137,
-     "partages": 14800,
-     "date": 1796304203,
-     "texte": "Her reaction is everything 😭❤️ A delivery driver couldn’t hide her excitement after discovering a thoughtful selection of treats left outside a homeowner’s door for delivery workers during the holiday season. 🎥 Instagram / @seededtable #delivery #wholesome #viral #feelgood #usa ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715067748547644685?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "3fe7afbb37",
-   "score": 25,
-   "derniere_vue": 1796533584.048865,
-   "vues": 1500000,
-   "jaime": 300300,
-   "commentaires": 3137,
-   "hashtags_viraux": [
-    "delivery",
-    "wholesome",
-    "viral",
-    "feelgood",
-    "usa"
-   ],
-   "medias": 0,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-06T06:06:36+01:00",
-   "mots_cles_en": [
-    "delivery driver",
-    "treats",
-    "holiday",
-    "doorstep"
    ]
   }
  ]
