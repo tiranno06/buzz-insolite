@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261205-093440-1-r5",
-   "tag": "v-20261205-093440-1-r5",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r5/buzz-20261205-093440-1-r5.mp4",
-   "titre": "Nvidia : puces volées vers la Chine",
-   "accroche": "PUCES VOLÉES",
+   "id": "20261205-093440-1-r6",
+   "tag": "v-20261205-093440-1-r6",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r6/buzz-20261205-093440-1-r6.mp4",
+   "titre": "PDG NVIDIA : Espionnage en Chine",
+   "accroche": "NVIDIA AU CŒUR DU",
    "sujet_id": "ce7d12b9e5",
    "sujet": "Nvidia : audition sénatoriale sur espionnage chinois",
    "buzz": {
@@ -14,8 +14,8 @@
     "commentaires": 10300,
     "score": 444
    },
-   "description": "Un scandale de chips IA et espionnage chinois. 🔍",
-   "question": "Et toi, tu penses que Jensen savait que les puces étaient détournées ?",
+   "description": "Un PDG sous les projecteurs, des puces, un scandale. 🚨",
+   "question": "Et toi, tu en penses quoi ?",
    "hashtags": [
     "#nvidia",
     "#espionnage",
@@ -23,12 +23,11 @@
     "#techchine",
     "#auditionsenat",
     "#jensenhuang",
-    "#souponsexterieures",
     "#insolite",
     "#actu",
     "#buzz"
    ],
-   "duree": 103.0,
+   "duree": 71.3,
    "sources": [
     {
      "media": "Euronews",
@@ -77,19 +76,20 @@
     }
    ],
    "verification": {
-    "par": "mistral:ministral-14b-2512",
-    "corrigees": 5,
-    "retirees": 4,
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 12,
+    "retirees": 5,
     "problemes": [
-     "Formulation trompeuse : les puces ne sont pas 'volées', elles sont détournées ou introduites en contrebande.",
-     "Date correcte, mais l'audition à huis clos a eu lieu **mardi 3 décembre** (et non le 1er), selon *android-mt.ouest-france.fr* et *journaldunet.com*.",
-     "Huang nie **sciemment** avoir vendu ces puces, mais il admet que des détournements ont eu lieu via des clients tiers (*journaldunet.com*, *android-mt.ouest-fran",
-     "Date et nature de l’audition incorrectes : l’audition à huis clos a eu lieu le mardi 1 decembre 2026, pas le 3 decembre qui était publique.",
-     "Alice Huang n’est pas confirmée comme « ancienne compagne » de Jensen Huang ; les articles la décrivent comme une femme d’affaires liée à un client de Nvidia et",
-     "Aucun article ne mentionne un retard du rapport 10‑Q ; l’affirmation est donc non fondée.",
-     "Les articles indiquent que le comité envisage de subpoena le conseil d’administration, mais pas le secrétaire au Commerce.",
-     "Aucune source ne confirme que Megaspeed a été mise sur liste noire le 23 novembre 2024.",
-     "Les articles ne précisent pas que les sénateurs prévoient de subpoena le conseil d’administration d’ici fin décembre 2026 ; l’affirmation n’est pas vérifiable."
+     "Les articles indiquent que les puces ont été introduites clandestinement EN Chine, et non qu'elles ont fui LA Chine.",
+     "Les articles mentionnent une audition à huis clos d'environ 11 heures mardi 1er décembre devant deux commissions, mais ne précisent pas l'heure exacte de 9h37 n",
+     "Les articles parlent d'une relation extraconjugale et d'une liaison avec Alice Huang, et non de son 'ex-petite amie'.",
+     "La phrase attribuant cette citation exacte (« Your judgment, your trustworthiness, your truthfulness, is coming into serious doubt today ») à Elizabeth Warren e",
+     "La citation de Tim Scott n'est pas traduite correctement (« be part of the cleanup crew » signifie faire partie de l'équipe de nettoyage).",
+     "Les articles mentionnent la création de deux postes (directeur de la conformité et vice-président du renseignement mondial) et le déploiement de Fleet Intellige",
+     "Les articles mentionnent la volonté de subpoena le conseil d'administration de Nvidia, mais ne parlent pas du secrétaire au Commerce.",
+     "Les articles mentionnent le dépôt d'un rapport trimestriel vendredi, mais ne parlent pas d'un 'audit comptable approfondi'.",
+     "Les pourcentages de ventes (15%) et la marge (75%) ne figurent pas dans les articles fournis.",
+     "Les articles indiquent que Megaspeed est devenu partenaire cloud en novembre 2023, mais ne mentionnent pas de placement sur liste noire le 23 novembre 2025."
     ]
    },
    "verifie": true,
@@ -97,72 +97,60 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [],
-   "ecrans_illustres": 26,
-   "ecrans_total": 26,
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
    "format": "buzz",
    "voix": "qwen-narrateur",
-   "lieu": "Washington, DC",
+   "lieu": "Washington, D.C.",
    "humeur": "tension",
    "categorie": "tech",
    "texte": [
-    "Des puces Nvidia ont été détournées vers la Chine.",
-    "Mardi 1 décembre, Jensen Huang est interrogé à huis clos.",
-    "Le rapport trimestriel 10-Q de Nvidia, retardé, sera scruté pour des risques en Asie.",
-    "Un délai suspect après l’audition.",
-    "Il admet sous serment que des puces IA ont été détournées vers la Chine.",
-    "Huang a reconnu sous serment des détournements de puces IA vers la Chine, contrairement à ses déclarations de 2025.",
-    "Alice Huang, une femme d’affaires liée à un client de Nvidia, est soupçonnée d’espionnage pour la Chine.",
-    "« Your judgment, your trustworthiness, your truthfulness, is coming into serious doubt today » – Sen.",
-    "Catherine Cortez Masto.",
-    "Elizabeth Warren accuse Jensen de mensonge et menace de poursuites pénales.",
-    "Tim Scott propose de choisir entre nettoyer ou couvrir le scandale.",
-    "Tim Teter, directeur juridique, fournit des réponses plus détaillées que Huang.",
-    "Nvidia crée deux postes de conformité et lance Fleet Intelligence pour contrer la contrebande.",
-    "Le comité envisage de assignation le conseil d’administration.",
-    "Brian Mast qualifie le témoignage de Tim Teter de « plus franc » que celui de Huang.",
-    "Huang a évoqué une étude interne sur les déploiements de Megaspeed, mais refuse de révéler le nombre de puces vendues.",
-    "Jensen Huang, interrogé sur sa clé de sécurité, avoue ne plus s’en souvenir.",
-    "Il ignore aussi si son adultère a été signalé, comme l’exige la loi.",
-    "Megaspeed, client clé de Nvidia, a signé pour 13,3 milliards de dollars de matériel soumis à sanctions.",
-    "Un montant colossal sous contrôle américain.",
-    "Les sénateurs Ron Wyden et Elizabeth Warren ont exigé, le deux décembre, que Nvidia explique ses ventes à Singapour.",
-    "Ce pays sert souvent de porte d’entrée pour contourner les sanctions.",
-    "Huang reste en poste grâce à un soutien politique fragile.",
-    "La Maison Blanche et Donald Trump le défendent, mais les démocrates pourraient le renverser dès janvier.",
-    "Le Chip Security Act pourrait obliger les fabricants à géolocaliser leurs puces en temps réel.",
-    "Une mesure ciblant Nvidia, accusée de ne pas surveiller Megaspeed.",
-    "Et toi, tu penses que Jensen savait que les puces étaient détournées ? Dis-le en commentaire !"
+    "Huang admet que des puces Nvidia ont été introduites en contrebande en Chine.",
+    "Mardi 1er décembre, Jensen Huang a passé près de 11 heures d'audition à huis clos devant des commissions de la Chambre des représentants.",
+    "Il a été question de sa relation avec Alice Huang, soupçonnée d’avoir des liens avec une agence d’espionnage chinoise.",
+    "La sénatrice Catherine Cortez Masto a déclaré que son jugement et sa véracité étaient désormais douteux.",
+    "Tim Scott a dit : « Si la sécurité nationale était compromise, sciemment ou non, vous pourriez faire partie de l’équipe de nettoyage. »",
+    "Tim Teter, directeur juridique, a donné des réponses plus franches que Huang.",
+    "Nvidia devait déposer son rapport trimestriel auprès des autorités de régulation américaines vendredi.",
+    "Les actions Nvidia ont augmenté de 2,7% après la séance, malgré le scandale.",
+    "Megaspeed est devenu partenaire cloud de Nvidia en novembre 2023.",
+    "Donald Trump défend la réintégration de Huang, créant une fracture partisan ielle.",
+    "Huang a proposé un dispositif de surveillance conjoint entre Nvidia et l'État fédéral.",
+    "Les sénateurs ont exprimé leur méfiance malgré le soutien de Trump.",
+    "Huang a reconnu sous serment que des puces Nvidia avaient été détournées vers la Chine, malgré ses dénégations précédentes.",
+    "Le comité du Sénat a menacé d'assigner en justice le conseil d’administration de Nvidia pour obtenir des éclaircissements sur les détournements de puces vers la Chine.",
+    "Et toi, tu en penses quoi ? Dis-le en commentaire !"
    ],
    "famille": "proces",
    "histoire": {
-    "faits": 2,
-    "montres": 2
+    "faits": 1,
+    "montres": 1
    },
    "temoins": {
     "images": 0,
     "vu": ""
    },
    "conflits": [],
-   "gabarit": "police_justice",
+   "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-06T01:43:06+01:00",
+   "cree_le": "2026-12-06T03:12:32+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 5,
      "refus": 3,
-     "erreurs": 6,
-     "restant_demandes": "999",
+     "erreurs": 10,
+     "restant_demandes": "995",
      "limite_demandes": "1000",
-     "restant_mots": "3448"
+     "restant_mots": "6000"
     },
     "gemini": {
-     "appels": 0,
+     "appels": 3,
      "refus": 2,
      "erreurs": 2
     },
     "mistral": {
-     "appels": 40,
-     "refus": 209,
+     "appels": 11,
+     "refus": 62,
      "erreurs": 0,
      "restant_minute": "0"
     },
@@ -172,12 +160,12 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 8,
-     "refus": 6,
+     "appels": 9,
+     "refus": 8,
      "erreurs": 0
     }
    },
-   "fabrication_s": 5361,
+   "fabrication_s": 2503,
    "controles": {
     "note": 100,
     "lignes": [
@@ -192,56 +180,29 @@
      },
      {
       "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 51 s, il faut plus d'1 minute)",
+      "ecran": 14,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
       "corrige": true,
       "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 12,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 13,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
+      "solution": "corrigé automatiquement"
      },
      {
       "niveau": "texte",
       "ecran": 14,
       "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
       "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 15,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 2,
+      "essais": 3,
       "solution": "phrase réécrite et revérifiée"
      },
      {
       "niveau": "texte",
       "ecran": 17,
       "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
       "corrige": true,
-      "essais": 1,
+      "essais": 3,
       "solution": "phrase réécrite et revérifiée"
      },
      {
@@ -252,45 +213,35 @@
       "corrige": true,
       "essais": 1,
       "solution": "LanguageTool + IA"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 36,
-      "gravite": "moyen",
-      "probleme": "voix et sous-titres ne correspondent pas (40%)",
-      "corrige": true,
-      "essais": 2,
-      "prises": 1,
-      "solution": "voix refaite"
      }
     ],
     "sautes": [],
-    "corriges": 9,
+    "corriges": 5,
     "restants": 0,
     "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 102766,
+   "couverture_ms": 71133,
    "durees": {
-    "texte": 524,
-    "images": 1086,
-    "voix": 1216,
-    "montage": 1299,
-    "controle_final": 1643,
-    "regles": 268,
-    "chef": 359,
+    "texte": 422,
+    "images": 5,
+    "voix": 673,
+    "montage": 615,
+    "controle_final": 313,
+    "regles": 2,
+    "chef": 430,
     "reparation": 0,
-    "rangement": 40
+    "rangement": 35
    },
    "refaite": {
-    "de": "20261205-093440-1-r4",
-    "etape": "texte",
-    "remarque": "Le même aveu de Jensen Huang est dit 3 fois (phrases 4, 10 et 14) : une seule fois. Phrase 14 trop longue. Garder le soutien de Donald Trump s'il est dans les articles (il est bien président en 2026)."
+    "de": "20261205-093440-1-r5",
+    "etape": "tout",
+    "remarque": "Corrections du 06/12 : motion design (sens figuré), redites, citations traduites, vie privée vérifiée, remplissage, écran propre"
    },
    "statut": "nouvelle",
-   "refaite_de": "20261205-093440-1-r4",
-   "apercu": "donnees/storyboards/20261205-093440-1-r5.json"
+   "refaite_de": "20261205-093440-1-r5",
+   "apercu": "donnees/storyboards/20261205-093440-1-r6.json"
   },
   {
    "id": "20261205-093626-1",
