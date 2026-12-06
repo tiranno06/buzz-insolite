@@ -431,10 +431,17 @@
     "rangement": 6
    },
    "refaite": null,
-   "statut": "a_publier",
+   "statut": "publiee",
    "apercu": "donnees/storyboards/20261205-093626-1.json",
    "force": true,
-   "coche_le": "2026-12-05T11:28:50+01:00"
+   "coche_le": "2026-12-05T11:28:50+01:00",
+   "publiee_le": "2026-12-06T07:02:19+01:00",
+   "buffer": {
+    "id": "6b14fa601c202fc1dc5b06b3",
+    "compte": "buzz.insolite",
+    "quand": null,
+    "etiquette_ia": true
+   }
   },
   {
    "id": "20261204-160140-1",

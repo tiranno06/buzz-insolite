@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T07:02:19+01:00",
+   "niveau": "info",
+   "texte": "📤 « John Wayne effacé du nom » publiée sur TikTok (créneau de 07:00)."
+  },
+  {
    "date": "2026-12-06T06:45:11+01:00",
    "niveau": "info",
    "texte": "🔁 « Jensen Huang visé par des soupçons d'espionnage (Alice Huang) » refaite (corriger) : note 100/100 — l'ancienne version est remplacée"
