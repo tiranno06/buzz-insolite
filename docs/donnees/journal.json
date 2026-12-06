@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T15:28:03+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-06T15:27:27+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Manifestation sur le Brooklyn Bridge » (78 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
