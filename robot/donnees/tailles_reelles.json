@@ -1,0 +1,370 @@
+{
+ "_source": "Tailles habituelles relevées sur Wikipédia (fiches des véhicules, animaux, bâtiments et équipements ; 06/12). Wikidata a été essayé : les objets génériques (« voiture », « vache ») n'y ont pas de taille. « l » = plus grande longueur au sol (envergure pour un oiseau), « h » = hauteur.",
+ "tailles": {
+  "aigle": {
+   "min": 1.6,
+   "max": 2.4,
+   "mesure": "l"
+  },
+  "ambulance": {
+   "min": 5,
+   "max": 7.5,
+   "mesure": "l"
+  },
+  "arbre": {
+   "min": 4,
+   "max": 30,
+   "mesure": "h"
+  },
+  "baleine": {
+   "min": 10,
+   "max": 30,
+   "mesure": "l"
+  },
+  "banque": {
+   "min": 6,
+   "max": 30,
+   "mesure": "h"
+  },
+  "barque": {
+   "min": 3,
+   "max": 8,
+   "mesure": "l"
+  },
+  "barriere_chantier": {
+   "min": 1,
+   "max": 3,
+   "mesure": "l"
+  },
+  "bateau": {
+   "min": 12,
+   "max": 40,
+   "mesure": "l"
+  },
+  "batiment": {
+   "min": 10,
+   "max": 60,
+   "mesure": "l"
+  },
+  "batiment_officiel": {
+   "min": 15,
+   "max": 80,
+   "mesure": "l"
+  },
+  "benne": {
+   "min": 1.5,
+   "max": 6,
+   "mesure": "l"
+  },
+  "bulldozer": {
+   "min": 4,
+   "max": 9,
+   "mesure": "l"
+  },
+  "bus": {
+   "min": 10,
+   "max": 18,
+   "mesure": "l"
+  },
+  "camion": {
+   "min": 6,
+   "max": 12,
+   "mesure": "l"
+  },
+  "camionnette": {
+   "min": 4.5,
+   "max": 7,
+   "mesure": "l"
+  },
+  "chat": {
+   "min": 0.4,
+   "max": 0.6,
+   "mesure": "l"
+  },
+  "chateau_eau": {
+   "min": 15,
+   "max": 50,
+   "mesure": "h"
+  },
+  "cheminee": {
+   "min": 15,
+   "max": 150,
+   "mesure": "h"
+  },
+  "cheval": {
+   "min": 2.0,
+   "max": 2.5,
+   "mesure": "l"
+  },
+  "chien": {
+   "min": 0.4,
+   "max": 1.2,
+   "mesure": "l"
+  },
+  "citerne": {
+   "min": 10,
+   "max": 18,
+   "mesure": "l"
+  },
+  "cloture_chantier": {
+   "min": 2,
+   "max": 3.5,
+   "mesure": "l"
+  },
+  "cochon": {
+   "min": 0.9,
+   "max": 1.8,
+   "mesure": "l"
+  },
+  "conteneur": {
+   "min": 6,
+   "max": 12.2,
+   "mesure": "l"
+  },
+  "cuve": {
+   "min": 3,
+   "max": 20,
+   "mesure": "h"
+  },
+  "debris": {
+   "min": 0.3,
+   "max": 2,
+   "mesure": "l"
+  },
+  "entrepot": {
+   "min": 20,
+   "max": 120,
+   "mesure": "l"
+  },
+  "eolienne": {
+   "min": 40,
+   "max": 200,
+   "mesure": "h"
+  },
+  "feu_tricolore": {
+   "min": 2.5,
+   "max": 6,
+   "mesure": "h"
+  },
+  "fusee": {
+   "min": 20,
+   "max": 120,
+   "mesure": "h"
+  },
+  "gratte_ciel": {
+   "min": 50,
+   "max": 400,
+   "mesure": "h"
+  },
+  "gyrophare_chantier": {
+   "min": 0.5,
+   "max": 1.5,
+   "mesure": "h"
+  },
+  "hopital": {
+   "min": 10,
+   "max": 60,
+   "mesure": "h"
+  },
+  "immeuble": {
+   "min": 10,
+   "max": 60,
+   "mesure": "h"
+  },
+  "lama": {
+   "min": 1.5,
+   "max": 2.0,
+   "mesure": "l"
+  },
+  "lampadaire": {
+   "min": 4,
+   "max": 12,
+   "mesure": "h"
+  },
+  "loup": {
+   "min": 1.0,
+   "max": 1.6,
+   "mesure": "l"
+  },
+  "magasin": {
+   "min": 3.5,
+   "max": 15,
+   "mesure": "h"
+  },
+  "maison": {
+   "min": 5,
+   "max": 12,
+   "mesure": "h"
+  },
+  "moto": {
+   "min": 1.8,
+   "max": 2.5,
+   "mesure": "l"
+  },
+  "mouton": {
+   "min": 1.0,
+   "max": 1.5,
+   "mesure": "l"
+  },
+  "oiseau": {
+   "min": 0.15,
+   "max": 0.6,
+   "mesure": "l"
+  },
+  "palmier": {
+   "min": 6,
+   "max": 30,
+   "mesure": "h"
+  },
+  "panneau": {
+   "min": 1.8,
+   "max": 3.5,
+   "mesure": "h"
+  },
+  "panneau_danger": {
+   "min": 2,
+   "max": 3,
+   "mesure": "h"
+  },
+  "panneau_stop": {
+   "min": 2,
+   "max": 3,
+   "mesure": "h"
+  },
+  "panneaux_solaires": {
+   "min": 2,
+   "max": 20,
+   "mesure": "l"
+  },
+  "personne": {
+   "min": 1.5,
+   "max": 2.0,
+   "mesure": "h"
+  },
+  "pile_pont": {
+   "min": 4,
+   "max": 30,
+   "mesure": "h"
+  },
+  "piranha": {
+   "min": 0.15,
+   "max": 0.5,
+   "mesure": "l"
+  },
+  "plot": {
+   "min": 0.3,
+   "max": 1,
+   "mesure": "h"
+  },
+  "poisson": {
+   "min": 0.1,
+   "max": 1.5,
+   "mesure": "l"
+  },
+  "police": {
+   "min": 4.2,
+   "max": 5.2,
+   "mesure": "l"
+  },
+  "pompiers": {
+   "min": 7,
+   "max": 12,
+   "mesure": "l"
+  },
+  "portique": {
+   "min": 5,
+   "max": 9,
+   "mesure": "h"
+  },
+  "poteau": {
+   "min": 7,
+   "max": 15,
+   "mesure": "h"
+  },
+  "poussin": {
+   "min": 0.1,
+   "max": 0.25,
+   "mesure": "l"
+  },
+  "renard": {
+   "min": 0.6,
+   "max": 0.95,
+   "mesure": "l"
+  },
+  "residence": {
+   "min": 8,
+   "max": 40,
+   "mesure": "h"
+  },
+  "rocher": {
+   "min": 0.5,
+   "max": 5,
+   "mesure": "h"
+  },
+  "satellite": {
+   "min": 1,
+   "max": 30,
+   "mesure": "l"
+  },
+  "soldat": {
+   "min": 1.5,
+   "max": 2.0,
+   "mesure": "h"
+  },
+  "taxi": {
+   "min": 4,
+   "max": 5.2,
+   "mesure": "l"
+  },
+  "tgv": {
+   "min": 18,
+   "max": 400,
+   "mesure": "l"
+  },
+  "tracteur": {
+   "min": 3,
+   "max": 6,
+   "mesure": "l"
+  },
+  "train": {
+   "min": 15,
+   "max": 400,
+   "mesure": "l"
+  },
+  "usine_batiment": {
+   "min": 6,
+   "max": 30,
+   "mesure": "h"
+  },
+  "vache": {
+   "min": 2.0,
+   "max": 2.7,
+   "mesure": "l"
+  },
+  "vedette": {
+   "min": 6,
+   "max": 15,
+   "mesure": "l"
+  },
+  "voilier": {
+   "min": 6,
+   "max": 20,
+   "mesure": "l"
+  },
+  "voiture": {
+   "min": 3.5,
+   "max": 5.2,
+   "mesure": "l"
+  },
+  "wagon_citerne": {
+   "min": 10,
+   "max": 20,
+   "mesure": "l"
+  },
+  "zebre": {
+   "min": 2.0,
+   "max": 2.6,
+   "mesure": "l"
+  }
+ }
+}

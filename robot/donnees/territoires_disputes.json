@@ -1,0 +1,1440 @@
+{
+ "_source": "Natural Earth 1:10m Admin 0 disputed areas (domaine public, naturalearthdata.com), fabriqué par outils/territoires_disputes.py",
+ "territoires": [
+  {
+   "nom": "Abkhazia",
+   "nom_fr": "Abkhazie",
+   "noms": [
+    "Abkhazia",
+    "Abkhazie",
+    "Georgia"
+   ],
+   "note": "Self admin.; Claimed by Georgia",
+   "controle_par": "Georgia",
+   "centre": [
+    41.07,
+    42.991
+   ]
+  },
+  {
+   "nom": "Abu Musa I.",
+   "nom_fr": "Abou Moussa",
+   "noms": [
+    "Abou Moussa",
+    "Abu Musa I.",
+    "Iran"
+   ],
+   "note": "Admin. by Iran; Claimed by UAE",
+   "controle_par": "Iran",
+   "centre": [
+    55.033,
+    25.874
+   ]
+  },
+  {
+   "nom": "Abyei",
+   "nom_fr": "Abiyé",
+   "noms": [
+    "Abiyé",
+    "Abyei",
+    "Sudan"
+   ],
+   "note": "Admin. by Sudan; Claimed by South Sudan",
+   "controle_par": "Sudan",
+   "centre": [
+    28.407,
+    9.742
+   ]
+  },
+  {
+   "nom": "Aksai Chin",
+   "nom_fr": "Aksai Chin",
+   "noms": [
+    "Aksai Chin",
+    "China"
+   ],
+   "note": "Admin. by China; Claimed by India",
+   "controle_par": "China",
+   "centre": [
+    79.064,
+    34.683
+   ]
+  },
+  {
+   "nom": "Artsakh",
+   "nom_fr": "Haut-Karabagh",
+   "noms": [
+    "Artsakh",
+    "Azerbaijan",
+    "Haut-Karabagh"
+   ],
+   "note": "Self admin.; Claimed by Azer.",
+   "controle_par": "Azerbaijan",
+   "centre": [
+    46.747,
+    39.975
+   ]
+  },
+  {
+   "nom": "Arunachal Pradesh",
+   "nom_fr": "Arunachal Pradesh",
+   "noms": [
+    "Arunachal Pradesh",
+    "India",
+    "South Tibet"
+   ],
+   "note": "Admin. by India; Claimed by China",
+   "controle_par": "India",
+   "centre": [
+    94.463,
+    28.111
+   ]
+  },
+  {
+   "nom": "Azad Kashmir",
+   "nom_fr": "Azad Cachemire",
+   "noms": [
+    "Azad Cachemire",
+    "Azad Jammu and Kashmir",
+    "Azad Kashmir",
+    "Pakistan"
+   ],
+   "note": "Admin. by Pakistan; Claimed by India",
+   "controle_par": "Pakistan",
+   "centre": [
+    74.328,
+    33.973
+   ]
+  },
+  {
+   "nom": "Bajo Nuevo Bank (Petrel Is.)",
+   "nom_fr": "Banc de Bajo Nuevo",
+   "noms": [
+    "Bajo Nuevo Bank",
+    "Bajo Nuevo Bank (Petrel Is.)",
+    "Bajo Nuevo Bank (Petrel Islands)",
+    "Banc de Bajo Nuevo"
+   ],
+   "note": "Claimed by Colombia, Jamaica, Nicaragua and the United States",
+   "controle_par": "Bajo Nuevo Bank (Petrel Is.)",
+   "centre": [
+    -79.867,
+    15.823
+   ]
+  },
+  {
+   "nom": "Bara Hotii Valleys",
+   "nom_fr": "Vallées de Bara Hotii",
+   "noms": [
+    "Bara Hotii Valleys",
+    "India",
+    "Vallées de Bara Hotii"
+   ],
+   "note": "Admin. by India; Claimed by China",
+   "controle_par": "India",
+   "centre": [
+    80.075,
+    30.72
+   ]
+  },
+  {
+   "nom": "Bassas da India",
+   "nom_fr": "Bassas da India",
+   "noms": [
+    "Bassas da India"
+   ],
+   "note": "Admin. by France; Claimed by Madagascar",
+   "controle_par": "French Southern and Antarctic Lands",
+   "centre": [
+    39.715,
+    -21.471
+   ]
+  },
+  {
+   "nom": "Baykonur",
+   "nom_fr": "Baïkonour",
+   "noms": [
+    "Baikonur",
+    "Baikonur Cosmodrome",
+    "Baykonur",
+    "Baykonur Cosmodrome",
+    "Baïkonour"
+   ],
+   "note": "Leased to Russia by Kazakhstan",
+   "controle_par": "Baykonur Cosmodrome",
+   "centre": [
+    63.384,
+    45.978
+   ]
+  },
+  {
+   "nom": "Belize",
+   "nom_fr": "Belize",
+   "noms": [
+    "Belize"
+   ],
+   "note": "",
+   "controle_par": "Belize",
+   "centre": [
+    -88.372,
+    16.659
+   ]
+  },
+  {
+   "nom": "Bhutan (Chumbi salient)",
+   "nom_fr": "vallée de Chumbi",
+   "noms": [
+    "Bhutan",
+    "Bhutan (Chumbi salient)",
+    "vallée de Chumbi"
+   ],
+   "note": "Admin. by Bhutan; Claimed by China",
+   "controle_par": "Bhutan",
+   "centre": [
+    89.067,
+    27.559
+   ]
+  },
+  {
+   "nom": "Bhutan (northwest valleys)",
+   "nom_fr": "Vallées du Bhoutan",
+   "noms": [
+    "Bhutan",
+    "Bhutan (northwest valleys)",
+    "Vallées du Bhoutan"
+   ],
+   "note": "Admin. by Bhutan; Claimed by China",
+   "controle_par": "Bhutan",
+   "centre": [
+    90.197,
+    28.21
+   ]
+  },
+  {
+   "nom": "Bir Tawil",
+   "nom_fr": "Bir Tawil",
+   "noms": [
+    "Bir Tawil"
+   ],
+   "note": "Between Egypt and Sudan",
+   "controle_par": "Bir Tawil",
+   "centre": [
+    33.633,
+    21.853
+   ]
+  },
+  {
+   "nom": "Bird Island",
+   "nom_fr": "Isla de Aves",
+   "noms": [
+    "Bird Island",
+    "Isla de Aves",
+    "Venezuela"
+   ],
+   "note": "Admin. by Venezuela; Claimed by multiple",
+   "controle_par": "Venezuela",
+   "centre": [
+    -63.639,
+    15.698
+   ]
+  },
+  {
+   "nom": "Br. Indian Ocean Ter.",
+   "nom_fr": "Territoire britannique de l’océan Indien",
+   "noms": [
+    "Br. Indian Ocean Ter.",
+    "British Indian Ocean Territory",
+    "Territoire britannique de l’océan Indien"
+   ],
+   "note": "Admin. by U.K.; Claimed by Mauritius and Seychelles",
+   "controle_par": "British Indian Ocean Territory",
+   "centre": [
+    71.746,
+    -5.942
+   ]
+  },
+  {
+   "nom": "Brazilian Island",
+   "nom_fr": "Ilha Brasileira",
+   "noms": [
+    "Brazilian I.",
+    "Brazilian Island",
+    "Ilha Brasileira"
+   ],
+   "note": "Claimed by Brazil and Uruguay",
+   "controle_par": "Brazilian Island",
+   "centre": [
+    -57.623,
+    -30.188
+   ]
+  },
+  {
+   "nom": "Ceuta",
+   "nom_fr": "Ceuta",
+   "noms": [
+    "Ceuta"
+   ],
+   "note": "",
+   "controle_par": "Spain",
+   "centre": [
+    -5.341,
+    35.887
+   ]
+  },
+  {
+   "nom": "Corner of Artigas",
+   "nom_fr": "Artigas",
+   "noms": [
+    "Artigas",
+    "Corner of Artigas"
+   ],
+   "note": "Admin. by Brazil; Claimed by Uruguay",
+   "controle_par": "Brazil",
+   "centre": [
+    -55.92,
+    -30.969
+   ]
+  },
+  {
+   "nom": "Courantyne Headwaters",
+   "nom_fr": "Courantyne River",
+   "noms": [
+    "Courantyne Headwaters",
+    "Courantyne River",
+    "Guyana"
+   ],
+   "note": "Admin. by Guyana; Claimed by Suriname",
+   "controle_par": "Guyana",
+   "centre": [
+    -57.456,
+    2.432
+   ]
+  },
+  {
+   "nom": "Crimea",
+   "nom_fr": "Crimée",
+   "noms": [
+    "Crimea",
+    "Crimée"
+   ],
+   "note": "Admin. by Russia; Claimed by Ukraine",
+   "controle_par": "Russia",
+   "centre": [
+    34.56,
+    45.3
+   ]
+  },
+  {
+   "nom": "Cyprus U.N. Buffer Zone",
+   "nom_fr": "Zone tampon des Nations unies à Chypre",
+   "noms": [
+    "Cyprus U.N. Buffer Zone",
+    "Zone tampon des Nations unies à Chypre"
+   ],
+   "note": "",
+   "controle_par": "Cyprus No Mans Area",
+   "centre": [
+    33.303,
+    35.089
+   ]
+  },
+  {
+   "nom": "Demchok",
+   "nom_fr": "Demchok",
+   "noms": [
+    "Demchok",
+    "India"
+   ],
+   "note": "Admin. by India; Claimed by China",
+   "controle_par": "India",
+   "centre": [
+    79.358,
+    32.898
+   ]
+  },
+  {
+   "nom": "Diego Garcia NSF",
+   "nom_fr": "Aéroport de Diego Garcia",
+   "noms": [
+    "Aéroport de Diego Garcia",
+    "Diego Garcia NSF",
+    "Diego Garcia Naval Support Facility"
+   ],
+   "note": "Leased to U.S.A by U.K.; Claimed by Mauritius and Seychelles",
+   "controle_par": "British Indian Ocean Territory",
+   "centre": [
+    72.426,
+    -7.329
+   ]
+  },
+  {
+   "nom": "Dokdo",
+   "nom_fr": "rochers Liancourt",
+   "noms": [
+    "Dokdo",
+    "Takeshima, Liancort Rocks",
+    "rochers Liancourt"
+   ],
+   "note": "Admin. by South Korea; Claimed by Japan",
+   "controle_par": "South Korea",
+   "centre": [
+    131.861,
+    37.243
+   ]
+  },
+  {
+   "nom": "Donetsk People's Republic",
+   "nom_fr": "République populaire de Donetsk",
+   "noms": [
+    "Donetsk People's Republic",
+    "République populaire de Donetsk",
+    "Ukraine"
+   ],
+   "note": "Self admin.; Claimed by Ukraine",
+   "controle_par": "Ukraine",
+   "centre": [
+    38.274,
+    47.74
+   ]
+  },
+  {
+   "nom": "Doumera Island",
+   "nom_fr": "île de Douméra",
+   "noms": [
+    "Doumera I.",
+    "Doumera Island",
+    "île de Douméra"
+   ],
+   "note": "Admin. By Eritrea; Claimed by Djibouti",
+   "controle_par": "Eritrea",
+   "centre": [
+    43.146,
+    12.716
+   ]
+  },
+  {
+   "nom": "Dragonja River",
+   "nom_fr": "Dragonja",
+   "noms": [
+    "Dragonja",
+    "Dragonja River"
+   ],
+   "note": "",
+   "controle_par": "Croatia",
+   "centre": [
+    13.614,
+    45.474
+   ]
+  },
+  {
+   "nom": "East Jerusalem",
+   "nom_fr": "Jérusalem Est",
+   "noms": [
+    "East Jerusalem",
+    "Jérusalem Est"
+   ],
+   "note": "Admin. By Israel; Claimed by Palestine",
+   "controle_par": "Israel",
+   "centre": [
+    35.207,
+    31.795
+   ]
+  },
+  {
+   "nom": "Europa Island",
+   "nom_fr": "île Europa",
+   "noms": [
+    "Europa Island",
+    "île Europa"
+   ],
+   "note": "Admin. by France; Claimed by Madagascar",
+   "controle_par": "French Southern and Antarctic Lands",
+   "centre": [
+    40.358,
+    -22.34
+   ]
+  },
+  {
+   "nom": "Falkland Is.",
+   "nom_fr": "îles Malouines",
+   "noms": [
+    "Falkland Is.",
+    "Falkland Islands / Malvinas",
+    "Islas Malvinas",
+    "îles Malouines"
+   ],
+   "note": "Admin. by U.K.; Claimed by Argentina",
+   "controle_par": "Falkland Islands",
+   "centre": [
+    -59.526,
+    -51.974
+   ]
+  },
+  {
+   "nom": "Gaza",
+   "nom_fr": "bande de Gaza",
+   "noms": [
+    "Gaza",
+    "bande de Gaza"
+   ],
+   "note": "",
+   "controle_par": "Palestine",
+   "centre": [
+    34.378,
+    31.397
+   ]
+  },
+  {
+   "nom": "Gibraltar",
+   "nom_fr": "Gibraltar",
+   "noms": [
+    "Gibraltar"
+   ],
+   "note": "Admin. By U.K.; Claimed by Spain",
+   "controle_par": "Gibraltar",
+   "centre": [
+    -5.349,
+    36.126
+   ]
+  },
+  {
+   "nom": "Gilgit-Baltistan",
+   "nom_fr": "Gilgit-Baltistan",
+   "noms": [
+    "Gilgit-Baltistan",
+    "Northern Areas",
+    "Pakistan"
+   ],
+   "note": "Admin. by Pakistan; Claimed by India",
+   "controle_par": "Pakistan",
+   "centre": [
+    74.782,
+    35.776
+   ]
+  },
+  {
+   "nom": "Glorioso Is.",
+   "nom_fr": "îles Glorieuses",
+   "noms": [
+    "Glorioso Is.",
+    "Glorioso Islands",
+    "îles Glorieuses"
+   ],
+   "note": "Admin. by France; Claimed by Madagascar",
+   "controle_par": "French Southern and Antarctic Lands",
+   "centre": [
+    47.297,
+    -11.56
+   ]
+  },
+  {
+   "nom": "Golan Heights",
+   "nom_fr": "Golan",
+   "noms": [
+    "Golan",
+    "Golan Heights"
+   ],
+   "note": "Admin. By Israel; Claimed by Syria",
+   "controle_par": "Israel",
+   "centre": [
+    35.738,
+    33.043
+   ]
+  },
+  {
+   "nom": "Guantanamo Bay USNB",
+   "nom_fr": "base navale de la baie de Guantánamo",
+   "noms": [
+    "Gitmo, GTMO",
+    "Guantanamo Bay USNB",
+    "US Naval Base Guantanamo Bay",
+    "USNB Guantanamo Bay",
+    "base navale de la baie de Guantánamo"
+   ],
+   "note": "Leased to U.S.A. by Cuba; Claimed by Cuba",
+   "controle_par": "US Naval Base Guantanamo Bay",
+   "centre": [
+    -75.164,
+    19.931
+   ]
+  },
+  {
+   "nom": "Halayib Triangle",
+   "nom_fr": "Triangle de Hala'ib",
+   "noms": [
+    "Halayib Triangle",
+    "Triangle de Hala'ib"
+   ],
+   "note": "Admin. by Egypt; Claimed by Sudan",
+   "controle_par": "Egypt",
+   "centre": [
+    35.492,
+    22.567
+   ]
+  },
+  {
+   "nom": "Hans Island",
+   "nom_fr": "île Hans",
+   "noms": [
+    "Greenland",
+    "Hans Island",
+    "île Hans"
+   ],
+   "note": "Admin. by Denmark; Claimed by Canada",
+   "controle_par": "Greenland",
+   "centre": [
+    -66.338,
+    80.827
+   ]
+  },
+  {
+   "nom": "Ilemi Triange",
+   "nom_fr": "Triangle d'Ilemi",
+   "noms": [
+    "Ilemi Triange",
+    "S. Sudan",
+    "South Sudan",
+    "Triangle d'Ilemi"
+   ],
+   "note": "",
+   "controle_par": "South Sudan",
+   "centre": [
+    35.659,
+    4.604
+   ]
+  },
+  {
+   "nom": "Ilemi Triangle",
+   "nom_fr": "Triangle d'Ilemi",
+   "noms": [
+    "Ilemi Triangle",
+    "Kenya",
+    "Triangle d'Ilemi"
+   ],
+   "note": "Admin. by Kenya; Claimed by South Sudan",
+   "controle_par": "Kenya",
+   "centre": [
+    35.081,
+    4.825
+   ]
+  },
+  {
+   "nom": "Isla del Perejil",
+   "nom_fr": "îlot Persil",
+   "noms": [
+    "Isla del Perejil",
+    "Spain",
+    "îlot Persil"
+   ],
+   "note": "Admin. by Spain; Claimed by Morocco",
+   "controle_par": "Spain",
+   "centre": [
+    -5.418,
+    35.913
+   ]
+  },
+  {
+   "nom": "Islas Chafarinas",
+   "nom_fr": "Îles Zaffarines",
+   "noms": [
+    "Islas Chafarinas",
+    "Spain",
+    "Îles Zaffarines"
+   ],
+   "note": "Admin. by Spain; Claimed by Morocco",
+   "controle_par": "Spain",
+   "centre": [
+    -2.432,
+    35.181
+   ]
+  },
+  {
+   "nom": "Israel",
+   "nom_fr": "Israël",
+   "noms": [
+    "Israel",
+    "Israël"
+   ],
+   "note": "",
+   "controle_par": "Israel",
+   "centre": [
+    34.96,
+    31.386
+   ]
+  },
+  {
+   "nom": "Jammu and Kashmir",
+   "nom_fr": "Cachemire",
+   "noms": [
+    "Cachemire",
+    "India",
+    "Jammu and Kashmir"
+   ],
+   "note": "Admin. by India; Claimed by Pakistan",
+   "controle_par": "India",
+   "centre": [
+    76.508,
+    33.898
+   ]
+  },
+  {
+   "nom": "Juan De Nova I.",
+   "nom_fr": "île Juan de Nova",
+   "noms": [
+    "Juan De Nova I.",
+    "Juan De Nova Island",
+    "île Juan de Nova"
+   ],
+   "note": "Admin. by France; Claimed by Madagascar",
+   "controle_par": "French Southern and Antarctic Lands",
+   "centre": [
+    42.742,
+    -17.067
+   ]
+  },
+  {
+   "nom": "Junagadh and Manavadar",
+   "nom_fr": "État de Junagadh",
+   "noms": [
+    "India",
+    "Junagadh and Manavadar",
+    "État de Junagadh"
+   ],
+   "note": "Admin. by India; Claimed by Pakistan",
+   "controle_par": "India",
+   "centre": [
+    70.771,
+    21.256
+   ]
+  },
+  {
+   "nom": "Korean Demilitarized Zone (north)",
+   "nom_fr": "Zone coréenne démilitarisée",
+   "noms": [
+    "Korean DMZ (north)",
+    "Korean Demilitarized Zone (north)",
+    "Zone coréenne démilitarisée"
+   ],
+   "note": "Since 1953 a 2 km buffer north of the military demarcation line, patrolled by North Korea",
+   "controle_par": "North Korea",
+   "centre": [
+    127.486,
+    38.232
+   ]
+  },
+  {
+   "nom": "Korean Demilitarized Zone (south)",
+   "nom_fr": "Zone coréenne démilitarisée",
+   "noms": [
+    "Korean DMZ (south)",
+    "Korean Demilitarized Zone (south)",
+    "Zone coréenne démilitarisée"
+   ],
+   "note": "Since 1953 a 2 km buffer south of the military demarcation line, patrolled by South Korea",
+   "controle_par": "South Korea",
+   "centre": [
+    127.528,
+    38.203
+   ]
+  },
+  {
+   "nom": "Korean islands under UN jurisdiction",
+   "nom_fr": "ligne de limite du Nord",
+   "noms": [
+    "Korean islands under UN jurisdiction",
+    "ligne de limite du Nord"
+   ],
+   "note": "Since 1953 islands south of maritime Northern Limit Line, patrolled by South Korea including Yeonpyeong, Baengnyeong, and Daecheong Is.",
+   "controle_par": "South Korea",
+   "centre": [
+    125.7,
+    37.64
+   ]
+  },
+  {
+   "nom": "Kosovo",
+   "nom_fr": "Kosovo",
+   "noms": [
+    "Kosovo"
+   ],
+   "note": "",
+   "controle_par": "Kosovo",
+   "centre": [
+    20.899,
+    42.554
+   ]
+  },
+  {
+   "nom": "Kuril Is.",
+   "nom_fr": "îles Kouriles",
+   "noms": [
+    "Kuril Is.",
+    "Russia",
+    "îles Kouriles"
+   ],
+   "note": "Admin. by Russia; Claimed by Japan",
+   "controle_par": "Russia",
+   "centre": [
+    147.133,
+    44.465
+   ]
+  },
+  {
+   "nom": "Lawa Headwaters",
+   "nom_fr": "Lawa Headwaters",
+   "noms": [
+    "Fr. Guiana",
+    "French Guiana",
+    "Lawa Headwaters"
+   ],
+   "note": "Admin. by France; Claimed by Suriname",
+   "controle_par": "France",
+   "centre": [
+    -54.294,
+    2.71
+   ]
+  },
+  {
+   "nom": "Luhansk People's Republic",
+   "nom_fr": "République populaire de Louhansk",
+   "noms": [
+    "Luhansk People's Republic",
+    "République populaire de Louhansk",
+    "Ukraine"
+   ],
+   "note": "Self admin.; Claimed by Ukraine",
+   "controle_par": "Ukraine",
+   "centre": [
+    39.124,
+    48.259
+   ]
+  },
+  {
+   "nom": "Matthew and Hunter Is.",
+   "nom_fr": "Île Matthew",
+   "noms": [
+    "Matthew and Hunter Is.",
+    "New Caledonia",
+    "Île Matthew"
+   ],
+   "note": "Admin. by New Caledonia for France; Claimed by Vanuatu",
+   "controle_par": "New Caledonia",
+   "centre": [
+    171.699,
+    -22.372
+   ]
+  },
+  {
+   "nom": "Mayotte",
+   "nom_fr": "Mayotte",
+   "noms": [
+    "Mayotte"
+   ],
+   "note": "Admin. by France; Claimed by Comoros",
+   "controle_par": "France",
+   "centre": [
+    45.167,
+    -12.818
+   ]
+  },
+  {
+   "nom": "Mbane Island",
+   "nom_fr": "Mbanié",
+   "noms": [
+    "Gabon",
+    "Mbane Island",
+    "Mbanié"
+   ],
+   "note": "Admin by Gabon; Claimed by Equatorial Guinea",
+   "controle_par": "Gabon",
+   "centre": [
+    9.38,
+    0.808
+   ]
+  },
+  {
+   "nom": "Melilla",
+   "nom_fr": "Melilla",
+   "noms": [
+    "Melilla"
+   ],
+   "note": "",
+   "controle_par": "Spain",
+   "centre": [
+    -2.94,
+    35.299
+   ]
+  },
+  {
+   "nom": "Mount Scopus",
+   "nom_fr": "mont Scopus",
+   "noms": [
+    "Mount Scopus",
+    "mont Scopus"
+   ],
+   "note": "Admin. By Israel; Claimed by Palestine",
+   "controle_par": "Israel",
+   "centre": [
+    35.245,
+    31.793
+   ]
+  },
+  {
+   "nom": "N. Cyprus",
+   "nom_fr": "Chypre du Nord",
+   "noms": [
+    "Chypre du Nord",
+    "N. Cyprus",
+    "Northern Cyprus"
+   ],
+   "note": "Self admin.; Claimed by Cyprus",
+   "controle_par": "Northern Cyprus",
+   "centre": [
+    33.597,
+    35.347
+   ]
+  },
+  {
+   "nom": "Navassa I.",
+   "nom_fr": "île de la Navasse",
+   "noms": [
+    "Navassa I.",
+    "Navassa Island",
+    "île de la Navasse"
+   ],
+   "note": "Admin. by U.S.A.; Claimed by Haiti",
+   "controle_par": "United States Minor Outlying Islands",
+   "centre": [
+    -75.017,
+    18.406
+   ]
+  },
+  {
+   "nom": "Near Om Parvat",
+   "nom_fr": "Om Parvat",
+   "noms": [
+    "India",
+    "Near Om Parvat",
+    "Om Parvat"
+   ],
+   "note": "Admin. by India; Claimed by Nepal",
+   "controle_par": "India",
+   "centre": [
+    80.944,
+    30.216
+   ]
+  },
+  {
+   "nom": "No Man's Land (Fort Latrun)",
+   "nom_fr": "Fort du No Man's Land",
+   "noms": [
+    "Fort du No Man's Land",
+    "No Man's Land (Fort Latrun)"
+   ],
+   "note": "Admin. By Israel; Claimed by Palestine",
+   "controle_par": "Israel",
+   "centre": [
+    35.036,
+    31.892
+   ]
+  },
+  {
+   "nom": "No Man's Land (Jerusalem)",
+   "nom_fr": "No Man's Land (Jérusalem)",
+   "noms": [
+    "No Man's Land (Jerusalem)",
+    "No Man's Land (Jérusalem)"
+   ],
+   "note": "Admin. By Israel; Claimed by Palestine",
+   "controle_par": "Israel",
+   "centre": [
+    35.234,
+    31.77
+   ]
+  },
+  {
+   "nom": "North Borneo",
+   "nom_fr": "Nord-Bornéo",
+   "noms": [
+    "Malaysia",
+    "Nord-Bornéo",
+    "North Borneo"
+   ],
+   "note": "",
+   "controle_par": "Malaysia",
+   "centre": [
+    117.894,
+    5.793
+   ]
+  },
+  {
+   "nom": "Olivenza",
+   "nom_fr": "Olivence",
+   "noms": [
+    "Olivence",
+    "Olivenza",
+    "Spain"
+   ],
+   "note": "Admin. by Spain; Claimed by Portugal",
+   "controle_par": "Spain",
+   "centre": [
+    -7.132,
+    38.669
+   ]
+  },
+  {
+   "nom": "Paracel Is.",
+   "nom_fr": "Îles Paracels",
+   "noms": [
+    "Paracel Is.",
+    "Paracel Islands",
+    "Îles Paracels"
+   ],
+   "note": "Admin. by China; Claimed by Vietnam and Taiwan",
+   "controle_par": "China",
+   "centre": [
+    111.965,
+    16.376
+   ]
+  },
+  {
+   "nom": "Penon de Alhucemas",
+   "nom_fr": "Peñón de Alhucemas",
+   "noms": [
+    "Penon de Alhucemas",
+    "Peñón de Alhucemas",
+    "Spain"
+   ],
+   "note": "Admin. by Spain; Claimed by Morocco",
+   "controle_par": "Spain",
+   "centre": [
+    -3.901,
+    35.216
+   ]
+  },
+  {
+   "nom": "Peñón de Vélez de la Gomera",
+   "nom_fr": "Peñón de Vélez de la Gomera",
+   "noms": [
+    "Peñón de Vélez de la Gomera",
+    "Spain"
+   ],
+   "note": "Admin. by Spain; Claimed by Morocco",
+   "controle_par": "Spain",
+   "centre": [
+    -4.299,
+    35.172
+   ]
+  },
+  {
+   "nom": "Pinnacle Is.",
+   "nom_fr": "îles Senkaku",
+   "noms": [
+    "Nansei-shoto",
+    "Pinnacle Is.",
+    "Senkaku Is., Diaoyu Is., Diaoyutai Is.",
+    "îles Senkaku"
+   ],
+   "note": "Admin. by Japan; Claimed by China and Taiwan",
+   "controle_par": "Japan",
+   "centre": [
+    124.04,
+    25.835
+   ]
+  },
+  {
+   "nom": "Rockall I.",
+   "nom_fr": "Rockall",
+   "noms": [
+    "Rockall",
+    "Rockall I.",
+    "Scotland"
+   ],
+   "note": "Admin by U.K.; Claimed by Ireland, Denmark, and Iceland",
+   "controle_par": "United Kingdom",
+   "centre": [
+    -13.689,
+    57.597
+   ]
+  },
+  {
+   "nom": "S. Georgia",
+   "nom_fr": "île de Géorgie du Sud",
+   "noms": [
+    "S. Georgia",
+    "South Georgia",
+    "île de Géorgie du Sud"
+   ],
+   "note": "Admin. by U.K.; Claimed by Argentina",
+   "controle_par": "South Georgia and the Islands",
+   "centre": [
+    -38.339,
+    -54.268
+   ]
+  },
+  {
+   "nom": "S. Sandwich Is.",
+   "nom_fr": "Îles Sandwich du Sud",
+   "noms": [
+    "S. Sandwich Is.",
+    "South Sandwich Islands",
+    "Îles Sandwich du Sud"
+   ],
+   "note": "Admin. by U.K.; Claimed by Argentina",
+   "controle_par": "South Georgia and the Islands",
+   "centre": [
+    -27.226,
+    -57.873
+   ]
+  },
+  {
+   "nom": "Samdu Valleys",
+   "nom_fr": "Sandu",
+   "noms": [
+    "India",
+    "Samdu Valleys",
+    "Sandu"
+   ],
+   "note": "Admin. by India; Claimed by China",
+   "controle_par": "India",
+   "centre": [
+    78.563,
+    32.055
+   ]
+  },
+  {
+   "nom": "Sapodilla Cayes",
+   "nom_fr": "Cayes Sapodilla",
+   "noms": [
+    "Cayes Sapodilla",
+    "Sapodilla Cayes"
+   ],
+   "note": "Admin. by Belize; Claimed by Honduras and Guatemala",
+   "controle_par": "Belize",
+   "centre": [
+    -88.291,
+    16.131
+   ]
+  },
+  {
+   "nom": "Scarborough Reef",
+   "nom_fr": "Récif de Scarborough",
+   "noms": [
+    "Récif de Scarborough",
+    "Scarborough Reef"
+   ],
+   "note": "",
+   "controle_par": "Scarborough Reef",
+   "centre": [
+    117.754,
+    15.152
+   ]
+  },
+  {
+   "nom": "Serranilla Bank",
+   "nom_fr": "Banc de Serranilla",
+   "noms": [
+    "Banc de Serranilla",
+    "Serranilla Bank"
+   ],
+   "note": "Claimed by Colombia, Honduras, Nicaragua, and the United States",
+   "controle_par": "Serranilla Bank",
+   "centre": [
+    -78.639,
+    15.865
+   ]
+  },
+  {
+   "nom": "Shaksam Valley",
+   "nom_fr": "vallée de Shaksgam",
+   "noms": [
+    "China",
+    "Shaksam Valley",
+    "vallée de Shaksgam"
+   ],
+   "note": "Admin. by China; Ceded to China by Pakistan; Claimed by India",
+   "controle_par": "China",
+   "centre": [
+    76.707,
+    35.957
+   ]
+  },
+  {
+   "nom": "Shebaa Farms",
+   "nom_fr": "fermes de Chebaa",
+   "noms": [
+    "Shebaa Farms",
+    "fermes de Chebaa"
+   ],
+   "note": "Admin. By Israel; Claimed by Lebanon",
+   "controle_par": "Israel",
+   "centre": [
+    35.675,
+    33.294
+   ]
+  },
+  {
+   "nom": "Siachen Glacier",
+   "nom_fr": "glacier de Siachen",
+   "noms": [
+    "Siachen Glacier",
+    "glacier de Siachen"
+   ],
+   "note": "Claimed by Pakistan and India",
+   "controle_par": "Siachen Glacier",
+   "centre": [
+    77.289,
+    35.379
+   ]
+  },
+  {
+   "nom": "Somaliland",
+   "nom_fr": "Somaliland",
+   "noms": [
+    "Somaliland"
+   ],
+   "note": "Self admin.; Claimed by Somalia",
+   "controle_par": "Somaliland",
+   "centre": [
+    45.793,
+    9.765
+   ]
+  },
+  {
+   "nom": "South Ossetia",
+   "nom_fr": "Ossétie du Sud-Alanie",
+   "noms": [
+    "Georgia",
+    "Ossétie du Sud-Alanie",
+    "South Ossetia"
+   ],
+   "note": "Self admin.; Claimed by Georgia",
+   "controle_par": "Georgia",
+   "centre": [
+    44.104,
+    42.372
+   ]
+  },
+  {
+   "nom": "Southern Patagonian Ice Field",
+   "nom_fr": "champ de glace Sud de Patagonie",
+   "noms": [
+    "Southern Patagonian Ice Field",
+    "champ de glace Sud de Patagonie"
+   ],
+   "note": "Claimed by Chile and Argentina; under survey",
+   "controle_par": "Southern Patagonian Ice Field",
+   "centre": [
+    -73.323,
+    -49.516
+   ]
+  },
+  {
+   "nom": "Spratly Is.",
+   "nom_fr": "Wake",
+   "noms": [
+    "Spratly Is.",
+    "Spratly Islands",
+    "Wake"
+   ],
+   "note": "Claimed by China, Taiwan, Malaysia, the Philippines, and Brunei",
+   "controle_par": "Spratly Islands",
+   "centre": [
+    114.594,
+    9.691
+   ]
+  },
+  {
+   "nom": "Swains Island",
+   "nom_fr": "Swains",
+   "noms": [
+    "American Samoa",
+    "Olohega",
+    "Swains",
+    "Swains Island"
+   ],
+   "note": "Admin. by American Samoa for U.S.A.; Claimed by Tokelau",
+   "controle_par": "American Samoa",
+   "centre": [
+    -171.08,
+    -11.059
+   ]
+  },
+  {
+   "nom": "Taiwan",
+   "nom_fr": "Taïwan",
+   "noms": [
+    "Taiwan",
+    "Taïwan"
+   ],
+   "note": "Self admin.; Claimed by China",
+   "controle_par": "Taiwan",
+   "centre": [
+    120.144,
+    24.147
+   ]
+  },
+  {
+   "nom": "Tiran and Sanafir Is.",
+   "nom_fr": "Sanafir",
+   "noms": [
+    "Sanafir",
+    "Tiran and Sanafir Is.",
+    "Tiran and Sanafir Islands"
+   ],
+   "note": "Admin. by Egypt; Claimed by Saudi Arabia",
+   "controle_par": "Egypt",
+   "centre": [
+    34.611,
+    27.962
+   ]
+  },
+  {
+   "nom": "Tirpani Valleys",
+   "nom_fr": "Tirpani",
+   "noms": [
+    "India",
+    "Tirpani",
+    "Tirpani Valleys"
+   ],
+   "note": "Admin. by India; Claimed by China",
+   "controle_par": "India",
+   "centre": [
+    79.116,
+    31.268
+   ]
+  },
+  {
+   "nom": "Transnistria",
+   "nom_fr": "Transnistrie",
+   "noms": [
+    "Moldova",
+    "Transnistria",
+    "Transnistrie"
+   ],
+   "note": "Self admin.; Claimed by Moldova",
+   "controle_par": "Moldova",
+   "centre": [
+    29.227,
+    47.355
+   ]
+  },
+  {
+   "nom": "Tromelin I.",
+   "nom_fr": "île Tromelin",
+   "noms": [
+    "Tromelin I.",
+    "Tromelin Island",
+    "île Tromelin"
+   ],
+   "note": "Admin. by France; Claimed by Mauritius and the Seychelles",
+   "controle_par": "French Southern and Antarctic Lands",
+   "centre": [
+    54.518,
+    -15.89
+   ]
+  },
+  {
+   "nom": "UNDOF Zone",
+   "nom_fr": "Force des Nations unies chargée d’observer le dégagement",
+   "noms": [
+    "Force des Nations unies chargée d’observer le dégagement",
+    "UNDOF Zone"
+   ],
+   "note": "UN Patrolled Zone in Syria",
+   "controle_par": "Syria",
+   "centre": [
+    35.841,
+    33.088
+   ]
+  },
+  {
+   "nom": "W. Sahara",
+   "nom_fr": "Sahara occidental",
+   "noms": [
+    "Morocco",
+    "Sahara occidental",
+    "W. Sahara"
+   ],
+   "note": "Admin. by Morocco; Claimed by Western Sahara",
+   "controle_par": "Morocco",
+   "centre": [
+    -12.883,
+    24.541
+   ]
+  },
+  {
+   "nom": "Wake Atoll",
+   "nom_fr": "Wake",
+   "noms": [
+    "Wake",
+    "Wake Atoll"
+   ],
+   "note": "Admin. by U.S.A.; Claimed by Marshall Islands",
+   "controle_par": "United States Minor Outlying Islands",
+   "centre": [
+    166.636,
+    19.291
+   ]
+  },
+  {
+   "nom": "West Bank",
+   "nom_fr": "Cisjordanie",
+   "noms": [
+    "Cisjordanie",
+    "West Bank"
+   ],
+   "note": "",
+   "controle_par": "Palestine",
+   "centre": [
+    35.22,
+    31.944
+   ]
+  },
+  {
+   "nom": "West of Essequibo River",
+   "nom_fr": "Guayana Esequiba",
+   "noms": [
+    "Guayana Esequiba",
+    "Guyana",
+    "West of Essequibo River"
+   ],
+   "note": "Admin. by Guyana; Claimed by Venezuela",
+   "controle_par": "Guyana",
+   "centre": [
+    -59.773,
+    4.872
+   ]
+  },
+  {
+   "nom": "﻿Vukovar Island",
+   "nom_fr": "Isla Vukovar",
+   "noms": [
+    "Isla Vukovar",
+    "Vojvodina",
+    "﻿Vukovar Island"
+   ],
+   "note": "",
+   "controle_par": "Croatia",
+   "centre": [
+    19.03,
+    45.352
+   ]
+  },
+  {
+   "nom": "﻿Šarengrad Island",
+   "nom_fr": "Isla Šarengrad",
+   "noms": [
+    "Isla Šarengrad",
+    "Vojvodina",
+    "﻿Šarengrad Island"
+   ],
+   "note": "",
+   "controle_par": "Croatia",
+   "centre": [
+    19.237,
+    45.262
+   ]
+  }
+ ]
+}

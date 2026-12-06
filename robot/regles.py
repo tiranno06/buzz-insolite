@@ -247,9 +247,21 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     # (06/12, Fort Hood) liste de contrôle complète de la 3D, du motion design, de l'habillage et du texte (liste_controle.py) :
     # un défaut bloquant = une règle ; un simple avis est seulement écrit au journal
     from . import liste_controle as LC
+    avis = []
     for x in LC.verifier(script, articles):
         if x.get("bloquant"):
             pb.append({k: v for k, v in x.items() if k != "bloquant"})
+        else:
+            avis.append(x["message"])
+    # (06/12, plan « tout intégrer ») contrôles de la vidéo finie (épilepsie, images figées ou noires, sous-titres) : avis
+    if video and os.path.exists(video):
+        from . import qualite_video as QV
+        for x in QV.verifier(video, script):
+            if LC.bloquant(x["regle"]):
+                pb.append(x)
+            else:
+                avis.append(x["message"])
+    script["_avis"] = sorted(set(avis))           # avis des contrôles « à l'essai » : gardés dans la fiche, jamais bloquants
     if hashtags and LC.est_grave(script) and any(LC.hashtag_leger(h) for h in hashtags) \
             and not any(x["regle"] == "hashtag_leger" for x in pb):
         pb.append(dict(regle="hashtag_leger", ecran=None,

@@ -31,6 +31,9 @@ erreurs :
 Pour chaque erreur, propose UNE correction parmi : {"retirer": n° de l'action}, {"deplacer": n° de l'action, "phrase": nouvelle
 phrase}, {"retirer_objet": "id"}. Réponds uniquement en JSON : {"erreurs": [{"explication": "...", "correction": {...}}]}
 Liste vide s'il n'y a rien à corriger."""
+# (06/12) erreurs physiques des bancs d'essai publics et règles de déontologie des reconstitutions
+from .listes_de_reference import texte_deontologie as _texte_deontologie, texte_lois as _texte_lois  # noqa: E402
+CONSIGNE_REALISATEUR += "\n" + _texte_lois() + "\n" + _texte_deontologie()
 
 CONSIGNE_CHEF = """Tu es rédacteur en chef d'une chaîne TikTok d'actualité. Voici le texte dit dans une vidéo et 6 images prises
 dans l'ordre. Dis s'il y a un défaut GRAVE qui empêche de publier : fait faux ou absurde dans le texte, image vide / noire / cassée,
@@ -45,6 +48,8 @@ contredit un autre passage du texte ou s'il est absurde.
 Réponds uniquement en JSON :
 {"verdict": "publiable" | "a_revoir", "defauts": [{"gravite": "grave" | "mineur", "phrase": 3, "nature": "texte" | "image",
 "explication": "..."}]}"""
+# (06/12) règles de déontologie : un manquement net (détail inventé, vie privée, image prise pour une vraie) = défaut « texte »
+CONSIGNE_CHEF += "\n" + _texte_deontologie()
 
 CONSIGNE_CONFIRMER = """Un relecteur dit qu'une phrase d'une vidéo d'actualité a un défaut GRAVE. Vérifie avec les extraits
 d'articles. Si les articles disent la même chose que la phrase (même fonction, même date, même chiffre), le relecteur SE TROMPE :

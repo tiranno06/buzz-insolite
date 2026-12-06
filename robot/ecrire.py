@@ -20,6 +20,8 @@ On TUTOIE toujours le spectateur (« tu », « imagine », « et toi ? »), jama
 Traduis fidèlement les articles anglais (« firing squad » = « peloton d'exécution », jamais « fusillade ») ; n'invente jamais
 une raison (« pour éviter un scandale ») ; dis QUI agit (« Trump annule le projet », pas « le projet est annulé ») ; chaque
 citation ou jugement est attribué à la personne qui l'a vraiment dit ; un fait ancien (2009) est raconté au passé, à sa place.
+Territoire DISPUTÉ (Crimée, Taïwan, Cachemire, Golan, Sahara occidental, Cisjordanie, Kosovo, Malouines…) : jamais « territoire
+russe » ni « appartient à » ; dis « contrôlé par… », « revendiqué par… », « annexé par… » comme les articles.
 Reste centré sur le SUJET qui buzze : chaque phrase doit en parler (pas de digression sur un autre thème).
 Chaque chiffre, score ou date n'est dit qu'UNE fois (vidéo CAN du 25/11 : « 1-0 » répété dans 3 phrases).
 Chaque FAIT n'est raconté qu'une fois : jamais deux phrases qui disent la même chose (« le camion se renverse à Warraq. Le
@@ -77,7 +79,8 @@ Contrôle aussi la TRADUCTION des mots anglais des articles (faux amis : « secu
 sécurité », jamais « clé de sécurité » ; « to subpoena » = « assigner en justice » ; « chips » = « puces ») et toute citation
 laissée en anglais (à traduire en français, fidèlement). (06/12, Fort Hood) « firing squad » = « peloton d'exécution »
 (jamais « fusillade ») ; « livestream the execution » = diffuser l'EXÉCUTION (pas « la sentence ») ; « eventually » =
-« finalement ». Une RAISON (« pour éviter un scandale », « afin de… ») que les articles ne donnent pas est à retirer ; une
+« finalement ». Un territoire disputé (Crimée, Taïwan, Cachemire, Golan…) n'est jamais dit « appartenant » à un pays : « contrôlé
+par… », « revendiqué par… ». Une RAISON (« pour éviter un scandale », « afin de… ») que les articles ne donnent pas est à retirer ; une
 phrase au passif qui CACHE qui a agi (« le projet est annulé ») nomme l'auteur si les articles le disent (« Trump annule ») ;
 chaque mot entre guillemets ou chaque jugement (« barbare ») est attribué à la personne qui l'a VRAIMENT dit.
 Une phrase HORS SUJET est à RETIRER (correction "") même si elle est vraie : un article mélange parfois plusieurs actualités

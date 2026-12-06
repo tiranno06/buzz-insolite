@@ -3,6 +3,7 @@
   "private": true,
   "description": "Rendu des vidéos 100 % fabriquées (Chromium sans écran, image par image)",
   "dependencies": {
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "gltf-validator": "2.0.0-dev.3.10"
   }
 }

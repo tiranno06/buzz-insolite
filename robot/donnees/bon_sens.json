@@ -1,0 +1,449 @@
+{
+ "_licence": "Extrait de ConceptNet 5.7 (CC BY-SA 4.0, conceptnet.io) et d'ATOMIC 2020 (CC BY 4.0, Allen Institute for AI). Redistribué sous CC BY-SA 4.0. Fabriqué par outils/bon_sens.py.",
+ "objets": {
+  "aigle": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "ambulance": {
+   "peut": {
+    "avancer": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "arbre": {
+   "peut": {
+    "tomber": 6.46,
+    "avancer": 1.0,
+    "bruler": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "foret": 6.83,
+    "ville": 2.0,
+    "place": 2.0,
+    "zoo": 2.0,
+    "campagne": 2.0
+   }
+  },
+  "avion": {
+   "peut": {
+    "heurter": 9.0,
+    "voler": 8.0,
+    "avancer": 6.0,
+    "tomber": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ciel": 26.61,
+    "aeroport": 5.83,
+    "piste": 5.83
+   }
+  },
+  "baleine": {
+   "peut": {
+    "nager": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "mer": 9.83,
+    "riviere": 2.0,
+    "port": 2.0
+   }
+  },
+  "banque": {
+   "peut": {
+    "avancer": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 8.0,
+    "place": 5.0,
+    "campagne": 3.0
+   }
+  },
+  "bateau": {
+   "peut": {
+    "avancer": 8.83,
+    "nager": 2.0,
+    "couler": 1.0,
+    "heurter": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "mer": 19.54,
+    "riviere": 19.08,
+    "port": 18.54,
+    "ville": 2.0,
+    "interieur": 2.0
+   }
+  },
+  "batiment": {
+   "peut": {
+    "tomber": 4.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 13.53,
+    "place": 12.53,
+    "interieur": 1.0
+   }
+  },
+  "bulldozer": {
+   "peut": {
+    "avancer": 4.46
+   },
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "bus": {
+   "peut": {
+    "avancer": 3.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 10.83,
+    "place": 5.83,
+    "route": 5.0,
+    "autoroute": 3.0,
+    "interieur": 2.0
+   }
+  },
+  "camion": {
+   "peut": {
+    "avancer": 2.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 7.0,
+    "autoroute": 6.0,
+    "interieur": 5.0,
+    "route": 2.0
+   }
+  },
+  "camionnette": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "chat": {
+   "peut": {
+    "avancer": 6.0,
+    "fuir": 2.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "interieur": 8.29,
+    "ville": 7.83,
+    "ferme": 7.0,
+    "campagne": 4.0,
+    "zoo": 3.83,
+    "foret": 3.0,
+    "place": 2.0
+   }
+  },
+  "cheval": {
+   "peut": {
+    "avancer": 4.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "campagne": 2.0,
+    "foret": 2.0,
+    "zoo": 2.0
+   }
+  },
+  "chien": {
+   "peut": {
+    "avancer": 10.83
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 11.73,
+    "campagne": 6.9,
+    "interieur": 4.83,
+    "plage": 1.0
+   }
+  },
+  "citerne": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "cochon": {
+   "peut": {},
+   "ne_peut_pas": {
+    "voler": 4.0
+   },
+   "lieux": {}
+  },
+  "entrepot": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "feu_tricolore": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 2.0,
+    "route": 2.0,
+    "place": 2.0
+   }
+  },
+  "foule": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "fusee": {
+   "peut": {
+    "voler": 1.0,
+    "avancer": 1.0
+   },
+   "ne_peut_pas": {
+    "avancer": 1.0
+   },
+   "lieux": {
+    "espace": 2.0
+   }
+  },
+  "helico": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "aeroport": 4.83,
+    "piste": 4.83,
+    "ciel": 2.0
+   }
+  },
+  "hopital": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 6.83,
+    "place": 6.83
+   }
+  },
+  "immeuble": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 4.46,
+    "place": 4.46
+   }
+  },
+  "lama": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "loup": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "foret": 2.0
+   }
+  },
+  "magasin": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 21.93,
+    "place": 21.93,
+    "route": 6.0,
+    "aeroport": 1.0,
+    "piste": 1.0
+   }
+  },
+  "maison": {
+   "peut": {
+    "bruler": 2.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 6.0,
+    "place": 6.0,
+    "route": 3.0
+   }
+  },
+  "moto": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 5.0,
+    "interieur": 5.0
+   }
+  },
+  "mouton": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "campagne": 6.0,
+    "ferme": 3.0
+   }
+  },
+  "mur": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 14.29,
+    "interieur": 14.29
+   }
+  },
+  "oiseau": {
+   "peut": {
+    "voler": 7.66,
+    "tomber": 2.0,
+    "avancer": 2.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ciel": 19.1,
+    "foret": 9.12,
+    "campagne": 8.83,
+    "ville": 4.0,
+    "mer": 3.0,
+    "port": 3.0
+   }
+  },
+  "panneau": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 7.0,
+    "place": 7.0,
+    "route": 2.0,
+    "autoroute": 2.0
+   }
+  },
+  "personne": {
+   "peut": {
+    "avancer": 69.46,
+    "parler": 37.0,
+    "tomber": 6.0,
+    "heurter": 4.0,
+    "exploser": 2.0,
+    "voler": 2.0,
+    "nager": 2.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 15.12,
+    "campagne": 11.12,
+    "interieur": 10.46,
+    "zoo": 5.0,
+    "aeroport": 3.83,
+    "piste": 3.83,
+    "usine": 2.0,
+    "ferme": 2.0,
+    "stade": 2.0
+   }
+  },
+  "poisson": {
+   "peut": {
+    "nager": 5.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "riviere": 28.43,
+    "mer": 20.12,
+    "port": 12.49,
+    "ferme": 5.0
+   }
+  },
+  "police": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {}
+  },
+  "poussin": {
+   "peut": {
+    "voler": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ferme": 2.0,
+    "campagne": 2.0
+   }
+  },
+  "renard": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "campagne": 5.83,
+    "montagne": 2.0,
+    "ville": 2.0
+   }
+  },
+  "satellite": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "espace": 12.93
+   }
+  },
+  "taxi": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 4.83,
+    "place": 4.83,
+    "aeroport": 4.46,
+    "piste": 4.46,
+    "gare": 3.83,
+    "route": 2.0
+   }
+  },
+  "train": {
+   "peut": {
+    "freiner": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "zoo": 2.0
+   }
+  },
+  "vache": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "campagne": 6.9
+   }
+  },
+  "voiture": {
+   "peut": {
+    "avancer": 42.54,
+    "heurter": 11.33,
+    "bruler": 1.0
+   },
+   "ne_peut_pas": {},
+   "lieux": {
+    "ville": 37.24,
+    "autoroute": 23.47,
+    "place": 13.94,
+    "route": 12.93,
+    "interieur": 5.9
+   }
+  },
+  "zebre": {
+   "peut": {},
+   "ne_peut_pas": {},
+   "lieux": {
+    "zoo": 7.0
+   }
+  }
+ },
+ "chronologie": {
+  "heurter>hopital": 9,
+  "heurter>secours": 5,
+  "bruler>heurter": 4,
+  "bruler>fuir": 3,
+  "secours>hopital": 2,
+  "heurter>deverser": 2,
+  "heurter>bruler": 2,
+  "bruler>enquete": 2
+ }
+}

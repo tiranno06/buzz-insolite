@@ -358,13 +358,16 @@ def appliquer(sc, journal=print, texte="", phrases=None):
                 x = float(a["vers_position"])
         return x
     # l'épave la plus en arrière sur la voie de l'accident : celui qui a percuté (collé derrière sa cible), sinon la 1re touchée
-    choc = next((a for a in sorted(danger, key=_t) if a["faire"] == "heurter" and a.get("cible") in par_id and a["objet"] in par_id), None)
+    # (06/12, test au hasard) jamais le bulldozer lui-même comme épave (« o0 près de l'épave o0 »)
+    engin = lambda i: (par_id.get(i) or {}).get("type") == "bulldozer"
+    choc = next((a for a in sorted(danger, key=_t) if a["faire"] == "heurter" and a.get("cible") in par_id and a["objet"] in par_id
+                 and not engin(a["objet"]) and not engin(a["cible"])), None)
     if choc:
         c, f = par_id[choc["cible"]], par_id[choc["objet"]]
         epave, pos = f, fin_x(c) - (TAILLE.get(c.get("type"), 6) + TAILLE.get(f.get("type"), 6)) / 2 - 1.5
         voie = c.get("voie")
     else:
-        e = next((par_id[a["objet"]] for a in sorted(danger, key=_t) if types[a["objet"]] in VEHICULES + BATIS), None)
+        e = next((par_id[a["objet"]] for a in sorted(danger, key=_t) if types[a["objet"]] in VEHICULES + BATIS and not engin(a["objet"])), None)
         epave, pos, voie = e, fin_x(e) if e else 0.0, (e or {}).get("voie")
     if epave and voie is not None and epave.get("z") is None:
         # places prises à la fin (véhicules de la route) : l'engin apparaît sur une place LIBRE près de l'épave, puis avance
@@ -378,13 +381,15 @@ def appliquer(sc, journal=print, texte="", phrases=None):
         for o in [o for o in objets if o.get("type") == "bulldozer"]:
             mes = [a for a in actions if a["objet"] == o["id"] and a["faire"] == "avancer"]
             v, x = next(((v, x) for v, x in candidats if libre(v, x)), (voie, bout - 3.2))
+            deja = o.get("voie") == v and o.get("position") == round(x - 4, 1)     # 2e passage : rien à refaire
             o.update(voie=v, position=round(x - 4, 1))
             if mes:
                 mes[0].update(vers_position=round(x, 1), duree=4.0); mes[0].pop("vers_voie", None)
                 for a in mes[1:]:
                     actions.remove(a)
             prises.append((v, x, 6.2))
-            note("V8", f"{o['id']} près de l'épave {epave['id']} (voie {v})")
+            if not deja:
+                note("V8", f"{o['id']} près de l'épave {epave['id']} (voie {v})")
 
     # ---- V9 : la route ROUVERTE (r5 : épaves, foule et secours toujours sur la chaussée, aucune circulation)
     if phrases and not sc.get("accroche") and danger and sc.get("decor") in DECORS_ROUTE:

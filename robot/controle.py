@@ -614,6 +614,9 @@ PANNEAU D'EXPLICATION animé (motion design : puce, chiffres, flèche entre deux
 par-dessus la scène est VOULU : ce n'est jamais un défaut « texte » ni « vide » (05/12).
 Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "flotte" | "camera" | "vide" | "incoherent" | "texte",
 "explication": "…"}]}"""
+# (06/12) liste des erreurs physiques des bancs d'essai publics : un de ces défauts = « incoherent » (ou « flotte »)
+from .listes_de_reference import texte_lois as _texte_lois  # noqa: E402
+CONSIGNE_3D += "\n" + _texte_lois() + "\nUne de ces erreurs bien visible = « incoherent » (« flotte » pour un objet en l'air)."
 
 
 CONSIGNE_MOTION = """Tu contrôles une vidéo TikTok d'actualité en MOTION DESIGN (planches animées : silhouette dessinée d'une

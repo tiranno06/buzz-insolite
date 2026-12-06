@@ -101,7 +101,7 @@ AVIS = {"scene_3d_vide", "style_inadapte"}      # avis (non bloquants) : la caus
 
 class TestChaqueControle(unittest.TestCase):
     def test_chaque_controle_a_son_exemple(self):
-        self.assertEqual(L.CODES - AVIS, set(EXEMPLES()), "chaque contrôle de la liste doit avoir son exemple de test")
+        self.assertEqual(L.CODES - AVIS - L.EN_ESSAI, set(EXEMPLES()), "chaque contrôle de la liste doit avoir son exemple de test")
 
     def test_chaque_exemple_est_trouve(self):
         for code, (s, a) in EXEMPLES().items():

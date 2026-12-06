@@ -124,6 +124,18 @@ jobs:
         with:
           path: ~/.cache/buzz-phonetique
           key: phonetique-v5-${{ steps.mois.outputs.mois }}
+      - name: Retrouver Grammalecte (relecture du français, GPL 3, outil à part)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/buzz-grammalecte
+          key: grammalecte-2.3.0
+      - name: Installer Grammalecte (absent = relecture sautée, jamais bloquant)
+        continue-on-error: true
+        run: |
+          if [ ! -d ~/.cache/buzz-grammalecte/grammalecte ]; then
+            curl -sSfL --retry 3 -o /tmp/grammalecte.zip https://grammalecte.net/zip/Grammalecte-fr-v2.3.0.zip
+            mkdir -p ~/.cache/buzz-grammalecte && unzip -q -o /tmp/grammalecte.zip -d ~/.cache/buzz-grammalecte
+          fi
       - name: Installer ffmpeg
         timeout-minutes: 25
         run: bash outils/installer_ffmpeg.sh
@@ -149,6 +161,10 @@ jobs:
           # PySceneDetect SANS ses dépendances : il réclame opencv-python (OpenCV 5), qui remplacerait l'OpenCV 4 de
           # requirements.txt et casserait l'agrandissement des photos (OpenCV 5 ne lit plus les modèles .pb)
           uv pip install --system -q --no-deps scenedetect==0.7.3 click platformdirs tqdm || pip install -q --no-deps scenedetect==0.7.3 click platformdirs tqdm
+          # IRIS (Electronic Arts, MIT) : contrôle des flashs dangereux pour les épileptiques, SANS ses dépendances pour la même
+          # raison (opencv-python 5) ; scipy installé à part. Absent = contrôle sauté (qualite_video.py)
+          uv pip install --system -q "scipy<2" || pip install -q "scipy<2" || true
+          uv pip install --system -q --no-deps iris-pse-detection==1.1.2 || pip install -q --no-deps iris-pse-detection==1.1.2 || true
       - name: Installer yt-dlp et deno (vraies vidéos du sujet sous licence libre, YouTube Creative Commons)
         run: uv pip install --system -q -U "yt-dlp[default]" || pip install -q -U yt-dlp
       - uses: denoland/setup-deno@v2

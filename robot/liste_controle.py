@@ -59,8 +59,43 @@ CONTROLES = [
     ("commentaires_lecteurs", "sources", "commentaires des lecteurs lus comme l'article (« No sympathy for the Devil. Rigo »)",
                                          "Fort Hood, 06/12", True),
 ]
+# ---- À L'ESSAI (06/12, plan « tout intégrer ») : tirés des grandes bases publiques (ConceptNet, ATOMIC, tailles réelles,
+# Natural Earth, déontologie de la BBC). Ils SIGNALENT seulement (avis au journal et dans `script["_avis"]`) ; un contrôle
+# ne devient bloquant que lorsque l'auteur l'a validé après plusieurs vidéos : Réglages → `controles.valides` (liste de codes).
+CONTROLES += [
+    ("bon_sens_lieu", "3d", "objet jamais vu dans ce décor par les bases de bon sens (bateau dans le désert, poisson sur "
+                            "l'autoroute) : souvent une erreur de décor, parfois l'insolite du jour", "essai 06/12", False),
+    ("bon_sens_action", "3d", "action que les bases disent impossible pour cet objet (« un cochon ne vole pas »)", "essai 06/12", False),
+    ("taille_irreelle", "3d", "objet fabriqué pièce par pièce plus grand ou plus petit que dans la réalité", "essai 06/12", False),
+    ("reconstitution_non_signalee", "habillage", "scène 3D sans la mention « Reconstitution » (BBC, Ofcom : ne pas tromper)",
+                                                 "essai 06/12", False),
+    ("territoire_dispute", "texte", "territoire disputé (Natural Earth) présenté comme appartenant à un pays : dire "
+                                    "« contrôlé par… », « revendiqué par… »", "essai 06/12", False),
+    # vidéo finie (qualite_video.py)
+    ("epilepsie", "video", "plus de 3 flashs par seconde (IRIS d'Electronic Arts, WCAG 2.3.1, ISO 9241-391)", "essai 06/12", False),
+    ("ecran_noir", "video", "plus d'1 s d'écran noir au milieu de la vidéo (ffmpeg blackdetect)", "essai 06/12", False),
+    ("lecture_rapide", "habillage", "phrase écrite trop longue pour être lue (plus de 17 signes par seconde)", "essai 06/12", False),
+    ("fin_de_ligne", "habillage", "texte affiché qui finit par un petit mot (« LE », « DE »)", "essai 06/12", False),
+    ("grammalecte", "texte", "faute d'accord, de confusion ou de typographie trouvée par Grammalecte (« partisan ielle »)",
+                             "essai 06/12", False),
+]
 CODES = {c[0] for c in CONTROLES}
 BLOQUANTS = {c[0] for c in CONTROLES if c[4]}
+EN_ESSAI = {"bon_sens_lieu", "bon_sens_action", "taille_irreelle", "reconstitution_non_signalee", "territoire_dispute",
+            "epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte"}
+
+
+def valides():
+    """Codes à l'essai que l'auteur a rendus bloquants (Réglages → controles.valides)."""
+    try:
+        from .commun import reglages
+        return set((reglages().get("controles") or {}).get("valides") or []) & EN_ESSAI
+    except Exception:
+        return set()
+
+
+def bloquant(code):
+    return code in BLOQUANTS or code in valides()
 
 
 def _plat(t):
@@ -503,6 +538,7 @@ def verifier(script, articles=None):
         legers = [h for h in (script.get("hashtags") or []) if hashtag_leger(h)]
         if legers:
             ajoute("hashtag_leger", None, f"hashtag(s) léger(s) sur un sujet grave : {' '.join(legers)}")
+    pb += essais(script, scenes, ph)
     from . import familles
     if script.get("famille") and familles.famille_verifiee(script["famille"], script) != script["famille"]:
         ajoute("famille_douteuse", None, f"famille « {script['famille']} » que le texte ne soutient pas "
@@ -511,6 +547,112 @@ def verifier(script, articles=None):
 
 
 MENTION_MAX = 110
+
+# ---------- contrôles à l'essai ----------
+# noms des sujets d'objets fabriqués → type de la table des tailles (« barrière » fabriquée = barrière)
+NOMS_TAILLES = {"bus": "bus", "camion": "camion", "voiture": "voiture", "maison": "maison", "train": "train", "bateau": "bateau",
+                "arbre": "arbre", "poteau": "poteau", "conteneur": "conteneur", "cuve": "cuve", "eolienne": "eolienne",
+                "lampadaire": "lampadaire", "panneau": "panneau", "wagon": "wagon_citerne"}
+# un territoire disputé « possédé » : appartient à, fait partie de, territoire russe / chinois…, province de
+POSSESSION = re.compile(r"\b(?:appartien\w*|fait partie d|font partie d|(?:territoire|province|region|ile|iles) "
+                        r"(?:russe|ukrainien\w*|chinois\w*|indien\w*|pakistanais\w*|marocain\w*|israelien\w*|syrien\w*|"
+                        r"japonais\w*|britannique\w*|argentin\w*|espagnol\w*|francais\w*|georgien\w*|azerbaidjanais\w*|"
+                        r"armenien\w*|serbe\w*|turc\w*|chypriote\w*|palestinien\w*|libanais\w*)\b)")
+# noms trop vagues pour dire qu'on parle du territoire (pays entiers, régions voisines, mots courants)
+PAS_UN_TERRITOIRE = {"wake", "israel", "belize", "north borneo", "nord-borneo", "malaysia", "scotland", "vojvodina",
+                     "greenland", "new caledonia", "nansei-shoto", "fr. guiana", "french guiana", "american samoa",
+                     "s. sudan", "south sudan", "dragonja", "dragonja river", "artigas"}
+_TERR = []
+
+
+def territoires():
+    """(nom à chercher, nom français, note) des territoires disputés de Natural Earth (sans les noms de pays entiers)."""
+    if not _TERR:
+        import json
+        import os
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "donnees", "territoires_disputes.json"),
+                      encoding="utf-8") as f:
+                liste = json.load(f).get("territoires") or []
+        except (OSError, ValueError):
+            liste = []
+        pays = {_plat(t.get("controle_par")) for t in liste            # pays qui contrôlent (pas le territoire lui-même)
+                if _plat(t.get("controle_par")) not in {_plat(n) for n in (t.get("noms") or []) + [t.get("nom") or ""]}} | {"spain", "morocco", "india", "china", "pakistan", "russia",
+                                                               "ukraine", "georgia", "moldova", "kenya", "gabon", "sudan",
+                                                               "iran", "azerbaijan", "venezuela", "guyana", "bhutan"}
+        for t in liste:
+            if not t.get("note") and t.get("nom") not in ("Kosovo", "Gaza", "West Bank", "Ceuta", "Melilla"):
+                continue
+            for n in set(t.get("noms") or []) | {t.get("nom_fr") or ""}:
+                n = n.replace("\ufeff", "").strip()
+                if len(n) >= 4 and _plat(n) not in pays and _plat(n) not in PAS_UN_TERRITOIRE and "," not in n:
+                    _TERR.append((_plat(n), t.get("nom_fr") or n, t.get("note") or "statut disputé"))
+    return _TERR
+
+
+def territoire_possede(phrase):
+    """(nom, note) si la phrase présente un territoire disputé comme appartenant à un pays, sinon None."""
+    bas = _plat(phrase)
+    if not POSSESSION.search(bas):
+        return None
+    for n, fr, note in territoires():
+        if re.search(r"(?<![a-z])" + re.escape(n) + r"(?![a-z])", bas):
+            return fr, note
+    return None
+
+
+def essais(script, scenes, ph):
+    """Contrôles à l'essai (bon sens, tailles, mention, territoires) : jamais bloquants tant qu'ils ne sont pas validés."""
+    from . import bon_sens as BS
+    from . import physique as P
+    out = []
+
+    def ajoute(regle, ecran, message, **kw):
+        out.append(dict(regle=regle, ecran=ecran, message=message + " (contrôle à l'essai)", bloquant=bloquant(regle), **kw))
+    for j, sc in enumerate(scenes):
+        if sc.get("type") != "3d":
+            continue
+        decor, vus = sc.get("decor"), set()
+        for o in sc.get("objets") or []:
+            if not isinstance(o, dict):
+                continue
+            t = o.get("type")
+            if t in vus:
+                continue
+            vus.add(t)
+            if BS.inhabituel(t, decor):
+                ajoute("bon_sens_lieu", None, f"{t} dans le décor « {decor} » : jamais vu ensemble par les bases", scene=j)
+            for a in sc.get("actions") or []:
+                if isinstance(a, dict) and a.get("objet") == o.get("id") and BS.ne_peut_pas(t, a.get("faire")) \
+                        and (P.PEUT.get(a.get("faire")) is None or P.PEUT[a.get("faire")](t)):
+                    ajoute("bon_sens_action", a.get("phrase"), f"{t} qui doit « {a.get('faire')} » : impossible d'après les bases", scene=j)
+                    break
+            if t == "sur_mesure":
+                nom = _plat(o.get("nom") or o.get("role") or o.get("id"))
+                cle = next((v for k, v in NOMS_TAILLES.items() if re.search(r"\b" + k, nom)), None)
+                pieces = [p for p in o.get("pieces") or [] if isinstance(p, dict) and isinstance(p.get("taille"), list)
+                          and isinstance(p.get("pos"), list) and len(p["taille"]) == 3 and len(p["pos"]) == 3]
+                if cle and pieces:
+                    try:
+                        xs = [p["pos"][0] - p["taille"][0] / 2 for p in pieces] + [p["pos"][0] + p["taille"][0] / 2 for p in pieces]
+                        zs = [p["pos"][2] - p["taille"][2] / 2 for p in pieces] + [p["pos"][2] + p["taille"][2] / 2 for p in pieces]
+                        msg = BS.taille_fausse(cle, round(max(max(xs) - min(xs), max(zs) - min(zs)), 1), marge=0.5)
+                    except (TypeError, ValueError):
+                        msg = None
+                    if msg:
+                        ajoute("taille_irreelle", None, msg, scene=j)
+        if not sc.get("sans_habillage") and sc.get("mention") is not None and "reconstitution" not in _plat(sc.get("mention")):
+            ajoute("reconstitution_non_signalee", (sc.get("phrases") or [None])[0], "scène 3D sans la mention « Reconstitution »", scene=j)
+    from . import grammalecte_fr as GR
+    gc = GR.correcteur()
+    for i, p in enumerate(ph):
+        for extrait, msg, sugg in (GR.remarques(p, gc) if gc else [])[:2]:
+            ajoute("grammalecte", i, f"écran {i + 1} : « {extrait} » — {msg}" + (f" (« {sugg} » ?)" if sugg else ""))
+        tp = territoire_possede(p)
+        if tp:
+            ajoute("territoire_dispute", i, f"écran {i + 1} : « {tp[0]} » est un territoire disputé ({tp[1]}) : "
+                                            f"dire « contrôlé par… » ou « revendiqué par… »")
+    return out
 
 
 def commentaires(texte):

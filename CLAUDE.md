@@ -1709,3 +1709,41 @@ fait en 3D (figurines immobiles), compteur qui fait défiler « 2 magistrats ».
 - Test `tests/test_liste_controle.py` : un exemple minimal par contrôle (trouvé, puis réparé), rejeu de la vraie vidéo
   (`tests/donnees/rejeu_fort_hood` : 16 défauts trouvés, zéro bloquant après réparation, réparer deux fois ne change rien),
   dessin vérifié avec node. **Toute modification doit garder ce rejeu au vert.**
+
+## Bases publiques de règles et de tests (06/12, plan « tout intégrer », l'auteur : « Vas-y, lance le plan »)
+Après une recherche des banques de règles et de tests existantes. **Règle de sécurité : tout nouveau contrôle commence « à
+l'essai »** (`liste_controle.EN_ESSAI`) : il SIGNALE seulement (avis dans `script["_avis"]`, gardé dans la fiche), jamais
+bloquant ; il devient bloquant quand l'auteur l'a validé après plusieurs vidéos (réglage `controles.valides` = liste de codes,
+lu par `liste_controle.valides()` / `bloquant(code)`).
+- **A. Données recopiées une fois** (rien téléchargé pendant la fabrication) : `robot/donnees/bon_sens.json` (ConceptNet 5.7
+  CC BY-SA 4.0 + ATOMIC 2020 CC BY 4.0, par `outils/bon_sens.py` : ce que chaque objet peut / ne peut pas faire, ses décors
+  habituels) lu par `robot/bon_sens.py` (`inhabituel` : seulement les objets de `JUGES`, décors `PARTOUT` / `VOISINS` jamais
+  signalés) ; `tailles_reelles.json` (tailles habituelles, Wikipédia ; Wikidata essayé, sans tailles pour des classes
+  générales) ; `territoires_disputes.json` (Natural Earth, domaine public, 98 territoires, par `outils/territoires_disputes.py`) ;
+  `robot/listes_de_reference.py` : `LOIS` (erreurs physiques des bancs d'essai VideoPhy-2, PhyGenBench, Physics-IQ, VBench-2.0)
+  ajoutées à `controle.CONSIGNE_3D` et à `equipe.CONSIGNE_REALISATEUR` ; `DEONTOLOGIE` (BBC, Ofcom, Charte de Munich, Charte de
+  Paris sur l'IA) ajoutée au réalisateur critique et au rédacteur en chef ; territoires disputés dans `ecrire.CONSIGNE` /
+  `CONSIGNE_VERIF` (« contrôlé par… », « revendiqué par… », jamais « territoire russe »).
+- **Contrôles à l'essai** (`liste_controle.essais`, `robot/qualite_video.py`, `robot/grammalecte_fr.py`) : `bon_sens_lieu`,
+  `bon_sens_action`, `taille_irreelle` (objet `sur_mesure` hors des tailles réelles, ±50 %), `reconstitution_non_signalee`,
+  `territoire_dispute`, `epilepsie` (IRIS d'Electronic Arts, portage Python MIT `iris-pse-detection` 1.1.2, WCAG 2.3.1 /
+  ISO 9241-391, installé `--no-deps` dans creer.yml : il réclame opencv-python 5 ; son dossier « Results/ » va dans un dossier
+  temporaire), `ecran_noir` (ffmpeg blackdetect), `lecture_rapide` (plus de 26 signes/s avec la voix : nos sous-titres suivent la
+  voix, ~22 mesurés), `fin_de_ligne` (texte affiché qui finit par « LE », « DE »…), `grammalecte` (Grammalecte 2.3.0, GPL 3,
+  téléchargé par creer.yml dans `~/.cache/buzz-grammalecte`, jamais copié dans le dépôt ; espaces insécables, apostrophes et
+  exposants ignorés ; a trouvé « partisan ielle » et « 2,7% » dans Nvidia r6). Sur les rejeux (Nvidia r6, Fort Hood, Gizeh) :
+  3 avis au plus par vidéo.
+- **B. Tests** (`tests/test_references_publiques.py`) : **images de référence du moteur** (`tests/donnees/references_3d` : vraie
+  reconstitution figée sans carte, 8 instants comparés ; écart moyen > 6 OU plus de 0,6 % de pixels nettement différents = le
+  dessin a changé ; nuit au lieu de jour → 24, sous-titres disparus → 1,1 à 1,8 % ; changement VOULU :
+  `REFAIRE_REFERENCES=1 python -m unittest tests.test_references_publiques`, puis regarder les images) ; **validateur officiel
+  Khronos** (`gltf-validator` dans `robot/rendu/package.json`, `outils/valider_modeles.mjs`) : 6 modèles Nature Kit corrigés
+  (nœud enfant déclaré racine, dessin inchangé), les 123 modèles sans erreur ; **tests au hasard** : 2 000 scènes 3D (aucun
+  plantage, aucune action impossible, stable au 4e passage — a trouvé : règle V8 qui plaçait un bulldozer « près de l'épave »
+  … lui-même, et se rejouait à chaque passage) et 300 textes pour `liste_controle.nettoyer` (2e passage sans changement).
+- **Essayés puis ÉCARTÉS** : UTMOS (dépend de fairseq, abandonné, ne s'installe plus en Python 3.12) ; UTMOSv2 (MIT, torch
+  ~1 Go) : repère une voix robotisée (0,6 / 5) et un son qui n'est pas une voix (1,2) mais presque pas une voix très abîmée
+  (3,0 contre 3,2 pour la voix humaine) — Whisper fait déjà mieux ; à revoir pour un contrôle hebdomadaire. AlignScore
+  (anglais seulement, transformers < 5, 2 Go) : article français → « 31 morts » vrai 0,36 contre fait inventé 0,33 ; article
+  anglais → tout à ~0 : inutilisable. Plus tard : C2PA (preuve d'origine du fichier). Jamais : NHTSA, modèles VBench /
+  VideoScore (carte graphique), Prose Storyboard Language.
