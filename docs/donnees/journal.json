@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T10:47:36+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-06T10:47:28+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
