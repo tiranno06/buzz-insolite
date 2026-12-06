@@ -59,7 +59,7 @@
  },
  "publication": {
   "mode": "cocher",
-  "auto": true,
+  "auto": false,
   "heures": [
    "07:00",
    "12:00"
