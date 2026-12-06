@@ -69,7 +69,7 @@
   "heures_auto": true
  },
  "creation": {
-  "auto": false,
+  "auto": true,
   "par_jour": 2,
   "heures": [
    "07:15",
