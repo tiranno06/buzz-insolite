@@ -294,9 +294,9 @@
    "apercu": "donnees/storyboards/20261206-174512-1.json"
   },
   {
-   "id": "20261206-153119-1-r1",
-   "tag": "v-20261206-153119-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r1/buzz-20261206-153119-1-r1.mp4",
+   "id": "20261206-153119-1-r2",
+   "tag": "v-20261206-153119-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r2/buzz-20261206-153119-1-r2.mp4",
    "titre": "Audio Twin : Vrai ou Faux ?",
    "accroche": "AUDIO TWIN : VRAI",
    "sujet_id": "45a81d06b0",
@@ -318,7 +318,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 71.0,
+   "duree": 64.3,
    "sources": [
     {
      "media": "franceinfo.fr",
@@ -386,11 +386,11 @@
     "2 questions dans la vidéo (une seule, à la fin)",
     "chiffre du bilan jamais affiché : 185000 personnes",
     "« 185000 personnes » affiché (phrase 3)",
-    "une seule question, à la fin (phrase 13)",
+    "une seule question, à la fin (phrase 12)",
     "fait introuvable dans les articles : « 185000 personnes » affiché"
    ],
-   "ecrans_illustres": 13,
-   "ecrans_total": 13,
+   "ecrans_illustres": 12,
+   "ecrans_total": 12,
    "format": "vrai_faux",
    "voix": "qwen-narrateur",
    "lieu": "France",
@@ -404,7 +404,6 @@
     "Plus de 185 000 personnes cherchent leur double sur des sites dédiés en quelques jours",
     "Le Wrapped 2026 lance l’Audio Twin le 2 décembre 2026 : un bilan annuel personnalisé des écoutes Spotify proposant un alter ego musical anonyme partageant tes goûts, sans contact possible.",
     "Audio Twin associe anonymement deux auditeurs de pays différents",
-    "Astrid, 31 ans, découvre son Audio Twin à Johannesburg : même 8 artistes écoutés, mais anonymat total.",
     "Spotify utilise des critères précis pour créer ton Audio Twin, mais ne révèle pas tous les détails techniques.",
     "Le Wrapped 2026 ajoute aussi des cartes artistes, un quiz musical et une machine à remonter le temps.",
     "Anonymat garanti : Spotify ne partage aucune info d'identification, mais des utilisateurs cherchent des moyens de contact en ligne.",
@@ -424,26 +423,26 @@
    "conflits": [],
    "gabarit": "decouverte",
    "essai": false,
-   "cree_le": "2026-12-06T17:40:12+01:00",
+   "cree_le": "2026-12-06T23:37:20+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
      "refus": 0,
-     "erreurs": 62,
-     "restant_demandes": "966",
+     "erreurs": 35,
+     "restant_demandes": "995",
      "limite_demandes": "1000",
-     "restant_mots": "7052"
+     "restant_mots": "7639"
     },
     "gemini": {
-     "appels": 38,
-     "refus": 1,
-     "erreurs": 1
+     "appels": 4,
+     "refus": 2,
+     "erreurs": 2
     },
     "mistral": {
-     "appels": 2,
-     "refus": 31,
+     "appels": 21,
+     "refus": 108,
      "erreurs": 0,
-     "restant_minute": "0"
+     "restant_minute": "1"
     },
     "github": {
      "appels": 0,
@@ -456,28 +455,10 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 2021,
+   "fabrication_s": 2292,
    "controles": {
     "note": 49,
     "lignes": [
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bilan jamais affiché : 185000 personnes ; « 185000 personnes » affiché (phrase 3) ; une seule question, à la fin (",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
      {
       "niveau": "histoire",
       "ecran": null,
@@ -488,33 +469,33 @@
      }
     ],
     "sautes": [],
-    "corriges": 2,
+    "corriges": 0,
     "restants": 1,
     "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 70766,
+   "couverture_ms": 64133,
    "durees": {
     "images": 0,
-    "voix": 68,
-    "montage": 273,
-    "controle_final": 132,
-    "regles": 247,
-    "chef": 100,
-    "reparation": 1110,
-    "comparaison": 14,
-    "rangement": 60
+    "voix": 107,
+    "montage": 917,
+    "controle_final": 207,
+    "regles": 637,
+    "chef": 108,
+    "reparation": 0,
+    "comparaison": 257,
+    "rangement": 45
    },
    "refaite": {
-    "de": "20261206-153119-1",
+    "de": "20261206-153119-1-r1",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : écran 8 : rien de ce qui est dit n'est montré à l'écran ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila"
+    "remarque": ""
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261206-153119-1",
-   "apercu": "donnees/storyboards/20261206-153119-1-r1.json"
+   "refaite_de": "20261206-153119-1-r1",
+   "apercu": "donnees/storyboards/20261206-153119-1-r2.json"
   },
   {
    "id": "20261206-142056-1",
