@@ -92,69 +92,118 @@ function horloge(cx, x, y, r, t, heures) {
 }
 const compteur = (v, p) => String(Math.round(v * p));
 
-// ---------------------------------------------------------------- les planches propres à l'essai
+// (06/12) instant où la voix dit un élément (posé par robot/explication.caler), sinon l'instant prévu
+const At = (pl, k, d) => (pl.a && pl.a[k] != null ? pl.a[k] : d);
+// un élément apparaît à a0 : fondu + petit rebond ; rien avant a0
+function apparait(cx, t, a0, x, y, fn, glisse = 40) {
+  if (t < a0) return;
+  const p = ease.ressort(prog(t, a0, 0.45));
+  cx.save(); cx.globalAlpha *= borne(prog(t, a0, 0.2)); cx.translate(x, y + (1 - ease.sortie(prog(t, a0, 0.4))) * glisse);
+  cx.scale(mix(0.7, 1, p), mix(0.7, 1, p)); fn(); cx.restore();
+}
+function pastille(cx, s, x, y, couleur = ROUGE, taille = 46) {
+  cx.font = `900 ${taille}px Poppins`; const lw = Math.min(W - 120, cx.measureText(s).width + 64);
+  cx.fillStyle = couleur; cx.beginPath(); cx.roundRect(x - lw / 2, y - taille - 4, lw, taille * 1.75, taille); cx.fill();
+  cx.fillStyle = couleur === JAUNE ? "#111" : "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(s, x, y + taille * 0.38);
+}
+function tampon(cx, s, x, y, t, a0, rot = -0.12) {
+  if (!s || t < a0) return;
+  const p = ease.ressort(prog(t, a0, 0.35));
+  cx.save(); cx.globalAlpha = borne(prog(t, a0, 0.12)) * 0.95; cx.translate(x, y); cx.rotate(rot); cx.scale(mix(2.2, 1, p), mix(2.2, 1, p));
+  cx.font = "900 70px Poppins"; const lw = Math.min(W - 160, cx.measureText(s).width + 60);
+  cx.strokeStyle = ROUGE; cx.lineWidth = 10; cx.strokeRect(-lw / 2, -66, lw, 96); cx.lineWidth = 3; cx.strokeRect(-lw / 2 + 10, -56, lw - 20, 76);
+  cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(s, 0, 8); cx.restore();
+}
+function emojiDe(nom) {                       // pictogramme d'un nœud qui n'est pas une personne
+  const n = String(nom || "").toLowerCase();
+  if (/espion|renseignement|agence/.test(n)) return "🕵️";
+  if (/banque|fonds|argent/.test(n)) return "🏦";
+  if (/gouvern|état|etat|ministère|ministere|maison blanche|sénat|senat|congrès|chambre|commission|comité|comite/.test(n)) return "🏛️";
+  if (/police|fbi|justice|tribunal/.test(n)) return "⚖️";
+  return "";
+}
+const estPersonne = nom => /^[A-ZÀ-Ý][a-zà-ÿ-]+(\s+[A-ZÀ-Ý][a-zà-ÿ-]+)+$/.test(String(nom || "").trim()) && !emojiDe(nom);
+// un nœud : une personne (silhouette) ou une organisation (pictogramme), son nom dessous
+function noeud(cx, n, x, y, t, a0, r = 95, couleur = JAUNE) {
+  if (t < a0) return;
+  const b = Math.sin(t * 1.6 + x * 0.01) * 6;
+  if (estPersonne(n.nom) || !n.emoji && !emojiDe(n.nom) && !/^[A-ZÀ-Ý][\wÀ-ÿ-]+$/.test(String(n.nom || "").trim())) avatar(cx, x, y + b, r, couleur, t, a0);
+  else {
+    const p = ease.ressort(prog(t, a0, 0.5));
+    cx.save(); cx.translate(x, y + b); cx.scale(p, p);
+    cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.arc(0, 0, r, 0, 7); cx.fill();
+    cx.strokeStyle = couleur; cx.lineWidth = 8; cx.stroke();
+    cx.font = `${Math.round(r * 1.05)}px ${EMOJI}`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "#fff";
+    cx.fillText(n.emoji || emojiDe(n.nom) || "🏢", 0, 6); cx.textBaseline = "alphabetic"; cx.restore();
+  }
+  cx.save(); cx.globalAlpha *= borne(prog(t, a0 + 0.2, 0.3));
+  cx.font = "900 40px Poppins"; const ls = lignesDe(cx, String(n.nom || "").toUpperCase(), 360).slice(0, 2);
+  ls.forEach((l, i) => texte(cx, l, x, y + r + 52 + i * 44 + b, 40, 900, "#fff"));
+  if (n.role) { cx.font = "700 30px Poppins"; texte(cx, String(n.role).slice(0, 30), x, y + r + 52 + ls.length * 44 - 6 + b, 30, 700, "rgba(255,255,255,.8)"); }
+  cx.restore();
+}
+function bulleSimple(cx, s, x, y, larg, t, a0, pointe = "bas", guillemets = true, maxi = 4) {   // bulle qui s'écrit, pointe vers celui qui parle
+  if (!s || t < a0) return 0;
+  const p = ease.sortie(prog(t, a0, 0.35));
+  cx.save(); cx.globalAlpha *= p; cx.font = "800 44px Poppins";
+  const txt = guillemets ? "« " + s + " »" : s, ls = lignesDe(cx, txt, larg - 70).slice(0, maxi), h = ls.length * 54 + 44;
+  const n = Math.floor(txt.length * borne(prog(t, a0 + 0.1, Math.max(0.8, txt.length * 0.045))));
+  cx.translate(0, (1 - p) * 20);
+  cx.fillStyle = "#fff"; cx.beginPath(); cx.roundRect(x - larg / 2, y, larg, h, 28); cx.fill();
+  cx.beginPath(); if (pointe === "bas") { cx.moveTo(x - 26, y + h); cx.lineTo(x, y + h + 30); cx.lineTo(x + 26, y + h); }
+  else { cx.moveTo(x - 26, y); cx.lineTo(x, y - 30); cx.lineTo(x + 26, y); } cx.fill();
+  let reste = n; cx.fillStyle = "#111"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
+  ls.forEach((l, i) => { cx.fillText(l.slice(0, Math.max(0, reste)), x, y + 62 + i * 54); reste -= l.length + 1; });
+  cx.restore(); return h;
+}
+const SYMBOLE = v => /euro|€/i.test(v) ? "€" : /livre/i.test(v) ? "£" : /yuan/i.test(v) ? "¥" : "$";
+
+// ---------------------------------------------------------------- les planches
 const PLANCHES = {
   personne(cx, pl, t) {
     avatar(cx, W / 2, Y - 170, 150, pl.couleur || JAUNE, t, 0);
-    texte(cx, String(pl.nom || "").toUpperCase().slice(0, 22), W / 2, Y + 60, 76, 900, "#fff");
-    cx.font = "700 40px Poppins"; lignesDe(cx, pl.role || "", W - 240).slice(0, 2).forEach((l, i) => texte(cx, l, W / 2, Y + 120 + i * 48, 40, 700, "rgba(255,255,255,.85)"));
-    if (pl.citation) bulle(cx, pl.citation, W / 2, Y + 240, W - 200, t, 0.8, pl.bulle || "#fff");
-    // (06/12, Nvidia r6 : la pastille « PASSE 11 HEURES D'AUDITION » cachait la bulle) : les pastilles passent SOUS la bulle
+    apparait(cx, t, At(pl, "nom", 0.15), W / 2, Y + 60, () => texte(cx, String(pl.nom || "").toUpperCase().slice(0, 22), 0, 0, 76, 900, "#fff"), 25);
+    cx.font = "700 40px Poppins";
+    lignesDe(cx, pl.role || "", W - 240).slice(0, 2).forEach((l, i) => apparait(cx, t, At(pl, "role", 0.4), W / 2, Y + 120 + i * 48,
+      () => texte(cx, l, 0, 0, 40, 700, "rgba(255,255,255,.85)"), 15));
+    if (pl.citation) bulle(cx, pl.citation, W / 2, Y + 240, W - 200, t, At(pl, "citation", 0.8), pl.bulle || "#fff");
     const yPoints = pl.citation ? Y + 240 + hauteurBulle(cx, pl.citation, W - 200) + 90 : Y + 270;
-    if (pl.tampon) {
-      const p = ease.ressort(prog(t, 1.3, 0.35)); if (t > 1.3) {
-        cx.save(); cx.globalAlpha = borne(prog(t, 1.3, 0.15)); cx.translate(W / 2, Y + 300); cx.rotate(-0.07); cx.scale(mix(2, 1, p), mix(2, 1, p));
-        cx.font = "900 64px Poppins"; const lw = Math.min(W - 160, cx.measureText(pl.tampon).width + 50);
-        cx.strokeStyle = ROUGE; cx.lineWidth = 9; cx.strokeRect(-lw / 2, -62, lw, 88);
-        cx.fillStyle = ROUGE; cx.textAlign = "center"; cx.fillText(pl.tampon, 0, 4); cx.restore();
-      }
-    }
-    (pl.points || []).forEach((q, i) => {           // ce qu'il ou elle fait (accuse, réclame, soutient…)
-      const a0 = 0.8 + i * 0.6, p = ease.ressort(prog(t, a0, 0.45)); if (t < a0) return;
-      cx.save(); cx.translate(W / 2, yPoints + i * 120); cx.scale(p, p); cx.globalAlpha = borne(prog(t, a0, 0.2));
-      cx.font = "900 50px Poppins"; const lw = cx.measureText(q.toUpperCase()).width + 70;
-      cx.fillStyle = pl.couleur || ROUGE; cx.beginPath(); cx.roundRect(-lw / 2, -55, lw, 90, 45); cx.fill();
-      cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(q.toUpperCase(), 0, 8); cx.restore();
-    });
-    if (pl.emoji) { cx.font = `120px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 1, 0.3));
-      cx.fillText(pl.emoji, W / 2 + 150, Y - 40 + Math.sin(t * 2) * 8); cx.globalAlpha = 1; }
+    tampon(cx, pl.tampon, W / 2, Y + 300, t, At(pl, "tampon", 1.3), -0.07);
+    (pl.points || []).forEach((q, i) => apparait(cx, t, At(pl, `points.${i}`, 0.8 + i * 0.6), W / 2, yPoints + i * 120,
+      () => pastille(cx, q.toUpperCase(), 0, 0, pl.couleur && pl.couleur !== JAUNE ? pl.couleur : ROUGE, 46)));
+    if (pl.emoji) { cx.font = `110px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 0.5, 0.3));
+      cx.fillText(pl.emoji, W / 2 + 150, Y - 50 + Math.sin(t * 2) * 8); cx.globalAlpha = 1; }
   },
   duree(cx, pl, t) {                                 // une personne + une horloge qui tourne autant d'heures que dit
-    const h = Math.max(1, Math.min(48, parseFloat(String(pl.valeur).replace(",", ".")) || 1));
+    const h = Math.max(1, Math.min(48, parseFloat(String(pl.valeur).replace(",", ".")) || 1)), av = At(pl, "valeur", 0.4);
     if (pl.nom) {
       avatar(cx, 290, Y - 150, 130, pl.couleur || JAUNE, t, 0);
       texte(cx, String(pl.nom).toUpperCase().slice(0, 18), 290, Y + 40, 50);
       if (pl.role) texte(cx, String(pl.role).slice(0, 26), 290, Y + 90, 34, 700, "rgba(255,255,255,.85)");
     }
     const x = pl.nom ? 790 : W / 2;
-    horloge(cx, x, Y - 150, 170, t, /heure/i.test(pl.valeur) ? h : 12);
-    const p = ease.sortie(prog(t, 0.5, 3.2)), num = String(pl.valeur).match(/[\d,.]+/);
-    texte(cx, (num ? String(Math.round(parseFloat(num[0].replace(",", ".")) * p)) : "") + String(pl.valeur).replace(/^[\d,.\s]+/, " ").toUpperCase().slice(0, 14), x, Y + 100, 74, 900, JAUNE);
+    horloge(cx, x, Y - 150, 170, t - av + 0.3, /heure/i.test(pl.valeur) ? h : 12);
+    const p = ease.sortie(prog(t, av, 2.6)), num = String(pl.valeur).match(/[\d,.]+/);
+    if (t >= av) texte(cx, (num ? String(Math.round(parseFloat(num[0].replace(",", ".")) * p)) : "") + String(pl.valeur).replace(/^[\d,.\s]+/, " ").toUpperCase().slice(0, 14), x, Y + 100, 74, 900, JAUNE);
     if (pl.texte) texte(cx, String(pl.texte).slice(0, 24), x, Y + 150, 36, 700);
-    const f = ease.douce(prog(t, 1.6, 0.6));
-    if (pl.mention && f > 0) {
-      cx.save(); cx.globalAlpha = f; cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.roundRect(170, Y + 230, W - 340, 140, 30); cx.fill();
-      cx.font = `80px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.fillText(pl.emoji || "🔒", 290, Y + 330);
-      texte(cx, String(pl.mention).toUpperCase().slice(0, 16), 620, Y + 325, 58, 900, "#fff"); cx.restore();
-    }
+    if (pl.mention) apparait(cx, t, At(pl, "mention", av + 1.2), W / 2, Y + 320, () => pastille(cx, "🔒 " + String(pl.mention).toUpperCase(), 0, 0, ROUGE, 52));
   },
   lieu(cx, pl, t) {                                   // un lieu (pictogramme) + 1 ou 2 cartes d'infos (date, durée…)
     cx.font = `260px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 0, 0.3));
     cx.fillText(pl.emoji || "🏛️", W / 2, Y - 60 + Math.sin(t * 1.4) * 6); cx.globalAlpha = 1;
-    if (pl.titre) texte(cx, String(pl.titre).toUpperCase().slice(0, 32), W / 2, Y + 50, 46, 900, JAUNE);
+    if (pl.titre) apparait(cx, t, At(pl, "titre", 0.2), W / 2, Y + 50, () => texte(cx, String(pl.titre).toUpperCase().slice(0, 32), 0, 0, 46, 900, JAUNE));
     const cartes = (pl.cartes || []).slice(0, 2), n = cartes.length;
-    cartes.forEach((c, i) => {
-      const p = ease.ressort(prog(t, 0.6 + i * 0.4, 0.5)), x = n === 1 ? W / 2 : 300 + i * 480;
-      cx.save(); cx.translate(x, Y + 220); cx.scale(p, p); cx.globalAlpha = borne(prog(t, 0.6 + i * 0.4, 0.2));
+    cartes.forEach((c, i) => apparait(cx, t, At(pl, `cartes.${i}`, 0.6 + i * 0.4), n === 1 ? W / 2 : 300 + i * 480, Y + 220, () => {
       cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.roundRect(-210, -90, 420, 190, 26); cx.fill();
       cx.fillStyle = [BLEU, ROUGE][i]; cx.fillRect(-210, -90, 420, 14);
       texte(cx, String(c.grand || "").toUpperCase().slice(0, 10), 0, 25, 72);
-      texte(cx, String(c.petit || "").toUpperCase().slice(0, 22), 0, 75, 28, 700, "rgba(255,255,255,.85)"); cx.restore();
-    });
+      texte(cx, String(c.petit || "").toUpperCase().slice(0, 22), 0, 75, 28, 700, "rgba(255,255,255,.85)");
+    }));
   },
   contraste(cx, pl, t) {                              // avant / après : ce qui était dit (✗) puis ce qui est vrai (✓)
     (pl.lignes || []).slice(0, 2).forEach((l, i) => {
-      const a0 = i ? 1.4 : 0.3, ok = l.ok !== false, p = ease.sortie(prog(t, a0, 0.45)), y = Y - 230 + i * 300;
+      const a0 = At(pl, `lignes.${i}`, i ? 1.4 : 0.3), ok = l.ok !== false, p = ease.sortie(prog(t, a0, 0.45)), y = Y - 230 + i * 300;
+      if (t < a0) return;
       cx.save(); cx.globalAlpha = p; cx.translate((1 - p) * 80, 0);
       cx.fillStyle = "rgba(255,255,255,.07)"; cx.beginPath(); cx.roundRect(110, y, W - 220, 230, 28); cx.fill();
       cx.fillStyle = ok ? VERT : ROUGE; cx.beginPath(); cx.arc(210, y + 115, 58, 0, 7); cx.fill();
@@ -163,25 +212,198 @@ const PLANCHES = {
       cx.font = "800 44px Poppins"; lignesDe(cx, l.quoi, W - 460).slice(0, 2).forEach((x, k) => texte(cx, x, 300, y + 145 + k * 52, 44, 800, "#fff", "left"));
       cx.restore();
     });
-    if (pl.conclusion && t > 2.3) { const p = ease.ressort(prog(t, 2.3, 0.4)); cx.save(); cx.translate(W / 2, Y + 400); cx.scale(p, p);
-      texte(cx, String(pl.conclusion).toUpperCase().slice(0, 18), 0, 0, 92, 900, JAUNE); cx.restore(); }
+    if (pl.conclusion) apparait(cx, t, At(pl, "conclusion", 2.3), W / 2, Y + 400, () => texte(cx, String(pl.conclusion).toUpperCase().slice(0, 18), 0, 0, 92, 900, JAUNE));
   },
-  duel(cx, pl, t) {                                   // deux personnes face à face
-    // (06/12, Nvidia r6 : deux barres jaune et bleue qui ne mesuraient RIEN) : plus de barres ; un éclair « face à face »
-    // entre les deux, la couleur dit le camp (vert = soutient, rouge = s'oppose)
+  duel(cx, pl, t) {                                   // deux personnes face à face (vert = soutient, rouge = s'oppose)
     (pl.gens || []).slice(0, 2).forEach((g, i) => {
-      const x = 290 + i * 500, c = g.couleur || (g.plus ? VERT : ROUGE);
-      avatar(cx, x, Y - 120, 130, c, t, i * 0.3);
+      const x = 290 + i * 500, c = g.couleur || (g.plus ? VERT : ROUGE), a0 = At(pl, `gens.${i}`, i * 0.5);
+      if (t < a0) return;
+      avatar(cx, x, Y - 120 + Math.sin(t * 1.5 + i) * 6, 130, c, t, a0);
       texte(cx, String(g.nom || "").toUpperCase().slice(0, 16), x, Y + 70, 48); texte(cx, String(g.role || "").slice(0, 24), x, Y + 118, 32, 700, "rgba(255,255,255,.85)");
     });
-    const p = ease.ressort(prog(t, 0.9, 0.45));
-    if (p > 0) { cx.save(); cx.translate(W / 2 + 15, Y - 120); cx.scale(p, p); texte(cx, "VS", 0, 30, 90, 900, JAUNE); cx.restore(); }
-    if (pl.titre) texte(cx, String(pl.titre).toUpperCase().slice(0, 26), W / 2, Y + 300, 50, 900, JAUNE);
+    const a1 = Math.max(At(pl, "gens.1", 0.5), 0.5) + 0.3, p = ease.ressort(prog(t, a1, 0.45));
+    if (p > 0) { cx.save(); cx.translate(W / 2 + 15, Y - 120); cx.scale(p * (1 + 0.06 * Math.sin(t * 6)), p * (1 + 0.06 * Math.sin(t * 6))); texte(cx, "VS", 0, 30, 90, 900, JAUNE); cx.restore(); }
+    if (pl.titre) apparait(cx, t, At(pl, "titre", a1 + 0.4), W / 2, Y + 300, () => texte(cx, String(pl.titre).toUpperCase().slice(0, 26), 0, 0, 50, 900, JAUNE));
+  },
+  // ------------------------------------------------ (06/12) formes qui RACONTENT ce qui est dit
+  trajet(cx, pl, t) {                                 // quelque chose part de A vers B (contrebande, exportation…)
+    const A = [230, Y + 150], B = [850, Y - 170], C = [520, Y - 360], aA = At(pl, "depuis", 0.1), aB = Math.max(aA + 0.6, At(pl, "vers", 0.9));
+    const pt = u => [(1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * C[0] + u * u * B[0], (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * C[1] + u * u * B[1]];
+    if (pl.titre) apparait(cx, t, At(pl, "titre", 0), 300, Y - 310, () => texte(cx, String(pl.titre).toUpperCase(), 0, 0, 50, 900, JAUNE));
+    const d = ease.douce(prog(t, aA + 0.3, Math.max(0.8, aB - aA)));
+    if (d > 0) {                                      // la route qui se dessine, pointillés qui avancent
+      cx.save(); cx.strokeStyle = "rgba(255,214,0,.85)"; cx.lineWidth = 9; cx.setLineDash([22, 18]); cx.lineDashOffset = -t * 60; cx.beginPath();
+      for (let u = 0; u <= d + 1e-6; u += 0.02) { const [x, y] = pt(Math.min(u, d)); u ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); cx.restore();
+    }
+    noeud(cx, pl.depuis || { nom: "" }, A[0], A[1], t, aA, 100, BLEU);
+    if (pl.etape) noeud(cx, pl.etape, 540, Y - 140, t, At(pl, "etape", (aA + aB) / 2), 70, BLEU);
+    noeud(cx, pl.vers || { nom: "" }, B[0], B[1], t, aB, 110, ROUGE);
+    if (d >= 0.99) {                                  // ce qui voyage passe en boucle de A à B
+      const puce = /puce|processeur|semi|chip|composant/i.test(pl.quoi || "");
+      for (let i = 0; i < 4; i++) {
+        const u = (t * 0.32 + i / 4) % 1, [x, y] = pt(u), a = Math.sin(u * Math.PI);
+        cx.save(); cx.globalAlpha = a; cx.translate(x, y); cx.rotate(Math.sin(t * 3 + i) * 0.2);
+        if (puce) { cx.fillStyle = "#1d2a44"; cx.fillRect(-30, -30, 60, 60); cx.strokeStyle = JAUNE; cx.lineWidth = 4; cx.strokeRect(-30, -30, 60, 60);
+          cx.fillStyle = "#8fb6ff"; cx.fillRect(-16, -16, 32, 32); for (let k = -20; k <= 20; k += 10) { cx.fillStyle = JAUNE; cx.fillRect(k - 2, -40, 4, 10); cx.fillRect(k - 2, 30, 4, 10); } }
+        else { cx.font = `70px ${EMOJI}`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "#fff"; cx.fillText(pl.emoji_quoi || "📦", 0, 0); }
+        cx.restore();
+      }
+    }
+    if (pl.quoi) apparait(cx, t, Math.max(At(pl, "quoi", aA + 0.6), aA + 0.6), 300, Y - 210, () => pastille(cx, String(pl.quoi).toUpperCase(), 0, 0, BLEU, 38));
+    tampon(cx, pl.tampon, 640, Y + 150, t, At(pl, "tampon", aB + 0.8));
+  },
+  reseau(cx, pl, t) {                                 // qui est lié à qui ; un lien suspect est rouge, en pointillés, avec « ? »
+    const ns = (pl.noeuds || []).slice(0, 4), n = ns.length;
+    const pos = n === 2 ? [[290, Y - 40], [790, Y - 40]] : n === 3 ? [[290, Y - 200], [790, Y - 200], [540, Y + 130]] : [[290, Y - 210], [790, Y - 210], [290, Y + 130], [790, Y + 130]];
+    if (pl.titre) apparait(cx, t, At(pl, "titre", 0.2), W / 2, Y - 330, () => pastille(cx, String(pl.titre).toUpperCase(), 0, 0, BLEU, 40));
+    const aN = ns.map((x, i) => At(pl, `noeuds.${i}`, i * 0.6));
+    for (let i = 1; i < n; i++) aN[i] = Math.max(aN[i], aN[i - 1] + 0.3);
+    (pl.liens || []).forEach((l, j) => {               // les liens SOUS les nœuds
+      const a = pos[l.de], b = pos[l.a]; if (!a || !b) return;
+      const a0 = Math.max(aN[l.a] ?? 0, aN[l.de] ?? 0) + 0.15, d = ease.douce(prog(t, a0, 0.7)); if (d <= 0) return;
+      cx.save(); cx.strokeStyle = l.suspect ? ROUGE : JAUNE; cx.lineWidth = l.suspect ? 9 : 8;
+      if (l.suspect) { cx.setLineDash([20, 14]); cx.lineDashOffset = -t * 50; cx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 5); }
+      cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(mix(a[0], b[0], d), mix(a[1], b[1], d)); cx.stroke(); cx.restore();
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      if (d >= 1 && l.texte) { cx.save(); cx.globalAlpha = borne(prog(t, a0 + 0.6, 0.3)); pastille(cx, String(l.texte).toUpperCase(), mx, my + 10, l.suspect ? ROUGE : JAUNE, 34); cx.restore(); }
+      if (d >= 1 && l.suspect) { const q = 1 + 0.15 * Math.sin(t * 6); cx.save(); cx.translate(mx + (Math.abs(a[1] - b[1]) < 20 ? 0 : 110), my - 60); cx.scale(q, q);
+        cx.fillStyle = ROUGE; cx.beginPath(); cx.arc(0, 0, 38, 0, 7); cx.fill(); texte(cx, "?", 0, 18, 56, 900, "#fff"); cx.restore(); }
+    });
+    ns.forEach((x, i) => noeud(cx, x, pos[i][0], pos[i][1], t, aN[i], n === 2 ? 115 : 82, i === 0 ? JAUNE : BLEU));
+  },
+  audition(cx, pl, t) {                               // une audition : les élus en haut, le témoin en bas, celui qui parle s'éclaire
+    const face = pl.face || {}, tem = pl.temoin || {}, parleFace = pl.parle === "face", aP = At(pl, "orateur", 0.3);
+    const dit = pl.citation || pl.propos;
+    // le banc des élus : une tribune en arc et 7 silhouettes
+    cx.save(); cx.globalAlpha *= borne(prog(t, 0, 0.3));
+    cx.fillStyle = "#3a2a1c"; cx.beginPath(); cx.ellipse(W / 2, Y - 175, 470, 70, 0, Math.PI, 0, true); cx.fill();
+    cx.fillStyle = "#5a4027"; cx.fillRect(70, Y - 205, W - 140, 40);
+    cx.restore();
+    for (let i = 0; i < 7; i++) {
+      const x = 150 + i * 130, central = i === 3 && parleFace && pl.orateur, r = central ? 56 : 42;
+      avatar(cx, x, Y - 250 + Math.sin(t * 1.2 + i) * 3 - (central ? 8 : 0), r, central && t >= aP ? JAUNE : "rgba(143,182,255,.7)", t, i * 0.06);
+    }
+    if (face.nom) { cx.font = "900 36px Poppins"; lignesDe(cx, String(face.nom).toUpperCase(), W - 220).slice(0, 2)
+      .forEach((l, i, ls) => apparait(cx, t, At(pl, "face", 0.2), W / 2, Y - 345 - (ls.length - 1 - i) * 40, () => texte(cx, l, 0, 0, 36, 900, parleFace ? JAUNE : "#fff"), 10)); }
+    if (parleFace && pl.orateur) apparait(cx, t, aP, W / 2, Y - 140, () =>
+      texte(cx, String(pl.orateur).toUpperCase().slice(0, 24) + (pl.role_orateur ? " · " + String(pl.role_orateur).toUpperCase().slice(0, 18) : ""), 0, 0, 34, 900, JAUNE), 8);
+    // le témoin à sa table, micro devant lui (plus petit quand une bulle parle au-dessus)
+    const xt = W / 2, yt = Y + 190, rt = dit ? 78 : 100;
+    avatar(cx, xt, yt - 30 + Math.sin(t * 1.4) * 3, rt, !parleFace && t >= aP ? JAUNE : "rgba(255,255,255,.6)", t, At(pl, "temoin", 0.1));
+    cx.fillStyle = "#4a3520"; cx.beginPath(); cx.roundRect(xt - 240, yt + 40, 480, 56, 14); cx.fill();
+    cx.strokeStyle = "#ccc"; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(xt + 95, yt + 40); cx.lineTo(xt + 70, yt); cx.stroke();
+    cx.fillStyle = "#222"; cx.beginPath(); cx.ellipse(xt + 66, yt - 8, 13, 19, -0.4, 0, 7); cx.fill();
+    if (tem.nom) apparait(cx, t, At(pl, "temoin", 0.3), xt, yt + 140, () => {
+      texte(cx, String(tem.nom).toUpperCase().slice(0, 24), 0, 0, 46, 900, "#fff");
+      if (tem.role) texte(cx, String(tem.role).slice(0, 30), 0, 40, 30, 700, "rgba(255,255,255,.85)");
+    }, 8);
+    if (dit) bulleSimple(cx, dit, W / 2, Y - 105, W - 180, t, At(pl, pl.citation ? "citation" : "propos", aP + 0.4), parleFace ? "haut" : "bas", !!pl.citation, 3);
+    if (pl.valeur) {                                  // la durée : une petite horloge à côté du témoin
+      const av = At(pl, "valeur", 0.6), h = parseFloat(String(pl.valeur).replace(",", ".")) || 1;
+      if (t >= av) { horloge(cx, 885, yt - 20, 72, t - av + 0.3, /heure/i.test(pl.valeur) ? Math.min(48, h) : 12);
+        const num = String(pl.valeur).match(/[\d,.]+/), p = ease.sortie(prog(t, av, 2.2));
+        texte(cx, (num ? String(Math.round(parseFloat(num[0].replace(",", ".")) * p)) : "") + String(pl.valeur).replace(/^[\d,.\s]+/, " ").toUpperCase(), 885, yt + 110, 44, 900, JAUNE); }
+    }
+    if (pl.date) apparait(cx, t, At(pl, "date", 0.2), 195, yt - 50, () => pastille(cx, String(pl.date).toUpperCase(), 0, 0, BLEU, 28));
+    if (pl.mention) apparait(cx, t, At(pl, "mention", 1.4), 195, yt + 40, () => pastille(cx, "🔒 " + String(pl.mention).toUpperCase(), 0, 0, ROUGE, 28));
+  },
+  argent(cx, pl, t) {                                 // une somme : la pile de billets monte avec le compteur
+    const av = At(pl, "valeur", 0.4), sym = SYMBOLE(pl.valeur), p = ease.sortie(prog(t, av, 2.4)), xp = pl.nom ? 690 : W / 2;
+    if (pl.nom) { avatar(cx, 260, Y - 40, 110, JAUNE, t, At(pl, "nom", 0)); apparait(cx, t, At(pl, "nom", 0.1), 260, Y + 140, () => {
+      texte(cx, String(pl.nom).toUpperCase().slice(0, 18), 0, 0, 46); if (pl.role) texte(cx, String(pl.role).slice(0, 26), 0, 44, 28, 700, "rgba(255,255,255,.85)"); }, 10); }
+    const nb = Math.round(16 * p);
+    for (let i = 0; i < nb; i++) {                    // les billets s'empilent
+      const y = Y + 300 - i * 24, dx = Math.sin(i * 1.7) * 14;
+      cx.save(); cx.translate(xp + dx, y); cx.rotate(Math.sin(i * 2.3) * 0.05);
+      cx.fillStyle = i % 2 ? "#2f8f4e" : "#3aa35d"; cx.beginPath(); cx.roundRect(-170, -40, 340, 80, 10); cx.fill();
+      cx.strokeStyle = "#cfe8d4"; cx.lineWidth = 3; cx.strokeRect(-156, -28, 312, 56);
+      cx.fillStyle = "#e6f5ea"; cx.font = "900 46px Poppins"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(sym, 0, 2); cx.restore();
+    }
+    if (t >= av) for (let i = 0; i < 6; i++) {        // et d'autres tombent en continu
+      const u = (t * 0.45 + i / 6) % 1, x = xp - 260 + ((i * 97) % 520), y = Y - 200 + u * 420;
+      cx.save(); cx.globalAlpha = Math.sin(u * Math.PI) * 0.8; cx.translate(x, y); cx.rotate(Math.sin(t * 2 + i) * 0.6);
+      cx.fillStyle = "#3aa35d"; cx.fillRect(-60, -26, 120, 52); cx.fillStyle = "#e6f5ea"; cx.font = "900 30px Poppins"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(sym, 0, 2); cx.restore();
+    }
+    if (t >= av) { const m = String(pl.valeur || "");
+      const s = compteArgent(m, p).toUpperCase(), fin_ = compteArgent(m, 1).toUpperCase();
+      cx.font = "900 86px Poppins"; const taille = Math.min(86, Math.floor(86 * (W - 220) / Math.max(1, cx.measureText(fin_).width)));
+      texte(cx, s, W / 2, Y - 300, taille, 900, JAUNE); }
+    if (pl.texte) apparait(cx, t, At(pl, "texte", av + 0.6), W / 2, Y - 235, () => texte(cx, String(pl.texte).toUpperCase(), 0, 0, 42, 800, "#fff"), 10);
+    (pl.points || []).forEach((q, i) => apparait(cx, t, At(pl, `points.${i}`, 0.5), 270, Y + 270, () => pastille(cx, q.toUpperCase(), 0, 0, BLEU, 28)));
+  },
+  document(cx, pl, t) {                               // rapport, loi, assignation : la feuille s'écrit, puis le tampon tombe
+    const sway = Math.sin(t * 0.8) * 0.02, HF = 330;
+    cx.save(); cx.translate(W / 2, Y + 10); cx.rotate(-0.03 + sway); cx.globalAlpha *= borne(prog(t, 0, 0.3));
+    cx.fillStyle = "rgba(0,0,0,.35)"; cx.beginPath(); cx.roundRect(-290 + 14, -HF + 18, 580, 2 * HF, 22); cx.fill();
+    cx.fillStyle = "#f4f1ea"; cx.beginPath(); cx.roundRect(-290, -HF, 580, 2 * HF, 22); cx.fill();
+    cx.fillStyle = ROUGE; cx.fillRect(-290, -HF, 580, 16);
+    cx.font = `76px ${EMOJI}`; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#111"; cx.fillText(pl.emoji || "📄", -255, -HF + 110);
+    const tt = String(pl.titre || "").toUpperCase(), at = At(pl, "titre", 0.3), nt = Math.floor(tt.length * borne(prog(t, at, Math.max(0.6, tt.length * 0.04))));
+    cx.font = "900 42px Poppins"; lignesDe(cx, tt, 400).slice(0, 2).reduce((reste, l, i) => { cx.fillText(l.slice(0, Math.max(0, reste)), -150, -HF + 75 + i * 48); return reste - l.length - 1; }, nt);
+    cx.font = "700 28px Poppins"; cx.fillStyle = "#555";
+    if (pl.nom && t >= At(pl, "nom", 0.3)) cx.fillText(("DE : " + pl.nom).toUpperCase().slice(0, 32), -255, -HF + 175);
+    if (pl.vers && t >= At(pl, "vers", 0.8)) cx.fillText(("À : " + pl.vers).toUpperCase().slice(0, 32), -255, -HF + 215);
+    const lignes = pl.lignes || [];
+    for (let i = 0; i < 7; i++) {                      // des lignes qui s'écrivent l'une après l'autre
+      const ya = -HF + 285 + i * 50, vraie = lignes[i], ai = vraie ? At(pl, `lignes.${i}`, 0.9 + i * 0.4) : 0.9 + i * 0.35, d = ease.douce(prog(t, ai, 0.6));
+      if (d <= 0) continue;
+      if (vraie) { cx.font = "800 29px Poppins"; cx.fillStyle = "#111"; const v = String(vraie); cx.fillText(v.slice(0, Math.floor(v.length * d)), -255, ya); }
+      else { cx.fillStyle = "#c9c4b8"; cx.fillRect(-255, ya - 16, (400 + ((i * 53) % 100)) * d, 14); }
+      if (d < 1) { cx.font = `46px ${EMOJI}`; cx.fillText("✒️", -255 + 430 * d, ya); }
+    }
+    cx.restore();
+    tampon(cx, pl.tampon, W / 2 + 90, Y + 230, t, At(pl, "tampon", 1.8));
+  },
+  chronologie(cx, pl, t) {                            // les étapes dans l'ordre, un curseur qui avance
+    const et = (pl.etapes || []).slice(0, 4), n = et.length, y0 = Y - 290, pas = 580 / Math.max(1, n - 1);
+    const ai = et.map((e, i) => At(pl, `etapes.${i}`, 0.3 + i * 0.9));
+    cx.strokeStyle = "rgba(255,255,255,.25)"; cx.lineWidth = 10; cx.beginPath(); cx.moveTo(190, y0); cx.lineTo(190, y0 + 580); cx.stroke();
+    let cur = 0; ai.forEach((a, i) => { if (t >= a) cur = i; });
+    const yc = y0 + pas * cur * ease.douce(borne(prog(t, ai[cur], 0.6)) || 1);
+    cx.strokeStyle = JAUNE; cx.beginPath(); cx.moveTo(190, y0); cx.lineTo(190, yc); cx.stroke();
+    et.forEach((e, i) => apparait(cx, t, ai[i], 0, y0 + i * pas, () => {
+      cx.fillStyle = i === cur ? JAUNE : "#fff"; cx.beginPath(); cx.arc(190, 0, i === cur ? 30 + 4 * Math.sin(t * 5) : 22, 0, 7); cx.fill();
+      texte(cx, String(e.quand || "").toUpperCase(), 250, -10, 46, 900, JAUNE, "left");
+      cx.font = "700 36px Poppins"; lignesDe(cx, e.quoi, W - 320).slice(0, 2).forEach((l, k) => texte(cx, l, 250, 40 + k * 42, 36, 700, "#fff", "left"));
+    }, 0));
+  },
+  mot(cx, pl, t) {                                     // les mots forts de la phrase, en très grand, un par un
+    const mots = (pl.mots || []).slice(0, 3), n = mots.length, zoom = 1 + 0.05 * Math.sin(t * 0.6);
+    if (pl.emoji) { cx.font = `200px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 0, 0.3));
+      cx.fillText(pl.emoji, W / 2, Y - 260 + Math.sin(t * 1.6) * 10); cx.globalAlpha = 1; }
+    cx.save(); cx.translate(W / 2, Y); cx.scale(zoom, zoom);
+    mots.forEach((m, i) => {
+      const a0 = At(pl, `mots.${i}`, 0.2 + i * 0.7); if (t < a0) return;
+      const p = ease.ressort(prog(t, a0, 0.4)), y = (i - (n - 1) / 2) * 170 + (pl.emoji ? 60 : 0);
+      cx.font = "900 150px Poppins"; const taille = Math.min(160, Math.floor(150 * (W - 140) / Math.max(1, cx.measureText(m).width)));
+      cx.save(); cx.translate(0, y); cx.rotate((i % 2 ? 1 : -1) * 0.03 * (1 - p)); cx.scale(mix(1.6, 1, p), mix(1.6, 1, p)); cx.globalAlpha = borne(prog(t, a0, 0.15));
+      texte(cx, m, 0, taille * 0.12, taille, 900, "#fff");
+      if (i === n - 1) {                               // le dernier mot : un surligneur jaune passe dessous, le mot devient noir
+        cx.font = `900 ${taille}px Poppins`; const L = cx.measureText(m).width, lw = (L + 40) * ease.douce(prog(t, a0 + 0.3, 0.5));
+        cx.save(); cx.beginPath(); cx.rect(-L / 2 - 20, -taille, lw, taille * 1.5); cx.clip();
+        cx.fillStyle = JAUNE; cx.fillRect(-L / 2 - 20, -taille * 0.66, L + 40, taille * 0.9);
+        texte(cx, m, 0, taille * 0.12, taille, 900, "#111"); cx.restore();
+      }
+      cx.restore();
+    });
+    cx.restore();
+    if (pl.sous) { const a0 = At(pl, "sous", 0.8), s = String(pl.sous), nn = Math.floor(s.length * borne(prog(t, a0, Math.max(0.6, s.length * 0.04))));
+      if (t >= a0) { cx.font = "800 42px Poppins"; lignesDe(cx, s.slice(0, nn).toUpperCase(), W - 200).slice(0, 2).forEach((l, i) => texte(cx, l, W / 2, Y + 300 + i * 50, 42, 800, "rgba(255,255,255,.9)")); } }
   },
   question(cx, pl, t) {},
 };
+function compteArgent(v, p) {                         // « 53 millions de dollars » : 0… 53, le reste tel quel
+  const m = String(v).match(/^([^\d]*)(\d+(?:[\s ]\d{3})*(?:[.,]\d+)?)(.*)$/);
+  if (!m) return String(v);
+  const n = parseFloat(m[2].replace(/\s/g, "").replace(",", ".")), dec = (m[2].split(/[.,]/)[1] || "").length;
+  return m[1] + (n * p).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[  ]/g, " ") + m[3];
+}
 
 // ---------------------------------------------------------------- la scène
+// (06/12, Nvidia r9 : chaque planche glissait de la même façon puis restait figée) : la CAMÉRA bouge toujours (poussée lente,
+// légère dérive), chaque planche entre et sort d'une façon différente (glisse, zoom, monte, rideau), un éclair jaune marque
+// le passage d'une planche à l'autre
+const TRANSITIONS = ["glisse", "zoom", "monte", "rideau"];
 export const explication = async (sc, couche) => {
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
   const r = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(41);
@@ -193,19 +415,30 @@ export const explication = async (sc, couche) => {
     planches.forEach((pl, i) => {
       const fin = pl.fin, visible = t >= pl.debut - 0.01 && t < fin + SORTIE;
       if (!visible) return;
-      const tl = t - pl.debut, ent = ease.sortie(prog(tl, 0, ENTREE)), sor = i === planches.length - 1 ? 0 : ease.douce(prog(t, fin, SORTIE));
+      const tl = t - pl.debut, dur = Math.max(1, fin - pl.debut), mode = TRANSITIONS[i % TRANSITIONS.length];
+      const ent = ease.sortie(prog(tl, 0, ENTREE)), sor = i === planches.length - 1 ? 0 : ease.douce(prog(t, fin, SORTIE));
       cx.save();
-      cx.globalAlpha = Math.min(ent, 1 - sor);
-      cx.translate((1 - ent) * 140 - sor * 200, 0);
-      // chapitre
+      // chapitre (fixe)
       if (pl.chapitre) {
+        cx.globalAlpha = Math.min(ent, 1 - sor);
         cx.font = "900 34px Poppins"; const s = pl.chapitre.toUpperCase(), lw = cx.measureText(s).width + 50;
         cx.fillStyle = ROUGE; cx.beginPath(); cx.roundRect(70, 440, lw, 58, 14); cx.fill();
         cx.fillStyle = "#fff"; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; cx.fillText(s, 95, 481);
       }
+      cx.globalAlpha = mode === "rideau" ? 1 - sor : Math.min(ent, 1 - sor);
+      if (mode === "rideau") { cx.beginPath(); cx.rect(sor * W, 0, W * ent, H); cx.clip(); }
+      // la caméra : poussée lente + dérive, toujours en mouvement
+      const k = 1 + 0.07 * ease.douce(borne(tl / dur)) + (mode === "zoom" ? 0.35 * (1 - ent) + 0.5 * sor : 0);
+      const dx = Math.sin(tl * 0.45 + i * 1.7) * 16 + (mode === "glisse" ? (1 - ent) * 160 - sor * 220 : 0);
+      const dy = Math.cos(tl * 0.38 + i) * 10 + (mode === "monte" ? (1 - ent) * 160 - sor * 140 : 0);
+      cx.translate(W / 2 + dx, Y + dy); cx.scale(k, k); cx.translate(-W / 2, -Y);
       if (PLANCHES[pl.forme]) PLANCHES[pl.forme](cx, pl, tl);
       else if (FORMES[pl.forme]) FORMES[pl.forme](cx, pl, tl, Y);
       cx.restore();
+      if (i > 0 && tl < 0.4) {                        // éclair jaune du changement de planche
+        const u = tl / 0.4; cx.save(); cx.globalAlpha = 0.55 * (1 - u); cx.fillStyle = JAUNE;
+        cx.translate(-300 + u * (W + 600), 0); cx.rotate(0.25); cx.fillRect(-40, -200, 80, H + 400); cx.restore();
+      }
     });
   };
 };
