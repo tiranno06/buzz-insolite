@@ -1,18 +1,18 @@
 {
  "videos": [
   {
-   "id": "20261205-093440-1-r7",
-   "tag": "v-20261205-093440-1-r7",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r7/buzz-20261205-093440-1-r7.mp4",
+   "id": "20261205-093440-1-r8",
+   "tag": "v-20261205-093440-1-r8",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r8/buzz-20261205-093440-1-r8.mp4",
    "titre": "Jensen Huang visé par des soupçons d'espionnage (Alice Huang)",
    "accroche": "JENSEN HUANG VISÉ PAR",
    "sujet_id": "ce7d12b9e5",
    "sujet": "Nvidia : audition sénatoriale sur espionnage chinois",
    "buzz": {
-    "vues": 4600000,
-    "jaime": 426700,
-    "commentaires": 3632,
-    "score": 221
+    "vues": 9000000,
+    "jaime": 730000,
+    "commentaires": 14032,
+    "score": 413
    },
    "description": "Un PDG sous les projecteurs, des puces, un scandale. 🚨",
    "question": "Et toi, tu en penses quoi ?",
@@ -26,7 +26,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 67.9,
+   "duree": 68.1,
    "sources": [
     {
      "media": "Euronews",
@@ -113,7 +113,7 @@
     "Nvidia devait déposer son rapport trimestriel auprès des autorités de régulation américaines vendredi.",
     "Les actions Nvidia ont augmenté de 2,7% après la séance, malgré le scandale.",
     "Megaspeed est devenu partenaire cloud de Nvidia en novembre 2023.",
-    "Donald Trump a défendu Jensen Huang en le comparant à Babe Ruth, tout en détenant **53 millions de dollars** en actions Nvidia en 2025.",
+    "Donald Trump a défendu Jensen Huang en le comparant à Babe Ruth, tout en détenant 53 millions de dollars en actions Nvidia en 2025.",
     "Huang a proposé un dispositif de surveillance conjoint entre Nvidia et l'État fédéral.",
     "Les sénateurs ont exprimé leur méfiance malgré le soutien de Trump.",
     "Le comité du Sénat a menacé d'assigner en justice le conseil d’administration de Nvidia pour obtenir des éclaircissements sur les détournements de puces vers la Chine.",
@@ -131,24 +131,16 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-06T06:17:09+01:00",
+   "cree_le": "2026-12-06T06:45:10+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 2,
-     "refus": 0,
-     "erreurs": 4,
-     "restant_demandes": "999",
-     "limite_demandes": "1000",
-     "restant_mots": "7126"
-    },
     "mistral": {
-     "appels": 4,
-     "refus": 30,
+     "appels": 2,
+     "refus": 20,
      "erreurs": 0,
-     "restant_minute": "0"
+     "restant_minute": "1"
     },
     "gemini": {
-     "appels": 2,
+     "appels": 3,
      "refus": 2,
      "erreurs": 2
     },
@@ -158,12 +150,20 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 2,
-     "refus": 2,
-     "erreurs": 1
+     "appels": 3,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "groq": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 6,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "6130"
     }
    },
-   "fabrication_s": 2652,
+   "fabrication_s": 1093,
    "controles": {
     "note": 100,
     "lignes": [],
@@ -174,27 +174,27 @@
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 67640,
+   "couverture_ms": 67933,
    "durees": {
     "images": 0,
-    "voix": 801,
-    "montage": 645,
-    "controle_final": 961,
+    "voix": 207,
+    "montage": 474,
+    "controle_final": 128,
     "regles": 2,
-    "chef": 184,
+    "chef": 233,
     "reparation": 0,
-    "comparaison": 5,
-    "rangement": 36
+    "comparaison": 4,
+    "rangement": 30
    },
    "refaite": {
-    "de": "20261205-093440-1-r6",
+    "de": "20261205-093440-1-r7",
     "etape": "corriger",
     "remarque": ""
    },
    "pire": [],
    "statut": "nouvelle",
-   "refaite_de": "20261205-093440-1-r6",
-   "apercu": "donnees/storyboards/20261205-093440-1-r7.json"
+   "refaite_de": "20261205-093440-1-r7",
+   "apercu": "donnees/storyboards/20261205-093440-1-r8.json"
   },
   {
    "id": "20261205-093626-1",
