@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T12:48:52+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai, openrouter"
+  },
+  {
    "date": "2026-12-06T12:48:46+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."
