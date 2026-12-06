@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T19:18:58+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini)."
+  },
+  {
    "date": "2026-12-06T19:18:23+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
