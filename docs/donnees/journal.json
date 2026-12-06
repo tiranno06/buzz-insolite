@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-07T00:54:22+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-07T00:53:52+01:00",
    "niveau": "info",
    "texte": "🔁 « Audio Twin : Vrai ou Faux ? » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila » — l'ancienne version est remplacée"
