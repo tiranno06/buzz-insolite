@@ -327,6 +327,9 @@ const CL = 450;                                       // largeur de la carte (mo
 const VIGNETTE = { puce: [0.36, 290, 0], serveurs: [0.46, 230, 30], objet: [0.4, 230, 20], flux: [0.48, 250, -40], bourse: [0.46, 250, -10] };
 
 function lignes(sc) {
+  // (06/12, Nvidia r5 : « à sanctions » écrit en travers des noms de la petite animation « flux ») : en petit, ce qui circule
+  // est écrit en ligne SOUS la forme, jamais dans la forme
+  if (sc.forme === "flux" && sc.quoi) return [{ texte: String(sc.quoi), valeur: "" }, ...(sc.infos || []).filter(i => i && (i.valeur || i.texte)).slice(0, 1)];
   if (sc.forme === "liste") return (sc.points || []).slice(0, 3).map(q => ({ liste: true, ok: q.ok !== false, texte: q.texte }));
   const infos = (sc.infos || []).filter(i => i && (i.valeur || i.texte));
   return infos.slice(0, sc.forme === "chiffres" ? 3 : 2);
@@ -386,7 +389,7 @@ export const motion = async (sc, couche) => {
       cx.save(); cx.beginPath(); cx.rect(x0 + 6, y, CL - 12, hForme); cx.clip();
       const Yf = 960; cx.translate(x0 + CL / 2, y + hForme / 2 + v[2]); cx.scale(v[0], v[0]); cx.translate(-W / 2, -Yf);
       G = 1 / v[0] * 0.55; COMPACT = true;
-      try { (FORMES[sc.forme] || objet)(cx, sc, t, Yf); } finally { G = 1; COMPACT = false; }
+      try { (FORMES[sc.forme] || objet)(cx, sc.forme === "flux" ? { ...sc, quoi: "" } : sc, t, Yf); } finally { G = 1; COMPACT = false; }
       cx.restore();
       y += hForme;
     }

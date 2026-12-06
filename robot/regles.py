@@ -9,7 +9,7 @@ Règles : extraits perdus ; écran sans image ; même passage montré deux fois 
 d'écrans illustrés ; hashtags (3 à 10, mots entiers) ; tutoiement ; dates et années présentes dans les articles ; caractères
 que la police n'affiche pas (« 1☒0 », vidéo CAN r11) ; phrase absurde (« 18 7 18 », CAN r13) ; unités anglaises converties
 (pieds, miles → m, km) ; gros titre absent de la phrase dite (« CLOSED BEACHES ») ; accroche mal écrite ; question finale ;
-description.
+description ; citation en anglais, redite, vie privée non confirmée, remplissage, texte technique à l'écran (06/12).
 """
 import re
 
@@ -189,6 +189,29 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     for i, p in enumerate(ph):
         if any(c in REMPLACER for c in (p.get("ecrit") or "") + (p.get("ecran") or "")):
             pb.append(dict(regle="caracteres", ecran=i, message=f"écran {i + 1} : caractère que la police n'affiche pas"))
+    # (06/12, Nvidia r5, 100/100 avec des défauts visibles) : citation en anglais, même fait dit deux fois, vie privée non
+    # confirmée par 2 articles, phrase de remplissage, texte technique à l'écran (« voix_off », titre coupé « …de p »)
+    from . import affichage, texte_propre as TP
+    for i in TP.citations_anglaises(script):
+        pb.append(dict(regle="citation_anglaise", ecran=i, message=f"écran {i + 1} : citation laissée en anglais"))
+    for garder, retirer in TP.redites(script, lambda *_: None):
+        pb.append(dict(regle="redite", ecran=retirer, avant=garder,
+                       message=f"écran {retirer + 1} : même fait que l'écran {garder + 1} (« {(ph[retirer].get('ecrit') or '')[:40]} »)"))
+    if bas.strip():
+        for i, nom in TP.vie_privee(script, articles):
+            if 0 < i < len(ph) - 1:
+                pb.append(dict(regle="vie_privee", ecran=i, message=f"écran {i + 1} : vie privée ({nom}) confirmée par moins de 2 articles"))
+    for i in range(1, len(ph) - 1):
+        if TP.remplissage(ph[i].get("ecrit"), " ".join(q.get("ecrit") or "" for k, q in enumerate(ph) if k != i)):
+            pb.append(dict(regle="remplissage", ecran=i, message=f"écran {i + 1} : phrase de remplissage (« {ph[i].get('ecrit')} »)"))
+    if isinstance(script.get("animation"), dict):
+        restes = affichage.defauts(script["animation"])
+        if restes:
+            pb.append(dict(regle="affichage", ecran=None, message=f"texte technique ou coupé à l'écran : {', '.join(map(str, restes[:3]))}"))
+    if hashtags:
+        mal = [h for h in hashtags if h not in TP.hashtags_propres(hashtags, script, lambda *_: None)]
+        if mal:
+            pb.append(dict(regle="hashtags", ecran=None, message=f"hashtag(s) mal écrit(s) : {' '.join(mal)}"))
     fin = (ph[-1].get("ecrit") or "") if ph else ""
     if "?" not in fin and "commentaire" not in fin.lower():
         pb.append(dict(regle="question_finale", ecran=len(ph) - 1, message="la dernière phrase ne pose pas de question"))
@@ -349,6 +372,24 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             _changer(ph[i], ph[i]["ecrit"].rstrip(" .!") + " ? Dis-le en commentaire !"); textes.add(i)
         elif r == "description":
             script["description"] = f"{script.get('titre', '')} 👀".strip(); champs.add("description")
+        elif r == "citation_anglaise" and i is not None:
+            from . import texte_propre as TP
+            TP.citations_en_francais(script, journal)
+            if i in TP.citations_anglaises(script) and 0 < i < len(ph) - 1:
+                journal(f"  règle « citation en anglais » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
+                commun.retirer_phrase(script, i)
+                return textes, images_ | {-1}, champs
+            _changer(ph[i], ph[i]["ecrit"]); textes.add(i)
+        elif r in ("redite", "vie_privee", "remplissage") and i is not None and 0 < i < len(ph) - 1:
+            if r != "vie_privee" and controle._duree_sans(ph, i) < 61:
+                continue                                  # trop court sans elle : la réparation la remplace par un fait
+            journal(f"  règle « {r} » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:50]} »)")
+            commun.retirer_phrase(script, i)
+            return textes, images_ | {-1}, champs              # indices décalés : tout est revérifié au tour suivant
+        elif r == "affichage":
+            from . import affichage
+            affichage.nettoyer(script["animation"], journal)
+            images_.add(-1)
         elif r == "hashtags":
             champs.add("hashtags")                              # recalculés par l'appelant (ecrire.hashtags, déjà corrigé)
     return textes, images_, champs

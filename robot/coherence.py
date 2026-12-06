@@ -328,7 +328,19 @@ ANGLICISMES = ((r"\b(il|elle|on|qui) rush(?:e|es)?\b", r"\1 se rue"), (r"\b(ils|
                (r"\bchallenge\b", "défi"), (r"\bchallenges\b", "défis"), (r"\bdeal\b", "accord"), (r"\btrend\b", "tendance"),
                (r"\bsponsoris", "parrain"), (r"\bbackstage\b", "coulisses"),
                (r"\b(?:sous|par) (?:une )?(?:subpoena|suborna|sub-poena|subpœna)\b", "par une assignation"),
-               (r"\b(?:subpoena|suborna)\b", "assignation"), (r"\bhashtag officiel\b", "mot-clé officiel"))
+               # (06/12, Nvidia r5 : « le comité envisage de assignation le conseil ») : « subpoena » VERBE = « assigner en
+               # justice » ; participe = « assigné en justice »
+               (r"\b(?:de|d['’])\s*(?:subpoena|suborna|assignation)(?:er)?\s+(?=(?:le|la|les|l['’]|son|sa|ses|leur|un|une|des|[A-ZÀ-Ý]))",
+                "d'assigner en justice "),
+               (r"\b(peut|peuvent|pourrait|pourraient|veut|veulent|va|vont|doit|doivent|menace de|envisage de|compte|"
+                r"souhaite|propose de|pour) (?:subpoena|suborna)(?:er)?\b", r"\1 assigner en justice"),
+               (r"\b(?:subpoenaed|subpoena[ée]e?s?)\b", "assigné en justice"),
+               (r"\b(?:subpoenas|subpoena|suborna)\b", "assignation"), (r"\bhashtag officiel\b", "mot-clé officiel"),
+               # (06/12, Nvidia r5 : « interrogé sur sa clé de sécurité ») : « security clearance » = « habilitation de sécurité »
+               (r"\bsecurity clearances?\b", "habilitation de sécurité"),
+               (r"\b(son|sa|ses|leur|une|l['’]|d['’]) ?(?:clés?|autorisations?|accr[ée]ditations?|certificats?) de s[ée]curit[ée]",
+                lambda m: (m.group(1) if m.group(1) not in ("sa", "son") else "son") + (" " if not m.group(1).endswith(("'", "’")) else "") + "habilitation de sécurité"),
+               (r"\bchips (IA|d['’]IA|électroniques)\b", r"puces \1"))
 JARGON = r",?\s*(?:au|à hauteur du|au niveau du) (?:point kilométrique|PK)\b[^,.;]*"
 AGE = r"(?:\d{1,3}|[a-zéèêàâûîôç-]+(?:[- ][a-zéèêàâûîôç]+){0,3}) ans"
 
@@ -416,7 +428,9 @@ def ordre_du_recit(script, journal=print):
 MOIS_ABREGES = {"janv": "janvier", "févr": "février", "fevr": "février", "fév": "février", "avr": "avril", "juil": "juillet",
                 "sept": "septembre", "oct": "octobre", "nov": "novembre", "déc": "décembre", "dec": "décembre"}
 _MOIS_ABREGE = re.compile(r"\b(" + "|".join(sorted(MOIS_ABREGES, key=len, reverse=True)) + r")\.(?=\s|$|,)", re.I)
-ABREVIATIONS = re.compile(r"(?:\b(?:M|Mme|Mlle|Mgr|Dr|Pr|St|Ste|av|apr|J\.-C|etc|cf|vol|n°|p)|\b[A-Z])\.$")
+# (06/12, Nvidia r5 : « … today » – Sen. » / « Catherine Cortez Masto. ») abréviations anglaises des titres aussi
+ABREVIATIONS = re.compile(r"(?:\b(?:M|Mme|Mlle|Mgr|Dr|Pr|St|Ste|av|apr|J\.-C|etc|cf|vol|n°|p|Sen|Rep|Gov|Sgt|Lt|Col|Gen|Mr|Mrs|"
+                          r"Ms|Jr|Sr|Pres|Amb|Sec|Gal|Cdt|Me)|\b[A-Z])\.$")
 
 
 def mois_en_entier(script, journal=print):
@@ -438,7 +452,11 @@ def fragment(t):
     """Un bout de phrase et pas une phrase : aucun vrai mot (« 2025. », « 12 h. »), ou plus de chiffres que de mots. Un mot
     seul (« Incroyable ! », une accroche courte) reste une phrase."""
     mots = re.findall(r"[A-Za-zÀ-ÿ]{3,}", t or "")
-    return not mots or len(re.findall(r"\d+", t or "")) > len(mots)
+    if not mots or len(re.findall(r"\d+", t or "")) > len(mots):
+        return True
+    # (06/12, Nvidia r5 : « Catherine Cortez Masto. » seule) : 2 à 5 mots tous en majuscule, sans verbe = un nom, pas une phrase
+    tous = re.findall(r"[\wÀ-ÿ'’-]+", str(t).strip().rstrip("."))
+    return 2 <= len(tous) <= 5 and all(m[:1].isupper() for m in tous) and not re.search(r"[!?:«»“”]", str(t))
 
 
 def _sans_fragments(morceaux):

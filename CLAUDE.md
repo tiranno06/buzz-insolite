@@ -1567,3 +1567,31 @@ la phrase (`personnes_de`), jamais un prénom seul ni un mot-outil (« Si », «
 vide (📰 sans nom) = rattachée à sa voisine (`sans_vide`) ; nom inventé d'un objet / action non dite d'une personne = retiré
 sans refuser la planche ; l'IA des planches recommence (2 fois au plus, raisons des refus + phrases libres) tant qu'elle
 couvre moins de 70 % des phrases. Tests : `tests/test_nvidia_r4.py`.
+
+## Analyse de la vidéo Nvidia r5 (06/12, 100/100 mais pleine de défauts visibles) : corrections pour TOUTES les vidéos
+L'auteur : « il faut que les erreurs que l'on voit ne se répètent plus pour les futures vidéos ». Chaque défaut est corrigé
+À LA SOURCE et vérifié par une RÈGLE (regles.py) : il en reste un = grave, réparé, sinon jamais publiée.
+1. **Sens figuré ≠ événement physique** : r5 faite en 3D (un personnage seul sur un sol orange 90 s) à cause de « les
+   démocrates pourraient le RENVERSER » → `explication.physique` (phrase par phrase, `FIGURES` : renverser un gouvernement /
+   « le renverser » sans véhicule, ventes / prix qui explosent, action qui s'effondre, krach, tempête politique, propos
+   incendiaires…) ; un vrai accident, une vraie explosion restent en 3D.
+2-7. **Texte propre** (`robot/texte_propre.py`, étape texte après `coherence.decouper`) : REDITES (racines + synonymes admet
+   = reconnaît = avoue, grande IA pour les cas douteux ; la phrase la moins riche part, jamais l'accroche) ; CITATIONS en
+   anglais traduites par une grande IA (sinon règle « citation_anglaise » → réécrite ou retirée) ; « – Sen. » +
+   « Catherine Cortez Masto. » → « …», selon Catherine Cortez Masto. » (abréviations Sen., Rep., Gov.… jamais une fin de
+   phrase ; un nom seul n'est pas une phrase : `coherence.fragment`) ; VIE PRIVÉE (liaison, santé, orientation, grossesse,
+   addiction, divorce, suicide) gardée seulement si 2 articles au moins en parlent (FR ou EN) ; REMPLISSAGE (phrase sans
+   verbe de 8 mots au plus, sans chiffre ni nom nouveau : « Un délai suspect après l'audition. ») retiré ; dates « 1er
+   décembre », « le 2 décembre » ; faits des articles ajoutés si la vidéo devient trop courte. Faux amis
+   (`coherence.ANGLICISMES`) : « subpoena » verbe = « assigner en justice » (« envisage de assignation » corrigé),
+   « security clearance » / « clé de sécurité » = « habilitation de sécurité », « chips IA » = « puces IA » ; la consigne de
+   vérification des faits les contrôle aussi. Titre / description / question passés aux mêmes corrections.
+8. **Hashtags** : un hashtag doit se découper en mots du sujet, mots courants ou mots du dictionnaire dont la racine est dans
+   le texte (`texte_propre.hashtags_propres`, Lexique) : « #souponsexterieures » retiré, hashtags fixes en complément.
+9. **Écran propre** (`robot/affichage.py`, sur le storyboard FINAL de chaque vidéo dans `realisateur.pour_rendu`, et sur la
+   réalisation) : jamais un identifiant à l'écran (« voix_off », « CEO_Nvidia », « Catherine_Cortez_Masto » → espaces) ;
+   « narrateur / voix off » n'est jamais un personnage de la scène (retiré avec ses gestes et étiquettes ; aussi dans
+   `reconstitution.valider`) ; texte coupé au MOT entier sans petit mot qui pend (`couper_au_mot`, titre « …de p » →
+   « …après détournements ») ; étiquettes de la 3D déplacées de l'autre côté pendant une petite animation de coin
+   (`zones_motion`, scenes3d.js) ; animation « flux » en coin : ce qui circule est écrit SOUS la forme (motion.js).
+   Règle « affichage » : un texte technique ou coupé restant = grave. Tests : `tests/test_nvidia_r5.py`.

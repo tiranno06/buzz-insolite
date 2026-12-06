@@ -70,6 +70,9 @@ des phrases suivantes), et les phrases qui se contredisent entre elles (ex. « l
 mais le Sénégal a gagné » sans explication).
 Contrôle aussi les LIEUX : la position d'un lieu reste exactement celle des articles (« au sud-ouest de Manhattan Beach »
 ne devient jamais « sous Manhattan Beach » ni « en mer » si les articles ne le disent pas ; séisme de LA du 30/11).
+Contrôle aussi la TRADUCTION des mots anglais des articles (faux amis : « security clearance » = « habilitation de
+sécurité », jamais « clé de sécurité » ; « to subpoena » = « assigner en justice » ; « chips » = « puces ») et toute citation
+laissée en anglais (à traduire en français, fidèlement).
 Une phrase HORS SUJET est à RETIRER (correction "") même si elle est vraie : un article mélange parfois plusieurs actualités
 (vidéo Macy's du 27/11 : « une attaque iranienne sur un complexe gazier au Qatar » dans une vidéo sur une parade à New York).
 Une phrase est à CORRIGER si un fait est faux, exagéré ou absent des articles : donne alors une CORRECTION fidèle aux articles
@@ -298,5 +301,8 @@ def hashtags(script, sujet, R):
     for t in tags:
         if t and t not in garde and t not in fixes and len(garde) < nb - len(fixes[:2]):
             garde.append(t)
+    # (06/12, Nvidia r5 : « #souponsexterieures ») un hashtag mal écrit est retiré, les hashtags fixes de la chaîne complètent
+    from .texte_propre import hashtags_propres
+    garde = [h.lstrip("#") for h in hashtags_propres(["#" + t for t in garde], script, lambda *_: None)]
     garde += [f for f in fixes if f not in garde][:max(0, nb - len(garde))]
     return ["#" + t for t in garde[:nb]]

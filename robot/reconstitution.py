@@ -149,10 +149,13 @@ def valider(d, script, journal=print):
         if not isinstance(o, dict) or o.get("type") not in OBJETS or not o.get("id") or str(o["id"]) in vus:
             continue
         vus.add(str(o["id"]))
+        from . import affichage                          # (06/12, Nvidia r5) la voix qui raconte n'est pas un personnage
+        if affichage.est_narrateur(o):
+            continue
         if re.search(r"bulldozer|pelleteuse|engin|d[ée]blai|grue", f"{o['id']} {o.get('role') or ''}".lower()) and o["type"] in (
                 "camion", "camionnette", "voiture"):
             o["type"] = "bulldozer"                     # (Gizeh r5 du 28/11 : le « bulldozer » était une camionnette)
-        x = dict(id=str(o["id"])[:20], type=o["type"], role=str(o.get("role") or o.get("nom") or "")[:28],
+        x = dict(id=str(o["id"])[:20], type=o["type"], role=affichage.couper_au_mot(affichage.sans_identifiant(str(o.get("role") or o.get("nom") or "")), 28),
                  voie=int(min(3, max(1, _num(o.get("voie"), 1)))), position=max(-400.0, min(200.0, _num(o.get("position"), 0))))
         if _num(o.get("z")) is not None:                  # place libre sur le côté (04/12 : passage à niveau, berge, quai…)
             x["z"] = max(-150.0, min(150.0, _num(o["z"])))

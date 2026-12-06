@@ -319,7 +319,8 @@ def valider(d, script, articles, journal=print):
         for cle, n_ in (("texte", 60), ("valeur", 24), ("titre", 40), ("entete", 40), ("tampon", 14), ("emoji", 8),
                         ("avant", 70), ("apres", 70), ("nom", 18)):
             if isinstance(sc.get(cle), str) and len(sc[cle]) > n_:
-                sc[cle] = sc[cle][:n_].rsplit(" ", 1)[0] + ("…" if cle == "texte" else "")
+                from .affichage import couper_au_mot
+                sc[cle] = couper_au_mot(sc[cle], n_) + ("…" if cle == "texte" else "")
         if not raison and t == "mot" and sum(1 for x in scenes if x["type"] == "mot") >= 2:
             raison = "déjà 2 mots seuls"
         if raison:
@@ -343,7 +344,8 @@ def valider(d, script, articles, journal=print):
             der["type"] = "question"
     from .coherence import question_finale             # (29/11, r10 : 3 questions différentes) la carte reprend la question DITE
     scenes[-1]["texte"] = question_finale(script) or script.get("question") or script["phrases"][-1]["ecrit"]
-    titre = str(d.get("titre") or script.get("titre") or "")[:60]
+    from .affichage import couper_au_mot                # (06/12, Nvidia r5 : « …après détournements de p ») au mot entier
+    titre = couper_au_mot(d.get("titre") or script.get("titre") or "", 60)
     if titre.count("**") != 2:                          # (04/12 : « sur la **contrebandes ») une seule paire, sinon aucune
         titre = re.sub(r"\s{2,}", " ", titre.replace("*", "")).strip()
     if "**" not in titre:
@@ -767,6 +769,8 @@ def plan_du_lieu(s, anim, debut):
 
 def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     """Storyboard pour rendre.mjs : `debuts` = début de chaque phrase (s), `mots` = [{m, d, f, cle}] de toute la vidéo."""
+    from . import affichage                            # (06/12) la réalisation elle-même nettoyée (gardée pour les reprises)
+    affichage.nettoyer(anim, lambda *_: None)
     scenes = []
     # la VRAIE lumière du moment (soleil.py, 28/11) : calculée d'après la date, l'heure et le lieu de l'événement
     if anim.get("lieu") and "soleil" not in anim:
@@ -909,6 +913,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         anim["relief"] = relief.chercher(anim["lieu"].get("lat"), anim["lieu"].get("lon"))
     relief.appliquer(sb, anim)
     _etiquettes_sans_faute(sb, script)
+    from . import affichage                            # (06/12, Nvidia r5) jamais « voix_off », « CEO_Nvidia », « …de p » à l'écran
+    affichage.nettoyer(sb, lambda *_: None)
     return sb
 
 

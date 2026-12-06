@@ -269,6 +269,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         coherence.corriger_texte(script, journal, articles=articles_)
         coherence.sourcer_texte(script, articles_, journal)   # (29/11) chaque fait doit se retrouver dans les articles
         coherence.decouper(script, journal)                   # (30/11, r18) jamais de phrases collées sans point
+        from . import texte_propre                            # (06/12, Nvidia r5) redites, citations en anglais, vie privée,
+        texte_propre.appliquer(script, articles_, journal)    # remplissage, dates ; faits des articles si trop court
+        coherence.decouper(script, journal)
         n = langue.corriger(script, journal)                  # orthographe et grammaire des sous-titres (LanguageTool)
         if n:
             B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True,
