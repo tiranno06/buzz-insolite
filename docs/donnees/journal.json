@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T19:18:23+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-06T19:17:02+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Le monde en 60 secondes » (74 s, 12 écrans illustrés) — à regarder puis cocher « À publier »"
