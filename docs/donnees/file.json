@@ -1,31 +1,34 @@
 {
  "videos": [
   {
-   "id": "20261205-093440-1-r4",
-   "tag": "v-20261205-093440-1-r4",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r4/buzz-20261205-093440-1-r4.mp4",
-   "titre": "Nvidia : le patron avoue la contrebande",
-   "accroche": "LE PATRON DE NVIDIA AVOUE",
+   "id": "20261205-093440-1-r5",
+   "tag": "v-20261205-093440-1-r5",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261205-093440-1-r5/buzz-20261205-093440-1-r5.mp4",
+   "titre": "Nvidia : puces volées vers la Chine",
+   "accroche": "PUCES VOLÉES",
    "sujet_id": "ce7d12b9e5",
    "sujet": "Nvidia : audition sénatoriale sur espionnage chinois",
    "buzz": {
-    "vues": 5400000,
-    "jaime": 383800,
-    "commentaires": 11995,
-    "score": 1426
+    "vues": 4300000,
+    "jaime": 302000,
+    "commentaires": 10300,
+    "score": 444
    },
-   "description": "Le patron de Nvidia, Jensen Huang, auditionné au Congrès américain sur des puces en contrebande en Chine et des liens avec une espionne présumée. 🇨🇳",
-   "question": "Et toi, penses-tu que Jensen Huang savait pour la contrebande de puces ?",
+   "description": "Un scandale de chips IA et espionnage chinois. 🔍",
+   "question": "Et toi, tu penses que Jensen savait que les puces étaient détournées ?",
    "hashtags": [
     "#nvidia",
+    "#espionnage",
+    "#nvidiaespionnage",
+    "#techchine",
+    "#auditionsenat",
     "#jensenhuang",
-    "#nvidiaespionnagetechpolitiqueusa",
-    "#chine",
+    "#souponsexterieures",
     "#insolite",
     "#actu",
     "#buzz"
    ],
-   "duree": 85.5,
+   "duree": 103.0,
    "sources": [
     {
      "media": "Euronews",
@@ -74,12 +77,19 @@
     }
    ],
    "verification": {
-    "par": "gemini:gemini-flash-lite-latest",
-    "corrigees": 2,
-    "retirees": 0,
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 5,
+    "retirees": 4,
     "problemes": [
-     "L'heure précise de 11h n'est pas confirmée par les articles",
-     "La fin de la citation (ou du couvre-tête) est incorrecte par rapport aux articles originaux."
+     "Formulation trompeuse : les puces ne sont pas 'volées', elles sont détournées ou introduites en contrebande.",
+     "Date correcte, mais l'audition à huis clos a eu lieu **mardi 3 décembre** (et non le 1er), selon *android-mt.ouest-france.fr* et *journaldunet.com*.",
+     "Huang nie **sciemment** avoir vendu ces puces, mais il admet que des détournements ont eu lieu via des clients tiers (*journaldunet.com*, *android-mt.ouest-fran",
+     "Date et nature de l’audition incorrectes : l’audition à huis clos a eu lieu le mardi 1 decembre 2026, pas le 3 decembre qui était publique.",
+     "Alice Huang n’est pas confirmée comme « ancienne compagne » de Jensen Huang ; les articles la décrivent comme une femme d’affaires liée à un client de Nvidia et",
+     "Aucun article ne mentionne un retard du rapport 10‑Q ; l’affirmation est donc non fondée.",
+     "Les articles indiquent que le comité envisage de subpoena le conseil d’administration, mais pas le secrétaire au Commerce.",
+     "Aucune source ne confirme que Megaspeed a été mise sur liste noire le 23 novembre 2024.",
+     "Les articles ne précisent pas que les sénateurs prévoient de subpoena le conseil d’administration d’ici fin décembre 2026 ; l’affirmation n’est pas vérifiable."
     ]
    },
    "verifie": true,
@@ -87,184 +97,200 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [],
-   "ecrans_illustres": 15,
-   "ecrans_total": 15,
+   "ecrans_illustres": 26,
+   "ecrans_total": 26,
    "format": "buzz",
    "voix": "qwen-narrateur",
-   "lieu": "Washington, USA",
+   "lieu": "Washington, DC",
    "humeur": "tension",
    "categorie": "tech",
    "texte": [
-    "1er décembre, le patron de Nvidia est interrogé à huis clos",
-    "Jensen Huang, le directeur général du géant des puces électroniques, fait face aux parlementaires.",
-    "L'enjeu est crucial car ces puces d'intelligence artificielle garantissent la sécurité nationale.",
-    "Le dirigeant admet sous serment que des composants de son entreprise ont fini en contrebande en Chine.",
-    "« A mon grand regret, je crois bien que des ordinateurs sont passés en contrebande avec nos puces à l’intérieur », déclare-t-il.",
-    "Au cœur du dossier, Alice Huang, cadre cliente de Nvidia, est soupçonnée d'espionnage.",
-    "Elizabeth Warren, sénatrice, accuse le dirigeant de mensonge et réclame des poursuites.",
-    "Brian Mast, président de commission, qualifie la réponse de Huang d'aveuglement volontaire.",
-    "Tim Scott, sénateur républicain et président de commission, prévient le PDG.",
-    "Jensen Huang a reconnu que des puces Nvidia ont été introduites clandestinement en Chine et doit maintenant choisir entre aider à régler le problème ou le cacher.",
-    "Tim Teter, le directeur juridique de Nvidia, a fourni des réponses plus franches que son patron.",
-    "Megaspeed, une entreprise partenaire, est également sous enquête pour détournement de puces.",
-    "Nvidia a créé de nouveaux postes de conformité et déployé une technologie de traçage.",
-    "Jensen Huang a reconnu sous serment devant les parlementaires américains que certaines puces Nvidia avaient été détournées vers la Chine, malgré ses dénégations précédentes, et a admis ne pas se souvenir de détails clés comme le nombre de puces vendues à Megaspeed ou les vérifications effectuées sur ce client.",
-    "Malgré ces révélations, les actions de Nvidia ont augmenté de 2,7 % après l'audition.",
-    "Et toi, penses-tu que Jensen Huang savait pour la contrebande de puces ? Dis-le en commentaire !"
+    "Des puces Nvidia ont été détournées vers la Chine.",
+    "Mardi 1 décembre, Jensen Huang est interrogé à huis clos.",
+    "Le rapport trimestriel 10-Q de Nvidia, retardé, sera scruté pour des risques en Asie.",
+    "Un délai suspect après l’audition.",
+    "Il admet sous serment que des puces IA ont été détournées vers la Chine.",
+    "Huang a reconnu sous serment des détournements de puces IA vers la Chine, contrairement à ses déclarations de 2025.",
+    "Alice Huang, une femme d’affaires liée à un client de Nvidia, est soupçonnée d’espionnage pour la Chine.",
+    "« Your judgment, your trustworthiness, your truthfulness, is coming into serious doubt today » – Sen.",
+    "Catherine Cortez Masto.",
+    "Elizabeth Warren accuse Jensen de mensonge et menace de poursuites pénales.",
+    "Tim Scott propose de choisir entre nettoyer ou couvrir le scandale.",
+    "Tim Teter, directeur juridique, fournit des réponses plus détaillées que Huang.",
+    "Nvidia crée deux postes de conformité et lance Fleet Intelligence pour contrer la contrebande.",
+    "Le comité envisage de assignation le conseil d’administration.",
+    "Brian Mast qualifie le témoignage de Tim Teter de « plus franc » que celui de Huang.",
+    "Huang a évoqué une étude interne sur les déploiements de Megaspeed, mais refuse de révéler le nombre de puces vendues.",
+    "Jensen Huang, interrogé sur sa clé de sécurité, avoue ne plus s’en souvenir.",
+    "Il ignore aussi si son adultère a été signalé, comme l’exige la loi.",
+    "Megaspeed, client clé de Nvidia, a signé pour 13,3 milliards de dollars de matériel soumis à sanctions.",
+    "Un montant colossal sous contrôle américain.",
+    "Les sénateurs Ron Wyden et Elizabeth Warren ont exigé, le deux décembre, que Nvidia explique ses ventes à Singapour.",
+    "Ce pays sert souvent de porte d’entrée pour contourner les sanctions.",
+    "Huang reste en poste grâce à un soutien politique fragile.",
+    "La Maison Blanche et Donald Trump le défendent, mais les démocrates pourraient le renverser dès janvier.",
+    "Le Chip Security Act pourrait obliger les fabricants à géolocaliser leurs puces en temps réel.",
+    "Une mesure ciblant Nvidia, accusée de ne pas surveiller Megaspeed.",
+    "Et toi, tu penses que Jensen savait que les puces étaient détournées ? Dis-le en commentaire !"
    ],
    "famille": "proces",
    "histoire": {
-    "faits": 1,
-    "montres": 1
+    "faits": 2,
+    "montres": 2
    },
    "temoins": {
     "images": 0,
     "vu": ""
    },
    "conflits": [],
-   "gabarit": "",
+   "gabarit": "police_justice",
    "essai": false,
-   "cree_le": "2026-12-05T23:48:58+01:00",
+   "cree_le": "2026-12-06T01:43:06+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 1,
-     "refus": 0,
-     "erreurs": 0,
+     "appels": 5,
+     "refus": 3,
+     "erreurs": 6,
      "restant_demandes": "999",
      "limite_demandes": "1000",
-     "restant_mots": "6265"
-    },
-    "mistral": {
-     "appels": 17,
-     "refus": 80,
-     "erreurs": 0,
-     "restant_minute": "1"
+     "restant_mots": "3448"
     },
     "gemini": {
-     "appels": 1,
+     "appels": 0,
      "refus": 2,
      "erreurs": 2
+    },
+    "mistral": {
+     "appels": 40,
+     "refus": 209,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 8,
+     "refus": 6,
+     "erreurs": 0
     }
    },
-   "fabrication_s": 6281,
+   "fabrication_s": 5361,
    "controles": {
-    "note": 49,
+    "note": 100,
     "lignes": [
      {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : Donald Trump n'est pas président des États-Unis en décembre 2026 (son mandat s'est terminé en janvie ; Donald Trump n'est pas président des États-Unis en décembre 2026 (il l'a été ",
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
       "corrige": true,
       "essais": 1,
-      "details": [
-       {
-        "phrase": 14,
-        "nature": "texte",
-        "explication": "Donald Trump n'est pas président des États-Unis en décembre 2026 (son mandat s'est terminé en janvier 2025). Cela rend la phrase fausse et absurde dans ce contexte."
-       },
-       {
-        "phrase": 14,
-        "nature": "texte",
-        "explication": "Donald Trump n'est pas président des États-Unis en décembre 2026 (il l'a été jusqu'en janvier 2025). Cela rend la phrase fausse et anachronique."
-       }
-      ],
-      "solution": "réparé automatiquement"
+      "solution": "corrigé automatiquement"
      },
      {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : La phrase 'wittingly ou unwittingly' est en anglais et non traduite, ce qui peut prêter à confusion. ; Le texte dit que le Congrès pourrait 'évaluer de lourdes sanctions', mais l'i",
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 51 s, il faut plus d'1 minute)",
       "corrige": true,
       "essais": 1,
-      "details": [
-       {
-        "phrase": 10,
-        "nature": "texte",
-        "explication": "La phrase 'wittingly ou unwittingly' est en anglais et non traduite, ce qui peut prêter à confusion. De plus, le nom 'Donald' seul à la 5ème image est ambigu et semble faire référence à Donald Trump s"
-       },
-       {
-        "phrase": 16,
-        "nature": "texte",
-        "explication": "Le texte dit que le Congrès pourrait 'évaluer de lourdes sanctions', mais l'image montre un texte illisible et incohérent ('conseil d'administration et ÉVALUER'), ce qui contredit le message clair du "
-       }
-      ],
-      "solution": "réparé automatiquement"
+      "solution": "phrase réécrite et revérifiée"
      },
      {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : La phrase mentionne une audition publique de 3h le jeudi 3 décembre, alors que la première image et  ; La cinquième image montre un symbole associé à 'DONALD' sans contexte clair, ",
+      "niveau": "texte",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
       "corrige": true,
       "essais": 1,
-      "details": [
-       {
-        "phrase": 3,
-        "nature": "texte",
-        "explication": "La phrase mentionne une audition publique de 3h le jeudi 3 décembre, alors que la première image et le texte disent que l'audition a eu lieu à huis clos le 1er décembre. Incohérence majeure sur la dat"
-       },
-       {
-        "phrase": null,
-        "nature": "image",
-        "explication": "La cinquième image montre un symbole associé à 'DONALD' sans contexte clair, ce qui est absurde et hors sujet dans le fil de l'actualité sur Nvidia. Cela peut induire en erreur ou créer une confusion."
-       },
-       {
-        "phrase": 15,
-        "nature": "texte",
-        "explication": "Le texte mentionne une hausse de 2,7 % des actions de Nvidia **après l'audition**, mais l'image montre une hausse de **+2,7 %** (sans précision de date) et une autre image avec **+2** (sans unité clai"
-       }
-      ],
-      "solution": "réparé automatiquement"
+      "solution": "phrase réécrite et revérifiée"
      },
      {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : La cinquième image montre un symbole de temple ou de bâtiment avec le nom 'DONALD', ce qui est absur ; Contradiction flagrante avec l'image : le texte affirme que Jensen Huang a ad",
-      "corrige": false,
+      "niveau": "texte",
+      "ecran": 13,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
       "essais": 1,
-      "details": [
-       {
-        "phrase": null,
-        "nature": "image",
-        "explication": "La cinquième image montre un symbole de temple ou de bâtiment avec le nom 'DONALD', ce qui est absurde et hors contexte. Cela ne correspond à aucun élément du texte ou de l'audition et introduit une c"
-       },
-       {
-        "phrase": 13,
-        "nature": "texte",
-        "explication": "Contradiction flagrante avec l'image : le texte affirme que Jensen Huang a admis des 'dénégations précédentes', alors que l'image montre une hausse de 2,7 % des actions de Nvidia **après l'audition**,"
-       }
-      ]
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 15,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "LanguageTool + IA"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 36,
+      "gravite": "moyen",
+      "probleme": "voix et sous-titres ne correspondent pas (40%)",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "voix refaite"
      }
     ],
     "sautes": [],
-    "corriges": 3,
-    "restants": 1,
-    "graves_restants": 1
+    "corriges": 9,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 85345,
+   "couverture_ms": 102766,
    "durees": {
-    "images": 8,
-    "voix": 347,
-    "montage": 974,
-    "controle_final": 401,
-    "regles": 1,
-    "chef": 197,
-    "reparation": 4296,
-    "rangement": 50
+    "texte": 524,
+    "images": 1086,
+    "voix": 1216,
+    "montage": 1299,
+    "controle_final": 1643,
+    "regles": 268,
+    "chef": 359,
+    "reparation": 0,
+    "rangement": 40
    },
    "refaite": {
-    "de": "20261205-093440-1-r3",
-    "etape": "images",
-    "remarque": "Nouveau style : motion design plein écran (sujet sans action physique)"
+    "de": "20261205-093440-1-r4",
+    "etape": "texte",
+    "remarque": "Le même aveu de Jensen Huang est dit 3 fois (phrases 4, 10 et 14) : une seule fois. Phrase 14 trop longue. Garder le soutien de Donald Trump s'il est dans les articles (il est bien président en 2026)."
    },
-   "statut": "a_verifier",
-   "refaite_de": "20261205-093440-1-r3",
-   "apercu": "donnees/storyboards/20261205-093440-1-r4.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261205-093440-1-r4",
+   "apercu": "donnees/storyboards/20261205-093440-1-r5.json"
   },
   {
    "id": "20261205-093626-1",
