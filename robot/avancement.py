@@ -55,23 +55,146 @@ def _lancer_battement():
 _BATTEMENT = {"fil": None}
 
 
-def etape(texte, pourcent, detail="", titre=None):
-    """Nouvelle étape (envoyée tout de suite)."""
+# (06/12, l'auteur : « le pourcentage de fin de la création TOTALE de la vidéo, et non pas celui de l'étape ») : le
+# pourcentage affiché est la part du TEMPS de toute la fabrication déjà faite. Chaque étape pèse sa durée moyenne réelle
+# (10 dernières vidéos, page Santé : le contrôle final pèse à lui seul plus de la moitié) ; dans une étape, on avance d'après
+# ce qu'elle annonce (phrase 3/18, écran 5/12) ou, à défaut, d'après le temps déjà passé dedans (95 % de sa durée au plus).
+# Voix et images se font EN MÊME TEMPS : elles comptent ensemble pour la plus longue des deux branches. Une étape déjà
+# faite (reprise, vidéo corrigée) ou sautée ne pèse rien.
+ORDRE = ["articles", "ecriture", "texte", "voix", "images", "controle_images", "montage", "controle_final", "extraits",
+         "regles", "chef", "reparation", "comparaison", "rangement"]
+POIDS_DEFAUT = {"articles": 30, "ecriture": 60, "texte": 300, "voix": 850, "images": 550, "controle_images": 120,
+                "montage": 400, "controle_final": 3000, "extraits": 60, "regles": 370, "chef": 100, "reparation": 60,
+                "comparaison": 30, "rangement": 30}
+OPTIONNELLES = ("extraits", "chef", "reparation", "comparaison", "controle_images")   # pas faites à chaque vidéo
+BRANCHE_VOIX, BRANCHE_IMAGES = ("voix",), ("images", "controle_images")
+FRACTION_MAX = 0.95
+
+
+def poids():
+    """Durée attendue de chaque étape (secondes) : moyenne réelle de la page Santé, sinon valeur par défaut."""
+    try:
+        from .commun import lire
+        reel = ((lire("sante.json") or {}).get("durees") or {})
+    except Exception:
+        reel = {}
+    w = {}
+    for nom in ORDRE:
+        v = reel.get(nom)
+        if isinstance(v, (int, float)) and v > 0:
+            w[nom] = float(v)
+        elif reel and nom in OPTIONNELLES:          # étape jamais faite par les vidéos récentes : elle ne pèse rien
+            w[nom] = 0.0
+        else:
+            w[nom] = float(POIDS_DEFAUT[nom])
+    return w
+
+
+def _fraction(nom, w, maintenant_s=None):
+    """Part faite d'une étape (0 à 1)."""
+    st = _etat.get("_etapes", {}).get(nom)
+    if not st:
+        return 0.0
+    if st.get("fin") or st.get("sautee"):
+        return 1.0
+    f = st.get("fraction", 0.0)
+    if w.get(nom):
+        f = max(f, ((maintenant_s or time.time()) - st["debut"]) / w[nom])
+    return min(FRACTION_MAX, f)
+
+
+def calculer(w=None):
+    """Pourcentage de TOUTE la fabrication (part du temps total déjà faite), 1 à 99."""
+    if not _etat.get("_etapes"):
+        return _etat.get("pourcent", 1)
+    w = w or _etat.get("_poids") or poids()
+    sts = _etat["_etapes"]
+    compte = {n: (0.0 if sts.get(n, {}).get("sautee") else w[n]) for n in ORDRE}
+    t = time.time()
+    total = fait = 0.0
+    branches = BRANCHE_VOIX + BRANCHE_IMAGES
+    for n in ORDRE:
+        if n in branches:
+            continue
+        total += compte[n]
+        fait += compte[n] * _fraction(n, w, t)
+    gv = sum(compte[n] for n in BRANCHE_VOIX)
+    gi = sum(compte[n] for n in BRANCHE_IMAGES)
+    g = max(gv, gi)
+    if g:
+        def avance(noms, poids_branche):
+            if all(sts.get(n, {}).get("fin") or sts.get(n, {}).get("sautee") for n in noms):
+                return g                                    # branche finie : elle n'attend plus que l'autre
+            return sum(compte[n] * _fraction(n, w, t) for n in noms) * (g / poids_branche if poids_branche else 1)
+        total += g
+        fait += min(avance(BRANCHE_VOIX, gv), avance(BRANCHE_IMAGES, gi))
+    if total <= 0:
+        return _etat.get("pourcent", 1)
+    return max(1.0, min(99.0, round(100 * fait / total, 1)))
+
+
+def _maj_pourcent():
+    if _etat.get("_etapes"):
+        _etat["pourcent"] = max(_etat.get("pourcent", 0), calculer())
+
+
+def etape(texte, pourcent=None, detail="", titre=None, nom=None):
+    """Nouvelle étape (envoyée tout de suite). `nom` (une des ÉTAPES) : le pourcentage devient celui de toute la vidéo ;
+    sans `nom`, seul le texte change (sous-étape) ; `pourcent` seul = ancien fonctionnement (pourcentage donné)."""
     if not _etat:
         return
     if titre:
         _etat["titre"] = titre
-    _etat.update(etape=texte, detail=detail, pourcent=max(_etat.get("pourcent", 0), min(99, round(pourcent, 1))))
+    _etat.update(etape=texte, detail=detail)
+    if nom in ORDRE:
+        _etat.setdefault("_poids", poids())
+        sts = _etat.setdefault("_etapes", {})
+        sts[nom] = {"debut": time.time(), "fraction": 0.0}
+        branches = BRANCHE_VOIX + BRANCHE_IMAGES
+        for n in ORDRE[:ORDRE.index(nom)]:              # étapes d'avant jamais annoncées : sautées (elles n'ont rien coûté)
+            if n not in sts and not (nom in branches and n in branches):
+                sts[n] = {"sautee": True}
+    elif pourcent is not None and not _etat.get("_etapes"):
+        _etat["pourcent"] = max(_etat.get("pourcent", 0), min(99, round(pourcent, 1)))
+    _maj_pourcent()
     _envoyer(force=True)
 
 
-def progres(pourcent, detail=None):
-    """Progrès à l'intérieur d'une étape (envoyé au plus toutes les 10 s)."""
+def etape_finie(nom, deja=False):
+    """Étape terminée ; `deja` = faite lors d'un passage précédent (reprise) : elle ne pèse rien."""
+    if not _etat or nom not in ORDRE:
+        return
+    sts = _etat.setdefault("_etapes", {})
+    _etat.setdefault("_poids", poids())
+    if deja and nom not in sts:
+        sts[nom] = {"sautee": True}
+    else:
+        sts.setdefault(nom, {"debut": time.time()})["fin"] = True
+    _maj_pourcent()
+
+
+def progres_etape(nom, fraction, detail=None):
+    """Progrès à l'intérieur d'une étape : `fraction` de CETTE étape (0 à 1), converti en part de toute la vidéo."""
     if not _etat:
         return
-    _etat["pourcent"] = max(_etat.get("pourcent", 0), min(99, round(pourcent, 1)))
+    st = _etat.setdefault("_etapes", {}).get(nom)
+    if st is not None and not st.get("fin"):
+        st["fraction"] = max(st.get("fraction", 0.0), min(1.0, float(fraction)))
     if detail is not None:
         _etat["detail"] = detail
+    _maj_pourcent()
+    _envoyer()
+
+
+def progres(pourcent, detail=None):
+    """Progrès donné directement en pourcentage (ancien fonctionnement, gardé pour les autres appels)."""
+    if not _etat:
+        return
+    if not _etat.get("_etapes"):
+        _etat["pourcent"] = max(_etat.get("pourcent", 0), min(99, round(pourcent, 1)))
+    if detail is not None:
+        _etat["detail"] = detail
+    _maj_pourcent()
     _envoyer()
 
 
@@ -94,6 +217,8 @@ def duree_typique():
 def contenu():
     """Ce que lit le site, avec l'heure de fin estimée (d'après le temps déjà passé et le pourcentage)."""
     ecoule = time.time() - _etat["debut_s"]
+    if _etat.get("etat") == "en_cours":
+        _maj_pourcent()                                 # le pourcentage avance aussi pendant une longue étape
     p = _etat["pourcent"]
     typique = duree_typique()
     if _etat["etat"] == "en_attente":
@@ -104,7 +229,7 @@ def contenu():
         reste = max(60, typique - ecoule)
     else:                                               # ensuite : au rythme réel de cette création
         reste = max(20, ecoule * (100 - p) / p)
-    d = {k: v for k, v in _etat.items() if k != "debut_s"}
+    d = {k: v for k, v in _etat.items() if k != "debut_s" and not k.startswith("_")}
     d.update(maj=iso(), ecoule_s=round(ecoule), reste_s=round(reste))
     return d
 

@@ -195,14 +195,16 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
 
     def etape(nom, pourcent, fonction):
         if nom in E["faites"]:
+            avancement.etape_finie(nom, deja=True)            # faite avant (reprise) : elle ne compte pas dans le pourcentage
             return
-        avancement.etape(pre + ETAPES[nom], pourcent, sujet["titre"] if nom == "articles" else "")
+        avancement.etape(pre + ETAPES[nom], pourcent, sujet["titre"] if nom == "articles" else "", nom=nom)
         for essai in range(3):
             try:
                 t_etape = time.time()
                 fonction()
                 E.setdefault("durees", {})[nom] = round(time.time() - t_etape)   # durée de chaque étape (page Santé)
                 E["faites"].append(nom)
+                avancement.etape_finie(nom)
                 return
             except Exception as e:
                 traceback.print_exc()
@@ -306,7 +308,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 p["duree"], p["mots"] = voix_simulation(p, p["son"])
         elif a_dire:
             script["voix_utilisee"] = V.preparer(a_dire, E["nom_voix"], E["vitesse"], journal,
-                                                 suivi=lambda k, nb: avancement.progres(30 + 20 * k / nb, f"phrase {k}/{nb}"),
+                                                 suivi=lambda k, nb: avancement.progres_etape("voix", k / nb, f"phrase {k}/{nb}"),
                                                  memoire=os.path.join(dossier, "memoire_voix"))
         for i, p in enumerate(script["phrases"]):
             if p.get("_voix_defaut"):                         # repris par la boucle de la vidéo finie
@@ -371,7 +373,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 else:
                     for j in sc:
                         ph[j].setdefault("media", None)
-            avancement.progres(52 + 10 * (n + 1) / len(scenes))
+            avancement.progres_etape("images", (n + 1) / len(scenes))
         for sc in scenes:                                     # (vidéo refaite) phrase d'une scène sans image : elle continue la scène
             for a, j in zip(sc, sc[1:]):
                 if "media" not in ph[j] and (ph[a].get("media") or {}).get("type") in ("video", "photo"):
@@ -505,6 +507,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 etape("images", 52, realisation)
                 if "controle_images" not in E["faites"]:
                     E["faites"].append("controle_images")
+                avancement.etape_finie("controle_images", deja=True)   # rien à juger : ne pèse rien dans le pourcentage
                 return
             etape("images", 52, images_)
             etape("controle_images", 62, controle_images)
@@ -533,7 +536,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         options = {}
         if anime and not simulation():                    # (28/11) 3D contrôlée sur images fixes AVANT le rendu
             def avant_rendu(sb, debuts, tour):
-                avancement.etape(pre + f"Contrôle de la 3D avant le rendu (tour {tour + 1})", 68)
+                avancement.etape(pre + f"Contrôle de la 3D avant le rendu (tour {tour + 1})")
                 f = controle.regarder_3d_avant_rendu(script, sb, debuts, dossier, B, journal, sans_ia=secours)
                 if not f:
                     return False
@@ -542,7 +545,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 return coherence.garde(script, "correction de la 3D (avant le rendu)",
                                        lambda: controle.corriger_anime(script, f, tour, journal), journal) > 0
             options["avant_rendu"] = avant_rendu
-        E["duree"] = monter(script, dossier, fichier, suivi=lambda k, nb: avancement.progres(68 + 18 * k / nb, f"écran {k}/{nb}"),
+        E["duree"] = monter(script, dossier, fichier, suivi=lambda k, nb: avancement.progres_etape("montage", k / nb, f"écran {k}/{nb}"),
                             **options)
     etape("montage", 68, montage_)
 
@@ -557,7 +560,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 journal(f"  contrôle de la vidéo finie arrêté après {tour} tours (plus de 70 min de fabrication) : "
                         "les problèmes restants sont signalés dans le bulletin")
                 return
-            avancement.etape(pre + f"Contrôle 4/4 : la vidéo finie (tour {tour + 1})", min(94, 87 + tour))
+            avancement.etape(pre + f"Contrôle 4/4 : la vidéo finie (tour {tour + 1})")
+            avancement.progres_etape("controle_final", tour / 4)
             fautifs = controle.controle_video(fichier, script, dossier, B, journal, leger=simulation(), sans_ia=secours, anime=anime,
                                               seulement=a_revoir)
             trouves_ici = {(("voix" if a == "voix" else "video"), (None if i is None else controle.uid(script, i)))

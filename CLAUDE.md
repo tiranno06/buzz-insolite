@@ -1674,3 +1674,11 @@ comme titre (« JUST IN: The U.S. Supreme Court… »), et un titre déjà affic
 `buzz.titres_en_francais` (après le regroupement ET sur tous les sujets nouveaux du site) retitre en français par l'IA tout
 titre brut (`titre_brut`) ou étranger (`etranger` : mots anglais courants) ; sans IA, `nettoyer_titre` (sans « JUST IN »,
 émojis, hashtags) et nouvel essai au relevé suivant ; `fusionner` remplace un ancien titre brut. Tests : `tests/test_titres_francais.py`.
+
+## Barre d'avancement = toute la vidéo (06/12, l'auteur : « le pourcentage de fin de la création totale, pas celui de l'étape »)
+Le pourcentage est la part du TEMPS de toute la fabrication déjà faite (`avancement.calculer`) : chaque étape (`ORDRE`) pèse sa
+durée moyenne réelle (`sante.json` → `durees` ; le contrôle final pèse plus de la moitié), sinon `POIDS_DEFAUT` ; dans une étape,
+avance selon ce qu'elle annonce (`progres_etape(nom, fraction)` : phrase k/nb, écran k/nb, tour) ou le temps passé dedans (95 %
+au plus) ; voix et images (en même temps) comptent pour la plus longue des deux ; étape déjà faite (reprise, correction) ou
+sautée = poids nul. `principal.fabriquer` annonce chaque étape avec `nom=` et `etape_finie`. Site : « N % de la vidéo ».
+Tests : `tests/test_avancement_total.py`.

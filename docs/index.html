@@ -926,7 +926,7 @@ function barre(a) {
     <div class="muted petit">🤖 machine ${esc(a.machine || "1")} · elle démarrera dès qu'une place se libère${finPrevue(a)}</div></div>`;
   const fini = a.etat !== "en_cours";
   return `<div style="margin-bottom:10px"><div class="rang"><b>${fini ? (a.etat === "fini" ? "✅ " : "⚠️ ") : "⏳ "}${esc(a.etape)}</b>
-    <span class="muted petit">${fini ? "" : `${Math.round(a.pourcent)} % · encore ~${Math.max(1, Math.round(a.reste_s / 60))} min${finPrevue(a)}`}</span></div>
+    <span class="muted petit">${fini ? "" : `${Math.round(a.pourcent)} % de la vidéo · encore ~${Math.max(1, Math.round(a.reste_s / 60))} min${finPrevue(a)}`}</span></div>
     <div class="barre"><div style="width:${a.pourcent || 0}%"></div></div><div class="muted petit">🤖 machine ${esc(a.machine || "1")} · ${esc(a.titre || "")}</div>
     ${!fini && avStoryboards.has(a._fichier) ? `<a class="btn mini" style="margin-top:6px" href="${lienApercu(`https://raw.githubusercontent.com/${conn().repo}/avancement/sb-${a._fichier}`)}" target="_blank" rel="noopener">👁️ Aperçu 3D (pendant le rendu)</a>` : ""}
     ${!fini && a.validation === "attente" ? `<div style="margin-top:6px"><button class="btn mini" style="background:#1f9d55;color:#fff" onclick="validerScenario('${esc(a._fichier)}', true)">✅ C'est bon, dessine</button>
