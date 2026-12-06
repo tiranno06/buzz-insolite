@@ -8,6 +8,15 @@
    },
    "demande_le": "2026-12-06T21:24:49+01:00",
    "raison": "reprise après une machine arrêtée"
+  },
+  {
+   "inputs": {
+    "refaire": "20261206-142056-1",
+    "etape": "auto",
+    "origine": "reprise"
+   },
+   "demande_le": "2026-12-06T22:52:52+01:00",
+   "raison": "reprise après une machine arrêtée"
   }
  ],
  "credits": {
@@ -102,6 +111,11 @@
   "47693929156/creer (1)": {
    "le": "2026-12-06T21:24:49+01:00",
    "quoi": "20261206-153119-1-r1",
+   "relance": true
+  },
+  "47697144198/creer (1)": {
+   "le": "2026-12-06T22:52:52+01:00",
+   "quoi": "20261206-142056-1",
    "relance": true
   }
  }

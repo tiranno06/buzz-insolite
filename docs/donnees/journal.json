@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-06T22:52:52+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261206-142056-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 2/2)."
+  },
+  {
    "date": "2026-12-06T21:24:58+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
