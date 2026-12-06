@@ -1,6 +1,299 @@
 {
  "videos": [
   {
+   "id": "20261206-174512-1",
+   "tag": "v-20261206-174512-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1/buzz-20261206-174512-1.mp4",
+   "titre": "Le monde en 60 secondes",
+   "accroche": "LE MONDE EN 60",
+   "sujet_id": "monde60-20261206",
+   "sujet": "Le monde en 60 secondes",
+   "buzz": {
+    "vues": 34000000,
+    "jaime": null,
+    "commentaires": 61003,
+    "score": null
+   },
+   "description": "Découvre les faits qui secouent le monde aujourd’hui 🌍",
+   "question": "Laquelle t'a le plus surpris ?",
+   "hashtags": [
+    "#actualité",
+    "#meurtre",
+    "#actu"
+   ],
+   "duree": 73.7,
+   "sources": [
+    {
+     "media": "tf1info.fr",
+     "titre": "Propos racistes de John Wayne : l'aéroport portant le nom de l'acteur en Californie va être débaptisé",
+     "lien": "https://www.tf1info.fr/culture/propos-racistes-de-john-wayne-l-aeroport-portant-le-nom-de-l-acteur-en-californie-va-etre-debaptise-2479437.html"
+    },
+    {
+     "media": "cnews.fr",
+     "titre": "L'aéroport californien John Wayne va être débaptisé en raison des propos racistes et homophobes de l'acteur",
+     "lien": "https://www.cnews.fr/culture/2026-12-02/laeroport-californien-john-wayne-va-etre-debaptise-en-raison-des-propos-racistes"
+    },
+    {
+     "media": "news.jkn.co.kr",
+     "titre": "Un étudiant britannique condamné à la perpétuité pour un meurtre inspiré de \"Dexter\"",
+     "lien": "https://news.jkn.co.kr/editions/french/post/1147009"
+    },
+    {
+     "media": "noovo.info",
+     "titre": "Un Britannique qui s’est inspiré de la série «Dexter» condamné à une peine de prison pour un meurtre atroce",
+     "lien": "https://www.noovo.info/nouvelles/justice/article/un-britannique-qui-sest-inspire-de-la-serie-dexter-condamne-a-une-peine-de-prison-pour-un-meurtre-atroce/"
+    },
+    {
+     "media": "sudouest.fr",
+     "titre": "Affaire Nvidia : le patron Jensen Huang assure au Congrès n’avoir transmis aucune information sensible à sa maîtresse chinoise",
+     "lien": "https://www.sudouest.fr/international/affaire-nvidia-le-patron-jensen-huang-assure-au-congres-n-avoir-transmis-aucune-information-sensible-a-sa-maitresse-chinoise-31746244.php"
+    },
+    {
+     "media": "journaldunet.com",
+     "titre": "Jensen Huang reconnaît des détournements de puces Nvidia vers la Chine",
+     "lien": "https://www.journaldunet.com/intelligence-artificielle/1559719-jensen-huang-reconnait-des-detournements-de-puces-nvidia-vers-la-chine/"
+    },
+    {
+     "media": "forbes.be",
+     "titre": "L’héritage exceptionnel de Warren Buffett va bien au-delà de l’investissement",
+     "lien": "https://www.forbes.be/fr/lheritage-exceptionnel-de-warren-buffett-va-bien-au-dela-de-linvestissement/"
+    },
+    {
+     "media": "tribunechretienne.com",
+     "titre": "Mort de Warren Buffett : les paradoxes d’un milliardaire généreux dont la philanthropie heurtait la doctrine de l’Église",
+     "lien": "https://tribunechretienne.com/mort-de-warren-buffett-les-paradoxes-dun-milliardaire-genereux-dont-la-philanthropie-heurtait-la-doctrine-de-leglise/"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 13,
+    "retirees": 10,
+    "problemes": [
+     "L'heure exacte (9 h 37) n'est pas mentionnée dans les articles.",
+     "Le montant de 160 milliards de dollars n'apparaît pas dans les articles fournis.",
+     "L'âge de 96 ans et le décès ne sont pas mentionnés dans les articles (seule la mort de Warren Buffett et ses dons sont évoqués).",
+     "Les articles mentionnent l'engagement de consacrer plus de 99 % de sa fortune à des œuvres philanthropiques, mais pas de testament avec ces termes précis.",
+     "La phrase est hors sujet : l'aéroport n'est pas situé à Santa Ana, mais dans le comté d'Orange (Californie).",
+     "Le vote a eu lieu mardi, mais la date exacte n'est pas précisée dans les articles. La phrase est correcte en tant que transition, mais la date est manquante.",
+     "Le chiffre de 12 millions de passagers est correct, mais la phrase mentionne deux fois le nom de John Wayne, ce qui est redondant.",
+     "Les propos racistes de 1971 ont effectivement déclenché une polémique, mais la phrase ne précise pas que les propos étaient homophobes également.",
+     "La phrase est correcte, mais le nom de l'étudiant n'est pas cohérent entre les articles (Benjamin Field vs. Benjamin Day).",
+     "La date et le lieu sont corrects, mais la durée de la peine est mentionnée deux fois dans la phrase suivante (6)."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 12,
+   "ecrans_total": 12,
+   "format": "monde60",
+   "voix": "qwen-narrateur",
+   "lieu": "Santa Ana",
+   "humeur": "tension",
+   "categorie": "actualite",
+   "texte": [
+    "États-Unis, l'aéroport de Santa Ana rebaptisé, fin du nom de John Wayne",
+    "L'aéroport, fréquenté par 12 millions de passagers par an, avait été nommé John Wayne en 1979.",
+    "Les débats ont opposé des habitants divisés : certains défendent un héritage historique, d’autres dénoncent ses propos suprémacistes blancs et homophobes, tenus en 1971 dans Playboy.",
+    "Benjamin Day, étudiant en sciences judiciaires, a regardé toutes les saisons de Dexter entre juin et juillet 2025.",
+    "Royaume-Uni, un étudiant britannique condamné à perpétuité pour un meurtre inspiré de Dexter.",
+    "Les sénateurs restent sceptiques.",
+    "Le 4 décembre 2026, un tribunal anglais a condamné un homme à la prison à vie.",
+    "Lors de son audition publique du 3 décembre 2026, il a reconnu des détournements de puces vers la Chine.",
+    "La sénatrice Elizabeth Warren a accusé le PDG d’avoir menti sur les ventes, notamment lors d'une interview à Bloomberg en novembre 2025.",
+    "John Wayne avait tenu des propos suprémacistes blancs en 1971, déclarant croire en la « suprématie blanche tant que les Noirs ne seraient pas éduqués et responsables ».",
+    "Benjamin Day avait préparé la scène comme dans Dexter : bâches en plastique, couteaux, ruban adhésif, et même une liste d’articles achetés pour effacer les preuves.",
+    "L'aéroport retrouvera son nom d'origine : Orange County Airport, utilisé avant 1979.",
+    "Laquelle t'a le plus surpris ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 3,
+    "vu": "en plein jour ; ville ; immeubles moyens autour"
+   },
+   "conflits": [],
+   "gabarit": "proces",
+   "essai": false,
+   "cree_le": "2026-12-06T19:17:02+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 2,
+     "refus": 4,
+     "erreurs": 7,
+     "restant_demandes": "961",
+     "limite_demandes": "1000",
+     "restant_mots": "3376"
+    },
+    "gemini": {
+     "appels": 23,
+     "refus": 1,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 20,
+     "refus": 132,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 5510,
+   "controles": {
+    "note": 100,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 62 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 6,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 11,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 24,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     }
+    ],
+    "sautes": [],
+    "corriges": 12,
+    "restants": 0,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 73445,
+   "durees": {
+    "articles": 39,
+    "ecriture": 7,
+    "texte": 342,
+    "images": 249,
+    "voix": 1619,
+    "montage": 388,
+    "controle_final": 1245,
+    "regles": 238,
+    "chef": 148,
+    "reparation": 1411,
+    "rangement": 51
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261206-174512-1.json"
+  },
+  {
    "id": "20261206-153119-1-r1",
    "tag": "v-20261206-153119-1-r1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r1/buzz-20261206-153119-1-r1.mp4",
