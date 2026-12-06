@@ -160,6 +160,7 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         photo = defauts.photo(script)
         journal(f"  🎯 vidéo gardée : {len(avant)} défaut(s) connu(s) à corriger, rien d'autre ne change")
         defauts.corriger(script, articles, R, journal, sujet, tags)
+        script.pop("_sig_anime", None)                    # redessinée avec le moteur du jour (défauts de dessin corrigés)
         etat = dict(vid=v["_nouvel_id"], dossier=dossier, t0=time.time(), B=controle.Bulletin(), faites=faites,
                     articles=articles, script=script, deja=deja, refaite=dict(de=v["id"], etape=etape, remarque=remarque),
                     defauts_avant=defauts_avant, version_avant=photo, voix_forcee=nom_voix,

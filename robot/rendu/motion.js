@@ -50,7 +50,10 @@ function panneau(cx, y0, y1, t, titre) {
 }
 
 // valeur qui défile (« 208 milliards » → 0… 208), le reste du texte tel quel
+// (06/12, Nvidia r8 : « Novembre 2023 » défilait en « Novembre 1 380 ») : une DATE ou une ANNÉE ne défile jamais
+const DATE = /janv|f[ée]vr|mars|avril|mai\b|juin|juil|ao[ûu]t|sept|octo|nove|d[ée]ce|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|^\D*(1[89]|20)\d\d\D*$|\d{1,2}\/\d{1,2}/i;
 function compte(valeur, p) {
+  if (DATE.test(String(valeur ?? ""))) return String(valeur).replace(/[\u202f\u00a0]/g, " ");
   const s = String(valeur ?? ""), m = s.match(/^([^\d]*)(\d+(?:[\s ]\d{3})*(?:[.,]\d+)?)(.*)$/);
   if (!m) return s;
   const brut = m[2].replace(/\s/g, ""), dec = (brut.split(/[.,]/)[1] || "").length, n = parseFloat(brut.replace(",", "."));
