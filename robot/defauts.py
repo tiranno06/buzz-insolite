@@ -38,6 +38,7 @@ CATALOGUE = [
     ("date", "date absente des articles", "25/11"),
     ("repetition", "même événement raconté deux fois", "Gizeh r5, Da Nang"),
     ("phrase_coupee", "phrase qui finit sur « depuis. », « : »", "Nvidia, 04/12"),
+    ("markdown", "astérisques de mise en forme à l'écran (« **53 millions** »)", "Nvidia r7, 06/12"),
     ("hors_sujet", "phrase sur un autre sujet (éclipse)", "Nvidia r1, 05/12"),
     ("phrase_absurde", "« 18 7 18 », nombre seul", "CAN r13, 25/11"),
     ("unites", "pieds, miles, livres", "Seattle, 25/11"),
@@ -92,7 +93,7 @@ def hashtag_accusateur(h):
 CONSIGNE_TITRE = """Le titre de cette vidéo TikTok d'actualité présente une accusation grave comme un fait, ou l'attribue à la
 mauvaise personne. Écris un NOUVEAU titre court (60 signes au plus), exact d'après le texte de la vidéo et les extraits
 d'articles : un soupçon reste un soupçon (« soupçons d'espionnage », « accusée de »), et il vise la bonne personne. Pas de
-mot inventé, pas de Markdown. Réponds uniquement en JSON : {"titre": "..."}"""
+mot inventé, pas de Markdown, pas de parenthèses. Réponds uniquement en JSON : {"titre": "..."}"""
 
 
 def reparer_titre(script, articles, journal=print):

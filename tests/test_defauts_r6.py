@@ -110,6 +110,15 @@ class TestPasDeFauxMotInconnu(_Base):
         self.assertEqual(defauts.mots_inconnus("Une fracture partisan ielle.", dico=dico), ["ielle"])
 
 
+class TestMarkdownR7(_Base):
+    def test_asterisques_retires(self):
+        self.s["phrases"][9]["ecrit"] = "Donald Trump détenait **53 millions de dollars** en actions Nvidia."
+        pbs = [p for p in defauts.examiner(self.s, self.a, TAGS) if p["regle"] == "markdown"]
+        self.assertEqual(len(pbs), 1)
+        importlib.import_module("robot.regles").reparer(self.s, pbs, self.a, {"video": {}}, lambda *_: None)
+        self.assertEqual(self.s["phrases"][9]["ecrit"], "Donald Trump détenait 53 millions de dollars en actions Nvidia.")
+
+
 class TestRetouchesVerifiees(_Base):
     def test_mot_invente_refuse(self):
         self.assertFalse(defauts.retouche_sure("créant une fracture partisane.", "créant une fracture partisan ielle.", self.a))

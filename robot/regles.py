@@ -167,6 +167,9 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     for i, j in repetitions(ph):
         pb.append(dict(regle="repetition", ecran=i, avant=j,
                        message=f"écran {i + 1} : redit le fait de l'écran {j + 1} (« {(ph[i].get('ecrit') or '')[:40]} »)"))
+    for i, p in enumerate(ph):                          # (06/12, Nvidia r7 : « **53 millions de dollars** » à l'écran)
+        if re.search(r"\*|__|`", p.get("ecrit") or ""):
+            pb.append(dict(regle="markdown", ecran=i, message=f"écran {i + 1} : astérisques de mise en forme à l'écran"))
     for i, p in enumerate(ph[:-1]):
         if phrase_coupee(p.get("ecrit")):
             pb.append(dict(regle="phrase_coupee", ecran=i, message=f"écran {i + 1} : phrase coupée (« {(p.get('ecrit') or '')[-40:]} »)"))
@@ -327,6 +330,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             if nouveau != ph[i]["ecrit"]:
                 journal(f"  règle « date », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
                 _changer(ph[i], nouveau); textes.add(i)
+        elif r == "markdown" and i is not None:
+            _changer(ph[i], ph[i]["ecrit"]); textes.add(i)
         elif r == "phrase_coupee" and i is not None:
             texte = f"PHRASE : {ph[i]['ecrit']}\nARTICLES : {_contexte(articles, ph[i]['ecrit'])}"
             nouveau = _demander(CONSIGNE_COUPEE, texte, journal)
@@ -515,6 +520,7 @@ coupée si les articles ne disent rien). Réponds uniquement en JSON : {"ecrit":
 
 
 def _changer(p, ecrit):
+    ecrit = re.sub(r"\s{2,}", " ", re.sub(r"\*+|__+|`+", "", ecrit)).strip()   # (06/12, r7) jamais de Markdown
     p["ecrit"] = ecrit
     p["voix"] = nombres.dire_les_nombres(ecrit)
     for k in ("mots", "duree", "_sig"):
