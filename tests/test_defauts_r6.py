@@ -119,6 +119,13 @@ class TestMarkdownR7(_Base):
         self.assertEqual(self.s["phrases"][9]["ecrit"], "Donald Trump détenait 53 millions de dollars en actions Nvidia.")
 
 
+class TestPremierDuMois(unittest.TestCase):
+    def test_1er_decembre(self):
+        sb = dict(lieu_date="Washington · 1 décembre", scenes=[])
+        importlib.import_module("robot.affichage").nettoyer(sb, lambda *_: None)
+        self.assertEqual(sb["lieu_date"], "Washington · 1er décembre")
+
+
 class TestRetouchesVerifiees(_Base):
     def test_mot_invente_refuse(self):
         self.assertFalse(defauts.retouche_sure("créant une fracture partisane.", "créant une fracture partisan ielle.", self.a))

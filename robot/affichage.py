@@ -64,6 +64,9 @@ def _reparer_coupe(t):
 
 def _texte(cle, v):
     v = sans_identifiant(v)
+    if isinstance(v, str):                              # (06/12, Nvidia r9 : « WASHINGTON · 1 DÉCEMBRE ») toujours « 1er »
+        v = re.sub(r"\b1\s+(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\b",
+                   r"1er \1", v, flags=re.I)
     if cle in LONGUEURS:
         v = couper_au_mot(v, LONGUEURS[cle])
     return _reparer_coupe(v) if cle in ("titre", "texte", "nom", "role", "quoi", "conclusion") else v
