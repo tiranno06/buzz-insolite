@@ -1595,3 +1595,35 @@ L'auteur : « il faut que les erreurs que l'on voit ne se répètent plus pour l
    « …après détournements ») ; étiquettes de la 3D déplacées de l'autre côté pendant une petite animation de coin
    (`zones_motion`, scenes3d.js) ; animation « flux » en coin : ce qui circule est écrit SOUS la forme (motion.js).
    Règle « affichage » : un texte technique ou coupé restant = grave. Tests : `tests/test_nvidia_r5.py`.
+
+## Corriger sans abîmer (06/12, l'auteur : « pour une erreur corrigée, 3 erreurs viennent s'ajouter, j'en ai marre »)
+Causes : « refaire » relançait TOUT chez les IA (nouveau texte, nouvelles planches) ; 6 correcteurs automatiques n'étaient pas
+vérifiés (LanguageTool : « partisanielle » → « partisan ielle ») ; chaque correctif ne visait que la dernière vidéo ; rien ne
+comparait la nouvelle version à l'ancienne. Remèdes, pour TOUTES les vidéos :
+- **A. « corriger »** (`refaire.ETAPES_REFAIRE`, choisi par `etape_auto` pour toute vidéo du nouveau style) : le script ENTIER
+  est gardé (texte, planches, animation, titre, voix de l'ancienne version `voix_forcee`) ; `defauts.corriger` ne corrige que
+  les défauts de la liste, phrase par phrase ; le texte ne repasse pas par l'écriture ; la mémoire des voix reprend les
+  phrases inchangées.
+- **B. liste des défauts déjà vus** (`robot/defauts.py`, `CATALOGUE` : chaque règle avec la vidéo où elle a été vue),
+  contrôlée sur chaque vidéo par `regles.verifier`. Nouvelles règles de la r6 : `titre_accusateur` (accusation grave
+  présentée comme un fait : « Espionnage en Chine »), `mot_inconnu` (mot absent des dictionnaires et des articles, actif
+  seulement si le dictionnaire est chargé), `contexte` (« réintégration » sans le départ d'avant), `planche_citation`
+  (citation que personne ne dit), `planche_role` (« ex-président » inventé), `planche_chiffre` (chiffre clé sans chiffre),
+  `planches_identiques` (deux fois la même planche de suite). Hashtag accusateur retiré aussi.
+- **C. jamais pire** : étape « comparaison » de `principal.fabriquer` (vidéo corrigée) : un défaut absent de l'ancienne
+  version (clé = règle + `uid` de la phrase, `defauts.cle`) fait revenir l'ancienne phrase (`defauts.revenir`) ; s'il en
+  reste, ou plus de graves qu'avant, `E["pire"]` → `refaire_video` GARDE l'ancienne vidéo (nouvelle Release supprimée).
+- **D. retouches vérifiées** (`defauts.retouche_sure` : pas de nombre, de nom ni de mot nouveau absent des dictionnaires /
+  articles) dans `langue.corriger`, `ecrire.verifier` et `reparation.phrase_sure`.
+Autres corrections de la r6 : planche « personne » sans fausse citation ni « ex- » inventé (`explication.raison_refus`),
+secours sans deux planches identiques de suite (`explication.identique`, nom de famille → planche personne), duel sans
+barres, pastilles sous la bulle, une date ne défile jamais comme un compteur, liste sans ✓ / ✗ quand rien n'est jugé
+(`motion.VERDICT`), citation anglaise complétée d'après l'article avant traduction (`texte_propre.citation_complete`),
+contrôle final du motion design avec sa propre consigne (`controle.CONSIGNE_MOTION`, `est_motion` ; correction = planche
+refaite). Rejeu : `tests/test_defauts_r6.py` (vraies données dans `tests/donnees/rejeu_nvidia_r6`). **Toute modification doit
+garder ce rejeu au vert.**
+- **Phonétique, dictionnaires d'abord** : `phonetique.nom_en_francais` (dictionnaire mondial → Wiktionnaire FR complet →
+  CMUdict, l'anglais complet, 135 000 mots et noms, BSD, `robot/donnees/LICENCES-dictionnaires.md` → Wiktionnaire anglais) ;
+  l'IA seulement pour les noms qu'aucun dictionnaire ne connaît, réponse gardée si une voix française sait la lire
+  (`prononciation._lisible`) ; un nom avec majuscule n'est jamais pris pour un mot ordinaire (« Teter » ≠ « téter »).
+  Cache creer.yml `phonetique-v4`.

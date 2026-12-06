@@ -294,7 +294,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             for p in script["phrases"]:
                 p.pop("mots", None)
             E["voix_kokoro"] = True
-        E["nom_voix"] = "kokoro-ff_siwis" if E.get("voix_kokoro") else R["video"]["voix"]
+        # (06/12) vidéo corrigée : la voix de l'ancienne version (phrases inchangées reprises telles quelles par la mémoire)
+        E["nom_voix"] = "kokoro-ff_siwis" if E.get("voix_kokoro") else (E.get("voix_forcee") or R["video"]["voix"])
         E["vitesse"] = float(R["video"]["vitesse"])
         script["phrases"][0]["_premiere"] = True              # accroche : voix plus vivante (voix.emotion)
         a_dire = [p for p in script["phrases"] if not p.get("mots") or not os.path.exists(p.get("son", ""))]
@@ -709,6 +710,40 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         elif any(l.get("solution") == "réparé automatiquement" for l in B.lignes):
             journal("  ✅ tous les défauts graves ont été réparés automatiquement")
     etape("reparation", 96, reparation_)
+
+    # ---------- 6 sexies. JAMAIS PIRE que la version d'avant (06/12, l'auteur : « pour une erreur corrigée, 3 erreurs
+    # s'ajoutent ») : chaque défaut qui n'existait pas dans l'ancienne version et qui touche une phrase changée fait revenir
+    # l'ancienne phrase ; s'il en reste, la nouvelle version n'est pas gardée (`refaire_video` garde l'ancienne)
+    def comparaison():
+        from . import defauts
+        tags = ([f"#{script['serie_hashtag']}"] if script.get("serie_hashtag") else []) + ecrire.hashtags(script, sujet, R)
+        for tour in range(2):
+            neufs = defauts.nouveaux(E["defauts_avant"], script, E["articles"], tags, E.get("duree"))
+            if not neufs:
+                break
+            journal("  ⚖️ défauts NOUVEAUX par rapport à l'ancienne version : " + " ; ".join(x["message"][:70] for x in neufs))
+            remis = defauts.revenir(script, neufs, E["version_avant"], journal)
+            if not remis:
+                break
+            a_dire = [script["phrases"][i] for i in sorted(remis)]
+            if simulation():
+                for q in a_dire:
+                    q["duree"], q["mots"] = voix_simulation(q, q["son"])
+            else:
+                V.preparer(a_dire, E.get("nom_voix", R["video"]["voix"]), E.get("vitesse", 0.8), journal,
+                           memoire=os.path.join(dossier, "memoire_voix"))
+            E["duree"] = monter(script, dossier, fichier)
+            regles_()
+        neufs = defauts.nouveaux(E["defauts_avant"], script, E["articles"], tags, E.get("duree"))
+        pire = [x["message"] for x in neufs]
+        graves = B.resume()["graves_restants"]
+        if graves > E.get("graves_avant", 0):
+            pire.append(f"{graves} problème(s) grave(s) au lieu de {E.get('graves_avant', 0)}")
+        E["pire"] = pire
+        journal("  ⚖️ la nouvelle version est PIRE que l'ancienne (" + " ; ".join(pire[:4]) + ") : l'ancienne sera gardée"
+                if pire else "  ⚖️ aucun défaut nouveau par rapport à l'ancienne version")
+    if E.get("version_avant"):
+        etape("comparaison", 96, comparaison)
     bulletin = B.resume()
     journal(f"  bulletin : note {bulletin['note']}/100, {bulletin['corriges']} correction(s), "
             f"{bulletin['restants']} problème(s) restant(s), {len(bulletin['sautes'])} contrôle(s) non fait(s)")
@@ -756,7 +791,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                                                     vu=temoins_resume(script.get("_visuel"))), conflits=script.get("_conflits", []), gabarit=(script.get("animation") or {}).get("gabarit", ""),
                 essai=simulation(), cree_le=iso(), ia_quotas={k: dict(v) for k, v in ia.QUOTAS.items()}, fabrication_s=round(time.time() - E["t0"]), controles=bulletin,
                 reprises=E.get("reprises", 0), preuves=preuves_licences(script), couverture_ms=E.get("_couverture_ms") or couverture_ms(script),
-                durees=E.get("durees", {}), refaite=E.get("refaite"),
+                durees=E.get("durees", {}), refaite=E.get("refaite"), pire=E.get("pire") or [],
                 statut="a_verifier" if bulletin["graves_restants"] else
                        "a_publier" if (mode == "auto" and script.get("verifie")) else "nouvelle")
 
@@ -938,6 +973,7 @@ ETAPES = {"articles": "Lecture des articles de presse", "ecriture": "Écriture d
           "controle_final": "Contrôle 4/4 : la vidéo finie", "extraits": "Contrôle : aucun extrait de l'événement perdu",
           "regles": "Contrôle : toutes les règles de la vidéo", "chef": "Contrôle : avis du rédacteur en chef (IA)",
           "reparation": "Réparation automatique des défauts graves",
+          "comparaison": "Comparaison avec l'ancienne version",
           "rangement": "Rangement de la vidéo"}
 
 
@@ -1081,6 +1117,12 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         noter(f"❌ « {v['titre']} » n'a pas pu être refaite (l'ancienne est gardée).", "erreur")
         return None
     nv["refaite_de"] = vid
+    if nv.get("pire"):                                        # (06/12) C : jamais une version pire que l'ancienne
+        depot.supprimer_release(nv.get("tag"))
+        noter(f"⚖️ « {v['titre']} » : la correction donnait une vidéo PIRE ({' ; '.join(nv['pire'][:3])}) — "
+              "l'ancienne version est gardée telle quelle.", "attention")
+        avancement.finir(True, "Correction refusée : l'ancienne version est gardée")
+        return None
 
     a_supprimer = []
 

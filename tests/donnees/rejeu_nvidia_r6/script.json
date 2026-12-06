@@ -1,0 +1,1686 @@
+{
+"titre": "PDG NVIDIA : Espionnage en Chine",
+"accroche": "NVIDIA AU CŒUR DU",
+"description": "Un PDG sous les projecteurs, des puces, un scandale. 🚨",
+"question": "Et toi, tu en penses quoi ?",
+"hashtags": [
+"nvidia",
+"espionnage",
+"chine",
+"tech"
+],
+"theme_image": "chip board smuggling",
+"lieu": "Washington, D.C.",
+"coordonnees": [
+38.8899,
+-77.0091
+],
+"humeur": "tension",
+"sources": [
+"Euronews",
+"TechCrunch",
+"NPR",
+"Orlandosentinel",
+"Android MT",
+"Midilibre",
+"Le Parisien",
+"TBS News"
+],
+"phrases": [
+{
+"voix": "Huang admet que des puces Nvidia ont été introduites en contrebande en Chine.",
+"ecrit": "Huang admet que des puces Nvidia ont été introduites en contrebande en Chine.",
+"ecran": "",
+"image": "chip board smuggling",
+"entite": "",
+"reponse": "",
+"uid": 15,
+"_premiere": true,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix015.wav",
+"media": {
+"type": "anime",
+"id": "anime15",
+"credit": ""
+},
+"duree": 2.854853,
+"mots": [
+[
+"Wang",
+0.02,
+0.22
+],
+[
+"admet",
+0.22,
+0.42
+],
+[
+"que",
+0.42,
+0.6
+],
+[
+"des",
+0.6,
+0.76
+],
+[
+"puces",
+0.76,
+0.86
+],
+[
+"Nvidia",
+0.86,
+1.1
+],
+[
+"ont",
+1.1,
+1.4
+],
+[
+"été",
+1.4,
+1.6
+],
+[
+"introduites",
+1.6,
+1.96
+],
+[
+"en",
+1.96,
+2.12
+],
+[
+"contrebande",
+2.12,
+2.48
+],
+[
+"en",
+2.48,
+2.64
+],
+[
+"Chine.",
+2.64,
+3.26
+]
+],
+"_voix_defaut": "",
+"_pause": 0.291
+},
+{
+"voix": "Mardi 1er décembre, Jensen Huang a passé près de 11 heures d'audition à huis clos devant des commissions de la Chambre des représentants.",
+"ecrit": "Mardi 1er décembre, Jensen Huang a passé près de 11 heures d'audition à huis clos devant des commissions de la Chambre des représentants.",
+"ecran": "",
+"image": "house committee",
+"entite": "",
+"reponse": "",
+"uid": 16,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix016.wav",
+"media": {
+"type": "anime",
+"id": "anime16",
+"credit": ""
+},
+"duree": 5.353265,
+"mots": [
+[
+"Mardi",
+0.0,
+0.22
+],
+[
+"1er",
+0.22,
+0.5
+],
+[
+"décembre,",
+0.5,
+1.14
+],
+[
+"Jensen",
+1.14,
+1.4
+],
+[
+"Wang",
+1.4,
+1.64
+],
+[
+"a",
+1.64,
+1.86
+],
+[
+"passé",
+1.86,
+2.04
+],
+[
+"près",
+2.04,
+2.2
+],
+[
+"de",
+2.2,
+2.36
+],
+[
+"11",
+2.36,
+2.58
+],
+[
+"heures",
+2.58,
+2.7
+],
+[
+"d'audition",
+2.7,
+3.06
+],
+[
+"à",
+3.06,
+3.26
+],
+[
+"huis",
+3.26,
+3.42
+],
+[
+"clos",
+3.42,
+3.58
+],
+[
+"devant",
+3.58,
+3.76
+],
+[
+"des",
+3.76,
+3.9
+],
+[
+"commissions",
+3.9,
+4.14
+],
+[
+"de",
+4.14,
+4.38
+],
+[
+"la",
+4.38,
+4.5
+],
+[
+"Chambre",
+4.5,
+4.7
+],
+[
+"des",
+4.7,
+4.88
+],
+[
+"représentants.",
+4.88,
+5.42
+]
+],
+"_voix_defaut": "",
+"_pause": 0.162
+},
+{
+"voix": "Il a été question de sa relation avec Alice Huang, soupçonnée d’avoir des liens avec une agence d’espionnage chinoise.",
+"ecrit": "Il a été question de sa relation avec Alice Huang, soupçonnée d’avoir des liens avec une agence d’espionnage chinoise.",
+"ecran": "",
+"image": "woman in office",
+"entite": "",
+"reponse": "",
+"uid": 17,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix017.wav",
+"media": {
+"type": "anime",
+"id": "anime17",
+"credit": ""
+},
+"duree": 4.955556,
+"mots": [
+[
+"Il",
+0.0,
+0.12
+],
+[
+"a",
+0.12,
+0.2
+],
+[
+"été",
+0.2,
+0.32
+],
+[
+"question",
+0.32,
+0.56
+],
+[
+"de",
+0.56,
+0.76
+],
+[
+"sa",
+0.76,
+0.86
+],
+[
+"relation",
+0.86,
+1.12
+],
+[
+"avec",
+1.12,
+1.4
+],
+[
+"Ali",
+1.4,
+1.7
+],
+[
+"Huang,",
+1.7,
+2.42
+],
+[
+"soupçonné",
+2.42,
+2.8
+],
+[
+"d'avoir",
+2.8,
+2.98
+],
+[
+"des",
+2.98,
+3.2
+],
+[
+"liens",
+3.2,
+3.34
+],
+[
+"avec",
+3.34,
+3.52
+],
+[
+"une",
+3.52,
+3.68
+],
+[
+"agence",
+3.68,
+3.92
+],
+[
+"d'espionnage",
+3.92,
+4.4
+],
+[
+"chinoise.",
+4.4,
+5.26
+]
+],
+"_voix_defaut": "",
+"_pause": 0.269
+},
+{
+"voix": "La sénatrice Catherine Cortez Masto a déclaré que son jugement et sa véracité étaient désormais douteux.",
+"ecrit": "La sénatrice Catherine Cortez Masto a déclaré que son jugement et sa véracité étaient désormais douteux.",
+"ecran": "",
+"image": "senator voice",
+"entite": "",
+"reponse": "",
+"uid": 18,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix018.wav",
+"media": {
+"type": "anime",
+"id": "anime18",
+"credit": ""
+},
+"duree": 4.360771,
+"mots": [
+[
+"La",
+0.0,
+0.14
+],
+[
+"sénatrice",
+0.14,
+0.52
+],
+[
+"Catherine",
+0.52,
+0.86
+],
+[
+"Corté-Masto",
+0.86,
+1.6
+],
+[
+"a",
+1.6,
+1.8
+],
+[
+"déclaré",
+1.8,
+2.14
+],
+[
+"que",
+2.14,
+2.26
+],
+[
+"son",
+2.26,
+2.42
+],
+[
+"jugement",
+2.42,
+2.74
+],
+[
+"et",
+2.74,
+2.88
+],
+[
+"sa",
+2.88,
+3.04
+],
+[
+"véracité",
+3.04,
+3.4
+],
+[
+"étaient",
+3.4,
+3.62
+],
+[
+"désormais",
+3.62,
+4.02
+],
+[
+"douteux.",
+4.02,
+4.66
+]
+],
+"_voix_defaut": "",
+"_pause": 0.284
+},
+{
+"voix": "Tim Scott a dit : « Si la sécurité nationale était compromise, sciemment ou non, vous pourriez faire partie de l’équipe de nettoyage. »",
+"ecrit": "Tim Scott a dit : « Si la sécurité nationale était compromise, sciemment ou non, vous pourriez faire partie de l’équipe de nettoyage. »",
+"ecran": "",
+"image": "handshake",
+"entite": "",
+"reponse": "",
+"uid": 19,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix019.wav",
+"media": {
+"type": "anime",
+"id": "anime19",
+"credit": ""
+},
+"duree": 7.021542,
+"mots": [
+[
+"Tim",
+0.0,
+0.14
+],
+[
+"Scott",
+0.14,
+0.38
+],
+[
+"a",
+0.38,
+0.66
+],
+[
+"dit",
+0.66,
+0.74
+],
+[
+"«",
+0.74,
+1.6
+],
+[
+"Si",
+1.6,
+1.82
+],
+[
+"la",
+1.82,
+1.94
+],
+[
+"sécurité",
+1.94,
+2.2
+],
+[
+"nationale",
+2.2,
+2.58
+],
+[
+"était",
+2.58,
+2.9
+],
+[
+"compromise,",
+2.9,
+3.92
+],
+[
+"sciemment",
+3.92,
+4.44
+],
+[
+"ou",
+4.44,
+4.68
+],
+[
+"non,",
+4.68,
+5.26
+],
+[
+"vous",
+5.26,
+5.4
+],
+[
+"pourriez",
+5.4,
+5.58
+],
+[
+"faire",
+5.58,
+5.74
+],
+[
+"partie",
+5.74,
+5.98
+],
+[
+"de",
+5.98,
+6.14
+],
+[
+"l'équipe",
+6.14,
+6.38
+],
+[
+"de",
+6.38,
+6.52
+],
+[
+"nettoyage.",
+6.52,
+6.98
+],
+[
+"»",
+6.98,
+7.5
+]
+],
+"_voix_defaut": "",
+"_pause": 0.234
+},
+{
+"voix": "Tim Teter, directeur juridique, a donné des réponses plus franches que Huang.",
+"ecrit": "Tim Teter, directeur juridique, a donné des réponses plus franches que Huang.",
+"ecran": "",
+"image": "lawyer",
+"entite": "",
+"reponse": "",
+"uid": 20,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix020.wav",
+"media": {
+"type": "anime",
+"id": "anime20",
+"credit": ""
+},
+"duree": 3.994422,
+"mots": [
+[
+"Tim",
+0.0,
+0.16
+],
+[
+"Tete,",
+0.16,
+0.74
+],
+[
+"directeur",
+0.74,
+1.26
+],
+[
+"juridique,",
+1.26,
+2.0
+],
+[
+"a",
+2.0,
+2.44
+],
+[
+"donné",
+2.44,
+2.62
+],
+[
+"des",
+2.62,
+2.76
+],
+[
+"réponses",
+2.76,
+3.1
+],
+[
+"plus",
+3.1,
+3.26
+],
+[
+"franches",
+3.26,
+3.54
+],
+[
+"que",
+3.54,
+3.68
+],
+[
+"Wang.",
+3.68,
+4.42
+]
+],
+"_voix_defaut": "",
+"_pause": 0.36
+},
+{
+"voix": "Nvidia devait déposer son rapport trimestriel auprès des autorités de régulation américaines vendredi.",
+"ecrit": "Nvidia devait déposer son rapport trimestriel auprès des autorités de régulation américaines vendredi.",
+"ecran": "",
+"image": "report",
+"entite": "",
+"reponse": "",
+"uid": 21,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix021.wav",
+"media": {
+"type": "anime",
+"id": "anime21",
+"credit": ""
+},
+"duree": 4.289728,
+"mots": [
+[
+"Nvidia",
+0.0,
+0.34
+],
+[
+"devait",
+0.34,
+0.66
+],
+[
+"déposer",
+0.66,
+0.96
+],
+[
+"son",
+0.96,
+1.16
+],
+[
+"rapport",
+1.16,
+1.36
+],
+[
+"trimestriel",
+1.36,
+1.98
+],
+[
+"auprès",
+1.98,
+2.3
+],
+[
+"des",
+2.3,
+2.44
+],
+[
+"autorités",
+2.44,
+2.82
+],
+[
+"de",
+2.82,
+3.0
+],
+[
+"régulation",
+3.0,
+3.38
+],
+[
+"américaine",
+3.38,
+3.86
+],
+[
+"vendredi.",
+3.86,
+4.66
+]
+],
+"_voix_defaut": "",
+"_pause": 0.353
+},
+{
+"voix": "Les actions Nvidia ont augmenté de 2,7% après la séance, malgré le scandale.",
+"ecrit": "Les actions Nvidia ont augmenté de 2,7% après la séance, malgré le scandale.",
+"ecran": "",
+"image": "stock chart",
+"entite": "",
+"reponse": "",
+"uid": 22,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix022.wav",
+"media": {
+"type": "anime",
+"id": "anime22",
+"credit": ""
+},
+"duree": 4.180839,
+"mots": [
+[
+"Les",
+0.0,
+0.14
+],
+[
+"actions",
+0.14,
+0.4
+],
+[
+"Nvidia",
+0.4,
+0.72
+],
+[
+"ont",
+0.72,
+0.98
+],
+[
+"augmenté",
+0.98,
+1.32
+],
+[
+"de",
+1.32,
+1.48
+],
+[
+"2,7%",
+1.48,
+2.46
+],
+[
+"après",
+2.46,
+2.7
+],
+[
+"la",
+2.7,
+2.84
+],
+[
+"séance,",
+2.84,
+3.48
+],
+[
+"malgré",
+3.48,
+3.7
+],
+[
+"le",
+3.7,
+3.82
+],
+[
+"scandale.",
+3.82,
+4.14
+]
+],
+"_voix_defaut": "",
+"_pause": 0.173
+},
+{
+"voix": "Megaspeed est devenu partenaire cloud de Nvidia en novembre 2023.",
+"ecrit": "Megaspeed est devenu partenaire cloud de Nvidia en novembre 2023.",
+"ecran": "",
+"image": "cloud server",
+"entite": "",
+"reponse": "",
+"uid": 23,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix023.wav",
+"media": {
+"type": "anime",
+"id": "anime23",
+"credit": ""
+},
+"duree": 3.468005,
+"mots": [
+[
+"Megaspi",
+0.04,
+0.44
+],
+[
+"est",
+0.44,
+0.58
+],
+[
+"devenu",
+0.58,
+0.8
+],
+[
+"partenaire",
+0.8,
+1.26
+],
+[
+"cloud",
+1.26,
+1.58
+],
+[
+"de",
+1.58,
+1.76
+],
+[
+"NVIDIA",
+1.76,
+2.12
+],
+[
+"en",
+2.12,
+2.48
+],
+[
+"novembre",
+2.48,
+2.82
+],
+[
+"2023.",
+2.82,
+3.42
+]
+],
+"_voix_defaut": "",
+"_pause": 0.305
+},
+{
+"voix": "Donald Trump défend la réintégration de Huang, créant une fracture partisan ielle.",
+"ecrit": "Donald Trump défend la réintégration de Huang, créant une fracture partisan ielle.",
+"ecran": "",
+"image": "politician",
+"entite": "",
+"reponse": "",
+"uid": 24,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix024.wav",
+"media": {
+"type": "anime",
+"id": "anime24",
+"credit": ""
+},
+"duree": 3.893469,
+"mots": [
+[
+"Donald",
+0.04,
+0.28
+],
+[
+"Trump",
+0.28,
+0.64
+],
+[
+"défend",
+0.64,
+1.12
+],
+[
+"la",
+1.12,
+1.24
+],
+[
+"réintégration",
+1.24,
+1.82
+],
+[
+"de",
+1.82,
+1.92
+],
+[
+"Wang,",
+1.92,
+2.38
+],
+[
+"créant",
+2.38,
+2.76
+],
+[
+"une",
+2.76,
+2.9
+],
+[
+"fracture",
+2.9,
+3.14
+],
+[
+"partisanielle.",
+3.14,
+4.28
+]
+],
+"_voix_defaut": "",
+"_pause": 0.171
+},
+{
+"voix": "Huang a proposé un dispositif de surveillance conjoint entre Nvidia et l'État fédéral.",
+"ecrit": "Huang a proposé un dispositif de surveillance conjoint entre Nvidia et l'État fédéral.",
+"ecran": "",
+"image": "security camera",
+"entite": "",
+"reponse": "",
+"uid": 25,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix025.wav",
+"media": {
+"type": "anime",
+"id": "anime25",
+"credit": ""
+},
+"duree": 3.880272,
+"mots": [
+[
+"Weng",
+0.02,
+0.24
+],
+[
+"a",
+0.24,
+0.34
+],
+[
+"proposé",
+0.34,
+0.68
+],
+[
+"un",
+0.68,
+0.8
+],
+[
+"dispositif",
+0.8,
+1.32
+],
+[
+"de",
+1.32,
+1.44
+],
+[
+"surveillance",
+1.44,
+1.78
+],
+[
+"conjoint",
+1.78,
+2.32
+],
+[
+"entre",
+2.32,
+2.6
+],
+[
+"NVIDIA",
+2.6,
+3.08
+],
+[
+"et",
+3.08,
+3.26
+],
+[
+"l'État",
+3.26,
+3.44
+],
+[
+"fédéral.",
+3.44,
+4.28
+]
+],
+"_voix_defaut": "",
+"_pause": 0.182
+},
+{
+"voix": "Les sénateurs ont exprimé leur méfiance malgré le soutien de Trump.",
+"ecrit": "Les sénateurs ont exprimé leur méfiance malgré le soutien de Trump.",
+"ecran": "",
+"image": "cross party",
+"entite": "",
+"reponse": "",
+"uid": 26,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix026.wav",
+"media": {
+"type": "anime",
+"id": "anime26",
+"credit": ""
+},
+"duree": 2.602086,
+"mots": [
+[
+"Les",
+0.0,
+0.16
+],
+[
+"sénateurs",
+0.16,
+0.48
+],
+[
+"ont",
+0.48,
+0.6
+],
+[
+"exprimé",
+0.6,
+0.96
+],
+[
+"leur",
+0.96,
+1.14
+],
+[
+"méfiance",
+1.14,
+1.5
+],
+[
+"malgré",
+1.5,
+1.88
+],
+[
+"le",
+1.88,
+2.0
+],
+[
+"soutien",
+2.0,
+2.22
+],
+[
+"de",
+2.22,
+2.38
+],
+[
+"Trump.",
+2.38,
+2.56
+]
+],
+"_voix_defaut": "",
+"_pause": 0.301
+},
+{
+"voix": "Huang a reconnu sous serment que des puces Nvidia avaient été détournées vers la Chine, malgré ses dénégations précédentes.",
+"ecrit": "Huang a reconnu sous serment que des puces Nvidia avaient été détournées vers la Chine, malgré ses dénégations précédentes.",
+"ecran": "",
+"image": "chips smuggling container",
+"uid": 27,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix027.wav",
+"media": {
+"type": "anime",
+"id": "anime27",
+"credit": ""
+},
+"duree": 5.283923,
+"mots": [
+[
+"Wing",
+0.02,
+0.24
+],
+[
+"a",
+0.24,
+0.4
+],
+[
+"reconnu",
+0.4,
+0.68
+],
+[
+"sous",
+0.68,
+0.86
+],
+[
+"serment",
+0.86,
+1.16
+],
+[
+"que",
+1.16,
+1.3
+],
+[
+"des",
+1.3,
+1.44
+],
+[
+"puces",
+1.44,
+1.64
+],
+[
+"Nvidia",
+1.64,
+2.02
+],
+[
+"avaient",
+2.02,
+2.34
+],
+[
+"été",
+2.34,
+2.56
+],
+[
+"détournées",
+2.56,
+3.0
+],
+[
+"vers",
+3.0,
+3.12
+],
+[
+"la",
+3.12,
+3.28
+],
+[
+"Chine,",
+3.28,
+3.9
+],
+[
+"malgré",
+3.9,
+4.12
+],
+[
+"ses",
+4.12,
+4.34
+],
+[
+"dénégations",
+4.34,
+4.8
+],
+[
+"précédentes.",
+4.8,
+5.56
+]
+],
+"_voix_defaut": "",
+"_pause": 0.231
+},
+{
+"voix": "Le comité du Sénat a menacé d'assigner en justice le conseil d’administration de Nvidia pour obtenir des éclaircissements sur les détournements de puces vers la Chine.",
+"ecrit": "Le comité du Sénat a menacé d'assigner en justice le conseil d’administration de Nvidia pour obtenir des éclaircissements sur les détournements de puces vers la Chine.",
+"ecran": "",
+"image": "courtroom gavel documents",
+"uid": 28,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix028.wav",
+"media": {
+"type": "anime",
+"id": "anime28",
+"credit": ""
+},
+"duree": 7.275465,
+"mots": [
+[
+"Le",
+0.0,
+0.14
+],
+[
+"comité",
+0.14,
+0.38
+],
+[
+"du",
+0.38,
+0.54
+],
+[
+"Sénat",
+0.54,
+0.76
+],
+[
+"a",
+0.76,
+0.98
+],
+[
+"menacé",
+0.98,
+1.28
+],
+[
+"d'assigner",
+1.28,
+1.62
+],
+[
+"en",
+1.62,
+1.74
+],
+[
+"justice",
+1.74,
+2.0
+],
+[
+"le",
+2.0,
+2.54
+],
+[
+"conseil",
+2.54,
+2.8
+],
+[
+"d'administration",
+2.8,
+3.46
+],
+[
+"de",
+3.46,
+3.6
+],
+[
+"Nvidia",
+3.6,
+3.88
+],
+[
+"pour",
+3.88,
+4.2
+],
+[
+"obtenir",
+4.2,
+4.56
+],
+[
+"des",
+4.56,
+4.7
+],
+[
+"éclaircissements",
+4.7,
+5.26
+],
+[
+"sur",
+5.26,
+5.76
+],
+[
+"les",
+5.76,
+5.9
+],
+[
+"détournements",
+5.9,
+6.32
+],
+[
+"de",
+6.32,
+6.46
+],
+[
+"puces",
+6.46,
+6.64
+],
+[
+"vers",
+6.64,
+6.84
+],
+[
+"la",
+6.84,
+6.96
+],
+[
+"Chine.",
+6.96,
+7.3
+]
+],
+"_voix_defaut": "",
+"_pause": 0.271
+},
+{
+"voix": "Et toi, tu en penses quoi ? Dis-le en commentaire !",
+"ecrit": "Et toi, tu en penses quoi ? Dis-le en commentaire !",
+"ecran": "",
+"image": "courtroom gavel documents",
+"uid": 29,
+"son": "/home/runner/work/buzz-insolite/buzz-insolite/sortie/20261205-093440-1-r6/voix029.wav",
+"media": null,
+"duree": 2.228889,
+"mots": [
+[
+"Et",
+0.0,
+0.14
+],
+[
+"toi,",
+0.14,
+0.44
+],
+[
+"tu",
+0.44,
+0.5
+],
+[
+"en",
+0.5,
+0.6
+],
+[
+"penses",
+0.6,
+0.82
+],
+[
+"quoi ?",
+0.82,
+1.2
+],
+[
+"Dis-le",
+1.2,
+1.66
+],
+[
+"en",
+1.66,
+1.78
+],
+[
+"commentaire.",
+1.78,
+2.68
+]
+],
+"_voix_defaut": "",
+"_pause": 0.093
+}
+],
+"famille": "proces",
+"format": "buzz",
+"auteur_ia": "groq:openai/gpt-oss-20b",
+"voix_utilisee": "qwen-narrateur",
+"_musique": "/home/runner/work/buzz-insolite/buzz-insolite/sons/musique/tension_ov_ambient_sounds_14_mp3.mp3",
+"verifie": true,
+"verification": {
+"par": "gemini:gemini-flash-lite-latest",
+"corrigees": 12,
+"retirees": 5,
+"problemes": [
+"Les articles indiquent que les puces ont été introduites clandestinement EN Chine, et non qu'elles ont fui LA Chine.",
+"Les articles mentionnent une audition à huis clos d'environ 11 heures mardi 1er décembre devant deux commissions, mais ne précisent pas l'heure exacte de 9h37 n",
+"Les articles parlent d'une relation extraconjugale et d'une liaison avec Alice Huang, et non de son 'ex-petite amie'.",
+"La phrase attribuant cette citation exacte (« Your judgment, your trustworthiness, your truthfulness, is coming into serious doubt today ») à Elizabeth Warren e",
+"La citation de Tim Scott n'est pas traduite correctement (« be part of the cleanup crew » signifie faire partie de l'équipe de nettoyage).",
+"Les articles mentionnent la création de deux postes (directeur de la conformité et vice-président du renseignement mondial) et le déploiement de Fleet Intellige",
+"Les articles mentionnent la volonté de subpoena le conseil d'administration de Nvidia, mais ne parlent pas du secrétaire au Commerce.",
+"Les articles mentionnent le dépôt d'un rapport trimestriel vendredi, mais ne parlent pas d'un 'audit comptable approfondi'.",
+"Les pourcentages de ventes (15%) et la marge (75%) ne figurent pas dans les articles fournis.",
+"Les articles indiquent que Megaspeed est devenu partenaire cloud en novembre 2023, mais ne mentionnent pas de placement sur liste noire le 23 novembre 2025."
+]
+},
+"animation": {
+"style": "explication",
+"famille": "proces",
+"titre": "**Contrebande** Nvidia en Chine",
+"cles": {
+"0": [
+"contrebande"
+],
+"1": [
+"audition"
+],
+"2": [
+"espionnage"
+],
+"3": [
+"jugement"
+],
+"4": [
+"sécurité"
+],
+"5": [],
+"6": [
+"rapport"
+],
+"7": [
+"actions"
+],
+"8": [],
+"9": [
+"fracture"
+],
+"10": [
+"surveillance"
+],
+"11": [
+"méfiance"
+],
+"12": [],
+"13": []
+},
+"lieu": null,
+"nuit": false,
+"lieu_date": "WASHINGTON · 1 DÉCEMBRE",
+"source": "Source : Chambre des représentants, Reuters",
+"scenes": [
+{
+"type": "explication",
+"phrases": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13
+],
+"planches": [
+{
+"forme": "personne",
+"nom": "Jensen Huang",
+"role": "PDG de Nvidia, chef d'entreprise technologique",
+"couleur": "#ffd600",
+"points": [
+"Passe 11 heures d'audition"
+],
+"citation": "Admet contrebande de puces",
+"bulle": "#fff",
+"phrases": [
+0,
+1,
+2
+],
+"chapitre": "1 · L'audition"
+},
+{
+"forme": "liste",
+"titre": "DÉCLARATIONS CLÉS",
+"points": [
+{
+"texte": "Cortez Masto doute du jugement de Huang",
+"ok": true
+},
+{
+"texte": "Tim Scott alerte sur sécurité nationale",
+"ok": true
+},
+{
+"texte": "Tim Teter donne réponses franches",
+"ok": true
+}
+],
+"phrases": [
+3,
+4,
+5
+],
+"chapitre": "2 · Les critiques"
+},
+{
+"forme": "chiffres",
+"titre": "CHIFFRES CLÉS",
+"infos": [
+{
+"valeur": "2,7 %",
+"texte": "hausse des actions après la séance"
+},
+{
+"valeur": "Novembre 2023",
+"texte": "partenariat cloud avec Megaspeed"
+},
+{
+"valeur": "vendredi",
+"texte": "date de dépôt du rapport trimestriel"
+}
+],
+"phrases": [
+6,
+7,
+8
+],
+"chapitre": "3 · Bilan boursier"
+},
+{
+"forme": "duel",
+"titre": "Réactions opposées",
+"gens": [
+{
+"nom": "Donald Trump",
+"role": "ex‑président, soutient",
+"plus": true
+},
+{
+"nom": "Sénateurs",
+"role": "législateurs, méfiants",
+"plus": false
+}
+],
+"phrases": [
+9,
+10,
+11
+],
+"chapitre": "4 · La riposte"
+},
+{
+"forme": "puce",
+"titre": "LA PUCE",
+"nom": "NVIDIA",
+"infos": [],
+"phrases": [
+12
+],
+"chapitre": "4 · La riposte"
+},
+{
+"forme": "puce",
+"titre": "LA PUCE",
+"nom": "NVIDIA",
+"infos": [],
+"phrases": [
+13
+],
+"chapitre": "4 · La riposte"
+}
+],
+"etiquettes": []
+},
+{
+"type": "question",
+"phrases": [
+14
+],
+"etiquettes": [],
+"texte": "Et toi, tu en penses quoi ?"
+}
+],
+"donnees_reelles": null,
+"satellite": null
+},
+"musique": true,
+"bruitages": false,
+"transitions": false,
+"source_courte": "Euronews, techcrunch.com",
+"sources_ecran": "Sources : Euronews, techcrunch.com, npr.org, orlandosentinel.com"
+}

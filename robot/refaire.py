@@ -23,7 +23,7 @@ from . import controle, ecrire, ia, nombres
 from . import voix as V
 from .commun import ROBOT_UA
 
-ETAPES_REFAIRE = ("auto", "controle", "texte", "voix", "images", "tout")
+ETAPES_REFAIRE = ("auto", "corriger", "controle", "texte", "voix", "images", "tout")
 TAILLE_MAX_MEDIAS = 400 * 1024 * 1024               # au-delà, les images ne sont pas gardées (elles seront recherchées)
 
 
@@ -104,6 +104,10 @@ def reserve_extraits(ph):
 def etape_auto(v):
     """Ce qu'il faut refaire d'après les problèmes restés ouverts dans le bulletin."""
     ouverts = [l for l in (v.get("controles") or {}).get("lignes") or [] if not l.get("corrige")]
+    # (06/12, l'auteur : « pour une erreur corrigée, 3 erreurs s'ajoutent ») : une vidéo du nouveau style est CORRIGÉE (tout
+    # est gardé, seuls les passages fautifs changent), jamais refaite à neuf par les IA
+    if v.get("style") == "anime":
+        return "corriger"
     niveaux = {l.get("niveau") for l in ouverts}
     # (05/12) un défaut de TEXTE vu par le rédacteur en chef ou une règle cassée = on refait le texte (avant : « images »)
     if "texte" in niveaux or "regles" in niveaux or any(d.get("nature") == "texte" for l in ouverts for d in l.get("details") or []):
@@ -148,6 +152,22 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
     from . import coherence                               # (29/11) note d'histoire de la version précédente : la nouvelle
     h_avant = coherence.note(script) if script.get("animation") else None   # ne doit jamais être MOINS fidèle
 
+    if etape == "corriger":                               # (06/12) A : TOUT est gardé, seuls les défauts sont corrigés
+        from . import defauts
+        tags = v.get("hashtags") or []
+        avant = defauts.examiner(script, articles, tags, v.get("duree"))
+        defauts_avant = [p["cle"] for p in avant]
+        photo = defauts.photo(script)
+        journal(f"  🎯 vidéo gardée : {len(avant)} défaut(s) connu(s) à corriger, rien d'autre ne change")
+        defauts.corriger(script, articles, R, journal, sujet, tags)
+        etat = dict(vid=v["_nouvel_id"], dossier=dossier, t0=time.time(), B=controle.Bulletin(), faites=faites,
+                    articles=articles, script=script, deja=deja, refaite=dict(de=v["id"], etape=etape, remarque=remarque),
+                    defauts_avant=defauts_avant, version_avant=photo, voix_forcee=nom_voix,
+                    graves_avant=int((v.get("controles") or {}).get("graves_restants") or 0),
+                    clips=[], presse_faite=True, carte_faite=True)
+        if h_avant and h_avant["faits"]:
+            script["_histoire_avant"] = dict(faits=h_avant["faits"], montres=h_avant["montres"])
+        return etat, etape
     if etape == "controle":                               # tout est gardé ; écrans vides complétés ; contrôles refaits
         journal("  vidéo gardée telle quelle : seuls les contrôles sont refaits (et les écrans vides complétés)")
     elif etape == "images":

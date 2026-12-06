@@ -212,6 +212,23 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
         mal = [h for h in hashtags if h not in TP.hashtags_propres(hashtags, script, lambda *_: None)]
         if mal:
             pb.append(dict(regle="hashtags", ecran=None, message=f"hashtag(s) mal écrit(s) : {' '.join(mal)}"))
+    # (06/12, Nvidia r6) titre qui accuse à tort, mot qui n'existe pas, « réintégration » sans le départ, planches fausses
+    from . import defauts as DF
+    for nom in ("titre", "description"):
+        if DF.titre_accusateur(script.get(nom)):
+            pb.append(dict(regle="titre_accusateur", ecran=None, champ=nom,
+                           message=f"{nom} qui présente une accusation grave comme un fait : « {str(script.get(nom))[:60]} »"))
+    for i, p in enumerate(ph):
+        mal = DF.mots_inconnus(p.get("ecrit"), articles)
+        if mal:
+            pb.append(dict(regle="mot_inconnu", ecran=i, mots=mal, message=f"écran {i + 1} : mot qui n'existe pas ({', '.join(mal[:3])})"))
+    mal = DF.mots_inconnus(script.get("titre"), articles)
+    if mal:
+        pb.append(dict(regle="mot_inconnu", ecran=None, champ="titre", mots=mal, message=f"titre : mot qui n'existe pas ({', '.join(mal[:3])})"))
+    for i in DF.contexte_manquant(script):
+        pb.append(dict(regle="contexte", ecran=i, message=f"écran {i + 1} : parle d'un retour (réintégration) sans dire le départ d'avant"))
+    for regle, k, k0, msg in DF.planches_fautives(script, articles):
+        pb.append(dict(regle=regle, ecran=k0, planche=k, message=f"planche {k + 1} : {msg}"))
     fin = (ph[-1].get("ecrit") or "") if ph else ""
     if "?" not in fin and "commentaire" not in fin.lower():
         pb.append(dict(regle="question_finale", ecran=len(ph) - 1, message="la dernière phrase ne pose pas de question"))
@@ -374,7 +391,7 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             script["description"] = f"{script.get('titre', '')} 👀".strip(); champs.add("description")
         elif r == "citation_anglaise" and i is not None:
             from . import texte_propre as TP
-            TP.citations_en_francais(script, journal)
+            TP.citations_en_francais(script, journal, articles)
             if i in TP.citations_anglaises(script) and 0 < i < len(ph) - 1:
                 journal(f"  règle « citation en anglais » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
                 commun.retirer_phrase(script, i)
@@ -392,7 +409,77 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             images_.add(-1)
         elif r == "hashtags":
             champs.add("hashtags")                              # recalculés par l'appelant (ecrire.hashtags, déjà corrigé)
+        # ---- (06/12, Nvidia r6)
+        elif r == "titre_accusateur":
+            from . import defauts as DF
+            if pb.get("champ") == "description":
+                script["description"] = f"{script.get('titre', '')} 👀".strip() if not DF.titre_accusateur(script.get("titre")) else ""
+                champs.add("description")
+            elif DF.reparer_titre(script, articles, journal):
+                champs.add("titre"); images_.add(-1)            # le titre est écrit à l'écran : la vidéo est remontée
+        elif r == "mot_inconnu" and pb.get("champ") == "titre":
+            from . import defauts as DF
+            if DF.reparer_titre(script, articles, journal):
+                champs.add("titre"); images_.add(-1)
+        elif r == "mot_inconnu" and i is not None:
+            nouveau = _sans_mot_inconnu(script, i, pb.get("mots") or [], articles, journal)
+            if nouveau is None and 0 < i < len(ph) - 1 and not _essentielle(ph[i]["ecrit"]):
+                journal(f"  règle « mot inconnu » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:50]} »)")
+                commun.retirer_phrase(script, i)
+                return textes, images_ | {-1}, champs
+            if nouveau:
+                journal(f"  règle « mot inconnu », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
+                _changer(ph[i], nouveau); textes.add(i); _planche_suit(script, i, images_, journal)
+        elif r == "contexte" and i is not None:
+            from . import reparation
+            nouveau = reparation.corriger_phrase(script, i, "la phrase parle d'un RETOUR (réintégration) mais la vidéo n'a jamais dit "
+                                                 "le DÉPART d'avant : réécris-la pour dire brièvement les deux (par exemple « avait "
+                                                 "démissionné … puis a été réintégré »), avec les faits des articles", articles, journal) if articles else ""
+            if nouveau and RETOUR_OK(nouveau):
+                journal(f"  règle « contexte », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
+                _changer(ph[i], nouveau); textes.add(i); _planche_suit(script, i, images_, journal)
+        elif r in ("planche_citation", "planche_role", "planche_chiffre", "planches_identiques"):
+            from . import defauts as DF
+            fautes = [(x["regle"], x["planche"], x.get("ecran"), x["message"]) for x in problemes
+                      if x["regle"] in ("planche_citation", "planche_role", "planche_chiffre", "planches_identiques")]
+            if DF.reparer_planches(script, fautes, journal):
+                images_.add(-1)
+            return textes, images_, champs                      # toutes les planches réparées d'un coup : on revérifie
     return textes, images_, champs
+
+
+def RETOUR_OK(t):
+    from .defauts import DEPART
+    return bool(DEPART.search(t))
+
+
+def _essentielle(t):
+    from . import coherence
+    return coherence.phrase_essentielle(t)
+
+
+def _planche_suit(script, i, images_, journal):
+    """Une phrase réécrite garde une planche qui dit la même chose qu'elle (motion design plein écran)."""
+    from . import explication
+    if (script.get("animation") or {}).get("style") == "explication" and explication.refaire_planches(script, {i}, journal):
+        images_.add(-1)
+
+
+def _sans_mot_inconnu(script, i, mots, articles, journal):
+    """Phrase sans le mot qui n'existe pas : réécrite par l'IA (contrôlée), sinon le morceau de phrase qui le porte est
+    retiré (« …de Huang, créant une fracture partisan ielle. » → « …de Huang. »). None = rien de sûr."""
+    from . import defauts as DF, reparation
+    p = script["phrases"][i]
+    if articles:
+        nouveau = reparation.corriger_phrase(script, i, f"le mot « {mots[0]} » n'existe pas en français : écris la phrase avec "
+                                             f"des mots qui existent, même sens", articles, journal)
+        if nouveau and not DF.mots_inconnus(nouveau, articles):
+            return nouveau
+    morceaux = re.split(r"(?<=[^\d]),\s+", p["ecrit"].rstrip(" .!"))
+    garde = [m for m in morceaux if not any(re.search(r"\b" + re.escape(w) + r"\b", m) for w in mots)]
+    if garde and garde != morceaux and len(" ".join(garde).split()) >= 5:
+        return ", ".join(garde).rstrip(" ,") + "."
+    return None
 
 
 def _accroche_fautive(accroche, titre=""):

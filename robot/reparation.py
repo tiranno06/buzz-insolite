@@ -118,7 +118,8 @@ def phrase_sure(nouveau, articles, avant=""):
     for nom in re.findall(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}", nouveau.strip()):
         if nom.lower() not in bas and nom not in avant:
             return False
-    return True
+    from . import defauts                               # (06/12) D : aucun mot qui n'existe pas
+    return defauts.retouche_sure(avant or "", nouveau, articles) if avant else not defauts.mots_inconnus(nouveau, articles)
 
 
 def corriger_phrase(script, i, raison, articles, journal=print, exclure=()):

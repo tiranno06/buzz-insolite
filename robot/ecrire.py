@@ -269,6 +269,10 @@ def verifier(script, articles, journal=print, seulement=None):
             continue
         corr = str(pb.get("correction") or "").strip()
         if corr and i != len(script["phrases"]) - 1:
+            from . import defauts                       # (06/12) D : une correction qui invente un mot ou un nombre est refusée
+            if articles and not defauts.retouche_sure(script["phrases"][i]["ecrit"], corr, articles):
+                journal(f"  correction de la phrase {i + 1} refusée (mot ou nombre absent des articles) : « {corr[:60]} »")
+                continue
             script["phrases"][i].update(voix=nombres.dire_les_nombres(corr), ecrit=corr); corrigees += 1
         elif i not in (0, len(script["phrases"]) - 1) and not script["phrases"][i].get("reponse"):
             commun.retirer_phrase(script, i); retirees += 1

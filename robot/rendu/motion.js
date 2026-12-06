@@ -54,7 +54,8 @@ function compte(valeur, p) {
   const s = String(valeur ?? ""), m = s.match(/^([^\d]*)(\d+(?:[\s ]\d{3})*(?:[.,]\d+)?)(.*)$/);
   if (!m) return s;
   const brut = m[2].replace(/\s/g, ""), dec = (brut.split(/[.,]/)[1] || "").length, n = parseFloat(brut.replace(",", "."));
-  return m[1] + (n * p).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3];
+  // espaces des milliers ordinaires (l'espace fine insécable de toLocaleString n'existe pas dans la police)
+  return m[1] + (n * p).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\u202f\u00a0]/g, " ") + m[3];
 }
 
 function texteCoupe(cx, s, x, y, larg, haut) {      // 2 lignes au plus
@@ -306,6 +307,13 @@ function liste(cx, sc, t, Y) {
   pts.forEach((q, i) => {
     const a0 = 0.3 + i * 0.6, p = ease.sortie(prog(t, a0, 0.45)), y = y0 + i * h, ok = q.ok !== false;
     cx.save(); cx.globalAlpha = p;
+    if (q.ok !== true && q.ok !== false) {               // (06/12) liste qui ne juge pas : un numéro, jamais une coche
+      cx.fillStyle = JAUNE; cx.beginPath(); cx.arc(170, y + 40, 44, 0, 7); cx.fill();
+      cx.font = "900 50px Poppins"; cx.fillStyle = "#111"; cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillText(String(i + 1), 170, y + 58);
+      cx.font = "800 44px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "left";
+      cx.translate((1 - p) * 60, 0); texteCoupe(cx, q.texte, 240, y + 30, W - 360, 50);
+      cx.restore(); return;
+    }
     cx.fillStyle = ok ? VERT : ROUGE; cx.beginPath(); cx.arc(170, y + 40, 44, 0, 7); cx.fill();
     cx.strokeStyle = "#fff"; cx.lineWidth = 11; cx.lineCap = cx.lineJoin = "round";
     const d = ease.douce(prog(t, a0 + 0.15, 0.35));
@@ -330,7 +338,7 @@ function lignes(sc) {
   // (06/12, Nvidia r5 : « à sanctions » écrit en travers des noms de la petite animation « flux ») : en petit, ce qui circule
   // est écrit en ligne SOUS la forme, jamais dans la forme
   if (sc.forme === "flux" && sc.quoi) return [{ texte: String(sc.quoi), valeur: "" }, ...(sc.infos || []).filter(i => i && (i.valeur || i.texte)).slice(0, 1)];
-  if (sc.forme === "liste") return (sc.points || []).slice(0, 3).map(q => ({ liste: true, ok: q.ok !== false, texte: q.texte }));
+  if (sc.forme === "liste") return (sc.points || []).slice(0, 3).map((q, k) => ({ liste: true, ok: q.ok, n: k + 1, texte: q.texte }));
   const infos = (sc.infos || []).filter(i => i && (i.valeur || i.texte));
   return infos.slice(0, sc.forme === "chiffres" ? 3 : 2);
 }
@@ -340,8 +348,9 @@ function ligne(cx, l, i, x, y, t, a0) {
   if (p <= 0) return;
   cx.save(); cx.globalAlpha = p; cx.translate((1 - p) * 30, 0); cx.textBaseline = "alphabetic"; cx.textAlign = "left";
   if (l.liste) {
-    cx.fillStyle = l.ok ? VERT : ROUGE; cx.beginPath(); cx.arc(x + 22, y + 34, 20, 0, 7); cx.fill();
-    cx.font = "900 26px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.fillText(l.ok ? "✓" : "✗", x + 22, y + 44);
+    const juge = l.ok === true || l.ok === false;
+    cx.fillStyle = !juge ? JAUNE : l.ok ? VERT : ROUGE; cx.beginPath(); cx.arc(x + 22, y + 34, 20, 0, 7); cx.fill();
+    cx.font = "900 26px Poppins"; cx.fillStyle = juge ? "#fff" : "#111"; cx.textAlign = "center"; cx.fillText(!juge ? String(l.n) : l.ok ? "✓" : "✗", x + 22, y + 44);
     cx.textAlign = "left"; cx.font = "800 28px Poppins"; texteCoupe(cx, l.texte, x + 56, y + 32, CL - 100, 32);
   } else {
     cx.fillStyle = [JAUNE, BLEU, ROUGE][i % 3]; cx.fillRect(x, y + 8, 7, 62);

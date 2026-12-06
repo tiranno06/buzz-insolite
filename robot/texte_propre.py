@@ -35,6 +35,11 @@ def sans_accent(t):
     return "".join(c for c in unicodedata.normalize("NFD", str(t or "")) if unicodedata.category(c) != "Mn")
 
 
+# (06/12, Nvidia r6 : « introduites en CONTREBANDE » puis « DÉTOURNÉES vers la Chine » : même fait, non vu) : mots entiers
+MOTS_SYNONYMES = {"contrebande": "détou", "clandestinement": "détou", "illégalement": "détou", "smuggled": "détou",
+                  "smuggling": "détou", "acheminées": "détou", "acheminés": "détou", "trafic": "détou"}
+
+
 def racines(t):
     """Racines de 5 lettres des mots porteurs de sens (4 lettres et plus), synonymes ramenés à une même racine ; nombres
     gardés tels quels."""
@@ -42,6 +47,8 @@ def racines(t):
     for m in re.findall(r"[a-zà-ÿ0-9]{4,}", plat(t)):
         if m in STOP:
             continue
+        if m in MOTS_SYNONYMES:
+            out.add(MOTS_SYNONYMES[m]); continue
         r = m if m.isdigit() else m[:5]
         out.add(SYNONYMES.get(r, r))
     return out
@@ -68,7 +75,7 @@ def redites(script, journal=print):
         if j in retirees:
             continue
         rj = racines(ph[j].get("ecrit"))
-        for i in range(1, j):
+        for i in range(0, j):                          # (06/12, r6) l'accroche aussi peut être redite plus loin
             if i in retirees or len(rj) < 3:
                 continue
             ri = racines(ph[i].get("ecrit"))
@@ -77,6 +84,10 @@ def redites(script, journal=print):
             commun = ri & rj
             part = len(commun) / min(len(ri), len(rj))
             if len(commun) < 3 or part < 0.4:
+                continue
+            # l'accroche annonce un fait que la suite DÉVELOPPE (r5 : « Huang a reconnu sous serment… contrairement à ses
+            # déclarations ») : redite seulement si la phrase d'après n'apporte presque rien de plus (r6 : phrase 13)
+            if i == 0 and len(commun) / len(rj) < 0.5:
                 continue
             meme, riche = part >= 0.6, ("A" if len(ri) >= len(rj) else "B")
             if not meme:                               # cas douteux : une grande IA tranche
@@ -88,7 +99,7 @@ def redites(script, journal=print):
                 except Exception:
                     meme = False
             if meme:
-                garder, retirer = (i, j) if riche == "A" else (j, i)
+                garder, retirer = (i, j) if riche == "A" or i == 0 else (j, i)   # jamais l'accroche retirée
                 out.append((garder, retirer)); retirees.add(retirer)
                 if retirer == j:
                     break
@@ -161,7 +172,28 @@ def attributions(script, journal=print):
     return n
 
 
-def citations_en_francais(script, journal=print):
+def citation_complete(cit, articles):
+    """(06/12, Nvidia r6 : citation de Tim Scott coupée par l'IA, « …or the cover-up crew » perdu) : la citation telle
+    qu'elle est ENTIÈRE dans un article, entre ses guillemets ; sinon la citation telle quelle."""
+    c = re.sub(r"\s+", " ", str(cit or "")).strip(" .,…")
+    if len(c.split()) < 3:
+        return cit
+    for a in articles or []:
+        t = re.sub(r"\s+", " ", str(a.get("texte") or ""))
+        k = t.lower().find(c.lower())
+        if k < 0:
+            continue
+        debut = max(t.rfind(q, max(0, k - 400), k + 1) for q in "“\"«")
+        fins = [f for f in (t.find(q, k + len(c)) for q in "”\"»") if 0 <= f <= k + len(c) + 400]
+        if debut < 0 or not fins:
+            continue
+        entiere = t[debut + 1:min(fins)].strip(" ,")
+        if len(c) < len(entiere) <= 3 * len(c) + 200 and c.lower() in entiere.lower():
+            return entiere
+    return cit
+
+
+def citations_en_francais(script, journal=print, articles=None):
     """Chaque citation en anglais est traduite en français par une grande IA ; impossible = phrase notée dans
     `script["_citations_anglaises"]` (règle « citation_anglaise » : réécrite par la réparation)."""
     restent = []
@@ -171,6 +203,10 @@ def citations_en_francais(script, journal=print):
             cit = m.group(1)
             if not en_anglais(cit):
                 continue
+            entiere = citation_complete(cit, articles)
+            if entiere != cit:
+                journal(f"  📏 texte propre : citation complétée d'après l'article (« …{entiere[-40:]} »)")
+                cit = entiere
             trad = ""
             try:
                 d, _ = ia.demander_json(CONSIGNE_TRADUIRE, cit, temperature=0.2, max_tokens=200,
@@ -355,7 +391,8 @@ def hashtags_propres(hashtags, script, journal=print, dico=None):
     texte = " ".join([str(script.get("titre") or ""), str(script.get("sujet_titre") or "")]
                      + [str(p.get("ecrit") or "") for p in script.get("phrases") or []])
     permis = {sans_accent(m).lower() for m in re.findall(r"[\wÀ-ÿ]{2,}", texte)}
-    garde = [h for h in hashtags or [] if hashtag_valable(h, permis, dico)]
+    from .defauts import hashtag_accusateur             # (06/12, r6 : « #nvidiaespionnage » accuse l'entreprise)
+    garde = [h for h in hashtags or [] if hashtag_valable(h, permis, dico) and not hashtag_accusateur(h)]
     retires = [h for h in hashtags or [] if h not in garde]
     if retires:
         journal(f"  📏 texte propre : hashtag(s) mal écrit(s) retiré(s) : {' '.join(retires)}")
@@ -378,7 +415,7 @@ def appliquer(script, articles=None, journal=print, duree_min=62.0):
             if u != v:
                 script[k] = u; n += 1
     n += attributions(script, journal)
-    n += citations_en_francais(script, journal)
+    n += citations_en_francais(script, journal, articles)
     retirees = sans_redites(script, journal, duree_min, articles)
     retirees += sans_vie_privee_douteuse(script, articles, journal) if articles else 0
     retirees += sans_remplissage(script, journal)

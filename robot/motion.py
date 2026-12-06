@@ -146,9 +146,16 @@ def _propre(m, k, forme):
         v = _court(m.get("variation"), 12).replace(".", ",")
         out.update(variation=v if re.match(r"^[+−-]", v) else ("+" + v), texte=_court(m.get("texte"), 60))
     if forme == "liste":
-        out["points"] = [dict(texte=_court(p.get("texte"), 40), ok=p.get("ok") is not False)
+        # (06/12, Nvidia r6 : trois CRITIQUES de sénateurs cochées en vert ✓) : une coche ✓ / ✗ seulement pour une liste
+        # qui JUGE (vrai / faux, autorisé / interdit, tenu / pas tenu) ; sinon des points numérotés neutres
+        juge = bool(VERDICT.search(" ".join([str(m.get("titre") or "")] + [str(p.get("texte") or "") for p in m.get("points") or [] if isinstance(p, dict)])))
+        out["points"] = [dict(texte=_court(p.get("texte"), 40), ok=(p.get("ok") is not False) if juge else None)
                          for p in m.get("points") or [] if isinstance(p, dict) and p.get("texte")][:4]
     return out
+
+
+VERDICT = re.compile(r"\b(?:vrai|faux|oui|non|autoris|interdit|permis|tenue?s?|r[ée]ussi|[ée]chou|respect|promesses?|"
+                     r"pour|contre|avantages?|inconv[ée]nients?|mythes?|r[ée]alit[ée])", re.I)
 
 
 # ---------------------------------------------------------------- secours sans IA : d'après les mots du texte

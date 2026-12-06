@@ -616,6 +616,21 @@ Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "flotte" 
 "explication": "…"}]}"""
 
 
+CONSIGNE_MOTION = """Tu contrôles une vidéo TikTok d'actualité en MOTION DESIGN (planches animées : silhouette dessinée d'une
+personne avec son nom, bulle de citation, chiffres, puce, flèche entre deux pays, horloge, liste). Ce n'est PAS une scène 3D :
+le fond animé, les silhouettes simples et les grands textes sont VOULUS. Pour chaque image on te donne la phrase dite. Signale
+seulement les VRAIS défauts visibles :
+- "texte" : un texte coupé, qui déborde de l'écran, qui en chevauche un autre ou illisible ;
+- "incoherent" : la planche contredit la phrase (autre personne, autre chiffre, autre pays) ;
+- "vide" : l'image ne montre presque rien.
+Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "texte" | "incoherent" | "vide", "explication": "…"}]}"""
+
+
+def est_motion(script):
+    """Vidéo en motion design plein écran (06/12, Nvidia r6 : jugée avec la consigne de la 3D → « 11 passages à corriger »)."""
+    return (script.get("animation") or {}).get("style") == "explication"
+
+
 def _regarder_anime(lots, script, fautifs, B, journal, sans_ia):
     """Regard de l'IA sur la vidéo 3D finie (avant : aucun, les défauts n'étaient vus que par l'auteur). Un plan fautif est
     rendu au robot (`principal` : plan large au 1er tour, action retirée au 2e)."""
@@ -631,11 +646,11 @@ def _regarder_anime(lots, script, fautifs, B, journal, sans_ia):
                 paquet = lots[k:k + 5]
                 from .temoins import resume as _vu       # (29/11) les VRAIES vidéos de l'événement servent de référence
                 ref = _vu(script.get("_visuel"))
-                d, qui = ia.regarder_json(CONSIGNE_3D, (f"RÉFÉRENCE — les vraies vidéos et photos de l'événement montrent : {ref}. "
-                                                        "Un écart flagrant avec cette référence (jour au lieu de nuit, mauvais "
-                                                        "véhicule, mauvaise couleur, mauvais état) est un défaut « incohérence ».\n"
-                                                        if ref else "")
-                                          + "\n".join(f"Image {j + 1} = phrase « {ph[n]['ecrit']} »" for j, (n, _) in enumerate(paquet)),
+                entete = "" if est_motion(script) or not ref else (
+                    f"RÉFÉRENCE — les vraies vidéos et photos de l'événement montrent : {ref}. Un écart flagrant avec cette "
+                    "référence (jour au lieu de nuit, mauvais véhicule, mauvaise couleur, mauvais état) est un défaut « incohérence ».\n")
+                d, qui = ia.regarder_json(CONSIGNE_MOTION if est_motion(script) else CONSIGNE_3D,
+                                          entete + "\n".join(f"Image {j + 1} = phrase « {ph[n]['ecrit']} »" for j, (n, _) in enumerate(paquet)),
                                           [c for _, c in paquet], journal=journal)
                 for r in d.get("images") or []:
                     try:
@@ -682,6 +697,12 @@ def corriger_anime(script, fautifs, tour, journal=print):
     """Plans 3D signalés : 1er tour = la caméra passe en plan large ; ensuite = les actions de cette phrase sont retirées
     (sauf le feu / l'explosion qui portent le récit) et ses étiquettes enlevées. Renvoie le nombre de plans changés."""
     anim, n = script.get("animation") or {}, 0
+    if est_motion(script):                              # (06/12) motion design : la planche de la phrase est refaite
+        from . import explication
+        ks = sorted(i for i, (_, a) in fautifs.items() if a == "anime" and i is not None)
+        if ks:
+            explication.refaire_planches(script, ks, journal)
+        return len(ks)
     for i, (probleme, action) in fautifs.items():
         if action != "anime" or i is None:
             continue

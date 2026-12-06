@@ -74,7 +74,11 @@ def complet(langue):
     return _COMPLET[langue]
 
 
-def _cherche(d, mot):
+def _cherche(d, mot, exact=False):
+    """(06/12, « Tim Teter » lu comme le verbe « téter ») un NOM propre (majuscule) n'est cherché qu'avec sa majuscule :
+    jamais remplacé par un mot ordinaire qui s'écrit pareil (« Teter » ≠ « teter », « Ron » ≠ « ron »)."""
+    if exact or (mot[:1].isupper() and not mot.isupper()):
+        return d.get(mot) or d.get(mot.capitalize()) or ""
     return d.get(mot) or d.get(mot.lower()) or d.get(mot.capitalize()) or ""
 
 
@@ -83,6 +87,8 @@ def api_langue(mot, langue):
     if langue == "fr":
         return api_fr(mot)
     api = _cherche(complet(langue), mot) if langue else ""
+    if not api and langue == "en":                     # (06/12) dictionnaire anglais COMPLET de Carnegie Mellon
+        api = cmu_api(mot)
     if api or langue not in LANGUES:
         return api
     if langue not in _LANGUE:
@@ -95,8 +101,7 @@ def api_langue(mot, langue):
                     if m and api and m not in d:
                         d[m] = api.replace(" ", "")
         _LANGUE[langue] = d
-    d = _LANGUE[langue]
-    return d.get(mot) or d.get(mot.lower()) or d.get(mot.capitalize()) or ""
+    return _cherche(_LANGUE[langue], mot)
 
 
 def references(mot, langue=None):
@@ -174,7 +179,7 @@ def api_fr(mot):
     if api:
         return api
     pron, _ = charger()
-    v = pron.get(mot) or pron.get(mot.capitalize()) or pron.get(mot.lower())
+    v = _cherche(pron, mot)
     return v[0] if v else ""
 
 
@@ -209,4 +214,149 @@ def api_fr_vers_ecrit(api):
     t = re.sub(r"(?<=[aeiouéèy])c(?=[eéèiy])", "ss", t)
     if api.endswith(("n", "m")) and re.search(r"[aeiouéè][nm]$", t):
         t += t[-1] + "e"                                # « …tɔn » → « …tonne » (sinon la voix dirait un son nasal « on »)
+    elif re.search(r"[aeiouyéèï]s$", t):
+        t += "se"                                       # (06/12) « alis » → « alisse » : le « s » final est dit
+    elif re.search(r"[aeiouyéèïlr](?:[tdpkbfzl]|(?<!n)g)$", t):
+        t += "te" if t.endswith("t") else "e"           # « skɔt » → « skotte » (une voix française tairait le « t »)
     return t
+
+
+# sons qui n'existent PAS en français : une « prononciation française » qui en contient est en fait anglaise (« Biden » :
+# /ˈbaɪdən/ dans le Wiktionnaire français) → on prend alors le dictionnaire anglais
+NON_FRANCAIS = re.compile(r"[ɪæʌɹθðʊɒɝɜˈ]|aɪ|eɪ|oʊ")
+
+
+def nom_en_francais(mot):
+    """(06/12) Comment une voix FRANÇAISE doit écrire ce nom pour le dire comme un journaliste français, d'après les
+    DICTIONNAIRES COMPLETS (jamais deviné) : 1. dictionnaire mondial écrit à la main ; 2. Wiktionnaire français entier (comment
+    les Français le prononcent) ; 3. CMUdict, l'anglais complet (135 000 mots et noms) ; 4. Wiktionnaire anglais. « » si le
+    nom n'est dans aucun (l'IA décide alors)."""
+    if mot in monde():
+        return monde()[mot]
+    fr = api_fr(mot)
+    if fr and not NON_FRANCAIS.search(fr):
+        return api_fr_vers_ecrit(fr)
+    en = anglais_vers_francais(mot)
+    if en:
+        return en
+    api = _cherche(complet("en"), mot, exact=True)
+    if api:
+        from .prononciation import ipa_vers_francais
+        return ipa_vers_francais(api)
+    return ""
+
+
+# ------------------------------------------------------------------ (06/12) anglais COMPLET : CMUdict
+# L'auteur : « plein de noms ont une phonétique anglaise et en français ils sont très mal dits, il faudrait le dictionnaire
+# complet ». CMUdict (Carnegie Mellon, licence BSD : usage commercial permis avec la mention) : 135 000 mots ET noms anglais
+# (prénoms, noms de famille, villes, marques : Teter, Wyden, Khanna, Newsom, Nvidia…), en phonèmes ARPAbet. On en tire
+# l'écriture qu'une voix FRANÇAISE lit comme un journaliste français prononce le nom (« Teter » → « titeur »).
+CMU_URL = "https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict"
+_CMU = None
+
+
+def cmu():
+    """{mot en minuscules: [phonèmes ARPAbet]} (1re prononciation), {} hors ligne."""
+    global _CMU
+    if _CMU is None:
+        _CMU = {}
+        p = os.path.join(CACHE, "cmudict.dict")
+        if _telecharger(CMU_URL, p):
+            with open(p, encoding="utf-8", errors="ignore") as f:
+                for ligne in f:
+                    mot, _, ph = ligne.split("#")[0].strip().partition(" ")
+                    if mot and ph and "(" not in mot:
+                        _CMU.setdefault(mot, ph.split())
+    return _CMU
+
+
+def cmu_phonemes(mot):
+    """Phonèmes d'un mot anglais ; mot composé absent (« Megaspeed ») = ses deux morceaux (« mega » + « speed »)."""
+    d = cmu()
+    m = mot.lower().strip("'’")
+    if m in d:
+        return d[m]
+    for k in range(len(m) - 3, 2, -1):                 # coupe la plus équilibrée d'abord : morceaux de 3 lettres au moins
+        a, b = m[:k], m[k:]
+        if len(b) >= 3 and a in d and b in d:
+            return d[a] + ["|"] + d[b]
+    return []
+
+
+_ARPA_API = {"AA": "ɑ", "AE": "æ", "AH": "ʌ", "AO": "ɔ", "AW": "aʊ", "AY": "aɪ", "EH": "ɛ", "ER": "ɝ", "EY": "eɪ", "IH": "ɪ",
+             "IY": "i", "OW": "oʊ", "OY": "ɔɪ", "UH": "ʊ", "UW": "u", "B": "b", "CH": "tʃ", "D": "d", "DH": "ð", "F": "f",
+             "G": "ɡ", "HH": "h", "JH": "dʒ", "K": "k", "L": "l", "M": "m", "N": "n", "NG": "ŋ", "P": "p", "R": "ɹ", "S": "s",
+             "SH": "ʃ", "T": "t", "TH": "θ", "V": "v", "W": "w", "Y": "j", "Z": "z", "ZH": "ʒ"}
+
+
+def cmu_api(mot):
+    """Prononciation CMUdict en alphabet phonétique (référence donnée à l'IA), « » si absent."""
+    ph = cmu_phonemes(mot)
+    return "".join(_ARPA_API.get(re.sub(r"\d", "", x), "") for x in ph)
+
+
+# ARPAbet → lettres françaises. Voyelles selon l'accent : « AH0 » (voyelle muette anglaise) = « e », accentuée = « eu »
+_VOY = {"AA": "a", "AE": "a", "AH": "eu", "AO": "o", "AW": "aou", "AY": "aï", "EH": "è", "ER": "eur", "EY": "éï", "IH": "i",
+        "IY": "i", "OW": "o", "OY": "oï", "UH": "ou", "UW": "ou"}
+_CONS = {"B": "b", "CH": "tch", "D": "d", "DH": "z", "F": "f", "G": "g", "HH": "", "JH": "dj", "K": "k", "L": "l", "M": "m",
+         "N": "n", "NG": "ng", "P": "p", "R": "r", "S": "s", "SH": "ch", "T": "t", "TH": "t", "V": "v", "W": "ou", "Y": "y",
+         "Z": "z", "ZH": "j"}
+_VOYELLES_FR = "aeiouyéèêàâîïôûü"
+
+
+def arpabet_vers_francais(phonemes, mot=""):
+    """Phonèmes CMUdict → écriture lue juste par une voix française (« T IY1 T ER0 » → « titeur », « JH EH1 N S AH0 N » →
+    « djènnseunne », « S K AA1 T » → « skotte »). `mot` (orthographe anglaise) départage le « a » américain (« Scott »,
+    « Ron » : « o » comme le disent les Français)."""
+    out = []
+    morceaux = [[]]
+    for x in phonemes:
+        if x == "|":
+            morceaux.append([]); continue
+        morceaux[-1].append(x)
+    ecrit = mot.lower()
+    for ph in morceaux:
+        sons = []
+        for k, x in enumerate(ph):
+            base, accent = re.sub(r"\d", "", x), re.sub(r"\D", "", x)
+            if base in _VOY:
+                v = _VOY[base]
+                if base == "AA" and "o" in ecrit and "a" not in ecrit:
+                    v = "o"                                   # Scott, Ron, Tom : « o » à la française
+                if base == "AH" and accent == "0":
+                    v = "a" if k == len(ph) - 1 else "eu"   # « Khanna » → « kana », « Ferguson » → « feurgueusseunne »
+                if base == "EY" and k == len(ph) - 1:
+                    v = "é"                                   # « Highway » → « aïoué »
+                if base == "ER" and accent == "0" and k < len(ph) - 1:
+                    v = "eur"
+                sons.append(("v", v))
+            elif base in _CONS:
+                sons.append(("c", _CONS[base]))
+        t = ""
+        for k, (genre, s) in enumerate(sons):
+            suite = sons[k + 1] if k + 1 < len(sons) else None
+            if genre == "c" and s in ("n", "m") and t and t[-1] in _VOYELLES_FR:
+                s = s + s if suite is None or suite[0] == "c" else s     # « èn » + consonne / fin : jamais une voyelle nasale
+            if genre == "c" and s == "s" and t and t[-1] in _VOYELLES_FR and suite and suite[0] == "v":
+                s = "ss"                                      # « s » sourd entre deux voyelles
+            if genre == "c" and s == "g" and suite and suite[0] == "v" and suite[1][:1] in "eéèiy":
+                s = "gu"                                      # « g » dur
+            if genre == "v" and s in ("eu", "e") and t.endswith(("ou",)):
+                pass
+            if genre == "v" and t and t[-1] in _VOYELLES_FR and s[:1] in "iu" and not t.endswith("ou"):
+                s = "ï" + s[1:] if s[:1] == "i" else s      # deux voyelles qui se suivent : chacune se dit
+            t += s
+        if sons and sons[-1][0] == "c" and re.search(r"[aeiouyéèï]s$", t):
+            t += "se"                                         # « s » final dit et sourd (« aleusse », jamais « alèze »)
+        elif sons and sons[-1][0] == "c" and re.search(r"(?:[dtspkzxbvfl]|(?<!n)g|nn|mm)$", t):
+            t += "e"                                          # consonne finale DITE (« treumpe », « maste »)
+        if t.endswith("nn") or t.endswith("mm"):
+            t += "e"
+        out.append(t)
+    return "-".join(x for x in out if x)
+
+
+def anglais_vers_francais(mot):
+    """Écriture française d'un mot / nom anglais d'après CMUdict, « » s'il n'y est pas."""
+    ph = cmu_phonemes(mot)
+    return arpabet_vers_francais(ph, mot) if ph else ""

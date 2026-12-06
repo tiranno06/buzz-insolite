@@ -130,6 +130,10 @@ def corriger(script, journal=print):
             except Exception:
                 pass
         if ecrit != textes[i]:
+            from . import defauts                       # (06/12) D : « partisanielle » → « partisan ielle » refusé
+            if not defauts.retouche_sure(textes[i], ecrit):
+                journal(f"  orthographe, écran {i + 1} : correction refusée (mot inconnu ou nombre nouveau) « {ecrit[:60]} »")
+                continue
             journal(f"  orthographe, écran {i + 1} : « {textes[i]} » → « {ecrit} »")
             p["ecrit"] = ecrit
             p["voix"] = nombres.dire_les_nombres(ecrit)

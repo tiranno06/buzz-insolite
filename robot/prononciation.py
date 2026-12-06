@@ -107,8 +107,11 @@ def _anglais(t):
         w = m.group(0)
         if len(w) < 3 or w.isupper() or phonetique.mot_courant(w) or not ANGLAIS.search(w):
             return w
-        if phonetique.api_fr(w):
+        if phonetique.api_fr(w) and not phonetique.NON_FRANCAIS.search(phonetique.api_fr(w)):
             return w                                    # nom connu du Wiktionnaire (Washington…) : la voix le connaît aussi
+        d = phonetique.anglais_vers_francais(w)         # (06/12) CMUdict, l'anglais complet, avant eSpeak
+        if d:
+            return d
         api = ipa(w)
         return ipa_vers_francais(api) if api else w
     # un NOM ANGLAIS de plusieurs mots (« Ring Road », « Main Street ») se dit en entier à l'anglaise, même le mot qui
@@ -119,8 +122,11 @@ def _anglais(t):
             return m.group(0)
         out = []
         for w in mots:
-            api = None if phonetique.api_fr(w) else ipa(w)
-            out.append(ipa_vers_francais(api) if api else w)
+            if phonetique.api_fr(w) and not phonetique.NON_FRANCAIS.search(phonetique.api_fr(w)):
+                out.append(w); continue
+            d = phonetique.anglais_vers_francais(w)
+            api = None if d else ipa(w)
+            out.append(d or (ipa_vers_francais(api) if api else w))
         return " ".join(out)
     t = re.sub(r"(?<![\wÀ-ÿ'])[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+(?![\wÀ-ÿ'])", groupe, t)
     return re.sub(r"(?<![\wÀ-ÿ'])[A-Z][a-z]+(?![\wÀ-ÿ'])", un, t)
@@ -201,6 +207,10 @@ def respeller(mot, phrase="", journal=print, langue=None):
     from . import phonetique
     if mot in phonetique.monde():                       # dictionnaire mondial : jamais deviné autrement
         return phonetique.monde()[mot]
+    if mot[:1].isupper() and not phonetique.mot_courant(mot):   # (06/12) un NOM : les dictionnaires complets d'abord
+        d = phonetique.nom_en_francais(mot)
+        if d and d.lower() != mot.lower():
+            return d
     ref_fr = phonetique.api_fr(mot)                    # comment un Français le dit (noms étrangers compris)
     refs = phonetique.references(mot, langue)          # WikiPron dans la langue du nom (28/11)
     ref = ref_fr or (refs[0][1] if refs else "") or (ipa(mot) if not re.search(r"[éèêàùç]", mot) else ipa(mot, "fr-fr"))
@@ -210,7 +220,7 @@ def respeller(mot, phrase="", journal=print, langue=None):
         d, _ = ia.demander_json(CONSIGNE, f"MOT : {mot}\nPHRASE : {phrase}\nPRONONCIATION DE RÉFÉRENCE {origine} : {ref or 'inconnue'}",
                                 temperature=0.2, max_tokens=200, journal=lambda *a: None)
         dire = str(d.get("dire") or "").strip()
-        if dire and dire.lower() != mot.lower() and len(dire) < 3 * len(mot) + 10:
+        if dire and dire.lower() != mot.lower() and len(dire) < 3 * len(mot) + 10 and _lisible(dire):
             return dire
     except Exception:
         pass
@@ -251,10 +261,13 @@ def noms_etrangers(texte):
     from . import phonetique
     out = []
     for m in re.finditer(r"(?<![\wÀ-ÿ])([A-ZÀ-Ý][\wÀ-ÿ'-]+(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'-]+)*)", texte or ""):
-        groupe = m.group(1)
-        mots = groupe.split()
-        debut = m.start() == 0 or re.search(r"[.!?]\s*$", texte[:m.start()])
-        if len(mots) == 1 and (debut or groupe.isupper() or phonetique.mot_courant(groupe)):
+        mots = m.group(1).split()
+        while len(mots) > 1 and phonetique.mot_courant(mots[0]) and not phonetique.cmu_phonemes(mots[0]):
+            mots = mots[1:]                                 # « Selon Donald Trump » → « Donald Trump »
+        groupe = " ".join(mots)
+        # (06/12) un nom étranger en DÉBUT de phrase (« Megaspeed est… », « Huang admet… ») compte aussi : seul un mot
+        # français courant (« Mardi », « Selon ») est écarté
+        if len(mots) == 1 and (groupe.isupper() or phonetique.mot_courant(groupe)):
             continue
         if all(phonetique.mot_courant(w) for w in mots):
             continue
@@ -263,8 +276,39 @@ def noms_etrangers(texte):
     return out
 
 
+def _lisible(dire):
+    """Une écriture phonétique de l'IA n'est gardée que si une voix française sait la lire : lettres françaises seulement
+    (r6 du 06/12 : « Mastò », « A-lis »)."""
+    return bool(re.fullmatch(r"[a-zA-ZàâçéèêëîïôûùüÿœÀÂÇÉÈÊËÎÏÔÛÙÜŸŒ' -]+", dire or "")) and not re.search(r"(?<![a-zà-ÿ])-|-(?![a-zà-ÿ])", dire)
+
+
+def nom_par_dictionnaire(groupe, secours=False):
+    """Écriture française d'un nom (un ou plusieurs mots) d'après les dictionnaires complets ; None si un mot y manque
+    (avec `secours` : ce mot reste tel qu'il est écrit, ou eSpeak s'il a l'allure anglaise). Les mots français courants du
+    groupe (« Maison », « Blanche ») restent tels quels."""
+    from . import phonetique
+    if groupe in phonetique.monde():
+        return phonetique.monde()[groupe]
+    out = []
+    for w in groupe.split():
+        if phonetique.mot_courant(w) and not phonetique.cmu_phonemes(w) or w in phonetique.monde():
+            out.append(phonetique.monde().get(w, w)); continue
+        d = phonetique.nom_en_francais(w)
+        if not d:
+            if not secours:
+                return None
+            api = ipa(w) if ANGLAIS.search(w) else ""
+            d = ipa_vers_francais(api) if api else w
+        out.append(d)
+    return " ".join(out)
+
+
 def preparer_etrangers(textes, journal=print):
-    """À appeler AVANT la voix : les noms étrangers de la vidéo reçoivent leur prononciation française (APPRIS)."""
+    """À appeler AVANT la voix : les noms étrangers de la vidéo reçoivent leur prononciation française (APPRIS).
+
+    (06/12, l'auteur : « plein de noms ont une phonétique anglaise et sont très mal dits ; il faudrait le dictionnaire
+    complet ») : les DICTIONNAIRES COMPLETS passent AVANT l'IA (Wiktionnaire français entier, CMUdict anglais complet,
+    Wiktionnaire anglais) ; l'IA ne devine que les noms absents de tous, et sa réponse doit être lisible par la voix."""
     from . import phonetique
     dico, mondial = charger(), phonetique.monde()
     noms = []
@@ -272,35 +316,34 @@ def preparer_etrangers(textes, journal=print):
         noms += [n for n in noms_etrangers(t) if n not in dico and n not in mondial and n not in noms]
     if not noms:
         return {}
-    trouves = {}
-    try:
-        from . import ia
-        d, qui = ia.demander_json(CONSIGNE_ETRANGERS, "TEXTE :\n" + "\n".join(textes) + "\n\nNOMS À VÉRIFIER : " + ", ".join(noms) + _refs_texte(noms),
-                                  temperature=0.1, max_tokens=1500, journal=lambda *a: None)
-        for x in d.get("mots") or []:
-            mot, dire = str(x.get("mot") or "").strip(), str(x.get("dire") or "").strip()
-            # (r17 du 30/11 : l'IA a renvoyé « Gizeh → Jizé » alors que Gizeh, déjà dans le dictionnaire mondial (« Guizé »),
-            # ne lui était PAS demandé) : seuls les noms demandés sont gardés
-            if mot in noms and dire and dire.lower() != mot.lower() and re.fullmatch(r"[\wÀ-ÿ' -]+", dire) and len(dire) < 3 * len(mot) + 10:
-                trouves[mot] = dire
-    except Exception as e:
-        journal(f"  prononciation des noms étrangers : IA indisponible ({str(e)[:60]}), eSpeak seul")
-    from . import phonetique
-    for n in noms:                                      # secours : WikiPron (vraie prononciation), sinon eSpeak-NG anglais
-        if n in trouves:
-            continue
-        refs = phonetique.references(n)
-        if refs and refs[0][0] == "fr":                 # Wiktionnaire français complet : comment un Français le dit
-            trouves[n] = phonetique.api_fr_vers_ecrit(refs[0][1])
-        elif refs:
-            trouves[n] = ipa_vers_francais(refs[0][1])
-        elif ANGLAIS.search(n):
-            api = ipa(n)
-            if api:
-                trouves[n] = ipa_vers_francais(api)
+    trouves, reste = {}, []
+    for n in noms:
+        d = nom_par_dictionnaire(n)
+        if d and d.lower() != n.lower():
+            trouves[n] = d
+        elif d is None:
+            reste.append(n)
+    if reste:
+        try:
+            from . import ia
+            d, qui = ia.demander_json(CONSIGNE_ETRANGERS, "TEXTE :\n" + "\n".join(textes) + "\n\nNOMS À VÉRIFIER : " + ", ".join(reste) + _refs_texte(reste),
+                                      temperature=0.1, max_tokens=1500, journal=lambda *a: None)
+            for x in d.get("mots") or []:
+                mot, dire = str(x.get("mot") or "").strip(), str(x.get("dire") or "").strip()
+                # (r17 du 30/11 : « Gizeh → Jizé » alors que Gizeh ne lui était PAS demandé) : seuls les noms demandés
+                if mot in reste and dire and dire.lower() != mot.lower() and _lisible(dire) and len(dire) < 3 * len(mot) + 10:
+                    trouves[mot] = dire
+        except Exception as e:
+            journal(f"  prononciation des noms étrangers : IA indisponible ({str(e)[:60]}), eSpeak seul")
+        for n in reste:                                     # secours : les mots connus des dictionnaires, le reste tel quel
+            if n not in trouves:
+                d = nom_par_dictionnaire(n, secours=True)
+                if d and d.lower() != n.lower():
+                    trouves[n] = d
     APPRIS.update(trouves)
     if trouves:
-        journal("  🌍 noms étrangers prononcés à la française : " + ", ".join(f"{m} → {d}" for m, d in trouves.items()))
+        journal("  🌍 noms étrangers prononcés à la française (dictionnaires complets d'abord) : "
+                + ", ".join(f"{m} → {d}" for m, d in trouves.items()))
     return trouves
 
 

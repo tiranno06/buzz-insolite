@@ -1622,7 +1622,7 @@ class TestPhonetiqueEtBruitages(unittest.TestCase):
         from robot import phonetique
         self.assertEqual(phonetique.api_fr_vers_ecrit("w a ʃ i ŋ t ɔ n"), "ouachingtonne")
         self.assertEqual(phonetique.api_fr_vers_ecrit("ʒ ɑ̃"), "jan")
-        self.assertEqual(phonetique.api_fr_vers_ecrit("s j a t œ l"), "syateul")
+        self.assertEqual(phonetique.api_fr_vers_ecrit("s j a t œ l"), "syateule")
 
     def test_hors_ligne_sans_plantage(self):
         from robot import phonetique

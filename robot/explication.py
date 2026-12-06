@@ -237,6 +237,16 @@ def raison_refus(pl, script):
             continue
         if nom:
             return f"nom « {nom} » absent du texte"
+    # (06/12, Nvidia r6) : « citation » qui n'est cité par personne, rôle « ex-président » inventé, « chiffre » sans chiffre
+    from . import defauts as DF
+    if pl.get("citation") and _vient_du(pl["citation"], ici, 0.8) and not DF._dans_citations(pl["citation"], [ph[k] for k in nums]):
+        pl.pop("citation", None); pl.pop("bulle", None)  # mots de la phrase mais cités par PERSONNE : bulle retirée
+    # (une citation qui n'est même pas dans la phrase reste refusée plus bas : planche inventée)
+    for x in [pl] + [g for g in pl.get("gens") or [] if isinstance(g, dict)]:
+        if x.get("role") and DF.ANCIEN.search(x["role"]) and not DF.ANCIEN.search(tout + " " + qui):
+            x["role"] = ""                              # le texte ne dit pas « ancien » : rôle retiré
+    if forme == "chiffres":
+        pl["infos"] = [i for i in pl.get("infos") or [] if not isinstance(i, dict) or re.search(r"\d", str(i.get("valeur") or ""))]
     if forme == "personne":
         if not pl.get("nom") or not re.search(r"\b" + re.escape(_plat(pl["nom"])) + r"\b", _plat(tout)):
             return "personne absente du texte"
@@ -256,6 +266,10 @@ def raison_refus(pl, script):
             pl["conclusion"] = ""
     if forme == "duel" and len(pl.get("gens") or []) != 2:
         return "duel sans deux personnes"
+    if forme == "duel":
+        for g in pl["gens"]:
+            if g.get("role") and not _vient_du(g["role"], tout + " " + qui, 0.7):
+                g["role"] = ""                          # rôle que le texte ne dit pas : le nom seul
     if forme == "flux" and not ((pl.get("depuis") or {}).get("nom") and (pl.get("vers") or {}).get("nom")):
         return "flux sans départ ni arrivée"
     if forme == "flux" and pl.get("tampon") and not _vient_du(pl["tampon"], tout, 0.6):
@@ -364,6 +378,15 @@ def secours(script):
     d = script.get("_dossier") or {}
     gens = [p for p in (d.get("personnes") or []) if isinstance(p, dict) and p.get("nom")] if isinstance(d, dict) else []
     from .coherence import UNITES_BILAN, en_chiffres, stat_generale
+    # (06/12, Nvidia r6 : « LA PUCE NVIDIA » deux fois de suite sur « Huang a reconnu… ») : le NOM DE FAMILLE d'une personne
+    # citée en entier ailleurs (« Huang » → « Jensen Huang ») donne sa planche « personne »
+    familles = {}
+    for q in ph:
+        for nc in personnes_de(q):
+            familles.setdefault(nc.split()[-1], nc)
+    for g in gens:
+        if len(str(g["nom"]).split()) >= 2:
+            familles.setdefault(str(g["nom"]).split()[-1], g["nom"])
     out = []
     for k in range(n - 1):
         t = ph[k]
@@ -404,8 +427,23 @@ def secours(script):
             pl = dict(forme="objet", emoji=_picto(t), nom="", infos=[], titre="", phrases=[k])
         if pl.get("nom") and pl["forme"] in MO.FORMES and " " not in pl["nom"] and not nom_valable(pl["nom"], t):
             pl["nom"] = ""                              # (« Si », « Donald » seuls : jamais affichés)
+        if out and identique(out[-1], pl):
+            fam = next((nc for f, nc in familles.items() if re.search(r"\b" + re.escape(f) + r"\b", t)), None)
+            alt = _nettoyer(dict(forme="personne", nom=fam, role=next((g.get("qui", "") for g in gens if _plat(g["nom"]) == _plat(fam)), ""),
+                                 camp="neutre"), "personne") if fam else dict(forme="objet", emoji=_picto(t), nom="", infos=[], titre="")
+            alt["phrases"] = [k]
+            if alt["forme"] == "personne" and raison_refus(alt, script):
+                alt = dict(forme="objet", emoji=_picto(t), nom="", infos=[], titre="", phrases=[k])
+            pl = alt
         out.append(pl)
     return out
+
+
+def identique(a, b):
+    """Deux planches qui montrent EXACTEMENT la même chose (même forme, même nom, rien d'autre)."""
+    cles = ("forme", "nom", "titre", "citation", "emoji")
+    return all(a.get(c) == b.get(c) for c in cles) and str(a.get("infos") or "") == str(b.get("infos") or "") \
+        and str(a.get("gens") or "") == str(b.get("gens") or "") and not a.get("infos")
 
 
 def couvrir(planches, script):
