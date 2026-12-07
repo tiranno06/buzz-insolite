@@ -377,9 +377,9 @@
    "apercu": "donnees/storyboards/20261207-072207-1.json"
   },
   {
-   "id": "20261206-174512-1-r2",
-   "tag": "v-20261206-174512-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r2/buzz-20261206-174512-1-r2.mp4",
+   "id": "20261206-174512-1-r3",
+   "tag": "v-20261206-174512-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r3/buzz-20261206-174512-1-r3.mp4",
    "titre": "Le monde en 60 secondes",
    "accroche": "LE MONDE EN 60",
    "sujet_id": "monde60-20261206",
@@ -497,18 +497,18 @@
    "conflits": [],
    "gabarit": "proces",
    "essai": false,
-   "cree_le": "2026-12-07T17:50:48+01:00",
+   "cree_le": "2026-12-07T20:24:00+01:00",
    "ia_quotas": {
     "mistral": {
-     "appels": 8,
-     "refus": 38,
+     "appels": 3,
+     "refus": 22,
      "erreurs": 0,
      "restant_minute": "0"
     },
     "gemini": {
-     "appels": 6,
+     "appels": 8,
      "refus": 1,
-     "erreurs": 19
+     "erreurs": 1
     },
     "github": {
      "appels": 0,
@@ -521,7 +521,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 3350,
+   "fabrication_s": 1128,
    "controles": {
     "note": 49,
     "lignes": [
@@ -544,24 +544,24 @@
    "couverture_ms": 73445,
    "durees": {
     "images": 0,
-    "voix": 73,
-    "montage": 1384,
-    "controle_final": 206,
-    "regles": 1473,
-    "chef": 144,
+    "voix": 69,
+    "montage": 506,
+    "controle_final": 136,
+    "regles": 200,
+    "chef": 152,
     "reparation": 0,
-    "comparaison": 3,
-    "rangement": 54
+    "comparaison": 2,
+    "rangement": 45
    },
    "refaite": {
-    "de": "20261206-174512-1-r1",
+    "de": "20261206-174512-1-r2",
     "etape": "corriger",
     "remarque": "Réparation automatique d'un défaut grave : hashtags incorrects : #actualité #actu"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261206-174512-1-r1",
-   "apercu": "donnees/storyboards/20261206-174512-1-r2.json"
+   "refaite_de": "20261206-174512-1-r2",
+   "apercu": "donnees/storyboards/20261206-174512-1-r3.json"
   },
   {
    "id": "20261206-153119-1-r4",
