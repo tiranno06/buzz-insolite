@@ -1,146 +1,146 @@
 {
- "maj": "2026-12-06T13:01:29+01:00",
- "alertes_maj": 1796616675.5065165,
+ "maj": "2026-12-07T06:06:49+01:00",
+ "alertes_maj": 1796620009.9579747,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:29+01:00"
+   "le": "2026-12-07T06:01:25+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:33+01:00"
+   "le": "2026-12-07T06:01:30+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:36+01:00"
+   "le": "2026-12-07T06:01:36+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:40+01:00"
+   "le": "2026-12-07T06:01:41+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:44+01:00"
+   "le": "2026-12-07T06:01:47+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-06T12:55:46+01:00"
+   "le": "2026-12-07T06:01:50+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:50+01:00"
+   "le": "2026-12-07T06:01:55+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:53+01:00"
+   "le": "2026-12-07T06:01:59+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:55:57+01:00"
+   "le": "2026-12-07T06:02:05+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:00+01:00"
+   "le": "2026-12-07T06:02:09+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:04+01:00"
+   "le": "2026-12-07T06:02:15+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:08+01:00"
+   "le": "2026-12-07T06:02:20+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:11+01:00"
+   "le": "2026-12-07T06:02:25+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-06T12:56:14+01:00"
+   "le": "2026-12-07T06:02:30+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:18+01:00"
+   "le": "2026-12-07T06:02:34+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:21+01:00"
+   "le": "2026-12-07T06:02:39+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:24+01:00"
+   "le": "2026-12-07T06:02:44+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:28+01:00"
+   "le": "2026-12-07T06:02:49+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:32+01:00"
+   "le": "2026-12-07T06:02:55+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:35+01:00"
+   "le": "2026-12-07T06:03:00+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:39+01:00"
+   "le": "2026-12-07T06:03:06+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:42+01:00"
+   "le": "2026-12-07T06:03:12+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:45+01:00"
+   "le": "2026-12-07T06:03:17+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:49+01:00"
+   "le": "2026-12-07T06:03:22+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:52+01:00"
+   "le": "2026-12-07T06:03:28+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:56+01:00"
+   "le": "2026-12-07T06:03:32+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:56:59+01:00"
+   "le": "2026-12-07T06:03:37+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-06T12:57:02+01:00"
+   "le": "2026-12-07T06:03:42+01:00"
   }
  },
  "lues": 809,
@@ -269,15 +269,29 @@
      "texte": "President Trump attended a groundbreaking ceremony Thursday at a Taiwan Semiconductor Manufacturing Company facility in Phoenix, Arizona, where he spoke on the importance of computer chips in the AI race. While digging alongside TSMC’s president and other representatives, Trump pointed out the golden shovels the group was using: “That’s a beautiful-looking shovel. I’m going to keep it.”",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715559846854135053?description=1&music_info=1"
+    },
+    {
+     "id": "7715946576778251542",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7715946576778251542",
+     "vues": 1100000,
+     "jaime": 38000,
+     "commentaires": 2346,
+     "partages": 1494,
+     "date": 1796508792,
+     "texte": "A US military firing squad has executed Nidal Hasan, who shot dead 13 unarmed US military personnel and injured more than 30 others, at the Fort Hood army base in Texas in 2009. Of those who witnessed the execution, only two members of the media were permitted. The journalists, reporters for Reuters and Fox News, were chosen by Secretary of Defense Pete Hegseth. #USArmy #Military #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715946576778251542?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
    "score": 1465,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 18300000,
-   "jaime": 1126100,
-   "commentaires": 44420,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 19400000,
+   "jaime": 1164100,
+   "commentaires": 46766,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -298,7 +312,11 @@
     "1f30a1ea9b",
     "1b4e98b26f",
     "3e79dcb665",
-    "846d90f0fc"
+    "846d90f0fc",
+    "2e99e3e77d",
+    "3a74859c97",
+    "cefe90e931",
+    "32559d1b89"
    ],
    "video_id": "20261205-093626-1"
   },
@@ -508,7 +526,7 @@
    "sous_seuils": true,
    "id": "2bef8ba617",
    "score": 260,
-   "derniere_vue": 1796558379.0154173,
+   "derniere_vue": 1796619927.1532185,
    "vues": 2900000,
    "jaime": 240000,
    "commentaires": 946,
@@ -524,240 +542,165 @@
    "vu_le": "2026-12-04T15:34:18+01:00",
    "alias": [
     "8d68d3cd76",
-    "386a4b7acd"
+    "386a4b7acd",
+    "9d0d75eb1c",
+    "5c7ab647a6"
    ],
    "video_id": "20261204-160140-1"
-  },
-  {
-   "titre": "Vietnam : ami sauve motorcycliste des rails",
-   "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées à Da Nang, quelques secondes avant l'arrivée d'un train. Les images de vidéosurveillance montrent l'intervention spectaculaire.",
-   "mots_cles": [
-    "sauvetage",
-    "train",
-    "motocycliste",
-    "Da Nang",
-    "héroïsme"
-   ],
-   "mots_cles_en": [
-    "rescue",
-    "train",
-    "motorcyclist",
-    "Da Nang",
-    "heroism"
-   ],
-   "hashtags": [
-    "sauvetage",
-    "vietnam",
-    "héroïsme",
-    "train",
-    "faits_divers"
-   ],
-   "insolite": 9,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715911272331496717",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7715911272331496717",
-     "vues": 1200000,
-     "jaime": 65200,
-     "commentaires": 3069,
-     "partages": 5505,
-     "date": 1796500599,
-     "texte": "14 soldiers, five live rounds, and roughly 55 witnesses on hand to close a 17-year chapter. Fort Hood gunman Nidal Hasan was pronounced dead at 1:17 p.m. CT after a U.S. military firing squad, including one female soldier, carried out his death sentence. Paralyzed since the day law enforcement shot him to end the 2009 massacre, Hasan remained seated during the execution as one officer led the deta",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715911272331496717?description=1&music_info=1"
-    },
-    {
-     "id": "7715437067999644967",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
-     "vues": 1300000,
-     "jaime": 97800,
-     "commentaires": 661,
-     "partages": 5649,
-     "date": 1796390174,
-     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "64e9033e52",
-   "score": 253,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 2500000,
-   "jaime": 163000,
-   "commentaires": 3730,
-   "hashtags_viraux": [],
-   "medias": 10,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "5327f25532",
-    "4e6b76c4d3",
-    "a6a4c45451",
-    "5e8c093fe8",
-    "6dd4114277",
-    "db2bd6ccd2",
-    "980d20bed1"
-   ],
-   "video_id": "20261204-214127-1"
   },
   {
    "titre": "Manifestation après attaque du métro de New York",
    "resume": "Des protestataires marchent sur le Brooklyn Bridge en hommage à Liang Jie Cai, mort après une attaque dans le métro. L’événement suit sa disparition.",
    "mots_cles": [
-    "New York",
+    "agression",
     "métro",
-    "protestation",
-    "hommage",
-    "attaque"
-   ],
-   "hashtags": [],
-   "insolite": 5,
-   "videos": [
-    {
-     "id": "7715962169002691853",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715962169002691853",
-     "vues": 1300000,
-     "jaime": 168400,
-     "commentaires": 3598,
-     "partages": 4311,
-     "date": 1796512462,
-     "texte": "Protesters rallied together to walk across the Brooklyn Bridge in response to the New York City subway attack that claimed the life of Brooklyn chef Liang Jie Cai, one day after he died from his injuries. CNN’s Mark Morales reports.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715962169002691853?description=1&music_info=1"
-    }
+    "New York",
+    "meurtre",
+    "police"
    ],
    "mots_cles_en": [
-    "New York",
+    "assault",
     "subway",
-    "protest",
-    "tribute",
-    "attack"
+    "New York",
+    "murder",
+    "NYPD"
    ],
-   "sous_seuils": true,
+   "hashtags": [
+    "nycagressionjusticemétromeurtre"
+   ],
+   "insolite": 6,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715928878329416974",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7715928878329416974",
+     "vues": 1200000,
+     "jaime": 107800,
+     "commentaires": 5831,
+     "partages": 2092,
+     "date": 1796504700,
+     "texte": "New York City Mayor Zohran Mamdani commended the work of the NYPD following the arrests of three teenagers in connection with the brutal attack of 42-year-old chef Jie Cai Liang on a subway platform the night before Thanksgiving. Liang died more than a week after the attack. Mamdani also recognized that the attack on Liang, a Chinese immigrant, is “especially painful” for the city’s Asian American",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715928878329416974?description=1&music_info=1"
+    },
+    {
+     "id": "7716259880822246669",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7716259880822246669",
+     "vues": 1300000,
+     "jaime": 73900,
+     "commentaires": 3234,
+     "partages": 7441,
+     "date": 1796581782,
+     "texte": "A one-year-old girl was injured after being punched in the face by a man at Kings Plaza Shopping Center in Brooklyn on Saturday. Surveillance footage captured the moment the man strikes the child in the face, knocking her to the ground before fleeing the scene. The New York City Police Department is appealing to the public for information to help identify the suspect.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716259880822246669?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
    "id": "4253d75703",
-   "score": 223,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 1300000,
-   "jaime": 168400,
-   "commentaires": 3598,
+   "score": 203,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 2500000,
+   "jaime": 181700,
+   "commentaires": 9065,
    "hashtags_viraux": [],
    "medias": null,
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-06T12:59:54+01:00",
-   "reserve_le": "2026-12-06T14:17:39+01:00",
+   "alias": [
+    "a00172cf49"
+   ],
    "video_id": "20261206-142056-1"
   },
   {
-   "titre": "Fort Hood : la Cour suprême rejette le dernier recours du tireur",
-   "resume": "La Cour suprême des États-Unis a rejeté le dernier recours de Nidal Hasan, auteur de la fusillade de Fort Hood en 2009 (13 morts, plus de 30 blessés). Son exécution doit avoir lieu sur la base militaire où il avait tiré.",
+   "titre": "Loup d'Intermarché revient avec invité surprise",
+   "resume": "Le court-métrage de Noël d’Intermarché met en scène le loup mal-aimé accompagné d’un invité inattendu. Ce personnage revient pour une nouvelle aventure humoristique.",
    "mots_cles": [
-    "Fort Hood",
-    "Nidal Hasan",
-    "exécution",
-    "Cour suprême"
+    "Intermarché",
+    "loup",
+    "Noël",
+    "publicité",
+    "humour"
    ],
-   "hashtags": [],
+   "mots_cles_en": [
+    "Intermarché",
+    "wolf",
+    "Christmas",
+    "advertisement",
+    "humor"
+   ],
+   "hashtags": [
+    "intermarchénoëllouppublicitéhumour"
+   ],
    "insolite": 5,
+   "categorie": "culture",
+   "ville_france": "",
    "videos": [
     {
-     "id": "7715904073819491614",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7715904073819491614",
+     "id": "7716092684800232726",
+     "compte": "ouestfrance",
+     "url": "https://www.tiktok.com/@ouestfrance/video/7716092684800232726",
      "vues": 1300000,
-     "jaime": 85100,
-     "commentaires": 1121,
-     "partages": 2143,
-     "date": 1796498923,
-     "texte": "JUST IN: The U.S. Supreme Court just rejected Fort Hood shooter Nidal Hasan’s final last-ditch emergency appeal, clearing the way for his execution to proceed within moments. The sentence is set to be carried out at the same military base where Hasan opened fire 17 years ago, killing 13 people and wounding more than 30 others in the 2009 rampage. With no legal roadblocks remaining, the execution i",
+     "jaime": 194100,
+     "commentaires": 356,
+     "partages": 6121,
+     "date": 1796542821,
+     "texte": "Il est de retour et il n'est pas seul ! Le loup « mal aimé » d'Intermarché apparaît de nouveau dans le court métrage de Noël diffusé samedi 5 décembre par l'enseigne. Mais cette fois il a un invité surprise qui lui donne du fil à retordre. En voici quelques extraits.",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715904073819491614?description=1&music_info=1"
-    },
-    {
-     "id": "7715622129810656525",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715622129810656525",
-     "vues": 1100000,
-     "jaime": 73200,
-     "commentaires": 743,
-     "partages": 1147,
-     "date": 1796433288,
-     "texte": "Nidal Hasan, the former Army psychiatrist who killed 13 people and wounded 32 others at Fort Hood in November 2009, is set to be executed by firing squad on Saturday.  One mother tells CNN’s Ed Lavandera she plans to hold a photo of her son, one of those murdered by Hasan, during the execution but has not yet decided if she will watch him die.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715622129810656525?description=1&music_info=1"
-    },
-    {
-     "id": "7715946576778251542",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7715946576778251542",
-     "vues": 923500,
-     "jaime": 32000,
-     "commentaires": 1958,
-     "partages": 1293,
-     "date": 1796508792,
-     "texte": "A US military firing squad has executed Nidal Hasan, who shot dead 13 unarmed US military personnel and injured more than 30 others, at the Fort Hood army base in Texas in 2009. Of those who witnessed the execution, only two members of the media were permitted. The journalists, reporters for Reuters and Fox News, were chosen by Secretary of Defense Pete Hegseth. #USArmy #Military #BBCNews",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715946576778251542?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7716092684800232726?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "2e99e3e77d",
-   "score": 215,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 3323500,
-   "jaime": 190300,
-   "commentaires": 3822,
+   "id": "63097ce2e9",
+   "score": 160,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 1300000,
+   "jaime": 194100,
+   "commentaires": 356,
    "hashtags_viraux": [],
-   "medias": 9,
+   "medias": 10,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-06T06:06:36+01:00",
-   "mots_cles_en": [
-    "Fort Hood",
-    "Nidal Hasan",
-    "execution",
-    "Supreme Court"
-   ],
-   "alias": [
-    "3a74859c97",
-    "cefe90e931",
-    "32559d1b89"
-   ],
-   "video_id": "20261206-132627-1"
+   "statut": "nouveau",
+   "vu_le": "2026-12-07T06:05:39+01:00"
   },
   {
    "titre": "L'intelligence artificielle franchit une nouvelle étape",
    "resume": "Un progrès significatif dans le domaine de l’IA a été annoncé le 4 décembre. Les détails techniques et implications restent à préciser.",
    "mots_cles": [
-    "intelligence artificielle",
+    "IA",
     "progrès",
     "technologie",
-    "innovation"
+    "avancée",
+    "recherche"
    ],
-   "hashtags": [],
-   "insolite": 5,
+   "mots_cles_en": [
+    "AI",
+    "breakthrough",
+    "technology",
+    "advancement",
+    "research"
+   ],
+   "hashtags": [
+    "iatechnologiefuturinnovationprogrès"
+   ],
+   "insolite": 9,
+   "categorie": "tech",
+   "ville_france": "",
    "videos": [
     {
      "id": "7715864043356982567",
      "compte": "hugodecrypte",
      "url": "https://www.tiktok.com/@hugodecrypte/video/7715864043356982567",
-     "vues": 1200000,
-     "jaime": 108000,
-     "commentaires": 816,
-     "partages": 6915,
+     "vues": 1600000,
+     "jaime": 141500,
+     "commentaires": 1056,
+     "partages": 8825,
      "date": 1796489596,
      "texte": "(04/12) L’IA vient de franchir un cap",
      "sous_seuils": true,
@@ -765,26 +708,72 @@
      "lecteur": "https://www.tiktok.com/player/v1/7715864043356982567?description=1&music_info=1"
     }
    ],
-   "mots_cles_en": [
-    "artificial intelligence",
-    "breakthrough",
-    "technology",
-    "innovation"
-   ],
    "sous_seuils": true,
    "id": "89bcf840ad",
-   "score": 133,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 1200000,
-   "jaime": 108000,
-   "commentaires": 816,
+   "score": 128,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 1600000,
+   "jaime": 141500,
+   "commentaires": 1056,
    "hashtags_viraux": [],
-   "medias": 15,
+   "medias": 3,
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-06T12:59:54+01:00",
-   "reserve_le": "2026-12-06T14:17:39+01:00",
+   "alias": [],
    "video_id": "20261206-131459-1"
+  },
+  {
+   "titre": "Danseur passionné raconte 40 ans de pratique",
+   "resume": "Philippe, 66 ans, partage sa passion pour la danse depuis l’enfance. Son histoire met en lumière la persévérance et le plaisir de bouger.",
+   "mots_cles": [
+    "danse",
+    "passion",
+    "vieillesse",
+    "art",
+    "inspiration"
+   ],
+   "mots_cles_en": [
+    "dance",
+    "passion",
+    "aging",
+    "art",
+    "inspiration"
+   ],
+   "hashtags": [
+    "dansepassionvieillesseartinspiration"
+   ],
+   "insolite": 2,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715485342404529430",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7715485342404529430",
+     "vues": 1500000,
+     "jaime": 172500,
+     "commentaires": 548,
+     "partages": 79100,
+     "date": 1796497200,
+     "texte": "Il a 66 ans et danse depuis toujours. Philippe est venu nous raconter sa passion. | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715485342404529430?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "99cb4fc741",
+   "score": 108,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 1500000,
+   "jaime": 172500,
+   "commentaires": 548,
+   "hashtags_viraux": [],
+   "medias": null,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-07T06:05:39+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -855,63 +844,242 @@
    "video_id": "20261206-153119-1"
   },
   {
-   "titre": "Mort par méthanol dans limoncello au Vietnam",
-   "resume": "Deux touristes, Greta Otteson et Arno Els, sont morts après avoir bu un limoncello contaminé au méthanol à Hoi An (Vietnam). Leurs familles réclament des explications aux autorités locales.",
+   "titre": "Trump confond dates des élections américaines 2026",
+   "resume": "Donald Trump a tenu un discours de campagne comme si les élections de mi-mandat 2026 n’avaient pas eu lieu, évoquant des pertes de sièges pour les républicains.",
    "mots_cles": [
-    "méthanol",
-    "limoncello",
-    "empoisonnement",
-    "Hoi An",
-    "touristes"
+    "Trump",
+    "élections",
+    "2026",
+    "discours",
+    "politique"
    ],
    "mots_cles_en": [
-    "methanol",
-    "limoncello",
-    "poisoning",
-    "Hoi An",
-    "tourists"
+    "Trump",
+    "election",
+    "2026",
+    "speech",
+    "politics"
    ],
    "hashtags": [
-    "empoisonnement",
-    "limoncello",
-    "vietnam",
-    "tourisme",
-    "sante"
+    "trumpélectionsusapolitique2026"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715991488345148686",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715991488345148686",
+     "vues": 1200000,
+     "jaime": 87100,
+     "commentaires": 4971,
+     "partages": 11200,
+     "date": 1796519282,
+     "texte": "More than a month after the 2026 midterm elections, President Donald Trump appeared to slip into a midterm stump speech, suggesting the election hadn’t happened yet, and warning about Republicans losing seats in the election—which they did.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715991488345148686?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "fe0e36b001",
+   "score": 94,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 1200000,
+   "jaime": 87100,
+   "commentaires": 4971,
+   "hashtags_viraux": [],
+   "medias": 7,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-07T06:05:39+01:00"
+  },
+  {
+   "titre": "Marine Le Pen évoque invitation Tebboune à Paris",
+   "resume": "Marine Le Pen a déclaré qu’elle pourrait inviter le président algérien Abdelmadjid Tebboune à Paris si elle était élue. Elle souligne la nécessité de renforcer les liens franco-algériens.",
+   "mots_cles": [
+    "Marine Le Pen",
+    "Algérie",
+    "Tebboune",
+    "relations diplomatiques",
+    "élections"
+   ],
+   "mots_cles_en": [
+    "Marine Le Pen",
+    "Algeria",
+    "Tebboune",
+    "diplomatic relations",
+    "election"
+   ],
+   "hashtags": [
+    "politiquefrancealgérielependiplomatie"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7715936084869369110",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7715936084869369110",
+     "vues": 1300000,
+     "jaime": 73300,
+     "commentaires": 3866,
+     "partages": 11500,
+     "date": 1796507400,
+     "texte": "🔴 Relations France-Algérie : Marine Le Pen indique qu’elle pourrait \"inviter le président Tebboune à Paris\" si elle était élue présidente de la République. 🗣️ \"Il est nécessaire de recréer des liens avec l’Algérie\"",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715936084869369110?description=1&music_info=1"
+    },
+    {
+     "id": "7715844113844735254",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7715844113844735254",
+     "vues": 1100000,
+     "jaime": 51800,
+     "commentaires": 667,
+     "partages": 10200,
+     "date": 1796493600,
+     "texte": "😲 Au Mexique, un accident rarissime s'est produit dans la station balnéaire de Cozumel : un touriste canadien de 68 ans, qui se baignait devant son hôtel, a été attaqué par un crocodile. Les autres vacanciers ont tout fait pour faire fuir l'animal, très présent dans la réserve écologique de Punta Sur, située à 20 kilomètres de l'hôtel. La victime s'en est tirée miraculeusement avec de légères bles",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715844113844735254?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f059e57abd",
+   "score": 87,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 2400000,
+   "jaime": 125100,
+   "commentaires": 4533,
+   "hashtags_viraux": [],
+   "medias": 3,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-07T06:05:39+01:00",
+   "alias": [
+    "efe590712b"
+   ]
+  },
+  {
+   "titre": "Vietnam : ami sauve motorcycliste des rails",
+   "resume": "Un homme a sauvé un motocycliste inconscient des voies ferrées à Da Nang, quelques secondes avant l'arrivée d'un train. Les images de vidéosurveillance montrent l'intervention spectaculaire.",
+   "mots_cles": [
+    "sauvetage",
+    "train",
+    "Da Nang",
+    "Vietnam",
+    "héroïsme"
+   ],
+   "mots_cles_en": [
+    "rescue",
+    "train",
+    "Da Nang",
+    "Vietnam",
+    "heroism"
+   ],
+   "hashtags": [
+    "sauvetagevietnamhéroïsmetrainurgence"
    ],
    "insolite": 8,
    "categorie": "faits_divers",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715870644981763358",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7715870644981763358",
-     "vues": 2300000,
-     "jaime": 156000,
-     "commentaires": 2232,
-     "partages": 20600,
-     "date": 1796491143,
-     "texte": "The U.S. military is just hours away from carrying out its first execution by firing squad since World War II as Fort Hood shooter Nidal Hasan faces death at 1 p.m. Central time. The execution is set to unfold at Fort Hood around the exact hour Hasan launched his deadly massacre 17 years ago, killing 13 people. Up to 90 victims and loved ones are expected to witness it alongside two media represen",
+     "id": "7715437067999644967",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7715437067999644967",
+     "vues": 1400000,
+     "jaime": 107400,
+     "commentaires": 798,
+     "partages": 6096,
+     "date": 1796390174,
+     "texte": "Un homme a sauvé in extremis un motard tombé inconscient sur des voies ferrées quelques instants avant qu'un train n'atteigne le passage à niveau. Des images de vidéosurveillance ont capturé ce moment spectaculaire dans la commune de Tam Anh, à Da Nang au au Vietnam, le 2 décembre dernier.  !! Train,vietnam,sauvetage,motard,passage à niveau #sinformersurtiktok #leparisien",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715870644981763358?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "9d0d75eb1c",
-   "score": 99,
-   "derniere_vue": 1796533584.048865,
-   "vues": 2300000,
-   "jaime": 156000,
-   "commentaires": 2232,
+   "id": "64e9033e52",
+   "score": 70,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 1400000,
+   "jaime": 107400,
+   "commentaires": 798,
+   "hashtags_viraux": [
+    "sinformersurtiktok",
+    "leparisien"
+   ],
+   "medias": 8,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-04T15:34:18+01:00",
+   "alias": [
+    "5327f25532",
+    "4e6b76c4d3",
+    "a6a4c45451",
+    "5e8c093fe8",
+    "6dd4114277",
+    "db2bd6ccd2",
+    "980d20bed1"
+   ],
+   "video_id": "20261204-214127-1"
+  },
+  {
+   "titre": "Policiers offrent cadeaux aux enfants hospitalisés Paris",
+   "resume": "Des policiers de la CRS 8 ont rendu visite à des enfants hospitalisés à l’hôpital Trousseau pour leur offrir des cadeaux. Une initiative portée par l’association *Un Cadeau pour les Nôtres*.",
+   "mots_cles": [
+    "police",
+    "hôpital",
+    "enfants",
+    "cadeaux",
+    "solidarité"
+   ],
+   "mots_cles_en": [
+    "police",
+    "hospital",
+    "children",
+    "gifts",
+    "solidarity"
+   ],
+   "hashtags": [
+    "solidaritépoliceenfantscadeauxparis"
+   ],
+   "insolite": 4,
+   "categorie": "societe",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7715898322954865942",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7715898322954865942",
+     "vues": 1300000,
+     "jaime": 148500,
+     "commentaires": 1731,
+     "partages": 11800,
+     "date": 1796497580,
+     "texte": "📸 L'IMAGE DU JOUR - À l'occasion des fêtes de fin d'année, une dizaine de policiers de la CRS 8 se sont rendus au chevet des enfants hospitalisés à Trousseau. Au programme : distribution de cadeaux et moments d'échange avec ces très jeunes patients. Une initiative portée par l'association Un Cadeau Pour La Vie, qui intervient auprès d'enfants et d'adolescents hospitalisés pour améliorer leur quoti",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715898322954865942?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "0e9765d7bb",
+   "score": 25,
+   "derniere_vue": 1796619927.1532185,
+   "vues": 1300000,
+   "jaime": 148500,
+   "commentaires": 1731,
    "hashtags_viraux": [],
    "medias": 2,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-05T22:43:05+01:00",
-   "alias": [
-    "5c7ab647a6"
-   ]
+   "vu_le": "2026-12-07T06:05:39+01:00"
   }
  ]
 }
