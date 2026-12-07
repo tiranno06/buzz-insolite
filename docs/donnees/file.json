@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261207-181144-1",
-   "tag": "v-20261207-181144-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1/buzz-20261207-181144-1.mp4",
+   "id": "20261207-181144-1-r1",
+   "tag": "v-20261207-181144-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r1/buzz-20261207-181144-1-r1.mp4",
    "titre": "Marine Le Pen et l'Algérie",
    "accroche": "INVITATION À PARIS",
    "sujet_id": "f059e57abd",
@@ -89,11 +89,7 @@
     ]
    },
    "verifie": true,
-   "credits": [
-    "Bình Tây Đại Nguyên Soái / Wikimedia Commons, CC0",
-    "VOA News / Wikimedia Commons, Public domain",
-    "Wikipédia, article « Rassemblement national »"
-   ],
+   "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
@@ -130,30 +126,30 @@
     "montres": 1
    },
    "temoins": {
-    "images": 9,
-    "vu": "au crépuscule, éclairage public allumé ; ville ; immeubles moyens autour ; pendant :  ; apres : "
+    "images": 0,
+    "vu": ""
    },
    "conflits": [],
    "gabarit": "insolite",
    "essai": false,
-   "cree_le": "2026-12-07T21:01:52+01:00",
+   "cree_le": "2026-12-07T21:40:20+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 10,
-     "refus": 8,
-     "erreurs": 44,
-     "restant_demandes": "999",
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 14,
+     "restant_demandes": "998",
      "limite_demandes": "1000",
      "restant_mots": "7637"
     },
     "gemini": {
-     "appels": 49,
+     "appels": 16,
      "refus": 1,
-     "erreurs": 26
+     "erreurs": 1
     },
     "mistral": {
-     "appels": 34,
-     "refus": 208,
+     "appels": 3,
+     "refus": 22,
      "erreurs": 0,
      "restant_minute": "1"
     },
@@ -168,118 +164,10 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 10208,
+   "fabrication_s": 2014,
    "controles": {
     "note": 49,
     "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 0,
-      "gravite": "moyen",
-      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 40 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 9,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 46 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "video",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "vidéo de 60 s : pas plus d'1 minute (pas payée par TikTok)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "4 phrase(s) de faits ajoutée(s)"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 33,
-      "gravite": "grave",
-      "probleme": "écran 15 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 27,
-      "gravite": "grave",
-      "probleme": "écran 16 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "écran 17 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 17)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "écran 15 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 15)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
      {
       "niveau": "histoire",
       "ecran": null,
@@ -290,58 +178,33 @@
      }
     ],
     "sautes": [],
-    "corriges": 12,
+    "corriges": 0,
     "restants": 1,
     "graves_restants": 1
    },
    "reprises": 0,
-   "preuves": [
-    {
-     "ecran": 3,
-     "page": "https://commons.wikimedia.org/?curid=194303964",
-     "licence": "CC0",
-     "auteur": "Bình Tây Đại Nguyên Soái",
-     "titre": "",
-     "credit": "Bình Tây Đại Nguyên Soái / Wikimedia Commons, CC0",
-     "releve_le": "2026-12-07T21:01:52+01:00"
-    },
-    {
-     "ecran": 6,
-     "page": "https://commons.wikimedia.org/?curid=82910768",
-     "licence": "Public domain",
-     "auteur": "VOA News",
-     "titre": "",
-     "credit": "VOA News / Wikimedia Commons, Public domain",
-     "releve_le": "2026-12-07T21:01:52+01:00"
-    },
-    {
-     "ecran": 11,
-     "page": "https://commons.wikimedia.org/wiki/Fichier%3AG%C3%A9rard_Longuet.jpg",
-     "licence": "",
-     "auteur": "",
-     "titre": "",
-     "credit": "Wikipédia, article « Rassemblement national »",
-     "releve_le": "2026-12-07T21:01:52+01:00"
-    }
-   ],
+   "preuves": [],
    "couverture_ms": 67511,
    "durees": {
-    "articles": 0,
-    "ecriture": 39,
-    "texte": 469,
-    "images": 493,
-    "voix": 916,
-    "montage": 1020,
-    "controle_final": 1638,
-    "regles": 1446,
-    "chef": 216,
-    "reparation": 3140,
-    "rangement": 38
+    "images": 0,
+    "voix": 69,
+    "montage": 544,
+    "controle_final": 69,
+    "regles": 56,
+    "chef": 147,
+    "reparation": 0,
+    "comparaison": 9,
+    "rangement": 46
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261207-181144-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261207-181144-1.json"
+   "refaite_de": "20261207-181144-1",
+   "apercu": "donnees/storyboards/20261207-181144-1-r1.json"
   },
   {
    "id": "20261207-072207-1",

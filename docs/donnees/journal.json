@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-07T21:40:20+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Marine Le Pen et l'Algérie » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-07T21:01:52+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Marine Le Pen et l'Algérie » (68 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
