@@ -1,6 +1,382 @@
 {
  "videos": [
   {
+   "id": "20261207-072207-1",
+   "tag": "v-20261207-072207-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-072207-1/buzz-20261207-072207-1.mp4",
+   "titre": "Le chiffre fou du jour",
+   "accroche": "LE CHIFFRE FOU DU",
+   "sujet_id": "63097ce2e9",
+   "sujet": "Loup d'Intermarché revient avec invité surprise",
+   "buzz": {
+    "vues": 1300000,
+    "jaime": 194100,
+    "commentaires": 356,
+    "score": 160
+   },
+   "description": "10,4 milliards d’impressions : le secret derrière le succès du loup d’Intermarché ! 🎬",
+   "question": "Et toi, quel est ton souvenir préféré du loup d’Intermarché ?",
+   "hashtags": [
+    "#lechiffredulundi",
+    "#loupintermarché",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 65.9,
+   "sources": [
+    {
+     "media": "RTBF",
+     "titre": "Le loup d'Intermarché revient dans \"Le Mal-Aimé 2\" : que rapporte vraiment ce succès publicitaire à l'enseigne ?",
+     "lien": "https://www.rtbf.be/article/le-loup-d-intermarche-revient-dans-le-mal-aime-2-que-rapporte-vraiment-ce-succes-publicitaire-a-l-enseigne-11826000"
+    },
+    {
+     "media": "numerama.com",
+     "titre": "Retour du loup d’Intermarché : à quelle heure et sur quelle chaîne sera dévoilée la nouvelle publicité de Noël ?",
+     "lien": "https://www.numerama.com/politique/2391845-retour-du-loup-dintermarche-a-quelle-heure-et-sur-quelle-chaine-sera-devoilee-la-nouvelle-publicite-de-noel.html"
+    },
+    {
+     "media": "corsematin.com",
+     "titre": "Le loup \"Mal-Aimé\" d'Intermarché revient : après le carton mondial de 2025, ce que réserve la nouvelle pub de Noël",
+     "lien": "https://www.corsematin.com/article/economie/2626142943287614/le-loup-mal-aime-dintermarche-revient-apres-le-carton-mondial-de-2025-ce-que-reserve-la-nouvelle-pub-de-noel"
+    },
+    {
+     "media": "linternaute.com",
+     "titre": "Loup d'Intermarché : la pub au milliard de vues revient pour Noël avec \"Le Mal-Aimé 2\", mais pas la peluche",
+     "lien": "https://www.linternaute.com/actualite/societe/11318565-loup-d-intermarche-la-pub-au-milliard-de-vues-revient-pour-noel-avec-le-mal-aime-2-mais-pas-la-peluche/"
+    },
+    {
+     "media": "sudouest.fr",
+     "titre": "VIDEO. Le loup « mal-aimé » d’Intermarché est de retour : découvrez la nouvelle publicité émouvante de Noël",
+     "lien": "https://www.sudouest.fr/societe/noel/video-le-loup-mal-aime-d-intermarche-est-de-retour-decouvrez-la-nouvelle-publicite-emouvante-de-noel-31808028.php"
+    },
+    {
+     "media": "cnews.fr",
+     "titre": "Intermarché : la peluche du louveteau déjà disponible en précommande, toujours pas de date pour celle du loup «Mal-Aimé»",
+     "lien": "https://www.cnews.fr/france/2026-12-06/intermarche-la-peluche-du-louveteau-deja-disponible-en-precommande-toujours-pas"
+    },
+    {
+     "media": "infos.rtl.lu",
+     "titre": "\"Le Mal-Aimé 2\"Le loup d'Intermarché reprend du service dans un nouveau conte de Noël",
+     "lien": "https://infos.rtl.lu/lifestyle/insolite/le-loup-dintermarche-reprend-du-service-dans-un-nouveau-conte-de-noel-527955203"
+    },
+    {
+     "media": "cnews.fr",
+     "titre": "Intermarché : un an après son succès mondial, le loup du «Mal-Aimé» revient accompagné dans une nouvelle publicité",
+     "lien": "https://www.cnews.fr/france/2026-12-05/intermarche-un-apres-son-succes-mondial-le-loup-du-mal-aime-revient-accompagne"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 5,
+    "retirees": 3,
+    "problemes": [
+     "Le premier épisode a dépassé un milliard de vues, mais la phrase ne précise pas qu'il s'agit du premier épisode et non de la suite. De plus, le chiffre de 1 mil",
+     "Le titre de Claude François est mal orthographié (« contre le monde » au lieu de « contre le monde **entier** »).",
+     "Le chiffre de 223 000 contenus est donné par l'agence Romance, mais la date de publication (20 février 2026) n'est pas mentionnée dans la phrase. De plus, il ma",
+     "Erreur de nom d'animal : « lapon » n'existe pas, l'article indique le compagnon « lapin ».",
+     "La date du communiqué officiel (30 novembre) ne correspond pas à celle du teaser (28 novembre). Les articles mentionnent bien le teaser le 28 novembre, mais le ",
+     "La chanson « Toi et moi contre le monde entier » n'a pas explosé sur les plateformes en 2025. Elle est utilisée pour la première fois dans ce film en 2026.",
+     "Le louveteau n'est pas séparé de sa mère par le loup, mais à la suite d'une chasse où il se retrouve perdu. La mère est retrouvée à la fin du film.",
+     "Les peluches des compagnons (écureuil, lapin, hérisson, mouton) sont disponibles depuis le 1er décembre, mais la phrase 11 répète ce fait. La phrase 8 est redon",
+     "La phrase mentionne un chiffre (223 000 contenus) déjà cité dans les articles, mais elle est isolée sans contexte clair. Elle est correcte, mais la phrase 16 (s"
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "écran 6 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 8 : rien de ce qui est dit n'est montré à l'écran",
+    "hashtag(s) mal écrit(s) : #lechiffredulundi"
+   ],
+   "ecrans_illustres": 11,
+   "ecrans_total": 11,
+   "format": "chiffre",
+   "voix": "qwen-narrateur",
+   "lieu": "France 2",
+   "humeur": "joie",
+   "categorie": "culture",
+   "texte": [
+    "Le teaser a explosé, atteignant 20 millions de vues en cinq jours",
+    "Le premier épisode du film a dépassé 1 milliard de vues depuis sa sortie le 6 décembre 2025.",
+    "Le loup devient figure paternelle en adoptant un louveteau",
+    "Le film montre leur relation touchante jusqu’à un banquet final avec tous les animaux",
+    "Le film montre un louveteau séparé de sa mère lors d'une chasse, recueilli par le loup, qui tente de lui faire adopter une alimentation végétarienne.",
+    "Intermarché a prévu de vendre 700 000 peluches du louveteau à 19,90 €, dont 1 € par exemplaire sera reversé à l’association Tout le monde contre le cancer grâce à la chanson Toi et moi contre le monde entier de Claude François.",
+    "Les compagnons – écureuil, lapin, hérisson et mouton – sont déjà en peluche depuis le 1er décembre",
+    "La peluche du loup sera disponible en ligne dès janvier 2027, mais Intermarché ne garantit pas encore son arrivée en magasin avant cette date.",
+    "Les précommandes du louveteau sont disponibles, avec livraison prévue entre mars et avril 2027",
+    "La campagne a généré 223 000 contenus recensés, selon le bilan de l’agence Romance publié le 20 février 2026.",
+    "Le slogan d’Intermarché résonne : « On a tous une bonne raison de commencer à mieux manger »",
+    "Et toi, quel est ton souvenir préféré du loup d’Intermarché ? Dis-le en commentaire !"
+   ],
+   "famille": "animal",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 6,
+    "vu": "au crépuscule ; pendant : "
+   },
+   "conflits": [],
+   "gabarit": "explosion",
+   "essai": false,
+   "cree_le": "2026-12-07T10:39:44+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 8,
+     "refus": 3,
+     "erreurs": 42,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "7626"
+    },
+    "gemini": {
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 2
+    },
+    "mistral": {
+     "appels": 68,
+     "refus": 389,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 23,
+     "refus": 34,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 11856,
+   "controles": {
+    "note": 0,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 61 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 21,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "écran 7 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "écran 10 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "hashtag(s) mal écrit(s) : #lechiffredulundi",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "hashtag(s) mal écrit(s) : #lechiffredulundi",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le texte indique que le premier épisode a dépassé 1 milliard de vues, mais l'image affiche « 20 mill",
+      "corrige": true,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 1,
+        "nature": "image",
+        "explication": "Le texte indique que le premier épisode a dépassé 1 milliard de vues, mais l'image affiche « 20 millions de vues » pour ce même premier épisode. L'image contredit clairement le texte."
+       }
+      ],
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "hashtag(s) mal écrit(s) : #lechiffredulundi",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Le texte indique que le premier épisode a dépassé 1 milliard de vues, mais l'image associée affiche ",
+      "corrige": true,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 1,
+        "nature": "image",
+        "explication": "Le texte indique que le premier épisode a dépassé 1 milliard de vues, mais l'image associée affiche « 20 millions de vues ». Cette contradiction entre ce qui est dit et ce qui est montré est un défaut"
+       }
+      ],
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "hashtag(s) mal écrit(s) : #lechiffredulundi",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : L'image affiche « 20 millions de vues » alors que le texte dit « 1 milliard de vues » pour le même p",
+      "corrige": false,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 1,
+        "nature": "image",
+        "explication": "L'image affiche « 20 millions de vues » alors que le texte dit « 1 milliard de vues » pour le même premier épisode."
+       }
+      ]
+     }
+    ],
+    "sautes": [],
+    "corriges": 15,
+    "restants": 4,
+    "graves_restants": 4
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 65665,
+   "durees": {
+    "articles": 0,
+    "ecriture": 42,
+    "texte": 485,
+    "voix": 679,
+    "images": 1044,
+    "montage": 678,
+    "controle_final": 835,
+    "regles": 1415,
+    "chef": 188,
+    "reparation": 7077,
+    "rangement": 73
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261207-072207-1.json"
+  },
+  {
    "id": "20261206-174512-1",
    "tag": "v-20261206-174512-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1/buzz-20261206-174512-1.mp4",
