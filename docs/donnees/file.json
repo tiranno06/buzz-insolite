@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261207-181144-1-r1",
-   "tag": "v-20261207-181144-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r1/buzz-20261207-181144-1-r1.mp4",
+   "id": "20261207-181144-1-r2",
+   "tag": "v-20261207-181144-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r2/buzz-20261207-181144-1-r2.mp4",
    "titre": "Marine Le Pen et l'Algérie",
    "accroche": "INVITATION À PARIS",
    "sujet_id": "f059e57abd",
@@ -132,7 +132,7 @@
    "conflits": [],
    "gabarit": "insolite",
    "essai": false,
-   "cree_le": "2026-12-07T21:40:20+01:00",
+   "cree_le": "2026-12-07T22:08:43+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
@@ -143,13 +143,13 @@
      "restant_mots": "7637"
     },
     "gemini": {
-     "appels": 16,
+     "appels": 12,
      "refus": 1,
-     "erreurs": 1
+     "erreurs": 5
     },
     "mistral": {
-     "appels": 3,
-     "refus": 22,
+     "appels": 4,
+     "refus": 26,
      "erreurs": 0,
      "restant_minute": "1"
     },
@@ -164,7 +164,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 2014,
+   "fabrication_s": 1445,
    "controles": {
     "note": 49,
     "lignes": [
@@ -188,23 +188,23 @@
    "durees": {
     "images": 0,
     "voix": 69,
-    "montage": 544,
-    "controle_final": 69,
-    "regles": 56,
-    "chef": 147,
+    "montage": 927,
+    "controle_final": 126,
+    "regles": 66,
+    "chef": 177,
     "reparation": 0,
-    "comparaison": 9,
-    "rangement": 46
+    "comparaison": 16,
+    "rangement": 51
    },
    "refaite": {
-    "de": "20261207-181144-1",
+    "de": "20261207-181144-1-r1",
     "etape": "corriger",
     "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261207-181144-1",
-   "apercu": "donnees/storyboards/20261207-181144-1-r1.json"
+   "refaite_de": "20261207-181144-1-r1",
+   "apercu": "donnees/storyboards/20261207-181144-1-r2.json"
   },
   {
    "id": "20261207-072207-1",
