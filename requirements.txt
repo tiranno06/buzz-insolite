@@ -6,4 +6,4 @@ kokoro-onnx==0.6.1
 opencv-contrib-python-headless==4.14.0.94
 timezonefinder==9.2.0
 cryptography>=42,<51
-rasterio==1.4.3
+rasterio==1.5.2
