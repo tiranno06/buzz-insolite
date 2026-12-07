@@ -377,9 +377,9 @@
    "apercu": "donnees/storyboards/20261207-072207-1.json"
   },
   {
-   "id": "20261206-174512-1-r1",
-   "tag": "v-20261206-174512-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r1/buzz-20261206-174512-1-r1.mp4",
+   "id": "20261206-174512-1-r2",
+   "tag": "v-20261206-174512-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r2/buzz-20261206-174512-1-r2.mp4",
    "titre": "Le monde en 60 secondes",
    "accroche": "LE MONDE EN 60",
    "sujet_id": "monde60-20261206",
@@ -497,26 +497,18 @@
    "conflits": [],
    "gabarit": "proces",
    "essai": false,
-   "cree_le": "2026-12-07T16:50:07+01:00",
+   "cree_le": "2026-12-07T17:50:48+01:00",
    "ia_quotas": {
     "mistral": {
-     "appels": 6,
-     "refus": 40,
+     "appels": 8,
+     "refus": 38,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_minute": "0"
     },
     "gemini": {
-     "appels": 13,
+     "appels": 6,
      "refus": 1,
-     "erreurs": 6
-    },
-    "groq": {
-     "appels": 1,
-     "refus": 0,
-     "erreurs": 0,
-     "restant_demandes": "999",
-     "limite_demandes": "1000",
-     "restant_mots": "3641"
+     "erreurs": 19
     },
     "github": {
      "appels": 0,
@@ -529,7 +521,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 1734,
+   "fabrication_s": 3350,
    "controles": {
     "note": 49,
     "lignes": [
@@ -551,24 +543,25 @@
    "preuves": [],
    "couverture_ms": 73445,
    "durees": {
-    "voix": 69,
-    "images": 333,
-    "montage": 747,
-    "controle_final": 163,
-    "regles": 244,
-    "chef": 172,
+    "images": 0,
+    "voix": 73,
+    "montage": 1384,
+    "controle_final": 206,
+    "regles": 1473,
+    "chef": 144,
     "reparation": 0,
-    "rangement": 48
+    "comparaison": 3,
+    "rangement": 54
    },
    "refaite": {
-    "de": "20261206-174512-1",
-    "etape": "images",
-    "remarque": "Réparation automatique : l'image parle d'un étudiant britannique inspiré de Dexter, sans rapport avec l'a ; l'image parle de détournements de puces électroniques Nvidia vers la Chine, sans"
+    "de": "20261206-174512-1-r1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : hashtags incorrects : #actualité #actu"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261206-174512-1",
-   "apercu": "donnees/storyboards/20261206-174512-1-r1.json"
+   "refaite_de": "20261206-174512-1-r1",
+   "apercu": "donnees/storyboards/20261206-174512-1-r2.json"
   },
   {
    "id": "20261206-153119-1-r4",
