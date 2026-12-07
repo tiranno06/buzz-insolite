@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-07T04:09:40+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-07T04:09:12+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261206-131459-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 2/2)."
