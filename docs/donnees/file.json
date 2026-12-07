@@ -671,9 +671,9 @@
    "reparations": 1
   },
   {
-   "id": "20261206-153119-1-r3",
-   "tag": "v-20261206-153119-1-r3",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r3/buzz-20261206-153119-1-r3.mp4",
+   "id": "20261206-153119-1-r4",
+   "tag": "v-20261206-153119-1-r4",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-153119-1-r4/buzz-20261206-153119-1-r4.mp4",
    "titre": "Audio Twin : Vrai ou Faux ?",
    "accroche": "AUDIO TWIN : VRAI",
    "sujet_id": "45a81d06b0",
@@ -800,24 +800,24 @@
    "conflits": [],
    "gabarit": "decouverte",
    "essai": false,
-   "cree_le": "2026-12-07T00:53:51+01:00",
+   "cree_le": "2026-12-07T15:13:51+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
      "refus": 0,
-     "erreurs": 25,
-     "restant_demandes": "996",
+     "erreurs": 24,
+     "restant_demandes": "994",
      "limite_demandes": "1000",
-     "restant_mots": "7639"
+     "restant_mots": "7585"
     },
     "gemini": {
-     "appels": 0,
-     "refus": 2,
-     "erreurs": 2
+     "appels": 19,
+     "refus": 1,
+     "erreurs": 8
     },
     "mistral": {
-     "appels": 20,
-     "refus": 100,
+     "appels": 3,
+     "refus": 22,
      "erreurs": 0,
      "restant_minute": "1"
     },
@@ -832,7 +832,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 3080,
+   "fabrication_s": 3270,
    "controles": {
     "note": 49,
     "lignes": [
@@ -856,24 +856,23 @@
    "durees": {
     "images": 0,
     "voix": 66,
-    "montage": 1838,
-    "controle_final": 432,
-    "regles": 187,
-    "chef": 215,
+    "montage": 1381,
+    "controle_final": 121,
+    "regles": 51,
+    "chef": 147,
     "reparation": 0,
-    "comparaison": 263,
-    "rangement": 60
+    "comparaison": 13,
+    "rangement": 80
    },
    "refaite": {
-    "de": "20261206-153119-1-r2",
+    "de": "20261206-153119-1-r3",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bila"
+    "remarque": "Réparation automatique : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bilan jamais affiché : 185000 personnes ; « 185000 personnes » affiché (phrase 3) ; une seule question, à la fin ("
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261206-153119-1-r2",
-   "apercu": "donnees/storyboards/20261206-153119-1-r3.json",
-   "reparations": 1
+   "refaite_de": "20261206-153119-1-r3",
+   "apercu": "donnees/storyboards/20261206-153119-1-r4.json"
   },
   {
    "id": "20261206-142056-1",
