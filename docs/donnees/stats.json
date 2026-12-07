@@ -1,59 +1,75 @@
 {
- "maj": "2026-12-07T09:35:18+01:00",
- "videos_mesurees": 2,
- "vues_total": 1033,
- "vues_mediane": 394,
+ "maj": "2026-12-07T12:34:29+01:00",
+ "videos_mesurees": 3,
+ "vues_total": 1036,
+ "vues_mediane": 369,
  "heures": [],
  "meilleures_heures": [],
  "formats": [
   {
    "nom": "buzz",
-   "videos": 2,
-   "vues_moyennes": 394,
-   "vues_mediane": 394
+   "videos": 3,
+   "vues_moyennes": 345,
+   "vues_mediane": 369
   }
  ],
  "categories": [],
  "familles": [],
- "humeurs": [],
+ "humeurs": [
+  {
+   "nom": "tension",
+   "videos": 2,
+   "vues_moyennes": 334,
+   "vues_mediane": 334
+  }
+ ],
  "hashtags": [
   {
    "nom": "#insolite",
-   "videos": 2,
-   "vues_moyennes": 394,
-   "vues_mediane": 394
+   "videos": 3,
+   "vues_moyennes": 345,
+   "vues_mediane": 369
   },
   {
    "nom": "#actu",
-   "videos": 2,
-   "vues_moyennes": 394,
-   "vues_mediane": 394
+   "videos": 3,
+   "vues_moyennes": 345,
+   "vues_mediane": 369
   },
   {
    "nom": "#buzz",
-   "videos": 2,
-   "vues_moyennes": 394,
-   "vues_mediane": 394
+   "videos": 3,
+   "vues_moyennes": 345,
+   "vues_mediane": 369
   }
  ],
  "top": [
   {
    "id": "20261205-093626-1",
    "titre": "John Wayne effacé du nom",
-   "vues": 420,
+   "vues": 422,
    "jaime": 3,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-07T09:35:18+01:00"
+   "maj": "2026-12-07T12:34:29+01:00"
   },
   {
    "id": "20261204-160140-1",
    "titre": "Buffett laisse 160 milliards... À qui ?",
-   "vues": 368,
+   "vues": 369,
    "jaime": 6,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-07T09:35:18+01:00"
+   "maj": "2026-12-07T12:34:29+01:00"
+  },
+  {
+   "id": "20261205-093440-1-r11",
+   "titre": "Jensen Huang visé par des soupçons d'espionnage (Alice Huang)",
+   "vues": 245,
+   "jaime": 2,
+   "commentaires": 1,
+   "partages": 0,
+   "maj": "2026-12-07T12:34:29+01:00"
   }
  ],
  "chaine": "buzz.insolite",
