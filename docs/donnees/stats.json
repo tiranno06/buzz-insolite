@@ -1,16 +1,16 @@
 {
- "maj": "2026-12-07T07:22:06+01:00",
+ "maj": "2026-12-07T09:35:18+01:00",
  "videos_mesurees": 2,
- "vues_total": 1030,
- "vues_mediane": 393,
+ "vues_total": 1033,
+ "vues_mediane": 394,
  "heures": [],
  "meilleures_heures": [],
  "formats": [
   {
    "nom": "buzz",
    "videos": 2,
-   "vues_moyennes": 393,
-   "vues_mediane": 393
+   "vues_moyennes": 394,
+   "vues_mediane": 394
   }
  ],
  "categories": [],
@@ -20,40 +20,40 @@
   {
    "nom": "#insolite",
    "videos": 2,
-   "vues_moyennes": 393,
-   "vues_mediane": 393
+   "vues_moyennes": 394,
+   "vues_mediane": 394
   },
   {
    "nom": "#actu",
    "videos": 2,
-   "vues_moyennes": 393,
-   "vues_mediane": 393
+   "vues_moyennes": 394,
+   "vues_mediane": 394
   },
   {
    "nom": "#buzz",
    "videos": 2,
-   "vues_moyennes": 393,
-   "vues_mediane": 393
+   "vues_moyennes": 394,
+   "vues_mediane": 394
   }
  ],
  "top": [
   {
    "id": "20261205-093626-1",
    "titre": "John Wayne effacé du nom",
-   "vues": 419,
+   "vues": 420,
    "jaime": 3,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-07T07:22:06+01:00"
+   "maj": "2026-12-07T09:35:18+01:00"
   },
   {
    "id": "20261204-160140-1",
    "titre": "Buffett laisse 160 milliards... À qui ?",
-   "vues": 367,
+   "vues": 368,
    "jaime": 6,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-07T07:22:06+01:00"
+   "maj": "2026-12-07T09:35:18+01:00"
   }
  ],
  "chaine": "buzz.insolite",
