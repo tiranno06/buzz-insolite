@@ -1,5 +1,15 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "refaire": "20261206-131459-1",
+    "etape": "auto",
+    "origine": "reprise"
+   },
+   "demande_le": "2026-12-07T04:09:12+01:00",
+   "raison": "reprise après une machine arrêtée"
+  }
+ ],
  "credits": {
   "le": "2026-12-07T00:54:22+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
@@ -108,6 +118,11 @@
    "le": "2026-12-07T01:09:40+01:00",
    "quoi": "20261206-142056-1",
    "relance": false
+  },
+  "47718972487/creer (1)": {
+   "le": "2026-12-07T04:09:12+01:00",
+   "quoi": "20261206-131459-1",
+   "relance": true
   }
  }
 }
