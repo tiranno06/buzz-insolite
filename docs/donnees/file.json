@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261207-181144-1-r2",
-   "tag": "v-20261207-181144-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r2/buzz-20261207-181144-1-r2.mp4",
+   "id": "20261207-181144-1-r3",
+   "tag": "v-20261207-181144-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r3/buzz-20261207-181144-1-r3.mp4",
    "titre": "Marine Le Pen et l'Algérie",
    "accroche": "INVITATION À PARIS",
    "sujet_id": "f059e57abd",
@@ -132,7 +132,7 @@
    "conflits": [],
    "gabarit": "insolite",
    "essai": false,
-   "cree_le": "2026-12-07T22:08:43+01:00",
+   "cree_le": "2026-12-07T22:35:47+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
@@ -143,15 +143,15 @@
      "restant_mots": "7637"
     },
     "gemini": {
-     "appels": 12,
+     "appels": 13,
      "refus": 1,
-     "erreurs": 5
+     "erreurs": 1
     },
     "mistral": {
-     "appels": 4,
-     "refus": 26,
+     "appels": 3,
+     "refus": 22,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_minute": "0"
     },
     "github": {
      "appels": 0,
@@ -164,7 +164,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 1445,
+   "fabrication_s": 1399,
    "controles": {
     "note": 49,
     "lignes": [
@@ -187,24 +187,24 @@
    "couverture_ms": 67511,
    "durees": {
     "images": 0,
-    "voix": 69,
-    "montage": 927,
-    "controle_final": 126,
-    "regles": 66,
-    "chef": 177,
+    "voix": 68,
+    "montage": 1004,
+    "controle_final": 67,
+    "regles": 45,
+    "chef": 147,
     "reparation": 0,
-    "comparaison": 16,
-    "rangement": 51
+    "comparaison": 9,
+    "rangement": 43
    },
    "refaite": {
-    "de": "20261207-181144-1-r1",
+    "de": "20261207-181144-1-r2",
     "etape": "corriger",
     "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261207-181144-1-r1",
-   "apercu": "donnees/storyboards/20261207-181144-1-r2.json"
+   "refaite_de": "20261207-181144-1-r2",
+   "apercu": "donnees/storyboards/20261207-181144-1-r3.json"
   },
   {
    "id": "20261207-072207-1",
