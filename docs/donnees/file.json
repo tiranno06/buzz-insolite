@@ -377,24 +377,23 @@
    "apercu": "donnees/storyboards/20261207-072207-1.json"
   },
   {
-   "id": "20261206-174512-1",
-   "tag": "v-20261206-174512-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1/buzz-20261206-174512-1.mp4",
+   "id": "20261206-174512-1-r1",
+   "tag": "v-20261206-174512-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r1/buzz-20261206-174512-1-r1.mp4",
    "titre": "Le monde en 60 secondes",
    "accroche": "LE MONDE EN 60",
    "sujet_id": "monde60-20261206",
    "sujet": "Le monde en 60 secondes",
    "buzz": {
-    "vues": 34000000,
+    "vues": null,
     "jaime": null,
-    "commentaires": 61003,
+    "commentaires": null,
     "score": null
    },
    "description": "Découvre les faits qui secouent le monde aujourd’hui 🌍",
    "question": "Laquelle t'a le plus surpris ?",
    "hashtags": [
     "#actualité",
-    "#meurtre",
     "#actu"
    ],
    "duree": 73.7,
@@ -461,7 +460,9 @@
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [],
+   "regles_non_respectees": [
+    "hashtags incorrects : #actualité #actu"
+   ],
    "ecrans_illustres": 12,
    "ecrans_total": 12,
    "format": "monde60",
@@ -490,32 +491,32 @@
     "montres": 2
    },
    "temoins": {
-    "images": 3,
-    "vu": "en plein jour ; ville ; immeubles moyens autour"
+    "images": 0,
+    "vu": ""
    },
    "conflits": [],
    "gabarit": "proces",
    "essai": false,
-   "cree_le": "2026-12-06T19:17:02+01:00",
+   "cree_le": "2026-12-07T16:50:07+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 2,
-     "refus": 4,
-     "erreurs": 7,
-     "restant_demandes": "961",
-     "limite_demandes": "1000",
-     "restant_mots": "3376"
-    },
-    "gemini": {
-     "appels": 23,
-     "refus": 1,
-     "erreurs": 1
-    },
     "mistral": {
-     "appels": 20,
-     "refus": 132,
+     "appels": 6,
+     "refus": 40,
      "erreurs": 0,
      "restant_minute": "1"
+    },
+    "gemini": {
+     "appels": 13,
+     "refus": 1,
+     "erreurs": 6
+    },
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 0,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "3641"
     },
     "github": {
      "appels": 0,
@@ -528,147 +529,46 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 5510,
+   "fabrication_s": 1734,
    "controles": {
-    "note": 100,
+    "note": 49,
     "lignes": [
      {
-      "niveau": "texte",
+      "niveau": "regles",
       "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 62 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 3,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 6,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 7,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 9,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 11,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 17,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 24,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 1,
-      "solution": "phrase simplifiée puis refaite"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
       "gravite": "grave",
-      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 25,
-      "gravite": "grave",
-      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 25,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
+      "probleme": "hashtags incorrects : #actualité #actu",
+      "corrige": false,
+      "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 12,
-    "restants": 0,
-    "graves_restants": 0
+    "corriges": 0,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 73445,
    "durees": {
-    "articles": 39,
-    "ecriture": 7,
-    "texte": 342,
-    "images": 249,
-    "voix": 1619,
-    "montage": 388,
-    "controle_final": 1245,
-    "regles": 238,
-    "chef": 148,
-    "reparation": 1411,
-    "rangement": 51
+    "voix": 69,
+    "images": 333,
+    "montage": 747,
+    "controle_final": 163,
+    "regles": 244,
+    "chef": 172,
+    "reparation": 0,
+    "rangement": 48
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261206-174512-1",
+    "etape": "images",
+    "remarque": "Réparation automatique : l'image parle d'un étudiant britannique inspiré de Dexter, sans rapport avec l'a ; l'image parle de détournements de puces électroniques Nvidia vers la Chine, sans"
+   },
    "pire": [],
-   "statut": "nouvelle",
-   "apercu": "donnees/storyboards/20261206-174512-1.json",
-   "reparations": 1
+   "statut": "a_verifier",
+   "refaite_de": "20261206-174512-1",
+   "apercu": "donnees/storyboards/20261206-174512-1-r1.json"
   },
   {
    "id": "20261206-153119-1-r4",

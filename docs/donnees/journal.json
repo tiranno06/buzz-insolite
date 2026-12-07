@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-07T16:50:08+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Le monde en 60 secondes » refaite (images) : note 49/100, corrige : « Réparation automatique : l'image parle d'un étudiant britannique inspiré de Dexter, sans rapport avec l'a ; l'image parle de détournements de puces électroniques Nvidia vers la Chine, sans » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-07T16:34:12+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
