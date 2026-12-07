@@ -774,8 +774,9 @@
    "hashtags_viraux": [],
    "medias": null,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-07T06:05:39+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-07T06:05:39+01:00",
+   "reserve_le": "2026-12-07T16:34:51+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -894,8 +895,9 @@
    "hashtags_viraux": [],
    "medias": 7,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-07T06:05:39+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-07T06:05:39+01:00",
+   "reserve_le": "2026-12-07T16:34:51+01:00"
   },
   {
    "titre": "Marine Le Pen évoque invitation Tebboune à Paris",
@@ -960,11 +962,12 @@
    "hashtags_viraux": [],
    "medias": 3,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-07T06:05:39+01:00",
    "alias": [
     "efe590712b"
-   ]
+   ],
+   "reserve_le": "2026-12-07T16:34:51+01:00"
   },
   {
    "titre": "Vietnam : ami sauve motorcycliste des rails",
