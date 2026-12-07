@@ -2,18 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "buzz",
-    "refaire": "20261206-174512-1",
-    "etape": "images",
-    "remarque": "Réparation automatique : l'image parle d'un étudiant britannique inspiré de Dexter, sans rapport avec l'a ; l'image parle de détournements de puces électroniques Nvidia vers la Chine, sans",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-07T14:15:42+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
     "nombre": "1",
     "format": "vrai_faux",
     "origine": "auto 16:15"
@@ -23,8 +11,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-07T16:16:51+01:00",
-  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  "le": "2026-12-07T16:17:33+01:00",
+  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {
   "2026-11-25": [
