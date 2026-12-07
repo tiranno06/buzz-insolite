@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-06T12:48:50+01:00",
+ "maj": "2026-12-07T14:15:13+01:00",
  "ia": [
   {
    "nom": "mistral",
@@ -39,7 +39,7 @@
   {
    "nom": "openrouter",
    "ok": false,
-   "detail": "openrouter recursive/flint-v1.1:free 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per "
+   "detail": "openrouter liquid/lfm-3-1.7b:free 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day"
   }
  ],
  "sources": [
@@ -56,7 +56,7 @@
   {
    "nom": "Internet Archive (vidéos libres)",
    "ok": true,
-   "detail": "9 vidéos"
+   "detail": "11 vidéos"
   },
   {
    "nom": "Wikimedia Commons",
@@ -115,46 +115,47 @@
   "foxnews": 0
  },
  "durees": {
-  "regles": 372,
-  "voix": 846,
-  "images": 547,
-  "montage": 403,
-  "controle_final": 2993,
-  "texte": 299,
-  "chef": 100,
-  "ecriture": 46,
-  "reparation": 0,
-  "articles": 0,
-  "rangement": 20,
-  "total": 5101
+  "voix": 857,
+  "images": 478,
+  "montage": 553,
+  "articles": 4,
+  "comparaison": 26,
+  "chef": 153,
+  "texte": 264,
+  "ecriture": 47,
+  "controle_final": 1964,
+  "reparation": 1086,
+  "rangement": 40,
+  "regles": 444,
+  "total": 5529
  },
  "creations_24h": {
   "reussies": 12,
-  "ratees": 1,
-  "en_cours": 1
+  "ratees": 11,
+  "en_cours": 4
  },
  "quotas": {
   "mistral": {
-   "appels": 27,
-   "refus": 168,
+   "appels": 160,
+   "refus": 961,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
   },
   "groq": {
-   "appels": 5,
-   "refus": 2,
-   "erreurs": 4,
-   "restant_demandes": "999",
+   "appels": 21,
+   "refus": 18,
+   "erreurs": 103,
+   "restant_demandes": "998",
    "limite_demandes": "1000",
    "restant_mots": "7540",
-   "sature": false
+   "sature": true
   },
   "gemini": {
-   "appels": 6,
-   "refus": 3,
-   "erreurs": 3,
-   "sature": true
+   "appels": 109,
+   "refus": 8,
+   "erreurs": 10,
+   "sature": false
   },
   "github": {
    "appels": 0,
@@ -181,13 +182,34 @@
    "sature": false
   },
   "openrouter": {
-   "appels": 3,
-   "refus": 1,
+   "appels": 23,
+   "refus": 39,
    "erreurs": 0,
-   "sature": false
+   "sature": true
   }
  },
  "reparations": [
+  {
+   "id": "20261206-174512-1",
+   "titre": "Le monde en 60 secondes",
+   "etape": "images",
+   "raison": "Réparation automatique : l'image parle d'un étudiant britannique inspiré de Dexter, sans rapport avec l'a ; l'image parle de détournements de puces électroniques Nvidia vers la Chine, sans",
+   "le": "2026-12-07T14:15:10+01:00"
+  },
+  {
+   "id": "20261206-153119-1-r3",
+   "titre": "Audio Twin : Vrai ou Faux ?",
+   "etape": "auto",
+   "raison": "Réparation automatique : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; chiffre du bilan jamais affiché : 185000 personnes ; « 185000 personnes » affiché (phrase 3) ; une seule question, à la fin (",
+   "le": "2026-12-07T14:15:12+01:00"
+  },
+  {
+   "id": "20261206-142056-1",
+   "titre": "Manifestation sur le Brooklyn Bridge",
+   "etape": "auto",
+   "raison": "Réparation automatique : écran 14 : rien de ce qui est dit n'est montré à l'écran ; écran 15 : rien de ce qui est dit n'est montré à l'écran ; écran 16 : rien de ce qui est dit n'est montré à l'écran",
+   "le": "2026-12-07T14:15:13+01:00"
+  },
   {
    "id": "20261125-231630-1",
    "titre": "Pont suspendu secoué en Patagonie",
@@ -260,65 +282,5 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : github, cerebras, cloudflare, zai, openrouter",
- "essai_nuit": {
-  "le": "2026-12-07T11:50:57+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 483 tests in 660.090s  OK (skipped=2)",
-    "duree_s": 662.0
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "3.0 s de voix",
-    "duree_s": 44.0
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.1 s de voix",
-    "duree_s": 48.0
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.3
-   },
-   {
-    "nom": "Téléchargement d'une vidéo TikTok d'origine",
-    "ok": true,
-    "detail": "@franceinfo : 110 s",
-    "duree_s": 3.4
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : 0.4779999852180481, photo agrandie",
-    "duree_s": 1.1
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.7
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "mistral:ministral-14b-2512",
-    "duree_s": 64.4
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 40.9
-   }
-  ],
-  "ok": true
- }
+ "resume": "⚠️ En panne : github, cerebras, cloudflare, zai, openrouter"
 }

@@ -667,7 +667,8 @@
    "refaite": null,
    "pire": [],
    "statut": "nouvelle",
-   "apercu": "donnees/storyboards/20261206-174512-1.json"
+   "apercu": "donnees/storyboards/20261206-174512-1.json",
+   "reparations": 1
   },
   {
    "id": "20261206-153119-1-r3",
@@ -871,7 +872,8 @@
    "pire": [],
    "statut": "a_verifier",
    "refaite_de": "20261206-153119-1-r2",
-   "apercu": "donnees/storyboards/20261206-153119-1-r3.json"
+   "apercu": "donnees/storyboards/20261206-153119-1-r3.json",
+   "reparations": 1
   },
   {
    "id": "20261206-142056-1",
@@ -1121,7 +1123,8 @@
    "refaite": null,
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261206-142056-1.json"
+   "apercu": "donnees/storyboards/20261206-142056-1.json",
+   "reparations": 1
   },
   {
    "id": "20261206-131459-1",
