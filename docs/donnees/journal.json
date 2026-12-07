@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-07T13:20:13+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261207-072207-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
    "date": "2026-12-07T11:50:59+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
