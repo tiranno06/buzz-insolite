@@ -1,6 +1,349 @@
 {
  "videos": [
   {
+   "id": "20261207-181144-1",
+   "tag": "v-20261207-181144-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1/buzz-20261207-181144-1.mp4",
+   "titre": "Marine Le Pen et l'Algérie",
+   "accroche": "INVITATION À PARIS",
+   "sujet_id": "f059e57abd",
+   "sujet": "Marine Le Pen évoque invitation Tebboune à Paris",
+   "buzz": {
+    "vues": 2400000,
+    "jaime": 125100,
+    "commentaires": 4533,
+    "score": 87
+   },
+   "description": "Et toi, imagine que Marine Le Pen t’invite à Paris pour discuter avec Tebboune ! 😮 Découvre vite les détails.",
+   "question": "Et toi, qu’est-ce que tu penses de cette ouverture du RN envers l’Algérie ?",
+   "hashtags": [
+    "#marinelepen",
+    "#algérie",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 67.7,
+   "sources": [
+    {
+     "media": "algerie-eco.com",
+     "titre": "France : Marine Le Pen veut « normaliser » les relations avec l’Algérie",
+     "lien": "https://algerie-eco.com/2026/12/04/france-marine-le-pen-veut-normaliser-les-relations-avec-lalgerie/"
+    },
+    {
+     "media": "just-infodz.com",
+     "titre": "Marine Le Pen-Algérie : les limites d’une « opération de charme »",
+     "lien": "https://just-infodz.com/algerie-france-marine-le-pen-tebboune/"
+    },
+    {
+     "media": "just-infodz.com",
+     "titre": "France-Algérie : Marine Le Pen « prête à inviter Tebboune » à Paris si elle est élue",
+     "lien": "https://just-infodz.com/marine-le-pen-inviter-tebboune-paris-relations-algerie/"
+    },
+    {
+     "media": "elkhabar.com",
+     "titre": "Le Pen veut « normaliser » les relations avec l’Algérie",
+     "lien": "https://www.elkhabar.com/fr/monde/le-pen-veut-normaliser-les-relations-avec-l-algerie-265870"
+    },
+    {
+     "media": "oumma.com",
+     "titre": "Marine Le Pen dit qu’elle pourrait recevoir Abdelmadjid Tebboune à Paris si elle était élue",
+     "lien": "https://oumma.com/marine-pen-dit-pourrait-recevoir-abdelmadjid-tebboune-paris/"
+    },
+    {
+     "media": "moroccoworldnews.com",
+     "titre": "Marine Le Pen: Algeria Knows Western Sahara Has Always Belonged to Morocco",
+     "lien": "https://www.moroccoworldnews.com/2026/12/349477/marine-le-pen-algeria-knows-western-sahara-has-always-belonged-to-morocco/"
+    },
+    {
+     "media": "riotimesonline.com",
+     "titre": "Le Pen Says She Would Meet Algeria’s Leader",
+     "lien": "https://www.riotimesonline.com/le-pen-would-meet-algerias-tebboune-if-elected/"
+    },
+    {
+     "media": "algerie-eco.com",
+     "titre": "France : Marine Le Pen réitère sa volonté de « normaliser » les relations avec l’Algérie",
+     "lien": "https://algerie-eco.com/2026/12/06/france-marine-le-pen-reitere-sa-volonte-de-normaliser-les-relations-avec-lalgerie/"
+    },
+    {
+     "media": "lepoint.fr",
+     "titre": "Marine Le Pen et l’Algérie : les dessous d’une prise de contact informelle",
+     "lien": "https://www.lepoint.fr/monde/marine-le-pen-et-lalgerie-les-dessous-dune-prise-de-contact-informelle-3YEF5IUZLBFW3OL3J77NLOCKQM/"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 5,
+    "retirees": 12,
+    "problemes": [
+     "Aucun article ne mentionne si le président algérien a répondu ou non à l'invitation.",
+     "Les articles parlent de l'abrogation de l'accord de 1968 et du retour des ressortissants en situation irrégulière, mais le terme 'OQTF' n'apparaît pas dans les ",
+     "Les tensions diplomatiques évoquées dans les articles sont principalement liées au Sahara occidental et aux relations bilatérales, pas seulement à la migration.",
+     "Phrase spéculative non confirmée par les articles",
+     "Les articles ne disent pas qu'Alger refuse une visite possible en Algérie.",
+     "Aucun article ne mentionne des propos tenus en 2025 sur la colonisation française en Algérie.",
+     "Aucun article ne mentionne des propos tenus en 2025 sur la colonisation française en Algérie.",
+     "Aucun article ne mentionne la relance de l'Union pour la Méditerranée.",
+     "Redondante avec la phrase 9 qui formule la même critique de façon plus précise.",
+     "Les articles indiquent que la reconnaissance du Sahara occidental par Macron en juillet 2024 a provoqué des tensions avec Alger, mais ne mentionnent pas une cri"
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Bình Tây Đại Nguyên Soái / Wikimedia Commons, CC0",
+    "VOA News / Wikimedia Commons, Public domain",
+    "Wikipédia, article « Rassemblement national »"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "2 questions dans la vidéo (une seule, à la fin)",
+    "une seule question, à la fin (phrase 14)"
+   ],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "vrai_faux",
+   "voix": "qwen-narrateur",
+   "lieu": "Paris, France",
+   "humeur": "tension",
+   "categorie": "politique",
+   "texte": [
+    "Marine Le Pen veut inviter Tebboune à Paris en 2027 ?",
+    "Réponds en commentaire avant la fin !",
+    "Cette stratégie arrive après des années de tensions, notamment depuis la reconnaissance par Macron de la souveraineté marocaine sur le Sahara occidental en juillet 2024.",
+    "Elle était élue.",
+    "Cette stratégie s’inscrit dans un contexte électoral clé : Marine Le Pen cherche à séduire une partie de l’électorat d’origine algérienne, tout en maintenant son socle traditionnel",
+    "Mais attention : ses propos sur la colonisation en janvier 2025 ont choqué, comme quand elle a dit que « la colonisation n’était pas un drame pour l’Algérie ».",
+    "Mais attention, ses positions sur l'accord de 1968 pourraient freiner ce rapprochement",
+    "Marine Le Pen évoque aussi une visite possible en Algérie.",
+    "Et en plus, elle veut développer les échanges économiques entre les deux pays, avec des accords commerciaux et industriels",
+    "Elle veut normaliser les relations tout en gardant des lignes rouges.",
+    "Son parti, le RN, reste divisé : certains veulent une ligne dure contre Alger, d’autres suivent sa stratégie de dialogue.",
+    "Elle évoque les tensions entre Paris et Alger liées au dossier du Sahara occidental.",
+    "Le RN maintient sa position d’abroger l’accord de 1968 et de durcir la politique migratoire.",
+    "Elle a rencontré Chems-Eddine Hafiz, recteur de la Grande Mosquée de Paris, proche du président.",
+    "Et toi, qu’est-ce que tu penses de cette ouverture du RN envers l’Algérie ?"
+   ],
+   "famille": "insolite",
+   "histoire": {
+    "faits": 2,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 9,
+    "vu": "au crépuscule, éclairage public allumé ; ville ; immeubles moyens autour ; pendant :  ; apres : "
+   },
+   "conflits": [],
+   "gabarit": "insolite",
+   "essai": false,
+   "cree_le": "2026-12-07T21:01:52+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 10,
+     "refus": 8,
+     "erreurs": 44,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "7637"
+    },
+    "gemini": {
+     "appels": 49,
+     "refus": 1,
+     "erreurs": 26
+    },
+    "mistral": {
+     "appels": 34,
+     "refus": 208,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 10208,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 40 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 46 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 60 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "écran 16 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 28,
+      "gravite": "grave",
+      "probleme": "écran 17 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 17)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 28,
+      "gravite": "grave",
+      "probleme": "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 15)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14)",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 12,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 3,
+     "page": "https://commons.wikimedia.org/?curid=194303964",
+     "licence": "CC0",
+     "auteur": "Bình Tây Đại Nguyên Soái",
+     "titre": "",
+     "credit": "Bình Tây Đại Nguyên Soái / Wikimedia Commons, CC0",
+     "releve_le": "2026-12-07T21:01:52+01:00"
+    },
+    {
+     "ecran": 6,
+     "page": "https://commons.wikimedia.org/?curid=82910768",
+     "licence": "Public domain",
+     "auteur": "VOA News",
+     "titre": "",
+     "credit": "VOA News / Wikimedia Commons, Public domain",
+     "releve_le": "2026-12-07T21:01:52+01:00"
+    },
+    {
+     "ecran": 11,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3AG%C3%A9rard_Longuet.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Rassemblement national »",
+     "releve_le": "2026-12-07T21:01:52+01:00"
+    }
+   ],
+   "couverture_ms": 67511,
+   "durees": {
+    "articles": 0,
+    "ecriture": 39,
+    "texte": 469,
+    "images": 493,
+    "voix": 916,
+    "montage": 1020,
+    "controle_final": 1638,
+    "regles": 1446,
+    "chef": 216,
+    "reparation": 3140,
+    "rangement": 38
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261207-181144-1.json"
+  },
+  {
    "id": "20261207-072207-1",
    "tag": "v-20261207-072207-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-072207-1/buzz-20261207-072207-1.mp4",
