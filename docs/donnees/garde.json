@@ -8,11 +8,23 @@
    },
    "demande_le": "2026-12-07T16:33:57+01:00",
    "raison": "reprise après une machine arrêtée"
+  },
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261206-174512-1-r2",
+    "etape": "auto",
+    "remarque": "Réparation automatique d'un défaut grave : hashtags incorrects : #actualité #actu",
+    "origine": "reparation",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-07T17:51:37+01:00",
+   "raison": "aucune IA qui voit les images disponible"
   }
  ],
  "credits": {
-  "le": "2026-12-07T16:34:12+01:00",
-  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
+  "le": "2026-12-07T17:51:37+01:00",
+  "resume": "aucune IA qui voit les images disponible"
  },
  "creation": {
   "2026-11-25": [
