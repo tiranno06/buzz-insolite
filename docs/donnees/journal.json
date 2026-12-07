@@ -1,9 +1,29 @@
 {
  "evenements": [
   {
+   "date": "2026-12-07T18:11:28+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « Trump confond dates des élections américaines 2026 » : vidéo impossible après 4 tentatives (sujet suivant)"
+  },
+  {
+   "date": "2026-12-07T18:07:42+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Trump confond dates des élections américaines 2026 » : étape ratée ('duree') — reprise 4/4 à cette étape en mode secours"
+  },
+  {
    "date": "2026-12-07T18:07:22+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
+   "date": "2026-12-07T18:03:57+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Trump confond dates des élections américaines 2026 » : étape ratée ('duree') — reprise 3/4 à cette étape"
+  },
+  {
+   "date": "2026-12-07T17:58:29+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Trump confond dates des élections américaines 2026 » : étape ratée ('duree') — reprise 2/4 à cette étape"
   },
   {
    "date": "2026-12-07T17:51:37+01:00",
