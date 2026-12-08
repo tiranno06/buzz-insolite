@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T15:28:38+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : aucune IA qui voit les images disponible. Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
+  },
+  {
    "date": "2026-12-08T15:28:00+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq ; voient : mistral)."
