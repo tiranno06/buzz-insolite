@@ -1,6 +1,311 @@
 {
  "videos": [
   {
+   "id": "20261208-133755-1",
+   "tag": "v-20261208-133755-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-133755-1/buzz-20261208-133755-1.mp4",
+   "titre": "Lune : l’économie qui va exploser",
+   "accroche": "LUNE : L’ÉCONOMIE QUI",
+   "sujet_id": "fb28221615",
+   "sujet": "Lune : projet minier et économique géant",
+   "buzz": {
+    "vues": 1000000,
+    "jaime": 97400,
+    "commentaires": 9501,
+    "score": 389
+   },
+   "description": "Découvre comment la Lune pourrait devenir ton supermarché spatial 🚀",
+   "question": "Et toi, tu penses que la Lune deviendra bientôt ton supermarché spatial?",
+   "hashtags": [
+    "#lune",
+    "#économie",
+    "#actualite",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 81.7,
+   "sources": [
+    {
+     "media": "generation-nt.com",
+     "titre": "Exploration de la Lune : le nouveau plan de la NASA pour Artemis III se précise",
+     "lien": "https://www.generation-nt.com/actualites/nasa-artemis-iii-exploration-lune-details-mission-2075528"
+    },
+    {
+     "media": "RTS",
+     "titre": "Deux ans après la chute de Bachar al-Assad, l'économie syrienne est toujours à la peine",
+     "lien": "https://www.rts.ch/info/monde/2026/article/syrie-deux-ans-apres-la-chute-d-assad-l-economie-peine-a-repartir-29440891.html?rts_source=rss_t"
+    },
+    {
+     "media": "finance.yahoo.com",
+     "titre": "NASA’s Moon Base Isn’t Just for Science. It’s Also for a Whole Lot of Money",
+     "lien": "https://finance.yahoo.com/economy/policy/articles/nasa-moon-isn-t-just-224914481.html"
+    },
+    {
+     "media": "generation-nt.com",
+     "titre": "La NASA prépare des batteries capables de survivre au froid extrême de la Lune",
+     "lien": "https://www.generation-nt.com/actualites/nasa-batterie-temperature-extreme-lune-exploration-2082845"
+    },
+    {
+     "media": "ibtimes.com.au",
+     "titre": "Moon Mining Could Fuel $300 Billion Lunar Economy by 2050, US Government Report Says, but Big Hurdles Remain",
+     "lien": "https://www.ibtimes.com.au/moon-mining-lunar-economy-300-billion-2050-1879975"
+    },
+    {
+     "media": "Euronews",
+     "titre": "Japon : le PIB révisé montre une contraction de 0,2 % au 3e trimestre",
+     "lien": "https://fr.euronews.com/2026/12/08/japon-le-pib-revise-montre-une-contraction-de-02-au-3e-trimestre"
+    },
+    {
+     "media": "BFMTV",
+     "titre": "Le nombre de visiteurs a bondi de 22% en un an: la Mongolie accueille son millionième touriste cette année, une première historique",
+     "lien": "https://www.bfmtv.com/economie/international/le-nombre-de-visiteurs-a-bondi-de-22-en-un-an-la-mongolie-accueille-son-millionieme-touriste-cette-annee-une-premiere-historique_AD-202612080447.html"
+    },
+    {
+     "media": "autoevolution.com",
+     "titre": "NASA Pays Moon Mining Company $6.9 Million to Sniff the Moon",
+     "lien": "https://www.autoevolution.com/news/nasa-pays-moon-mining-company-69-million-to-sniff-the-moon-269534.html"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 12,
+    "retirees": 6,
+    "problemes": [
+     "La date du rapport du GAO est le 3 décembre (publié dans un contexte récent, en décembre 2025/2026 selon les articles, l'article mentionne le 3 décembre sans l'",
+     "La température exacte de -170 °C n'est pas mentionnée dans les articles (qui parlent de -200 °C).",
+     "Les températures en Fahrenheit ne figurent pas dans les articles de presse fournis.",
+     "Le traité de l'Espace de 1967 n'est mentionné nulle part dans les articles fournis.",
+     "La formulation de la phrase originale mélange des éléments non confirmés exactement sous cette forme.",
+     "Aucun article ne mentionne l'examen par le Congrès et les tribunaux de cadres juridiques avant 2026.",
+     "Accroche marketing non sourcée dans les articles (style trop promotionnel et non factuel). À retirer.",
+     "Date incorrecte (le rapport GAO est du 3 décembre 2026, pas 2025).",
+     "Date incorrecte (le rapport Deloitte est d’août 2026, pas 2024).",
+     "Chiffre correct mais redondant (déjà mentionné dans la phrase 1). À retirer pour éviter la répétition."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "planche 9 : deux planches identiques de suite",
+    "2 questions dans la vidéo (une seule, à la fin)",
+    "une seule question, à la fin (phrase 12)"
+   ],
+   "ecrans_illustres": 12,
+   "ecrans_total": 12,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Moon",
+   "humeur": "tension",
+   "categorie": "tech",
+   "texte": [
+    "Tu sais que la Lune pourrait devenir ton prochain supermarché spatial?",
+    "3 décembre, le GAO (Government Accountability Office, audit du Congrès) estime que la Lune pourrait générer 300 milliards de dollars d’ici 2050.",
+    "Deloitte prévoit 150 md$ provenant du transport lunaire.",
+    "8 août, Deloitte valorise l’économie lunaire entre 343 et 566 milliards de dollars d’ici 2050.",
+    "Les ressources minières (hélium-3, eau) ne représenteraient que 59 md$.",
+    "NASA prévoit de dépenser environ 20 milliards de dollars pour le programme Artemis (programme NASA de retours humains sur la Lune), incluant la construction d’infrastructures lunaires d’ici 2032.",
+    "Le projet SPEARS développe des batteries solides qui résistent au froid extrême de la Lune.",
+    "Une entreprise a signé des accords d’achat d’hélium-3 pour près de 500 millions de dollars.",
+    "Les atterrisseurs de SpaceX et Blue Origin seront testés en orbite terrestre basse (<2 000 km d’altitude) lors d’Artemis III, mais leur alunissage est prévu pour Artemis IV.",
+    "Jeremy Parsons, de la NASA, qualifie Artemis III de mission parmi les plus complexes jamais entreprises.",
+    "Le projet SPEARS teste déjà des batteries lunaires au Langley Research Center.",
+    "NASA doit finaliser la construction de la base d’ici 2032, poursuivre les tests de batteries SPEARS et de systèmes d’atterrissage, tandis que le Congrès et les tribunaux examineront les cadres juridiques autour de la propriété des ressources lunaires avant 2026.",
+    "Et toi, tu penses que la Lune deviendra bientôt ton supermarché spatial? Dis-le en commentaire !"
+   ],
+   "famille": "science_espace",
+   "histoire": {
+    "faits": 1,
+    "montres": 0
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-08T16:15:47+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 2,
+     "refus": 1,
+     "erreurs": 4,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "1208"
+    },
+    "gemini": {
+     "appels": 32,
+     "refus": 1,
+     "erreurs": 18
+    },
+    "mistral": {
+     "appels": 22,
+     "refus": 133,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 9472,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "LanguageTool + IA"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 6 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 24,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 15)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 24,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 13)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 12)",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 11,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 81466,
+   "durees": {
+    "articles": 0,
+    "ecriture": 23,
+    "texte": 304,
+    "images": 28,
+    "voix": 786,
+    "montage": 918,
+    "controle_final": 1352,
+    "regles": 1698,
+    "chef": 154,
+    "reparation": 4180,
+    "rangement": 39
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261208-133755-1.json"
+  },
+  {
    "id": "20261208-125956-1",
    "tag": "v-20261208-125956-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-125956-1/buzz-20261208-125956-1.mp4",

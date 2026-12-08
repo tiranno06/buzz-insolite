@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T16:15:48+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Lune : l’économie qui va exploser » (82 s, 12 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-08T15:58:18+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
