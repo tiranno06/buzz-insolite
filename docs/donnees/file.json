@@ -1051,24 +1051,26 @@
    "echec_publication": "2026-12-08T12:43:38+01:00 : contrôle avant publication : règle(s) non respectée(s) : vidéo de 56 s : il faut PLUS d'1 minute ; planche 11 : deux planches identiques de suite ; planche 12 : deux planches identiques de suite ; planche 13 : deux planches identiques de suite ; vidéo trop courte (56 s)"
   },
   {
-   "id": "20261207-181144-1-r3",
-   "tag": "v-20261207-181144-1-r3",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r3/buzz-20261207-181144-1-r3.mp4",
+   "id": "20261207-181144-1-r4",
+   "tag": "v-20261207-181144-1-r4",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r4/buzz-20261207-181144-1-r4.mp4",
    "titre": "Marine Le Pen et l'Algérie",
    "accroche": "INVITATION À PARIS",
    "sujet_id": "f059e57abd",
    "sujet": "Marine Le Pen évoque invitation Tebboune à Paris",
    "buzz": {
-    "vues": 2400000,
-    "jaime": 125100,
-    "commentaires": 4533,
-    "score": 87
+    "vues": 1600000,
+    "jaime": 89300,
+    "commentaires": 4550,
+    "score": 69
    },
    "description": "Et toi, imagine que Marine Le Pen t’invite à Paris pour discuter avec Tebboune ! 😮 Découvre vite les détails.",
    "question": "Et toi, qu’est-ce que tu penses de cette ouverture du RN envers l’Algérie ?",
    "hashtags": [
     "#marinelepen",
     "#algérie",
+    "#lepenalgeriepolitiquerelationselection",
+    "#actualite",
     "#insolite",
     "#actu",
     "#buzz"
@@ -1182,7 +1184,7 @@
    "conflits": [],
    "gabarit": "insolite",
    "essai": false,
-   "cree_le": "2026-12-07T22:35:47+01:00",
+   "cree_le": "2026-12-08T19:34:00+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
@@ -1193,13 +1195,13 @@
      "restant_mots": "7637"
     },
     "gemini": {
-     "appels": 13,
+     "appels": 12,
      "refus": 1,
-     "erreurs": 1
+     "erreurs": 6
     },
     "mistral": {
-     "appels": 3,
-     "refus": 22,
+     "appels": 4,
+     "refus": 26,
      "erreurs": 0,
      "restant_minute": "0"
     },
@@ -1214,7 +1216,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 1399,
+   "fabrication_s": 2000,
    "controles": {
     "note": 49,
     "lignes": [
@@ -1237,25 +1239,24 @@
    "couverture_ms": 67511,
    "durees": {
     "images": 0,
-    "voix": 68,
-    "montage": 1004,
-    "controle_final": 67,
-    "regles": 45,
-    "chef": 147,
+    "voix": 69,
+    "montage": 1352,
+    "controle_final": 147,
+    "regles": 68,
+    "chef": 287,
     "reparation": 0,
-    "comparaison": 9,
-    "rangement": 43
+    "comparaison": 12,
+    "rangement": 52
    },
    "refaite": {
-    "de": "20261207-181144-1-r2",
+    "de": "20261207-181144-1-r3",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+    "remarque": "Réparation automatique : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14)"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261207-181144-1-r2",
-   "apercu": "donnees/storyboards/20261207-181144-1-r3.json",
-   "reparations": 1
+   "refaite_de": "20261207-181144-1-r3",
+   "apercu": "donnees/storyboards/20261207-181144-1-r4.json"
   },
   {
    "id": "20261207-072207-1",
