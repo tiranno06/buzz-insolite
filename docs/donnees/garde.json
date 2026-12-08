@@ -3,18 +3,6 @@
   {
    "inputs": {
     "format": "buzz",
-    "refaire": "20261207-072207-1",
-    "etape": "auto",
-    "remarque": "Réparation automatique : écran 6 : rien de ce qui est dit n'est montré à l'écran ; écran 8 : rien de ce qui est dit n'est montré à l'écran ; hashtag(s) mal écrit(s) : #lechiffredulundi",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-08T15:20:07+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
-    "format": "buzz",
     "refaire": "20261207-181144-1-r3",
     "etape": "auto",
     "remarque": "Réparation automatique : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14)",
@@ -81,8 +69,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-08T18:25:50+01:00",
-  "resume": "aucune IA qui voit les images disponible"
+  "le": "2026-12-08T18:39:43+01:00",
+  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : mistral"
  },
  "creation": {
   "2026-11-25": [
