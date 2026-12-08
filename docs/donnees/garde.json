@@ -3,18 +3,6 @@
   {
    "inputs": {
     "format": "buzz",
-    "refaire": "20261208-125956-1",
-    "etape": "auto",
-    "remarque": "Réparation automatique d'un défaut grave : planche 9 : deux planches identiques de suite",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-08T15:10:53+01:00",
-   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
-    "format": "buzz",
     "refaire": "20261207-072207-1",
     "etape": "auto",
     "remarque": "Réparation automatique : écran 6 : rien de ce qui est dit n'est montré à l'écran ; écran 8 : rien de ce qui est dit n'est montré à l'écran ; hashtag(s) mal écrit(s) : #lechiffredulundi",
