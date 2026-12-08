@@ -11,18 +11,6 @@
   },
   {
    "inputs": {
-    "format": "buzz",
-    "refaire": "20261208-133755-1-r2",
-    "etape": "auto",
-    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-08T18:25:50+01:00",
-   "raison": "aucune IA qui voit les images disponible"
-  },
-  {
-   "inputs": {
     "refaire": "20261208-072305-1",
     "etape": "auto",
     "origine": "reprise"
