@@ -2,15 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "refaire": "20261208-072305-1",
-    "etape": "auto",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-08T13:31:03+01:00",
-   "raison": "reprise après une machine arrêtée"
-  },
-  {
-   "inputs": {
     "format": "buzz",
     "refaire": "20261208-125956-1",
     "etape": "auto",
@@ -81,8 +72,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-08T15:43:37+01:00",
-  "resume": "aucune IA qui voit les images disponible"
+  "le": "2026-12-08T15:58:18+01:00",
+  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {
   "2026-11-25": [
