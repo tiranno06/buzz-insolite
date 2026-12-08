@@ -477,7 +477,8 @@
    "refaite": null,
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261208-072305-1.json"
+   "apercu": "donnees/storyboards/20261208-072305-1.json",
+   "echec_publication": "2026-12-08T12:43:38+01:00 : contrôle avant publication : règle(s) non respectée(s) : vidéo de 56 s : il faut PLUS d'1 minute ; planche 11 : deux planches identiques de suite ; planche 12 : deux planches identiques de suite ; planche 13 : deux planches identiques de suite ; vidéo trop courte (56 s)"
   },
   {
    "id": "20261207-181144-1-r3",
