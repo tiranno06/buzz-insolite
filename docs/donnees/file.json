@@ -1,6 +1,378 @@
 {
  "videos": [
   {
+   "id": "20261208-201109-1",
+   "tag": "v-20261208-201109-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-201109-1/buzz-20261208-201109-1.mp4",
+   "titre": "Bouteille de vodka en visio judiciaire",
+   "accroche": "BOUTEILLE EN VISION",
+   "sujet_id": "66c1a6ac8f",
+   "sujet": "Homme ivre en visio lors audience judiciaire",
+   "buzz": {
+    "vues": 1400000,
+    "jaime": 166700,
+    "commentaires": 2792,
+    "score": 134
+   },
+   "description": "Un juge surpris par une vodka en plein procès virtuel 🥃",
+   "question": "Et toi, que ferais-tu si ta bouteille apparaissait à l’écran ?",
+   "hashtags": [
+    "#justicevirtuelle",
+    "#justicedetroitalcooltribunalvisio",
+    "#actualite",
+    "#actu"
+   ],
+   "duree": 53.6,
+   "sources": [
+    {
+     "media": "BFMTV",
+     "titre": "\"Un homme amoureux de la paix\": Victor Hugo va remplacer Marianne sur les pièces d'un, deux et cinq centimes",
+     "lien": "https://www.bfmtv.com/economie/un-homme-amoureux-de-la-paix-victor-hugo-va-remplacer-marianne-sur-les-pieces-d-un-deux-et-cinq-centimes_AD-202612080769.html"
+    },
+    {
+     "media": "hoodline.com",
+     "titre": "Detroit Remote Hearing Ends With In-Person Order After Vodka Bottle Appears on Camera",
+     "lien": "https://hoodline.com/2026/12/detroit-remote-hearing-ends-with-in-person-order-after-vodka-bottle-appears-on-camera/"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "Un juge surprend un homme avec une bouteille de vodka lors d'une audience en visioconférence",
+     "lien": "https://fr.news.yahoo.com/juge-surprend-homme-bouteille-vodka-071717873.html"
+    },
+    {
+     "media": "msn.com",
+     "titre": "Defendant caught with vodka on video call with judge",
+     "lien": "https://www.msn.com/en-us/news/other/defendant-caught-with-vodka-on-video-call-with-judge/ar-AA2j7A1E"
+    },
+    {
+     "media": "msn.com",
+     "titre": "Man caught with vodka bottle during virtual court hearing in Detroit",
+     "lien": "https://www.msn.com/en-us/news/other/man-caught-with-vodka-bottle-during-virtual-court-hearing-in-detroit/ar-AA2j3ble"
+    },
+    {
+     "media": "Le Parisien",
+     "titre": "L’homme qui a giflé Vincent Bolloré au tribunal est sorti de garde à vue et sera jugé en juin",
+     "lien": "https://www.leparisien.fr/faits-divers/lhomme-qui-a-gifle-vincent-bollore-au-tribunal-est-sorti-de-garde-a-vue-et-sera-juge-en-juin-08-12-2026-LWFC3U3FW5DW7BMPGLV3FUKT7E.php"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Un juge surprend un homme avec une bouteille de vodka lors d'une audience en visio - 7sur7.be",
+     "lien": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQakJDTUxDS2M4NjFhXy03QTdHSS1zSVJfZThaVUxfYVZBQUNhT2d3c0dQTi1JWmZBQ1h6Y2xrejhUWjBRWVZjQktvcTc5Tm9EYUFSTWNLaDlOYTlpM3lzblhuVmdOcHlQX3hqRVpOQTd3aUE2OWh1bFBnaVUzaWh4YjdpaVFWSnRHOFkwak5Pci10ZnF5bVZaUE1RT1MyR0xxZkFyQjFLdFBDcmViMjBXWmFJMWc1Zk5pX3QzS2tfLWNtV1BOODhhcg?oc=5"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 11,
+    "retirees": 6,
+    "problemes": [
+     "L'année 2024 n'est pas mentionnée dans les articles pour cette audience du 9 novembre.",
+     "Les articles disent qu'une bouteille est devenue visible sur la caméra, pas nécessairement « derrière son épaule ».",
+     "Citation mal formulée mélangeant les propos du prévenu et la narration des articles.",
+     "Cette statistique sur les audiences virtuelles est absente des articles.",
+     "L'année 2024 n'est pas présente dans les articles pour la date du 17 décembre.",
+     "L'information selon laquelle aucune sanction précise n'a été annoncée n'est pas dans les articles.",
+     "Ce commentaire général sur les limites de la justice à distance après la pandémie est absent des articles.",
+     "L'article indique que CBS News Detroit a relayé l'événement, mais ne dit pas qu'il est devenu viral.",
+     "Les articles indiquent que le juge finalisait le plaidoyer d'un autre prévenu lorsqu'une bouteille est devenue visible lors de l'audience de Tyre Green, mais ne",
+     "Les articles précisent clairement qu'il s'agit d'une infraction liée à l'alcool (« an alcohol-related misdemeanor »), le doute formulé est inutile."
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Alexandria Ocasio-Cortez / Wikimedia Commons, Public domain"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 53 s : il faut PLUS d'1 minute",
+    "planche 7 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 11,
+   "ecrans_total": 11,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Detroit, Michigan, USA",
+   "humeur": "tension",
+   "categorie": "faits_divers",
+   "texte": [
+    "Bouteille de vodka à l’écran, le juge s’étonne.",
+    "9 novembre, Tyre Green apparaît en visioconférence devant le tribunal de Detroit.",
+    "Selon CBS News Detroit, Tyre Green était en attente lors de cette procédure pour un délit mineur, mais le juge Sean Perkins a immédiatement remarqué l’objet suspect à l’écran",
+    "Une bouteille de vodka est visible à la caméra.",
+    "Le juge Perkins, visiblement perplexe, a interrompu son travail pour demander à Tyre Green de montrer la bouteille de plus près, révélant qu’elle était en réalité à moitié pleine",
+    "la prochaine audience de Tyre Green est fixée au dix-sept décembre, mais aucun détail n’a été communiqué sur son déroulement",
+    "L’audience virtuelle concernait un délit d’alcool, une infraction mineure.",
+    "Le 36th District Court rappelle que les audiences virtuelles suivent les mêmes règles que les audiences physiques.",
+    "La bouteille est apparue à l'écran.",
+    "Tyre Green a tenté d’expliquer qu’il ignorait être à l’audience et qu’il croyait la bouteille vide.",
+    "Le juge Perkins a refusé d'examiner son affaire et lui a ordonné de se présenter en personne au tribunal.",
+    "Et toi, que ferais-tu si ta bouteille apparaissait à l’écran ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-08T22:50:19+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 6,
+     "refus": 2,
+     "erreurs": 48,
+     "restant_demandes": "994",
+     "limite_demandes": "1000",
+     "restant_mots": "7629"
+    },
+    "gemini": {
+     "appels": 37,
+     "refus": 1,
+     "erreurs": 5
+    },
+    "mistral": {
+     "appels": 21,
+     "refus": 142,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 9551,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 42 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 52 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 54 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 3,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "écran 11 : même fait que l'écran 9 (« Le 36th District Court rappelle que les  »)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 23,
+      "gravite": "grave",
+      "probleme": "écran 12 : mot qui n'existe pas (finalisait)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 30,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 19,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "planche 18 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 58 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 19,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 57 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 2
+     }
+    ],
+    "sautes": [],
+    "corriges": 19,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 6,
+     "page": "https://commons.wikimedia.org/?curid=150238913",
+     "licence": "Public domain",
+     "auteur": "Alexandria Ocasio-Cortez",
+     "titre": "",
+     "credit": "Alexandria Ocasio-Cortez / Wikimedia Commons, Public domain",
+     "releve_le": "2026-12-08T22:50:19+01:00"
+    }
+   ],
+   "couverture_ms": 53433,
+   "durees": {
+    "articles": 0,
+    "ecriture": 11,
+    "texte": 589,
+    "images": 22,
+    "voix": 730,
+    "montage": 522,
+    "controle_final": 1286,
+    "regles": 1496,
+    "chef": 161,
+    "reparation": 4686,
+    "rangement": 32
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261208-201109-1.json"
+  },
+  {
    "id": "20261208-133755-1-r2",
    "tag": "v-20261208-133755-1-r2",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-133755-1-r2/buzz-20261208-133755-1-r2.mp4",
