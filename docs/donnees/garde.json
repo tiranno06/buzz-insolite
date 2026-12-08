@@ -54,10 +54,22 @@
    },
    "demande_le": "2026-12-08T15:20:07+01:00",
    "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  },
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261207-181144-1-r3",
+    "etape": "auto",
+    "remarque": "Réparation automatique : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14)",
+    "origine": "reparation",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-08T15:20:10+01:00",
+   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
   }
  ],
  "credits": {
-  "le": "2026-12-08T15:20:07+01:00",
+  "le": "2026-12-08T15:20:10+01:00",
   "resume": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
