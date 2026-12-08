@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-08T08:59:36+01:00",
+ "maj": "2026-12-08T11:59:46+01:00",
  "videos_mesurees": 3,
- "vues_total": 1062,
+ "vues_total": 1064,
  "vues_mediane": 377,
  "heures": [],
  "meilleures_heures": [],
@@ -9,7 +9,7 @@
   {
    "nom": "buzz",
    "videos": 3,
-   "vues_moyennes": 354,
+   "vues_moyennes": 355,
    "vues_mediane": 377
   }
  ],
@@ -19,27 +19,27 @@
   {
    "nom": "tension",
    "videos": 2,
-   "vues_moyennes": 342,
-   "vues_mediane": 342
+   "vues_moyennes": 344,
+   "vues_mediane": 344
   }
  ],
  "hashtags": [
   {
    "nom": "#insolite",
    "videos": 3,
-   "vues_moyennes": 354,
+   "vues_moyennes": 355,
    "vues_mediane": 377
   },
   {
    "nom": "#actu",
    "videos": 3,
-   "vues_moyennes": 354,
+   "vues_moyennes": 355,
    "vues_mediane": 377
   },
   {
    "nom": "#buzz",
    "videos": 3,
-   "vues_moyennes": 354,
+   "vues_moyennes": 355,
    "vues_mediane": 377
   }
  ],
@@ -51,7 +51,7 @@
    "jaime": 3,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-08T08:59:36+01:00"
+   "maj": "2026-12-08T11:59:46+01:00"
   },
   {
    "id": "20261204-160140-1",
@@ -60,16 +60,16 @@
    "jaime": 6,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-08T08:59:36+01:00"
+   "maj": "2026-12-08T11:59:46+01:00"
   },
   {
    "id": "20261205-093440-1-r11",
    "titre": "Jensen Huang visé par des soupçons d'espionnage (Alice Huang)",
-   "vues": 248,
+   "vues": 250,
    "jaime": 2,
    "commentaires": 1,
    "partages": 0,
-   "maj": "2026-12-08T08:59:36+01:00"
+   "maj": "2026-12-08T11:59:46+01:00"
   }
  ],
  "chaine": "buzz.insolite",
