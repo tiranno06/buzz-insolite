@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T17:12:34+01:00",
+   "niveau": "info",
+   "texte": "✅ « Policiers super-héros à l’hôpital » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-08T17:11:52+01:00",
    "niveau": "attention",
    "texte": "🛡️ « Lune : l’économie qui va exploser » non publiée : contrôle avant publication : règle(s) non respectée(s) : planche 9 : deux planches identiques de suite ; 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la "
