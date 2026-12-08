@@ -1,6 +1,485 @@
 {
  "videos": [
   {
+   "id": "20261208-072305-1",
+   "tag": "v-20261208-072305-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-072305-1/buzz-20261208-072305-1.mp4",
+   "titre": "Bolloré giflé avant son procès",
+   "accroche": "BOLLORÉ GIFLE DANS TRIBUNAL",
+   "sujet_id": "460e6d5c1e",
+   "sujet": "Affaire Bolloré : gifle au tribunal de Paris",
+   "buzz": {
+    "vues": 7800000,
+    "jaime": 424400,
+    "commentaires": 9488,
+    "score": 1830
+   },
+   "description": "Bolloré giflé avant son procès 👀",
+   "question": "Et toi, que penses-tu de cette violence devant la justice ?",
+   "hashtags": [
+    "#bolloré",
+    "#corruption",
+    "#france",
+    "#actualite",
+    "#actu"
+   ],
+   "duree": 55.9,
+   "sources": [
+    {
+     "media": "sudouest.fr",
+     "titre": "VIDEO. Vincent Bolloré giflé dans l’enceinte du tribunal de Paris juste avant son procès pour corruption",
+     "lien": "https://www.sudouest.fr/ile-de-france/paris/vincent-bollore-gifle-dans-l-enceinte-du-tribunal-de-paris-juste-avant-son-proces-pour-corruption-31823250.php"
+    },
+    {
+     "media": "franceinfo",
+     "titre": "\"Vous avez volé Michel Rocard\" : le milliardaire Vincent Bolloré giflé à son arrivée au tribunal de Paris pour son procès pour corruption au Togo, une enquête ouverte",
+     "lien": "https://www.franceinfo.fr/economie/vincent-bollore/vous-avez-vole-michel-rocard-le-milliardaire-vincent-bollore-gifle-a-son-arrivee-au-tribunal-de-paris-pour-son-proces-pour-corruption-au-togo_8318328.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "media": "deadline.com",
+     "titre": "Vincent Bolloré Slapped In Face As He Arrives At Paris Court For African Ports Trial",
+     "lien": "https://deadline.com/2026/12/vincent-bollore-slapped-paris-court-african-ports-trial-1237242679/"
+    },
+    {
+     "media": "lanouvellerepublique.fr",
+     "titre": "« Vous avez volé Michel Rocard » : Vincent Bolloré giflé dans l’enceinte du tribunal de Paris juste avant son procès pour corruption",
+     "lien": "https://www.lanouvellerepublique.fr/a-la-une/vous-avez-vole-michel-rocard-vincent-bollore-gifle-dans-l-enceinte-du-tribunal-de-paris-juste-avant-son-proces-pour-corruption-1796648848"
+    },
+    {
+     "media": "RTS",
+     "titre": "Le milliardaire français Vincent Bolloré giflé à son procès à Paris pour corruption au Togo",
+     "lien": "https://www.rts.ch/info/monde/2026/article/vincent-bollore-gifle-a-son-proces-pour-corruption-au-togo-29440190.html?rts_source=rss_t"
+    },
+    {
+     "media": "corsematin.com",
+     "titre": "\"Vous avez volé Michel Rocard\" : Vincent Bolloré giflé en plein tribunal avant son procès pour corruption",
+     "lien": "https://www.corsematin.com/article/faits-diversjustice/3672351547712/vous-avez-vole-michel-rocard-vincent-bollore-gifle-en-plein-tribunal-avant-son-proces-pour-corruption"
+    },
+    {
+     "media": "republicworld.com",
+     "titre": "'You're a Thief': French Billionaire Vincent Bolloré Slapped Outside Paris Court Ahead of Corruption Trial | VIDEO",
+     "lien": "https://www.republicworld.com/viral/you-re-a-thief-french-billionaire-vincent-bollore-slapped-outside-paris-court-ahead-of-corruption-trial-video-2026-12-08-142800"
+    },
+    {
+     "media": "Wikipédia (contexte)",
+     "titre": "Vincent Bolloré",
+     "lien": "https://fr.wikipedia.org/wiki/Vincent%20Bollor%C3%A9"
+    },
+    {
+     "media": "Wikipédia (contexte)",
+     "titre": "Cyril Hanouna",
+     "lien": "https://fr.wikipedia.org/wiki/Cyril%20Hanouna"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 15,
+    "retirees": 5,
+    "problemes": [
+     "Accroche correcte mais hors sujet (pas de fait à vérifier). À retirer.",
+     "Date incorrecte (l'incident a eu lieu un **lundi**, pas un dimanche).",
+     "Fait erroné : Bolloré n’a pas serré la main d’un juge, mais d’un homme (l’agresseur) qui lui tendait la main avant de le gifler.",
+     "Citation mal traduite et incomplète : l’agresseur a dit *« Vous êtes un voleur, vous avez volé Michel Rocard »* (pas *« volé Michel Rocard »* seul).",
+     "Le procès porte sur la **corruption présumée de Faure Gnassingbé** (président du Togo), mais les articles précisent que Bolloré est accusé d’avoir **corrompu Fa",
+     "Fait correct, mais la phrase suivante (10) répète déjà ce chiffre (300 000 €). À retirer pour éviter la redondance.",
+     "Aucune mention d’une amende de **375 000 €** dans les articles. À retirer.",
+     "Date erronée : le procès a commencé le **7 décembre 2026** (pas de date de fin mentionnée dans les articles). À retirer.",
+     "Hors sujet (question au spectateur, mais non factuelle). À retirer.",
+     "La phrase attribue à tort la corruption présumée à Faure Gnassingbé ; les articles indiquent que Vincent Bolloré est jugé pour avoir présumément corrompu le pré"
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 56 s : il faut PLUS d'1 minute",
+    "planche 11 : deux planches identiques de suite",
+    "planche 12 : deux planches identiques de suite",
+    "planche 13 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "chiffre",
+   "voix": "qwen-narrateur",
+   "lieu": "Paris",
+   "humeur": "tension",
+   "categorie": "politique",
+   "texte": [
+    "Bolloré giflé devant le tribunal !",
+    "Lundi, 7 décembre, il arrive à l’audience.",
+    "Il l’envoie en face, criant : « Vous êtes un voleur, vous avez volé Michel Rocard ».",
+    "Le suspect est immédiatement arrêté par deux policiers.",
+    "Le procès porte sur la corruption présumée de Vincent Bolloré envers Faure Gnassingbé.",
+    "Deux autres dirigeants sont aussi jugés : Gilles Alix, directeur général du groupe Bolloré, pour corruption d'agent public étranger et abus de confiance.",
+    "Jean-Philippe Dorent, cadre dirigeant du groupe Havas (ex-Euro RSCG), est accusé de complicité d'abus de confiance.",
+    "300 000 € ont été payés par la filiale SDV Afrique.",
+    "Il pourrait être condamné à jusqu’à 10 ans de prison.",
+    "Le ministre de la Justice Gérald Darmanin a condamné l’acte sur X.",
+    "Céline Astolfe a exprimé son regret sur la sécurité.",
+    "Michel Bosio, ancien dirigeant d’Africarail, est identifié comme l’agresseur.",
+    "Il avait collaboré avec Michel Rocard sur un projet ferroviaire en Afrique.",
+    "Rocard avait dénoncé en 2015 que Bolloré essayait de le voler.",
+    "Et toi, que penses-tu de cette violence devant la justice ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-08T10:34:57+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 2,
+     "refus": 1,
+     "erreurs": 5,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "8000"
+    },
+    "gemini": {
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 2
+    },
+    "mistral": {
+     "appels": 37,
+     "refus": 246,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 10,
+     "refus": 9,
+     "erreurs": 1
+    }
+   },
+   "fabrication_s": 11512,
+   "controles": {
+    "note": 0,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "info",
+      "probleme": "phrase en double",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 61 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 4,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "LanguageTool + IA"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 27,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 3 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 4 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 14 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 34,
+      "gravite": "grave",
+      "probleme": "planche 15 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 35,
+      "gravite": "grave",
+      "probleme": "planche 16 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 60 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 3 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "planche 6 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 13 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 34,
+      "gravite": "grave",
+      "probleme": "planche 14 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 35,
+      "gravite": "grave",
+      "probleme": "planche 15 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 58 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 25,
+      "gravite": "grave",
+      "probleme": "planche 5 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 34,
+      "gravite": "grave",
+      "probleme": "planche 13 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 35,
+      "gravite": "grave",
+      "probleme": "planche 14 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 56 s : il faut PLUS d'1 minute",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 34,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 35,
+      "gravite": "grave",
+      "probleme": "planche 13 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : L'image affiche une horloge avec « 6 ANS » alors que la phrase dit « jusqu'à 10 ans de prison » : l'",
+      "corrige": false,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 8,
+        "nature": "image",
+        "explication": "L'image affiche une horloge avec « 6 ANS » alors que la phrase dit « jusqu'à 10 ans de prison » : l'image contredit clairement le texte sur la peine encourue."
+       }
+      ]
+     }
+    ],
+    "sautes": [],
+    "corriges": 26,
+    "restants": 5,
+    "graves_restants": 5
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 55740,
+   "durees": {
+    "articles": 0,
+    "ecriture": 14,
+    "texte": 1566,
+    "images": 271,
+    "voix": 1331,
+    "montage": 976,
+    "controle_final": 1701,
+    "regles": 1177,
+    "chef": 126,
+    "reparation": 4565,
+    "rangement": 37
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261208-072305-1.json"
+  },
+  {
    "id": "20261207-181144-1-r3",
    "tag": "v-20261207-181144-1-r3",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261207-181144-1-r3/buzz-20261207-181144-1-r3.mp4",

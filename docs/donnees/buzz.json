@@ -324,9 +324,10 @@
    ],
    "medias": 18,
    "tendance": null,
-   "statut": "en_cours",
+   "statut": "utilise",
    "vu_le": "2026-12-08T06:07:04+01:00",
-   "reserve_le": "2026-12-08T07:20:10+01:00"
+   "reserve_le": "2026-12-08T07:20:10+01:00",
+   "video_id": "20261208-072305-1"
   },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",

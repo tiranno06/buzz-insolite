@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T10:34:58+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Bolloré giflé avant son procès » (56 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-08T06:08:38+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Affaire Bolloré : gifle au tribunal de Paris »"
