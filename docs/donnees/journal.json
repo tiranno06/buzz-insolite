@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T06:08:38+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Affaire Bolloré : gifle au tribunal de Paris »"
+  },
+  {
    "date": "2026-12-07T22:35:47+01:00",
    "niveau": "info",
    "texte": "🔁 « Marine Le Pen et l'Algérie » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest » — l'ancienne version est remplacée"

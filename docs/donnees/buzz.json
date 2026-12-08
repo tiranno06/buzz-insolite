@@ -1,151 +1,332 @@
 {
- "maj": "2026-12-07T06:06:49+01:00",
- "alertes_maj": 1796704990.6735423,
+ "maj": "2026-12-08T06:08:37+01:00",
+ "alertes_maj": 1796706517.860221,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:25+01:00"
+   "le": "2026-12-08T06:03:27+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:30+01:00"
+   "le": "2026-12-08T06:03:31+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:36+01:00"
+   "le": "2026-12-08T06:03:35+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:41+01:00"
+   "le": "2026-12-08T06:03:39+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:47+01:00"
+   "le": "2026-12-08T06:03:42+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-07T06:01:50+01:00"
+   "le": "2026-12-08T06:03:45+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:55+01:00"
+   "le": "2026-12-08T06:03:48+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:01:59+01:00"
+   "le": "2026-12-08T06:03:52+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:05+01:00"
+   "le": "2026-12-08T06:03:56+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:09+01:00"
+   "le": "2026-12-08T06:03:59+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:15+01:00"
+   "le": "2026-12-08T06:04:04+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:20+01:00"
+   "le": "2026-12-08T06:04:08+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:25+01:00"
+   "le": "2026-12-08T06:04:11+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-07T06:02:30+01:00"
+   "le": "2026-12-08T06:04:15+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:34+01:00"
+   "le": "2026-12-08T06:04:19+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:39+01:00"
+   "le": "2026-12-08T06:04:23+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:44+01:00"
+   "le": "2026-12-08T06:04:26+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:49+01:00"
+   "le": "2026-12-08T06:04:30+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:02:55+01:00"
+   "le": "2026-12-08T06:04:33+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:00+01:00"
+   "le": "2026-12-08T06:04:36+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:06+01:00"
+   "le": "2026-12-08T06:04:40+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:12+01:00"
+   "le": "2026-12-08T06:04:43+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:17+01:00"
+   "le": "2026-12-08T06:04:47+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:22+01:00"
+   "le": "2026-12-08T06:04:50+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:28+01:00"
+   "le": "2026-12-08T06:04:54+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:32+01:00"
+   "le": "2026-12-08T06:04:58+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:37+01:00"
+   "le": "2026-12-08T06:05:01+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-07T06:03:42+01:00"
+   "le": "2026-12-08T06:05:05+01:00"
   }
  },
  "lues": 809,
- "retenues": 1,
+ "retenues": 4,
  "sujets": [
+  {
+   "titre": "Manifestation après attaque du métro de New York",
+   "resume": "Des protestataires marchent sur le Brooklyn Bridge en hommage à Liang Jie Cai, mort après une attaque dans le métro. L’événement suit sa disparition.",
+   "mots_cles": [
+    "métro",
+    "New York",
+    "meurtre",
+    "adolescent",
+    "Brooklyn"
+   ],
+   "mots_cles_en": [
+    "subway",
+    "New York",
+    "murder",
+    "teenager",
+    "Brooklyn"
+   ],
+   "hashtags": [
+    "nycattackjusticemeurtrebrooklynsubway",
+    "actualite"
+   ],
+   "insolite": 7,
+   "categorie": "faits_divers",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7716546388783353101",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7716546388783353101",
+     "vues": 2100000,
+     "jaime": 323900,
+     "commentaires": 5880,
+     "partages": 6371,
+     "date": 1796648515,
+     "texte": "A GoFundMe campaign honoring Liang Jie Cai, known as Jacky, has raised more than $4 million following his death after a subway attack in Brooklyn. The 42-year-old suffered a serious brain injury in the November 25 attack and died on December 4, days before his family could travel from China to be with him. Following a request from New York Mayor Zohran Mamdani, President Donald Trump approved visa",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716546388783353101?description=1&music_info=1"
+    },
+    {
+     "id": "7716668353510690079",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7716668353510690079",
+     "vues": 1000000,
+     "jaime": 41700,
+     "commentaires": 7658,
+     "partages": 4253,
+     "date": 1796676888,
+     "texte": "The 12-year-old, who police say chased and attacked 42-year-old Brooklyn chef Jie Cai Liang in a deadly assault alongside two teens, faces a maximum of 18 months in juvenile detention, Brooklyn District Attorney Eric Gonzalez announced Monday. He has been charged with murder in family court. The teen turned 13 just days after the attack. Had he been 13 at the time of the incident, he would have fa",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716668353510690079?description=1&music_info=1"
+    },
+    {
+     "id": "7716700654479133983",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7716700654479133983",
+     "vues": 1900000,
+     "jaime": 89900,
+     "commentaires": 13900,
+     "partages": 17400,
+     "date": 1796684388,
+     "texte": "“Every teenage boy has their issues.” A 20-year-old woman who describes the 13-year-old suspect in the deadly NYC subway assault as being like a nephew to her tells Fox News he “just was outside trying to have fun with his friends.” Her comments come as a grand jury votes to bring murder charges in connection with the death of 42-year-old Brooklyn chef Liang Jie Cai. Fox News has also learned that",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716700654479133983?description=1&music_info=1"
+    },
+    {
+     "id": "7716541955634777383",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7716541955634777383",
+     "vues": 3600000,
+     "jaime": 268000,
+     "commentaires": 3724,
+     "partages": 39100,
+     "date": 1796647438,
+     "texte": "Dernière minute. Les dernières infos avec @Remy Buisine au tribunal de Paris. ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716541955634777383?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "4253d75703",
+   "score": 5615,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 8600000,
+   "jaime": 723500,
+   "commentaires": 31162,
+   "hashtags_viraux": [],
+   "medias": 21,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-06T12:59:54+01:00",
+   "alias": [
+    "a00172cf49"
+   ],
+   "video_id": "20261206-142056-1"
+  },
+  {
+   "titre": "Affaire Bolloré : gifle au tribunal de Paris",
+   "resume": "Vincent Bolloré a été giflé en arrivant au tribunal parisien pour son procès en corruption. L’agresseur, non identifié, a crié qu’il était un voleur avant d’être interpellé.",
+   "mots_cles": [
+    "Bolloré",
+    "corruption",
+    "tribunal",
+    "Paris",
+    "gifle"
+   ],
+   "mots_cles_en": [
+    "Bolloré",
+    "corruption",
+    "court",
+    "Paris",
+    "slap"
+   ],
+   "hashtags": [
+    "bollorécorruptionjusticeparistribunal",
+    "actualite"
+   ],
+   "insolite": 5,
+   "categorie": "politique",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7716620752484650254",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7716620752484650254",
+     "vues": 2900000,
+     "jaime": 173300,
+     "commentaires": 2602,
+     "partages": 14400,
+     "date": 1796665805,
+     "texte": "Vincent Bolloré, a French billionaire who is on trial on breach of trust and corruption charges, was arriving at the courtroom when an unidentified man slapped him in the face and called him a thief. Bolloré has denied any wrongdoing.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716620752484650254?description=1&music_info=1"
+    },
+    {
+     "id": "7716676817393945887",
+     "compte": "cbsnews",
+     "url": "https://www.tiktok.com/@cbsnews/video/7716676817393945887",
+     "vues": 2600000,
+     "jaime": 120400,
+     "commentaires": 2575,
+     "partages": 8469,
+     "date": 1796678848,
+     "texte": "French billionaire Vincent Bolloré was slapped by a man as he arrived at a Paris courthouse to stand trial on corruption and breach of trust charges. Bolloré denies wrongdoing in the case. The man was restrained by the police and has not yet been identified. #paris #france #billionaire ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716676817393945887?description=1&music_info=1"
+    },
+    {
+     "id": "7716537049989319975",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7716537049989319975",
+     "vues": 2300000,
+     "jaime": 130700,
+     "commentaires": 4311,
+     "partages": 25300,
+     "date": 1796646286,
+     "texte": "L’homme d’affaires Vincent Bolloré a été giflé à son arrivée au tribunal, ce lundi 7 décembre à Paris. La police est intervenue pour interpeller l’agresseur, qui a ajouté « Vous êtes un voleur, vous avez volé Michel Rocard », après son geste violent. L'industriel ne semblait pas entouré d’un dispositif de sécurité. Son agresseur n'a pas encore été identifié. Vincent Bolloré, soupçonné d’avoir offe",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716537049989319975?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "460e6d5c1e",
+   "score": 1830,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 7800000,
+   "jaime": 424400,
+   "commentaires": 9488,
+   "hashtags_viraux": [
+    "paris",
+    "france",
+    "billionaire"
+   ],
+   "medias": 18,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-08T06:07:04+01:00"
+  },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
    "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original, Orange County Airport, après des révélations sur des propos racistes et homophobes de John Wayne dans un entretien de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
@@ -481,6 +662,58 @@
    "video_id": "20261205-093440-1"
   },
   {
+   "titre": "Lune : projet minier et économique géant",
+   "resume": "Les États-Unis envisagent de faire de la Lune un hub minier et manufacturier d’ici 2050, avec une économie estimée à plus de 300 milliards de dollars. Des ressources comme l’hélium-3 et l’eau seraient exploitées.",
+   "mots_cles": [
+    "Lune",
+    "minage",
+    "économie",
+    "NASA",
+    "ressources"
+   ],
+   "mots_cles_en": [
+    "Moon",
+    "mining",
+    "economy",
+    "NASA",
+    "resources"
+   ],
+   "hashtags": [
+    "luneespaceminagefuturtechnologie",
+    "actualite"
+   ],
+   "insolite": 9,
+   "categorie": "tech",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7716601356408098078",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7716601356408098078",
+     "vues": 1000000,
+     "jaime": 97400,
+     "commentaires": 9501,
+     "partages": 13000,
+     "date": 1796661295,
+     "texte": "The U.S. is exploring plans to turn the Moon into a major hub for mining and manufacturing, with the lunar economy potentially generating more than $300 billion by 2050.  The effort could unlock valuable resources such as helium-3, water and rare earth minerals.  However, major technological hurdles remain, including extreme temperatures, radiation and the challenges of operating machinery in low ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716601356408098078?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "fb28221615",
+   "score": 389,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 1000000,
+   "jaime": 97400,
+   "commentaires": 9501,
+   "hashtags_viraux": [],
+   "medias": 16,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-08T06:07:04+01:00"
+  },
+  {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
    "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
    "mots_cles": [
@@ -549,73 +782,66 @@
    "video_id": "20261204-160140-1"
   },
   {
-   "titre": "Manifestation après attaque du métro de New York",
-   "resume": "Des protestataires marchent sur le Brooklyn Bridge en hommage à Liang Jie Cai, mort après une attaque dans le métro. L’événement suit sa disparition.",
+   "titre": "Décès de Morgane après attente SAMU à Grenoble",
+   "resume": "Une jeune femme de 28 ans est morte d’embolie pulmonaire après plus d’une heure d’attente au téléphone avec le SAMU. Sa famille dénonce un dysfonctionnement du système de secours.",
    "mots_cles": [
-    "agression",
-    "métro",
-    "New York",
-    "meurtre",
-    "police"
+    "SAMU",
+    "décès",
+    "Grenoble",
+    "embolie",
+    "hôpital"
    ],
    "mots_cles_en": [
-    "assault",
-    "subway",
-    "New York",
-    "murder",
-    "NYPD"
+    "SAMU",
+    "death",
+    "Grenoble",
+    "pulmonary",
+    "embolism"
    ],
    "hashtags": [
-    "nycagressionjusticemétromeurtre"
+    "samugrenobledécèssantéjustice",
+    "actualite"
    ],
    "insolite": 6,
-   "categorie": "faits_divers",
-   "ville_france": "",
+   "categorie": "sante",
+   "ville_france": "Grenoble",
    "videos": [
     {
-     "id": "7715928878329416974",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7715928878329416974",
-     "vues": 1200000,
-     "jaime": 107800,
-     "commentaires": 5831,
-     "partages": 2092,
-     "date": 1796504700,
-     "texte": "New York City Mayor Zohran Mamdani commended the work of the NYPD following the arrests of three teenagers in connection with the brutal attack of 42-year-old chef Jie Cai Liang on a subway platform the night before Thanksgiving. Liang died more than a week after the attack. Mamdani also recognized that the attack on Liang, a Chinese immigrant, is “especially painful” for the city’s Asian American",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715928878329416974?description=1&music_info=1"
-    },
-    {
-     "id": "7716259880822246669",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7716259880822246669",
-     "vues": 1300000,
-     "jaime": 73900,
-     "commentaires": 3234,
-     "partages": 7441,
-     "date": 1796581782,
-     "texte": "A one-year-old girl was injured after being punched in the face by a man at Kings Plaza Shopping Center in Brooklyn on Saturday. Surveillance footage captured the moment the man strikes the child in the face, knocking her to the ground before fleeing the scene. The New York City Police Department is appealing to the public for information to help identify the suspect.",
+     "id": "7716514006185348391",
+     "compte": "bfmtv",
+     "url": "https://www.tiktok.com/@bfmtv/video/7716514006185348391",
+     "vues": 1900000,
+     "jaime": 221300,
+     "commentaires": 4018,
+     "partages": 30800,
+     "date": 1796640913,
+     "texte": "À 28 ans, elle meurt d'embolie pulmonaire après plus d'une heure d'attente au téléphone avec le SAMU #Morgane #SAMU #Grenoble #santé #CHU #hopital #justice #plainte",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716259880822246669?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7716514006185348391?description=1&music_info=1"
     }
    ],
-   "sous_seuils": false,
-   "id": "4253d75703",
-   "score": 203,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 2500000,
-   "jaime": 181700,
-   "commentaires": 9065,
-   "hashtags_viraux": [],
-   "medias": null,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-06T12:59:54+01:00",
-   "alias": [
-    "a00172cf49"
+   "sous_seuils": true,
+   "id": "fad83d30ee",
+   "score": 251,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 1900000,
+   "jaime": 221300,
+   "commentaires": 4018,
+   "hashtags_viraux": [
+    "morgane",
+    "samu",
+    "grenoble",
+    "santé",
+    "chu",
+    "hopital",
+    "justice",
+    "plainte"
    ],
-   "video_id": "20261206-142056-1"
+   "medias": 9,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-08T06:07:04+01:00"
   },
   {
    "titre": "Loup d'Intermarché revient avec invité surprise",
@@ -658,8 +884,8 @@
    ],
    "sous_seuils": true,
    "id": "63097ce2e9",
-   "score": 160,
-   "derniere_vue": 1796619927.1532185,
+   "score": 168,
+   "derniere_vue": 1796706415.1744535,
    "vues": 1300000,
    "jaime": 194100,
    "commentaires": 356,
@@ -669,114 +895,63 @@
    "statut": "utilise",
    "vu_le": "2026-12-07T06:05:39+01:00",
    "reserve_le": "2026-12-07T07:18:18+01:00",
-   "video_id": "20261207-072207-1"
+   "video_id": "20261207-072207-1",
+   "alias": [
+    "953bf9e77b"
+   ]
   },
   {
-   "titre": "L'intelligence artificielle franchit une nouvelle étape",
-   "resume": "Un progrès significatif dans le domaine de l’IA a été annoncé le 4 décembre. Les détails techniques et implications restent à préciser.",
+   "titre": "Homme ivre en visio lors audience judiciaire",
+   "resume": "Un accusé en audience virtuelle à Détroit a été surpris avec une bouteille de vodka visible à l’écran. Le juge a ordonné sa comparution en personne pour un délit lié à l’alcool.",
    "mots_cles": [
-    "IA",
-    "progrès",
-    "technologie",
-    "avancée",
-    "recherche"
+    "vodka",
+    "tribunal",
+    "Détroit",
+    "visio",
+    "alcool"
    ],
    "mots_cles_en": [
-    "AI",
-    "breakthrough",
-    "technology",
-    "advancement",
-    "research"
+    "vodka",
+    "court",
+    "Detroit",
+    "video",
+    "alcohol"
    ],
    "hashtags": [
-    "iatechnologiefuturinnovationprogrès"
+    "justicedetroitalcooltribunalvisio",
+    "actualite"
    ],
-   "insolite": 9,
-   "categorie": "tech",
+   "insolite": 6,
+   "categorie": "faits_divers",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715864043356982567",
-     "compte": "hugodecrypte",
-     "url": "https://www.tiktok.com/@hugodecrypte/video/7715864043356982567",
-     "vues": 1600000,
-     "jaime": 141500,
-     "commentaires": 1056,
-     "partages": 8825,
-     "date": 1796489596,
-     "texte": "(04/12) L’IA vient de franchir un cap",
+     "id": "7716733143545318686",
+     "compte": "foxnews",
+     "url": "https://www.tiktok.com/@foxnews/video/7716733143545318686",
+     "vues": 1400000,
+     "jaime": 166700,
+     "commentaires": 2792,
+     "partages": 9263,
+     "date": 1796691957,
+     "texte": "TRUMP: “This kid is an animal, okay? I don’t care if he’s 12 years old or if he’s 100 years old. He’s an animal.” President Trump calls for harsher punishment for the youngest suspect in the deadly subway beating of Brooklyn chef Jacky Liang. The suspect was just 12 at the time of the attack. “He should pay a much bigger price.” Download the FOX News app or go to FoxNews.com for more.",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715864043356982567?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7716733143545318686?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "89bcf840ad",
-   "score": 128,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 1600000,
-   "jaime": 141500,
-   "commentaires": 1056,
+   "id": "66c1a6ac8f",
+   "score": 134,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 1400000,
+   "jaime": 166700,
+   "commentaires": 2792,
    "hashtags_viraux": [],
-   "medias": 3,
+   "medias": 2,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-06T12:59:54+01:00",
-   "alias": [],
-   "video_id": "20261206-131459-1"
-  },
-  {
-   "titre": "Danseur passionné raconte 40 ans de pratique",
-   "resume": "Philippe, 66 ans, partage sa passion pour la danse depuis l’enfance. Son histoire met en lumière la persévérance et le plaisir de bouger.",
-   "mots_cles": [
-    "danse",
-    "passion",
-    "vieillesse",
-    "art",
-    "inspiration"
-   ],
-   "mots_cles_en": [
-    "dance",
-    "passion",
-    "aging",
-    "art",
-    "inspiration"
-   ],
-   "hashtags": [
-    "dansepassionvieillesseartinspiration"
-   ],
-   "insolite": 2,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715485342404529430",
-     "compte": "konbini",
-     "url": "https://www.tiktok.com/@konbini/video/7715485342404529430",
-     "vues": 1500000,
-     "jaime": 172500,
-     "commentaires": 548,
-     "partages": 79100,
-     "date": 1796497200,
-     "texte": "Il a 66 ans et danse depuis toujours. Philippe est venu nous raconter sa passion. | Passion",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715485342404529430?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "99cb4fc741",
-   "score": 108,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 1500000,
-   "jaime": 172500,
-   "commentaires": 548,
-   "hashtags_viraux": [],
-   "medias": null,
-   "tendance": null,
-   "statut": "sans_source",
-   "vu_le": "2026-12-07T06:05:39+01:00",
-   "reserve_le": "2026-12-07T16:34:51+01:00"
+   "statut": "nouveau",
+   "vu_le": "2026-12-08T06:07:04+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
@@ -900,75 +1075,59 @@
    "reserve_le": "2026-12-07T16:34:51+01:00"
   },
   {
-   "titre": "Marine Le Pen évoque invitation Tebboune à Paris",
-   "resume": "Marine Le Pen a déclaré qu’elle pourrait inviter le président algérien Abdelmadjid Tebboune à Paris si elle était élue. Elle souligne la nécessité de renforcer les liens franco-algériens.",
+   "titre": "L'intelligence artificielle franchit une nouvelle étape",
+   "resume": "Un progrès significatif dans le domaine de l’IA a été annoncé le 4 décembre. Les détails techniques et implications restent à préciser.",
    "mots_cles": [
-    "Marine Le Pen",
-    "Algérie",
-    "Tebboune",
-    "relations diplomatiques",
-    "élections"
+    "IA",
+    "avancée",
+    "technologie",
+    "recherche",
+    "futur"
    ],
    "mots_cles_en": [
-    "Marine Le Pen",
-    "Algeria",
-    "Tebboune",
-    "diplomatic relations",
-    "election"
+    "AI",
+    "breakthrough",
+    "technology",
+    "research",
+    "future"
    ],
    "hashtags": [
-    "politiquefrancealgérielependiplomatie"
+    "iatechnologieavancéefuturinnovation",
+    "actualite"
    ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "Paris",
+   "insolite": 8,
+   "categorie": "tech",
+   "ville_france": "",
    "videos": [
     {
-     "id": "7715936084869369110",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7715936084869369110",
-     "vues": 1300000,
-     "jaime": 73300,
-     "commentaires": 3866,
-     "partages": 11500,
-     "date": 1796507400,
-     "texte": "🔴 Relations France-Algérie : Marine Le Pen indique qu’elle pourrait \"inviter le président Tebboune à Paris\" si elle était élue présidente de la République. 🗣️ \"Il est nécessaire de recréer des liens avec l’Algérie\"",
+     "id": "7715864043356982567",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7715864043356982567",
+     "vues": 1600000,
+     "jaime": 144700,
+     "commentaires": 1078,
+     "partages": 9001,
+     "date": 1796489596,
+     "texte": "(04/12) L’IA vient de franchir un cap",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715936084869369110?description=1&music_info=1"
-    },
-    {
-     "id": "7715844113844735254",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7715844113844735254",
-     "vues": 1100000,
-     "jaime": 51800,
-     "commentaires": 667,
-     "partages": 10200,
-     "date": 1796493600,
-     "texte": "😲 Au Mexique, un accident rarissime s'est produit dans la station balnéaire de Cozumel : un touriste canadien de 68 ans, qui se baignait devant son hôtel, a été attaqué par un crocodile. Les autres vacanciers ont tout fait pour faire fuir l'animal, très présent dans la réserve écologique de Punta Sur, située à 20 kilomètres de l'hôtel. La victime s'en est tirée miraculeusement avec de légères bles",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715844113844735254?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7715864043356982567?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "f059e57abd",
-   "score": 87,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 2400000,
-   "jaime": 125100,
-   "commentaires": 4533,
+   "id": "89bcf840ad",
+   "score": 88,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 1600000,
+   "jaime": 144700,
+   "commentaires": 1078,
    "hashtags_viraux": [],
-   "medias": 3,
+   "medias": 6,
    "tendance": null,
    "statut": "utilise",
-   "vu_le": "2026-12-07T06:05:39+01:00",
-   "alias": [
-    "efe590712b"
-   ],
-   "reserve_le": "2026-12-07T16:34:51+01:00",
-   "video_id": "20261207-181144-1"
+   "vu_le": "2026-12-06T12:59:54+01:00",
+   "alias": [],
+   "video_id": "20261206-131459-1"
   },
   {
    "titre": "Vietnam : ami sauve motorcycliste des rails",
@@ -1036,6 +1195,63 @@
    "video_id": "20261204-214127-1"
   },
   {
+   "titre": "Marine Le Pen évoque invitation Tebboune à Paris",
+   "resume": "Marine Le Pen a déclaré qu’elle pourrait inviter le président algérien Abdelmadjid Tebboune à Paris si elle était élue. Elle souligne la nécessité de renforcer les liens franco-algériens.",
+   "mots_cles": [
+    "Le Pen",
+    "Tebboune",
+    "Algérie",
+    "relations",
+    "élection"
+   ],
+   "mots_cles_en": [
+    "Le Pen",
+    "Tebboune",
+    "Algeria",
+    "relations",
+    "election"
+   ],
+   "hashtags": [
+    "lepenalgeriepolitiquerelationselection",
+    "actualite"
+   ],
+   "insolite": 2,
+   "categorie": "politique",
+   "ville_france": "Paris",
+   "videos": [
+    {
+     "id": "7715936084869369110",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7715936084869369110",
+     "vues": 1600000,
+     "jaime": 89300,
+     "commentaires": 4550,
+     "partages": 13600,
+     "date": 1796507400,
+     "texte": "🔴 Relations France-Algérie : Marine Le Pen indique qu’elle pourrait \"inviter le président Tebboune à Paris\" si elle était élue présidente de la République. 🗣️ \"Il est nécessaire de recréer des liens avec l’Algérie\"",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715936084869369110?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "f059e57abd",
+   "score": 69,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 1600000,
+   "jaime": 89300,
+   "commentaires": 4550,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-07T06:05:39+01:00",
+   "alias": [
+    "efe590712b"
+   ],
+   "video_id": "20261207-181144-1"
+  },
+  {
    "titre": "Policiers offrent cadeaux aux enfants hospitalisés Paris",
    "resume": "Des policiers de la CRS 8 ont rendu visite à des enfants hospitalisés à l’hôpital Trousseau pour leur offrir des cadeaux. Une initiative portée par l’association *Un Cadeau pour les Nôtres*.",
    "mots_cles": [
@@ -1086,6 +1302,60 @@
    "tendance": null,
    "statut": "nouveau",
    "vu_le": "2026-12-07T06:05:39+01:00"
+  },
+  {
+   "titre": "Danseur passionné raconte 40 ans de pratique",
+   "resume": "Philippe, 66 ans, partage sa passion pour la danse depuis l’enfance. Son histoire met en lumière la persévérance et le plaisir de bouger.",
+   "mots_cles": [
+    "danse",
+    "passion",
+    "vie",
+    "persévérance",
+    "66 ans"
+   ],
+   "mots_cles_en": [
+    "dance",
+    "passion",
+    "life",
+    "perseverance",
+    "66"
+   ],
+   "hashtags": [
+    "dansepassionvieinspiration66ans",
+    "actualite"
+   ],
+   "insolite": 3,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715485342404529430",
+     "compte": "konbini",
+     "url": "https://www.tiktok.com/@konbini/video/7715485342404529430",
+     "vues": 1800000,
+     "jaime": 228000,
+     "commentaires": 713,
+     "partages": 99300,
+     "date": 1796497200,
+     "texte": "Il a 66 ans et danse depuis toujours. Philippe est venu nous raconter sa passion. | Passion",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715485342404529430?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "99cb4fc741",
+   "score": 24,
+   "derniere_vue": 1796706415.1744535,
+   "vues": 1800000,
+   "jaime": 228000,
+   "commentaires": 713,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "sans_source",
+   "vu_le": "2026-12-07T06:05:39+01:00",
+   "alias": []
   }
  ]
 }
