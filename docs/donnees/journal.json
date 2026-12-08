@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T15:19:48+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai, openrouter ; 3 vidéo(s) en réparation ; 1 sujet(s) débloqué(s)"
+  },
+  {
    "date": "2026-12-08T15:10:53+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
