@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261208-133755-1-r1",
-   "tag": "v-20261208-133755-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-133755-1-r1/buzz-20261208-133755-1-r1.mp4",
+   "id": "20261208-133755-1-r2",
+   "tag": "v-20261208-133755-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-133755-1-r2/buzz-20261208-133755-1-r2.mp4",
    "titre": "Lune : l’économie qui va exploser",
    "accroche": "LUNE : L’ÉCONOMIE QUI",
    "sujet_id": "fb28221615",
@@ -126,18 +126,18 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-08T17:15:20+01:00",
+   "cree_le": "2026-12-08T18:24:49+01:00",
    "ia_quotas": {
     "mistral": {
-     "appels": 3,
-     "refus": 22,
+     "appels": 4,
+     "refus": 26,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_minute": "0"
     },
     "gemini": {
-     "appels": 5,
+     "appels": 4,
      "refus": 1,
-     "erreurs": 2
+     "erreurs": 5
     },
     "github": {
      "appels": 0,
@@ -150,7 +150,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 3347,
+   "fabrication_s": 3308,
    "controles": {
     "note": 49,
     "lignes": [
@@ -173,24 +173,24 @@
    "couverture_ms": 81466,
    "durees": {
     "images": 0,
-    "voix": 224,
-    "montage": 762,
-    "controle_final": 1095,
-    "regles": 1035,
-    "chef": 167,
+    "voix": 71,
+    "montage": 692,
+    "controle_final": 1081,
+    "regles": 939,
+    "chef": 469,
     "reparation": 0,
-    "comparaison": 4,
-    "rangement": 43
+    "comparaison": 3,
+    "rangement": 38
    },
    "refaite": {
-    "de": "20261208-133755-1",
+    "de": "20261208-133755-1-r1",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : planche 9 : deux planches identiques de suite ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+    "remarque": "Réparation automatique d'un défaut grave : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261208-133755-1",
-   "apercu": "donnees/storyboards/20261208-133755-1-r1.json"
+   "refaite_de": "20261208-133755-1-r1",
+   "apercu": "donnees/storyboards/20261208-133755-1-r2.json"
   },
   {
    "id": "20261208-125956-1",
