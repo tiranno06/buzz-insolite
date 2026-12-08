@@ -10,11 +10,22 @@
    },
    "demande_le": "2026-12-08T12:45:11+01:00",
    "raison": "déjà 4 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  },
+  {
+   "inputs": {
+    "sujet": "fb28221615",
+    "format": "buzz",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-08T12:50:05+01:00",
+   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
   }
  ],
  "credits": {
-  "le": "2026-12-08T12:45:11+01:00",
-  "resume": "déjà 4 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  "le": "2026-12-08T12:50:05+01:00",
+  "resume": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
   "2026-11-25": [
