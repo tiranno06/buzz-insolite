@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261208-211547-1",
-   "tag": "v-20261208-211547-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-211547-1/buzz-20261208-211547-1.mp4",
+   "id": "20261208-211547-1-r1",
+   "tag": "v-20261208-211547-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-211547-1-r1/buzz-20261208-211547-1-r1.mp4",
    "titre": "Mort de Morgane après le SAMU",
    "accroche": "ELLE MEURT EN LIGNE AVEC LE S.A.M.U.",
    "sujet_id": "fad83d30ee",
@@ -24,7 +24,7 @@
     "#actualite",
     "#actu"
    ],
-   "duree": 81.7,
+   "duree": 78.8,
    "sources": [
     {
      "media": "france3-regions.franceinfo.fr",
@@ -87,10 +87,10 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
-    "planche 4 : deux planches identiques de suite"
+    "planche 15 : deux planches identiques de suite"
    ],
-   "ecrans_illustres": 18,
-   "ecrans_total": 18,
+   "ecrans_illustres": 17,
+   "ecrans_total": 17,
    "format": "buzz",
    "voix": "qwen-narrateur",
    "lieu": "Grenoble, France",
@@ -111,7 +111,6 @@
     "Yann Penverne, du syndicat Samu-Urgences, a estimé qu'il y a probablement eu un défaut d'appréciation des éléments de gravité.",
     "Stéphanie Rist, ministre de la Santé, a promis que toute la lumière serait faite.",
     "Un médecin expert a été mandaté pour analyser l'enregistrement de l'appel.",
-    "Le procureur a indiqué que les conclusions seront rendues avant six mois.",
     "Le régulateur a répondu à Morgane : « Je ne sais pas, vous avez 27 ans, vous êtes jeune et on dirait que vous êtes déjà une mamie de 90 ans. »",
     "Les symptômes d'une embolie pulmonaire chez les femmes, souvent différents de ceux des hommes, peuvent conduire à des retards de diagnostic.",
     "Le Samu de Grenoble reçoit environ 37 millions d'appels par an, mais les syndicats médicaux réclament un renforcement des effectifs et des moyens.",
@@ -129,24 +128,24 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-08T23:09:52+01:00",
+   "cree_le": "2026-12-09T00:19:36+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 4,
-     "refus": 6,
-     "erreurs": 14,
-     "restant_demandes": "998",
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 24,
+     "restant_demandes": "996",
      "limite_demandes": "1000",
      "restant_mots": "7623"
     },
     "gemini": {
-     "appels": 19,
+     "appels": 18,
      "refus": 1,
-     "erreurs": 4
+     "erreurs": 3
     },
     "mistral": {
-     "appels": 11,
-     "refus": 74,
+     "appels": 6,
+     "refus": 44,
      "erreurs": 0,
      "restant_minute": "0"
     },
@@ -161,42 +160,15 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 6846,
+   "fabrication_s": 3983,
    "controles": {
     "note": 49,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": 17,
-      "gravite": "moyen",
-      "probleme": "la dernière phrase n'est pas une question au spectateur",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 23,
-      "gravite": "moyen",
-      "probleme": "la dernière phrase n'est pas une question au spectateur",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 25,
-      "gravite": "moyen",
-      "probleme": "la dernière phrase n'est pas une question au spectateur",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
       "niveau": "regles",
-      "ecran": 23,
+      "ecran": 35,
       "gravite": "grave",
-      "probleme": "planche 4 : deux planches identiques de suite",
+      "probleme": "planche 15 : deux planches identiques de suite",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
@@ -205,36 +177,39 @@
       "niveau": "regles",
       "ecran": null,
       "gravite": "grave",
-      "probleme": "planche 4 : deux planches identiques de suite",
+      "probleme": "planche 15 : deux planches identiques de suite",
       "corrige": false,
       "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 4,
+    "corriges": 1,
     "restants": 1,
     "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 81477,
+   "couverture_ms": 78633,
    "durees": {
-    "articles": 0,
-    "ecriture": 20,
-    "texte": 344,
-    "images": 23,
-    "voix": 906,
-    "montage": 1007,
-    "controle_final": 1441,
-    "regles": 1404,
-    "chef": 149,
-    "reparation": 1499,
-    "rangement": 47
+    "images": 0,
+    "voix": 69,
+    "montage": 665,
+    "controle_final": 943,
+    "regles": 1025,
+    "chef": 150,
+    "reparation": 1074,
+    "comparaison": 6,
+    "rangement": 37
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261208-211547-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : planche 4 : deux planches identiques de suite"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261208-211547-1.json"
+   "refaite_de": "20261208-211547-1",
+   "apercu": "donnees/storyboards/20261208-211547-1-r1.json"
   },
   {
    "id": "20261208-201109-1",
