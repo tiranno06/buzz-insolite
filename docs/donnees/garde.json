@@ -32,6 +32,15 @@
    },
    "demande_le": "2026-12-08T12:50:57+01:00",
    "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  },
+  {
+   "inputs": {
+    "refaire": "20261208-072305-1",
+    "etape": "auto",
+    "origine": "reprise"
+   },
+   "demande_le": "2026-12-08T13:31:03+01:00",
+   "raison": "reprise après une machine arrêtée"
   }
  ],
  "credits": {
@@ -75,31 +84,6 @@
   ]
  },
  "reprises": {
-  "47401060770/creer (1, 0740ddcc23)": {
-   "le": "2026-12-04T21:22:19+01:00",
-   "quoi": "0740ddcc23",
-   "relance": true
-  },
-  "47385622581/creer (1, 0740ddcc23)": {
-   "le": "2026-12-04T21:22:19+01:00",
-   "quoi": "0740ddcc23",
-   "relance": false
-  },
-  "47367127469/creer (1, 64e9033e52)": {
-   "le": "2026-12-04T21:22:19+01:00",
-   "quoi": "64e9033e52",
-   "relance": true
-  },
-  "47361256239/creer (1, 0740ddcc23)": {
-   "le": "2026-12-04T21:22:19+01:00",
-   "quoi": "0740ddcc23",
-   "relance": false
-  },
-  "47418401871/creer (1, 0740ddcc23)": {
-   "le": "2026-12-04T21:37:48+01:00",
-   "quoi": "0740ddcc23",
-   "relance": false
-  },
   "47532260974/creer (1)": {
    "le": "2026-12-05T15:57:55+01:00",
    "quoi": "20261205-093440-1-r1",
@@ -179,6 +163,11 @@
    "le": "2026-12-07T20:01:54+01:00",
    "quoi": "20261207-072207-1",
    "relance": false
+  },
+  "48030896011/creer (1)": {
+   "le": "2026-12-08T13:31:03+01:00",
+   "quoi": "20261208-072305-1",
+   "relance": true
   }
  }
 }
