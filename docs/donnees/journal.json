@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T20:07:25+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-08T20:06:41+01:00",
    "niveau": "info",
    "texte": "🔁 « Le monde en 60 secondes » refaite (corriger) : note 49/100, corrige : « Réparation automatique : hashtags incorrects : #actualité #actu » — l'ancienne version est remplacée"
