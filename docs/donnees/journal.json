@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T21:22:31+01:00",
+   "niveau": "info",
+   "texte": "✅ « Lune : l’économie qui va exploser » ajoutée à la file de publication."
+  },
+  {
    "date": "2026-12-08T21:22:01+01:00",
    "niveau": "attention",
    "texte": "🛡️ « Policiers super-héros à l’hôpital » non publiée : contrôle avant publication : règle(s) non respectée(s) : vidéo de 51 s : il faut PLUS d'1 minute ; planche 9 : deux planches identiques de suite ; vidéo trop courte (52 s)"
