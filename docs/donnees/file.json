@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261208-133755-1",
-   "tag": "v-20261208-133755-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-133755-1/buzz-20261208-133755-1.mp4",
+   "id": "20261208-133755-1-r1",
+   "tag": "v-20261208-133755-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-133755-1-r1/buzz-20261208-133755-1-r1.mp4",
    "titre": "Lune : l’économie qui va exploser",
    "accroche": "LUNE : L’ÉCONOMIE QUI",
    "sujet_id": "fb28221615",
@@ -89,7 +89,6 @@
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
-    "planche 9 : deux planches identiques de suite",
     "2 questions dans la vidéo (une seule, à la fin)",
     "une seule question, à la fin (phrase 12)"
    ],
@@ -127,26 +126,18 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-08T16:15:47+01:00",
+   "cree_le": "2026-12-08T17:15:20+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 2,
-     "refus": 1,
-     "erreurs": 4,
-     "restant_demandes": "999",
-     "limite_demandes": "1000",
-     "restant_mots": "1208"
-    },
-    "gemini": {
-     "appels": 32,
-     "refus": 1,
-     "erreurs": 18
-    },
     "mistral": {
-     "appels": 22,
-     "refus": 133,
+     "appels": 3,
+     "refus": 22,
      "erreurs": 0,
      "restant_minute": "1"
+    },
+    "gemini": {
+     "appels": 5,
+     "refus": 1,
+     "erreurs": 2
     },
     "github": {
      "appels": 0,
@@ -159,117 +150,10 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 9472,
+   "fabrication_s": 3347,
    "controles": {
     "note": 49,
     "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": 3,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "LanguageTool + IA"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 21,
-      "gravite": "grave",
-      "probleme": "planche 6 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "planche 9 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 15)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "planche 8 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "planche 10 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "planche 9 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 13)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "planche 9 : deux planches identiques de suite",
-      "corrige": false,
-      "essais": 1
-     },
      {
       "niveau": "histoire",
       "ecran": null,
@@ -280,31 +164,33 @@
      }
     ],
     "sautes": [],
-    "corriges": 11,
-    "restants": 2,
-    "graves_restants": 2
+    "corriges": 0,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 81466,
    "durees": {
-    "articles": 0,
-    "ecriture": 23,
-    "texte": 304,
-    "images": 28,
-    "voix": 786,
-    "montage": 918,
-    "controle_final": 1352,
-    "regles": 1698,
-    "chef": 154,
-    "reparation": 4180,
-    "rangement": 39
+    "images": 0,
+    "voix": 224,
+    "montage": 762,
+    "controle_final": 1095,
+    "regles": 1035,
+    "chef": 167,
+    "reparation": 0,
+    "comparaison": 4,
+    "rangement": 43
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261208-133755-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : planche 9 : deux planches identiques de suite ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261208-133755-1.json",
-   "echec_publication": "2026-12-08T17:11:52+01:00 : contrôle avant publication : règle(s) non respectée(s) : planche 9 : deux planches identiques de suite ; 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 12)"
+   "refaite_de": "20261208-133755-1",
+   "apercu": "donnees/storyboards/20261208-133755-1-r1.json"
   },
   {
    "id": "20261208-125956-1",

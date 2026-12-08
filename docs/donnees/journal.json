@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T17:15:21+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Lune : l’économie qui va exploser » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : planche 9 : deux planches identiques de suite ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-08T17:12:34+01:00",
    "niveau": "info",
    "texte": "✅ « Policiers super-héros à l’hôpital » ajoutée à la file de publication."
