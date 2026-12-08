@@ -2,18 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "buzz",
-    "refaire": "20261206-174512-1-r3",
-    "etape": "auto",
-    "remarque": "Réparation automatique : hashtags incorrects : #actualité #actu",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-08T15:20:20+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
     "sujet": "66c1a6ac8f",
     "format": "buzz",
     "etape": "auto",
@@ -66,7 +54,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-08T18:57:15+01:00",
+  "le": "2026-12-08T19:34:51+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
  },
  "creation": {

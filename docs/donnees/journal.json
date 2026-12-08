@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T19:34:51+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-08T19:34:00+01:00",
    "niveau": "info",
    "texte": "🔁 « Marine Le Pen et l'Algérie » refaite (corriger) : note 49/100, corrige : « Réparation automatique : reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 14) » — l'ancienne version est remplacée"
