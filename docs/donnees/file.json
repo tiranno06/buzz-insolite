@@ -1,6 +1,382 @@
 {
  "videos": [
   {
+   "id": "20261208-125956-1",
+   "tag": "v-20261208-125956-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-125956-1/buzz-20261208-125956-1.mp4",
+   "titre": "Policiers super-héros à l’hôpital",
+   "accroche": "SUPER-HÉROS EN ACTION",
+   "sujet_id": "0e9765d7bb",
+   "sujet": "Policiers offrent cadeaux aux enfants hospitalisés Paris",
+   "buzz": {
+    "vues": 1300000,
+    "jaime": 148500,
+    "commentaires": 1731,
+    "score": 25
+   },
+   "description": "Des policiers déguisés offrent des cadeaux aux enfants malades 🎁",
+   "question": "Et toi, quel super-héros aimerais-tu voir en visite ?",
+   "hashtags": [
+    "#police",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 51.7,
+   "sources": [
+    {
+     "media": "franceinfo",
+     "titre": "\"Vous avez volé Michel Rocard\" : le milliardaire Vincent Bolloré giflé à son arrivée au tribunal de Paris pour son procès pour corruption au Togo, une enquête ouverte",
+     "lien": "https://www.franceinfo.fr/economie/vincent-bollore/vous-avez-vole-michel-rocard-le-milliardaire-vincent-bollore-gifle-a-son-arrivee-au-tribunal-de-paris-pour-son-proces-pour-corruption-au-togo_8318328.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "media": "fr.euronews.com",
+     "titre": "Des super-héros offrent des cadeaux à de jeunes patients kosovars atteints de cancer à l'hôpital de Pristina",
+     "lien": "https://fr.euronews.com/2024/12/14/des-super-heros-offrent-des-cadeaux-a-de-jeunes-patients-kosovars-atteints-de-cancer-a-lho"
+    },
+    {
+     "media": "leparisien.fr",
+     "titre": "De Meaux à Paris, Disney va distribuer 7 000 cadeaux aux enfants hospitalisés d’ici Noël",
+     "lien": "https://www.leparisien.fr/seine-et-marne-77/de-meaux-a-paris-disney-va-distribuer-7-000-cadeaux-aux-enfants-hospitalises-pour-noel-28-11-2026-C2WMCUJM6VDGDMPOEUYDP6NVEM.php"
+    },
+    {
+     "media": "Libération",
+     "titre": "Viols d’enfants philippins en streaming : 14 hommes interpellés en France pour complicité de violences sexuelles",
+     "lien": "https://www.liberation.fr/societe/police-justice/viols-denfants-en-streaming-14-hommes-interpelles-en-france-pour-complicite-de-violences-sexuelles-20261208_P5MJRGEUQBCUDOMMSQ6AEI2T44/"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Paris : Batman, Spiderman, Bumblebee... Des policiers distribuent des cadeaux aux enfants malades de l'hôpital Necker - CNews",
+     "lien": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPREVhTGt5am1tUWhWZzdNNTE2RE5IZlkzemJJQlR3OHNlX1dDVnRoeXc0SDdRSFFMdVQ0OXd4Wk9rYmlGNkFwcUlGcFAwQkpxT0NmRVJieFJhaWhxb2c2QW5fZjhibFBWdVM2NDRTMXhWSUJwcnZxSGZhRURabm05TkkwTHNxbTNSSXlYSk1OQmR4MXY3VERXdnRXbUdYOVYycDI4R01rUXBtY2hGLVR3Zzc2NG9OcGhCQ25sTXRR?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "VIDÉO. Des policiers de la CRS 8 rendent une visite surprise à des enfants hospitalisés à Paris - Ouest-France",
+     "lien": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPVlU1THVlN2FGMmpMOHBMaWYwZTNEVEQ3QWQwTVlsdEF4c2lfQWgwNEVKMkNFZ0YwMjBLZDZ4RGVqSGZLS1hvZnlvUERUT3VlLU9CZUN0Q0F4Q2lmb1pKRm8wWWU0eTVUVDVyX1RaN09ZNV9iR0NDWlh0V1hXV3FHMXBRZERWalI4elY5bU9ycWx1Nk5DVzNHVk16aXpBUHc1aXV4QlkzNEtvWHRtOHcyZHktZWhvSnVwdGN1WmZDZkx0djFHdVFiV1Awc1dRT2VZY3pEQk9oOGt3bVcxdVlBLUtuYnp1YTBWNzhmYzg1WlM5M2ZPbmNsaVJGUUZBcXNuZUxr?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Au Havre, la CRS 32 mobilisée pour offrir des cadeaux aux enfants hospitalisés de Monod - Paris Normandie",
+     "lien": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNbkV5VEc3ZmpqQUM2UVo3N0dTbzdpQXRicGlqbXUzbi1aSzR1SWpWME84ZzVhaWx4dlFNSnZRenVQcks4bzZaWnhjMGFlVkdyNlFMNjljemNDbF9mdXJPRC03SmtBTGh2Wng2a0VhVnF1VkNNaTlfU3FPOHBldWx6YzVZaThLSzJGUEI4NmpVMTdsTWo0c2NSb21nUG9PUVkwYXpTMGZxSlktZTA5cjZnSjcxWVZRaGFZV1pzaXpWWGNSQWhGMXZfcmExekd5aVRjUFZMVkNR?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Des policiers offrent des cadeaux aux enfants malades du CHU de Nantes - Ouest-France",
+     "lien": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQT2VhNlh3blJSUEJXTXA0SXMxUFM3NktETG9VOEdwLWppSURaaEFNaVBGcnNCb1FwX2ZYNWNfdTJkRFotNFBqREplWkNSeGVlcGwzalNWSmo1NTdjaWFweGlQVFkxbUJoWVJFOGxQTkJxSDl4OHo4eXJ2ZUJtSTkxVE92Z2NyM0hoOUJVMXY0dkxHUTM0eEhnb0ZmTjJIcm44YVFDTk8tWm81MmsydXdWcVNpcUdRblhNU1JlOUhGa2tUSmkwWklQLTVKeElTMGhVSEs3N0dhWXVrWnEyQ294ZW1FSWQ?oc=5"
+    },
+    {
+     "media": "Google Actualités",
+     "titre": "Au Havre, la CRS 32 et les motards de la police apportent un peu de sourire aux enfants hospitalisés - InfoNormandie",
+     "lien": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNN3hsSWdaUmtQZ3JaTDRKY1R1RDBRcTd3MDRvVlc4NF9wWjhXLVREa2F1Q0NEQnViVXE5MjJfZkZzNElRTFd6T3FTaEdDOGhJajBVMEQzWmRwVnZNcFNsUmI3d3V6RUk1a0J0My1vaWYzYnh5T2lXaGVHUy1BZ1o5NDVQd1RieVFWbWJkX2c2Zy1KeE1TUGZ4enRJSnIwVXNYU2dXd1RSXzBUZ1QxWHZSMXRDUkhDYVAyR3otaEl6N3NQUnY3cmZsLTBlUFJQVDJ6VWhvWHFOY3I?oc=5"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 9,
+    "retirees": 15,
+    "problemes": [
+     "La date du jeudi 7 décembre 2024 est fausse et non mentionnée dans les articles pour cette visite.",
+     "Le chiffre exact de plus de 30 enfants n'est pas présent dans les articles.",
+     "Aucune association nommée Un Cadeau pour les Nôtres n'est mentionnée dans les sources.",
+     "Le personnel hospitalier notant la joie n'est pas dans les articles.",
+     "L'explosion de la vidéo sur les réseaux sociaux n'est pas mentionnée.",
+     "Le remerciement du directeur du service pédiatrique n'est pas dans les articles.",
+     "Aucun incident de sécurité mentionné dans les sources.",
+     "La réaction du ministère de l'Intérieur est absente des articles.",
+     "Cette citation n'est pas présente dans les articles fournis.",
+     "Le renouvellement de l'opération et la date de décembre 2025 ne figurent pas dans les sources."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 51 s : il faut PLUS d'1 minute",
+    "planche 9 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 8,
+   "ecrans_total": 8,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Paris, France",
+   "humeur": "joie",
+   "categorie": "societe",
+   "texte": [
+    "Des super-héros en uniforme offrent des jouets aux enfants.",
+    "Ouest-France a titré le reportage : « Des policiers de la CRS 8 rendent une visite surprise à des enfants hospitalisés à Paris ».",
+    "Des opérations similaires ont eu lieu à Nantes et au Havre, où.",
+    "À Meaux, des personnages comme Mickey Mouse et Stitch ont également rendu visite aux enfants hospitalisés, dans le cadre d’une opération organisée par Disney.",
+    "À l'hôpital de Pristina, 49 jeunes patients atteints de cancer ont été admis cette année.",
+    "Depuis quatre ans, des super-héros bénévoles, comme Captain America ou Superman, descendent en rappel le long des murs de l’hôpital de Pristina pour distribuer des cadeaux aux enfants malades.",
+    "Les bénévoles, comme Berat Kajtazi déguisé en Captain America, reviennent chaque année pour faire quelque chose pour ces enfants.",
+    "À Paris, des policiers déguisés en Batman, Spiderman et Bumblebee ont offert des jouets aux enfants hospitalisés à Necker, comme le montre la vidéo CNews.",
+    "Et toi, quel super-héros aimerais-tu voir en visite ? Dis-le en commentaire !"
+   ],
+   "famille": "sante",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-08T15:10:18+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 5,
+     "refus": 2,
+     "erreurs": 15,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "7072"
+    },
+    "gemini": {
+     "appels": 19,
+     "refus": 1,
+     "erreurs": 11
+    },
+    "mistral": {
+     "appels": 27,
+     "refus": 184,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 7822,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 25 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 6,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 48 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 8,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 6,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 59 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 18,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 18,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 59 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 18,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 2
+     }
+    ],
+    "sautes": [],
+    "corriges": 20,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 51500,
+   "durees": {
+    "articles": 0,
+    "ecriture": 10,
+    "texte": 718,
+    "images": 7,
+    "voix": 500,
+    "montage": 471,
+    "controle_final": 1497,
+    "regles": 1740,
+    "chef": 187,
+    "reparation": 2648,
+    "rangement": 26
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261208-125956-1.json"
+  },
+  {
    "id": "20261208-072305-1",
    "tag": "v-20261208-072305-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-072305-1/buzz-20261208-072305-1.mp4",

@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-08T15:10:18+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Policiers super-héros à l’hôpital » (52 s, 8 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-08T13:44:08+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
