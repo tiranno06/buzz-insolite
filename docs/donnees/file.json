@@ -1,6 +1,242 @@
 {
  "videos": [
   {
+   "id": "20261208-211547-1",
+   "tag": "v-20261208-211547-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-211547-1/buzz-20261208-211547-1.mp4",
+   "titre": "Mort de Morgane après le SAMU",
+   "accroche": "ELLE MEURT EN LIGNE AVEC LE S.A.M.U.",
+   "sujet_id": "fad83d30ee",
+   "sujet": "Décès de Morgane après attente SAMU à Grenoble",
+   "buzz": {
+    "vues": 1900000,
+    "jaime": 221300,
+    "commentaires": 4018,
+    "score": 251
+   },
+   "description": "Une jeune femme de 28 ans est décédée après une heure d'attente au S.A.M.U. de Grenoble. 🚑",
+   "question": "Et toi, tu en penses quoi ?",
+   "hashtags": [
+    "#samu",
+    "#grenoble",
+    "#morgane",
+    "#samugrenobledécèssantéjustice",
+    "#actualite",
+    "#actu"
+   ],
+   "duree": 81.7,
+   "sources": [
+    {
+     "media": "france3-regions.franceinfo.fr",
+     "titre": "Mort de Morgane après un appel au Samu : \"L'erreur est de ne pas avoir pris en compte les signes de gravité\"",
+     "lien": "https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/isere/grenoble/mort-de-morgane-apres-un-appel-au-samu-l-erreur-est-de-ne-pas-avoir-pris-en-compte-les-signes-de-gravite-3462629.html"
+    },
+    {
+     "media": "ici.fr",
+     "titre": "\"Je vais mourir\", elle décède après 1h15 d’attente lors d'un appel au Samu à Grenoble, ses parents déposent plainte",
+     "lien": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/grenoble-une-etudiante-meurt-d-une-embolie-pulmonaire-lors-d-un-appel-au-samu-ses-parents-deposent-plainte-4623290"
+    },
+    {
+     "media": "lefigaro.fr",
+     "titre": "Décès d’une jeune femme malgré son appel au Samu : le parquet ordonne une expertise",
+     "lien": "https://www.lefigaro.fr/faits-divers/deces-d-une-jeune-femme-malgre-son-appel-au-samu-le-parquet-ordonne-une-expertise-20261208"
+    },
+    {
+     "media": "ledauphine.com",
+     "titre": "Grenoble Décès de Morgane, mise en attente pendant 1 h 15 par le Samu : le parquet de Grenoble rouvre l’enquête",
+     "lien": "https://www.ledauphine.com/faits-divers-justice/2026/12/07/deces-de-morgane-mise-en-attente-pendant-1-h-15-par-le-samu-le-parquet-de-grenoble-rouvre-l-enquete"
+    },
+    {
+     "media": "ici.fr",
+     "titre": "Mort de Morgane à Grenoble : son appel au Samu n'avait pas été joint au dossier lorsque l'enquête a été classée",
+     "lien": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/mort-de-morgane-a-grenoble-son-appel-au-samu-n-avait-pas-ete-joint-au-dossier-lorsque-l-enquete-a-ete-classee-4676191"
+    },
+    {
+     "media": "midilibre.fr",
+     "titre": "Mort de Morgane, 28 ans : le parquet de Grenoble rouvre l’enquête préliminaire huit mois après le décès de la femme en plein appel avec le Samu",
+     "lien": "https://www.midilibre.fr/2026/12/08/mort-de-morgane-28-ans-le-parquet-de-grenoble-rouvre-lenquete-preliminaire-huit-mois-apres-le-deces-de-la-femme-en-plein-appel-avec-le-samu-13692038.php"
+    },
+    {
+     "media": "directinfo.webmanagercenter.com",
+     "titre": "« Je suis en train de mourir » : la mort de Morgane après 1 h 14 d’attente au Samu déclenche une vive polémique en France",
+     "lien": "https://directinfo.webmanagercenter.com/2026/12/08/je-suis-en-train-de-mourir-la-mort-de-morgane-apres-1-h-14-dattente-au-samu-declenche-une-vive-polemique-en-france/"
+    },
+    {
+     "media": "lepoint.fr",
+     "titre": "« Je vais mourir » : plainte contre X après le décès de Morgane, mise en attente 1 h 15 par le Samu de Grenoble",
+     "lien": "https://www.lepoint.fr/societe/je-vais-mourir-plainte-contre-x-apres-le-deces-de-morgane-mise-en-attente-1-h-15-par-le-samu-de-TG7P4YAXOFGWJCQGDZA5KHPBB4/"
+    }
+   ],
+   "verification": {
+    "par": "groq:openai/gpt-oss-20b",
+    "corrigees": 1,
+    "retirees": 5,
+    "problemes": [
+     "non confirmé par les articles",
+     "Yann Penverne est président du syndicat des médecins urgentistes Samu-Ur(gences de France), et il a indiqué qu'il y a « probablement eu un défaut d'appréciation",
+     "Les articles ne mentionnent pas explicitement que des réformes du protocole pourraient être envisagées selon les résultats, seulement que les parents souhaitent",
+     "Les articles ne mentionnent pas que l’appel a été orienté vers la médecine générale.",
+     "Les articles ne rapportent pas de douleur thoracique ; ils mentionnent plutôt des douleurs abdominales, vomissements, difficultés respiratoires et évanouissemen",
+     "Aucun article ne parle de douleurs thoraciques ni d’une consultation chez un généraliste avant le décès.",
+     "Comme la phrase 17, aucune source ne confirme une redirection vers la médecine générale.",
+     "Les articles ne mentionnent pas de douleur thoracique ni d’un acte d’ignorance explicite de l’opérateur."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "planche 4 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 18,
+   "ecrans_total": 18,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Grenoble, France",
+   "humeur": "tension",
+   "categorie": "sante",
+   "texte": [
+    "« Je vais mourir, aidez-moi s'il vous plaît. »",
+    "2 avril 2026, 10h45, Morgane appelle le SAMU 15 à Grenoble.",
+    "L'opérateur a mis l'appel en « salle d'attente virtuelle » pendant 1h15.",
+    "L'opérateur lui a répondu qu'elle semblait être une mamie de 90 ans.",
+    "Cette mort met en lumière un possible défaut de prise en charge des urgences vitales.",
+    "L'autopsie a ensuite confirmé le décès par embolie pulmonaire massive.",
+    "Une première enquête préliminaire a été ouverte puis classée sans suite le 22 octobre 2026.",
+    "Le parquet a rouvert l'enquête le 26 novembre 2026 suite à un oubli de transcription.",
+    "Le 4 décembre, les parents ont déposé plainte pour homicide involontaire.",
+    "Hervé Gerbi, l'avocat de la famille, a organisé une conférence de presse le 7 décembre.",
+    "Le père de la victime a déclaré : « Nous, ce qu'on veut, c'est comprendre pourquoi ce régulateur n'a pas voulu écouter notre fille. »",
+    "Yann Penverne, du syndicat Samu-Urgences, a estimé qu'il y a probablement eu un défaut d'appréciation des éléments de gravité.",
+    "Stéphanie Rist, ministre de la Santé, a promis que toute la lumière serait faite.",
+    "Un médecin expert a été mandaté pour analyser l'enregistrement de l'appel.",
+    "Le procureur a indiqué que les conclusions seront rendues avant six mois.",
+    "Le régulateur a répondu à Morgane : « Je ne sais pas, vous avez 27 ans, vous êtes jeune et on dirait que vous êtes déjà une mamie de 90 ans. »",
+    "Les symptômes d'une embolie pulmonaire chez les femmes, souvent différents de ceux des hommes, peuvent conduire à des retards de diagnostic.",
+    "Le Samu de Grenoble reçoit environ 37 millions d'appels par an, mais les syndicats médicaux réclament un renforcement des effectifs et des moyens.",
+    "Et toi, tu en penses quoi ? Dis-le en commentaire !"
+   ],
+   "famille": "sante",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-08T23:09:52+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 4,
+     "refus": 6,
+     "erreurs": 14,
+     "restant_demandes": "998",
+     "limite_demandes": "1000",
+     "restant_mots": "7623"
+    },
+    "gemini": {
+     "appels": 19,
+     "refus": 1,
+     "erreurs": 4
+    },
+    "mistral": {
+     "appels": 11,
+     "refus": 74,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 1,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 6846,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 23,
+      "gravite": "moyen",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 25,
+      "gravite": "moyen",
+      "probleme": "la dernière phrase n'est pas une question au spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 23,
+      "gravite": "grave",
+      "probleme": "planche 4 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 4 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 4,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 81477,
+   "durees": {
+    "articles": 0,
+    "ecriture": 20,
+    "texte": 344,
+    "images": 23,
+    "voix": 906,
+    "montage": 1007,
+    "controle_final": 1441,
+    "regles": 1404,
+    "chef": 149,
+    "reparation": 1499,
+    "rangement": 47
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261208-211547-1.json"
+  },
+  {
    "id": "20261208-201109-1",
    "tag": "v-20261208-201109-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-201109-1/buzz-20261208-201109-1.mp4",
