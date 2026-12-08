@@ -303,7 +303,8 @@
    "refaite": null,
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261208-133755-1.json"
+   "apercu": "donnees/storyboards/20261208-133755-1.json",
+   "echec_publication": "2026-12-08T17:11:52+01:00 : contrôle avant publication : règle(s) non respectée(s) : planche 9 : deux planches identiques de suite ; 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 12)"
   },
   {
    "id": "20261208-125956-1",
