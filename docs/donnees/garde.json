@@ -17,11 +17,23 @@
    },
    "demande_le": "2026-12-08T18:56:54+01:00",
    "raison": "reprise après une machine arrêtée"
+  },
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261208-201109-1",
+    "etape": "auto",
+    "remarque": "Réparation automatique d'un défaut grave : planche 7 : deux planches identiques de suite",
+    "origine": "reparation",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-08T22:50:47+01:00",
+   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
   }
  ],
  "credits": {
-  "le": "2026-12-08T21:11:36+01:00",
-  "resume": "✅ IA disponibles : mistral, groq, gemini ; voient : gemini, mistral"
+  "le": "2026-12-08T22:50:47+01:00",
+  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
   "2026-11-25": [
