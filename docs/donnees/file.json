@@ -1636,9 +1636,9 @@
    "reparations": 1
   },
   {
-   "id": "20261206-174512-1-r3",
-   "tag": "v-20261206-174512-1-r3",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r3/buzz-20261206-174512-1-r3.mp4",
+   "id": "20261206-174512-1-r4",
+   "tag": "v-20261206-174512-1-r4",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261206-174512-1-r4/buzz-20261206-174512-1-r4.mp4",
    "titre": "Le monde en 60 secondes",
    "accroche": "LE MONDE EN 60",
    "sujet_id": "monde60-20261206",
@@ -1756,18 +1756,18 @@
    "conflits": [],
    "gabarit": "proces",
    "essai": false,
-   "cree_le": "2026-12-07T20:24:00+01:00",
+   "cree_le": "2026-12-08T20:06:40+01:00",
    "ia_quotas": {
     "mistral": {
-     "appels": 3,
-     "refus": 22,
+     "appels": 4,
+     "refus": 26,
      "erreurs": 0,
-     "restant_minute": "0"
+     "restant_minute": "1"
     },
     "gemini": {
-     "appels": 8,
+     "appels": 10,
      "refus": 1,
-     "erreurs": 1
+     "erreurs": 5
     },
     "github": {
      "appels": 0,
@@ -1780,7 +1780,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 1128,
+   "fabrication_s": 1717,
    "controles": {
     "note": 49,
     "lignes": [
@@ -1803,25 +1803,24 @@
    "couverture_ms": 73445,
    "durees": {
     "images": 0,
-    "voix": 69,
-    "montage": 506,
-    "controle_final": 136,
-    "regles": 200,
-    "chef": 152,
+    "voix": 72,
+    "montage": 906,
+    "controle_final": 181,
+    "regles": 303,
+    "chef": 166,
     "reparation": 0,
-    "comparaison": 2,
-    "rangement": 45
+    "comparaison": 3,
+    "rangement": 67
    },
    "refaite": {
-    "de": "20261206-174512-1-r2",
+    "de": "20261206-174512-1-r3",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : hashtags incorrects : #actualité #actu"
+    "remarque": "Réparation automatique : hashtags incorrects : #actualité #actu"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261206-174512-1-r2",
-   "apercu": "donnees/storyboards/20261206-174512-1-r3.json",
-   "reparations": 1
+   "refaite_de": "20261206-174512-1-r3",
+   "apercu": "donnees/storyboards/20261206-174512-1-r4.json"
   },
   {
    "id": "20261206-153119-1-r4",
