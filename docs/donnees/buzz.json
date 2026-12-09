@@ -1,6 +1,6 @@
 {
  "maj": "2026-12-09T06:10:46+01:00",
- "alertes_maj": 1796835139.647516,
+ "alertes_maj": 1796839333.7375875,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
@@ -930,7 +930,7 @@
   {
    "id": "al-e55148f0",
    "titre": "Séisme de magnitude 3,6 près de Colma (Californie)",
-   "resume": "Un séisme de magnitude 3,6 a frappé près de Colma (Californie) le 09/12 à 16 h 06 (heure universelle), à 10 km de profondeur, selon l'USGS. Ressenti par plus de 4473 personnes.",
+   "resume": "Un séisme de magnitude 3,6 a frappé près de Colma (Californie) le 09/12 à 16 h 06 (heure universelle), à 10 km de profondeur, selon l'USGS. Ressenti par plus de 4915 personnes.",
    "mots_cles": [
     "séisme",
     "tremblement de terre",
@@ -956,7 +956,7 @@
    "jaime": 0,
    "commentaires": 0,
    "score": 177,
-   "derniere_vue": 1796835135.1285465,
+   "derniere_vue": 1796839302.5171864,
    "alerte": {
     "source": "USGS",
     "type": "seisme",
