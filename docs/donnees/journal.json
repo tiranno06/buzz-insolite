@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T08:58:32+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-09T08:58:18+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261208-201109-1-r2 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
@@ -994,11 +999,6 @@
    "date": "2026-12-04T22:31:37+01:00",
    "niveau": "info",
    "texte": "↩️ « Nvidia : Jensen Huang sous feu » retirée de la file de publication."
-  },
-  {
-   "date": "2026-12-04T22:31:00+01:00",
-   "niveau": "info",
-   "texte": "✅ « Nvidia : Jensen Huang sous feu » ajoutée à la file de publication."
   }
  ]
 }
