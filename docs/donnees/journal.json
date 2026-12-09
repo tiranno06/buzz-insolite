@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T14:58:23+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-09T14:08:42+01:00",
    "niveau": "info",
    "texte": "🔁 « AfD Saxe-Anhalt Vrai ou Faux » refaite (corriger) : note 90/100, corrige : « Réparation automatique d'un défaut grave : planche 8 : deux planches identiques de suite ; planche 9 : deux planches identiques de suite ; planche 10 : deux planches identiques de suite » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-12-05T09:29:44+01:00",
    "niveau": "info",
    "texte": "🗑️ « Un héros sauve un ami des rails » supprimée."
-  },
-  {
-   "date": "2026-12-05T09:29:42+01:00",
-   "niveau": "info",
-   "texte": "🗑️ « Nvidia : Jensen Huang sous feu » supprimée."
   }
  ]
 }

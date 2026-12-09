@@ -303,5 +303,65 @@
   }
  ],
  "sujets_remis": 1,
- "resume": "⚠️ En panne : github, cerebras, cloudflare, zai, openrouter"
+ "resume": "⚠️ En panne : github, cerebras, cloudflare, zai, openrouter",
+ "essai_nuit": {
+  "le": "2026-12-09T14:58:22+01:00",
+  "resultats": [
+   {
+    "nom": "Tests du code (montage compris)",
+    "ok": true,
+    "detail": "Ran 483 tests in 658.272s  OK (skipped=2)",
+    "duree_s": 660.2
+   },
+   {
+    "nom": "Voix d'homme (Qwen3, par défaut)",
+    "ok": true,
+    "detail": "2.6 s de voix",
+    "duree_s": 25.9
+   },
+   {
+    "nom": "Voix d'homme de secours (Chatterbox)",
+    "ok": true,
+    "detail": "3.6 s de voix",
+    "duree_s": 46.7
+   },
+   {
+    "nom": "Calage des mots (Whisper)",
+    "ok": true,
+    "detail": "7 mots entendus",
+    "duree_s": 0.3
+   },
+   {
+    "nom": "Téléchargement d'une vidéo TikTok d'origine",
+    "ok": true,
+    "detail": "@cbsnews : 58 s",
+    "duree_s": 2.0
+   },
+   {
+    "nom": "Recadrage et agrandissement (OpenCV)",
+    "ok": true,
+    "detail": "visage : 0.6039999723434448, photo agrandie",
+    "duree_s": 0.9
+   },
+   {
+    "nom": "Orthographe (LanguageTool)",
+    "ok": true,
+    "detail": "1 faute(s) vue(s)",
+    "duree_s": 0.7
+   },
+   {
+    "nom": "IA qui écrit",
+    "ok": true,
+    "detail": "mistral:ministral-14b-2512",
+    "duree_s": 65.3
+   },
+   {
+    "nom": "IA qui voit",
+    "ok": true,
+    "detail": "gemini:gemini-flash-lite-latest",
+    "duree_s": 20.9
+   }
+  ],
+  "ok": true
+ }
 }
