@@ -1,6 +1,327 @@
 {
  "videos": [
   {
+   "id": "20261209-180737-1",
+   "tag": "v-20261209-180737-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-180737-1/buzz-20261209-180737-1.mp4",
+   "titre": "Carton rouge pour un rat",
+   "accroche": "EXPULSÉ POUR AVOIR TIRÉ SUR UN RAT",
+   "sujet_id": "863bb16386",
+   "sujet": "Joueur expulsé pour tir sur rat en Arabie",
+   "buzz": {
+    "vues": 1500000,
+    "jaime": 144900,
+    "commentaires": 3246,
+    "score": 197
+   },
+   "description": "Un joueur amateur a pris un carton rouge pour avoir frappé un rat en Arabie saoudite ! 🐀⚽",
+   "question": "Et toi, tu penses que l'arbitre a eu raison de mettre ce carton rouge ?",
+   "hashtags": [
+    "#football",
+    "#sport",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 51.8,
+   "sources": [
+    {
+     "media": "Euronews",
+     "titre": "Arabie saoudite : une frappe des Houthis sur la Kingdom Tower de Riyad fait 13 blessés",
+     "lien": "https://fr.euronews.com/2026/12/09/arabie-saoudite-une-frappe-des-houthis-sur-la-kingdom-tower-de-riyad-fait-13-blesses"
+    },
+    {
+     "media": "newsable.asianetnews.com",
+     "titre": "WATCH: Referee in Saudi Arabia Sends Off Player for Kicking a Rat During Mini-Football Match",
+     "lien": "https://newsable.asianetnews.com/world/watch-referee-in-saudi-arabia-sends-off-player-for-kicking-a-rat-during-a-mini-football-match-articleshow-ttodv0b"
+    },
+    {
+     "media": "netafrique.net",
+     "titre": "Insolite : Un joueur reçoit un carton rouge après avoir donné un coup de pied à un rat en plein match",
+     "lien": "https://netafrique.net/insolite-un-joueur-recoit-un-carton-rouge-apres-avoir-donne-un-coup-de-pied-a-un-rat-en-plein-match/"
+    },
+    {
+     "media": "kickoff.com",
+     "titre": "Player shown a red for booting a rat",
+     "lien": "https://www.kickoff.com/psl/lifestyle/player-shown-a-red-for-booting-a-rat"
+    },
+    {
+     "media": "infos.rtl.lu",
+     "titre": "Carton rougeLe geste horrible d'un footballeur en Arabie Saoudite",
+     "lien": "https://infos.rtl.lu/lifestyle/insolite/le-geste-horrible-dun-footballeur-en-arabie-saoudite-259498513"
+    },
+    {
+     "media": "marca.com",
+     "titre": "Mouse runs onto Saudi soccer pitch before player is shown a red card moments later",
+     "lien": "https://www.marca.com/en/football/2026/12/06/mouse-runs-onto-saudi-soccer-pitch-before-player-is-shown-red-card-moments-later-video.html"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 2,
+    "retirees": 4,
+    "problemes": [
+     "La phrase utilise un langage familier (« direct ») et une formulation incorrecte (« carton rouge direct » au lieu de « carton rouge »). De plus, elle ne précise",
+     "La date est incorrecte : *The Sun* n'est pas mentionné dans les articles comme ayant relayé l'information le 6 décembre 2026.",
+     "La date est incorrecte : *Al Bawaba* n'est pas mentionné dans les articles comme ayant publié l'affaire le 7 décembre 2026.",
+     "Les articles ne mentionnent pas un « débat intense » mais des réactions contrastées ou des discussions sur les réseaux sociaux.",
+     "La phrase est hors sujet (elle s'adresse directement au spectateur) et n'est pas un fait vérifiable.",
+     "La phrase est une répétition exacte de la phrase 12 et ne contient pas d'information supplémentaire. Elle est aussi une question rhétorique qui n'est pas à juge",
+     "Hors sujet : la phrase est une question directe au spectateur, ce qui est interdit selon les règles."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "écran 13 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 13 sans image (écran de texte)",
+    "vidéo de 51 s : il faut PLUS d'1 minute"
+   ],
+   "ecrans_illustres": 12,
+   "ecrans_total": 13,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Arabie saoudite",
+   "humeur": "joie",
+   "categorie": "insolite",
+   "texte": [
+    "Il prend un carton rouge direct pour avoir envoyé un rat en tribunes !",
+    "Un rat a envahi la pelouse en pleine partie.",
+    "Il a asséné un violent coup de pied au rongeur.",
+    "Il a reçu un carton rouge pour avoir violemment frappé un rat qui a été projeté vers les spectateurs.",
+    "Le rat a été projeté en direction de la zone des spectateurs et de la touche.",
+    "L'arbitre a immédiatement sorti un carton rouge direct à l'encontre du joueur.",
+    "Le footballeur est apparu totalement sidéré et a tenté de s'expliquer auprès de l'officiel.",
+    "Il a argumenté qu'il cherchait simplement à dégager le terrain pour que le jeu reprenne.",
+    "La scène a été filmée et largement partagée sur les réseaux sociaux, notamment sur la plateforme X.",
+    "Cette séquence a suscité des réactions contrastées parmi les internautes.",
+    "Certains utilisateurs ont salué une sanction contre la cruauté envers les animaux.",
+    "D'autres ont estimé que la sanction était excessive pour un simple rat.",
+    "Aucun rapport officiel ni déclaration des organisateurs n’a confirmé les motifs exacts du carton rouge, laissant place aux interprétations.",
+    "Et toi, tu penses que l'arbitre a eu raison de mettre ce carton rouge ? Dis-le en commentaire !"
+   ],
+   "famille": "sport",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 19,
+    "vu": "au crépuscule, éclairage public allumé ; ville ; 3 × voiture intact (bas cote) ; repères visibles : « FAISAL BAHATTAB », « Brut. » ; pendant : "
+   },
+   "conflits": [],
+   "gabarit": "sport",
+   "essai": false,
+   "cree_le": "2026-12-09T20:38:09+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 6,
+     "restant_demandes": "1000",
+     "limite_demandes": "1000",
+     "restant_mots": "8000"
+    },
+    "gemini": {
+     "appels": 41,
+     "refus": 1,
+     "erreurs": 12
+    },
+    "mistral": {
+     "appels": 43,
+     "refus": 272,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 1,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 9031,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 16,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 50 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 1,
+      "prises": 2,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 30,
+      "gravite": "grave",
+      "probleme": "écran 13 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "écran 14 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 32,
+      "gravite": "grave",
+      "probleme": "écran 15 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "écran 16 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "écran 13 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 32,
+      "gravite": "grave",
+      "probleme": "écran 14 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "écran 15 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 32,
+      "gravite": "grave",
+      "probleme": "écran 13 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "écran 14 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 57 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 33,
+      "gravite": "grave",
+      "probleme": "écran 13 sans image (écran de texte)",
+      "corrige": false,
+      "essais": 2
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 51 s : il faut PLUS d'1 minute",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 14,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 51633,
+   "durees": {
+    "articles": 0,
+    "ecriture": 52,
+    "texte": 337,
+    "voix": 581,
+    "images": 641,
+    "montage": 750,
+    "controle_final": 2465,
+    "regles": 173,
+    "chef": 176,
+    "reparation": 4022,
+    "rangement": 22
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261209-180737-1.json"
+  },
+  {
    "id": "20261209-082719-1-r2",
    "tag": "v-20261209-082719-1-r2",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-082719-1-r2/buzz-20261209-082719-1-r2.mp4",
