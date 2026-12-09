@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T11:06:18+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-09T11:06:04+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261208-201109-1-r2 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 2/2)."
@@ -994,11 +999,6 @@
    "date": "2026-12-05T06:06:09+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 11 sujet(s) au-dessus des seuils — en tête : « Nvidia : audition sénatoriale sur espionnage chinois »"
-  },
-  {
-   "date": "2026-12-04T22:37:42+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Un héros sauve un ami des rails » (74 s, 19 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }
