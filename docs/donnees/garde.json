@@ -2,15 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "refaire": "20261208-072305-1",
-    "etape": "auto",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-08T18:56:54+01:00",
-   "raison": "reprise après une machine arrêtée"
-  },
-  {
-   "inputs": {
     "format": "buzz",
     "refaire": "20261208-201109-1",
     "etape": "auto",
@@ -23,7 +14,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-08T22:51:23+01:00",
+  "le": "2026-12-09T02:28:22+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
