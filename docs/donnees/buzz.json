@@ -1,334 +1,151 @@
 {
- "maj": "2026-12-08T06:08:37+01:00",
- "alertes_maj": 1796792716.085808,
+ "maj": "2026-12-09T06:10:46+01:00",
+ "alertes_maj": 1796793046.2484522,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:27+01:00"
+   "le": "2026-12-09T06:05:09+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:31+01:00"
+   "le": "2026-12-09T06:05:16+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:35+01:00"
+   "le": "2026-12-09T06:05:21+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:39+01:00"
+   "le": "2026-12-09T06:05:27+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:42+01:00"
+   "le": "2026-12-09T06:05:33+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-08T06:03:45+01:00"
+   "le": "2026-12-09T06:05:38+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:48+01:00"
+   "le": "2026-12-09T06:05:43+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:52+01:00"
+   "le": "2026-12-09T06:05:49+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:56+01:00"
+   "le": "2026-12-09T06:05:55+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:03:59+01:00"
+   "le": "2026-12-09T06:06:00+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:04+01:00"
+   "le": "2026-12-09T06:06:04+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:08+01:00"
+   "le": "2026-12-09T06:06:09+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:11+01:00"
+   "le": "2026-12-09T06:06:14+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-08T06:04:15+01:00"
+   "le": "2026-12-09T06:06:19+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:19+01:00"
+   "le": "2026-12-09T06:06:25+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:23+01:00"
+   "le": "2026-12-09T06:06:31+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:26+01:00"
+   "le": "2026-12-09T06:06:36+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:30+01:00"
+   "le": "2026-12-09T06:06:43+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:33+01:00"
+   "le": "2026-12-09T06:06:49+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:36+01:00"
+   "le": "2026-12-09T06:06:54+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:40+01:00"
+   "le": "2026-12-09T06:07:00+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:43+01:00"
+   "le": "2026-12-09T06:07:06+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:47+01:00"
+   "le": "2026-12-09T06:07:11+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:50+01:00"
+   "le": "2026-12-09T06:07:16+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:54+01:00"
+   "le": "2026-12-09T06:07:22+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:04:58+01:00"
+   "le": "2026-12-09T06:07:28+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:05:01+01:00"
+   "le": "2026-12-09T06:07:34+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-08T06:05:05+01:00"
+   "le": "2026-12-09T06:07:39+01:00"
   }
  },
  "lues": 809,
  "retenues": 4,
  "sujets": [
-  {
-   "titre": "Manifestation après attaque du métro de New York",
-   "resume": "Des protestataires marchent sur le Brooklyn Bridge en hommage à Liang Jie Cai, mort après une attaque dans le métro. L’événement suit sa disparition.",
-   "mots_cles": [
-    "métro",
-    "New York",
-    "meurtre",
-    "adolescent",
-    "Brooklyn"
-   ],
-   "mots_cles_en": [
-    "subway",
-    "New York",
-    "murder",
-    "teenager",
-    "Brooklyn"
-   ],
-   "hashtags": [
-    "nycattackjusticemeurtrebrooklynsubway",
-    "actualite"
-   ],
-   "insolite": 7,
-   "categorie": "faits_divers",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7716546388783353101",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7716546388783353101",
-     "vues": 2100000,
-     "jaime": 323900,
-     "commentaires": 5880,
-     "partages": 6371,
-     "date": 1796648515,
-     "texte": "A GoFundMe campaign honoring Liang Jie Cai, known as Jacky, has raised more than $4 million following his death after a subway attack in Brooklyn. The 42-year-old suffered a serious brain injury in the November 25 attack and died on December 4, days before his family could travel from China to be with him. Following a request from New York Mayor Zohran Mamdani, President Donald Trump approved visa",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716546388783353101?description=1&music_info=1"
-    },
-    {
-     "id": "7716668353510690079",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7716668353510690079",
-     "vues": 1000000,
-     "jaime": 41700,
-     "commentaires": 7658,
-     "partages": 4253,
-     "date": 1796676888,
-     "texte": "The 12-year-old, who police say chased and attacked 42-year-old Brooklyn chef Jie Cai Liang in a deadly assault alongside two teens, faces a maximum of 18 months in juvenile detention, Brooklyn District Attorney Eric Gonzalez announced Monday. He has been charged with murder in family court. The teen turned 13 just days after the attack. Had he been 13 at the time of the incident, he would have fa",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716668353510690079?description=1&music_info=1"
-    },
-    {
-     "id": "7716700654479133983",
-     "compte": "foxnews",
-     "url": "https://www.tiktok.com/@foxnews/video/7716700654479133983",
-     "vues": 1900000,
-     "jaime": 89900,
-     "commentaires": 13900,
-     "partages": 17400,
-     "date": 1796684388,
-     "texte": "“Every teenage boy has their issues.” A 20-year-old woman who describes the 13-year-old suspect in the deadly NYC subway assault as being like a nephew to her tells Fox News he “just was outside trying to have fun with his friends.” Her comments come as a grand jury votes to bring murder charges in connection with the death of 42-year-old Brooklyn chef Liang Jie Cai. Fox News has also learned that",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716700654479133983?description=1&music_info=1"
-    },
-    {
-     "id": "7716541955634777383",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7716541955634777383",
-     "vues": 3600000,
-     "jaime": 268000,
-     "commentaires": 3724,
-     "partages": 39100,
-     "date": 1796647438,
-     "texte": "Dernière minute. Les dernières infos avec @Remy Buisine au tribunal de Paris. ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716541955634777383?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "4253d75703",
-   "score": 5615,
-   "derniere_vue": 1796706415.1744535,
-   "vues": 8600000,
-   "jaime": 723500,
-   "commentaires": 31162,
-   "hashtags_viraux": [],
-   "medias": 21,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-06T12:59:54+01:00",
-   "alias": [
-    "a00172cf49"
-   ],
-   "video_id": "20261206-142056-1"
-  },
-  {
-   "titre": "Affaire Bolloré : gifle au tribunal de Paris",
-   "resume": "Vincent Bolloré a été giflé en arrivant au tribunal parisien pour son procès en corruption. L’agresseur, non identifié, a crié qu’il était un voleur avant d’être interpellé.",
-   "mots_cles": [
-    "Bolloré",
-    "corruption",
-    "tribunal",
-    "Paris",
-    "gifle"
-   ],
-   "mots_cles_en": [
-    "Bolloré",
-    "corruption",
-    "court",
-    "Paris",
-    "slap"
-   ],
-   "hashtags": [
-    "bollorécorruptionjusticeparistribunal",
-    "actualite"
-   ],
-   "insolite": 5,
-   "categorie": "politique",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7716620752484650254",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7716620752484650254",
-     "vues": 2900000,
-     "jaime": 173300,
-     "commentaires": 2602,
-     "partages": 14400,
-     "date": 1796665805,
-     "texte": "Vincent Bolloré, a French billionaire who is on trial on breach of trust and corruption charges, was arriving at the courtroom when an unidentified man slapped him in the face and called him a thief. Bolloré has denied any wrongdoing.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716620752484650254?description=1&music_info=1"
-    },
-    {
-     "id": "7716676817393945887",
-     "compte": "cbsnews",
-     "url": "https://www.tiktok.com/@cbsnews/video/7716676817393945887",
-     "vues": 2600000,
-     "jaime": 120400,
-     "commentaires": 2575,
-     "partages": 8469,
-     "date": 1796678848,
-     "texte": "French billionaire Vincent Bolloré was slapped by a man as he arrived at a Paris courthouse to stand trial on corruption and breach of trust charges. Bolloré denies wrongdoing in the case. The man was restrained by the police and has not yet been identified. #paris #france #billionaire ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716676817393945887?description=1&music_info=1"
-    },
-    {
-     "id": "7716537049989319975",
-     "compte": "leparisien",
-     "url": "https://www.tiktok.com/@leparisien/video/7716537049989319975",
-     "vues": 2300000,
-     "jaime": 130700,
-     "commentaires": 4311,
-     "partages": 25300,
-     "date": 1796646286,
-     "texte": "L’homme d’affaires Vincent Bolloré a été giflé à son arrivée au tribunal, ce lundi 7 décembre à Paris. La police est intervenue pour interpeller l’agresseur, qui a ajouté « Vous êtes un voleur, vous avez volé Michel Rocard », après son geste violent. L'industriel ne semblait pas entouré d’un dispositif de sécurité. Son agresseur n'a pas encore été identifié. Vincent Bolloré, soupçonné d’avoir offe",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716537049989319975?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "460e6d5c1e",
-   "score": 1830,
-   "derniere_vue": 1796706415.1744535,
-   "vues": 7800000,
-   "jaime": 424400,
-   "commentaires": 9488,
-   "hashtags_viraux": [
-    "paris",
-    "france",
-    "billionaire"
-   ],
-   "medias": 18,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-08T06:07:04+01:00",
-   "reserve_le": "2026-12-08T07:20:10+01:00",
-   "video_id": "20261208-072305-1"
-  },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
    "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original, Orange County Airport, après des révélations sur des propos racistes et homophobes de John Wayne dans un entretien de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
@@ -466,15 +283,42 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715946576778251542?description=1&music_info=1"
+    },
+    {
+     "id": "7717026636067048717",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7717026636067048717",
+     "vues": 2200000,
+     "jaime": 127700,
+     "commentaires": 5185,
+     "partages": 8106,
+     "date": 1796760304,
+     "texte": "After the NYPD released surveillance video and an image of a suspect, they arrested a 32-year-old man for allegedly hitting a 1-year-old girl in Brooklyn on Saturday.",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717026636067048717?description=1&music_info=1"
+    },
+    {
+     "id": "7716541955634777383",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7716541955634777383",
+     "vues": 4200000,
+     "jaime": 306300,
+     "commentaires": 4350,
+     "partages": 42900,
+     "date": 1796647438,
+     "texte": "Dernière minute. Les dernières infos avec @Remy Buisine au tribunal de Paris. ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716541955634777383?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
    "id": "d19dd7a2f0",
-   "score": 1465,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 19400000,
-   "jaime": 1164100,
-   "commentaires": 46766,
+   "score": 1662,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 25800000,
+   "jaime": 1598100,
+   "commentaires": 56301,
    "hashtags_viraux": [
     "johnwayne",
     "airport",
@@ -499,9 +343,71 @@
     "2e99e3e77d",
     "3a74859c97",
     "cefe90e931",
-    "32559d1b89"
+    "32559d1b89",
+    "4253d75703",
+    "a00172cf49"
    ],
    "video_id": "20261205-093626-1"
+  },
+  {
+   "titre": "Allemagne : extrême droite au pouvoir régional",
+   "resume": "L'AfD, parti d'extrême droite, a remporté les élections en Saxe-Anhalt, devenant pour la première fois depuis 1945 à la tête d'un gouvernement régional. Ses opposants dénoncent son idéologie extrémiste.",
+   "mots_cles": [
+    "AfD",
+    "Saxe-Anhalt",
+    "extrême droite",
+    "Allemagne",
+    "élections"
+   ],
+   "mots_cles_en": [
+    "AfD",
+    "Saxony-Anhalt",
+    "far-right",
+    "Germany",
+    "elections"
+   ],
+   "hashtags": [
+    "allemagne",
+    "afd",
+    "extrêmedroite",
+    "politique",
+    "electionsrégionales"
+   ],
+   "insolite": 7,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7716906381726584086",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7716906381726584086",
+     "vues": 3700000,
+     "jaime": 366100,
+     "commentaires": 17000,
+     "partages": 46900,
+     "date": 1796732268,
+     "texte": "Lawmakers in Germany's state of Saxony-Anhalt have voted for an AfD leader to become state premier, the first time the far-right has won control of a regional government since World War Two. Political opponents had sought to prevent an AfD victory, warning that the party is extremist. #Germany #SaxonyAnhalt #Politics #BBCNews",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716906381726584086?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "29dcbee0dd",
+   "score": 1040,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 3700000,
+   "jaime": 366100,
+   "commentaires": 17000,
+   "hashtags_viraux": [
+    "germany",
+    "saxonyanhalt",
+    "politics",
+    "bbcnews"
+   ],
+   "medias": 15,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T06:09:39+01:00"
   },
   {
    "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
@@ -640,15 +546,43 @@
      "texte": "Embattled Nvidia CEO Jensen Huang appeared on Capitol Hill today for his first public Senate hearing on whether or not he compromised his company during an affair with an alleged Chinese spy. Massachusetts Senator Elizabeth Warren wasted no time going in on Huang, saying, 'You've been selling some of our most sensitive technology to China and to companies tied to China's military for years. You se",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715108982876114190?description=1&music_info=1"
+    },
+    {
+     "id": "7716537049989319975",
+     "compte": "leparisien",
+     "url": "https://www.tiktok.com/@leparisien/video/7716537049989319975",
+     "vues": 2500000,
+     "jaime": 138600,
+     "commentaires": 4570,
+     "partages": 26100,
+     "date": 1796646286,
+     "texte": "L’homme d’affaires Vincent Bolloré a été giflé à son arrivée au tribunal, ce lundi 7 décembre à Paris. La police est intervenue pour interpeller l’agresseur, qui a ajouté « Vous êtes un voleur, vous avez volé Michel Rocard », après son geste violent. L'industriel ne semblait pas entouré d’un dispositif de sécurité. Son agresseur n'a pas encore été identifié. Vincent Bolloré, soupçonné d’avoir offe",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716537049989319975?description=1&music_info=1"
+    },
+    {
+     "id": "7716549172983303457",
+     "compte": "lemondefr",
+     "url": "https://www.tiktok.com/@lemondefr/video/7716549172983303457",
+     "vues": 1500000,
+     "jaime": 213600,
+     "commentaires": 1951,
+     "partages": 30000,
+     "date": 1796649096,
+     "texte": "L’homme d’affaires, Vincent Bolloré, est jugé pour corruption et complicité d’abus de confiance. Il est accusé d’avoir conseillé les chefs d’Etat du Togo et de la Guinée en échange d’avantages dont aurait bénéficié le groupe Bolloré.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716549172983303457?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "ce7d12b9e5",
    "score": 413,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 9000000,
-   "jaime": 730000,
-   "commentaires": 14032,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 13000000,
+   "jaime": 1082200,
+   "commentaires": 20553,
    "hashtags_viraux": [],
    "medias": null,
    "tendance": null,
@@ -659,35 +593,108 @@
     "1a6285202f",
     "ec66ce8674",
     "05d4f11cae",
-    "da39dd2948"
+    "da39dd2948",
+    "460e6d5c1e"
    ],
    "video_id": "20261205-093440-1"
   },
   {
-   "titre": "Lune : projet minier et économique géant",
-   "resume": "Les États-Unis envisagent de faire de la Lune un hub minier et manufacturier d’ici 2050, avec une économie estimée à plus de 300 milliards de dollars. Des ressources comme l’hélium-3 et l’eau seraient exploitées.",
+   "titre": "Cannabis classé cancérigène par l'OMS",
+   "resume": "L'agence de recherche sur le cancer de l'OMS a qualifié la fumée de cannabis de 'probablement cancérigène', avec des liens avérés au cancer testiculaire. Les preuves biologiques et en laboratoire renforcent cette classification.",
    "mots_cles": [
-    "Lune",
-    "minage",
-    "économie",
-    "NASA",
-    "ressources"
+    "OMS",
+    "cannabis",
+    "cancer",
+    "santé",
+    "classification"
    ],
    "mots_cles_en": [
-    "Moon",
-    "mining",
-    "economy",
-    "NASA",
-    "resources"
+    "WHO",
+    "cannabis",
+    "cancer",
+    "health",
+    "classification"
    ],
    "hashtags": [
-    "luneespaceminagefuturtechnologie",
-    "actualite"
+    "santé",
+    "cannabis",
+    "oms",
+    "cancer",
+    "addiction"
    ],
-   "insolite": 9,
-   "categorie": "tech",
+   "insolite": 4,
+   "categorie": "sante",
    "ville_france": "",
    "videos": [
+    {
+     "id": "7716879638013791501",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7716879638013791501",
+     "vues": 1800000,
+     "jaime": 142300,
+     "commentaires": 5476,
+     "partages": 22600,
+     "date": 1796726130,
+     "texte": "The World Health Organization’s cancer research agency has classified smoking cannabis as ‘probably carcinogenic to humans’ following a review of scientific evidence. Researchers found limited evidence linking cannabis smoking to testicular cancer, alongside stronger laboratory and biological evidence suggesting potential cancer-causing effects. The assessment applies specifically to smoking canna",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716879638013791501?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "07774ba677",
+   "score": 393,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 1800000,
+   "jaime": 142300,
+   "commentaires": 5476,
+   "hashtags_viraux": [],
+   "medias": 22,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T06:09:39+01:00"
+  },
+  {
+   "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
+   "resume": "Un développeur a créé une application permettant aux utilisateurs de Spotify de trouver des 'Audio Twins', des inconnus partageant les mêmes goûts musicaux via leurs résultats Spotify Wrapped. Le site rencontre un vif succès.",
+   "mots_cles": [
+    "Spotify",
+    "Audio Twins",
+    "musique",
+    "Wrapped",
+    "réseaux sociaux"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Audio Twins",
+    "music",
+    "Wrapped",
+    "social media"
+   ],
+   "hashtags": [
+    "spotify",
+    "audiotwins",
+    "musique",
+    "réseaux",
+    "culture"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1900000,
+     "jaime": 204300,
+     "commentaires": 720,
+     "partages": 5218,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    },
     {
      "id": "7716601356408098078",
      "compte": "dailymail",
@@ -702,19 +709,31 @@
      "lecteur": "https://www.tiktok.com/player/v1/7716601356408098078?description=1&music_info=1"
     }
    ],
-   "sous_seuils": false,
-   "id": "fb28221615",
+   "sous_seuils": true,
+   "id": "45a81d06b0",
    "score": 389,
    "derniere_vue": 1796706415.1744535,
-   "vues": 1000000,
-   "jaime": 97400,
-   "commentaires": 9501,
-   "hashtags_viraux": [],
-   "medias": 16,
+   "vues": 2900000,
+   "jaime": 301700,
+   "commentaires": 10221,
+   "hashtags_viraux": [
+    "mamdani",
+    "nyc",
+    "newyork",
+    "spotify",
+    "spotifywrapped"
+   ],
+   "medias": 9,
    "tendance": null,
    "statut": "utilise",
-   "vu_le": "2026-12-08T06:07:04+01:00",
-   "video_id": "20261208-133755-1"
+   "vu_le": "2026-12-06T04:52:36+01:00",
+   "alias": [
+    "398070c698",
+    "1a22667a50",
+    "fb28221615"
+   ],
+   "reserve_le": "2026-12-06T15:28:38+01:00",
+   "video_id": "20261206-153119-1"
   },
   {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
@@ -849,61 +868,172 @@
    "video_id": "20261208-230004-1"
   },
   {
-   "titre": "Loup d'Intermarché revient avec invité surprise",
-   "resume": "Le court-métrage de Noël d’Intermarché met en scène le loup mal-aimé accompagné d’un invité inattendu. Ce personnage revient pour une nouvelle aventure humoristique.",
+   "titre": "Joueur expulsé pour tir sur rat en Arabie",
+   "resume": "Un footballeur amateur a été exclu d'un match en Arabie Saoudite pour avoir tiré sur un rat. L'incident, filmé, a provoqué des réactions virales sur les réseaux sociaux.",
    "mots_cles": [
-    "Intermarché",
-    "loup",
-    "Noël",
-    "publicité",
+    "football",
+    "Arabie Saoudite",
+    "rat",
+    "expulsion",
     "humour"
    ],
    "mots_cles_en": [
-    "Intermarché",
-    "wolf",
-    "Christmas",
-    "advertisement",
+    "football",
+    "Saudi Arabia",
+    "rat",
+    "red card",
     "humor"
    ],
    "hashtags": [
-    "intermarchénoëllouppublicitéhumour"
+    "foot",
+    "arabiesaoudite",
+    "insolite",
+    "humour",
+    "sport"
    ],
-   "insolite": 5,
-   "categorie": "culture",
+   "insolite": 8,
+   "categorie": "insolite",
    "ville_france": "",
    "videos": [
     {
-     "id": "7716092684800232726",
-     "compte": "ouestfrance",
-     "url": "https://www.tiktok.com/@ouestfrance/video/7716092684800232726",
-     "vues": 1300000,
-     "jaime": 194100,
-     "commentaires": 356,
-     "partages": 6121,
-     "date": 1796542821,
-     "texte": "Il est de retour et il n'est pas seul ! Le loup « mal aimé » d'Intermarché apparaît de nouveau dans le court métrage de Noël diffusé samedi 5 décembre par l'enseigne. Mais cette fois il a un invité surprise qui lui donne du fil à retordre. En voici quelques extraits.",
+     "id": "7716884270978977046",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7716884270978977046",
+     "vues": 1500000,
+     "jaime": 144900,
+     "commentaires": 3246,
+     "partages": 21500,
+     "date": 1796727121,
+     "texte": "Pendant un match de football amateur en Arabie Saoudite, un joueur a été expulsé pour avoir tiré dans un rat.",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716092684800232726?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7716884270978977046?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "63097ce2e9",
-   "score": 168,
-   "derniere_vue": 1796706415.1744535,
-   "vues": 1300000,
-   "jaime": 194100,
-   "commentaires": 356,
+   "id": "863bb16386",
+   "score": 197,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 1500000,
+   "jaime": 144900,
+   "commentaires": 3246,
    "hashtags_viraux": [],
-   "medias": 10,
+   "medias": 9,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-07T06:05:39+01:00",
-   "reserve_le": "2026-12-07T07:18:18+01:00",
-   "video_id": "20261207-072207-1",
-   "alias": [
-    "953bf9e77b"
-   ]
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T06:09:39+01:00"
+  },
+  {
+   "titre": "Lion de montagne près école en Californie",
+   "resume": "Un lion a été repéré à quelques mètres d'une enfant se rendant à son école primaire en Californie. Les autorités ont lancé une alerte sécurité dans le quartier après cette rencontre inattendue.",
+   "mots_cles": [
+    "lion",
+    "Calabasas",
+    "Californie",
+    "enfant",
+    "sécurité"
+   ],
+   "mots_cles_en": [
+    "mountain lion",
+    "Calabasas",
+    "California",
+    "child",
+    "safety"
+   ],
+   "hashtags": [
+    "animaux",
+    "californie",
+    "sécurité",
+    "insolite",
+    "nature"
+   ],
+   "insolite": 9,
+   "categorie": "animaux",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717009184058871070",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7717009184058871070",
+     "vues": 3000000,
+     "jaime": 442500,
+     "commentaires": 2760,
+     "partages": 51100,
+     "date": 1796756244,
+     "texte": "Security footage captured the tense moment a mountain lion was spotted just steps away from a child walking to her elementary school in Calabasas, California. The close encounter prompted officials to issue a public safety alert in the surrounding neighborhood. Read more at the link in bio.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717009184058871070?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "da07d49339",
+   "score": 176,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 3000000,
+   "jaime": 442500,
+   "commentaires": 2760,
+   "hashtags_viraux": [],
+   "medias": 1,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T06:09:39+01:00"
+  },
+  {
+   "titre": "MrBeast détient des captifs selon analyse",
+   "resume": "Un podcasteur néo-zélandais affirme que Jimmy Donaldson (MrBeast) aurait en moyenne 4,7 personnes en captivité par jour sur ses vidéos. La moitié de ses contenus impliqueraient des situations de confinement.",
+   "mots_cles": [
+    "MrBeast",
+    "captivité",
+    "vidéos",
+    "controverses",
+    "réseaux"
+   ],
+   "mots_cles_en": [
+    "MrBeast",
+    "captivity",
+    "videos",
+    "controversy",
+    "socialmedia"
+   ],
+   "hashtags": [
+    "mrbeast",
+    "controverses",
+    "réseaux",
+    "insolite",
+    "videos"
+   ],
+   "insolite": 8,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717061732664921358",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717061732664921358",
+     "vues": 2600000,
+     "jaime": 275100,
+     "commentaires": 2331,
+     "partages": 43900,
+     "date": 1796768481,
+     "texte": "According to a New Zealand podcaster who crunched the numbers, Jimmy Donaldson aka MrBeast has averaged 4.7 people in captivity on any given day over the past five years. In an interview with Wired, the podcaster named Cameron said, 'It turns out about half of his videos are about someone being locked up in some form or another, which is crazy to think about.' The numbers spiked during the filming",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717061732664921358?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e2b6001844",
+   "score": 173,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 2600000,
+   "jaime": 275100,
+   "commentaires": 2331,
+   "hashtags_viraux": [],
+   "medias": 2,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T06:09:39+01:00"
   },
   {
    "titre": "Homme ivre en visio lors audience judiciaire",
@@ -960,97 +1090,47 @@
    "video_id": "20261208-201109-1"
   },
   {
-   "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
-   "resume": "Un développeur a créé une application permettant aux utilisateurs de Spotify de trouver des 'Audio Twins', des inconnus partageant les mêmes goûts musicaux via leurs résultats Spotify Wrapped. Le site rencontre un vif succès.",
+   "titre": "Loup d'Intermarché revient avec invité surprise",
+   "resume": "Le court-métrage de Noël d’Intermarché met en scène le loup mal-aimé accompagné d’un invité inattendu. Ce personnage revient pour une nouvelle aventure humoristique.",
    "mots_cles": [
-    "Spotify",
-    "Audio Twins",
-    "musique",
-    "Wrapped",
-    "réseaux sociaux"
+    "Intermarché",
+    "loup",
+    "Noël",
+    "publicité",
+    "humour"
    ],
    "mots_cles_en": [
-    "Spotify",
-    "Audio Twins",
-    "music",
-    "Wrapped",
-    "social media"
+    "Intermarché",
+    "wolf",
+    "Christmas",
+    "advert",
+    "humor"
    ],
    "hashtags": [
-    "spotify",
-    "audiotwins",
-    "musique",
-    "réseaux",
-    "culture"
+    "intermarché",
+    "noël",
+    "humour",
+    "publicité",
+    "loup"
    ],
-   "insolite": 6,
+   "insolite": 7,
    "categorie": "culture",
    "ville_france": "",
    "videos": [
     {
-     "id": "7715101372097613069",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
-     "vues": 1900000,
-     "jaime": 204300,
-     "commentaires": 720,
-     "partages": 5218,
-     "date": 1796312035,
-     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "id": "7716092684800232726",
+     "compte": "ouestfrance",
+     "url": "https://www.tiktok.com/@ouestfrance/video/7716092684800232726",
+     "vues": 1800000,
+     "jaime": 250200,
+     "commentaires": 521,
+     "partages": 7578,
+     "date": 1796542821,
+     "texte": "Il est de retour et il n'est pas seul ! Le loup « mal aimé » d'Intermarché apparaît de nouveau dans le court métrage de Noël diffusé samedi 5 décembre par l'enseigne. Mais cette fois il a un invité surprise qui lui donne du fil à retordre. En voici quelques extraits.",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "45a81d06b0",
-   "score": 103,
-   "derniere_vue": 1796558379.0154173,
-   "vues": 1900000,
-   "jaime": 204300,
-   "commentaires": 720,
-   "hashtags_viraux": [
-    "mamdani",
-    "nyc",
-    "newyork",
-    "spotify",
-    "spotifywrapped"
-   ],
-   "medias": 9,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-06T04:52:36+01:00",
-   "alias": [
-    "398070c698",
-    "1a22667a50"
-   ],
-   "reserve_le": "2026-12-06T15:28:38+01:00",
-   "video_id": "20261206-153119-1"
-  },
-  {
-   "titre": "Trump confond dates des élections américaines 2026",
-   "resume": "Donald Trump a tenu un discours de campagne comme si les élections de mi-mandat 2026 n’avaient pas eu lieu, évoquant des pertes de sièges pour les républicains.",
-   "mots_cles": [
-    "Trump",
-    "élections",
-    "2026",
-    "discours",
-    "politique"
-   ],
-   "mots_cles_en": [
-    "Trump",
-    "election",
-    "2026",
-    "speech",
-    "politics"
-   ],
-   "hashtags": [
-    "trumpélectionsusapolitique2026"
-   ],
-   "insolite": 3,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
+     "lecteur": "https://www.tiktok.com/player/v1/7716092684800232726?description=1&music_info=1"
+    },
     {
      "id": "7715991488345148686",
      "compte": "cnn",
@@ -1067,18 +1147,22 @@
     }
    ],
    "sous_seuils": true,
-   "id": "fe0e36b001",
-   "score": 94,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 1200000,
-   "jaime": 87100,
-   "commentaires": 4971,
+   "id": "63097ce2e9",
+   "score": 100,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 3000000,
+   "jaime": 337300,
+   "commentaires": 5492,
    "hashtags_viraux": [],
-   "medias": 7,
+   "medias": 10,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "utilise",
    "vu_le": "2026-12-07T06:05:39+01:00",
-   "deja_remis": true
+   "alias": [
+    "953bf9e77b",
+    "fe0e36b001"
+   ],
+   "video_id": "20261207-072207-1"
   },
   {
    "titre": "L'intelligence artificielle franchit une nouvelle étape",
@@ -1172,15 +1256,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715437067999644967?description=1&music_info=1"
+    },
+    {
+     "id": "7716917292541496598",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7716917292541496598",
+     "vues": 2300000,
+     "jaime": 192900,
+     "commentaires": 4800,
+     "partages": 53400,
+     "date": 1796734808,
+     "texte": "Children under 16 will be barred from having social media accounts such as YouTube, TikTok and Instagram in the UK from 26 May next year. #SocialMedia #SocialMediaBan #Teenagers #Apps #TikTok #School #News #BBCNews",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716917292541496598?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "64e9033e52",
-   "score": 70,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 1400000,
-   "jaime": 107400,
-   "commentaires": 798,
+   "score": 74,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 3700000,
+   "jaime": 300300,
+   "commentaires": 5598,
    "hashtags_viraux": [
     "sinformersurtiktok",
     "leparisien"
@@ -1196,7 +1294,8 @@
     "5e8c093fe8",
     "6dd4114277",
     "db2bd6ccd2",
-    "980d20bed1"
+    "980d20bed1",
+    "461b99bae5"
    ],
    "video_id": "20261204-214127-1"
   },
