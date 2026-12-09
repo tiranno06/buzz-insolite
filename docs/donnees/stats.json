@@ -1,16 +1,16 @@
 {
- "maj": "2026-12-09T21:42:46+01:00",
+ "maj": "2026-12-10T00:44:00+01:00",
  "videos_mesurees": 3,
- "vues_total": 1072,
- "vues_mediane": 381,
+ "vues_total": 1073,
+ "vues_mediane": 382,
  "heures": [],
  "meilleures_heures": [],
  "formats": [
   {
    "nom": "buzz",
    "videos": 3,
-   "vues_moyennes": 357,
-   "vues_mediane": 381
+   "vues_moyennes": 358,
+   "vues_mediane": 382
   }
  ],
  "categories": [],
@@ -27,20 +27,20 @@
   {
    "nom": "#insolite",
    "videos": 3,
-   "vues_moyennes": 357,
-   "vues_mediane": 381
+   "vues_moyennes": 358,
+   "vues_mediane": 382
   },
   {
    "nom": "#actu",
    "videos": 3,
-   "vues_moyennes": 357,
-   "vues_mediane": 381
+   "vues_moyennes": 358,
+   "vues_mediane": 382
   },
   {
    "nom": "#buzz",
    "videos": 3,
-   "vues_moyennes": 357,
-   "vues_mediane": 381
+   "vues_moyennes": 358,
+   "vues_mediane": 382
   }
  ],
  "top": [
@@ -51,16 +51,16 @@
    "jaime": 3,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-09T21:42:46+01:00"
+   "maj": "2026-12-10T00:44:00+01:00"
   },
   {
    "id": "20261204-160140-1",
    "titre": "Buffett laisse 160 milliards... À qui ?",
-   "vues": 381,
+   "vues": 382,
    "jaime": 6,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-09T21:42:46+01:00"
+   "maj": "2026-12-10T00:44:00+01:00"
   },
   {
    "id": "20261205-093440-1-r11",
@@ -69,7 +69,7 @@
    "jaime": 2,
    "commentaires": 1,
    "partages": 0,
-   "maj": "2026-12-09T21:42:46+01:00"
+   "maj": "2026-12-10T00:44:00+01:00"
   }
  ],
  "chaine": "buzz.insolite",
