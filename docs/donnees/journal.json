@@ -1,6 +1,26 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T18:06:33+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « Cannabis classé cancérigène par l'OMS » : vidéo impossible après 4 tentatives (sujet suivant)"
+  },
+  {
+   "date": "2026-12-09T18:02:40+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Cannabis classé cancérigène par l'OMS » : étape ratée ('duree') — reprise 4/4 à cette étape en mode secours"
+  },
+  {
+   "date": "2026-12-09T17:58:49+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Cannabis classé cancérigène par l'OMS » : étape ratée ('duree') — reprise 3/4 à cette étape"
+  },
+  {
+   "date": "2026-12-09T17:54:59+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Cannabis classé cancérigène par l'OMS » : étape ratée ('duree') — reprise 2/4 à cette étape"
+  },
+  {
    "date": "2026-12-09T17:52:19+01:00",
    "niveau": "attention",
    "texte": "🚨 Alerte officielle (USGS) : « Séisme de magnitude 3,6 près de Colma (Californie) » ajoutée aux sujets."
@@ -979,26 +999,6 @@
    "date": "2026-12-05T12:53:00+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
-  },
-  {
-   "date": "2026-12-05T11:28:50+01:00",
-   "niveau": "info",
-   "texte": "✅ « John Wayne effacé du nom » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-12-05T11:28:39+01:00",
-   "niveau": "attention",
-   "texte": "🛡️ « Nvidia espionnage chinois » non publiée : contrôle avant publication : règle(s) non respectée(s) : écran 17 : « vous » au lieu de « tu »"
-  },
-  {
-   "date": "2026-12-05T11:27:08+01:00",
-   "niveau": "info",
-   "texte": "✅ « Nvidia espionnage chinois » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-12-05T11:23:40+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « John Wayne effacé du nom » (67 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }
