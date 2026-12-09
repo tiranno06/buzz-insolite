@@ -645,9 +645,9 @@
    "reparations": 1
   },
   {
-   "id": "20261208-211547-1-r3",
-   "tag": "v-20261208-211547-1-r3",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-211547-1-r3/buzz-20261208-211547-1-r3.mp4",
+   "id": "20261208-211547-1-r4",
+   "tag": "v-20261208-211547-1-r4",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-211547-1-r4/buzz-20261208-211547-1-r4.mp4",
    "titre": "Mort de Morgane après le SAMU",
    "accroche": "ELLE MEURT EN LIGNE AVEC LE S.A.M.U.",
    "sujet_id": "fad83d30ee",
@@ -729,9 +729,7 @@
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "planche 6 : deux planches identiques de suite"
-   ],
+   "regles_non_respectees": [],
    "ecrans_illustres": 15,
    "ecrans_total": 15,
    "format": "buzz",
@@ -769,16 +767,16 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-09T02:27:41+01:00",
+   "cree_le": "2026-12-09T19:35:28+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 1,
-     "refus": 16,
+     "refus": 14,
      "erreurs": 0,
      "restant_minute": "0"
     },
     "gemini": {
-     "appels": 3,
+     "appels": 5,
      "refus": 1,
      "erreurs": 1
     },
@@ -788,53 +786,43 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 4,
-     "refus": 4,
+     "appels": 1,
+     "refus": 1,
      "erreurs": 0
     }
    },
-   "fabrication_s": 1204,
+   "fabrication_s": 2773,
    "controles": {
-    "note": 49,
-    "lignes": [
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "planche 6 : deux planches identiques de suite",
-      "corrige": false,
-      "essais": 1
-     }
-    ],
+    "note": 100,
+    "lignes": [],
     "sautes": [],
     "corriges": 0,
-    "restants": 1,
-    "graves_restants": 1
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 68971,
    "durees": {
     "images": 0,
-    "voix": 99,
-    "montage": 591,
-    "controle_final": 73,
-    "regles": 222,
-    "chef": 167,
+    "voix": 72,
+    "montage": 932,
+    "controle_final": 1464,
+    "regles": 60,
+    "chef": 178,
     "reparation": 0,
-    "comparaison": 3,
-    "rangement": 34
+    "comparaison": 4,
+    "rangement": 43
    },
    "refaite": {
-    "de": "20261208-211547-1-r2",
+    "de": "20261208-211547-1-r3",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : planche 6 : deux planches identiques de suite"
+    "remarque": "Réparation automatique : planche 6 : deux planches identiques de suite"
    },
    "pire": [],
-   "statut": "a_verifier",
-   "refaite_de": "20261208-211547-1-r2",
-   "apercu": "donnees/storyboards/20261208-211547-1-r3.json",
-   "reparations": 1
+   "statut": "nouvelle",
+   "refaite_de": "20261208-211547-1-r3",
+   "apercu": "donnees/storyboards/20261208-211547-1-r4.json"
   },
   {
    "id": "20261208-201109-1-r2",

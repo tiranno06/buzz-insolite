@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T19:35:29+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Mort de Morgane après le SAMU » refaite (corriger) : note 100/100, corrige : « Réparation automatique : planche 6 : deux planches identiques de suite » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-09T18:46:05+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
@@ -994,11 +999,6 @@
    "date": "2026-12-05T15:57:55+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261205-093440-1-r1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
-  },
-  {
-   "date": "2026-12-05T14:34:53+01:00",
-   "niveau": "attention",
-   "texte": "🚨 Alerte officielle (USGS) : « Séisme de magnitude 4,0 près de Manhattan Beach (Californie) » ajoutée aux sujets."
   }
  ]
 }
