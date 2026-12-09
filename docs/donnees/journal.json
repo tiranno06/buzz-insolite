@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T18:46:05+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-09T18:45:33+01:00",
    "niveau": "erreur",
    "texte": "❌ « 20261208-230004-1 » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
@@ -994,11 +999,6 @@
    "date": "2026-12-05T14:34:53+01:00",
    "niveau": "attention",
    "texte": "🚨 Alerte officielle (USGS) : « Séisme de magnitude 4,0 près de Manhattan Beach (Californie) » ajoutée aux sujets."
-  },
-  {
-   "date": "2026-12-05T13:15:52+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Nvidia : le patron avoue tout au Sénat » refaite (texte) : note 75/100 — l'ancienne version est remplacée"
   }
  ]
 }
