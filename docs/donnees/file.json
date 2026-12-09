@@ -574,9 +574,9 @@
    "apercu": "donnees/storyboards/20261208-211547-1-r3.json"
   },
   {
-   "id": "20261208-201109-1-r1",
-   "tag": "v-20261208-201109-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-201109-1-r1/buzz-20261208-201109-1-r1.mp4",
+   "id": "20261208-201109-1-r2",
+   "tag": "v-20261208-201109-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-201109-1-r2/buzz-20261208-201109-1-r2.mp4",
    "titre": "Bouteille de vodka en visio judiciaire",
    "accroche": "BOUTEILLE EN VISION",
    "sujet_id": "66c1a6ac8f",
@@ -595,7 +595,7 @@
     "#actualite",
     "#actu"
    ],
-   "duree": 51.9,
+   "duree": 57.1,
    "sources": [
     {
      "media": "BFMTV",
@@ -651,12 +651,13 @@
     ]
    },
    "verifie": true,
-   "credits": [],
+   "credits": [
+    "Law&amp;Crime Network / Wikimedia Commons, Public domain"
+   ],
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
-    "vidéo de 51 s : il faut PLUS d'1 minute",
-    "planche 11 : deux planches identiques de suite"
+    "vidéo de 57 s : il faut PLUS d'1 minute"
    ],
    "ecrans_illustres": 10,
    "ecrans_total": 10,
@@ -670,8 +671,8 @@
     "9 novembre, Tyre Green apparaît en visioconférence devant le tribunal de Detroit.",
     "Selon CBS News Detroit, Tyre Green était en attente lors de cette procédure pour un délit mineur, mais le juge Sean Perkins a immédiatement remarqué l’objet suspect à l’écran",
     "Le juge Perkins, visiblement perplexe, a interrompu son travail pour demander à Tyre Green de montrer la bouteille de plus près, révélant qu’elle était en réalité à moitié pleine",
-    "la prochaine audience de Tyre Green est fixée au dix-sept décembre, mais aucun détail n’a été communiqué sur son déroulement",
     "L’audience virtuelle concernait un délit d’alcool, une infraction mineure.",
+    "Le tribunal du 36ᵉ district de Détroit n’a pas encore précisé si Tyre Green risque une amende ou une peine de prison pour cette infraction mineure, mais son cas pourrait servir d’exemple pour renforcer les contrôles visuels lors des audiences virtuelles.",
     "Le 36th District Court rappelle que les audiences virtuelles suivent les mêmes règles que les audiences physiques.",
     "La bouteille est apparue à l'écran.",
     "Tyre Green a tenté d’expliquer qu’il ignorait être à l’audience et qu’il croyait la bouteille vide.",
@@ -690,11 +691,11 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-09T04:43:11+01:00",
+   "cree_le": "2026-12-09T07:24:10+01:00",
    "ia_quotas": {
     "mistral": {
-     "appels": 17,
-     "refus": 81,
+     "appels": 19,
+     "refus": 102,
      "erreurs": 0,
      "restant_minute": "1"
     },
@@ -702,6 +703,14 @@
      "appels": 0,
      "refus": 2,
      "erreurs": 2
+    },
+    "groq": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 23,
+     "restant_demandes": "997",
+     "limite_demandes": "1000",
+     "restant_mots": "7601"
     },
     "github": {
      "appels": 0,
@@ -712,17 +721,9 @@
      "appels": 1,
      "refus": 1,
      "erreurs": 0
-    },
-    "groq": {
-     "appels": 0,
-     "refus": 0,
-     "erreurs": 7,
-     "restant_demandes": "999",
-     "limite_demandes": "1000",
-     "restant_mots": "7171"
     }
    },
-   "fabrication_s": 4036,
+   "fabrication_s": 7199,
    "controles": {
     "note": 49,
     "lignes": [
@@ -730,32 +731,23 @@
       "niveau": "video",
       "ecran": null,
       "gravite": "grave",
-      "probleme": "vidéo de 53 s : pas plus d'1 minute (pas payée par TikTok)",
+      "probleme": "vidéo de 51 s : pas plus d'1 minute (pas payée par TikTok)",
       "corrige": true,
       "essais": 1,
       "solution": "2 phrase(s) de faits ajoutée(s)"
      },
      {
       "niveau": "regles",
-      "ecran": 32,
-      "gravite": "grave",
-      "probleme": "écran 13 : même fait que l'écran 6 (« La prochaine audience de Tyre Green est  »)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "planche 4 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
       "ecran": 31,
+      "gravite": "grave",
+      "probleme": "écran 5 : phrase HORS SUJET (« la prochaine audience de Tyre Green est prévue pou »)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
       "gravite": "grave",
       "probleme": "planche 12 : deux planches identiques de suite",
       "corrige": true,
@@ -767,83 +759,48 @@
       "ecran": null,
       "gravite": "grave",
       "probleme": "vidéo de 57 s : il faut PLUS d'1 minute",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "planche 4 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 31,
-      "gravite": "grave",
-      "probleme": "planche 12 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "vidéo de 56 s : il faut PLUS d'1 minute",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 31,
-      "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
       "corrige": false,
-      "essais": 2
+      "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 9,
+    "corriges": 3,
     "restants": 1,
     "graves_restants": 1
    },
    "reprises": 0,
-   "preuves": [],
-   "couverture_ms": 51676,
+   "preuves": [
+    {
+     "ecran": 6,
+     "page": "https://commons.wikimedia.org/?curid=199183722",
+     "licence": "Public domain",
+     "auteur": "Law&amp;Crime Network",
+     "titre": "",
+     "credit": "Law&amp;Crime Network / Wikimedia Commons, Public domain",
+     "releve_le": "2026-12-09T07:24:10+01:00"
+    }
+   ],
+   "couverture_ms": 56900,
    "durees": {
     "images": 0,
     "voix": 67,
-    "montage": 373,
-    "controle_final": 850,
-    "regles": 632,
-    "chef": 127,
-    "reparation": 1944,
-    "comparaison": 2,
-    "rangement": 24
+    "montage": 676,
+    "controle_final": 1456,
+    "regles": 2356,
+    "chef": 81,
+    "reparation": 2366,
+    "comparaison": 129,
+    "rangement": 49
    },
    "refaite": {
-    "de": "20261208-201109-1",
+    "de": "20261208-201109-1-r1",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : planche 7 : deux planches identiques de suite"
+    "remarque": "Réparation automatique d'un défaut grave : planche 11 : deux planches identiques de suite"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261208-201109-1",
-   "apercu": "donnees/storyboards/20261208-201109-1-r1.json"
+   "refaite_de": "20261208-201109-1-r1",
+   "apercu": "donnees/storyboards/20261208-201109-1-r2.json"
   },
   {
    "id": "20261208-133755-1-r2",

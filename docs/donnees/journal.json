@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T07:24:10+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Bouteille de vodka en visio judiciaire » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : planche 11 : deux planches identiques de suite » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-09T07:20:57+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
@@ -994,11 +999,6 @@
    "date": "2026-12-04T22:27:27+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 20 sujet(s) au-dessus des seuils — en tête : « Affaire Jensen Huang : Nvidia sous pression au Sénat »"
-  },
-  {
-   "date": "2026-12-04T22:27:26+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Nvidia : Jensen Huang sous feu » (60 s, 15 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }
