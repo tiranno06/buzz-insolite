@@ -23,10 +23,22 @@
    },
    "demande_le": "2026-12-09T17:34:02+01:00",
    "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  },
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261209-082719-1-r1",
+    "etape": "auto",
+    "remarque": "Réparation automatique : mots mal prononcés",
+    "origine": "reparation",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-09T17:34:07+01:00",
+   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
   }
  ],
  "credits": {
-  "le": "2026-12-09T17:34:02+01:00",
+  "le": "2026-12-09T17:34:07+01:00",
   "resume": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
