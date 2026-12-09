@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T17:52:19+01:00",
+   "niveau": "attention",
+   "texte": "🚨 Alerte officielle (USGS) : « Séisme de magnitude 3,6 près de Colma (Californie) » ajoutée aux sujets."
+  },
+  {
    "date": "2026-12-09T17:39:01+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
@@ -994,11 +999,6 @@
    "date": "2026-12-05T11:23:40+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « John Wayne effacé du nom » (67 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-12-05T11:20:18+01:00",
-   "niveau": "attention",
-   "texte": "🛡️ « Nvidia espionnage chinois » non publiée : contrôle avant publication : règle(s) non respectée(s) : écran 17 : « vous » au lieu de « tu »"
   }
  ]
 }

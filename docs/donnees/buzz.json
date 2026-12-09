@@ -1,6 +1,6 @@
 {
  "maj": "2026-12-09T06:10:46+01:00",
- "alertes_maj": 1796831432.877884,
+ "alertes_maj": 1796835139.647516,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
@@ -926,6 +926,54 @@
    "statut": "en_cours",
    "vu_le": "2026-12-09T06:09:39+01:00",
    "reserve_le": "2026-12-09T16:28:07+01:00"
+  },
+  {
+   "id": "al-e55148f0",
+   "titre": "Séisme de magnitude 3,6 près de Colma (Californie)",
+   "resume": "Un séisme de magnitude 3,6 a frappé près de Colma (Californie) le 09/12 à 16 h 06 (heure universelle), à 10 km de profondeur, selon l'USGS. Ressenti par plus de 4473 personnes.",
+   "mots_cles": [
+    "séisme",
+    "tremblement de terre",
+    "Colma",
+    "Californie"
+   ],
+   "mots_cles_en": [
+    "earthquake",
+    "magnitude 3.56",
+    "Colma",
+    "CA"
+   ],
+   "hashtags": [
+    "seisme",
+    "tremblementdeterre",
+    "californie"
+   ],
+   "insolite": 3,
+   "categorie": "catastrophe",
+   "ville_france": "",
+   "videos": [],
+   "vues": 0,
+   "jaime": 0,
+   "commentaires": 0,
+   "score": 177,
+   "derniere_vue": 1796835135.1285465,
+   "alerte": {
+    "source": "USGS",
+    "type": "seisme",
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75475941",
+    "id": "nc75475941",
+    "lat": 37.6619987487793,
+    "lon": -122.502334594727,
+    "date": "2026-12-09T16:06:47.990000+00:00",
+    "magnitude": 3.56,
+    "profondeur_km": 9.85000038146973,
+    "niveau": "",
+    "tsunami": false,
+    "lieu": "Colma, Californie",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75475941.geojson"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T17:52:19+01:00"
   },
   {
    "titre": "Lion de montagne près école en Californie",
