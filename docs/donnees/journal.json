@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T02:27:42+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Mort de Morgane après le SAMU » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : planche 6 : deux planches identiques de suite » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-09T02:07:40+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Morgane, 28 ans, morte après appel » (68 s, 17 écrans illustrés) — à regarder puis cocher « À publier »"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-12-04T16:38:50+01:00",
-   "niveau": "info",
-   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
-  },
-  {
-   "date": "2026-12-04T16:07:08+01:00",
    "niveau": "info",
    "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
   }
