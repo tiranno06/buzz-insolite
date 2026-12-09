@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T14:08:42+01:00",
+   "niveau": "info",
+   "texte": "🔁 « AfD Saxe-Anhalt Vrai ou Faux » refaite (corriger) : note 90/100, corrige : « Réparation automatique d'un défaut grave : planche 8 : deux planches identiques de suite ; planche 9 : deux planches identiques de suite ; planche 10 : deux planches identiques de suite » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-09T12:49:38+01:00",
    "niveau": "erreur",
    "texte": "❌ « 20261208-201109-1-r2 » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
@@ -994,11 +999,6 @@
    "date": "2026-12-05T09:29:42+01:00",
    "niveau": "info",
    "texte": "🗑️ « Nvidia : Jensen Huang sous feu » supprimée."
-  },
-  {
-   "date": "2026-12-05T09:21:27+01:00",
-   "niveau": "info",
-   "texte": "🛑 « Un héros sauve un ami des rails » écartée (ne sera pas publiée)."
   }
  ]
 }

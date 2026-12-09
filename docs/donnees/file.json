@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261209-082719-1",
-   "tag": "v-20261209-082719-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-082719-1/buzz-20261209-082719-1.mp4",
+   "id": "20261209-082719-1-r1",
+   "tag": "v-20261209-082719-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-082719-1-r1/buzz-20261209-082719-1-r1.mp4",
    "titre": "AfD Saxe-Anhalt Vrai ou Faux",
    "accroche": "VRAI OU FAUX ?",
    "sujet_id": "29dcbee0dd",
@@ -24,7 +24,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 69.6,
+   "duree": 66.7,
    "sources": [
     {
      "media": "RTBF",
@@ -85,35 +85,27 @@
     ]
    },
    "verifie": true,
-   "credits": [
-    "Wikipédia, article « Mitteldeutscher Rundfunk »",
-    "Wikipédia, article « Ulrich Siegmund »"
-   ],
+   "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "planche 8 : deux planches identiques de suite",
-    "planche 9 : deux planches identiques de suite",
-    "planche 10 : deux planches identiques de suite"
-   ],
-   "ecrans_illustres": 10,
-   "ecrans_total": 10,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 9,
+   "ecrans_total": 9,
    "format": "vrai_faux",
    "voix": "qwen-narrateur",
    "lieu": "Magdebourg, Allemagne",
    "humeur": "tension",
    "categorie": "politique",
    "texte": [
-    "L'AfD obtient 39 sièges.",
+    "L'AF-D obtient trente-neuf places au parlement.",
     "Près de 2 000 manifestants anti-AfD se sont rassemblés dès la matinée devant le parlement, tandis que les militants du parti célébraient leur victoire à l’intérieur.",
     "Ulrich Siegmund, 36 ans, élu ministre-président, veut réduire l’enseignement sur le nazisme.",
     "Ulrich Siegmund, ancien vendeur de parfums, a bâti sa popularité sur les réseaux sociaux et TikTok, avec une image populiste et accessible, tout en défendant un programme radical inspiré des milieux identitaires.",
     "L'AfD crée des patrouilles citoyennes appelées Bürgerwacht",
     "Frank-Walter Steinmeier a rappelé que le nouveau ministre-président doit respecter la Loi fondamentale, les lois fédérales, la dignité humaine et les droits fondamentaux de tous les citoyens.",
     "Le Mitteldeutscher Rundfunk (MDR), audiovisuel public, pourrait disparaître en deux mille vingt-huit si la réforme est adoptée, remplaçant la redevance par un modèle minimaliste sans détails précis.",
-    "Le programme AfD prévoit des expulsions d’étrangers dès la première minute, l’instauration de patrouilles citoyennes, et la suppression du financement public de l'audiovisuel.",
-    "Les autres partis ont refusé toute coalition avec l'AfD, mais 5 députés d'autres formations (non identifiés) ont voté pour Siegmund en secret.",
-    "Le premier tour a donné 41 voix à Siegmund, manquant d’une voix la majorité absolue.",
+    "Ulrich Siegmund a obtenu 41 voix au premier tour, dont 3 des 5 députés chrétiens-démocrates (CDU) ont voté pour lui malgré le refus officiel de leur parti de toute coalition avec l'AfD.",
+    "Ulrich Siegmund a obtenu 44 voix au deuxième tour, dépassant la majorité absolue de 42 nécessaires pour devenir ministre-président.",
     "Et toi, tu penses que l’AfD pourra vraiment gouverner en Saxe-Anhalt ?"
    ],
    "famille": "decision",
@@ -128,26 +120,18 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-09T11:36:27+01:00",
+   "cree_le": "2026-12-09T14:08:42+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 2,
-     "refus": 1,
-     "erreurs": 4,
-     "restant_demandes": "997",
-     "limite_demandes": "1000",
-     "restant_mots": "861"
-    },
-    "gemini": {
-     "appels": 0,
-     "refus": 2,
-     "erreurs": 2
-    },
     "mistral": {
-     "appels": 39,
-     "refus": 214,
+     "appels": 17,
+     "refus": 114,
      "erreurs": 0,
      "restant_minute": "0"
+    },
+    "gemini": {
+     "appels": 12,
+     "refus": 1,
+     "erreurs": 5
     },
     "github": {
      "appels": 0,
@@ -155,112 +139,75 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 2,
-     "refus": 6,
-     "erreurs": 1
+     "appels": 1,
+     "refus": 1,
+     "erreurs": 0
+    },
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 12,
+     "restant_demandes": "998",
+     "limite_demandes": "1000",
+     "restant_mots": "7626"
     }
    },
-   "fabrication_s": 11348,
+   "fabrication_s": 8957,
    "controles": {
-    "note": 25,
+    "note": 90,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": 6,
+      "niveau": "voix",
+      "ecran": 12,
       "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 7,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 0,
-      "gravite": "moyen",
-      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
+      "probleme": "mots mal prononcés",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "phrase simplifiée puis refaite"
      },
      {
       "niveau": "voix",
-      "ecran": 13,
+      "ecran": 18,
       "gravite": "moyen",
       "probleme": "mots mal prononcés",
       "corrige": true,
-      "essais": 3,
-      "prises": 4,
-      "solution": "phrase retirée"
+      "essais": 2,
+      "prises": 2,
+      "solution": "voix refaite"
      },
      {
-      "niveau": "video",
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
       "ecran": null,
       "gravite": "grave",
-      "probleme": "vidéo de 58 s : pas plus d'1 minute (pas payée par TikTok)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "4 phrase(s) de faits ajoutée(s)"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 1,
-      "prises": 3,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 14,
-      "gravite": "grave",
-      "probleme": "planche 2 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 15,
-      "gravite": "grave",
-      "probleme": "planche 3 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 16,
-      "gravite": "grave",
-      "probleme": "planche 4 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 27,
-      "gravite": "grave",
-      "probleme": "planche 10 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
+      "probleme": "vidéo de 61 s : il faut PLUS d'1 minute",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
@@ -268,87 +215,6 @@
      {
       "niveau": "regles",
       "ecran": 21,
-      "gravite": "grave",
-      "probleme": "planche 12 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "planche 13 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 15,
-      "gravite": "grave",
-      "probleme": "planche 2 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 16,
-      "gravite": "grave",
-      "probleme": "planche 3 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 27,
-      "gravite": "grave",
-      "probleme": "planche 9 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "planche 10 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 21,
-      "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "planche 12 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 16,
-      "gravite": "grave",
-      "probleme": "planche 2 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 27,
       "gravite": "grave",
       "probleme": "planche 8 : deux planches identiques de suite",
       "corrige": true,
@@ -357,100 +223,42 @@
      },
      {
       "niveau": "regles",
-      "ecran": 20,
+      "ecran": 22,
       "gravite": "grave",
       "probleme": "planche 9 : deux planches identiques de suite",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 21,
-      "gravite": "grave",
-      "probleme": "planche 10 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "planche 8 : deux planches identiques de suite",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 21,
-      "gravite": "grave",
-      "probleme": "planche 9 : deux planches identiques de suite",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "planche 10 : deux planches identiques de suite",
-      "corrige": false,
-      "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 24,
-    "restants": 3,
-    "graves_restants": 3
+    "corriges": 7,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
-   "preuves": [
-    {
-     "ecran": 4,
-     "page": "https://commons.wikimedia.org/wiki/Fichier%3A%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg",
-     "licence": "",
-     "auteur": "",
-     "titre": "",
-     "credit": "Wikipédia, article « Ulrich Siegmund »",
-     "releve_le": "2026-12-09T11:36:27+01:00"
-    },
-    {
-     "ecran": 7,
-     "page": "https://commons.wikimedia.org/wiki/Fichier%3ALeipzig_MDR_main_building.jpg",
-     "licence": "",
-     "auteur": "",
-     "titre": "",
-     "credit": "Wikipédia, article « Mitteldeutscher Rundfunk »",
-     "releve_le": "2026-12-09T11:36:27+01:00"
-    }
-   ],
-   "couverture_ms": 69381,
+   "preuves": [],
+   "couverture_ms": 66479,
    "durees": {
-    "articles": 0,
-    "ecriture": 26,
-    "texte": 675,
-    "images": 165,
-    "voix": 628,
-    "montage": 498,
-    "controle_final": 3407,
-    "regles": 2090,
-    "chef": 75,
-    "reparation": 3900,
-    "rangement": 33
+    "images": 0,
+    "voix": 389,
+    "montage": 842,
+    "controle_final": 3703,
+    "regles": 1197,
+    "chef": 147,
+    "reparation": 2618,
+    "comparaison": 7,
+    "rangement": 41
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261209-082719-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : planche 8 : deux planches identiques de suite ; planche 9 : deux planches identiques de suite ; planche 10 : deux planches identiques de suite"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261209-082719-1.json"
+   "refaite_de": "20261209-082719-1",
+   "apercu": "donnees/storyboards/20261209-082719-1-r1.json"
   },
   {
    "id": "20261208-230004-1",
