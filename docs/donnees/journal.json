@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T06:50:36+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261208-230004-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 2/2)."
+  },
+  {
    "date": "2026-12-09T06:10:51+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Allemagne : extrême droite au pouvoir régional »"
@@ -994,11 +999,6 @@
    "date": "2026-12-04T21:37:48+01:00",
    "niveau": "attention",
    "texte": "⚠️ Une création coupée par GitHub n'a pas pu être relancée : son sujet n'est plus dans l'onglet Sujets (remplacé par une nouvelle recherche). Relance-la depuis l'onglet Sujets."
-  },
-  {
-   "date": "2026-12-04T21:25:12+01:00",
-   "niveau": "info",
-   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
   }
  ]
 }
