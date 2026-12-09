@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T03:32:57+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-09T03:32:48+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261208-230004-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
@@ -994,11 +999,6 @@
    "date": "2026-12-04T18:18:40+01:00",
    "niveau": "info",
    "texte": "✅ « Buffett laisse 160 milliards... À qui ? » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-12-04T17:57:11+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Buffett laisse 160 milliards... À qui ? » (73 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }
