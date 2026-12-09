@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T07:20:57+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
+  },
+  {
    "date": "2026-12-09T06:50:51+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
@@ -994,11 +999,6 @@
    "date": "2026-12-04T22:27:26+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Nvidia : Jensen Huang sous feu » (60 s, 15 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-12-04T21:38:04+01:00",
-   "niveau": "info",
-   "texte": "▶️ Création en attente lancée : les IA gratuites sont de nouveau disponibles (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
   }
  ]
 }

@@ -1,8 +1,18 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "nombre": "1",
+    "format": "vrai_faux",
+    "origine": "auto 07:15"
+   },
+   "demande_le": "2026-12-09T07:20:57+01:00",
+   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  }
+ ],
  "credits": {
-  "le": "2026-12-09T06:50:51+01:00",
-  "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
+  "le": "2026-12-09T07:20:57+01:00",
+  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
   "2026-11-25": [
