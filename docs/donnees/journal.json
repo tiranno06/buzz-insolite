@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T18:45:33+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « 20261208-230004-1 » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
+  },
+  {
    "date": "2026-12-09T18:06:33+01:00",
    "niveau": "erreur",
    "texte": "❌ « Cannabis classé cancérigène par l'OMS » : vidéo impossible après 4 tentatives (sujet suivant)"
@@ -994,11 +999,6 @@
    "date": "2026-12-05T13:15:52+01:00",
    "niveau": "info",
    "texte": "🔁 « Nvidia : le patron avoue tout au Sénat » refaite (texte) : note 75/100 — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-12-05T12:53:00+01:00",
-   "niveau": "attention",
-   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai"
   }
  ]
 }
