@@ -1,6 +1,388 @@
 {
  "videos": [
   {
+   "id": "20261208-230004-1",
+   "tag": "v-20261208-230004-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-230004-1/buzz-20261208-230004-1.mp4",
+   "titre": "Morgane, 28 ans, morte après appel",
+   "accroche": "UNE HEURE D'ATTENTE",
+   "sujet_id": "fad83d30ee",
+   "sujet": "Décès de Morgane après attente SAMU à Grenoble",
+   "buzz": {
+    "vues": 1900000,
+    "jaime": 221300,
+    "commentaires": 4018,
+    "score": 251
+   },
+   "description": "Décès tragique à Grenoble après 1h15 d'attente au SAMU. 🔥",
+   "question": "Et toi, que ferais-tu si tu appelais le 15?",
+   "hashtags": [
+    "#samu",
+    "#grenoble",
+    "#morgane",
+    "#samugrenobledécèssantéjustice",
+    "#actualite",
+    "#actu"
+   ],
+   "duree": 68.1,
+   "sources": [
+    {
+     "media": "france3-regions.franceinfo.fr",
+     "titre": "Mort de Morgane après un appel au Samu : \"L'erreur est de ne pas avoir pris en compte les signes de gravité\"",
+     "lien": "https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/isere/grenoble/mort-de-morgane-apres-un-appel-au-samu-l-erreur-est-de-ne-pas-avoir-pris-en-compte-les-signes-de-gravite-3462629.html"
+    },
+    {
+     "media": "ici.fr",
+     "titre": "\"Je vais mourir\", elle décède après 1h15 d’attente lors d'un appel au Samu à Grenoble, ses parents déposent plainte",
+     "lien": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/grenoble-une-etudiante-meurt-d-une-embolie-pulmonaire-lors-d-un-appel-au-samu-ses-parents-deposent-plainte-4623290"
+    },
+    {
+     "media": "imazpress.com",
+     "titre": "Grenoble : elle meurt d'une embolie pulmonaire lors d'un appel au Samu, ses parents portent plainte",
+     "lien": "https://imazpress.com/france-monde/deces-appel-samu"
+    },
+    {
+     "media": "ledauphine.com",
+     "titre": "Grenoble Décès de Morgane, mise en attente pendant 1 h 15 par le Samu : le parquet de Grenoble rouvre l’enquête",
+     "lien": "https://www.ledauphine.com/faits-divers-justice/2026/12/07/deces-de-morgane-mise-en-attente-pendant-1-h-15-par-le-samu-le-parquet-de-grenoble-rouvre-l-enquete"
+    },
+    {
+     "media": "ici.fr",
+     "titre": "Mort de Morgane à Grenoble : son appel au Samu n'avait pas été joint au dossier lorsque l'enquête a été classée",
+     "lien": "https://www.ici.fr/auvergne-rhone-alpes/isere-38/grenoble/mort-de-morgane-a-grenoble-son-appel-au-samu-n-avait-pas-ete-joint-au-dossier-lorsque-l-enquete-a-ete-classee-4676191"
+    },
+    {
+     "media": "sudouest.fr",
+     "titre": "Jeune femme décédée après avoir été mise en attente 1 h 14 par le Samu à Grenoble : le parquet ordonne une expertise pour déterminer si elle aurait pu être sauvée",
+     "lien": "https://www.sudouest.fr/justice/deces-d-une-jeune-femme-mise-en-attente-1-h-14-par-le-samu-a-grenoble-le-parquet-ordonne-une-expertise-pour-determiner-si-elle-aurait-pu-etre-sauvee-31835913.php"
+    },
+    {
+     "media": "midilibre.fr",
+     "titre": "Mort de Morgane, 28 ans : le parquet de Grenoble rouvre l’enquête préliminaire huit mois après le décès de la femme en plein appel avec le Samu",
+     "lien": "https://www.midilibre.fr/2026/12/08/mort-de-morgane-28-ans-le-parquet-de-grenoble-rouvre-lenquete-preliminaire-huit-mois-apres-le-deces-de-la-femme-en-plein-appel-avec-le-samu-13692038.php"
+    },
+    {
+     "media": "directinfo.webmanagercenter.com",
+     "titre": "« Je suis en train de mourir » : la mort de Morgane après 1 h 14 d’attente au Samu déclenche une vive polémique en France",
+     "lien": "https://directinfo.webmanagercenter.com/2026/12/08/je-suis-en-train-de-mourir-la-mort-de-morgane-apres-1-h-14-dattente-au-samu-declenche-une-vive-polemique-en-france/"
+    },
+    {
+     "media": "lepoint.fr",
+     "titre": "« Je vais mourir » : plainte contre X après le décès de Morgane, mise en attente 1 h 15 par le Samu de Grenoble",
+     "lien": "https://www.lepoint.fr/societe/je-vais-mourir-plainte-contre-x-apres-le-deces-de-morgane-mise-en-attente-1-h-15-par-le-samu-de-TG7P4YAXOFGWJCQGDZA5KHPBB4/"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 7,
+    "retirees": 4,
+    "problemes": [
+     "Le verbe rouvra est mal orthographié, il faut rouvrira ou a rouvert.",
+     "La phrase ne reprend pas exactement les mots de l'article (\"vous avez 27 ans, vous êtes jeune et on dirait que vous êtes déjà une mamie de 90 ans\").",
+     "Phrase implique une causalité non confirmée entre l'attente d'une heure et le décès, ce qui n'est pas établi dans les articles",
+     "La consultation d'un généraliste la veille et l'échographie prévue ne sont mentionnées nulle part dans les articles.",
+     "Les symptômes (difficultés respiratoires, vomissements, etc.) sont vrais, mais l'affirmation « aucun geste médical n’a été engagé » est imprécise ou contredite ",
+     "Aucun article ne mentionne une orientation vers la filière de médecine générale.",
+     "L'intervention des pompiers en moins de dix minutes et le Smur ne sont pas détaillés ainsi dans les articles (les pompiers ont retrouvé son corps moins d'une he",
+     "La ministre Stéphanie Rist a promis d'être particulièrement attentive à l'analyse des circonstances et de faire toute la lumière, mais pas cette promesse spécif",
+     "La phrase modifie les propos tenus par l'opérateur tels qu'indiqués dans les articles (« Vous avez 27 ans, vous êtes jeune et on dirait que vous êtes déjà une m",
+     "La phrase attribue la réplique « Je vais mourir, aidez-moi s’il vous plaît » à l'opérateur, alors qu'il s'agit des paroles de Morgane."
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Maximilian Schönherr / Wikimedia Commons, CC BY-SA 4.0",
+    "The White House / Wikimedia Commons, Public domain",
+    "Wikipédia, article « Brigade de sapeurs-pompiers de Paris »"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "planche 14 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 17,
+   "ecrans_total": 17,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Grenoble, France",
+   "humeur": "tension",
+   "categorie": "sante",
+   "texte": [
+    "Une heure d'attente, une mort.",
+    "Le 2 avril 2026, à Grenoble, Morgane appelle le 15.",
+    "À 10h45, elle décrit sa détresse.",
+    "Son appel est enregistré, mais pas retranscrit.",
+    "Morgane, 28 ans, souffre d'une embolie pulmonaire.",
+    "Les pompiers, appelés par ses parents, sont arrivés en moins de dix minutes, mais Morgane était déjà décédée.",
+    "Le parquet de Grenoble a rouvert l'enquête le 26 novembre.",
+    "Un expert doit rendre son rapport en moins de six mois.",
+    "Les parents déposent plainte pour homicide involontaire le 4 décembre.",
+    "« Nous voulons comprendre pourquoi le régulateur n'a pas écouté notre fille ».",
+    "« Probablement un défaut d'appréciation des éléments de gravité ».",
+    "\"Je sais pas, vous avez 27 ans, vous êtes jeune et on dirait que vous êtes déjà une mamie de 90 ans\".",
+    "Son appel au Samu a été redirigé à tort vers la médecine générale, alors qu’il aurait dû être pris en charge par un urgentiste.",
+    "La ministre de la Santé promet une réforme de la formation des assistants de régulation médicale pour éviter de tels drames.",
+    "Morgane répète sa supplique pendant quatre minutes, mais son appel est maintenu en attente.",
+    "Lors de son appel, Morgane décrit des symptômes : absence de nourriture depuis trois jours, vomissements et difficultés respiratoires.",
+    "La ministre de la Santé, Stéphanie Rist, a promis d'être particulièrement attentive à l'analyse des circonstances du décès et que toute lumière soit faite sur ce drame.",
+    "Et toi, que ferais-tu si tu appelais le 15? Dis-le en commentaire !"
+   ],
+   "famille": "sante",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-09T02:07:39+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 4,
+     "refus": 10,
+     "erreurs": 8,
+     "restant_demandes": "993",
+     "limite_demandes": "1000",
+     "restant_mots": "3007"
+    },
+    "gemini": {
+     "appels": 19,
+     "refus": 1,
+     "erreurs": 4
+    },
+    "mistral": {
+     "appels": 12,
+     "refus": 100,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 1,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 11255,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 1,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 53 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "info",
+      "probleme": "phrase en double",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 57 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 4 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 34,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 23,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 37,
+      "gravite": "grave",
+      "probleme": "planche 17 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 34,
+      "gravite": "grave",
+      "probleme": "planche 6 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 23,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 37,
+      "gravite": "grave",
+      "probleme": "planche 16 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 23,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 37,
+      "gravite": "grave",
+      "probleme": "planche 15 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 37,
+      "gravite": "grave",
+      "probleme": "planche 14 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 16,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 6,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3ABtv1b8433337w-p014.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Brigade de sapeurs-pompiers de Paris »",
+     "releve_le": "2026-12-09T02:07:39+01:00"
+    },
+    {
+     "ecran": 13,
+     "page": "https://commons.wikimedia.org/?curid=143548309",
+     "licence": "CC BY-SA 4.0",
+     "auteur": "Maximilian Schönherr",
+     "titre": "",
+     "credit": "Maximilian Schönherr / Wikimedia Commons, CC BY-SA 4.0",
+     "releve_le": "2026-12-09T02:07:39+01:00"
+    },
+    {
+     "ecran": 14,
+     "page": "https://commons.wikimedia.org/?curid=54289157",
+     "licence": "Public domain",
+     "auteur": "The White House",
+     "titre": "",
+     "credit": "The White House / Wikimedia Commons, Public domain",
+     "releve_le": "2026-12-09T02:07:39+01:00"
+    }
+   ],
+   "couverture_ms": 67933,
+   "durees": {
+    "articles": 0,
+    "ecriture": 44,
+    "texte": 420,
+    "images": 80,
+    "voix": 1000,
+    "montage": 770,
+    "controle_final": 1570,
+    "regles": 2510,
+    "chef": 156,
+    "reparation": 4717,
+    "rangement": 43
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261208-230004-1.json"
+  },
+  {
    "id": "20261208-211547-1-r2",
    "tag": "v-20261208-211547-1-r2",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-211547-1-r2/buzz-20261208-211547-1-r2.mp4",
