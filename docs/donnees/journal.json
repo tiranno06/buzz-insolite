@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T22:09:08+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261209-180737-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
    "date": "2026-12-09T20:38:09+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Carton rouge pour un rat » (52 s, 12 écrans illustrés) — à regarder puis cocher « À publier »"
@@ -994,11 +999,6 @@
    "date": "2026-12-05T16:31:13+01:00",
    "niveau": "info",
    "texte": "🔁 « Nvidia : le patron avoue la contrebande » refaite (texte) : note 100/100 — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-12-05T16:01:19+01:00",
-   "niveau": "info",
-   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
   }
  ]
 }

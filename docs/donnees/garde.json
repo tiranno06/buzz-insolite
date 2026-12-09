@@ -1,5 +1,15 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "refaire": "20261209-180737-1",
+    "etape": "auto",
+    "origine": "reprise"
+   },
+   "demande_le": "2026-12-09T22:09:08+01:00",
+   "raison": "reprise après une machine arrêtée"
+  }
+ ],
  "credits": {
   "le": "2026-12-09T19:37:44+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
@@ -46,16 +56,6 @@
   ]
  },
  "reprises": {
-  "47674733162/creer (1)": {
-   "le": "2026-12-06T21:21:12+01:00",
-   "quoi": "20261206-072558-1",
-   "relance": false
-  },
-  "47693929156/creer (1)": {
-   "le": "2026-12-06T21:24:49+01:00",
-   "quoi": "20261206-153119-1-r1",
-   "relance": true
-  },
   "47697144198/creer (1)": {
    "le": "2026-12-06T22:52:52+01:00",
    "quoi": "20261206-142056-1",
@@ -155,6 +155,11 @@
    "le": "2026-12-09T18:45:33+01:00",
    "quoi": "20261208-230004-1",
    "relance": false
+  },
+  "48388245255/creer (1)": {
+   "le": "2026-12-09T22:09:08+01:00",
+   "quoi": "20261209-180737-1",
+   "relance": true
   }
  }
 }
