@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T04:43:12+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Bouteille de vodka en visio judiciaire » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : planche 7 : deux planches identiques de suite » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-09T03:32:57+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
@@ -994,11 +999,6 @@
    "date": "2026-12-04T18:24:15+01:00",
    "niveau": "info",
    "texte": "🚀 « Buffett laisse 160 milliards... À qui ? » envoyée sur TikTok"
-  },
-  {
-   "date": "2026-12-04T18:18:40+01:00",
-   "niveau": "info",
-   "texte": "✅ « Buffett laisse 160 milliards... À qui ? » ajoutée à la file de publication."
   }
  ]
 }

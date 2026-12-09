@@ -574,9 +574,9 @@
    "apercu": "donnees/storyboards/20261208-211547-1-r3.json"
   },
   {
-   "id": "20261208-201109-1",
-   "tag": "v-20261208-201109-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-201109-1/buzz-20261208-201109-1.mp4",
+   "id": "20261208-201109-1-r1",
+   "tag": "v-20261208-201109-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-201109-1-r1/buzz-20261208-201109-1-r1.mp4",
    "titre": "Bouteille de vodka en visio judiciaire",
    "accroche": "BOUTEILLE EN VISION",
    "sujet_id": "66c1a6ac8f",
@@ -595,7 +595,7 @@
     "#actualite",
     "#actu"
    ],
-   "duree": 53.6,
+   "duree": 51.9,
    "sources": [
     {
      "media": "BFMTV",
@@ -651,17 +651,15 @@
     ]
    },
    "verifie": true,
-   "credits": [
-    "Alexandria Ocasio-Cortez / Wikimedia Commons, Public domain"
-   ],
+   "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
-    "vidéo de 53 s : il faut PLUS d'1 minute",
-    "planche 7 : deux planches identiques de suite"
+    "vidéo de 51 s : il faut PLUS d'1 minute",
+    "planche 11 : deux planches identiques de suite"
    ],
-   "ecrans_illustres": 11,
-   "ecrans_total": 11,
+   "ecrans_illustres": 10,
+   "ecrans_total": 10,
    "format": "buzz",
    "voix": "qwen-narrateur",
    "lieu": "Detroit, Michigan, USA",
@@ -671,7 +669,6 @@
     "Bouteille de vodka à l’écran, le juge s’étonne.",
     "9 novembre, Tyre Green apparaît en visioconférence devant le tribunal de Detroit.",
     "Selon CBS News Detroit, Tyre Green était en attente lors de cette procédure pour un délit mineur, mais le juge Sean Perkins a immédiatement remarqué l’objet suspect à l’écran",
-    "Une bouteille de vodka est visible à la caméra.",
     "Le juge Perkins, visiblement perplexe, a interrompu son travail pour demander à Tyre Green de montrer la bouteille de plus près, révélant qu’elle était en réalité à moitié pleine",
     "la prochaine audience de Tyre Green est fixée au dix-sept décembre, mais aucun détail n’a été communiqué sur son déroulement",
     "L’audience virtuelle concernait un délit d’alcool, une infraction mineure.",
@@ -693,26 +690,18 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-08T22:50:19+01:00",
+   "cree_le": "2026-12-09T04:43:11+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 6,
-     "refus": 2,
-     "erreurs": 48,
-     "restant_demandes": "994",
-     "limite_demandes": "1000",
-     "restant_mots": "7629"
+    "mistral": {
+     "appels": 17,
+     "refus": 81,
+     "erreurs": 0,
+     "restant_minute": "1"
     },
     "gemini": {
-     "appels": 37,
-     "refus": 1,
-     "erreurs": 5
-    },
-    "mistral": {
-     "appels": 21,
-     "refus": 142,
-     "erreurs": 0,
-     "restant_minute": "0"
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 2
     },
     "github": {
      "appels": 0,
@@ -720,155 +709,46 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 0,
+     "appels": 1,
      "refus": 1,
      "erreurs": 0
+    },
+    "groq": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 7,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "7171"
     }
    },
-   "fabrication_s": 9551,
+   "fabrication_s": 4036,
    "controles": {
     "note": 49,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": 7,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 42 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 8,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 52 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 12,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 14,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
       "niveau": "video",
       "ecran": null,
       "gravite": "grave",
-      "probleme": "vidéo de 54 s : pas plus d'1 minute (pas payée par TikTok)",
+      "probleme": "vidéo de 53 s : pas plus d'1 minute (pas payée par TikTok)",
       "corrige": true,
       "essais": 1,
-      "solution": "4 phrase(s) de faits ajoutée(s)"
+      "solution": "2 phrase(s) de faits ajoutée(s)"
      },
      {
       "niveau": "regles",
-      "ecran": 20,
+      "ecran": 32,
       "gravite": "grave",
-      "probleme": "planche 10 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 3,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "écran 11 : même fait que l'écran 9 (« Le 36th District Court rappelle que les  »)",
+      "probleme": "écran 13 : même fait que l'écran 6 (« La prochaine audience de Tyre Green est  »)",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
      },
      {
       "niveau": "regles",
-      "ecran": 31,
+      "ecran": 17,
       "gravite": "grave",
-      "probleme": "planche 11 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 2,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 23,
-      "gravite": "grave",
-      "probleme": "écran 12 : mot qui n'existe pas (finalisait)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 30,
-      "gravite": "grave",
-      "probleme": "planche 8 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 19,
-      "gravite": "grave",
-      "probleme": "planche 9 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "planche 18 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "vidéo de 58 s : il faut PLUS d'1 minute",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 19,
-      "gravite": "grave",
-      "probleme": "planche 7 : deux planches identiques de suite",
+      "probleme": "planche 4 : deux planches identiques de suite",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
@@ -877,7 +757,7 @@
       "niveau": "regles",
       "ecran": 31,
       "gravite": "grave",
-      "probleme": "planche 8 : deux planches identiques de suite",
+      "probleme": "planche 12 : deux planches identiques de suite",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
@@ -893,9 +773,18 @@
      },
      {
       "niveau": "regles",
+      "ecran": 17,
+      "gravite": "grave",
+      "probleme": "planche 4 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
       "ecran": 31,
       "gravite": "grave",
-      "probleme": "planche 7 : deux planches identiques de suite",
+      "probleme": "planche 12 : deux planches identiques de suite",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
@@ -904,46 +793,57 @@
       "niveau": "regles",
       "ecran": null,
       "gravite": "grave",
-      "probleme": "planche 7 : deux planches identiques de suite",
+      "probleme": "vidéo de 56 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
       "corrige": false,
       "essais": 2
      }
     ],
     "sautes": [],
-    "corriges": 19,
+    "corriges": 9,
     "restants": 1,
     "graves_restants": 1
    },
    "reprises": 0,
-   "preuves": [
-    {
-     "ecran": 6,
-     "page": "https://commons.wikimedia.org/?curid=150238913",
-     "licence": "Public domain",
-     "auteur": "Alexandria Ocasio-Cortez",
-     "titre": "",
-     "credit": "Alexandria Ocasio-Cortez / Wikimedia Commons, Public domain",
-     "releve_le": "2026-12-08T22:50:19+01:00"
-    }
-   ],
-   "couverture_ms": 53433,
+   "preuves": [],
+   "couverture_ms": 51676,
    "durees": {
-    "articles": 0,
-    "ecriture": 11,
-    "texte": 589,
-    "images": 22,
-    "voix": 730,
-    "montage": 522,
-    "controle_final": 1286,
-    "regles": 1496,
-    "chef": 161,
-    "reparation": 4686,
-    "rangement": 32
+    "images": 0,
+    "voix": 67,
+    "montage": 373,
+    "controle_final": 850,
+    "regles": 632,
+    "chef": 127,
+    "reparation": 1944,
+    "comparaison": 2,
+    "rangement": 24
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261208-201109-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : planche 7 : deux planches identiques de suite"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261208-201109-1.json"
+   "refaite_de": "20261208-201109-1",
+   "apercu": "donnees/storyboards/20261208-201109-1-r1.json"
   },
   {
    "id": "20261208-133755-1-r2",
