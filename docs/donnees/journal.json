@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-09T17:33:21+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : github, cerebras, cloudflare, zai ; 3 vidéo(s) en réparation"
+  },
+  {
    "date": "2026-12-09T14:58:23+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-12-05T09:29:48+01:00",
-   "niveau": "info",
-   "texte": "🗑️ « Un héros sauve un ami des rails » supprimée."
-  },
-  {
-   "date": "2026-12-05T09:29:44+01:00",
    "niveau": "info",
    "texte": "🗑️ « Un héros sauve un ami des rails » supprimée."
   }
