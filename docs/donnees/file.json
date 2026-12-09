@@ -1,6 +1,458 @@
 {
  "videos": [
   {
+   "id": "20261209-082719-1",
+   "tag": "v-20261209-082719-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-082719-1/buzz-20261209-082719-1.mp4",
+   "titre": "AfD Saxe-Anhalt Vrai ou Faux",
+   "accroche": "VRAI OU FAUX ?",
+   "sujet_id": "29dcbee0dd",
+   "sujet": "Allemagne : extrême droite au pouvoir régional",
+   "buzz": {
+    "vues": 3700000,
+    "jaime": 366100,
+    "commentaires": 17000,
+    "score": 1040
+   },
+   "description": "Une première historique en Allemagne. ⚡️",
+   "question": "Et toi, tu penses que l’AfD pourra vraiment gouverner en Saxe-Anhalt ?",
+   "hashtags": [
+    "#afd",
+    "#saxeanhalt",
+    "#politique",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 69.6,
+   "sources": [
+    {
+     "media": "RTBF",
+     "titre": "Famille \"traditionnelle\", programmes scolaires, audiovisuel public… Que compte faire le futur gouvernement d'extrême droite en Saxe-Anhalt ?",
+     "lien": "https://www.rtbf.be/article/famille-traditionnelle-programmes-scolaires-audiovisuel-public-que-compte-faire-le-futur-gouvernement-d-extreme-droite-en-saxe-anhalt-11827059"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "L’extrême droite au pouvoir en Saxe-Anhalt, inquiétude en Allemagne",
+     "lien": "https://fr.news.yahoo.com/l-extr%C3%AAme-droite-%C3%A0-t%C3%AAte-190300426.html"
+    },
+    {
+     "media": "sudouest.fr",
+     "titre": "Allemagne : en Saxe-Anhalt, l’extrême droite aux portes du pouvoir pour la première fois depuis 1945",
+     "lien": "https://www.sudouest.fr/international/europe/allemagne/allemagne-en-saxe-anhalt-l-extreme-droite-aux-portes-du-pouvoir-pour-la-premiere-fois-depuis-1945-31832637.php"
+    },
+    {
+     "media": "franceinfo",
+     "titre": "\"On avait dit 'plus jamais ça' et maintenant, ils sont là\" : en Allemagne, l'extrême droite accède au pouvoir en Saxe-Anhalt pour la première fois depuis 1945",
+     "lien": "https://www.franceinfo.fr/monde/europe/allemagne/allemagne-l-extreme-droite-accede-au-pouvoir-en-saxe-anhalt-pour-la-premiere-fois-depuis-1945_8320689.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "media": "sudouest.fr",
+     "titre": "Allemagne : l’extrême droite va gouverner une région en Saxe-Anhalt, une première depuis 1945",
+     "lien": "https://www.sudouest.fr/international/europe/allemagne/allemagne-l-extreme-droite-va-gouverner-une-region-en-saxe-anhalt-une-premiere-depuis-1945-31840171.php"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "Allemagne: l'extrême droite prend la tête de la région de Saxe-Anhalt, une première depuis 1945",
+     "lien": "https://fr.news.yahoo.com/allemagne-lextr%C3%AAme-droite-prend-t%C3%AAte-113904574.html"
+    },
+    {
+     "media": "midilibre.fr",
+     "titre": "Séisme politique en Allemagne : l’extrême droite prend la tête de la région de Saxe-Anhalt, une première depuis la fondation de la RFA en 1949",
+     "lien": "https://www.midilibre.fr/2026/12/08/seisme-politique-en-allemagne-lextreme-droite-prend-la-tete-de-la-region-de-saxe-anhalt-une-premiere-depuis-la-fondation-de-la-rfa-en-1949-13692527.php"
+    },
+    {
+     "media": "Euronews",
+     "titre": "Ulrich Siegmund (AfD) élu et investi ministre-président de Saxe-Anhalt",
+     "lien": "https://fr.euronews.com/video/2026/12/08/ulrich-siegmund-afd-elu-et-investi-ministre-president-de-saxe-anhalt"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 13,
+    "retirees": 6,
+    "problemes": [
+     "La phrase est correcte mais redondante avec la phrase 11. Le vote secret implique des bulletins secrets, donc la mention est inutile.",
+     "Hors sujet : question rhétorique au spectateur, non liée aux faits vérifiables.",
+     "Hors sujet : transition ou accroche sans lien avec les faits vérifiables.",
+     "Correction mineure : le vote a eu lieu au Parlement régional de Saxe-Anhalt, pas spécifiquement à Magdebourg (ville capitale, mais le Parlement siège à Magdebou",
+     "Correcte, mais la précision « premier dirigeant d’extrême droite depuis 1945 » est déjà couverte par les articles. La formulation est juste.",
+     "Correcte, mais la précision « dépassant le seuil de 42 de deux voix » est redondante avec la phrase 12 (44 voix = 2 voix de plus que 42).",
+     "Faux : le parlement de Saxe-Anhalt compte 83 sièges, pas 2 millions d'habitants. La phrase confond population du Land et nombre de députés.",
+     "Exagération : les articles mentionnent des centaines de manifestants au début de la journée, puis plus d'un millier dans l'après-midi, mais pas 2 000.",
+     "Correcte, mais la mention « droits humains » est une généralisation. Les articles précisent « la Loi fondamentale, les lois fédérales, la dignité humaine et les",
+     "Correcte, mais « MDR » (Mitteldeutscher Rundfunk) n'est pas mentionné dans les articles comme nom spécifique. Les articles parlent d'« audiovisuel public » ou «"
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Wikipédia, article « Mitteldeutscher Rundfunk »",
+    "Wikipédia, article « Ulrich Siegmund »"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "planche 8 : deux planches identiques de suite",
+    "planche 9 : deux planches identiques de suite",
+    "planche 10 : deux planches identiques de suite"
+   ],
+   "ecrans_illustres": 10,
+   "ecrans_total": 10,
+   "format": "vrai_faux",
+   "voix": "qwen-narrateur",
+   "lieu": "Magdebourg, Allemagne",
+   "humeur": "tension",
+   "categorie": "politique",
+   "texte": [
+    "L'AfD obtient 39 sièges.",
+    "Près de 2 000 manifestants anti-AfD se sont rassemblés dès la matinée devant le parlement, tandis que les militants du parti célébraient leur victoire à l’intérieur.",
+    "Ulrich Siegmund, 36 ans, élu ministre-président, veut réduire l’enseignement sur le nazisme.",
+    "Ulrich Siegmund, ancien vendeur de parfums, a bâti sa popularité sur les réseaux sociaux et TikTok, avec une image populiste et accessible, tout en défendant un programme radical inspiré des milieux identitaires.",
+    "L'AfD crée des patrouilles citoyennes appelées Bürgerwacht",
+    "Frank-Walter Steinmeier a rappelé que le nouveau ministre-président doit respecter la Loi fondamentale, les lois fédérales, la dignité humaine et les droits fondamentaux de tous les citoyens.",
+    "Le Mitteldeutscher Rundfunk (MDR), audiovisuel public, pourrait disparaître en deux mille vingt-huit si la réforme est adoptée, remplaçant la redevance par un modèle minimaliste sans détails précis.",
+    "Le programme AfD prévoit des expulsions d’étrangers dès la première minute, l’instauration de patrouilles citoyennes, et la suppression du financement public de l'audiovisuel.",
+    "Les autres partis ont refusé toute coalition avec l'AfD, mais 5 députés d'autres formations (non identifiés) ont voté pour Siegmund en secret.",
+    "Le premier tour a donné 41 voix à Siegmund, manquant d’une voix la majorité absolue.",
+    "Et toi, tu penses que l’AfD pourra vraiment gouverner en Saxe-Anhalt ?"
+   ],
+   "famille": "decision",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-09T11:36:27+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 2,
+     "refus": 1,
+     "erreurs": 4,
+     "restant_demandes": "997",
+     "limite_demandes": "1000",
+     "restant_mots": "861"
+    },
+    "gemini": {
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 2
+    },
+    "mistral": {
+     "appels": 39,
+     "refus": 214,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 2,
+     "refus": 6,
+     "erreurs": 1
+    }
+   },
+   "fabrication_s": 11348,
+   "controles": {
+    "note": 25,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 6,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 13,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 3,
+      "prises": 4,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 58 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "4 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 24,
+      "gravite": "grave",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 1,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 14,
+      "gravite": "grave",
+      "probleme": "planche 2 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 15,
+      "gravite": "grave",
+      "probleme": "planche 3 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 16,
+      "gravite": "grave",
+      "probleme": "planche 4 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 13 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 15,
+      "gravite": "grave",
+      "probleme": "planche 2 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 16,
+      "gravite": "grave",
+      "probleme": "planche 3 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 12 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 16,
+      "gravite": "grave",
+      "probleme": "planche 2 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 11 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "planche 8 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "planche 9 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 22,
+      "gravite": "grave",
+      "probleme": "planche 10 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 24,
+    "restants": 3,
+    "graves_restants": 3
+   },
+   "reprises": 0,
+   "preuves": [
+    {
+     "ecran": 4,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3A%282026%29_AfD_Ulrich_Siegmund_160856370_cropped.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Ulrich Siegmund »",
+     "releve_le": "2026-12-09T11:36:27+01:00"
+    },
+    {
+     "ecran": 7,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3ALeipzig_MDR_main_building.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Mitteldeutscher Rundfunk »",
+     "releve_le": "2026-12-09T11:36:27+01:00"
+    }
+   ],
+   "couverture_ms": 69381,
+   "durees": {
+    "articles": 0,
+    "ecriture": 26,
+    "texte": 675,
+    "images": 165,
+    "voix": 628,
+    "montage": 498,
+    "controle_final": 3407,
+    "regles": 2090,
+    "chef": 75,
+    "reparation": 3900,
+    "rangement": 33
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261209-082719-1.json"
+  },
+  {
    "id": "20261208-230004-1",
    "tag": "v-20261208-230004-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261208-230004-1/buzz-20261208-230004-1.mp4",
