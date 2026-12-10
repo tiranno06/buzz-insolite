@@ -3,18 +3,6 @@
   {
    "inputs": {
     "format": "buzz",
-    "refaire": "20261210-090829-1",
-    "etape": "auto",
-    "remarque": "Réparation automatique : voix et sous-titres ne correspondent pas (40%)",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-10T19:03:45+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
-    "format": "buzz",
     "refaire": "20261209-180737-1",
     "etape": "auto",
     "remarque": "Réparation automatique : écran 13 sans image (écran de texte) ; vidéo de 51 s : il faut PLUS d'1 minute",
@@ -35,7 +23,7 @@
   }
  ],
  "credits": {
-  "le": "2026-12-10T19:19:03+01:00",
+  "le": "2026-12-10T19:59:20+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {

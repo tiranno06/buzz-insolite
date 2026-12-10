@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T19:59:20+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-10T19:58:53+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261210-162437-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
@@ -994,11 +999,6 @@
    "date": "2026-12-06T10:44:56+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261206-072558-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
-  },
-  {
-   "date": "2026-12-06T08:54:15+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Meurtre Dexter : 78 coups, vie » (62 s, 16 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }
