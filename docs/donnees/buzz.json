@@ -1,6 +1,6 @@
 {
  "maj": "2026-12-10T06:06:32+01:00",
- "alertes_maj": 1796912437.7107968,
+ "alertes_maj": 1796916050.0674875,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
@@ -1171,7 +1171,7 @@
    "jaime": 0,
    "commentaires": 0,
    "score": 155,
-   "derniere_vue": 1796912407.1192415,
+   "derniere_vue": 1796916046.094575,
    "alerte": {
     "source": "USGS",
     "type": "seisme",
