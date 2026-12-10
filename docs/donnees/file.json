@@ -812,9 +812,9 @@
    "reparations": 1
   },
   {
-   "id": "20261209-082719-1-r2",
-   "tag": "v-20261209-082719-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-082719-1-r2/buzz-20261209-082719-1-r2.mp4",
+   "id": "20261209-082719-1-r3",
+   "tag": "v-20261209-082719-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-082719-1-r3/buzz-20261209-082719-1-r3.mp4",
    "titre": "AfD Saxe-Anhalt Vrai ou Faux",
    "accroche": "VRAI OU FAUX ?",
    "sujet_id": "29dcbee0dd",
@@ -931,7 +931,7 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-09T20:36:20+01:00",
+   "cree_le": "2026-12-10T20:20:52+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
@@ -942,15 +942,15 @@
      "restant_mots": "7626"
     },
     "gemini": {
-     "appels": 10,
+     "appels": 9,
      "refus": 1,
-     "erreurs": 2
+     "erreurs": 1
     },
     "mistral": {
      "appels": 7,
-     "refus": 46,
+     "refus": 47,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_minute": "0"
     },
     "github": {
      "appels": 0,
@@ -963,7 +963,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 3256,
+   "fabrication_s": 3399,
    "controles": {
     "note": 90,
     "lignes": [
@@ -988,25 +988,24 @@
    "couverture_ms": 66200,
    "durees": {
     "images": 0,
-    "voix": 247,
-    "montage": 549,
-    "controle_final": 2061,
-    "regles": 63,
-    "chef": 275,
+    "voix": 164,
+    "montage": 597,
+    "controle_final": 2365,
+    "regles": 51,
+    "chef": 157,
     "reparation": 0,
-    "comparaison": 12,
-    "rangement": 32
+    "comparaison": 18,
+    "rangement": 34
    },
    "refaite": {
-    "de": "20261209-082719-1-r1",
+    "de": "20261209-082719-1-r2",
     "etape": "corriger",
     "remarque": "Réparation automatique : mots mal prononcés"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261209-082719-1-r1",
-   "apercu": "donnees/storyboards/20261209-082719-1-r2.json",
-   "reparations": 1
+   "refaite_de": "20261209-082719-1-r2",
+   "apercu": "donnees/storyboards/20261209-082719-1-r3.json"
   },
   {
    "id": "20261208-230004-1",
