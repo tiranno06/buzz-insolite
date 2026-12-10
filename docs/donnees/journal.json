@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T19:03:45+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
+  },
+  {
+   "date": "2026-12-10T19:03:41+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
+  },
+  {
    "date": "2026-12-10T19:03:40+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
@@ -989,16 +999,6 @@
    "date": "2026-12-06T06:45:11+01:00",
    "niveau": "info",
    "texte": "🔁 « Jensen Huang visé par des soupçons d'espionnage (Alice Huang) » refaite (corriger) : note 100/100 — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-12-06T06:17:10+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Jensen Huang visé par des soupçons d'espionnage (Alice Huang) » refaite (corriger) : note 100/100 — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-12-06T06:07:48+01:00",
-   "niveau": "info",
-   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Étudiant condamné pour meurtre inspiré par Dexter »"
   }
  ]
 }
