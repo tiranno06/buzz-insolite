@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T17:31:59+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Mbappé brille à Madrid » (60 s, 12 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-10T17:17:39+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-12-06T04:53:48+01:00",
-   "niveau": "info",
-   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Étudiant condamné pour meurtre inspiré par Dexter »"
-  },
-  {
-   "date": "2026-12-06T04:53:45+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Étudiant condamné pour meurtre inspiré par Dexter »"
   }

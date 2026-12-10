@@ -1,6 +1,246 @@
 {
  "videos": [
   {
+   "id": "20261210-162437-1",
+   "tag": "v-20261210-162437-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-162437-1/buzz-20261210-162437-1.mp4",
+   "titre": "Mbappé brille à Madrid",
+   "accroche": "MIRACLE DE MBAPPÉ",
+   "sujet_id": "e46e7744f8",
+   "sujet": "Mbappé : jour férié improvisé à Madrid",
+   "buzz": {
+    "vues": 1700000,
+    "jaime": 260100,
+    "commentaires": 446,
+    "score": 368
+   },
+   "description": "Mbappé double, record, cadeau surprise. ⚽️",
+   "question": "Et toi, quel joueur a marqué ton cœur cette saison ?",
+   "hashtags": [
+    "#mbappé",
+    "#realmadrid",
+    "#madrid",
+    "#actualité",
+    "#sport",
+    "#actu"
+   ],
+   "duree": 60.4,
+   "sources": [
+    {
+     "media": "franceinfo.fr",
+     "titre": "Kylian Mbappé assomme Arsenal et permet au Real Madrid de poursuivre son sans-faute en Ligue des champions",
+     "lien": "https://www.franceinfo.fr/sports/foot/ligue-des-champions/kylian-mbappe-assomme-arsenal-et-permet-au-real-madrid-de-poursuivre-son-sans-faute-en-ligue-des-champions_8322324.html"
+    },
+    {
+     "media": "lefigaro.fr",
+     "titre": "«En France, les médias veulent t’atteindre personnellement et te blesser» : Kylian Mbappé met les choses au clair",
+     "lien": "https://www.lefigaro.fr/sports/football/ligue-des-champions/en-france-les-medias-veulent-t-atteindre-personnellement-et-te-blesser-quand-kylian-mbappe-regle-ses-comptes-20261210"
+    },
+    {
+     "media": "20 Minutes",
+     "titre": "Arsenal - Real Madrid : Kylian Mbappé « a écrit l’histoire » avec son doublé en mode Ronaldo prime",
+     "lien": "https://www.20minutes.fr/sport/football/ligue_des_champions/4269047-20261210-arsenal-real-madrid-kylian-mbappe-ecrit-histoire-double-mode-ronaldo-prime?at_medium=display&at_campaign=149"
+    },
+    {
+     "media": "sports.fr",
+     "titre": "Real Madrid: Le beau geste de Kylian Mbappé",
+     "lien": "https://www.sports.fr/football/real-madrid/le-beau-geste-de-kylian-mbappe-2-1065820.html"
+    },
+    {
+     "media": "football.fr",
+     "titre": "Real Madrid, Kylian Mbappé violemment attaqué après son geste à Elche",
+     "lien": "https://www.football.fr/espagne/real-madrid-kylian-mbappe-violemment-attaque-apres-son-geste-a-elche-833873.html"
+    },
+    {
+     "media": "leparisien.fr",
+     "titre": "Vitesse, puissance, finition... Pourquoi le deuxième but de Kylian Mbappé face à Arsenal est un chef-d’œuvre",
+     "lien": "https://www.leparisien.fr/sports/football/ligue-des-champions/vitesse-puissance-finition-pourquoi-le-deuxieme-but-de-kylian-mbappe-face-a-arsenal-est-un-chef-doeuvre-10-12-2026-GL3G3NF25FBGTENGNMQRSU7JAA.php"
+    },
+    {
+     "media": "lemonde.fr",
+     "titre": "Ligue des champions : Kylian Mbappé illumine le choc entre le Real Madrid et Arsenal",
+     "lien": "https://www.lemonde.fr/sport/article/2026/12/10/kylian-mbappe-illumine-le-choc-de-ligue-des-champions-face-a-arsenal-et-permet-au-real-madrid-de-s-imposer_6819855_3242.html"
+    },
+    {
+     "media": "msn.com",
+     "titre": "Led by a brilliant Mbappé, Real Madrid land a major blow at Arsenal",
+     "lien": "https://www.msn.com/en-us/news/other/led-by-a-brilliant-mbapp%C3%A9-real-madrid-land-a-major-blow-at-arsenal/ar-AA2jdwde"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 9,
+    "retirees": 4,
+    "problemes": [
+     "Les articles indiquent que c'est Kylian Mbappé qui ouvre le score à la 2e minute, et non l'équipe du Real Madrid en tant qu'entité collective, ou du moins Mbapp",
+     "À la 19e minute, Mbappé inscrit le troisième but du Real Madrid (le score étant alors de 3-1), et non son deuxième but du match puisque son premier a été marqué",
+     "Les articles mentionnent une victoire 4-2 et six victoires en six matchs, mais ne parlent pas de 18 points.",
+     "Aucun article ne mentionne que Mbappé atteint 79 buts en UCL ni un record avant 28 ans.",
+     "Les articles indiquent que ce geste a eu lieu après la victoire 5-1 contre le PSV Eindhoven, et non lors du match contre Arsenal.",
+     "L'interview sur CBS Sports avec Thierry Henry a eu lieu le soir même du match contre Arsenal (mercredi soir), et non le lendemain.",
+     "Steven Gerrard n'est mentionné nulle part dans les articles.",
+     "Les articles ne disent pas que le Real Madrid assure sa place en huitièmes de finale.",
+     "Aucun article ne mentionne un adversaire en février 2027.",
+     "Mise en cause d'une citation inexacte : José Mourinho n'a pas qualifié le doublé d'« écriture d'histoire », il a simplement déclaré que les joueurs écrivent l’h"
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 60 s : il faut PLUS d'1 minute"
+   ],
+   "ecrans_illustres": 12,
+   "ecrans_total": 12,
+   "format": "region",
+   "voix": "qwen-narrateur",
+   "lieu": "Emirates Stadium, London",
+   "humeur": "epique",
+   "categorie": "sport",
+   "texte": [
+    "Mbappé marque deux buts en 18 minutes !",
+    "Mercredi 9 décembre, Kylian Mbappé ouvre le score contre Arsenal.",
+    "Mbappé ouvre le score dès la deuxième minute en plein cœur de la surface, avant de relancer son équipe avec une accélération foudroyante.",
+    "À la 19e minute, Mbappé marque son deuxième but de la soirée après un duel avec Ezri Konsa.",
+    "Arsenal, habituellement difficile à bouger, est totalement submergé en première période, encaissant les buts du Real Madrid à l'Emirates Stadium.",
+    "Mbappé, meilleur buteur de cette campagne de Ligue des champions, confirme son statut d'attaquant redoutable cette saison.",
+    "Le soir même, Mbappé est interviewé sur CBS Sports avec Thierry Henry.",
+    "Il offre le trophée du meilleur joueur à Vinícius Júnior après un autre match.",
+    "Mbappé déclare que « les relations avec les médias sont toujours compliquées en France ».",
+    "Thierry Henry souligne que les attentes envers Mbappé sont immenses et que c'est incroyable la façon dont il gère cette pression.",
+    "José Mourinho a déclaré que les joueurs écrivent l’histoire et que, grâce à ce doublé, Mbappé en a fait partie.",
+    "Éric Zemmour accuse Mbappé de prendre parti pour les migrants, critiquant son geste.",
+    "Et toi, quel joueur a marqué ton cœur cette saison ? Dis-le en commentaire !"
+   ],
+   "famille": "sport",
+   "histoire": {
+    "faits": 2,
+    "montres": 2
+   },
+   "temoins": {
+    "images": 16,
+    "vu": "en plein jour ; ville ; voiture noir intact (voie gauche) ; pendant : "
+   },
+   "conflits": [],
+   "gabarit": "inondation",
+   "essai": false,
+   "cree_le": "2026-12-10T17:31:59+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 8,
+     "refus": 3,
+     "erreurs": 34,
+     "restant_demandes": "994",
+     "limite_demandes": "1000",
+     "restant_mots": "7449"
+    },
+    "gemini": {
+     "appels": 31,
+     "refus": 1,
+     "erreurs": 21
+    },
+    "mistral": {
+     "appels": 12,
+     "refus": 86,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 10,
+     "refus": 8,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 4042,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 47 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 20,
+      "gravite": "grave",
+      "probleme": "écran 7 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : Contradiction interne : la phrase 0 annonce deux buts en 18 minutes, alors que la phrase 3 place le  ; Ezri Konsa est un joueur d'Aston Villa, pas d'Arsenal, ce qui constitue une c",
+      "corrige": true,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 3,
+        "nature": "texte",
+        "explication": "Contradiction interne : la phrase 0 annonce deux buts en 18 minutes, alors que la phrase 3 place le deuxième but à la 19e minute."
+       },
+       {
+        "phrase": 3,
+        "nature": "texte",
+        "explication": "Ezri Konsa est un joueur d'Aston Villa, pas d'Arsenal, ce qui constitue une contradiction géographique/sportive dans le contexte du match contre Arsenal."
+       },
+       {
+        "phrase": 12,
+        "nature": "texte",
+        "explication": "Mélanger un résumé sportif de Ligue des champions avec une accusation politique sans rapport (Éric Zemmour et les migrants) constitue un hors-sujet et une rupture de ton absurde pour une capsule d'act"
+       }
+      ],
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 60 s : il faut PLUS d'1 minute",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 3,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 60140,
+   "durees": {
+    "articles": 0,
+    "ecriture": 43,
+    "texte": 222,
+    "images": 463,
+    "voix": 599,
+    "montage": 415,
+    "controle_final": 140,
+    "regles": 752,
+    "chef": 198,
+    "reparation": 1625,
+    "rangement": 29
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261210-162437-1.json"
+  },
+  {
    "id": "20261210-090829-1",
    "tag": "v-20261210-090829-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-090829-1/buzz-20261210-090829-1.mp4",
