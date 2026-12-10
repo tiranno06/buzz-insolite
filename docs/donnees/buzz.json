@@ -399,9 +399,10 @@
    "hashtags_viraux": [],
    "medias": 4,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-09T06:09:39+01:00",
-   "alias": []
+   "alias": [],
+   "reserve_le": "2026-12-10T07:27:41+01:00"
   },
   {
    "titre": "Allemagne : extrême droite au pouvoir régional",
@@ -535,8 +536,9 @@
    ],
    "medias": 9,
    "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-10T06:04:56+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-10T06:04:56+01:00",
+   "reserve_le": "2026-12-10T07:27:41+01:00"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
@@ -838,8 +840,9 @@
     "pays": "FR",
     "trafic": "100+"
    },
-   "statut": "nouveau",
-   "vu_le": "2026-12-10T06:04:56+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-10T06:04:56+01:00",
+   "reserve_le": "2026-12-10T07:27:41+01:00"
   },
   {
    "titre": "Décès de Ginette Kolinka, dernière survivante d’Auschwitz",
