@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T20:48:44+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-10T20:46:28+01:00",
    "niveau": "info",
    "texte": "🔁 « Le retour émouvant de Mitch McConnell » refaite (corriger) : note 90/100, corrige : « Réparation automatique : voix et sous-titres ne correspondent pas (40%) » — l'ancienne version est remplacée"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-12-06T11:31:09+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Jensen Huang visé par des soupçons d'espionnage (Alice Huang) » refaite (images) : note 100/100, corrige : « Règle principale : tout ce qui est dit est montré, une planche par phrase » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-12-06T11:30:59+01:00",
    "niveau": "info",
    "texte": "🔁 « Jensen Huang visé par des soupçons d'espionnage (Alice Huang) » refaite (images) : note 100/100, corrige : « Règle principale : tout ce qui est dit est montré, une planche par phrase » — l'ancienne version est remplacée"
   }
