@@ -3,18 +3,6 @@
   {
    "inputs": {
     "format": "buzz",
-    "refaire": "20261209-082719-1-r2",
-    "etape": "auto",
-    "remarque": "Réparation automatique : mots mal prononcés",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-10T19:03:40+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
-    "format": "buzz",
     "refaire": "20261210-090829-1",
     "etape": "auto",
     "remarque": "Réparation automatique : voix et sous-titres ne correspondent pas (40%)",
@@ -38,8 +26,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-10T19:03:47+01:00",
-  "resume": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  "le": "2026-12-10T19:19:03+01:00",
+  "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
   "2026-11-26": [
