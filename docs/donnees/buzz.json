@@ -1,6 +1,6 @@
 {
  "maj": "2026-12-10T06:06:32+01:00",
- "alertes_maj": 1796883128.9441495,
+ "alertes_maj": 1796886762.4496832,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
@@ -1141,6 +1141,54 @@
    "vu_le": "2026-12-09T06:09:39+01:00",
    "reserve_le": "2026-12-09T16:28:07+01:00",
    "video_id": "20261209-180737-1"
+  },
+  {
+   "id": "al-e55148f0",
+   "titre": "Séisme de magnitude 3,4 près de Colma (Californie)",
+   "resume": "Un séisme de magnitude 3,4 a frappé près de Colma (Californie) le 09/12 à 16 h 06 (heure universelle), à 10 km de profondeur, selon l'USGS. Ressenti par plus de 5443 personnes.",
+   "mots_cles": [
+    "séisme",
+    "tremblement de terre",
+    "Colma",
+    "Californie"
+   ],
+   "mots_cles_en": [
+    "earthquake",
+    "magnitude 3.37",
+    "Colma",
+    "CA"
+   ],
+   "hashtags": [
+    "seisme",
+    "tremblementdeterre",
+    "californie"
+   ],
+   "insolite": 3,
+   "categorie": "catastrophe",
+   "ville_france": "",
+   "videos": [],
+   "vues": 0,
+   "jaime": 0,
+   "commentaires": 0,
+   "score": 155,
+   "derniere_vue": 1796886731.2764866,
+   "alerte": {
+    "source": "USGS",
+    "type": "seisme",
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75475941",
+    "id": "nc75475941",
+    "lat": 37.661,
+    "lon": -122.5,
+    "date": "2026-12-09T16:06:47.990000+00:00",
+    "magnitude": 3.37,
+    "profondeur_km": 9.95,
+    "niveau": "",
+    "tsunami": false,
+    "lieu": "Colma, Californie",
+    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75475941.geojson"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-10T08:12:42+01:00"
   },
   {
    "titre": "Homme ivre en visio lors audience judiciaire",

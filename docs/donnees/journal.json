@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T08:12:42+01:00",
+   "niveau": "attention",
+   "texte": "🚨 Alerte officielle (USGS) : « Séisme de magnitude 3,4 près de Colma (Californie) » ajoutée aux sujets."
+  },
+  {
    "date": "2026-12-10T06:06:33+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « MrBeast détient des captifs selon analyse »"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T03:12:32+01:00",
    "niveau": "info",
    "texte": "🔁 « PDG NVIDIA : Espionnage en Chine » refaite (tout) : note 100/100, corrige : « Corrections du 06/12 : motion design (sens figuré), redites, citations traduites, vie privée vérifiée, remplissage, écran propre » — l'ancienne version est remplacée"
-  },
-  {
-   "date": "2026-12-06T01:43:07+01:00",
-   "niveau": "info",
-   "texte": "🔁 « Nvidia : puces volées vers la Chine » refaite (texte) : note 100/100, corrige : « Le même aveu de Jensen Huang est dit 3 fois (phrases 4, 10 et 14) : une seule fois. Phrase 14 trop longue. Garder le soutien de Donald Trump s'il est dans les articles (il est bien président en 2026). » — l'ancienne version est remplacée"
   }
  ]
 }
