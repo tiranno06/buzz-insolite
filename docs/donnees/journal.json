@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T20:21:57+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-10T20:20:53+01:00",
    "niveau": "info",
    "texte": "🔁 « AfD Saxe-Anhalt Vrai ou Faux » refaite (corriger) : note 90/100, corrige : « Réparation automatique : mots mal prononcés » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T10:47:36+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
-  },
-  {
-   "date": "2026-12-06T10:47:28+01:00",
-   "niveau": "info",
-   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
   }
  ]
 }
