@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T11:14:24+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Le retour émouvant de Mitch McConnell » (65 s, 11 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-10T09:07:38+01:00",
    "niveau": "erreur",
    "texte": "❌ « MrBeast détient des captifs selon analyse » : vidéo impossible après 4 tentatives (sujet suivant)"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T04:52:26+01:00",
    "niveau": "info",
    "texte": "↩️ « PDG NVIDIA : Espionnage en Chine » retirée de la file de publication."
-  },
-  {
-   "date": "2026-12-06T04:47:26+01:00",
-   "niveau": "info",
-   "texte": "✅ « PDG NVIDIA : Espionnage en Chine » ajoutée à la file de publication."
   }
  ]
 }

@@ -1,6 +1,254 @@
 {
  "videos": [
   {
+   "id": "20261210-090829-1",
+   "tag": "v-20261210-090829-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-090829-1/buzz-20261210-090829-1.mp4",
+   "titre": "Le retour émouvant de Mitch McConnell",
+   "accroche": "LA FIN D'UNE LÉGENDE",
+   "sujet_id": "b1baadf4a1",
+   "sujet": "Mitch McConnell : retour difficile après hospitalisation",
+   "buzz": {
+    "vues": 2196900,
+    "jaime": 130800,
+    "commentaires": 14444,
+    "score": 909
+   },
+   "description": "Le sénateur Mitch McConnell fait un retour remarqué au Sénat avant sa retraite.",
+   "question": "Et toi, penses-tu que les hommes politiques devraient partir plus tôt ?",
+   "hashtags": [
+    "#mitchmcconnell",
+    "#politiqueusa",
+    "#senat",
+    "#actualité",
+    "#actu"
+   ],
+   "duree": 65.4,
+   "sources": [
+    {
+     "media": "courrierinternational.com",
+     "titre": "L'Amérique, une gérontocratie? Le débat relancé après le moment d'absence d'un sénateur",
+     "lien": "https://www.courrierinternational.com/depeche/lamerique-une-gerontocratie-le-debat-relance-apres-le-moment-dabsence-dun-senateur.afp.com.20230830.doc.33u268x.xml"
+    },
+    {
+     "media": "yahoo.com",
+     "titre": "McConnell speaks on the Senate floor for first time since June hospitalization",
+     "lien": "https://www.yahoo.com/news/politics/articles/mcconnell-speaks-senate-floor-first-165402093.html"
+    },
+    {
+     "media": "nypost.com",
+     "titre": "Ailing Sen. Mitch McConnell, 84, struggles through first Senate speech since release from hospital",
+     "lien": "https://nypost.com/2026/12/09/us-news/mitch-mcconnell-84-struggles-through-first-senate-speech-since-release-from-hospital/"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "Le sénateur américain McConnell explique qu'une chute a entraîné son hospitalisation",
+     "lien": "https://fr.news.yahoo.com/sport/s%C3%A9nateur-am%C3%A9ricain-mcconnell-explique-quune-222213874.html"
+    },
+    {
+     "media": "fr.news.yahoo.com",
+     "titre": "Mitch McConnell, le ténor républicain du Sénat américain, quittera ses fonctions en novembre",
+     "lien": "https://fr.news.yahoo.com/mitch-mcconnell-t%C3%A9nor-r%C3%A9publicain-s%C3%A9nat-175959346.html"
+    },
+    {
+     "media": "wabcradio.com",
+     "titre": "Mitch McConnell Speaks on Senate Floor for First Time Since Hospitalization",
+     "lien": "https://wabcradio.com/2026/12/09/mitch-mcconnell-speaks-on-senate-floor-for-first-time-since-hospitalization/"
+    },
+    {
+     "media": "zonebourse.com",
+     "titre": "Affaibli, Mitch McConnell fait son retour au Sénat américain après trois mois d'absence",
+     "lien": "https://www.zonebourse.com/actualite-bourse/affaibli-mitch-mcconnell-fait-son-retour-au-senat-americain-apres-trois-mois-d-absence-ce785bdcd08cf420"
+    },
+    {
+     "media": "zonebourse.com",
+     "titre": "L'absence prolongée de Mitch McConnell pour raisons de santé reste un mystère alors que le Sénat américain s'apprête à siéger",
+     "lien": "https://www.zonebourse.com/actualite-bourse/l-absence-prolongee-de-mitch-mcconnell-pour-raisons-de-sante-reste-un-mystere-alors-que-le-senat-ame-ce7f5ededa80f421"
+    }
+   ],
+   "verification": {
+    "par": "mistral:ministral-14b-2512",
+    "corrigees": 18,
+    "retirees": 16,
+    "problemes": [
+     "La date de naissance de Mitch McConnell est incorrecte (il a 84 ans en 2026, donc il est né en 1942, pas en 1944).",
+     "La date de son hospitalisation est incorrecte (juin 2026, pas été 2026).",
+     "La durée de sa carrière est correcte, mais la phrase est redondante avec la phrase 9 (42 ans).",
+     "La date est correcte, mais la phrase est redondante avec la phrase 1 (hospitalisation en juin).",
+     "La durée de 3 mois est correcte, mais la date de retour au Capitole est incorrecte (septembre 2026, pas septembre 2025).",
+     "La date est incorrecte (mercredi 2026, pas après l'accident).",
+     "La description de sa voix est correcte, mais la phrase est redondante avec la phrase 0 (déjà mentionné qu'il était en fauteuil roulant).",
+     "La citation n'est pas traduite en français et contient une erreur de traduction (« size up » n'est pas « carrière »).",
+     "La citation est correcte, mais elle est déjà partiellement citée dans la phrase 7 (contexte similaire).",
+     "La citation est correcte, mais elle est redondante avec la phrase 7 (même idée)."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 11,
+   "ecrans_total": 11,
+   "format": "buzz",
+   "voix": "qwen-narrateur",
+   "lieu": "Washington, D.C., États-Unis",
+   "humeur": "emotion",
+   "categorie": "politique",
+   "texte": [
+    "Quatre-vingt-quatre ans",
+    "Son hospitalisation prolongée avait suscité des rumeurs de décès sur internet, avant qu’il ne publie une photo avec son épouse Elaine Chao pour rassurer",
+    "Il a admis qu'une chute à son domicile en juin 2026 l'avait laissé « brièvement inconscient ».",
+    "En septembre 2026, il est revenu au Sénat, en fauteuil roulant, visiblement affaibli, après trois mois d'absence.",
+    "Ce retour met fin à une longue absence après une hospitalisation suite à une chute, marquant la fin d'une carrière politique historique de 42 ans au Sénat",
+    "Il détient le record de longévité à la tête des républicains au Sénat depuis 2015.",
+    "Mitch McConnell ne s'est pas représenté et quitte ses fonctions en janvier",
+    "Son discours du 6 décembre était son premier depuis juin, prononcé d’une voix tremblante, avec un micro ajusté près de sa bouche",
+    "Il a rendu hommage à son collègue républicain John Barrasso en déclarant : « Personne n’a fait cela avec plus de compétence que John Barrasso au cours des 42 années passées ici. »",
+    "Il avait déjà souffert en mars 2024 d’une commotion cérébrale et d’une côte cassée après une chute lors d’un dîner privé.",
+    "Il quitte le Sénat en janvier, après 42 ans de carrière, dont plus d’une décennie comme chef des républicains",
+    "Et toi, penses-tu que les hommes politiques devraient partir plus tôt ? Dis-le en commentaire !"
+   ],
+   "famille": "proces",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-10T11:14:23+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 1,
+     "refus": 3,
+     "erreurs": 5,
+     "restant_demandes": "1000",
+     "limite_demandes": "1000",
+     "restant_mots": "8000"
+    },
+    "gemini": {
+     "appels": 29,
+     "refus": 1,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 31,
+     "refus": 210,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 11,
+     "refus": 10,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 7554,
+   "controles": {
+    "note": 90,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 2,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 43 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 2,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 2,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 10,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 0,
+      "gravite": "moyen",
+      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 12,
+      "gravite": "moyen",
+      "probleme": "voix et sous-titres ne correspondent pas (40%)",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
+     }
+    ],
+    "sautes": [],
+    "corriges": 6,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 65233,
+   "durees": {
+    "articles": 0,
+    "ecriture": 7,
+    "texte": 859,
+    "images": 5,
+    "voix": 741,
+    "montage": 1001,
+    "controle_final": 3173,
+    "regles": 1396,
+    "chef": 308,
+    "reparation": 0,
+    "rangement": 44
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261210-090829-1.json"
+  },
+  {
    "id": "20261209-180737-1",
    "tag": "v-20261209-180737-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261209-180737-1/buzz-20261209-180737-1.mp4",
