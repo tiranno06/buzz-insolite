@@ -1,6 +1,26 @@
 {
  "evenements": [
   {
+   "date": "2026-12-10T09:07:38+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « MrBeast détient des captifs selon analyse » : vidéo impossible après 4 tentatives (sujet suivant)"
+  },
+  {
+   "date": "2026-12-10T09:06:44+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « MrBeast détient des captifs selon analyse » : étape ratée ('duree') — reprise 4/4 à cette étape en mode secours"
+  },
+  {
+   "date": "2026-12-10T09:05:52+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « MrBeast détient des captifs selon analyse » : étape ratée ('duree') — reprise 3/4 à cette étape"
+  },
+  {
+   "date": "2026-12-10T08:59:28+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « MrBeast détient des captifs selon analyse » : étape ratée ('duree') — reprise 2/4 à cette étape"
+  },
+  {
    "date": "2026-12-10T08:12:42+01:00",
    "niveau": "attention",
    "texte": "🚨 Alerte officielle (USGS) : « Séisme de magnitude 3,4 près de Colma (Californie) » ajoutée aux sujets."
@@ -979,26 +999,6 @@
    "date": "2026-12-06T04:47:26+01:00",
    "niveau": "info",
    "texte": "✅ « PDG NVIDIA : Espionnage en Chine » ajoutée à la file de publication."
-  },
-  {
-   "date": "2026-12-06T04:46:44+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-12-06T04:45:44+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-12-06T04:45:29+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-12-06T03:12:32+01:00",
-   "niveau": "info",
-   "texte": "🔁 « PDG NVIDIA : Espionnage en Chine » refaite (tout) : note 100/100, corrige : « Corrections du 06/12 : motion design (sens figuré), redites, citations traduites, vie privée vérifiée, remplissage, écran propre » — l'ancienne version est remplacée"
   }
  ]
 }
