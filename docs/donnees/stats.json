@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-10T04:15:33+01:00",
+ "maj": "2026-12-10T07:16:38+01:00",
  "videos_mesurees": 3,
- "vues_total": 1073,
- "vues_mediane": 382,
+ "vues_total": 1075,
+ "vues_mediane": 383,
  "heures": [],
  "meilleures_heures": [],
  "formats": [
@@ -10,7 +10,7 @@
    "nom": "buzz",
    "videos": 3,
    "vues_moyennes": 358,
-   "vues_mediane": 382
+   "vues_mediane": 383
   }
  ],
  "categories": [],
@@ -28,39 +28,39 @@
    "nom": "#insolite",
    "videos": 3,
    "vues_moyennes": 358,
-   "vues_mediane": 382
+   "vues_mediane": 383
   },
   {
    "nom": "#actu",
    "videos": 3,
    "vues_moyennes": 358,
-   "vues_mediane": 382
+   "vues_mediane": 383
   },
   {
    "nom": "#buzz",
    "videos": 3,
    "vues_moyennes": 358,
-   "vues_mediane": 382
+   "vues_mediane": 383
   }
  ],
  "top": [
   {
    "id": "20261205-093626-1",
    "titre": "John Wayne effacé du nom",
-   "vues": 441,
+   "vues": 442,
    "jaime": 3,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-10T04:15:33+01:00"
+   "maj": "2026-12-10T07:16:38+01:00"
   },
   {
    "id": "20261204-160140-1",
    "titre": "Buffett laisse 160 milliards... À qui ?",
-   "vues": 382,
+   "vues": 383,
    "jaime": 6,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-10T04:15:33+01:00"
+   "maj": "2026-12-10T07:16:38+01:00"
   },
   {
    "id": "20261205-093440-1-r11",
@@ -69,7 +69,7 @@
    "jaime": 2,
    "commentaires": 1,
    "partages": 0,
-   "maj": "2026-12-10T04:15:33+01:00"
+   "maj": "2026-12-10T07:16:38+01:00"
   }
  ],
  "chaine": "buzz.insolite",
