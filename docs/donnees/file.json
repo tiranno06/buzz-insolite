@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261210-162437-1",
-   "tag": "v-20261210-162437-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-162437-1/buzz-20261210-162437-1.mp4",
+   "id": "20261210-162437-1-r1",
+   "tag": "v-20261210-162437-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-162437-1-r1/buzz-20261210-162437-1-r1.mp4",
    "titre": "Mbappé brille à Madrid",
    "accroche": "MIRACLE DE MBAPPÉ",
    "sujet_id": "e46e7744f8",
@@ -119,32 +119,32 @@
     "montres": 2
    },
    "temoins": {
-    "images": 16,
-    "vu": "en plein jour ; ville ; voiture noir intact (voie gauche) ; pendant : "
+    "images": 0,
+    "vu": ""
    },
    "conflits": [],
    "gabarit": "inondation",
    "essai": false,
-   "cree_le": "2026-12-10T17:31:59+01:00",
+   "cree_le": "2026-12-10T22:26:57+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 8,
-     "refus": 3,
-     "erreurs": 34,
-     "restant_demandes": "994",
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 58,
+     "restant_demandes": "991",
      "limite_demandes": "1000",
-     "restant_mots": "7449"
+     "restant_mots": "7527"
     },
     "gemini": {
-     "appels": 31,
+     "appels": 39,
      "refus": 1,
-     "erreurs": 21
+     "erreurs": 2
     },
     "mistral": {
-     "appels": 12,
-     "refus": 86,
+     "appels": 10,
+     "refus": 76,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_minute": "0"
     },
     "github": {
      "appels": 0,
@@ -152,57 +152,49 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 10,
-     "refus": 8,
+     "appels": 1,
+     "refus": 1,
      "erreurs": 0
     }
    },
-   "fabrication_s": 4042,
+   "fabrication_s": 5668,
    "controles": {
     "note": 49,
     "lignes": [
      {
-      "niveau": "texte",
+      "niveau": "video",
       "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 47 s, il faut plus d'1 minute)",
+      "gravite": "grave",
+      "probleme": "vidéo de 60 s : pas plus d'1 minute (pas payée par TikTok)",
       "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
+      "essais": 3,
+      "solution": "3 phrase(s) de faits ajoutée(s)"
      },
      {
       "niveau": "regles",
-      "ecran": 20,
+      "ecran": 29,
       "gravite": "grave",
-      "probleme": "écran 7 : rien de ce qui est dit n'est montré à l'écran",
+      "probleme": "écran 13 : rien de ce qui est dit n'est montré à l'écran",
       "corrige": true,
       "essais": 1,
       "solution": "réparé automatiquement"
      },
      {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
+      "niveau": "regles",
+      "ecran": 30,
       "gravite": "grave",
-      "probleme": "Rédacteur en chef : Contradiction interne : la phrase 0 annonce deux buts en 18 minutes, alors que la phrase 3 place le  ; Ezri Konsa est un joueur d'Aston Villa, pas d'Arsenal, ce qui constitue une c",
+      "probleme": "écran 14 : rien de ce qui est dit n'est montré à l'écran",
       "corrige": true,
       "essais": 1,
-      "details": [
-       {
-        "phrase": 3,
-        "nature": "texte",
-        "explication": "Contradiction interne : la phrase 0 annonce deux buts en 18 minutes, alors que la phrase 3 place le deuxième but à la 19e minute."
-       },
-       {
-        "phrase": 3,
-        "nature": "texte",
-        "explication": "Ezri Konsa est un joueur d'Aston Villa, pas d'Arsenal, ce qui constitue une contradiction géographique/sportive dans le contexte du match contre Arsenal."
-       },
-       {
-        "phrase": 12,
-        "nature": "texte",
-        "explication": "Mélanger un résumé sportif de Ligue des champions avec une accusation politique sans rapport (Éric Zemmour et les migrants) constitue un hors-sujet et une rupture de ton absurde pour une capsule d'act"
-       }
-      ],
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 30,
+      "gravite": "grave",
+      "probleme": "écran 13 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": true,
+      "essais": 1,
       "solution": "réparé automatiquement"
      },
      {
@@ -215,7 +207,7 @@
      }
     ],
     "sautes": [],
-    "corriges": 3,
+    "corriges": 4,
     "restants": 1,
     "graves_restants": 1
    },
@@ -223,22 +215,25 @@
    "preuves": [],
    "couverture_ms": 60140,
    "durees": {
-    "articles": 0,
-    "ecriture": 43,
-    "texte": 222,
-    "images": 463,
-    "voix": 599,
-    "montage": 415,
-    "controle_final": 140,
-    "regles": 752,
-    "chef": 198,
-    "reparation": 1625,
-    "rangement": 29
+    "images": 0,
+    "voix": 71,
+    "montage": 836,
+    "controle_final": 1479,
+    "regles": 1166,
+    "chef": 160,
+    "reparation": 1876,
+    "comparaison": 17,
+    "rangement": 41
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261210-162437-1",
+    "etape": "corriger",
+    "remarque": ""
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261210-162437-1.json"
+   "refaite_de": "20261210-162437-1",
+   "apercu": "donnees/storyboards/20261210-162437-1-r1.json"
   },
   {
    "id": "20261210-090829-1-r1",
