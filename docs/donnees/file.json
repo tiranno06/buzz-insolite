@@ -241,9 +241,9 @@
    "apercu": "donnees/storyboards/20261210-162437-1.json"
   },
   {
-   "id": "20261210-090829-1",
-   "tag": "v-20261210-090829-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-090829-1/buzz-20261210-090829-1.mp4",
+   "id": "20261210-090829-1-r1",
+   "tag": "v-20261210-090829-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-090829-1-r1/buzz-20261210-090829-1-r1.mp4",
    "titre": "Le retour émouvant de Mitch McConnell",
    "accroche": "LA FIN D'UNE LÉGENDE",
    "sujet_id": "b1baadf4a1",
@@ -336,7 +336,7 @@
    "humeur": "emotion",
    "categorie": "politique",
    "texte": [
-    "Quatre-vingt-quatre ans",
+    "quatre-vingt-quatre ans",
     "Son hospitalisation prolongée avait suscité des rumeurs de décès sur internet, avant qu’il ne publie une photo avec son épouse Elaine Chao pour rassurer",
     "Il a admis qu'une chute à son domicile en juin 2026 l'avait laissé « brièvement inconscient ».",
     "En septembre 2026, il est revenu au Sénat, en fauteuil roulant, visiblement affaibli, après trois mois d'absence.",
@@ -361,26 +361,18 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-10T11:14:23+01:00",
+   "cree_le": "2026-12-10T20:46:27+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 1,
-     "refus": 3,
-     "erreurs": 5,
-     "restant_demandes": "1000",
-     "limite_demandes": "1000",
-     "restant_mots": "8000"
-    },
-    "gemini": {
-     "appels": 29,
-     "refus": 1,
-     "erreurs": 1
-    },
     "mistral": {
-     "appels": 31,
-     "refus": 210,
+     "appels": 5,
+     "refus": 38,
      "erreurs": 0,
      "restant_minute": "0"
+    },
+    "gemini": {
+     "appels": 4,
+     "refus": 1,
+     "erreurs": 1
     },
     "github": {
      "appels": 0,
@@ -388,82 +380,28 @@
      "erreurs": 0
     },
     "openrouter": {
-     "appels": 11,
-     "refus": 10,
+     "appels": 1,
+     "refus": 1,
      "erreurs": 0
     }
    },
-   "fabrication_s": 7554,
+   "fabrication_s": 2617,
    "controles": {
     "note": 90,
     "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": 0,
-      "gravite": "moyen",
-      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
-      "corrige": true,
-      "essais": 2,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 43 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 2,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 2,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 10,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 0,
-      "gravite": "moyen",
-      "probleme": "accroche trop longue (plus de 15 mots) : on perd le spectateur",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
      {
       "niveau": "voix",
       "ecran": 12,
       "gravite": "moyen",
       "probleme": "voix et sous-titres ne correspondent pas (40%)",
       "corrige": false,
-      "essais": 3,
+      "essais": 5,
       "prises": 6,
-      "solution": "voix refaite"
+      "solution": "phrase simplifiée puis refaite"
      }
     ],
     "sautes": [],
-    "corriges": 6,
+    "corriges": 0,
     "restants": 1,
     "graves_restants": 1
    },
@@ -471,23 +409,25 @@
    "preuves": [],
    "couverture_ms": 65233,
    "durees": {
-    "articles": 0,
-    "ecriture": 7,
-    "texte": 859,
-    "images": 5,
-    "voix": 741,
-    "montage": 1001,
-    "controle_final": 3173,
-    "regles": 1396,
-    "chef": 308,
+    "images": 0,
+    "voix": 132,
+    "montage": 449,
+    "controle_final": 1874,
+    "regles": 41,
+    "chef": 77,
     "reparation": 0,
-    "rangement": 44
+    "comparaison": 2,
+    "rangement": 28
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261210-090829-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique : voix et sous-titres ne correspondent pas (40%)"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261210-090829-1.json",
-   "reparations": 1
+   "refaite_de": "20261210-090829-1",
+   "apercu": "donnees/storyboards/20261210-090829-1-r1.json"
   },
   {
    "id": "20261209-180737-1",
