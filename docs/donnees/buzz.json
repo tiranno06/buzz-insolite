@@ -1,146 +1,146 @@
 {
- "maj": "2026-12-09T06:10:46+01:00",
- "alertes_maj": 1796876495.3187385,
+ "maj": "2026-12-10T06:06:32+01:00",
+ "alertes_maj": 1796879192.5642052,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:09+01:00"
+   "le": "2026-12-10T06:01:11+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:16+01:00"
+   "le": "2026-12-10T06:01:14+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:21+01:00"
+   "le": "2026-12-10T06:01:18+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:27+01:00"
+   "le": "2026-12-10T06:01:23+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:33+01:00"
+   "le": "2026-12-10T06:01:26+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-09T06:05:38+01:00"
+   "le": "2026-12-10T06:01:30+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:43+01:00"
+   "le": "2026-12-10T06:01:33+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:49+01:00"
+   "le": "2026-12-10T06:01:37+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:05:55+01:00"
+   "le": "2026-12-10T06:01:41+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:00+01:00"
+   "le": "2026-12-10T06:01:45+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:04+01:00"
+   "le": "2026-12-10T06:01:49+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:09+01:00"
+   "le": "2026-12-10T06:01:52+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:14+01:00"
+   "le": "2026-12-10T06:01:57+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-09T06:06:19+01:00"
+   "le": "2026-12-10T06:02:00+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:25+01:00"
+   "le": "2026-12-10T06:02:04+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:31+01:00"
+   "le": "2026-12-10T06:02:08+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:36+01:00"
+   "le": "2026-12-10T06:02:13+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:43+01:00"
+   "le": "2026-12-10T06:02:17+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:49+01:00"
+   "le": "2026-12-10T06:02:21+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:06:54+01:00"
+   "le": "2026-12-10T06:02:24+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:00+01:00"
+   "le": "2026-12-10T06:02:28+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:06+01:00"
+   "le": "2026-12-10T06:02:34+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:11+01:00"
+   "le": "2026-12-10T06:02:38+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:16+01:00"
+   "le": "2026-12-10T06:02:41+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:22+01:00"
+   "le": "2026-12-10T06:02:45+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:28+01:00"
+   "le": "2026-12-10T06:02:49+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:34+01:00"
+   "le": "2026-12-10T06:02:53+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-09T06:07:39+01:00"
+   "le": "2026-12-10T06:02:57+01:00"
   }
  },
  "lues": 809,
@@ -350,6 +350,60 @@
    "video_id": "20261205-093626-1"
   },
   {
+   "titre": "MrBeast détient des captifs selon analyse",
+   "resume": "Un podcasteur néo-zélandais affirme que Jimmy Donaldson (MrBeast) aurait en moyenne 4,7 personnes en captivité par jour sur ses vidéos. La moitié de ses contenus impliqueraient des situations de confinement.",
+   "mots_cles": [
+    "MrBeast",
+    "captifs",
+    "vidéos controversées",
+    "YouTube"
+   ],
+   "mots_cles_en": [
+    "MrBeast",
+    "captivity",
+    "controversial videos",
+    "YouTube"
+   ],
+   "hashtags": [
+    "mrbeast",
+    "controverses",
+    "réseauxsociaux",
+    "insolite",
+    "actualité"
+   ],
+   "insolite": 9,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717061732664921358",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717061732664921358",
+     "vues": 6200000,
+     "jaime": 644500,
+     "commentaires": 5311,
+     "partages": 92600,
+     "date": 1796768481,
+     "texte": "According to a New Zealand podcaster who crunched the numbers, Jimmy Donaldson aka MrBeast has averaged 4.7 people in captivity on any given day over the past five years. In an interview with Wired, the podcaster named Cameron said, 'It turns out about half of his videos are about someone being locked up in some form or another, which is crazy to think about.' The numbers spiked during the filming",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717061732664921358?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "e2b6001844",
+   "score": 1179,
+   "derniere_vue": 1796879079.5919209,
+   "vues": 6200000,
+   "jaime": 644500,
+   "commentaires": 5311,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-09T06:09:39+01:00",
+   "alias": []
+  },
+  {
    "titre": "Allemagne : extrême droite au pouvoir régional",
    "resume": "L'AfD, parti d'extrême droite, a remporté les élections en Saxe-Anhalt, devenant pour la première fois depuis 1945 à la tête d'un gouvernement régional. Ses opposants dénoncent son idéologie extrémiste.",
    "mots_cles": [
@@ -412,87 +466,77 @@
    "video_id": "20261209-082719-1"
   },
   {
-   "titre": "Étudiant condamné pour meurtre inspiré par Dexter",
-   "resume": "Benjamin Day, 25 ans, est condamné à 25 ans et 8 mois pour le meurtre de Maria Saceanu en 2025. Le juge souligne qu'il avait tenté de reproduire des scènes de la série *Dexter*.",
+   "titre": "Mitch McConnell : retour difficile après hospitalisation",
+   "resume": "Le sénateur américain Mitch McConnell, 84 ans, a prononcé un discours difficile sur le Sénat après une longue hospitalisation. Il quitte ses fonctions à la fin de l'année, marquant la fin d'une carrière politique majeure.",
    "mots_cles": [
-    "meurtre",
-    "condamnation",
-    "Dexter",
-    "justice",
-    "Royaume-Uni"
+    "Mitch McConnell",
+    "hôpital",
+    "Sénat américain",
+    "retraite politique"
    ],
    "mots_cles_en": [
-    "murder",
-    "sentencing",
-    "Dexter",
-    "justice",
-    "UK"
+    "Mitch McConnell",
+    "hospitalization",
+    "US Senate",
+    "political retirement"
    ],
    "hashtags": [
-    "meurtre",
-    "condamnation",
-    "dexter",
-    "justice",
-    "royaumuni"
+    "politiqueusa",
+    "mitchmconnell",
+    "senat",
+    "actualité",
+    "retraite"
    ],
-   "insolite": 7,
-   "categorie": "faits_divers",
-   "ville_france": "West Midlands",
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
    "videos": [
     {
-     "id": "7715442461492940054",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7715442461492940054",
-     "vues": 2500000,
-     "jaime": 148600,
-     "commentaires": 1155,
-     "partages": 19600,
-     "date": 1796391419,
-     "texte": "Forensics student Benjamin Day has been sentenced to 25 years and eight months for murdering Maria Saceanu. Day stabbed Saceanu, 24, multiple times in the West Midlands last December - the judge said he had tried to \"emulate\" US crime drama Dexter. #Court #Sentencing #Judge #BenjaminDay #News #BBCNews",
-     "sous_seuils": true,
+     "id": "7717394293203225886",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717394293203225886",
+     "vues": 1400000,
+     "jaime": 102800,
+     "commentaires": 6890,
+     "partages": 32700,
+     "date": 1796845895,
+     "texte": "Eighty-four-year-old Mitch McConnell, who has been plagued by health issues in his final term, struggled through a speech on the floor of the US Senate on Wednesday. The speech was his first since a lengthy hospitalization earlier this year. In his remarks, the former Senate GOP leader praised the work of his colleague John Barrasso of Wyoming.  'I watched him work his way up. Nobody's done it mor",
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715442461492940054?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7717394293203225886?description=1&music_info=1"
     },
     {
-     "id": "7715433985245023510",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7715433985245023510",
-     "vues": 1300000,
-     "jaime": 80200,
-     "commentaires": 450,
-     "partages": 15300,
-     "date": 1796389438,
-     "texte": "Ahead of sentencing, the sister of Maria Saceanu's partner said \"losing her has left a pain I cannot properly explain\". She added that the pair regularly chatted and talked about their future lives together. #Court #Sentencing #Judge #BenjaminDay #News #BBCNews",
-     "sous_seuils": true,
+     "id": "7717351422823533837",
+     "compte": "abcnews",
+     "url": "https://www.tiktok.com/@abcnews/video/7717351422823533837",
+     "vues": 796900,
+     "jaime": 28000,
+     "commentaires": 7554,
+     "partages": 15100,
+     "date": 1796835902,
+     "texte": "Republican Sen. Mitch McConnell spoke on the Senate floor on Wednesday for the first time since his hospitalization in June. McConnell, who is retiring at the end of the year, was responding to a tribute from GOP Sen. John Barrasso and said that the Senate “does give you an opportunity, if you choose to, to build real friendships.” #mitchmcconnell #politics #congress #senate #news #abcnews",
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715433985245023510?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7717351422823533837?description=1&music_info=1"
     }
    ],
-   "sous_seuils": true,
-   "id": "2fbdf791c1",
-   "score": 844,
-   "derniere_vue": 1796499155.7287066,
-   "vues": 3800000,
-   "jaime": 228800,
-   "commentaires": 1605,
+   "sous_seuils": false,
+   "id": "b1baadf4a1",
+   "score": 909,
+   "derniere_vue": 1796879079.5919209,
+   "vues": 2196900,
+   "jaime": 130800,
+   "commentaires": 14444,
    "hashtags_viraux": [
-    "court",
-    "sentencing",
-    "judge",
-    "benjaminday",
+    "mitchmcconnell",
+    "politics",
+    "congress",
+    "senate",
     "news",
-    "bbcnews"
+    "abcnews"
    ],
-   "medias": 7,
+   "medias": 9,
    "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T20:25:45+01:00",
-   "alias": [
-    "11fd8c2f50",
-    "al-5e9420fe"
-   ],
-   "reserve_le": "2026-12-06T07:23:10+01:00",
-   "video_id": "20261206-072558-1"
+   "statut": "nouveau",
+   "vu_le": "2026-12-10T06:04:56+01:00"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
@@ -581,7 +625,7 @@
    "sous_seuils": true,
    "id": "ce7d12b9e5",
    "score": 413,
-   "derniere_vue": 1796792968.0528204,
+   "derniere_vue": 1796879079.5919209,
    "vues": 13000000,
    "jaime": 1082200,
    "commentaires": 20553,
@@ -596,7 +640,8 @@
     "ec66ce8674",
     "05d4f11cae",
     "da39dd2948",
-    "460e6d5c1e"
+    "460e6d5c1e",
+    "84d4d75ed9"
    ],
    "video_id": "20261205-093440-1"
   },
@@ -739,6 +784,118 @@
    "video_id": "20261206-153119-1"
   },
   {
+   "titre": "Mbappé : jour férié improvisé à Madrid",
+   "resume": "Kylian Mbappé a improvisé un jour férié pour une jeune supportrice avant un entraînement à Madrid. L’image de sa discussion détendue avec elle a circulé sur les réseaux sociaux.",
+   "mots_cles": [
+    "Kylian Mbappé",
+    "Madrid",
+    "football",
+    "geste humain"
+   ],
+   "mots_cles_en": [
+    "Kylian Mbappé",
+    "Madrid",
+    "football",
+    "human gesture"
+   ],
+   "hashtags": [
+    "mbappé",
+    "foot",
+    "madrid",
+    "actualité",
+    "sport"
+   ],
+   "insolite": 5,
+   "categorie": "sport",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717268507901234454",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717268507901234454",
+     "vues": 1700000,
+     "jaime": 260100,
+     "commentaires": 446,
+     "partages": 2815,
+     "date": 1796816600,
+     "texte": "⚽️ Kylian Mbappé découvre un jour férié à Madrid en discutant avec une jeune supportrice avant l'entraînement",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717268507901234454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e46e7744f8",
+   "score": 368,
+   "derniere_vue": 1796879079.5919209,
+   "vues": 1700000,
+   "jaime": 260100,
+   "commentaires": 446,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": {
+    "recherche": "voyager 1",
+    "pays": "FR",
+    "trafic": "100+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-10T06:04:56+01:00"
+  },
+  {
+   "titre": "Décès de Ginette Kolinka, dernière survivante d’Auschwitz",
+   "resume": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est décédée à 101 ans. Son témoignage sur la Shoah reste une référence majeure pour la mémoire historique, saluée par Emmanuel Macron.",
+   "mots_cles": [
+    "Ginette Kolinka",
+    "Auschwitz",
+    "Shoah",
+    "décès"
+   ],
+   "mots_cles_en": [
+    "Ginette Kolinka",
+    "Auschwitz",
+    "Holocaust",
+    "death"
+   ],
+   "hashtags": [
+    "ginettekolinka",
+    "shoah",
+    "mémoire",
+    "histoire",
+    "décès"
+   ],
+   "insolite": 8,
+   "categorie": "histoire",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717396523306372385",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717396523306372385",
+     "vues": 1400000,
+     "jaime": 224600,
+     "commentaires": 779,
+     "partages": 12800,
+     "date": 1796846398,
+     "texte": "Ginette Kolinka, l’une des dernières survivantes du camp d’extermination d’Auschwitz-Birkenau, est décédée à l’âge de 101 ans, a annoncé Emmanuel Macron sur X. \"Le témoignage de cette passeuse de mémoire reste, lui, immortel\", a écrit le président de la République, saluant celle qui \"était la conscience d’un siècle\".",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717396523306372385?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "83c5a67f5b",
+   "score": 357,
+   "derniere_vue": 1796879079.5919209,
+   "vues": 1400000,
+   "jaime": 224600,
+   "commentaires": 779,
+   "hashtags_viraux": [],
+   "medias": 19,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-10T06:04:56+01:00"
+  },
+  {
    "titre": "Mort de Warren Buffett et héritage philanthropique",
    "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
    "mots_cles": [
@@ -871,6 +1028,60 @@
    "video_id": "20261208-230004-1"
   },
   {
+   "titre": "Pratiques sexuelles extrêmes chez jeunes adultes",
+   "resume": "Une étude révèle que les pratiques sexuelles brutales (fessées, étranglements) se banalisent chez les 20-30 ans, mais pas toujours avec consentement. Les réseaux sociaux amplifient ces tendances.",
+   "mots_cles": [
+    "sexualité extrême",
+    "consentement",
+    "jeunes adultes",
+    "étude"
+   ],
+   "mots_cles_en": [
+    "extreme sexuality",
+    "consent",
+    "young adults",
+    "study"
+   ],
+   "hashtags": [
+    "sexualité",
+    "société",
+    "sante",
+    "actualité",
+    "controverses"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717373773808258326",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7717373773808258326",
+     "vues": 1300000,
+     "jaime": 115900,
+     "commentaires": 860,
+     "partages": 37700,
+     "date": 1796841061,
+     "texte": "Le sexe “brutal” - fessées, crachats, gifles, étranglements - serait de plus en plus banalisé chez les 20-30 ans, mais pas toujours consenti, affirme une étude.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717373773808258326?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "89b8c985de",
+   "score": 233,
+   "derniere_vue": 1796879079.5919209,
+   "vues": 1300000,
+   "jaime": 115900,
+   "commentaires": 860,
+   "hashtags_viraux": [],
+   "medias": 6,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-10T06:04:56+01:00"
+  },
+  {
    "titre": "Joueur expulsé pour tir sur rat en Arabie",
    "resume": "Un footballeur amateur a été exclu d'un match en Arabie Saoudite pour avoir tiré sur un rat. L'incident, filmé, a provoqué des réactions virales sur les réseaux sociaux.",
    "mots_cles": [
@@ -927,166 +1138,6 @@
    "vu_le": "2026-12-09T06:09:39+01:00",
    "reserve_le": "2026-12-09T16:28:07+01:00",
    "video_id": "20261209-180737-1"
-  },
-  {
-   "titre": "Lion de montagne près école en Californie",
-   "resume": "Un lion a été repéré à quelques mètres d'une enfant se rendant à son école primaire en Californie. Les autorités ont lancé une alerte sécurité dans le quartier après cette rencontre inattendue.",
-   "mots_cles": [
-    "lion",
-    "Calabasas",
-    "Californie",
-    "enfant",
-    "sécurité"
-   ],
-   "mots_cles_en": [
-    "mountain lion",
-    "Calabasas",
-    "California",
-    "child",
-    "safety"
-   ],
-   "hashtags": [
-    "animaux",
-    "californie",
-    "sécurité",
-    "insolite",
-    "nature"
-   ],
-   "insolite": 9,
-   "categorie": "animaux",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7717009184058871070",
-     "compte": "abcnews",
-     "url": "https://www.tiktok.com/@abcnews/video/7717009184058871070",
-     "vues": 3000000,
-     "jaime": 442500,
-     "commentaires": 2760,
-     "partages": 51100,
-     "date": 1796756244,
-     "texte": "Security footage captured the tense moment a mountain lion was spotted just steps away from a child walking to her elementary school in Calabasas, California. The close encounter prompted officials to issue a public safety alert in the surrounding neighborhood. Read more at the link in bio.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7717009184058871070?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "da07d49339",
-   "score": 176,
-   "derniere_vue": 1796792968.0528204,
-   "vues": 3000000,
-   "jaime": 442500,
-   "commentaires": 2760,
-   "hashtags_viraux": [],
-   "medias": 1,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-09T06:09:39+01:00"
-  },
-  {
-   "titre": "MrBeast détient des captifs selon analyse",
-   "resume": "Un podcasteur néo-zélandais affirme que Jimmy Donaldson (MrBeast) aurait en moyenne 4,7 personnes en captivité par jour sur ses vidéos. La moitié de ses contenus impliqueraient des situations de confinement.",
-   "mots_cles": [
-    "MrBeast",
-    "captivité",
-    "vidéos",
-    "controverses",
-    "réseaux"
-   ],
-   "mots_cles_en": [
-    "MrBeast",
-    "captivity",
-    "videos",
-    "controversy",
-    "socialmedia"
-   ],
-   "hashtags": [
-    "mrbeast",
-    "controverses",
-    "réseaux",
-    "insolite",
-    "videos"
-   ],
-   "insolite": 8,
-   "categorie": "insolite",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7717061732664921358",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7717061732664921358",
-     "vues": 2600000,
-     "jaime": 275100,
-     "commentaires": 2331,
-     "partages": 43900,
-     "date": 1796768481,
-     "texte": "According to a New Zealand podcaster who crunched the numbers, Jimmy Donaldson aka MrBeast has averaged 4.7 people in captivity on any given day over the past five years. In an interview with Wired, the podcaster named Cameron said, 'It turns out about half of his videos are about someone being locked up in some form or another, which is crazy to think about.' The numbers spiked during the filming",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7717061732664921358?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e2b6001844",
-   "score": 173,
-   "derniere_vue": 1796792968.0528204,
-   "vues": 2600000,
-   "jaime": 275100,
-   "commentaires": 2331,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-09T06:09:39+01:00"
-  },
-  {
-   "id": "al-e55148f0",
-   "titre": "Séisme de magnitude 3,4 près de Colma (Californie)",
-   "resume": "Un séisme de magnitude 3,4 a frappé près de Colma (Californie) le 09/12 à 16 h 06 (heure universelle), à 10 km de profondeur, selon l'USGS. Ressenti par plus de 5415 personnes.",
-   "mots_cles": [
-    "séisme",
-    "tremblement de terre",
-    "Colma",
-    "Californie"
-   ],
-   "mots_cles_en": [
-    "earthquake",
-    "magnitude 3.56",
-    "Colma",
-    "CA"
-   ],
-   "hashtags": [
-    "seisme",
-    "tremblementdeterre",
-    "californie"
-   ],
-   "insolite": 3,
-   "categorie": "catastrophe",
-   "ville_france": "",
-   "videos": [],
-   "vues": 0,
-   "jaime": 0,
-   "commentaires": 0,
-   "score": 155,
-   "derniere_vue": 1796876464.1565094,
-   "alerte": {
-    "source": "USGS",
-    "type": "seisme",
-    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75475941",
-    "id": "nc75475941",
-    "lat": 37.661,
-    "lon": -122.5,
-    "date": "2026-12-09T16:06:47.990000+00:00",
-    "magnitude": 3.37,
-    "profondeur_km": 9.95,
-    "niveau": "",
-    "tsunami": false,
-    "lieu": "Colma, Californie",
-    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75475941.geojson"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-09T17:52:19+01:00"
   },
   {
    "titre": "Homme ivre en visio lors audience judiciaire",
