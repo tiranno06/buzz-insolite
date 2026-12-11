@@ -448,9 +448,16 @@
     "remarque": "Réparation automatique : hashtag(s) mal écrit(s) : #vraioufauxduvendredi ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 16)"
    },
    "pire": [],
-   "statut": "a_verifier",
+   "statut": "publiee",
    "refaite_de": "20261211-072203-1-r3",
-   "apercu": "donnees/storyboards/20261211-072203-1-r4.json"
+   "apercu": "donnees/storyboards/20261211-072203-1-r4.json",
+   "publiee_le": "2026-12-11T23:50:07+01:00",
+   "buffer": {
+    "id": "6b1c7e158e443ce13e8b75ab",
+    "compte": "buzz.insolite",
+    "quand": null,
+    "etiquette_ia": true
+   }
   },
   {
    "id": "20261210-162437-1-r1",
