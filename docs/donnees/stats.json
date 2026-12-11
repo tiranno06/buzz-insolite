@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-11T20:59:08+01:00",
+ "maj": "2026-12-12T00:00:23+01:00",
  "videos_mesurees": 3,
- "vues_total": 1083,
+ "vues_total": 1181,
  "vues_mediane": 390,
  "heures": [],
  "meilleures_heures": [],
@@ -51,7 +51,7 @@
    "jaime": 3,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-11T20:59:08+01:00"
+   "maj": "2026-12-12T00:00:23+01:00"
   },
   {
    "id": "20261204-160140-1",
@@ -60,7 +60,7 @@
    "jaime": 6,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-11T20:59:08+01:00"
+   "maj": "2026-12-12T00:00:23+01:00"
   },
   {
    "id": "20261205-093440-1-r11",
@@ -69,10 +69,10 @@
    "jaime": 2,
    "commentaires": 1,
    "partages": 0,
-   "maj": "2026-12-11T20:59:08+01:00"
+   "maj": "2026-12-12T00:00:23+01:00"
   }
  ],
  "chaine": "buzz.insolite",
- "lues": 3,
- "retrouvees": 3
+ "lues": 7,
+ "retrouvees": 7
 }
