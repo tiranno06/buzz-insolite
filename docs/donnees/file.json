@@ -237,9 +237,9 @@
    "apercu": "donnees/storyboards/20261211-162853-1-r1.json"
   },
   {
-   "id": "20261211-072203-1-r3",
-   "tag": "v-20261211-072203-1-r3",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1-r3/buzz-20261211-072203-1-r3.mp4",
+   "id": "20261211-072203-1-r4",
+   "tag": "v-20261211-072203-1-r4",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1-r4/buzz-20261211-072203-1-r4.mp4",
    "titre": "Netanyahou quitte, Eisenkot investit",
    "accroche": "NETANYAHOU QUITTE, EISENKOT INVESTIT",
    "sujet_id": "d93125fa10",
@@ -370,20 +370,20 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-11T11:54:58+01:00",
+   "cree_le": "2026-12-11T21:04:22+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
      "refus": 0,
      "erreurs": 24,
-     "restant_demandes": "995",
+     "restant_demandes": "998",
      "limite_demandes": "1000",
      "restant_mots": "7630"
     },
     "gemini": {
      "appels": 16,
      "refus": 1,
-     "erreurs": 6
+     "erreurs": 4
     },
     "mistral": {
      "appels": 1,
@@ -402,7 +402,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 954,
+   "fabrication_s": 1472,
    "controles": {
     "note": 49,
     "lignes": [
@@ -433,25 +433,24 @@
    "couverture_ms": 64066,
    "durees": {
     "images": 0,
-    "voix": 72,
-    "montage": 434,
-    "controle_final": 166,
-    "regles": 142,
+    "voix": 67,
+    "montage": 767,
+    "controle_final": 203,
+    "regles": 265,
     "chef": 94,
     "reparation": 0,
-    "comparaison": 7,
-    "rangement": 26
+    "comparaison": 19,
+    "rangement": 41
    },
    "refaite": {
-    "de": "20261211-072203-1-r2",
+    "de": "20261211-072203-1-r3",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : hashtag(s) mal écrit(s) : #vraioufauxduvendredi ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+    "remarque": "Réparation automatique : hashtag(s) mal écrit(s) : #vraioufauxduvendredi ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 16)"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261211-072203-1-r2",
-   "apercu": "donnees/storyboards/20261211-072203-1-r3.json",
-   "reparations": 1
+   "refaite_de": "20261211-072203-1-r3",
+   "apercu": "donnees/storyboards/20261211-072203-1-r4.json"
   },
   {
    "id": "20261210-162437-1-r1",
