@@ -1202,9 +1202,11 @@
    },
    "refaite": null,
    "pire": [],
-   "statut": "a_verifier",
+   "statut": "a_publier",
    "apercu": "donnees/storyboards/20261209-180737-1.json",
-   "reparations": 1
+   "reparations": 1,
+   "force": true,
+   "coche_le": "2026-12-11T23:52:26+01:00"
   },
   {
    "id": "20261209-082719-1-r3",
