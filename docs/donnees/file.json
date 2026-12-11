@@ -689,9 +689,9 @@
    "reparations": 1
   },
   {
-   "id": "20261210-090829-1-r1",
-   "tag": "v-20261210-090829-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-090829-1-r1/buzz-20261210-090829-1-r1.mp4",
+   "id": "20261210-090829-1-r2",
+   "tag": "v-20261210-090829-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-090829-1-r2/buzz-20261210-090829-1-r2.mp4",
    "titre": "Le retour émouvant de Mitch McConnell",
    "accroche": "LA FIN D'UNE LÉGENDE",
    "sujet_id": "b1baadf4a1",
@@ -809,7 +809,7 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-10T20:46:27+01:00",
+   "cree_le": "2026-12-11T21:25:05+01:00",
    "ia_quotas": {
     "mistral": {
      "appels": 5,
@@ -833,7 +833,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 2617,
+   "fabrication_s": 2869,
    "controles": {
     "note": 90,
     "lignes": [
@@ -845,7 +845,7 @@
       "corrige": false,
       "essais": 5,
       "prises": 6,
-      "solution": "phrase simplifiée puis refaite"
+      "solution": "voix refaite"
      }
     ],
     "sautes": [],
@@ -858,25 +858,24 @@
    "couverture_ms": 65233,
    "durees": {
     "images": 0,
-    "voix": 132,
-    "montage": 449,
-    "controle_final": 1874,
-    "regles": 41,
-    "chef": 77,
+    "voix": 116,
+    "montage": 567,
+    "controle_final": 1991,
+    "regles": 64,
+    "chef": 84,
     "reparation": 0,
-    "comparaison": 2,
-    "rangement": 28
+    "comparaison": 3,
+    "rangement": 32
    },
    "refaite": {
-    "de": "20261210-090829-1",
+    "de": "20261210-090829-1-r1",
     "etape": "corriger",
     "remarque": "Réparation automatique : voix et sous-titres ne correspondent pas (40%)"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261210-090829-1",
-   "apercu": "donnees/storyboards/20261210-090829-1-r1.json",
-   "reparations": 1
+   "refaite_de": "20261210-090829-1-r1",
+   "apercu": "donnees/storyboards/20261210-090829-1-r2.json"
   },
   {
    "id": "20261209-180737-1",
