@@ -42,8 +42,12 @@ def main():
     S = lire("stats.json") or {}
     if R["publication"].get("heures_auto") and len(S.get("meilleures_heures") or []) == 2:
         heures_pub = S["meilleures_heures"]                  # heures où nos vidéos font le plus de vues
+    # (11/12, l'auteur : « quand je veux publier les vidéos, il ne veut pas ») : la publication « auto » est coupée depuis la
+    # pause du 27/11, et les vidéos COCHÉES « À publier » attendaient pour toujours (« Lune » cochée le 08/12, jamais partie).
+    # Une vidéo cochée par l'auteur est SON choix : elle part au prochain créneau même quand « auto » est coupé.
+    cochees = any(v.get("statut") == "a_publier" and not v.get("essai") for v in (lire("file.json") or {}).get("videos") or [])
     pub_dus = creneaux_dus(heures_pub, (E.get("publication") or {}).get(jour, []), now) \
-        if R["publication"].get("auto") else []
+        if (R["publication"].get("auto") or cochees) else []
     cre_dus = creneaux_dus(R["creation"]["heures"], (E.get("creation") or {}).get(jour, []), now) \
         if R["creation"].get("auto") else []
     reprendre_coupees(E)                                 # créations coupées par GitHub (machine arrêtée) : remises en file

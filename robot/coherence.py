@@ -850,10 +850,8 @@ def examiner(sb, script, duree_max_plan=9.5):
             if not any(tous_objets.get(a.get("objet")) == "bus" and a.get("faire") in ("bruler", "exploser") for a in actions):
                 pbs.append("le texte dit que le bus brûle, il ne brûle pas")
                 break
-    # (11/12) « Vrai ou faux ? … » est la question VOULUE du format vrai / faux (1re phrase) : jamais comptée (Netanyahou :
-    # refaite 4 fois pour « 2 questions dans la vidéo »)
-    questions = [i for i, t in enumerate(textes) if "?" in t and not re.match(r"\s*vrai ou faux\b", t, re.I)]
-    if len(questions) > 1 or (questions and questions[-1] != n - 1):
+    questions = questions_au_public(textes)
+    if not questions_ok(textes):
         pbs.append(f"{len(questions)} questions dans la vidéo (une seule, à la fin)")
     for sc in scenes:
         if sc.get("type") == "carte" and not sc.get("points") and not sc.get("cadrer_zones") and (script.get("lieu") or sc.get("lieux")):
@@ -896,6 +894,18 @@ def _num(x, defaut=99):
         return int(x)
     except (TypeError, ValueError):
         return defaut
+
+
+def questions_au_public(textes):
+    """Numéros des phrases qui posent une question. (11/12) « Vrai ou faux ? … » est la question VOULUE du format vrai / faux
+    (1re phrase) : jamais comptée (Netanyahou : refaite 4 fois puis refusée à la publication pour « 2 questions »)."""
+    return [i for i, t in enumerate(textes) if "?" in str(t or "") and not re.match(r"\s*vrai ou faux\b", str(t), re.I)]
+
+
+def questions_ok(textes):
+    """Une seule question au public, à la fin (ou aucune)."""
+    q = questions_au_public(textes)
+    return len(q) <= 1 and (not q or q[-1] == len(textes) - 1)
 
 
 def contrat(script):
@@ -975,8 +985,7 @@ def verifier(script, anim=None):
         elif c == "type:citerne":
             ok = all(any(o.get("type") == "citerne" for o in sc.get("objets") or []) for sc in _scenes3d(anim))
         elif c == "question":
-            q = [i for i, t in enumerate(textes) if "?" in t]
-            ok = len(q) <= 1 and (not q or q[-1] == len(textes) - 1)
+            ok = questions_ok(textes)
         elif c == "pas_de_retour":
             for sc, a in jouees:
                 if a.get("faire") != "avancer" or str(a.get("objet")).startswith(PROTEGES):

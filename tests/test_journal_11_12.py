@@ -42,8 +42,9 @@ class TestVraiOuFaux(unittest.TestCase):
         C = _r("coherence")
         textes = ["Vrai ou faux ? Netanyahou quitte le pouvoir.", "Réponds en commentaire avant la fin !", "C'est vrai !",
                   "Il dirigeait le pays depuis 20 ans.", "Et toi, tu en penses quoi ?"]
-        questions = [i for i, t in enumerate(textes) if "?" in t and not C.re.match(r"\s*vrai ou faux\b", t, C.re.I)]
-        self.assertEqual(questions, [4])
+        self.assertEqual(C.questions_au_public(textes), [4])
+        self.assertTrue(C.questions_ok(textes))
+        self.assertFalse(C.questions_ok(["Tu savais ?", "Un fait.", "Et toi ?"]))
 
 
 class TestPlanchesIdentiques(unittest.TestCase):
@@ -91,6 +92,46 @@ class TestVoixDesPhrasesAjoutees(unittest.TestCase):
         import inspect
         src = inspect.getsource(_r("principal").fabriquer)
         self.assertIn('not q.get("duree") or not q.get("mots")', src)
+
+
+class TestPublication(unittest.TestCase):
+    """(11/12, l'auteur : « quand je veux publier les vidéos, il ne veut pas me les publier »)."""
+
+    def video(self, **kw):
+        v = dict(id="essai-pub", titre="Essai", statut="a_verifier", duree=64, description="Un fait 👀", texte=[
+            "Vrai ou faux ? Netanyahou quitte le pouvoir.", "C'est vrai !", "Il dirigeait le pays.", "Et toi, tu en penses quoi ?"],
+            hashtags=["#vraioufauxduvendredi", "#netanyahou", "#israel"], url="https://exemple.org/v.mp4",
+            ecrans_total=3, ecrans_illustres=3, controles={})
+        v.update(kw)
+        return v
+
+    def bloque(self, v, forcer=False):
+        C = _r("controle")
+        with mock.patch.object(C, "lien_en_ligne", return_value=True):
+            return C.avant_publication(v, {"publication": {"compte": "buzz.insolite"}}, forcer=forcer)
+
+    def test_vieux_faux_blocages_leves(self):
+        v = self.video(regles_non_respectees=["2 questions dans la vidéo (une seule, à la fin)",
+                                              "une seule question, à la fin (phrase 4)",
+                                              "hashtag(s) mal écrit(s) : #vraioufauxduvendredi"])
+        self.assertEqual(self.bloque(v), [])
+
+    def test_quand_meme_ne_bloque_pas_sur_la_presentation(self):
+        v = self.video(duree=52, regles_non_respectees=["vidéo de 52 s : il faut PLUS d'1 minute",
+                                                        "écran 5 : rien de ce qui est dit n'est montré à l'écran"])
+        self.assertTrue(self.bloque(v))                     # publication automatique : bloquée
+        self.assertEqual(self.bloque(v, forcer=True), [])  # « Publier quand même » : part
+
+    def test_quand_meme_bloque_toujours_sur_le_fond(self):
+        v = self.video(regles_non_respectees=["fait introuvable dans les articles : « 185000 personnes » affiché",
+                                              "titre qui présente une accusation grave comme un fait : « Meurtre »"])
+        self.assertEqual(len(self.bloque(v, forcer=True)), 1)
+        self.assertIn("introuvable", self.bloque(v, forcer=True)[0])
+
+    def test_video_cochee_part_meme_si_publication_auto_coupee(self):
+        import inspect
+        src = inspect.getsource(_r("publication_auto").main)
+        self.assertIn('R["publication"].get("auto") or cochees', src)
 
 
 if __name__ == "__main__":

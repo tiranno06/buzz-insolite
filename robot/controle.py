@@ -951,14 +951,50 @@ def regles_encore(v):
     depuis dans le code, ne retient plus la vidéo. Les autres règles restent telles quelles."""
     import re
     from .regles import VOUVOIEMENT
+    from .coherence import questions_ok
+    from .texte_propre import nos_hashtags, sans_accent
     texte = v.get("texte") or []
     out = []
     for m in v.get("regles_non_respectees") or []:
-        e = re.match(r"écran (\d+) : « vous » au lieu de « tu »", str(m))
+        m = str(m)
+        e = re.match(r"écran (\d+) : « vous » au lieu de « tu »", m)
         if e and 0 < int(e.group(1)) <= len(texte) and not VOUVOIEMENT.search(texte[int(e.group(1)) - 1]):
+            continue
+        # (11/12) blocages venus de règles FAUSSES, corrigées depuis : relus avec le code d'aujourd'hui
+        if texte and re.search(r"questions? dans la vidéo|une seule question, à la fin", m) and questions_ok(texte):
+            continue                                       # « Vrai ou faux ? » comptait comme une 2e question
+        h = re.match(r"hashtag\(s\) mal écrit\(s\) : (.+)", m)
+        if h and all(sans_accent(x.lstrip("#")).lower() in nos_hashtags() for x in h.group(1).split()):
+            continue                                       # hashtags de NOS séries
+        if re.search(r"deux planches identiques", m) and not planches_identiques_encore(v):
+            continue                                       # comparaison trop grossière (deux planches « mot » différentes)
+        d = re.match(r"vidéo de (\d+) s : il faut PLUS", m)
+        if d and (v.get("duree") or 0) >= 61:
             continue
         out.append(m)
     return out
+
+
+def planches_identiques_encore(v):
+    """Relit le storyboard rangé de la vidéo (docs/donnees/storyboards) avec la comparaison complète d'aujourd'hui. Sans
+    storyboard : on ne sait pas → le blocage reste."""
+    from .commun import lire
+    from .explication import identique
+    sb = lire(f"storyboards/{v.get('id')}.json")
+    if not isinstance(sb, dict):
+        return True
+    planches = [pl for sc in sb.get("scenes") or [] if isinstance(sc, dict) for pl in sc.get("planches") or [] if isinstance(pl, dict)]
+    return any(identique(a, b) and not a.get("infos") for a, b in zip(planches, planches[1:]))
+
+
+# (11/12, l'auteur : « quand je veux publier les vidéos, il ne veut pas ») règles de PRÉSENTATION : elles bloquent la
+# publication automatique, mais jamais « Publier quand même » (choix de l'auteur, qui a regardé la vidéo). Les règles de
+# FOND (fait introuvable dans les articles, accusation, vie privée, faits non vérifiés, hors sujet, raison inventée, extraits
+# perdus, trop peu d'images) bloquent toujours.
+PRESENTATION = re.compile(r"il faut PLUS d'1 minute|deux planches identiques|questions? dans la vidéo|une seule question, à la fin"
+                          r"|hashtag|rien de ce qui est dit n'est montré|sans image \(écran de texte\)|image figée"
+                          r"|jamais affiché|« \d+ [^»]*» affiché \(phrase|texte technique ou coupé|même passage que"
+                          r"|caractère|mot coupé|titre absent|accroche mal écrite|répète|phrase de remplissage")
 
 
 def avant_publication(v, R, forcer=False):
@@ -976,11 +1012,12 @@ def avant_publication(v, R, forcer=False):
     restantes = regles_encore(v)
     if restantes != (v.get("regles_non_respectees") or []):
         v["regles_non_respectees"] = restantes          # règle relue avec le code d'aujourd'hui : faux blocage levé
-    if restantes:                                         # règles de la vidéo (robot/regles.py) : jamais publiée sans elles
-        pb.append("règle(s) non respectée(s) : " + " ; ".join(restantes)[:200])
+    bloquantes = [m for m in restantes if not (forcer and PRESENTATION.search(str(m)))]
+    if bloquantes:                                        # règles de la vidéo (robot/regles.py) : jamais publiée sans elles
+        pb.append("règle(s) non respectée(s) : " + " ; ".join(bloquantes)[:200])
     if v.get("extraits_perdus"):                          # JAMAIS publiée avec des extraits perdus, même « quand même »
         pb.append(f"{v['extraits_perdus']} extrait(s) de l'événement perdu(s) : à refaire")
-    if (v.get("duree") or 0) < 58:
+    if (v.get("duree") or 0) < (20 if forcer else 58):     # « quand même » : TikTok accepte une vidéo de moins d'1 minute
         pb.append(f"vidéo trop courte ({v.get('duree', 0):.0f} s)")
     if not str(v.get("description") or "").strip():
         pb.append("description vide")

@@ -1764,3 +1764,13 @@ allonger → `montage.monter_anime` laisse l'écran final (« Et toi ? ») plus 
 `ALLONGER_FIN_MAX` 3,5 s). Et un vrai plantage : `KeyError 'duree'` à l'étape règles (Cannabis et MrBeast abandonnés les 09 et
 10/12 : phrase ajoutée par une règle, ou numéros décalés par une phrase retirée, sans voix) → toute phrase sans voix est dite
 avant le montage. Tests : `tests/test_journal_11_12.py`.
+- **Publication refusée (11/12, l'auteur : « quand je veux publier les vidéos, il ne veut pas »)**. Causes : 1) `publication.auto`
+  coupé depuis la pause du 27/11 → aucun créneau de publication, les vidéos cochées « À publier » attendaient pour toujours
+  (« Lune » cochée le 08/12) → `publication_auto.main` : une vidéo COCHÉE part au prochain créneau même si « auto » est coupé
+  (« auto » ne concerne plus que l'ajout automatique à la file) ; 2) blocages venus des règles FAUSSES corrigées le même jour
+  (planches identiques, « Vrai ou faux ? » compté comme question, hashtags de nos séries) → `controle.regles_encore` les relit
+  avec le code d'aujourd'hui (`coherence.questions_ok`, `texte_propre.nos_hashtags`, `planches_identiques_encore` sur le
+  storyboard rangé, durée réelle) ; 3) « Publier quand même » bloqué par des règles de PRÉSENTATION → `controle.PRESENTATION`
+  (durée, planches, questions, hashtags, rien de montré, chiffre pas affiché…) ne bloque plus une publication forcée, ni une
+  vidéo de 20 à 58 s ; les règles de FOND (fait introuvable dans les articles, accusation, vie privée, faits non vérifiés, hors
+  sujet, extraits perdus, moins de 70 % d'images) bloquent toujours. Tests : `TestPublication` (`tests/test_journal_11_12.py`).
