@@ -460,10 +460,11 @@
    "hashtags_viraux": [],
    "medias": 4,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-09T06:09:39+01:00",
    "alias": [],
-   "deja_remis": true
+   "deja_remis": true,
+   "reserve_le": "2026-12-11T16:23:26+01:00"
   },
   {
    "titre": "Allemagne : extrême droite au pouvoir régional",
@@ -669,11 +670,12 @@
    "hashtags_viraux": [],
    "medias": 13,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-10T06:04:56+01:00",
    "alias": [
     "e7e25335f7"
-   ]
+   ],
+   "reserve_le": "2026-12-11T16:23:26+01:00"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
@@ -834,9 +836,10 @@
    "hashtags_viraux": [],
    "medias": 22,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-09T06:09:39+01:00",
-   "deja_remis": true
+   "deja_remis": true,
+   "reserve_le": "2026-12-11T16:23:26+01:00"
   },
   {
    "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
