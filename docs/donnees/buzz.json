@@ -202,8 +202,9 @@
     "pays": "FR",
     "trafic": "1000+"
    },
-   "statut": "nouveau",
-   "vu_le": "2026-12-11T06:06:07+01:00"
+   "statut": "en_cours",
+   "vu_le": "2026-12-11T06:06:07+01:00",
+   "reserve_le": "2026-12-11T07:18:53+01:00"
   },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
@@ -458,10 +459,11 @@
    "hashtags_viraux": [],
    "medias": 4,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-09T06:09:39+01:00",
    "alias": [],
-   "deja_remis": true
+   "deja_remis": true,
+   "reserve_le": "2026-12-11T07:18:53+01:00"
   },
   {
    "titre": "Allemagne : extrême droite au pouvoir régional",
@@ -667,11 +669,12 @@
    "hashtags_viraux": [],
    "medias": 13,
    "tendance": null,
-   "statut": "nouveau",
+   "statut": "en_cours",
    "vu_le": "2026-12-10T06:04:56+01:00",
    "alias": [
     "e7e25335f7"
-   ]
+   ],
+   "reserve_le": "2026-12-11T07:18:53+01:00"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
