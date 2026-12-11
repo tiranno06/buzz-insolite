@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-11T23:30:17+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « 20261210-162437-1-r1 » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
+  },
+  {
    "date": "2026-12-11T21:25:05+01:00",
    "niveau": "info",
    "texte": "🔁 « Le retour émouvant de Mitch McConnell » refaite (corriger) : note 90/100, corrige : « Réparation automatique : voix et sous-titres ne correspondent pas (40%) » — l'ancienne version est remplacée"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T17:42:50+01:00",
    "niveau": "attention",
    "texte": "🔁 « 20261206-142056-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
-  },
-  {
-   "date": "2026-12-06T17:40:49+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
   }
  ]
 }
