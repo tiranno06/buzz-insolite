@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-11T19:14:38+01:00",
+   "niveau": "info",
+   "texte": "🔁 « MrBeast : 4,7 personnes en captivité » refaite (corriger) : note 100/100, corrige : « Réparation automatique d'un défaut grave : planche 15 : deux planches identiques de suite ; animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-11T18:28:58+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T14:17:06+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
-  },
-  {
-   "date": "2026-12-06T14:16:34+01:00",
-   "niveau": "info",
-   "texte": "🎬 Nouvelle vidéo « Fort Hood : le tireur fusillé » (84 s, 17 écrans illustrés) — à regarder puis cocher « À publier »"
   }
  ]
 }

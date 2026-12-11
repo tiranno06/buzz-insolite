@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261211-162853-1",
-   "tag": "v-20261211-162853-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-162853-1/buzz-20261211-162853-1.mp4",
+   "id": "20261211-162853-1-r1",
+   "tag": "v-20261211-162853-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-162853-1-r1/buzz-20261211-162853-1-r1.mp4",
    "titre": "MrBeast : 4,7 personnes en captivité",
    "accroche": "MRBEAST : 4,7 PERSONNES",
    "sujet_id": "e2b6001844",
@@ -24,7 +24,7 @@
     "#actu",
     "#buzz"
    ],
-   "duree": 58.7,
+   "duree": 65.1,
    "sources": [
     {
      "media": "wired.com",
@@ -73,23 +73,21 @@
     ]
    },
    "verifie": true,
-   "credits": [],
+   "credits": [
+    "Onagrus / Wikimedia Commons, CC BY 3.0"
+   ],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "vidéo de 58 s : il faut PLUS d'1 minute",
-    "planche 15 : deux planches identiques de suite",
-    "animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase"
-   ],
-   "ecrans_illustres": 13,
-   "ecrans_total": 13,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
    "format": "region",
    "voix": "qwen-narrateur",
    "lieu": "Las Vegas, Nevada, USA",
    "humeur": "tension",
    "categorie": "insolite",
    "texte": [
-    "Deux étrangers ont passé 30 jours sur une plateforme à 30 m de hauteur.",
+    "Deux participants ont passé 30 jours confinés sur une plateforme à 10 mètres de hauteur dans un défi de 2024, sans risque réel mais avec une surveillance constante.",
     "Il a passé 6 semaines à compter chaque jour de confinement.",
     "5 ans de vidéos, de 2022 à 2026, ont été étudiés.",
     "Le total atteint 8 450 jours de captivité, soit plus de 23 ans.",
@@ -102,6 +100,7 @@
     "Les défis mêlent confinement, isolement géographique et jeux courts.",
     "Comme 100 personnes échouées dans la nature pour 250 000 dollars ou dernier à quitter une île garde 800 000 dollars",
     "Poussant MrBeast à s’expliquer : équipes de secours, pompiers et plongeurs en stand-by",
+    "certains défis durent jusqu’à 100 jours",
     "Et toi, que penses-tu de ces défis ? Dis-le en commentaire !"
    ],
    "famille": "celebrite",
@@ -116,26 +115,18 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-11T17:57:47+01:00",
+   "cree_le": "2026-12-11T19:14:37+01:00",
    "ia_quotas": {
-    "groq": {
-     "appels": 4,
-     "refus": 5,
-     "erreurs": 14,
-     "restant_demandes": "995",
-     "limite_demandes": "1000",
-     "restant_mots": "5073"
+    "mistral": {
+     "appels": 10,
+     "refus": 72,
+     "erreurs": 0,
+     "restant_minute": "0"
     },
     "gemini": {
-     "appels": 11,
+     "appels": 10,
      "refus": 1,
-     "erreurs": 7
-    },
-    "mistral": {
-     "appels": 14,
-     "refus": 82,
-     "erreurs": 0,
-     "restant_minute": "1"
+     "erreurs": 2
     },
     "github": {
      "appels": 0,
@@ -146,155 +137,104 @@
      "appels": 1,
      "refus": 1,
      "erreurs": 0
+    },
+    "groq": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 6,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "7121"
     }
    },
-   "fabrication_s": 5334,
+   "fabrication_s": 4434,
    "controles": {
-    "note": 49,
+    "note": 100,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": 1,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 3,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 5,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 7,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
+      "niveau": "video",
       "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 62 s, il faut plus d'1 minute)",
+      "gravite": "grave",
+      "probleme": "vidéo de 59 s : pas plus d'1 minute (pas payée par TikTok)",
       "corrige": true,
       "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 14,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 16,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 17,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 18,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 29,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
+      "solution": "2 phrase(s) de faits ajoutée(s)"
      },
      {
       "niveau": "regles",
-      "ecran": null,
+      "ecran": 35,
       "gravite": "grave",
-      "probleme": "planche 15 : deux planches identiques de suite",
-      "corrige": false,
-      "essais": 2
+      "probleme": "écran 15 sans image (écran de texte)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
      },
      {
       "niveau": "regles",
       "ecran": 17,
       "gravite": "grave",
       "probleme": "animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase",
-      "corrige": false,
-      "essais": 1
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 60 s : il faut PLUS d'1 minute",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 17,
+      "gravite": "grave",
+      "probleme": "animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
      }
     ],
     "sautes": [],
-    "corriges": 11,
-    "restants": 2,
-    "graves_restants": 2
+    "corriges": 5,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
-   "preuves": [],
-   "couverture_ms": 58533,
+   "preuves": [
+    {
+     "ecran": 14,
+     "page": "https://commons.wikimedia.org/?curid=155963765",
+     "licence": "CC BY 3.0",
+     "auteur": "Onagrus",
+     "titre": "",
+     "credit": "Onagrus / Wikimedia Commons, CC BY 3.0",
+     "releve_le": "2026-12-11T19:14:37+01:00"
+    }
+   ],
+   "couverture_ms": 64933,
    "durees": {
-    "articles": 0,
-    "ecriture": 43,
-    "texte": 342,
-    "images": 26,
-    "voix": 1124,
-    "montage": 657,
-    "controle_final": 1545,
-    "regles": 1341,
-    "chef": 170,
-    "reparation": 62,
-    "rangement": 31
+    "images": 0,
+    "voix": 182,
+    "montage": 547,
+    "controle_final": 880,
+    "regles": 805,
+    "chef": 162,
+    "reparation": 1810,
+    "comparaison": 3,
+    "rangement": 33
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261211-162853-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : planche 15 : deux planches identiques de suite ; animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase"
+   },
    "pire": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261211-162853-1.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261211-162853-1",
+   "apercu": "donnees/storyboards/20261211-162853-1-r1.json"
   },
   {
    "id": "20261211-072203-1-r3",
