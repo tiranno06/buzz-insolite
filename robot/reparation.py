@@ -25,7 +25,9 @@ import subprocess
 from . import commun, controle, ia
 
 TOURS = 3
-VERSIONS_MAX = 3                       # -r1, -r2, -r3 : au-delà, l'auteur est prévenu (jamais une boucle sans fin)
+# (11/12, « moins de couches ») UNE seule correction automatique : au-delà, la vidéo attend l'auteur (« à vérifier ») au
+# lieu d'être refaite 3 ou 4 fois (vidéos refaites jusqu'à 11 fois du 04 au 11/12)
+VERSIONS_MAX = 1
 
 CONSIGNE_CORRIGER = """Une phrase d'une vidéo TikTok d'actualité a un défaut GRAVE (fait faux, hors sujet, absurde…). Réécris-la
 en UNE phrase simple et vraie, sur le MÊME sujet que la vidéo, avec SEULEMENT des faits présents dans les extraits d'articles

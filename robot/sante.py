@@ -6,7 +6,7 @@ Répare tout seul :
 - comptes TikTok muets 3 contrôles de suite → mis en pause 7 jours (`buzz.en_pause`), puis réessayés ;
 - sujets restés « en_cours » plus de 6 h ou « echec » (création plantée) → remis en « nouveau » une fois ;
 - vidéos pas encore publiées : l'IA revoit des images de la vidéo ; trop d'images hors sujet, ou vidéo « à vérifier » →
-  REFAITE en corrigeant (robot/refaire.py), 2 fois au plus par vidéo, 3 réparations par nuit au plus.
+  REFAITE en corrigeant (robot/refaire.py), 1 fois au plus par vidéo (11/12), 3 réparations par nuit au plus.
 Résultat : docs/donnees/sante.json (onglet « 🩺 Santé » du site) + journal.
 """
 import datetime
@@ -23,7 +23,7 @@ from . import depot, ia
 from .commun import ROBOT_UA, ecrire, iso, lire, maintenant, noter, reglages
 
 REPARATIONS_PAR_NUIT = 3
-REPARATIONS_PAR_VIDEO = 2
+REPARATIONS_PAR_VIDEO = 1          # (11/12) une seule correction automatique par vidéo
 
 
 def _ok(nom, fonction):
@@ -191,6 +191,33 @@ def deja_en_refaire():
     return ids
 
 
+OBJECTIF_PREMIER_COUP = 0.8      # (11/12) 8 vidéos sur 10 publiables dès leur 1re fabrication
+
+
+def premier_coup(videos, jours=7):
+    """(11/12, « des vidéos plus fiables ») Mesure de la fiabilité : part des vidéos des 7 derniers jours publiables du
+    PREMIER COUP (jamais refaites, note de 90 au moins, aucune règle non respectée). Objectif : 80 %."""
+    limite = maintenant() - datetime.timedelta(days=jours)
+    vues, bonnes = set(), set()
+    for v in videos or []:
+        if v.get("essai"):
+            continue
+        try:
+            if datetime.datetime.fromisoformat(v.get("cree_le", "")) < limite:
+                continue
+        except (TypeError, ValueError):
+            continue
+        base = re.sub(r"-r\d+$", "", str(v.get("id")))
+        vues.add(base)
+        if base == v.get("id") and not v.get("refaite_de") and (v.get("controles") or {}).get("note", 0) >= 90 \
+                and not v.get("regles_non_respectees"):
+            bonnes.add(base)
+    n = len(vues)
+    part = len(bonnes) / n if n else 0.0
+    return {"videos": n, "bonnes": len(bonnes), "part": round(part, 2), "objectif": OBJECTIF_PREMIER_COUP,
+            "texte": f"{len(bonnes)}/{n} vidéos publiables du 1er coup ({part:.0%}, objectif {OBJECTIF_PREMIER_COUP:.0%})"}
+
+
 def reparer(journal=print):
     """Vidéos pas encore publiées qui ont un problème → refaites en corrigeant (sans l'aide de l'auteur)."""
     file = lire("file.json") or {"videos": []}
@@ -210,6 +237,8 @@ def reparer(journal=print):
         if v.get("force"):                       # l'auteur l'a mise « À publier » malgré le bulletin : on n'y touche plus
             continue
         if int(v.get("reparations", 0)) >= REPARATIONS_PAR_VIDEO or v["id"] in occupees:
+            continue
+        if re.search(r"-r\d+$", str(v["id"])):          # (11/12) déjà corrigée une fois : elle attend l'auteur
             continue
         raisons = []
         if v.get("statut") == "a_verifier":
@@ -397,9 +426,10 @@ def main():
          "comptes": {"lus": sum(1 for e in B_comptes.values() if e.get("ok")), "total": len(B_comptes),
                      "en_pause": sorted(pauses)},
          "comptes_muets": series, "durees": durees_moyennes(videos), "creations_24h": creations_24h(),
-         "quotas": quotas_ia(videos),
+         "quotas": quotas_ia(videos), "premier_coup": premier_coup(videos),
          "reparations": (reparations + (precedent.get("reparations") or []))[:20], "sujets_remis": remis,
-         "resume": "✅ Tout fonctionne" if not pannes else "⚠️ En panne : " + ", ".join(pannes)}
+         "resume": ("✅ Tout fonctionne" if not pannes else "⚠️ En panne : " + ", ".join(pannes))
+         + (f" · {premier_coup(videos)['texte']}" if premier_coup(videos)["videos"] else "")}
 
     def appliquer():
         ecrire("sante.json", S)

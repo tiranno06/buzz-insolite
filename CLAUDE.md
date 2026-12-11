@@ -12,6 +12,10 @@ Toute nouvelle famille de sujet, tout nouveau décor ou objet sert ce but ; chaq
 action physique (procès / audition, décision, économie, techno, science, santé, record, disparition, célébrité) sont en
 MOTION DESIGN PLEIN ÉCRAN (`robot/explication.py` + `robot/rendu/explication.js`, réglage `video.motion_base`) ; un texte qui
 raconte un choc, un feu, une explosion garde toujours la 3D.
+**DÉCISION DE L'AUTEUR (11/12, remplace les deux précédentes pour le choix du style) : la 3D SEULEMENT pour les accidents,
+incendies / explosions et catastrophes naturelles quand le texte raconte l'action (`explication.FAMILLES_3D`) ; TOUT le reste
+(manifestation, sport, animal, crime, sauvetage, procès, insolite…) en MOTION DESIGN plein écran. Vidéos « droit au but » :
+13 à 15 phrases (62 à 70 s), accroche de 8 mots au plus.**
 **CONSIGNE PERMANENTE DE L'AUTEUR (28/11, après la r7) : JAMAIS de plan serré (plan MOYEN au minimum) et JAMAIS de
 micro-changements de plan.** Code du cadreur (`realisateur._plans_stables`, `_sur_la_parole`, `scenes3d.correctionDuPlan`).
 **CONSIGNE PERMANENTE DE L'AUTEUR (30/11) : QUE des plans LARGES pour la reconstitution 3D**, choc, explosion et accroche
@@ -1774,3 +1778,23 @@ avant le montage. Tests : `tests/test_journal_11_12.py`.
   (durée, planches, questions, hashtags, rien de montré, chiffre pas affiché…) ne bloque plus une publication forcée, ni une
   vidéo de 20 à 58 s ; les règles de FOND (fait introuvable dans les articles, accusation, vie privée, faits non vérifiés, hors
   sujet, extraits perdus, moins de 70 % d'images) bloquent toujours. Tests : `TestPublication` (`tests/test_journal_11_12.py`).
+
+## Vidéos plus fiables, plus qualitatives, droit au but (11/12, l'auteur : « fais tout »)
+Constat sur les 23 vidéos du 04 au 11/12 : 6 à 90/100 ou plus, 15 sous 60, une vidéo sur deux refaite (jusqu'à 11 versions),
+**1 seule publiable du premier coup sur 23 (4 %)**. Cause : trop de couches (une quinzaine d'IA et de correcteurs qui modifient
+le travail du précédent) et une IA libre de tout inventer (scènes, chapitres). Changements :
+1. **3D réservée** aux familles `accident`, `incendie_explosion`, `catastrophe` quand l'action est racontée
+   (`explication.FAMILLES_3D`, `choisir`) ; le reste en motion design.
+2. **Recettes du motion design** (`explication.recette`, `TEMPS`, `FAITS`, `texte_recette`, `forme_permise`,
+   `appliquer_recette`) : 4 temps fixes (« L'essentiel » = phrase 0, « Le contexte » ~20 %, « Les faits », « Le bilan » ~20 %
+   de la fin), un menu court de formes par temps et par famille ; l'IA choisit dans le menu et remplit les cases ; une forme
+   hors menu est refusée (sauf somme → argent, durée → duree, chiffre → chiffres, personne citée → personne) ; chapitres
+   toujours ceux de la recette, aussi pour les planches refaites.
+3. **Droit au but** : `ecrire.CONSIGNE` (« DROIT AU BUT », 13 à 15 phrases, accroche de 8 mots au plus), `dossier.consigne`
+   (plus de « sujet riche » à 18-24 phrases), `dossier.POINTS_A_COUVRIR` 5, `AJOUTS_MAX` 3, `PHRASES_MAX` 16.
+4. **Moins de couches** : UNE seule correction automatique (`reparation.VERSIONS_MAX` 1, `sante.REPARATIONS_PAR_VIDEO` 1,
+   une vidéo « -rN » n'est plus refaite seule la nuit : elle attend l'auteur).
+5. **Mesure de la fiabilité** : `sante.premier_coup` (vidéos des 7 jours publiables du 1er coup : jamais refaites, note ≥ 90,
+   aucune règle non respectée) dans `sante.json` (`premier_coup`) et le résumé de la santé ; objectif 80 %
+   (`OBJECTIF_PREMIER_COUP`). **Banc d'essai** : les vraies vidéos rejouées avec la recette (`TestBancDEssai`).
+Tests : `tests/test_recettes.py`.

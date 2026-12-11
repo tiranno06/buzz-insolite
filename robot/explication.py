@@ -21,6 +21,7 @@ from . import ia
 from . import motion as MO
 from .coherence import question_finale
 
+FAMILLES_3D = {"accident", "incendie_explosion", "catastrophe"}      # (11/12) les seules familles en reconstitution 3D
 FAMILLES_MOTION = {"proces", "decision", "economie", "techno", "science_espace", "sante", "record", "disparition", "celebrite"}
 PHYSIQUE = re.compile(r"accident|collision|percut|renvers|explos|incendi|en feu|flammes|brasier|s[ée]isme|inond|naufrag|"
                       r"d[ée]raill|crash|s'est [ée]cras|effondr|fusillade|tornade|ouragan|temp[êe]te|[ée]ruption", re.I)
@@ -113,8 +114,7 @@ Couvre TOUTES les phrases sauf la dernière (la question). Choisis la forme qui 
 - "objet" (tout autre objet central) : {"emoji", "nom", "infos": [...]}
 - "bourse" : {"nom", "variation": "+2,7 %", "texte"} ; "chiffres" : 1 à 3 chiffres (jamais une date) : {"titre", "infos": [{"valeur", "texte"}]}
 - "liste" : 2 à 4 points : {"titre", "points": [{"texte", "ok": true|false}]} — ✓ / ✗ SEULEMENT si la phrase juge vrai / faux.
-Chaque planche a aussi "phrases": [numéros] et "chapitre" (2 mots, ex. « L'audition », « La riposte » ; même chapitre pour
-les planches d'une même étape). RÈGLES : chaque chiffre écrit doit être DIT dans les phrases de la planche ; chaque nom doit
+Chaque planche a aussi "phrases": [numéros] et "chapitre" (celui de la RECETTE donnée avec le texte). RÈGLES : chaque chiffre écrit doit être DIT dans les phrases de la planche ; chaque nom doit
 être dans le texte ; rien d'inventé (pas de chiffre, pas de citation, pas d'action que le texte ne dit pas). Un rôle vient du
 texte ou de « QUI EST QUI ».
 Donne aussi "titre" (titre affiché en haut, 45 signes au plus, le mot le plus fort entre **astérisques**), "lieu_date"
@@ -134,9 +134,10 @@ def choisir(script, reglages=None):
     famille = script.get("famille")
     if famille in JUDICIAIRES and part_physique(phrases) <= PART_PHYSIQUE_MAX:
         return True                                 # (06/12, Fort Hood) un récit surtout judiciaire : motion design
-    if physique(texte):                             # un choc, un feu, une explosion racontés : la 3D les montre
-        return False
-    return famille in FAMILLES_MOTION
+    # (11/12, décision de l'auteur) la 3D SEULEMENT là où notre moteur est vraiment bon : accidents, incendies / explosions,
+    # catastrophes naturelles, quand le texte raconte l'action. Tout le reste (manifestation, sport, animal, crime, procès,
+    # insolite…) est en motion design : la 3D y donnait des figurines immobiles.
+    return not (famille in FAMILLES_3D and physique(texte))
 
 
 # (06/12, Fort Hood : 17 phrases dont 1 seule raconte la fusillade de 2009, le reste = condamnation, appels, Cour suprême ;
@@ -154,6 +155,89 @@ def part_physique(phrases):
     if not ph:
         return 0.0
     return sum(1 for p in ph if physique(p) or ACTION_CRIME.search(p)) / len(ph)
+
+
+# ---------------------------------------------------------------- (11/12) RECETTES
+# L'auteur : « des vidéos plus fiables, plus qualitatives, qui vont droit au but ». Chaque vidéo suit la MÊME structure en
+# 4 temps (chapitres fixes) ; pour chaque temps, la famille du sujet donne un menu court de formes qui marchent. L'IA ne fait
+# plus que choisir dans ce menu et remplir les cases avec les faits du texte : moins de liberté = moins de planches ratées,
+# et des vidéos qui se ressemblent dans leur construction (le spectateur sait où il est).
+TEMPS = ("L'essentiel", "Le contexte", "Les faits", "Le bilan")
+ACCROCHE = ("chiffres", "personne", "objet", "argent", "lieu", "mot")
+CONTEXTE = ("lieu", "personne", "chronologie", "reseau", "duel", "document")
+BILAN = ("chiffres", "contraste", "liste", "argent", "document", "personne", "chronologie")
+FAITS = {
+    "proces": ("audition", "document", "personne", "duel", "contraste", "duree", "chronologie"),
+    "crime": ("chronologie", "lieu", "personne", "document", "trajet", "argent"),
+    "disparition": ("lieu", "chronologie", "personne", "liste"),
+    "decision": ("document", "duel", "contraste", "liste", "personne", "chiffres"),
+    "economie": ("argent", "bourse", "chiffres", "trajet", "duel", "contraste"),
+    "techno": ("puce", "serveurs", "objet", "reseau", "trajet", "chiffres"),
+    "science_espace": ("objet", "chiffres", "chronologie", "contraste", "liste"),
+    "sante": ("chiffres", "objet", "liste", "contraste", "personne"),
+    "record": ("chiffres", "argent", "duree", "objet", "contraste"),
+    "celebrite": ("personne", "reseau", "argent", "chiffres", "chronologie", "duel"),
+    "sport": ("duel", "chiffres", "personne", "chronologie", "liste"),
+    "animal": ("objet", "lieu", "chiffres", "personne", "chronologie"),
+    "manifestation": ("lieu", "chiffres", "duel", "personne", "chronologie"),
+    "sauvetage": ("chronologie", "lieu", "personne", "duree", "chiffres"),
+    "decouverte": ("objet", "lieu", "chronologie", "chiffres", "contraste"),
+}
+FAITS_PAR_DEFAUT = ("objet", "personne", "chiffres", "lieu", "chronologie", "liste")
+
+
+def recette(script):
+    """Pour chaque phrase (sauf la question) : (chapitre, formes permises). Phrase 0 = l'essentiel (accroche) ; ~20 %
+    suivants = le contexte ; le milieu = les faits (menu de la famille) ; les ~20 % de la fin = le bilan."""
+    n = max(0, len(script.get("phrases") or []) - 1)
+    faits = FAITS.get(script.get("famille"), FAITS_PAR_DEFAUT)
+    ctx = max(1, round(n * 0.2))
+    fin = max(1, round(n * 0.2)) if n >= 6 else 0
+    out = []
+    for k in range(n):
+        if k == 0:
+            out.append((TEMPS[0], ACCROCHE))
+        elif k <= ctx:
+            out.append((TEMPS[1], CONTEXTE))
+        elif fin and k >= n - fin:
+            out.append((TEMPS[3], BILAN))
+        else:
+            out.append((TEMPS[2], faits))
+    return out
+
+
+def forme_permise(forme, k, script, rec=None):
+    """La forme est dans le menu du temps de la phrase k, ou la phrase l'impose (une somme → argent, une durée → duree,
+    un chiffre → chiffres) : une bonne planche n'est jamais refusée pour une question de menu."""
+    rec = rec or recette(script)
+    if not 0 <= k < len(rec) or forme in rec[k][1]:
+        return True
+    t = str(script["phrases"][k].get("ecrit") or "")
+    return (forme == "argent" and bool(MONTANT.search(t))) or (forme == "duree" and bool(DUREE.search(t))) \
+        or (forme == "chiffres" and bool(re.search(r"\d", t))) or (forme == "personne" and bool(personnes_de(t)))
+
+
+def texte_recette(script):
+    """La recette donnée à l'IA : pour chaque groupe de phrases, son chapitre et ses formes."""
+    rec, lignes, debut = recette(script), [], 0
+    for k in range(1, len(rec) + 1):
+        if k == len(rec) or rec[k] != rec[debut]:
+            nums = f"{debut}" if k - 1 == debut else f"{debut} à {k - 1}"
+            lignes.append(f"- phrases {nums} → chapitre « {rec[debut][0]} », formes : {', '.join(rec[debut][1])}")
+            debut = k
+    return ("RECETTE DE LA VIDÉO (obligatoire) : chaque planche prend le chapitre de ses phrases et une forme de SON menu "
+            "(une somme d'argent, une durée, un chiffre ou une personne citée peuvent toujours prendre leur forme) :\n"
+            + "\n".join(lignes))
+
+
+def appliquer_recette(planches, script):
+    """Chapitres de la recette, dans l'ordre (jamais un chapitre inventé par l'IA)."""
+    rec = recette(script)
+    for pl in planches:
+        k = (pl.get("phrases") or [0])[0]
+        if 0 <= k < len(rec):
+            pl["chapitre"] = rec[k][0]
+    return planches
 
 
 # ---------------------------------------------------------------- contrôles
@@ -515,6 +599,8 @@ def valider(brut, script, journal=print, prises=()):
         pl = _nettoyer(b, forme)
         pl["phrases"] = nums
         raison = raison_refus(pl, script)
+        if not raison and nums and not forme_permise(forme, nums[0], script):
+            raison = f"forme « {forme} » hors de la recette de la phrase {nums[0]}"
         if not raison and prises & set(nums):
             raison = "phrases déjà prises"
         if not raison:                                  # RÈGLE PRINCIPALE : la planche montre ce que dit CHACUNE de ses phrases
@@ -952,7 +1038,7 @@ def refaire_planches(script, ks, journal=print):
         gardees.append(dict(sures[k], chapitre=(voisin or {}).get("chapitre", "")))
         journal(f"  🎞️ planche de la phrase {k + 1} refaite d'après le nouveau texte ({sures[k]['forme']})")
     gardees.sort(key=lambda p: p["phrases"][0])
-    sc["planches"] = numeroter(fusionner_identiques(bilan_affiche(couvrir(gardees, script), script, journal)))
+    sc["planches"] = numeroter(appliquer_recette(fusionner_identiques(bilan_affiche(couvrir(gardees, script), script, journal)), script))
     sc["phrases"] = list(range(n - 1))
     for x in anim["scenes"]:
         if x.get("type") == "question":
@@ -1061,7 +1147,7 @@ def realiser(script, articles=None, journal=print):
     qui = "\n".join(f"- {p.get('nom')} : {p.get('qui')}" for p in (d.get("personnes") or []) if isinstance(p, dict)) if isinstance(d, dict) else ""
     texte = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(ph))
     r, bonnes = {}, []
-    demande = f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nQUI EST QUI :\n{qui}"
+    demande = f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nQUI EST QUI :\n{qui}\n\n{texte_recette(script)}"
     # (Nvidia r4 du 05/12 : 5 planches proposées pour 16 phrases, 3 refusées → presque tout en planches de secours) :
     # l'IA recommence (2 fois au plus) tant que ses planches valables couvrent moins de 70 % des phrases ; elle reçoit
     # les raisons des refus et les phrases encore libres, ses bonnes planches sont gardées
@@ -1086,10 +1172,11 @@ def realiser(script, articles=None, journal=print):
             break
         journal(f"  🎞️ planches de l'IA : {len(couvertes)}/{n - 1} phrases couvertes, elle recommence pour les autres")
         demande = (f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nQUI EST QUI :\n{qui}\n\n"
+                   f"{texte_recette(script)}\n\n"
                    f"PLANCHES REFUSÉES (corrige ces erreurs) : {' ; '.join(refus) or 'aucune'}\n"
                    f"Propose des planches UNIQUEMENT pour ces phrases encore sans planche : {libres}. "
                    "Chaque nom affiché doit être un nom propre écrit dans le texte (jamais un verbe ni un mot courant).")
-    planches = numeroter(bilan_affiche(couvrir(bonnes, script), script, journal))
+    planches = numeroter(appliquer_recette(fusionner_identiques(bilan_affiche(couvrir(bonnes, script), script, journal)), script))
     journal("  🎞️ planches : " + " · ".join(f"{p['forme']} ({len(p['phrases'])} ph.)" for p in planches))
     titre = str(r.get("titre") or script.get("titre") or "")[:60]
     if titre.count("**") != 2:

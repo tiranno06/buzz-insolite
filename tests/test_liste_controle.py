@@ -246,7 +246,9 @@ class TestCausesALaSource(unittest.TestCase):
         fusillade = dict(famille="crime", phrases=[dict(ecrit=x) for x in [
             "Un homme ouvre le feu dans un centre commercial.", "Il tire sur la foule.", "Les clients s'enfuient en courant.",
             "La police abat le tireur.", "Et toi ?"]])
-        self.assertFalse(explication.choisir(fusillade))
+        # (11/12, décision de l'auteur) la 3D est réservée aux accidents, incendies, explosions et catastrophes : une
+        # fusillade est racontée en motion design
+        self.assertTrue(explication.choisir(fusillade))
 
     def test_commentaires_des_lecteurs_retires(self):
         _, a = fort_hood()

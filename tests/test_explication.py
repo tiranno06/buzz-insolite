@@ -30,8 +30,9 @@ class TestMotionDesignPleinEcran(unittest.TestCase):
         ex = _r("explication")
         self.assertTrue(ex.choisir(script_de(), {"video": {}}))
         self.assertFalse(ex.choisir(script_de(), {"video": {"motion_base": False}}))
-        self.assertFalse(ex.choisir(script_de(famille="accident")))
-        feu = script_de(["Un camion-citerne se renverse et prend feu.", "Et toi ?"], famille="economie")
+        # (11/12, décision de l'auteur) 3D seulement pour un accident / incendie / explosion / catastrophe RACONTÉ
+        self.assertTrue(ex.choisir(script_de(famille="accident")))      # famille « accident » mais aucune action racontée
+        feu = script_de(["Un camion-citerne se renverse et prend feu.", "Et toi ?"], famille="incendie_explosion")
         self.assertFalse(ex.choisir(feu))                   # un feu raconté : la 3D le montre
 
     def test_sans_ia_chaque_phrase_a_sa_planche(self):
@@ -64,7 +65,7 @@ class TestMotionDesignPleinEcran(unittest.TestCase):
         pls = a["scenes"][0]["planches"]
         warren = next(p for p in pls if p["phrases"] == [5])
         self.assertEqual(warren["points"], ["Accuse de mensonge"])
-        self.assertTrue(warren["chapitre"].endswith("Les réactions"))
+        self.assertTrue(warren["chapitre"].endswith(_r("explication").TEMPS))   # (11/12) chapitre de la RECETTE
         self.assertNotIn("9", _r("explication").textes_affiches(next(p for p in pls if p["phrases"] == [4])))
 
     def test_bilan_toujours_affiche_et_compte_par_la_coherence(self):

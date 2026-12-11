@@ -30,7 +30,9 @@ Phrases simples et correctes, sans tournure administrative (pas « cette sanctio
 Rassemble les informations de TOUS les articles (chacun apporte souvent un détail différent), sans jamais répéter deux fois
 la même information.
 Structure :
-1. Accroche choc dans la 1re phrase (moins de 12 mots) qui donne envie de rester.
+DROIT AU BUT (règle de la chaîne, 11/12) : UNE seule histoire, racontée simplement ; chaque phrase fait avancer l'histoire ou
+donne un fait fort — pas de contexte qui ne sert pas l'histoire, pas de phrase pour « faire du temps », pas de généralité.
+1. Accroche choc dans la 1re phrase (8 mots au plus) : le fait le plus fort ou le plus étonnant, tout de suite.
    Événement qui se déroule dans le temps (accident, crash, attaque, incendie) : la 1re phrase montre le moment le plus
    fort (« 8 000 mètres en une minute. »), puis on REVIENT au début et on raconte DANS L'ORDRE, avec les heures précises
    données par les articles en début de phrase (« Dimanche, 9 h 37. », « 21 h 54. ») — jamais une heure inventée.
@@ -38,7 +40,7 @@ Structure :
 3. Un détail surprenant ou un chiffre fort vers la fin.
 4. Dernière phrase : une question au spectateur + « Dis-le en commentaire ! ».
 """ + REGLES_SUJET + """
-Donne 13 à 17 phrases (20 à 24 pour les 3 actus de la semaine). Pour chaque phrase :
+Donne 13 à 15 phrases, soit 62 à 70 secondes (20 à 24 pour les 3 actus de la semaine). Pour chaque phrase :
 - "voix" : la phrase dite (nombres ÉCRITS EN LETTRES, sigles épelés avec des points, ex. « U.L.R. ») ;
 - "ecrit" : la même phrase pour les sous-titres, avec les nombres en chiffres ;
 - "ecran" : SEULEMENT pour un chiffre fort, une date, un nom propre ou un mot-clé de la phrase (3 mots max, ex. « 378 JOURS »,

@@ -52,8 +52,9 @@ Dis ce qui MANQUE au texte pour qu'un spectateur qui ne connaît rien au sujet c
 Réponds uniquement en JSON : {"points": [numéros], "personnes": [...], "termes": [...], "pourquoi": false, "suite": false}"""
 
 RICHE_POINTS = 8          # un dossier avec au moins 8 points clés = un sujet riche : vidéo plus longue et plus fouillée
-POINTS_A_COUVRIR = 8      # les 8 points les plus importants doivent tous être racontés
-AJOUTS_MAX = 6            # phrases ajoutées au plus par `completer` (la vidéo ne devient pas un catalogue)
+POINTS_A_COUVRIR = 5      # (11/12, « droit au but ») les 5 points les plus forts (avant : 8, vidéos de 80 à 95 s)
+AJOUTS_MAX = 3            # phrases ajoutées au plus par `completer` (la vidéo ne devient pas un catalogue)
+PHRASES_MAX = 16          # jamais plus de 16 phrases avec la question (≈ 70 s)
 
 
 def _liste(x, n=20):
@@ -139,8 +140,10 @@ def consigne(dossier):
     if not dossier:
         return ""
     n = min(POINTS_A_COUVRIR, len(dossier.get("points") or []))
-    longueur = ("\nSUJET RICHE : vidéo de 75 à 95 secondes, 18 à 24 phrases (au lieu de 13 à 17) : prends le temps de TOUT "
-                "raconter.") if riche(dossier) else ""
+    # (11/12, l'auteur : « des vidéos qui vont droit au but ») : même un sujet riche reste à 13-15 phrases (62 à 70 s) : on
+    # garde les points clés les plus forts, jamais tout le dossier
+    longueur = ("\nSUJET RICHE : reste à 13 à 15 phrases (62 à 70 s) : choisis les points les plus FORTS, laisse le reste."
+                if riche(dossier) else "")
     return f"""
 PROFONDEUR (règle de la chaîne pour TOUTES les vidéos) : le spectateur ne connaît RIEN au sujet ; à la fin il doit avoir
 tout compris et appris quelque chose. Utilise le DOSSIER DU SUJET :
@@ -246,7 +249,7 @@ def completer(script, dossier, articles, journal=print):
             ph[k].pop("uid", None)
     ajouts = [a for a in d.get("ajouts") or [] if isinstance(a, dict) and str(a.get("voix") or a.get("ecrit") or "").strip()
               and not controle.phrase_absurde(str(a.get("ecrit") or a.get("voix")))
-              and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a.get("voix")))) >= 5][:AJOUTS_MAX]
+              and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a.get("voix")))) >= 5][:max(0, min(AJOUTS_MAX, PHRASES_MAX - len(ph)))]
     for a in sorted(ajouts, key=lambda a: -(int(a["apres"]) if str(a.get("apres", "")).lstrip("-").isdigit() else 999)):
         e = str(a.get("ecrit") or a["voix"]).strip()
         ph.insert(controle.place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a.get("voix") or e)), ecrit=e,
