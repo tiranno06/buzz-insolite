@@ -1,151 +1,210 @@
 {
- "maj": "2026-12-10T06:06:32+01:00",
- "alertes_maj": 1796965365.599273,
+ "maj": "2026-12-11T06:07:33+01:00",
+ "alertes_maj": 1796965653.011023,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:11+01:00"
+   "le": "2026-12-11T06:02:27+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:14+01:00"
+   "le": "2026-12-11T06:02:33+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:18+01:00"
+   "le": "2026-12-11T06:02:36+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:23+01:00"
+   "le": "2026-12-11T06:02:39+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:26+01:00"
+   "le": "2026-12-11T06:02:44+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-10T06:01:30+01:00"
+   "le": "2026-12-11T06:02:47+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:33+01:00"
+   "le": "2026-12-11T06:02:50+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:37+01:00"
+   "le": "2026-12-11T06:02:54+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:41+01:00"
+   "le": "2026-12-11T06:03:00+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:45+01:00"
+   "le": "2026-12-11T06:03:04+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:49+01:00"
+   "le": "2026-12-11T06:03:07+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:52+01:00"
+   "le": "2026-12-11T06:03:10+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:01:57+01:00"
+   "le": "2026-12-11T06:03:14+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-10T06:02:00+01:00"
+   "le": "2026-12-11T06:03:18+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:04+01:00"
+   "le": "2026-12-11T06:03:22+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:08+01:00"
+   "le": "2026-12-11T06:03:26+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:13+01:00"
+   "le": "2026-12-11T06:03:29+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:17+01:00"
+   "le": "2026-12-11T06:03:34+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:21+01:00"
+   "le": "2026-12-11T06:03:37+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:24+01:00"
+   "le": "2026-12-11T06:03:41+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:28+01:00"
+   "le": "2026-12-11T06:03:44+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:34+01:00"
+   "le": "2026-12-11T06:03:48+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:38+01:00"
+   "le": "2026-12-11T06:03:52+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:41+01:00"
+   "le": "2026-12-11T06:03:55+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:45+01:00"
+   "le": "2026-12-11T06:03:59+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:49+01:00"
+   "le": "2026-12-11T06:04:03+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:53+01:00"
+   "le": "2026-12-11T06:04:07+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-10T06:02:57+01:00"
+   "le": "2026-12-11T06:04:10+01:00"
   }
  },
  "lues": 809,
- "retenues": 4,
+ "retenues": 1,
  "sujets": [
+  {
+   "titre": "Netanyahou démissionne après 20 ans de pouvoir",
+   "resume": "Benjamin Netanyahou a quitté son poste de Premier ministre d'Israël après une défaite électorale en octobre 2026. Il est remplacé par Gadi Eisenkot, un ancien officier militaire de centre-droit.",
+   "mots_cles": [
+    "Netanyahou",
+    "Israël",
+    "élections",
+    "gouvernement",
+    "Eisenkot"
+   ],
+   "mots_cles_en": [
+    "Netanyahu",
+    "Israel",
+    "election",
+    "government",
+    "Eisenkot"
+   ],
+   "hashtags": [
+    "politiqueisrael",
+    "netanyahou",
+    "nouveaumandat",
+    "elections2026",
+    "israel"
+   ],
+   "insolite": 3,
+   "categorie": "politique",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717772586817473805",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717772586817473805",
+     "vues": 4100000,
+     "jaime": 369700,
+     "commentaires": 5246,
+     "partages": 91800,
+     "date": 1796933971,
+     "texte": "After nearly 20 years as Israel’s prime minister, Benjamin Netanyahu has been ousted from his position. Netanyahu has been replaced by center-right former military officer Gadi Eisenkot after a vote in Israeli Parliament formed a new government following the country’s October election. But Netanyahu isn’t going quietly. Addressing Parliament before the vote, Netanyahu accused Eisenkot of “rejectin",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717772586817473805?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": false,
+   "id": "d93125fa10",
+   "score": 2224,
+   "derniere_vue": 1796965552.5741627,
+   "vues": 4100000,
+   "jaime": 369700,
+   "commentaires": 5246,
+   "hashtags_viraux": [],
+   "medias": 18,
+   "tendance": {
+    "recherche": "israël gadi eisenkot",
+    "pays": "FR",
+    "trafic": "1000+"
+   },
+   "statut": "nouveau",
+   "vu_le": "2026-12-11T06:06:07+01:00"
+  },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
    "resume": "L'aéroport de Santa Ana (Californie) retrouve son nom original, Orange County Airport, après des révélations sur des propos racistes et homophobes de John Wayne dans un entretien de 1971. La décision vise à effacer l'héritage controversé de l'acteur.",
@@ -542,6 +601,79 @@
    "video_id": "20261210-090829-1"
   },
   {
+   "titre": "Pratiques sexuelles extrêmes chez jeunes adultes",
+   "resume": "Une étude révèle que les pratiques sexuelles brutales (fessées, étranglements) se banalisent chez les 20-30 ans, mais pas toujours avec consentement. Les réseaux sociaux amplifient ces tendances.",
+   "mots_cles": [
+    "sexualité",
+    "violence",
+    "consentement",
+    "jeunes",
+    "études"
+   ],
+   "mots_cles_en": [
+    "sexuality",
+    "violence",
+    "consent",
+    "youth",
+    "studies"
+   ],
+   "hashtags": [
+    "sexualitebrutale",
+    "consentement",
+    "jeunesadultes",
+    "etude",
+    "societe"
+   ],
+   "insolite": 7,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717373773808258326",
+     "compte": "brutofficiel",
+     "url": "https://www.tiktok.com/@brutofficiel/video/7717373773808258326",
+     "vues": 2800000,
+     "jaime": 240500,
+     "commentaires": 1978,
+     "partages": 73000,
+     "date": 1796841061,
+     "texte": "Le sexe “brutal” - fessées, crachats, gifles, étranglements - serait de plus en plus banalisé chez les 20-30 ans, mais pas toujours consenti, affirme une étude.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717373773808258326?description=1&music_info=1"
+    },
+    {
+     "id": "7717794748131446030",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717794748131446030",
+     "vues": 1500000,
+     "jaime": 251700,
+     "commentaires": 1354,
+     "partages": 33300,
+     "date": 1796939128,
+     "texte": "Country-folk icon Don McClean has died at 81. Per an official statement on his website, McClean died at Desert Regional Medical Center in Palm Springs, California on Thursday from \"cardiac arrest brought on by complications of heart disease.\" Through a long career that spanned seven decades, McClean recorded a bevy of hit singles, but it's his 1971 chart-topper \"American Pie\" that he'll best be re",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717794748131446030?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "89b8c985de",
+   "score": 855,
+   "derniere_vue": 1796965552.5741627,
+   "vues": 4300000,
+   "jaime": 492200,
+   "commentaires": 3332,
+   "hashtags_viraux": [],
+   "medias": 13,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-10T06:04:56+01:00",
+   "alias": [
+    "e7e25335f7"
+   ]
+  },
+  {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
    "resume": "Le PDG Jensen Huang est interrogé sur des soupçons de compromission avec une ex-petite amie accusée d'espionnage pour la Chine. Les sénateurs américains, dont Elizabeth Warren, remettent en cause ses réponses et les pratiques de son entreprise.",
    "mots_cles": [
@@ -787,188 +919,6 @@
    "video_id": "20261206-153119-1"
   },
   {
-   "titre": "Mbappé : jour férié improvisé à Madrid",
-   "resume": "Kylian Mbappé a improvisé un jour férié pour une jeune supportrice avant un entraînement à Madrid. L’image de sa discussion détendue avec elle a circulé sur les réseaux sociaux.",
-   "mots_cles": [
-    "Kylian Mbappé",
-    "Madrid",
-    "football",
-    "geste humain"
-   ],
-   "mots_cles_en": [
-    "Kylian Mbappé",
-    "Madrid",
-    "football",
-    "human gesture"
-   ],
-   "hashtags": [
-    "mbappé",
-    "foot",
-    "madrid",
-    "actualité",
-    "sport"
-   ],
-   "insolite": 5,
-   "categorie": "sport",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7717268507901234454",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7717268507901234454",
-     "vues": 1700000,
-     "jaime": 260100,
-     "commentaires": 446,
-     "partages": 2815,
-     "date": 1796816600,
-     "texte": "⚽️ Kylian Mbappé découvre un jour férié à Madrid en discutant avec une jeune supportrice avant l'entraînement",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7717268507901234454?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "e46e7744f8",
-   "score": 368,
-   "derniere_vue": 1796879079.5919209,
-   "vues": 1700000,
-   "jaime": 260100,
-   "commentaires": 446,
-   "hashtags_viraux": [],
-   "medias": 10,
-   "tendance": {
-    "recherche": "voyager 1",
-    "pays": "FR",
-    "trafic": "100+"
-   },
-   "statut": "utilise",
-   "vu_le": "2026-12-10T06:04:56+01:00",
-   "reserve_le": "2026-12-10T16:22:00+01:00",
-   "video_id": "20261210-162437-1"
-  },
-  {
-   "titre": "Décès de Ginette Kolinka, dernière survivante d’Auschwitz",
-   "resume": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est décédée à 101 ans. Son témoignage sur la Shoah reste une référence majeure pour la mémoire historique, saluée par Emmanuel Macron.",
-   "mots_cles": [
-    "Ginette Kolinka",
-    "Auschwitz",
-    "Shoah",
-    "décès"
-   ],
-   "mots_cles_en": [
-    "Ginette Kolinka",
-    "Auschwitz",
-    "Holocaust",
-    "death"
-   ],
-   "hashtags": [
-    "ginettekolinka",
-    "shoah",
-    "mémoire",
-    "histoire",
-    "décès"
-   ],
-   "insolite": 8,
-   "categorie": "histoire",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7717396523306372385",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7717396523306372385",
-     "vues": 1400000,
-     "jaime": 224600,
-     "commentaires": 779,
-     "partages": 12800,
-     "date": 1796846398,
-     "texte": "Ginette Kolinka, l’une des dernières survivantes du camp d’extermination d’Auschwitz-Birkenau, est décédée à l’âge de 101 ans, a annoncé Emmanuel Macron sur X. \"Le témoignage de cette passeuse de mémoire reste, lui, immortel\", a écrit le président de la République, saluant celle qui \"était la conscience d’un siècle\".",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7717396523306372385?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "83c5a67f5b",
-   "score": 357,
-   "derniere_vue": 1796879079.5919209,
-   "vues": 1400000,
-   "jaime": 224600,
-   "commentaires": 779,
-   "hashtags_viraux": [],
-   "medias": 19,
-   "tendance": null,
-   "statut": "nouveau",
-   "vu_le": "2026-12-10T06:04:56+01:00"
-  },
-  {
-   "titre": "Mort de Warren Buffett et héritage philanthropique",
-   "resume": "À 96 ans, Warren Buffett décède, laissant un héritage de 160 milliards de dollars à des œuvres caritatives via ses trois enfants. Son testament vise à redistribuer presque toute sa fortune.",
-   "mots_cles": [
-    "Warren Buffett",
-    "mort",
-    "héritage",
-    "philanthropie",
-    "fortune"
-   ],
-   "mots_cles_en": [
-    "Warren Buffett",
-    "death",
-    "inheritance",
-    "philanthropy",
-    "wealth"
-   ],
-   "hashtags": [
-    "warrenbuffett",
-    "philanthropie",
-    "milliardaires",
-    "héritage",
-    "fortune"
-   ],
-   "insolite": 2,
-   "categorie": "economie",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715695745181027606",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7715695745181027606",
-     "vues": 2900000,
-     "jaime": 240000,
-     "commentaires": 946,
-     "partages": 35200,
-     "date": 1796450409,
-     "texte": "In 2024, Greta Otteson and her fiancé Arno Els drank limoncello made at a restaurant in the Vietnamese tourist town of Hoi An. The limoncello contained methanol - and within 48 hours of drinking it, they were dead. Greta’s father, Paul, has been pushing the Vietnamese authorities to find out why the limoncello contained methanol, and hold those responsible to account. #Vietnam #Methanol #HoiAn #Ne",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715695745181027606?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "2bef8ba617",
-   "score": 260,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 2900000,
-   "jaime": 240000,
-   "commentaires": 946,
-   "hashtags_viraux": [
-    "vietnam",
-    "methanol",
-    "hoian",
-    "ne"
-   ],
-   "medias": 11,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-04T15:34:18+01:00",
-   "alias": [
-    "8d68d3cd76",
-    "386a4b7acd",
-    "9d0d75eb1c",
-    "5c7ab647a6"
-   ],
-   "video_id": "20261204-160140-1"
-  },
-  {
    "titre": "Décès de Morgane après attente SAMU à Grenoble",
    "resume": "Une jeune femme de 28 ans est morte d’embolie pulmonaire après plus d’une heure d’attente au téléphone avec le SAMU. Sa famille dénonce un dysfonctionnement du système de secours.",
    "mots_cles": [
@@ -1033,58 +983,61 @@
    "video_id": "20261208-230004-1"
   },
   {
-   "titre": "Pratiques sexuelles extrêmes chez jeunes adultes",
-   "resume": "Une étude révèle que les pratiques sexuelles brutales (fessées, étranglements) se banalisent chez les 20-30 ans, mais pas toujours avec consentement. Les réseaux sociaux amplifient ces tendances.",
+   "titre": "Décès de Ginette Kolinka, dernière survivante d’Auschwitz",
+   "resume": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est décédée à 101 ans. Son témoignage sur la Shoah reste une référence majeure pour la mémoire historique, saluée par Emmanuel Macron.",
    "mots_cles": [
-    "sexualité extrême",
-    "consentement",
-    "jeunes adultes",
-    "étude"
+    "Auschwitz",
+    "Shoah",
+    "résistance",
+    "mémoire",
+    "décès"
    ],
    "mots_cles_en": [
-    "extreme sexuality",
-    "consent",
-    "young adults",
-    "study"
+    "Auschwitz",
+    "Holocaust",
+    "resistance",
+    "memory",
+    "death"
    ],
    "hashtags": [
-    "sexualité",
-    "société",
-    "sante",
-    "actualité",
-    "controverses"
+    "ginettekolinka",
+    "shoah",
+    "memoiredushoah",
+    "auschwitz",
+    "histoire"
    ],
-   "insolite": 7,
-   "categorie": "societe",
+   "insolite": 9,
+   "categorie": "histoire",
    "ville_france": "",
    "videos": [
     {
-     "id": "7717373773808258326",
-     "compte": "brutofficiel",
-     "url": "https://www.tiktok.com/@brutofficiel/video/7717373773808258326",
-     "vues": 1300000,
-     "jaime": 115900,
-     "commentaires": 860,
-     "partages": 37700,
-     "date": 1796841061,
-     "texte": "Le sexe “brutal” - fessées, crachats, gifles, étranglements - serait de plus en plus banalisé chez les 20-30 ans, mais pas toujours consenti, affirme une étude.",
+     "id": "7717396523306372385",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717396523306372385",
+     "vues": 2300000,
+     "jaime": 380900,
+     "commentaires": 1252,
+     "partages": 17700,
+     "date": 1796846398,
+     "texte": "Ginette Kolinka, l’une des dernières survivantes du camp d’extermination d’Auschwitz-Birkenau, est décédée à l’âge de 101 ans, a annoncé Emmanuel Macron sur X. \"Le témoignage de cette passeuse de mémoire reste, lui, immortel\", a écrit le président de la République, saluant celle qui \"était la conscience d’un siècle\".",
      "sous_seuils": true,
      "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7717373773808258326?description=1&music_info=1"
+     "lecteur": "https://www.tiktok.com/player/v1/7717396523306372385?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
-   "id": "89b8c985de",
-   "score": 233,
-   "derniere_vue": 1796879079.5919209,
-   "vues": 1300000,
-   "jaime": 115900,
-   "commentaires": 860,
+   "id": "83c5a67f5b",
+   "score": 248,
+   "derniere_vue": 1796965552.5741627,
+   "vues": 2300000,
+   "jaime": 380900,
+   "commentaires": 1252,
    "hashtags_viraux": [],
-   "medias": 6,
+   "medias": 16,
    "tendance": null,
    "statut": "nouveau",
-   "vu_le": "2026-12-10T06:04:56+01:00"
+   "vu_le": "2026-12-10T06:04:56+01:00",
+   "alias": []
   },
   {
    "titre": "Joueur expulsé pour tir sur rat en Arabie",
@@ -1145,52 +1098,62 @@
    "video_id": "20261209-180737-1"
   },
   {
-   "id": "al-e55148f0",
-   "titre": "Séisme de magnitude 3,4 près de Colma (Californie)",
-   "resume": "Un séisme de magnitude 3,4 a frappé près de Colma (Californie) le 09/12 à 16 h 06 (heure universelle), à 10 km de profondeur, selon l'USGS. Ressenti par plus de 5458 personnes.",
+   "titre": "Mbappé : jour férié improvisé à Madrid",
+   "resume": "Kylian Mbappé a improvisé un jour férié pour une jeune supportrice avant un entraînement à Madrid. L’image de sa discussion détendue avec elle a circulé sur les réseaux sociaux.",
    "mots_cles": [
-    "séisme",
-    "tremblement de terre",
-    "Colma",
-    "Californie"
+    "Mbappé",
+    "football",
+    "Madrid",
+    "supportrice",
+    "humour"
    ],
    "mots_cles_en": [
-    "earthquake",
-    "magnitude 3.37",
-    "Colma",
-    "CA"
+    "Mbappe",
+    "football",
+    "Madrid",
+    "fan",
+    "moment"
    ],
    "hashtags": [
-    "seisme",
-    "tremblementdeterre",
-    "californie"
+    "mbappe",
+    "football",
+    "madrid",
+    "humour",
+    "sport"
    ],
-   "insolite": 3,
-   "categorie": "catastrophe",
+   "insolite": 5,
+   "categorie": "sport",
    "ville_france": "",
-   "videos": [],
-   "vues": 0,
-   "jaime": 0,
-   "commentaires": 0,
-   "score": 155,
-   "derniere_vue": 1796916046.094575,
-   "alerte": {
-    "source": "USGS",
-    "type": "seisme",
-    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75475941",
-    "id": "nc75475941",
-    "lat": 37.661,
-    "lon": -122.5,
-    "date": "2026-12-09T16:06:47.990000+00:00",
-    "magnitude": 3.37,
-    "profondeur_km": 9.95,
-    "niveau": "",
-    "tsunami": false,
-    "lieu": "Colma, Californie",
-    "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75475941.geojson"
-   },
-   "statut": "nouveau",
-   "vu_le": "2026-12-10T08:12:42+01:00"
+   "videos": [
+    {
+     "id": "7717268507901234454",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717268507901234454",
+     "vues": 2300000,
+     "jaime": 336300,
+     "commentaires": 631,
+     "partages": 3820,
+     "date": 1796816600,
+     "texte": "⚽️ Kylian Mbappé découvre un jour férié à Madrid en discutant avec une jeune supportrice avant l'entraînement",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717268507901234454?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "e46e7744f8",
+   "score": 177,
+   "derniere_vue": 1796965552.5741627,
+   "vues": 2300000,
+   "jaime": 336300,
+   "commentaires": 631,
+   "hashtags_viraux": [],
+   "medias": 10,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-10T06:04:56+01:00",
+   "alias": [],
+   "video_id": "20261210-162437-1"
   },
   {
    "titre": "Homme ivre en visio lors audience judiciaire",
@@ -1512,59 +1475,6 @@
     "efe590712b"
    ],
    "video_id": "20261207-181144-1"
-  },
-  {
-   "titre": "Policiers offrent cadeaux aux enfants hospitalisés Paris",
-   "resume": "Des policiers de la CRS 8 ont rendu visite à des enfants hospitalisés à l’hôpital Trousseau pour leur offrir des cadeaux. Une initiative portée par l’association *Un Cadeau pour les Nôtres*.",
-   "mots_cles": [
-    "police",
-    "hôpital",
-    "enfants",
-    "cadeaux",
-    "solidarité"
-   ],
-   "mots_cles_en": [
-    "police",
-    "hospital",
-    "children",
-    "gifts",
-    "solidarity"
-   ],
-   "hashtags": [
-    "solidaritépoliceenfantscadeauxparis"
-   ],
-   "insolite": 4,
-   "categorie": "societe",
-   "ville_france": "Paris",
-   "videos": [
-    {
-     "id": "7715898322954865942",
-     "compte": "tf1info",
-     "url": "https://www.tiktok.com/@tf1info/video/7715898322954865942",
-     "vues": 1300000,
-     "jaime": 148500,
-     "commentaires": 1731,
-     "partages": 11800,
-     "date": 1796497580,
-     "texte": "📸 L'IMAGE DU JOUR - À l'occasion des fêtes de fin d'année, une dizaine de policiers de la CRS 8 se sont rendus au chevet des enfants hospitalisés à Trousseau. Au programme : distribution de cadeaux et moments d'échange avec ces très jeunes patients. Une initiative portée par l'association Un Cadeau Pour La Vie, qui intervient auprès d'enfants et d'adolescents hospitalisés pour améliorer leur quoti",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715898322954865942?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "0e9765d7bb",
-   "score": 25,
-   "derniere_vue": 1796619927.1532185,
-   "vues": 1300000,
-   "jaime": 148500,
-   "commentaires": 1731,
-   "hashtags_viraux": [],
-   "medias": 2,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-07T06:05:39+01:00",
-   "video_id": "20261208-125956-1"
   },
   {
    "titre": "Danseur passionné raconte 40 ans de pratique",
