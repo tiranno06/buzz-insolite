@@ -1,6 +1,302 @@
 {
  "videos": [
   {
+   "id": "20261211-162853-1",
+   "tag": "v-20261211-162853-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-162853-1/buzz-20261211-162853-1.mp4",
+   "titre": "MrBeast : 4,7 personnes en captivité",
+   "accroche": "MRBEAST : 4,7 PERSONNES",
+   "sujet_id": "e2b6001844",
+   "sujet": "MrBeast détient des captifs selon analyse",
+   "buzz": {
+    "vues": 6200000,
+    "jaime": 644500,
+    "commentaires": 5311,
+    "score": 1179
+   },
+   "description": "Une analyse révèle combien de participants sont enfermés dans les défis de MrBeast. 😲",
+   "question": "Et toi, que penses-tu de ces défis ?",
+   "hashtags": [
+    "#mrbeast",
+    "#controverses",
+    "#actualité",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 58.7,
+   "sources": [
+    {
+     "media": "wired.com",
+     "titre": "A Creator Tracked How Often MrBeast Holds People in Captivity—It’s a Lot",
+     "lien": "https://www.wired.com/story/a-creator-tracked-how-often-mrbeast-holds-people-in-captivity-its-a-lot/"
+    },
+    {
+     "media": "yahoo.com",
+     "titre": "MrBeast holds 4.7 people captive per day via his popular YouTube videos, new analysis shows",
+     "lien": "https://www.yahoo.com/entertainment/celebrity/articles/mrbeast-holds-4-7-people-234514551.html"
+    },
+    {
+     "media": "newsweek.com",
+     "titre": "MrBeast ‘Captivity’ Drama Explained as Contestant Defends YouTube Star",
+     "lien": "https://www.newsweek.com/mrbeast-captivity-drama-explained-contestant-defends-youtube-star-12806962"
+    },
+    {
+     "media": "yahoo.com",
+     "titre": "MrBeast’s YouTube Challenges Have Added Up to More Than 23 Years of Contestant Captivity, New Analysis Finds",
+     "lien": "https://www.yahoo.com/entertainment/tv/articles/mrbeast-youtube-challenges-added-more-070018755.html"
+    },
+    {
+     "media": "dexerto.com",
+     "titre": "MrBeast responds to report claiming he holds 4.7 people in “captivity” every day",
+     "lien": "https://www.dexerto.com/youtube/mrbeast-responds-to-report-claiming-he-holds-4-7-people-in-captivity-every-day-3435297/"
+    },
+    {
+     "media": "lepoint.fr",
+     "titre": "Qui est MrBeast, le très controversé premier youtubeur du monde, accusé de « mauvais traitements » ?",
+     "lien": "https://www.lepoint.fr/culture/qui-est-mrbeast-le-tres-controverse-premier-youtubeur-du-monde-accuse-de-mauvais-traitements-24-10-2025-2601710_3.php"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 4,
+    "retirees": 4,
+    "problemes": [
+     "La phrase présente '12 personnes enfermées sur une plateforme à 100 pieds' comme un fait général, alors que les articles décrivent une vidéo spécifique (du 20 d",
+     "La citation 'We take safety extremely seriously' n'est pas présente dans les articles fournis, qui mentionnent seulement qu'il a expliqué les précautions prises",
+     "Les articles disent qu'il poste des vidéos depuis 2012 (commencé à 13 ans), mais pas qu'il « organise des défis extrêmes à gros budget » depuis cette date (au d",
+     "Ce fait ne se trouve dans aucun des articles fournis.",
+     "Aucun article ne mentionne l'adaptation de défis à des séries comme Squid Game ou Hunger Games.",
+     "Ce fait est totalement absent des articles fournis.",
+     "Les articles mentionnent une vidéo de septembre 2025 intitulée Would You Risk Dying for $500,000 ? (Oseriez-vous risquer de mourir pour 500 000 dollars), et non",
+     "Les articles précisent que des pompiers, des services médicaux d'urgence et des plongeurs (et non une ambulance) étaient sur place."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "vidéo de 58 s : il faut PLUS d'1 minute",
+    "planche 15 : deux planches identiques de suite",
+    "animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase"
+   ],
+   "ecrans_illustres": 13,
+   "ecrans_total": 13,
+   "format": "region",
+   "voix": "qwen-narrateur",
+   "lieu": "Las Vegas, Nevada, USA",
+   "humeur": "tension",
+   "categorie": "insolite",
+   "texte": [
+    "Deux étrangers ont passé 30 jours sur une plateforme à 30 m de hauteur.",
+    "Il a passé 6 semaines à compter chaque jour de confinement.",
+    "5 ans de vidéos, de 2022 à 2026, ont été étudiés.",
+    "Le total atteint 8 450 jours de captivité, soit plus de 23 ans.",
+    "En 2026, la moyenne grimpe à 11,6 personnes chaque jour.",
+    "Quand on inclut la série Beast Games, le taux monte à 12 personnes par jour.",
+    "Les participants signent des contrats et peuvent partir, mais perdent le prix.",
+    "« Il s'avère qu'environ la moitié de ses vidéos portent sur quelqu'un enfermé d'une manière ou d'une autre, ce qui est fou à penser. » déclare Cameron.",
+    "« Nous étions libres de partir à tout moment, un luxe qu'on n'a pas la chance d'avoir dans une vraie prison. » affirme Ian Bick.",
+    "Aucun représentant de MrBeast n’a commenté immédiatement.",
+    "Les défis mêlent confinement, isolement géographique et jeux courts.",
+    "Comme 100 personnes échouées dans la nature pour 250 000 dollars ou dernier à quitter une île garde 800 000 dollars",
+    "Poussant MrBeast à s’expliquer : équipes de secours, pompiers et plongeurs en stand-by",
+    "Et toi, que penses-tu de ces défis ? Dis-le en commentaire !"
+   ],
+   "famille": "celebrite",
+   "histoire": {
+    "faits": 4,
+    "montres": 4
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-11T17:57:47+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 4,
+     "refus": 5,
+     "erreurs": 14,
+     "restant_demandes": "995",
+     "limite_demandes": "1000",
+     "restant_mots": "5073"
+    },
+    "gemini": {
+     "appels": 11,
+     "refus": 1,
+     "erreurs": 7
+    },
+    "mistral": {
+     "appels": 14,
+     "refus": 82,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 1,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 5334,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 1,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 5,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 7,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 62 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 14,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 16,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 18,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 29,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 15 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 2
+     },
+     {
+      "niveau": "regles",
+      "ecran": 17,
+      "gravite": "grave",
+      "probleme": "animation « Plateforme à 100 pieds » : chiffre 100 jamais dit dans sa phrase",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 11,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 58533,
+   "durees": {
+    "articles": 0,
+    "ecriture": 43,
+    "texte": 342,
+    "images": 26,
+    "voix": 1124,
+    "montage": 657,
+    "controle_final": 1545,
+    "regles": 1341,
+    "chef": 170,
+    "reparation": 62,
+    "rangement": 31
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261211-162853-1.json"
+  },
+  {
    "id": "20261211-072203-1-r3",
    "tag": "v-20261211-072203-1-r3",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1-r3/buzz-20261211-072203-1-r3.mp4",
