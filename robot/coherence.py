@@ -850,7 +850,9 @@ def examiner(sb, script, duree_max_plan=9.5):
             if not any(tous_objets.get(a.get("objet")) == "bus" and a.get("faire") in ("bruler", "exploser") for a in actions):
                 pbs.append("le texte dit que le bus brûle, il ne brûle pas")
                 break
-    questions = [i for i, t in enumerate(textes) if "?" in t]
+    # (11/12) « Vrai ou faux ? … » est la question VOULUE du format vrai / faux (1re phrase) : jamais comptée (Netanyahou :
+    # refaite 4 fois pour « 2 questions dans la vidéo »)
+    questions = [i for i, t in enumerate(textes) if "?" in t and not re.match(r"\s*vrai ou faux\b", t, re.I)]
     if len(questions) > 1 or (questions and questions[-1] != n - 1):
         pbs.append(f"{len(questions)} questions dans la vidéo (une seule, à la fin)")
     for sc in scenes:

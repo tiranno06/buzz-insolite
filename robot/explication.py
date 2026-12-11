@@ -873,6 +873,18 @@ def identique(a, b):
         and str(a.get("gens") or "") == str(b.get("gens") or "") and not a.get("infos")
 
 
+def fusionner_identiques(planches):
+    """(11/12) Deux planches VRAIMENT identiques qui se suivent deviennent une seule planche qui couvre leurs phrases (avant :
+    la réparation en refaisait une, parfois identique à son tour : vidéos refaites 3 fois pour « planches identiques »)."""
+    out = []
+    for pl in planches:
+        if out and identique(out[-1], pl) and pl.get("phrases") and out[-1].get("phrases"):
+            out[-1] = dict(out[-1], phrases=sorted(set(out[-1]["phrases"]) | set(pl["phrases"])))
+        else:
+            out.append(pl)
+    return out
+
+
 def couvrir(planches, script):
     """Chaque phrase (sauf la question) a sa planche : les trous sont remplis par les planches sûres."""
     n = len(script["phrases"])
@@ -940,7 +952,7 @@ def refaire_planches(script, ks, journal=print):
         gardees.append(dict(sures[k], chapitre=(voisin or {}).get("chapitre", "")))
         journal(f"  🎞️ planche de la phrase {k + 1} refaite d'après le nouveau texte ({sures[k]['forme']})")
     gardees.sort(key=lambda p: p["phrases"][0])
-    sc["planches"] = numeroter(bilan_affiche(couvrir(gardees, script), script, journal))
+    sc["planches"] = numeroter(fusionner_identiques(bilan_affiche(couvrir(gardees, script), script, journal)))
     sc["phrases"] = list(range(n - 1))
     for x in anim["scenes"]:
         if x.get("type") == "question":

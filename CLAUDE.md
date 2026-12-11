@@ -1747,3 +1747,20 @@ lu par `liste_controle.valides()` / `bloquant(code)`).
   (anglais seulement, transformers < 5, 2 Go) : article français → « 31 morts » vrai 0,36 contre fait inventé 0,33 ; article
   anglais → tout à ~0 : inutilisable. Plus tard : C2PA (preuve d'origine du fichier). Jamais : NHTSA, modèles VBench /
   VideoScore (carte graphique), Prose Storyboard Language.
+
+## Analyse du journal du 11/12 (l'auteur : « le robot GitHub s'est arrêté en cours de création »)
+AUCUNE machine de GitHub ne s'était arrêtée : les 20 tâches « en échec » du 08 au 11/12 étaient toutes des « Refaire » dont la
+correction avait été REFUSÉE (« version PIRE, l'ancienne est gardée ») ; `refaire_video` renvoyait None → `SystemExit(1)` →
+la garde (`creations_coupees`) croyait la machine coupée et relançait 2 fois la même correction (1 h 30 chacune, même
+résultat), puis « arrêtée 3 fois » au journal. Corrigé : `principal.GARDEE` (correction refusée ou vidéo introuvable = la
+tâche finit en SUCCÈS ; seule une vraie panne, 4 tentatives ratées, finit en échec). Causes des corrections « pires » :
+1) `defauts.planches_fautives` comparait seulement forme / nom / titre → deux planches « mot » DIFFÉRENTES passaient pour
+« identiques », la réparation en refaisait une autre… → même comparaison complète que la fabrication (`explication.identique`) ;
+deux planches vraiment identiques sont FUSIONNÉES (`explication.fusionner_identiques`, dans `refaire_planches`) ;
+2) nos propres hashtags de séries (#vraioufauxduvendredi, #lechiffredulundi) jugés « mal écrits » → `texte_propre.nos_hashtags`
+(séries + hashtags fixes des réglages, jamais jugés) ; 3) « Vrai ou faux ? … » (1re phrase VOULUE du format) comptée comme
+2e question par `coherence.examiner` → ignorée ; 4) vidéo de 58 à 61,5 s (Mbappé, 60,7 s) que la réparation n'arrivait pas à
+allonger → `montage.monter_anime` laisse l'écran final (« Et toi ? ») plus longtemps (`DUREE_VISEE` 61,5 s,
+`ALLONGER_FIN_MAX` 3,5 s). Et un vrai plantage : `KeyError 'duree'` à l'étape règles (Cannabis et MrBeast abandonnés les 09 et
+10/12 : phrase ajoutée par une règle, ou numéros décalés par une phrase retirée, sans voix) → toute phrase sans voix est dite
+avant le montage. Tests : `tests/test_journal_11_12.py`.

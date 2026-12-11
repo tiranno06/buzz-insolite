@@ -383,6 +383,25 @@ def hashtag_valable(h, permis, dico):
     return ok[-1]
 
 
+def nos_hashtags(script=None):
+    """Hashtags de la CHAÎNE (séries « #vraioufauxduvendredi », « #lechiffredulundi », hashtags fixes des réglages) : choisis
+    par nous, jamais jugés « mal écrits » (11/12 : Netanyahou et « Le chiffre fou » refaites 3 fois chacune pour ça)."""
+    out = set()
+    try:
+        from .publication_auto import SERIES
+        out |= {t for _, _, t in SERIES.values()}
+    except Exception:
+        pass
+    try:
+        from .commun import reglages
+        out |= {str(h).lstrip("#") for h in (reglages().get("hashtags") or {}).get("fixes") or []}
+    except Exception:
+        pass
+    if script and script.get("serie_hashtag"):
+        out.add(str(script["serie_hashtag"]).lstrip("#"))
+    return {sans_accent(h).lower() for h in out if h}
+
+
 def hashtags_propres(hashtags, script, journal=print, dico=None):
     """Retire les hashtags mal écrits (mots inventés ou fautes) ; les mots du titre et du texte (noms propres) sont permis."""
     dico = mots_connus() if dico is None else dico
@@ -392,7 +411,9 @@ def hashtags_propres(hashtags, script, journal=print, dico=None):
                      + [str(p.get("ecrit") or "") for p in script.get("phrases") or []])
     permis = {sans_accent(m).lower() for m in re.findall(r"[\wÀ-ÿ]{2,}", texte)}
     from .defauts import hashtag_accusateur             # (06/12, r6 : « #nvidiaespionnage » accuse l'entreprise)
-    garde = [h for h in hashtags or [] if hashtag_valable(h, permis, dico) and not hashtag_accusateur(h)]
+    nos = nos_hashtags(script)                          # (11/12) nos propres hashtags ne sont jamais « mal écrits »
+    garde = [h for h in hashtags or [] if sans_accent(str(h).lstrip("#")).lower() in nos
+             or (hashtag_valable(h, permis, dico) and not hashtag_accusateur(h))]
     retires = [h for h in hashtags or [] if h not in garde]
     if retires:
         journal(f"  📏 texte propre : hashtag(s) mal écrit(s) retiré(s) : {' '.join(retires)}")

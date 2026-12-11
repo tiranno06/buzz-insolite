@@ -624,6 +624,11 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 break
             journal(f"  règles (tour {tour + 1}) : " + " ; ".join(x["message"] for x in pbs))
             textes, images_, champs = regles.reparer(script, pbs, E["articles"], R, journal, sujet)
+            # (11/12) aussi toute phrase SANS voix : une phrase ajoutée par une règle (faits des articles à la place d'une
+            # redite) ou des numéros décalés par une phrase retirée faisaient planter le montage (« KeyError 'duree' » :
+            # Cannabis et MrBeast abandonnés les 09 et 10/12)
+            textes = set(textes or []) | {i for i, q in enumerate(script["phrases"]) if not q.get("duree") or not q.get("mots")}
+            textes = {i for i in textes if 0 <= i < len(script["phrases"])}
             if textes:                                       # voix refaite pour ces phrases SEULEMENT (mémoire des voix)
                 a_dire = [script["phrases"][i] for i in sorted(textes)]
                 if simulation():
@@ -1090,6 +1095,9 @@ def versions_remplacees(F, nv, vid):
             and (x.get("id") == vid or x.get("statut") != "publiee")]
 
 
+GARDEE = "ancienne_gardee"     # refaire_video : correction refusée (version pire), l'ancienne vidéo est gardée — ce n'est pas une panne
+
+
 def refaire_video(vid, etape="auto", remarque="", journal=print):
     """Refait la vidéo `vid` EN CORRIGEANT ce qui n'allait pas (robot/refaire.py) ; la nouvelle remplace l'ancienne."""
     import re
@@ -1098,7 +1106,7 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
     v = next((x for x in file["videos"] if x["id"] == vid), None)
     if not v:
         noter(f"🔁 Vidéo {vid} introuvable : rien à refaire.", "erreur")
-        return None
+        return GARDEE                                     # rien à refaire : relancer ne servirait à rien
     base = re.sub(r"-r\d+$", "", vid)
     n = 1 + max([int(m.group(1)) for x in file["videos"] for m in [re.match(re.escape(base) + r"-r(\d+)$", x["id"])] if m] or [0])
     v["_nouvel_id"] = f"{base}-r{n}"
@@ -1133,7 +1141,7 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         noter(f"⚖️ « {v['titre']} » : la correction donnait une vidéo PIRE ({' ; '.join(nv['pire'][:3])}) — "
               "l'ancienne version est gardée telle quelle.", "attention")
         avancement.finir(True, "Correction refusée : l'ancienne version est gardée")
-        return None
+        return GARDEE
 
     a_supprimer = []
 
@@ -1220,7 +1228,11 @@ def main():
                 f.write('plan=[{"k": 1, "sujets": ""}]\nparalleles=1\n')
         return
     if o.refaire:
-        if not refaire_video(o.refaire, o.etape, o.remarque):
+        r = refaire_video(o.refaire, o.etape, o.remarque)
+        # (11/12) « correction refusée, l'ancienne version est gardée » est un résultat NORMAL : la tâche finit en succès.
+        # Avant, elle finissait en échec : la garde croyait la machine de GitHub « arrêtée en route » et relançait 2 fois
+        # la même correction (1 h 30 chacune, même résultat), puis écrivait « arrêtée 3 fois » dans le journal.
+        if r is None:                                       # vraie panne : 4 tentatives ratées
             raise SystemExit(1)
         return
     if o.plan:

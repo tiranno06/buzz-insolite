@@ -241,10 +241,13 @@ def planches_fautives(script, articles=None):
         for i in pl.get("infos") or []:
             if pl.get("forme") == "chiffres" and isinstance(i, dict) and i.get("valeur") and not re.search(r"\d", str(i["valeur"])):
                 out.append(("planche_chiffre", k, k0, f"chiffre clé sans chiffre « {i['valeur']} »"))
-        cle = (pl.get("forme"), pl.get("nom"), pl.get("titre"), str(pl.get("infos")), str(pl.get("gens")), pl.get("citation"))
-        if avant == cle and not pl.get("infos"):
+        # (11/12) même comparaison COMPLÈTE que la fabrication (`explication.identique` : forme, nom, titre, mots, emoji,
+        # valeur…). Avant : seuls forme / nom / titre → deux planches « mot » DIFFÉRENTES (sans nom ni titre) passaient pour
+        # identiques, la réparation refaisait une autre planche « mot »… et la vidéo était refaite 3 fois pour rien
+        from .explication import identique
+        if avant is not None and identique(avant, pl):
             out.append(("planches_identiques", k, k0, "deux planches identiques de suite"))
-        avant = cle
+        avant = pl
     return out
 
 

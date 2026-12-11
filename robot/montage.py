@@ -19,6 +19,7 @@ W, H, IPS = 1080, 1920, 30
 GRAS = os.path.join(POLICES, "Poppins-Bold.ttf"); MOYEN = os.path.join(POLICES, "Poppins-Medium.ttf")
 JAUNE, ROUGE, BLANC = (255, 214, 0), (235, 40, 60), (255, 255, 255)
 PAUSE, FIN = 0.18, 1.6                  # silence entre deux phrases ; dernier écran un peu plus long
+DUREE_VISEE, ALLONGER_FIN_MAX = 61.5, 3.5   # (11/12) une vidéo à qui il manque ≤ 3,5 s garde l'écran final plus longtemps
 SOUS_TITRES_MARGE = 470                 # distance du bas : au-dessus du pseudo et de la description de TikTok
 
 
@@ -340,6 +341,13 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
         script["_musique"] = sons.musique(script.get("humeur", "neutre")) or ""
     sons.caler_pauses(ph, sons.battements(script["_musique"]) if script.get("_musique") else [], PAUSE)
     debuts, total = debuts_et_total(ph)
+    # (11/12) vidéo de 58 à 61,5 s : l'écran final (« Et toi ? ») reste un peu plus longtemps au lieu d'ajouter des phrases
+    # (Mbappé, 60,7 s : la réparation n'arrivait pas à allonger le texte, vidéo refaite 3 fois pour rien). TikTok ne paie que
+    # les vidéos de PLUS d'1 minute ; le contrôle exige 61 s.
+    manque = DUREE_VISEE - total
+    if ph and 0 < manque <= ALLONGER_FIN_MAX:
+        ph[-1]["_pause"] = round(ph[-1]["_pause"] + manque, 3)
+        debuts, total = debuts_et_total(ph)
     silences = {}
     for p in ph:
         cle = f"{p['_pause']:.3f}"
