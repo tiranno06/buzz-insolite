@@ -2199,9 +2199,16 @@
     "remarque": "Réparation automatique d'un défaut grave : planche 11 : deux planches identiques de suite"
    },
    "pire": [],
-   "statut": "a_verifier",
+   "statut": "publiee",
    "refaite_de": "20261208-201109-1-r1",
-   "apercu": "donnees/storyboards/20261208-201109-1-r2.json"
+   "apercu": "donnees/storyboards/20261208-201109-1-r2.json",
+   "publiee_le": "2026-12-11T23:53:08+01:00",
+   "buffer": {
+    "id": "6b1c7ec96dc694db64162ad3",
+    "compte": "buzz.insolite",
+    "quand": null,
+    "etiquette_ia": true
+   }
   },
   {
    "id": "20261208-133755-1-r2",

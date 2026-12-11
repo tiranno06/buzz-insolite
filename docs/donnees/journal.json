@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-11T23:53:08+01:00",
+   "niveau": "info",
+   "texte": "🚀 « Bouteille de vodka en visio judiciaire » envoyée sur TikTok"
+  },
+  {
    "date": "2026-12-11T23:52:26+01:00",
    "niveau": "info",
    "texte": "✅ « Carton rouge pour un rat » ajoutée à la file de publication."
@@ -994,11 +999,6 @@
    "date": "2026-12-06T19:18:58+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini)."
-  },
-  {
-   "date": "2026-12-06T19:18:23+01:00",
-   "niveau": "info",
-   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
   }
  ]
 }
