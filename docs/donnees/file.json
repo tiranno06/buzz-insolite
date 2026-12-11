@@ -1398,9 +1398,16 @@
     "remarque": "Réparation automatique : mots mal prononcés"
    },
    "pire": [],
-   "statut": "a_verifier",
+   "statut": "publiee",
    "refaite_de": "20261209-082719-1-r2",
-   "apercu": "donnees/storyboards/20261209-082719-1-r3.json"
+   "apercu": "donnees/storyboards/20261209-082719-1-r3.json",
+   "publiee_le": "2026-12-11T23:52:04+01:00",
+   "buffer": {
+    "id": "6b1c7e898e443ce13e8b9321",
+    "compte": "buzz.insolite",
+    "quand": null,
+    "etiquette_ia": true
+   }
   },
   {
    "id": "20261208-230004-1",
