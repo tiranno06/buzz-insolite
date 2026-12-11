@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-11T03:00:52+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « 20261210-162437-1-r1 » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
+  },
+  {
    "date": "2026-12-11T02:04:56+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-12-06T12:48:57+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-12-06T12:48:53+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."
   }
