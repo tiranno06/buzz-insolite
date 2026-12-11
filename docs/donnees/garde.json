@@ -1,20 +1,7 @@
 {
- "en_attente": [
-  {
-   "inputs": {
-    "format": "buzz",
-    "refaire": "20261210-162437-1-r1",
-    "etape": "auto",
-    "remarque": "Réparation automatique : vidéo de 60 s : il faut PLUS d'1 minute",
-    "origine": "reparation",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-11T20:28:10+01:00",
-   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  }
- ],
+ "en_attente": [],
  "credits": {
-  "le": "2026-12-11T20:34:22+01:00",
+  "le": "2026-12-11T21:05:18+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
