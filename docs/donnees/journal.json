@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-11T18:28:58+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-11T17:57:47+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « MrBeast : 4,7 personnes en captivité » (59 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T14:16:34+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Fort Hood : le tireur fusillé » (84 s, 17 écrans illustrés) — à regarder puis cocher « À publier »"
-  },
-  {
-   "date": "2026-12-06T13:23:17+01:00",
-   "niveau": "info",
-   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini, mistral)."
   }
  ]
 }
