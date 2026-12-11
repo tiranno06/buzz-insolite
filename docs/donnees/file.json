@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261211-072203-1",
-   "tag": "v-20261211-072203-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1/buzz-20261211-072203-1.mp4",
+   "id": "20261211-072203-1-r1",
+   "tag": "v-20261211-072203-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1-r1/buzz-20261211-072203-1-r1.mp4",
    "titre": "Netanyahou quitte, Eisenkot investit",
    "accroche": "NETANYAHOU QUITTE, EISENKOT INVESTIT",
    "sujet_id": "d93125fa10",
@@ -93,7 +93,6 @@
    "extraits_perdus": 0,
    "regles_non_respectees": [
     "hashtag(s) mal écrit(s) : #vraioufauxduvendredi",
-    "planche 6 : deux planches identiques de suite",
     "2 questions dans la vidéo (une seule, à la fin)",
     "une seule question, à la fin (phrase 16)"
    ],
@@ -135,26 +134,26 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-11T10:34:17+01:00",
+   "cree_le": "2026-12-11T11:11:38+01:00",
    "ia_quotas": {
     "groq": {
-     "appels": 2,
-     "refus": 1,
-     "erreurs": 4,
-     "restant_demandes": "999",
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 25,
+     "restant_demandes": "997",
      "limite_demandes": "1000",
-     "restant_mots": "1040"
+     "restant_mots": "7630"
     },
     "gemini": {
-     "appels": 33,
+     "appels": 17,
      "refus": 1,
-     "erreurs": 8
+     "erreurs": 22
     },
     "mistral": {
-     "appels": 26,
-     "refus": 172,
+     "appels": 2,
+     "refus": 26,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_minute": "0"
     },
     "github": {
      "appels": 0,
@@ -167,163 +166,17 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 11535,
+   "fabrication_s": 1642,
    "controles": {
     "note": 49,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": 3,
-      "gravite": "info",
-      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "corrigé automatiquement"
-     },
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte trop court (environ 41 s, il faut plus d'1 minute)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 3,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 4,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 4,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 4,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 4,
-      "gravite": "moyen",
-      "probleme": "phrase trop longue (plus de 32 mots)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "phrase réécrite et revérifiée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 23,
-      "gravite": "moyen",
-      "probleme": "voix et sous-titres ne correspondent pas (0%)",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 36,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 1,
-      "solution": "phrase simplifiée puis refaite"
-     },
-     {
       "niveau": "regles",
       "ecran": null,
       "gravite": "grave",
       "probleme": "hashtag(s) mal écrit(s) : #vraioufauxduvendredi",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "planche 6 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 27,
-      "gravite": "grave",
-      "probleme": "planche 7 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 18)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "hashtag(s) mal écrit(s) : #vraioufauxduvendredi",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 27,
-      "gravite": "grave",
-      "probleme": "planche 6 : deux planches identiques de suite",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 17)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "planche 6 : deux planches identiques de suite",
       "corrige": false,
-      "essais": 2
+      "essais": 1
      },
      {
       "niveau": "histoire",
@@ -335,7 +188,7 @@
      }
     ],
     "sautes": [],
-    "corriges": 16,
+    "corriges": 0,
     "restants": 2,
     "graves_restants": 2
    },
@@ -343,22 +196,25 @@
    "preuves": [],
    "couverture_ms": 64066,
    "durees": {
-    "articles": 0,
-    "ecriture": 21,
-    "texte": 1095,
-    "images": 7,
-    "voix": 1477,
-    "montage": 981,
-    "controle_final": 1636,
-    "regles": 2492,
-    "chef": 149,
-    "reparation": 3624,
-    "rangement": 40
+    "images": 0,
+    "voix": 67,
+    "montage": 450,
+    "controle_final": 765,
+    "regles": 136,
+    "chef": 161,
+    "reparation": 0,
+    "comparaison": 20,
+    "rangement": 29
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261211-072203-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : planche 6 : deux planches identiques de suite ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261211-072203-1.json"
+   "refaite_de": "20261211-072203-1",
+   "apercu": "donnees/storyboards/20261211-072203-1-r1.json"
   },
   {
    "id": "20261210-162437-1-r1",

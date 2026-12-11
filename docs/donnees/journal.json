@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-11T11:11:39+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Netanyahou quitte, Eisenkot investit » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : planche 6 : deux planches identiques de suite ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-11T10:34:19+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Netanyahou quitte, Eisenkot investit » (64 s, 16 écrans illustrés) — à regarder puis cocher « À publier »"
@@ -992,11 +997,6 @@
   },
   {
    "date": "2026-12-06T13:12:06+01:00",
-   "niveau": "attention",
-   "texte": "⏸️ Création mise en attente : déjà 4 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
-  },
-  {
-   "date": "2026-12-06T13:12:03+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : déjà 4 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
   }
