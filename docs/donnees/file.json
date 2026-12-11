@@ -1970,9 +1970,10 @@
     "remarque": "Réparation automatique : planche 6 : deux planches identiques de suite"
    },
    "pire": [],
-   "statut": "nouvelle",
+   "statut": "a_publier",
    "refaite_de": "20261208-211547-1-r3",
-   "apercu": "donnees/storyboards/20261208-211547-1-r4.json"
+   "apercu": "donnees/storyboards/20261208-211547-1-r4.json",
+   "coche_le": "2026-12-11T23:54:30+01:00"
   },
   {
    "id": "20261208-201109-1-r2",
