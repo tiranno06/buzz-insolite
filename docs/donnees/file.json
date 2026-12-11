@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261211-072203-1-r1",
-   "tag": "v-20261211-072203-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1-r1/buzz-20261211-072203-1-r1.mp4",
+   "id": "20261211-072203-1-r2",
+   "tag": "v-20261211-072203-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1-r2/buzz-20261211-072203-1-r2.mp4",
    "titre": "Netanyahou quitte, Eisenkot investit",
    "accroche": "NETANYAHOU QUITTE, EISENKOT INVESTIT",
    "sujet_id": "d93125fa10",
@@ -134,24 +134,24 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-11T11:11:38+01:00",
+   "cree_le": "2026-12-11T11:34:41+01:00",
    "ia_quotas": {
     "groq": {
      "appels": 0,
      "refus": 0,
-     "erreurs": 25,
-     "restant_demandes": "997",
+     "erreurs": 24,
+     "restant_demandes": "996",
      "limite_demandes": "1000",
      "restant_mots": "7630"
     },
     "gemini": {
-     "appels": 17,
+     "appels": 16,
      "refus": 1,
-     "erreurs": 22
+     "erreurs": 8
     },
     "mistral": {
-     "appels": 2,
-     "refus": 26,
+     "appels": 1,
+     "refus": 14,
      "erreurs": 0,
      "restant_minute": "0"
     },
@@ -166,7 +166,7 @@
      "erreurs": 0
     }
    },
-   "fabrication_s": 1642,
+   "fabrication_s": 1113,
    "controles": {
     "note": 49,
     "lignes": [
@@ -197,24 +197,24 @@
    "couverture_ms": 64066,
    "durees": {
     "images": 0,
-    "voix": 67,
-    "montage": 450,
-    "controle_final": 765,
-    "regles": 136,
-    "chef": 161,
+    "voix": 73,
+    "montage": 557,
+    "controle_final": 157,
+    "regles": 194,
+    "chef": 75,
     "reparation": 0,
-    "comparaison": 20,
-    "rangement": 29
+    "comparaison": 14,
+    "rangement": 31
    },
    "refaite": {
-    "de": "20261211-072203-1",
+    "de": "20261211-072203-1-r1",
     "etape": "corriger",
-    "remarque": "Réparation automatique d'un défaut grave : planche 6 : deux planches identiques de suite ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
+    "remarque": "Réparation automatique d'un défaut grave : hashtag(s) mal écrit(s) : #vraioufauxduvendredi ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule quest"
    },
    "pire": [],
    "statut": "a_verifier",
-   "refaite_de": "20261211-072203-1",
-   "apercu": "donnees/storyboards/20261211-072203-1-r1.json"
+   "refaite_de": "20261211-072203-1-r1",
+   "apercu": "donnees/storyboards/20261211-072203-1-r2.json"
   },
   {
    "id": "20261210-162437-1-r1",
