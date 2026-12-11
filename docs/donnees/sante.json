@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T19:03:08+01:00",
+ "maj": "2026-12-11T20:27:32+01:00",
  "ia": [
   {
    "nom": "mistral",
@@ -46,7 +46,7 @@
   {
    "nom": "Presse (Bing Actualités)",
    "ok": true,
-   "detail": "5 articles"
+   "detail": "2 articles"
   },
   {
    "nom": "PeerTube (vidéos libres)",
@@ -56,7 +56,7 @@
   {
    "nom": "Internet Archive (vidéos libres)",
    "ok": true,
-   "detail": "9 vidéos"
+   "detail": "8 vidéos"
   },
   {
    "nom": "Wikimedia Commons",
@@ -115,46 +115,46 @@
   "foxnews": 0
  },
  "durees": {
-  "articles": 0,
-  "images": 147,
-  "ecriture": 17,
-  "reparation": 1994,
-  "montage": 723,
-  "comparaison": 15,
-  "controle_final": 1661,
-  "voix": 521,
-  "chef": 215,
-  "regles": 1117,
+  "comparaison": 18,
+  "images": 72,
+  "controle_final": 1480,
   "rangement": 36,
-  "texte": 412,
-  "total": 6775
+  "ecriture": 10,
+  "reparation": 1479,
+  "montage": 668,
+  "regles": 824,
+  "texte": 76,
+  "chef": 171,
+  "articles": 0,
+  "voix": 241,
+  "total": 5064
  },
  "creations_24h": {
-  "reussies": 3,
+  "reussies": 7,
   "ratees": 3,
   "en_cours": 3
  },
  "quotas": {
   "mistral": {
-   "appels": 94,
-   "refus": 628,
+   "appels": 26,
+   "refus": 200,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
   },
   "groq": {
-   "appels": 10,
-   "refus": 6,
-   "erreurs": 59,
+   "appels": 0,
+   "refus": 0,
+   "erreurs": 88,
    "restant_demandes": "999",
    "limite_demandes": "1000",
-   "restant_mots": "7540",
-   "sature": true
+   "restant_mots": "7608",
+   "sature": false
   },
   "gemini": {
-   "appels": 116,
-   "refus": 5,
-   "erreurs": 37,
+   "appels": 69,
+   "refus": 4,
+   "erreurs": 11,
    "sature": false
   },
   "github": {
@@ -182,13 +182,34 @@
    "sature": false
   },
   "openrouter": {
-   "appels": 24,
-   "refus": 21,
+   "appels": 4,
+   "refus": 4,
    "erreurs": 0,
    "sature": true
   }
  },
  "reparations": [
+  {
+   "id": "20261211-072203-1-r3",
+   "titre": "Netanyahou quitte, Eisenkot investit",
+   "etape": "auto",
+   "raison": "Réparation automatique : hashtag(s) mal écrit(s) : #vraioufauxduvendredi ; reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 16)",
+   "le": "2026-12-11T20:27:29+01:00"
+  },
+  {
+   "id": "20261210-162437-1-r1",
+   "titre": "Mbappé brille à Madrid",
+   "etape": "auto",
+   "raison": "Réparation automatique : vidéo de 60 s : il faut PLUS d'1 minute",
+   "le": "2026-12-11T20:27:31+01:00"
+  },
+  {
+   "id": "20261210-090829-1-r1",
+   "titre": "Le retour émouvant de Mitch McConnell",
+   "etape": "auto",
+   "raison": "Réparation automatique : voix et sous-titres ne correspondent pas (40%)",
+   "le": "2026-12-11T20:27:32+01:00"
+  },
   {
    "id": "20261210-090829-1",
    "titre": "Le retour émouvant de Mitch McConnell",
@@ -307,89 +328,8 @@
    "etape": "auto",
    "raison": "Réparation automatique : à vérifier",
    "le": "2026-11-25T20:27:28+01:00"
-  },
-  {
-   "id": "20261125-163119-1",
-   "titre": "Policier de Miami frappe suspect",
-   "etape": "auto",
-   "raison": "Réparation automatique : texte un peu court (environ 45 s) ; écran presque noir ; montre des enfants avec un policier sans rapport",
-   "le": "2026-11-25T18:37:34+01:00"
-  },
-  {
-   "id": "20261125-163311-1",
-   "titre": "Iran: Lashes for a Hijab-Free Song",
-   "etape": "auto",
-   "raison": "Réparation automatique : accroche mal écrite : « FLOGGING FOR MUSIC » ; écran 15 : titre « June 2026 » absent de la phrase dite ; écran 16 : phrase absurde (« 2 »)",
-   "le": "2026-11-25T18:37:36+01:00"
-  },
-  {
-   "id": "20261125-163355-1",
-   "titre": "Bois de l'Arche, 4300 ans",
-   "etape": "auto",
-   "raison": "Réparation automatique : à vérifier",
-   "le": "2026-11-25T18:37:38+01:00"
   }
  ],
- "sujets_remis": 2,
- "resume": "⚠️ En panne : github, cerebras, cloudflare, zai",
- "essai_nuit": {
-  "le": "2026-12-11T18:28:57+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 483 tests in 795.335s  OK (skipped=2)",
-    "duree_s": 798.6
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.4 s de voix",
-    "duree_s": 40.6
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.6 s de voix",
-    "duree_s": 57.9
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.5
-   },
-   {
-    "nom": "Téléchargement d'une vidéo TikTok d'origine",
-    "ok": true,
-    "detail": "@tf1info : 146 s",
-    "duree_s": 2.5
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : 0.25999999046325684, photo agrandie",
-    "duree_s": 1.1
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.5
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "mistral:ministral-14b-2512",
-    "duree_s": 63.9
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 1.8
-   }
-  ],
-  "ok": true
- }
+ "sujets_remis": 0,
+ "resume": "⚠️ En panne : github, cerebras, cloudflare, zai"
 }
