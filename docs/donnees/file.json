@@ -1,6 +1,366 @@
 {
  "videos": [
   {
+   "id": "20261211-072203-1",
+   "tag": "v-20261211-072203-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261211-072203-1/buzz-20261211-072203-1.mp4",
+   "titre": "Netanyahou quitte, Eisenkot investit",
+   "accroche": "NETANYAHOU QUITTE, EISENKOT INVESTIT",
+   "sujet_id": "d93125fa10",
+   "sujet": "Netanyahou démissionne après 20 ans de pouvoir",
+   "buzz": {
+    "vues": 4100000,
+    "jaime": 369700,
+    "commentaires": 5246,
+    "score": 2224
+   },
+   "description": "Le 19e Premier ministre quitte le pouvoir, un nouveau dirigeant prend les rênes. 🇮🇱",
+   "question": "Et toi, que penses-tu de cette nouvelle ère ?",
+   "hashtags": [
+    "#vraioufauxduvendredi",
+    "#netanyahou",
+    "#eisenkot",
+    "#politiqueisrael",
+    "#elections2026",
+    "#israel",
+    "#insolite",
+    "#actu",
+    "#buzz"
+   ],
+   "duree": 64.3,
+   "sources": [
+    {
+     "media": "franceinfo",
+     "titre": "Gadi Eisenkot devient officiellement Premier ministre d'Israël : comment ce novice en politique a réussi à obtenir la confiance des députés pour écarter Benyamin Nétanyahou",
+     "lien": "https://www.franceinfo.fr/monde/israel/beaucoup-ont-decouvert-le-personnage-comment-le-novice-gadi-eisenkot-a-reussi-a-negocier-pour-former-un-gouvernement-en-israel_8318502.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "media": "Euronews",
+     "titre": "Israël : Gadi Eisenkot devient Premier ministre après avoir été investi par la Knesset",
+     "lien": "https://fr.euronews.com/2026/12/10/la-knesset-se-reunit-avant-le-vote-de-confiance-au-gouvernement-de-gadi-eisenkot"
+    },
+    {
+     "media": "lexpress.fr",
+     "titre": "Israël : Gadi Eisenkot nouveau Premier ministre, Benyamin Netanyahou détrôné",
+     "lien": "https://www.lexpress.fr/monde/proche-moyen-orient/israel-gadi-eisenkot-nouveau-premier-ministre-benyamin-netanyahou-detrone-CLIC324OPREODC4J3F4PAMUXAI/"
+    },
+    {
+     "media": "lexpress.fr",
+     "titre": "Israël : Gadi Eisenkot forme un gouvernement, Benyamin Netanyahou sur la sellette",
+     "lien": "https://www.lexpress.fr/monde/proche-moyen-orient/israel-gadi-eisenkot-forme-un-gouvernement-benyamin-netanyahou-sur-la-sellette-WDYF6X5FERH2VEC3OAMZGGEXBI/"
+    },
+    {
+     "media": "20 Minutes",
+     "titre": "Israël : Gadi Eisenkot succède à Benyamin Netanyahou comme Premier ministre",
+     "lien": "https://www.20minutes.fr/monde/israel/4269281-20261210-israel-gadi-eisenkot-succede-benyamin-netanyahou-comme-premier-ministre?at_medium=display&at_campaign=149"
+    },
+    {
+     "media": "franceinfo",
+     "titre": "\"Le meilleur gouvernement possible\" ou un Premier ministre qui a déjà \"trahi ses électeurs\" ? En Israël, pas d'état de grâce pour le nouveau Premier ministre Gadi Eisenkot",
+     "lien": "https://www.franceinfo.fr/monde/israel/le-meilleur-gouvernement-possible-ou-un-premier-ministre-qui-a-deja-trahi-ses-electeurs-en-israel-pas-d-etat-de-grace-pour-le-nouveau-premier-ministre-gadi-eisenkot_8274911.html#xtor=RSS-3-[lestitres]"
+    },
+    {
+     "media": "franceinfo.fr",
+     "titre": "En Israël, Gadi Eisenkot annonce avoir réussi à former un gouvernement pour succéder à Benyamin Nétanyahou",
+     "lien": "https://www.franceinfo.fr/monde/israel/en-israel-gadi-eisenkot-annonce-avoir-reussi-a-former-un-gouvernement-pour-succeder-a-benyamin-netanyahou_8318469.html"
+    },
+    {
+     "media": "sudouest.fr",
+     "titre": "Gadi Eisenkot Premier ministre en Israël : « On peut enfin respirer », des scènes de liesse à Tel-Aviv après la chute de Benyamin Netanyahou",
+     "lien": "https://www.sudouest.fr/international/moyen-orient/israel/gadi-eisenkot-premier-ministre-en-israel-on-peut-enfin-respirer-des-scenes-de-liesse-a-tel-aviv-apres-la-chute-de-benyamin-netanyahou-31875113.php"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 12,
+    "retirees": 9,
+    "problemes": [
+     "Cette phrase évoque une promesse sur la justice et la presse qui ne figure pas dans les articles fournis.",
+     "Les articles mentionnent qu'il a perdu son fils et deux neveux dans la guerre à Gaza et qu'il a rendu hommage aux soldats tombés au combat, mais ils ne donnent ",
+     "Les articles mentionnent son entrée en politique en 2022 et ses négociations, mais ne parlent pas de 'pressions de Netanyahou' formulées ainsi pour cette coalit",
+     "Aucun article ne mentionne cette anecdote sur le Likoud menaçant des députés de Yashar comme Elyasaf Peretz et un propriétaire refusant un bail.",
+     "Les articles mentionnent les interpellations et quolibets des députés alliés à Benyamin Netanyahou, mais ne disent pas qu'il a été vu souriant ni que deux déput",
+     "Les articles ne mentionnent pas de promesse d'abroger la réforme judiciaire ni de protéger la liberté de la presse dans ce contexte.",
+     "Le prénom du fils n'est pas mentionné dans les articles fournis.",
+     "La citation spécifique concernant le fils n'apparaît pas dans les articles.",
+     "Les articles mentionnent qu'il a perdu son fils et deux neveux dans la guerre à Gaza, mais ils ne donnent pas le prénom de son fils (Gal).",
+     "Le prénom Gal et la citation 'pour toujours dans mon cœur' ne se trouvent pas dans les articles sources."
+    ]
+   },
+   "verifie": true,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "hashtag(s) mal écrit(s) : #vraioufauxduvendredi",
+    "planche 6 : deux planches identiques de suite",
+    "2 questions dans la vidéo (une seule, à la fin)",
+    "une seule question, à la fin (phrase 16)"
+   ],
+   "ecrans_illustres": 16,
+   "ecrans_total": 16,
+   "format": "vrai_faux",
+   "voix": "qwen-narrateur",
+   "lieu": "Knesset",
+   "humeur": "tension",
+   "categorie": "politique",
+   "texte": [
+    "Vrai ou faux ?",
+    "Netanyahou a quitté le pouvoir après 19 ans.",
+    "Réponds en commentaire avant la fin !",
+    "Gadi Eisenkot est devenu le 15ᵉ Premier ministre.",
+    "Gadi Eisenkot, ancien chef d'état-major de l'armée israélienne, a perdu son fils et deux neveux lors de la guerre à Gaza.",
+    "Le vote de confiance a donné 58 voix pour et 50 voix contre, avec 12 abstentions.",
+    "Eisenkot a formé un gouvernement d’urgence incluant partis de gauche, droite et Judaïsme unifié de la Torah.",
+    "Donald Trump a déclaré qu'il ferait un très bon travail.",
+    "Emmanuel Macron félicite le nouveau Premier ministre et appelle à un nouveau chapitre.",
+    "Le discours s'est déroulé sous les interpellations et les quolibets des députés alliés à Benyamin Netanyahou dans l'hémicycle.",
+    "Opposition du Likoud, Netanyahou menace les soutiens du nouveau gouvernement.",
+    "Eisenkot a appelé à un leadership unificateur pour Israël, affirmant qu'aucun Israélien ne doit se sentir indésirable.",
+    "Des tensions surgissent en raison de ses accords avec les partis ultra-orthodoxes concernant le service militaire.",
+    "Des centaines de personnes ont fait la fête à Tel-Aviv.",
+    "Eisenkot a promis de convoquer de nouvelles élections si la coalition échoue.",
+    "Eisenkot a dû obtenir la confiance de la Knesset et a promis de déclencher de nouvelles élections s'il ne parvient pas à élargir son gouvernement.",
+    "Et toi, que penses-tu de cette nouvelle ère ? Dis-le en commentaire !"
+   ],
+   "famille": "decision",
+   "histoire": {
+    "faits": 1,
+    "montres": 0
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-11T10:34:17+01:00",
+   "ia_quotas": {
+    "groq": {
+     "appels": 2,
+     "refus": 1,
+     "erreurs": 4,
+     "restant_demandes": "999",
+     "limite_demandes": "1000",
+     "restant_mots": "1040"
+    },
+    "gemini": {
+     "appels": 33,
+     "refus": 1,
+     "erreurs": 8
+    },
+    "mistral": {
+     "appels": 26,
+     "refus": 172,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "github": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 0
+    },
+    "openrouter": {
+     "appels": 1,
+     "refus": 1,
+     "erreurs": 0
+    }
+   },
+   "fabrication_s": 11535,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 3,
+      "gravite": "info",
+      "probleme": "chiffres dans la phrase dite (la voix les lit mal)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "corrigé automatiquement"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte trop court (environ 41 s, il faut plus d'1 minute)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 3,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 4,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 4,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 4,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 4,
+      "gravite": "moyen",
+      "probleme": "phrase trop longue (plus de 32 mots)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase réécrite et revérifiée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 23,
+      "gravite": "moyen",
+      "probleme": "voix et sous-titres ne correspondent pas (0%)",
+      "corrige": true,
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 36,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "hashtag(s) mal écrit(s) : #vraioufauxduvendredi",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "planche 6 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "planche 7 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 18)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "hashtag(s) mal écrit(s) : #vraioufauxduvendredi",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "planche 6 : deux planches identiques de suite",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 17)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "réparé automatiquement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "planche 6 : deux planches identiques de suite",
+      "corrige": false,
+      "essais": 2
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 16)",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 16,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 64066,
+   "durees": {
+    "articles": 0,
+    "ecriture": 21,
+    "texte": 1095,
+    "images": 7,
+    "voix": 1477,
+    "montage": 981,
+    "controle_final": 1636,
+    "regles": 2492,
+    "chef": 149,
+    "reparation": 3624,
+    "rangement": 40
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261211-072203-1.json"
+  },
+  {
    "id": "20261210-162437-1-r1",
    "tag": "v-20261210-162437-1-r1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261210-162437-1-r1/buzz-20261210-162437-1-r1.mp4",

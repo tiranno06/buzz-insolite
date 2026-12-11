@@ -202,9 +202,10 @@
     "pays": "FR",
     "trafic": "1000+"
    },
-   "statut": "en_cours",
+   "statut": "utilise",
    "vu_le": "2026-12-11T06:06:07+01:00",
-   "reserve_le": "2026-12-11T07:18:53+01:00"
+   "reserve_le": "2026-12-11T07:18:53+01:00",
+   "video_id": "20261211-072203-1"
   },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
