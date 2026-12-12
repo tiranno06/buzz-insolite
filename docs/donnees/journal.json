@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T09:17:08+01:00",
+   "niveau": "info",
+   "texte": "🧹 Ménage : 0 fichier(s) vidéo qui n'étaient plus sur le site supprimé(s)."
+  },
+  {
+   "date": "2026-12-12T09:17:04+01:00",
+   "niveau": "info",
+   "texte": "🧹 Ménage : 24 fichier(s) vidéo qui n'étaient plus sur le site supprimé(s)."
+  },
+  {
    "date": "2026-12-12T09:17:00+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
