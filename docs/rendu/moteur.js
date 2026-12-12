@@ -926,7 +926,8 @@ window.rendre = t => {
     const pos = x => 100 * (x - SB.frise.debut) / Math.max(1, SB.frise.fin - SB.frise.debut);
     if (!f._pret) {
       f.innerHTML = `<div class="ligne"></div><div class="rempli"></div><b class="g">${echapper(SB.frise.debut_txt || "")}</b><b class="d">${echapper(SB.frise.fin_txt || "")}</b>` +
-        marques.map(m => `<i style="left:${pos(m.annee)}%"></i>`).join("") + `<u></u>`;
+        `<u></u>`;   // (12/12, Mongols r3) plus de repère par carte sur toute la frise : retirer UNE phrase changeait
+                     // chaque image de la vidéo (10 morceaux sur 13 redessinés) ; le curseur et la barre suffisent
       f._pret = true;
     }
     const k = ease.douce(borne(prog(t, (marques.find(m => m.annee === an) || {}).a ?? 0, 1.2)));
