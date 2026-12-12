@@ -74,17 +74,26 @@ def battements(fichier):
     return _BATTEMENTS[fichier]
 
 
+PAUSE_CHAPITRE = 0.7   # silence avant un nouveau chapitre d'une vidéo d'histoire / « Et si »
+
+
 def caler_pauses(phrases, temps, pause=0.18, mini=0.08, maxi=0.45):
     """Durée du silence après chaque phrase pour que l'écran suivant commence sur un temps de la musique (entre `mini` et
     `maxi` s de silence ; sinon la pause habituelle). Écrit p["_pause"]."""
     t = 0.0
-    for p in phrases:
+    for k, p in enumerate(phrases):
         fin = t + p["duree"]
         p["_pause"] = pause
+        lo, hi, voulu = mini, maxi, pause
+        suivante = phrases[k + 1] if k + 1 < len(phrases) else None
+        # (12/12, niches) changement de CHAPITRE (« temps » du récit) : une vraie respiration, comme un conteur
+        if suivante and p.get("temps") and suivante.get("temps") and p["temps"] != suivante["temps"]:
+            lo, hi, voulu = PAUSE_CHAPITRE - 0.15, PAUSE_CHAPITRE + 0.25, PAUSE_CHAPITRE
+            p["_pause"] = voulu
         if temps:
-            bons = [b - fin for b in temps if mini <= b - fin <= maxi]
+            bons = [b - fin for b in temps if lo <= b - fin <= hi]
             if bons:
-                p["_pause"] = round(min(bons, key=lambda x: abs(x - pause)), 3)
+                p["_pause"] = round(min(bons, key=lambda x: abs(x - voulu)), 3)
         t = fin + p["_pause"]
 
 

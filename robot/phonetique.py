@@ -427,3 +427,39 @@ def anglais_vers_francais(mot):
     """Écriture française d'un mot / nom anglais d'après CMUdict, « » s'il n'y est pas."""
     ph = cmu_phonemes(mot)
     return arpabet_vers_francais(ph, mot) if ph else ""
+
+
+# (12/12, vidéo des Mongols : « En 1272 Sous le règne de Kubilai Khan… à partir de 1260. », phrase SANS verbe, passée
+# partout) : les formes CONJUGUÉES du français (Lexique 3.83, colonne « infover » : indicatif, subjonctif, conditionnel,
+# impératif ; jamais l'infinitif ni le participe seul) pour savoir si une phrase a un verbe
+VERBES_FICHIER = os.path.join(CACHE, "lexique383_verbes.txt")
+_VERBES = None
+
+
+def verbes():
+    """Ensemble des formes verbales conjuguées (minuscules). Vide si Lexique est injoignable."""
+    global _VERBES
+    if _VERBES is not None:
+        return _VERBES
+    _VERBES = set()
+    if not (os.path.exists(VERBES_FICHIER) and os.path.getsize(VERBES_FICHIER) > 1000):
+        try:
+            os.makedirs(CACHE, exist_ok=True)
+            req = urllib.request.Request(LEXIQUE, headers={"User-Agent": "buzz-insolite"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                donnees = r.read()
+            with zipfile.ZipFile(io.BytesIO(donnees)) as z:
+                nom = next(n for n in z.namelist() if n.endswith("Lexique383.tsv") and "MACOSX" not in n)
+                lignes = z.read(nom).decode("utf-8").splitlines()[1:]
+            formes = set()
+            for l in lignes:
+                c = l.split("\t")
+                if len(c) > 10 and c[3] in ("VER", "AUX") and re.search(r"\b(ind|sub|cnd|imp):", c[10]):
+                    formes.add(c[0].lower())
+            with open(VERBES_FICHIER, "w", encoding="utf-8") as f:
+                f.write("\n".join(sorted(formes)))
+        except Exception:
+            return _VERBES
+    with open(VERBES_FICHIER, encoding="utf-8") as f:
+        _VERBES = {l.strip() for l in f if l.strip()}
+    return _VERBES

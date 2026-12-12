@@ -135,3 +135,12 @@ def par_wiki(titre, a):
         if x["wiki"].replace("_", " ").strip().lower() == t:
             return x["nom"]
     return None
+
+
+def wiki_de(nom):
+    """Titre de la page Wikipédia ANGLAISE d'un territoire (pour trouver son nom français dans Wikidata)."""
+    n = str(nom or "").strip().lower()
+    for x in lignes() if disponible() else []:
+        if x["nom"].lower() == n and x.get("wiki"):
+            return x["wiki"]
+    return ""

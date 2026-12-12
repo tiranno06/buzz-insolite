@@ -47,13 +47,26 @@ LOGO_TAILLE, LOGO_XY = 130, (W - 60 - 130, 175)      # en haut à droite, SOUS l
 _logo = []
 
 
+def logo_de_la_chaine():
+    """Logo choisi dans Réglages → Ma chaîne (12/12 : Curieuse Terre ; la 1re couverture des Mongols portait encore l'ancien
+    logo « BUZZ »). L'ancien logo A reste en secours."""
+    try:
+        from .commun import reglages
+        nom = os.path.basename(str((reglages().get("chaine") or {}).get("logo") or ""))
+    except Exception:
+        nom = ""
+    chemin = os.path.join(os.path.dirname(LOGO), nom) if nom else ""
+    return chemin if chemin and os.path.exists(chemin) else LOGO
+
+
 def logo_rond():
     """Logo A en petit, rond, avec un liseré blanc (préparé une seule fois)."""
     if not _logo:
         t = LOGO_TAILLE
-        if not os.path.exists(LOGO):
+        chemin = logo_de_la_chaine()
+        if not os.path.exists(chemin):
             _logo.append(None); return None
-        im = Image.open(LOGO).convert("RGBA").resize((t, t), Image.LANCZOS)
+        im = Image.open(chemin).convert("RGBA").resize((t, t), Image.LANCZOS)
         masque = Image.new("L", (t, t), 0); ImageDraw.Draw(masque).ellipse([0, 0, t - 1, t - 1], fill=255)
         rond = Image.new("RGBA", (t + 8, t + 8), (0, 0, 0, 0)); ImageDraw.Draw(rond).ellipse([0, 0, t + 7, t + 7], fill=BLANC)
         rond.paste(im, (4, 4), masque)

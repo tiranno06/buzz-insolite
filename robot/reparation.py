@@ -132,17 +132,40 @@ def corriger_phrase(script, i, raison, articles, journal=print, exclure=()):
              f"PHRASE D'AVANT : {script['phrases'][i - 1]['ecrit'] if i else ''}\n"
              f"LES AUTRES PHRASES DE LA VIDÉO (à ne jamais redire) :\n{video}\n"
              f"ARTICLES : {regles._contexte(articles, p['ecrit'] + ' ' + script.get('titre', ''), 2500)}")
+    from . import recit
+    niche = recit.est_niche(script.get("format"))
+    consigne = CONSIGNE_CORRIGER
+    if niche:   # (12/12, Mongols) : la phrase réparée garde l'ordre des faits et ne cite jamais ses sources
+        consigne += ("\nVIDÉO D'HISTOIRE / « ET SI » : la phrase reste à SA place dans l'ordre des dates (jamais une année "
+                     "plus ancienne que la phrase d'avant), une seule information, un verbe conjugué, jamais « Wikipédia "
+                     "rappelle / selon les sources ».")
     try:
-        d, qui = ia.demander_json(CONSIGNE_CORRIGER, texte, temperature=0.2, exclure=exclure, journal=lambda *a: None)
+        # niches : seulement les GRANDS modèles (la 1re vidéo des Mongols a été abîmée par de petites réécritures)
+        d, qui = ia.demander_json(consigne, texte, temperature=0.2, exclure=exclure, journal=lambda *a: None,
+                                  grand=niche, seulement_grands=niche)
     except Exception:
         return ""
     nouveau = str(d.get("ecrit") or "").strip()
     if not phrase_sure(nouveau, articles, p["ecrit"]):
         return ""
+    if niche and not _chronologie_sure(script, i, nouveau):
+        journal(f"  🔧 phrase proposée refusée : elle casse l'ordre des faits ou une règle du récit (« {nouveau[:70]} »)")
+        return ""
     if redite(nouveau, script, i, journal):
         journal(f"  🔧 phrase proposée refusée : elle redit un fait déjà dit (« {nouveau[:70]} »)")
         return ""
     return nouveau
+
+
+def _chronologie_sure(script, i, nouveau):
+    """La phrase réécrite n'ajoute aucun défaut grave du récit (année qui recule, phrase sans verbe, source citée…)."""
+    import copy
+    from . import chronologie as CH
+    essai = copy.deepcopy({k: v for k, v in script.items() if k in ("phrases", "format", "accroche", "_dates_fausses")})
+    essai["phrases"][i] = dict(essai["phrases"][i], ecrit=nouveau, annee=None)
+    def graves(sc):
+        return {(f["code"], f["phrase"]) for f in CH.problemes(sc, [], sc.get("format")) if f["grave"]}
+    return not (graves(essai) - graves(script))
 
 
 def appliquer(script, reparations, articles, tour, journal=print):

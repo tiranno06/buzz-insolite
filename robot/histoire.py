@@ -183,12 +183,15 @@ def secours(script, sujet=None):
     """Cartes d'après le texte seul : l'année dite (sinon celle d'avant), les territoires des mots-clés du sujet."""
     sujet = sujet or {}
     ph = script["phrases"]
-    annee = sujet.get("debut") if isinstance(sujet.get("debut"), int) else None
+    annee = None
     cartes = []
     for k in range(len(ph) - 1):
         dites = annees_dites(ph[k]["ecrit"])
         if dites:
             annee = dites[0]
+        elif annee is None:                          # (12/12) accroche sans date : l'année de la 1re phrase datée qui suit
+            suite = [a for j in range(k + 1, len(ph) - 1) for a in annees_dites(ph[j]["ecrit"])]
+            annee = suite[0] if suite else (sujet.get("debut") if isinstance(sujet.get("debut"), int) else None)
         if annee is None:
             continue
         if cartes and cartes[-1]["annee"] == annee and len(cartes[-1]["phrases"]) < 2:
@@ -229,7 +232,8 @@ def couvrir(cartes, script, sujet=None):
     return sorted(out, key=lambda c: c["phrases"][0])
 
 
-RYTHME_MAX_S = 13.0          # (12/12, règle TikTok) quelque chose change à l'écran toutes les 10 à 15 s
+RYTHME_MAX_S = 9.0           # (12/12, règle TikTok, resserrée après la vidéo des Mongols : 14 s sur la même carte) une
+                             # carte change au moins toutes les 9 s ; la caméra se déplace à chaque carte
 
 
 def duree_estimee(p):
@@ -237,7 +241,7 @@ def duree_estimee(p):
 
 
 def rythmer(cartes, ph):
-    """Une carte qui resterait plus de 13 s à l'écran est coupée en deux scènes (la 2e relance la caméra)."""
+    """Une carte qui resterait plus de 9 s à l'écran est coupée en deux scènes (la 2e relance la caméra)."""
     out = []
     for c in cartes:
         bloc = list(c["phrases"])
@@ -250,12 +254,86 @@ def rythmer(cartes, ph):
     return out
 
 
+# (12/12, proposition n° 15) chiffres racontés : compteur qui grimpe + comparaison CALCULÉE (jamais inventée)
+UNITES = (("millions? de km[²2]|millions? de kilomètres carrés", 1e6, "km²"), ("km[²2]|kilomètres carrés", 1, "km²"),
+          ("millions? d'habitants", 1e6, "habitants"), ("millions? de (soldats|cavaliers|guerriers|hommes)", 1e6, "soldats"),
+          ("(soldats|cavaliers|guerriers|hommes)", 1, "soldats"), ("habitants", 1, "habitants"), ("km\\b|kilomètres", 1, "km"))
+REFERENCES_KM2 = (("l'Europe", 10.18e6), ("la France", 0.552e6), ("les États-Unis", 9.83e6), ("l'Australie", 7.69e6))
+
+
+def compteur_de(phrase):
+    """{valeur, unite, texte, comparaison} pour un chiffre fort dit dans la phrase, sinon None."""
+    t = str(phrase or "").replace("\u202f", " ").replace("\xa0", " ")
+    for motif, mult, unite in UNITES:
+        m = re.search(r"(\d+(?:[ .]\d{3})*(?:,\d+)?)\s*(" + motif + r")", t, re.I)
+        if not m:
+            continue
+        brut = m.group(1).replace(" ", "").replace(".", "").replace(",", ".")
+        try:
+            v = float(brut) * mult
+        except ValueError:
+            continue
+        if v < 1000 and unite != "km²":
+            continue
+        comp = ""
+        if unite == "km²" and v >= 1e6:              # l'Europe pour un empire, la France pour un plus petit pays
+            nom, aire = REFERENCES_KM2[0] if v >= 5e6 else REFERENCES_KM2[1]
+            k = v / aire
+            if k >= 1.5:
+                comp = f"≈ {round(k)} fois {nom}" if k >= 9.5 else f"≈ {str(round(k, 1)).replace('.', ',')} fois {nom}"
+        return dict(valeur=v, unite=unite, texte=m.group(0).strip(), comparaison=comp)
+    return None
+
+
+def _cadre_de(c):
+    """Cadre (ouest, sud, est, nord) d'une carte : ses territoires, leurs étapes et ses villes, 14° au moins de large,
+    jamais plus au sud que 50° S (vidéo des Mongols : l'Antarctique en bande grise en bas de chaque image)."""
+    geos = [g for _, g in c.get("_geo") or []] + [g for et in (c.get("_etapes") or {}).values() for _, g in et]
+    b = F.boite(geos) if geos else None
+    pts = c.get("villes") or []
+    if pts:
+        lo = [v["lon"] for v in pts]; la = [v["lat"] for v in pts]
+        b = [min(lo) - 2, min(la) - 2, max(lo) + 2, max(la) + 2] if not b else \
+            [min(b[0], min(lo) - 2), min(b[1], min(la) - 2), max(b[2], max(lo) + 2), max(b[3], max(la) + 2)]
+    if not b:
+        return None
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    w, h = max(14.0, b[2] - b[0]), max(10.0, b[3] - b[1])
+    b = [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]
+    b[1] = max(b[1], -50.0)
+    b[3] = min(b[3], 78.0)
+    return [round(x, 2) for x in b]
+
+
+def franciser(cartes, journal=print):
+    """Étiquettes des territoires en FRANÇAIS (noms_fr : manuel → Wikidata → règles → grande IA)."""
+    from . import noms_fr
+    noms = sorted({t["nom"] for c in cartes for t in c["territoires"]})
+    if not noms:
+        return {}
+    wikis = {}
+    try:
+        from . import cliopatria
+        wikis = {n: cliopatria.wiki_de(n) for n in noms}
+    except Exception:
+        pass
+    fr = noms_fr.traduire(noms, wikis, journal)
+    for c in cartes:
+        for t in c["territoires"]:
+            e = t.get("etiquette") or ""
+            if not e or noms_fr.anglais(e) or e.strip().upper() == t["nom"].strip().upper():
+                t["etiquette"] = _court(fr.get(t["nom"], t["nom"]), 22)
+    journal("  🇫🇷 noms des territoires : " + ", ".join(f"{n} → {fr[n]}" for n in noms[:6]))
+    return fr
+
+
 def storyboard(cartes, script, titre="", zone="", source=""):
     """La réalisation (même forme que les autres : realisateur.pour_rendu la met en secondes)."""
     ph = script["phrases"]
     n = len(ph)
     cartes = rythmer(cartes, ph)
-    geos = {}
+    from . import recit
+    chapitres = recit.chapitres_du_script(script) if script.get("chapitres") else [""] * n
     for c in cartes:
         noms = [t["nom"] for t in c["territoires"]]
         try:
@@ -263,13 +341,12 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         except Exception:
             g = {}
         c["_geo"] = [(t, g[t["nom"]]) for t in c["territoires"] if t["nom"] in g]
-        for t, gg in c["_geo"]:
-            geos[(c["carte"], t["nom"])] = gg
-    # (12/12, Cliopatria) l'empire GRANDIT pendant la scène : formes des années entre la carte d'avant et celle-ci
+    # (12/12, Cliopatria) l'empire GRANDIT, VITE (1,5 à 2 s, comme un compteur) au début de la carte : avant, sur 80 % de la
+    # scène, l'année défilait encore (« 1236 ») pendant que la voix disait « en 1271 »
     precedente = None
     for c in cartes:
         c["_etapes"] = {}
-        if precedente is not None and c["carte"] != precedente:
+        if precedente is not None and c["carte"] > precedente and not c.get("_suite"):
             for t, _ in c["_geo"]:
                 try:
                     et = F.etapes(t["nom"], precedente, c["carte"])
@@ -278,35 +355,41 @@ def storyboard(cartes, script, titre="", zone="", source=""):
                 if len(et) >= 2:
                     c["_etapes"][t["nom"]] = et
         precedente = c["carte"]
-    tout = [gg for c in cartes for _, gg in c["_geo"]] + [g for c in cartes for et in c["_etapes"].values() for _, g in et]
-    cadre = F.boite(tout) if tout else None
-    pts = [v for c in cartes for v in c["villes"]]
-    if cadre and pts:
-        cadre = [min(cadre[0], min(v["lon"] for v in pts) - 2), min(cadre[1], min(v["lat"] for v in pts) - 2),
-                 max(cadre[2], max(v["lon"] for v in pts) + 2), max(cadre[3], max(v["lat"] for v in pts) + 2)]
+        c["_cadre"] = _cadre_de(c)
+    tout = [gg for c in cartes for _, gg in c["_geo"]]
+    cadre_tout = F.boite(tout) if tout else None
+    if cadre_tout:
+        cadre_tout = [cadre_tout[0], max(cadre_tout[1], -50.0), cadre_tout[2], min(cadre_tout[3], 78.0)]
     try:                                             # (12/12) Réglages → style des cartes : satellite ou vieux parchemin
         from .commun import reglages
         style = (reglages().get("video") or {}).get("carte_style") or "satellite"
     except Exception:
         style = "satellite"
-    scenes, avant = [], []
+    PART_CROISSANCE = 0.3
+    scenes, avant, cadre_avant = [], [], None
     for i, c in enumerate(cartes):
         premiere = i == 0
-        formes = [dict(geometry=gg, couleur=t["couleur"], etiquette=t["etiquette"], a=(0.6 if premiere else 0.2) + 0.2 * j)
+        formes = [dict(geometry=gg, couleur=t["couleur"], etiquette=t["etiquette"], a=(0.6 if premiere else 0.15) + 0.2 * j)
                   for j, (t, gg) in enumerate(c["_geo"])]
         for f, (t, _) in zip(formes, c["_geo"]):
             et = c["_etapes"].get(t["nom"])
-            if et:                                   # étapes réparties sur les 80 premiers % de la scène
-                f["etapes"] = [dict(f=round(0.8 * k / (len(et) - 1), 3), annee=a, geometry=g) for k, (a, g) in enumerate(et)]
+            if et:
+                f["etapes"] = [dict(f=round(PART_CROISSANCE * k / (len(et) - 1), 3), annee=a, geometry=g) for k, (a, g) in enumerate(et)]
+        cadre = c["_cadre"] or cadre_tout
+        if premiere and cadre_tout:
+            cadre = cadre_tout                       # l'accroche montre tout l'empire, puis la caméra va où l'histoire commence
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
-                  points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8) for j, f in enumerate(c["fleches"])],
+                  points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=True) for j, f in enumerate(c["fleches"])],
                   frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style != "parchemin",
-                  parchemin=style == "parchemin", nuit=False,
-                  depart_zoom=2.0 if premiere else 1.06, zoom_duree=2.6 if premiere else 1.2, marge=1.08,
+                  parchemin=style == "parchemin", nuit=False, inclinaison=16,
+                  depart_zoom=1.7 if premiere else 1.0, zoom_duree=2.4 if premiere else 1.6, marge=1.12,
                   etiquettes=[dict(texte=c["etiquette"], phrase=c["phrases"][0])] if c.get("etiquette") else [])
         if cadre:
             sc["cadre"] = cadre
+        if cadre_avant and cadre and cadre_avant != cadre:
+            sc["cadre_avant"] = cadre_avant          # (12/12, proposition n° 10) la caméra VOYAGE d'une carte à l'autre
+        cadre_avant = cadre or cadre_avant
         # (12/12) batailles RACONTÉES dans la scène (Wikidata, CC0) : épingle ⚔️ à leur vrai lieu
         from . import histoire_donnees as HD
         deja = {_plat(v["nom"]) for v in sc["points"]}
@@ -315,49 +398,73 @@ def storyboard(cartes, script, titre="", zone="", source=""):
                 if _plat(b["nom"]) not in deja and len(sc["points"]) < 5:
                     deja.add(_plat(b["nom"]))
                     sc["points"].append(dict(nom="⚔️ " + b["nom"][:28], lat=b["lat"], lon=b["lon"], bataille=True))
-        # (12/12) Antiquité romaine : le réseau des voies romaines (Itiner-e, CC BY 4.0) sous les territoires
         if cadre:
             texte_tout = " ".join(p["ecrit"] for p in ph) + " " + str(titre or script.get("titre") or "")
             voies = HD.voies_romaines(cadre, c["annee"], texte_tout)
             if voies:
                 sc["lignes"] = voies
                 sc["credits"] = [HD.CREDIT_VOIES]
+        # chiffre fort de la carte : compteur + comparaison calculée
+        for k in c["phrases"]:
+            cp = compteur_de(ph[k]["ecrit"])
+            if cp:
+                sc["compteur"] = dict(cp, a=0.6)
+                break
+        # (12/12, proposition n° 12) portrait d'époque (domaine public) de la personne citée pour la 1re fois
+        for k in c["phrases"]:
+            pt = (script.get("_portraits") or {}).get(str(k))
+            if pt:
+                sc["portrait"] = dict(pt, a=0.5)
+                sc.setdefault("credits", []).append(pt.get("credit") or "Portraits : Wikimedia Commons (domaine public)")
+                break
         scenes.append(sc)
         avant = formes
     for sc0, c in zip(scenes, cartes):              # la suite d'une carte coupée : rien ne réapparaît, la caméra relance
         if c.get("_suite"):
             sc0["formes_avant"] = []
             sc0["fleches"] = []
-            sc0["depart_zoom"], sc0["zoom_duree"] = 1.12, 3.0
+            sc0["depart_zoom"], sc0["zoom_duree"] = 1.1, 3.0
+            sc0.pop("cadre_avant", None)
             for f in sc0["formes"]:
                 f["a"] = 0.0
                 f.pop("etapes", None)
     # (12/12, règle TikTok de la boucle) la question s'affiche sur la PREMIÈRE carte : la dernière image ressemble à la
     # première, la vidéo repart sans coupure visible
     if scenes:
-        boucle = {k: v for k, v in scenes[0].items() if k not in ("formes_avant", "fleches", "etiquettes", "points")}
-        boucle.update(phrases=[n - 1], boucle=True, depart_zoom=scenes[0].get("depart_zoom", 2.0), zoom_duree=600.0,
+        boucle = {k: v for k, v in scenes[0].items() if k not in ("formes_avant", "fleches", "etiquettes", "points", "compteur",
+                                                                 "portrait", "cadre_avant")}
+        boucle.update(phrases=[n - 1], boucle=True, depart_zoom=1.0, zoom_duree=600.0,
                       formes=[{**{k: v for k, v in f.items() if k != "etapes"}, "a": 0.0} for f in scenes[0]["formes"]],
                       formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant], points=[], fleches=[], etiquettes=[])
+        if cadre_avant and scenes[0].get("cadre") and cadre_avant != scenes[0]["cadre"]:
+            boucle["cadre_avant"] = cadre_avant
+            boucle["zoom_duree"] = 1.8
         scenes.append(boucle)
     question = script.get("question") or ph[-1]["ecrit"]
     scenes.append(dict(type="question", phrases=[n - 1], etiquettes=[], texte=question))
+    # horloge : l'année DITE (celle de la carte), avec le chapitre du plan en 5 temps ; quand l'empire grandit, les années
+    # défilent très vite (même chapitre) et s'arrêtent sur l'année dite
     chrono, vu = [], None
     for c in cartes:
         a = nom_annee(c["annee"])
+        if c["phrases"][0] == 0 and not annees_dites(ph[0]["ecrit"]):
+            continue                                 # (12/12) l'accroche sans date n'affiche pas d'année (jamais une année qui recule)
+        chap = chapitres[c["phrases"][0]] if c["phrases"][0] < len(chapitres) else ""
         etapes_annees = sorted({e["annee"] for f in next((sc["formes"] for sc in scenes if sc.get("phrases") == c["phrases"]), [])
-                                for e in f.get("etapes") or []})
-        if len(etapes_annees) >= 3 and a:              # l'année défile avec l'empire qui grandit (même barre de chapitre)
-            k = len(etapes_annees) - 1
-            for j, x in enumerate(etapes_annees[:-1]):
+                                for e in f.get("etapes") or [] if e["annee"] < c["annee"]})
+        if len(etapes_annees) >= 2 and a:
+            k = len(etapes_annees)
+            for j, x in enumerate(etapes_annees):
                 nx = nom_annee(x)
                 if nx and nx != vu:
-                    chrono.append(dict(phrase=c["phrases"][0], fin_phrase=c["phrases"][-1] + 1, f=round(0.8 * j / k, 3),
-                                       heure=nx, groupe=a))
+                    chrono.append(dict(phrase=c["phrases"][0], fin_phrase=c["phrases"][-1] + 1, f=round(PART_CROISSANCE * j / k, 3),
+                                       heure=nx, chapitre=chap, groupe=chap or a))
                     vu = nx
-        if a and a != vu:
-            chrono.append(dict(phrase=c["phrases"][0], heure=a, chapitre="", groupe=a,
-                               **({"fin_phrase": c["phrases"][-1] + 1, "f": 0.8} if len(etapes_annees) >= 3 else {})))
+            chrono.append(dict(phrase=c["phrases"][0], fin_phrase=c["phrases"][-1] + 1, f=PART_CROISSANCE, heure=a,
+                               chapitre=chap, groupe=chap or a))
+            vu = a
+        elif a and a != vu:
+            chrono.append(dict(phrase=c["phrases"][0], heure=a, chapitre=chap, groupe=chap or a))
             vu = a
     t = str(titre or script.get("titre") or "")[:60]
     if "**" not in t and t.split():
@@ -365,17 +472,23 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         j = max(range(len(mots)), key=lambda x: len(mots[x]))
         mots[j] = f"**{mots[j]}**"
         t = " ".join(mots)
-    periode = " – ".join(dict.fromkeys(x for x in (nom_annee(cartes[0]["annee"]), nom_annee(cartes[-1]["annee"])) if x)) if cartes else ""
+    ans = [c["annee"] for c in cartes if isinstance(c.get("annee"), int)]
+    periode = " – ".join(dict.fromkeys(x for x in (nom_annee(min(ans)), nom_annee(max(ans))) if x)) if ans else ""
     from .affichage import couper_au_mot
     ombre = None
     try:                                             # (12/12) relief ombré sous les frontières (GitHub seulement)
         from . import ombrage
-        if cadre and ombrage.actif():
-            ombre = ombrage.calculer(cadre)
+        if cadre_tout and ombrage.actif():
+            ombre = ombrage.calculer(cadre_tout)
     except Exception as e:
         print(f"  ⛰️ relief ombré impossible ({str(e)[:80]})")
+    # (12/12, proposition n° 16) frise du temps en bas : de la 1re à la dernière année, un repère par carte
+    frise = None
+    if len(ans) >= 2 and max(ans) > min(ans):
+        frise = dict(debut=min(ans), fin=max(ans), debut_txt=nom_annee(min(ans)), fin_txt=nom_annee(max(ans)),
+                     marques=[dict(annee=c["annee"], phrase=c["phrases"][0]) for c in cartes if not c.get("_suite")])
     return dict(style="histoire", famille="histoire", titre=t, lieu=None, nuit=False, chrono=chrono, cles={}, ombrage=ombre,
-                lieu_date=couper_au_mot(" · ".join(x for x in (str(zone or "").upper(), periode) if x), 48),
+                frise=frise, lieu_date=couper_au_mot(" · ".join(x for x in (str(zone or "").upper(), periode) if x), 48),
                 source=source[:110], scenes=scenes)
 
 
@@ -405,6 +518,15 @@ def realiser(script, articles=(), journal=print, sujet=None):
     except Exception as e:
         journal(f"  🗺️ cartographe indisponible ({str(e)[:80]}) : cartes d'après les années du texte")
     cartes = couvrir(cartes, script, sujet)
+    try:
+        franciser(cartes, journal)
+    except Exception as e:
+        journal(f"  🇫🇷 noms en français impossibles ({str(e)[:80]})")
+    try:                                             # (12/12) portraits d'époque du domaine public
+        from . import portraits
+        portraits.chercher(script, sujet, journal)
+    except Exception as e:
+        journal(f"  🖼️ portraits impossibles ({str(e)[:80]})")
     noms = [a.get("media") for a in articles or [] if a.get("media")]
     source = "Sources : " + ", ".join(dict.fromkeys(noms)) if noms else ""
     anim = storyboard(cartes, script, (brut or {}).get("titre") if isinstance(brut, dict) else "",

@@ -189,6 +189,34 @@ def temoins_resume(v):
     return temoins.resume(v)
 
 
+def texte_niche(script, sujet, articles_, format_, B, journal=print):
+    """(12/12, « comme une discussion avec une grande IA ») texte des niches : vérifié, réécrit EN ENTIER par la grande IA
+    qui l'a écrit, lu par un lecteur ; puis seulement des retouches sûres sans IA ; une faute qui reste = grave."""
+    from . import chronologie as CH, coherence, liste_controle, recit, wikidata
+    script = recit.ameliorer(script, sujet, articles_, format_, journal)
+    wikidata.corriger(script, journal)
+    CH.retirer_meta(script, journal)
+    coherence.sans_markdown(script, journal)
+    coherence.decouper(script, journal)
+    if format_ == "histoire":
+        CH.remettre_dans_l_ordre(script, journal)
+    liste_controle.nettoyer(script, articles_, journal)
+    n = langue.corriger(script, journal)
+    if n:
+        B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True, solution="LanguageTool + IA")
+    script["question"] = coherence.question_finale(script) if hasattr(coherence, "question_finale") else script.get("question")
+    for f in CH.problemes(script, articles_, format_):
+        if f["grave"]:
+            B.ouvrir("texte", f"phrase {f['phrase']} : {f['texte']}", f["phrase"], "grave")
+    lec = (script.get("_recit") or {}).get("lecture") or {}
+    if lec.get("note") is not None:
+        B.ajouter("texte", f"lecteur ({lec.get('par')}) : {lec['note']}/10", corrige=lec["note"] >= recit.NOTE_MIN,
+                  solution="texte entier réécrit par la grande IA" if len((script.get("_recit") or {}).get("tours") or []) > 1 else "")
+    if controle.duree_estimee(script["phrases"]) < 58:
+        B.ouvrir("texte", f"texte un peu court (environ {controle.duree_estimee(script['phrases']):.0f} s)", None, "grave")
+    return script
+
+
 def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=False, etat=None, attendre=None):
     """Une vidéo complète, découpée en ÉTAPES qui se reprennent (demande de l'auteur du 24/11 : une étape qui plante recommence
     à cette étape, jamais toute la vidéo). Chaque étape réussie est gardée dans `etat` ; une étape qui plante est refaite seule
@@ -257,6 +285,10 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         from . import dossier as DS                           # (04/12, vidéo Nvidia) dossier du sujet AVANT l'écriture
         if "dossier_sujet" not in E and format_ not in MULTI:
             E["dossier_sujet"] = DS.preparer(sujet, E["articles"], journal)
+        from . import recit
+        if recit.est_niche(format_):                          # (12/12) niches : UNE grande IA écrit toute l'histoire, d'un coup
+            E["script"] = avec_ia(lambda: recit.ecrire(sujet, E["articles"], format_, E.get("dossier_sujet"), journal), journal)
+            return
         E["script"] = avec_ia(lambda: ecrire.ecrire(sujet, E["articles"], journal, format_, dossier=E.get("dossier_sujet")), journal)
     etape("ecriture", 12, ecriture)
 
@@ -264,6 +296,10 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         if simulation():
             return
         script, articles_ = E["script"], E["articles"]
+        from . import recit
+        if recit.est_niche(format_) or recit.est_niche(script.get("format")):
+            E["script"] = texte_niche(script, sujet, articles_, script.get("format") or format_, B, journal)
+            return
         if not script.get("verifie"):
             E["script"] = script = ecrire.verifier(script, articles_, journal)
         for tour in range(5):

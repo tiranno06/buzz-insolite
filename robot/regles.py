@@ -126,6 +126,37 @@ def hors_sujet(ph, articles, script=None):
 from .liste_controle import CODES as LC_CODES
 
 
+RECIT_CODES = {"sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
+               "evenement_double", "date_fausse", "nom_anglais", "periode_a_l_envers"}
+
+
+def regles_du_recit(script, articles=()):
+    """Règles des vidéos d'histoire / « Et si » (chronologie.py + étiquettes de la carte)."""
+    from . import recit
+    fmt = script.get("format")
+    if not recit.est_niche(fmt):
+        return []
+    from . import chronologie as CH
+    out = []
+    for f in CH.problemes(script, articles, fmt):
+        if f["grave"] and f["code"] in RECIT_CODES:
+            out.append(dict(regle=f["code"], ecran=f["phrase"], message=f"écran {f['phrase'] + 1} : {f['texte']}"))
+    anim = script.get("animation") or {}
+    if anim.get("style") == "histoire":
+        from . import noms_fr
+        vus = set()
+        for sc in anim.get("scenes") or []:
+            for fo in sc.get("formes") or []:
+                e = str(fo.get("etiquette") or "")
+                if e and e not in vus and noms_fr.anglais(e):
+                    vus.add(e)
+                    out.append(dict(regle="nom_anglais", ecran=None, message=f"territoire écrit en anglais : « {e} »"))
+        per = anim.get("periode") or []
+        if isinstance(per, (list, tuple)) and len(per) == 2 and all(isinstance(x, int) for x in per) and per[0] > per[1]:
+            out.append(dict(regle="periode_a_l_envers", ecran=None, message=f"période affichée à l'envers : {per[0]} – {per[1]}"))
+    return out
+
+
 def verifier(script, articles, hashtags=None, duree=None, description=None, question=None, video=None):
     """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon.
     `video` : la vidéo finie (règle « écran figé »)."""
@@ -244,6 +275,9 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
         pb.append(dict(regle="contexte", ecran=i, message=f"écran {i + 1} : parle d'un retour (réintégration) sans dire le départ d'avant"))
     for regle, k, k0, msg in DF.planches_fautives(script, articles):
         pb.append(dict(regle=regle, ecran=k0, planche=k, message=f"planche {k + 1} : {msg}"))
+    # (12/12, Mongols) RÉCIT des niches : ordre des dates, phrase sans verbe, sources citées, même fait deux fois, accroche
+    # datée, date contraire à Wikidata ; étiquettes de carte en anglais. Graves = bloquants (réparés, sinon jamais publiée).
+    pb += regles_du_recit(script, articles)
     # (06/12, Fort Hood) liste de contrôle complète de la 3D, du motion design, de l'habillage et du texte (liste_controle.py) :
     # un défaut bloquant = une règle ; un simple avis est seulement écrit au journal
     from . import liste_controle as LC
@@ -452,6 +486,16 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
         elif r == "affichage":
             from . import affichage
             affichage.nettoyer(script["animation"], journal)
+            images_.add(-1)
+        elif r == "nom_anglais":
+            # (12/12, Mongols) étiquette de la carte en anglais : traduite (manuel → Wikidata → règles → grande IA)
+            from . import noms_fr
+            formes = [fo for sc in (script.get("animation") or {}).get("scenes") or [] for fo in sc.get("formes") or []]
+            fr = noms_fr.traduire(sorted({str(fo.get("etiquette")) for fo in formes if noms_fr.anglais(fo.get("etiquette"))}),
+                                  journal=journal)
+            for fo in formes:
+                if fo.get("etiquette") in fr:
+                    fo["etiquette"] = fr[fo["etiquette"]][:22]
             images_.add(-1)
         elif r == "hashtags":
             champs.add("hashtags")                              # recalculés par l'appelant (ecrire.hashtags, déjà corrigé)

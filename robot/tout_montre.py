@@ -183,6 +183,11 @@ def ecrans_figes(video, script, journal=print):
     ph = script.get("phrases") or []
     if len(ph) < 2 or not all("duree" in p for p in ph):
         return []
+    # (12/12, Mongols) une carte d'histoire bouge lentement (zoom, empire qui grandit) : la mesure la croyait figée, la
+    # réparation retirait une phrase et redessinait toute la vidéo (25 min). Le rythme y est déjà garanti par
+    # histoire.rythmer (quelque chose change toutes les 9 s au plus).
+    if (script.get("animation") or {}).get("style") == "histoire":
+        return []
     style = "explication" if (script.get("animation") or {}).get("style") == "explication" else "3d"
     try:
         ecarts = mesures(video)

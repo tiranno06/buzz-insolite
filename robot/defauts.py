@@ -28,6 +28,17 @@ import unicodedata
 # ---------------------------------------------------------------------------------------- B. la liste des défauts vus
 # (règle de regles.verifier, ce que c'est, vidéo où l'auteur l'a vu). Toute nouvelle règle s'ajoute ICI et dans regles.py.
 CATALOGUE = [
+    # (12/12, 1re vidéo des Mongols « L'Histoire en cartes ») règles du récit des niches (chronologie.py, regles.regles_du_recit)
+    ("annee_recule", "les années reculent : le récit n'est pas dans l'ordre des faits", "Mongols, 12/12 (1272 → 1260 → 1162)"),
+    ("sans_verbe", "phrase sans verbe conjugué", "Mongols, 12/12 (1re phrase cassée)"),
+    ("phrase_collee", "deux phrases collées sans point", "Mongols, 12/12"),
+    ("parle_des_sources", "la vidéo parle de ses sources (« Wikipédia rappelle »)", "Mongols, 12/12"),
+    ("evenement_double", "le même événement raconté deux fois", "Mongols, 12/12 (mort de Gengis Khan deux fois)"),
+    ("accroche_datee", "accroche qui commence par une date", "Mongols, 12/12"),
+    ("accroche_longue", "accroche de plus de 12 mots", "Mongols, 12/12"),
+    ("date_fausse", "date contraire à Wikidata", "Mongols, 12/12"),
+    ("nom_anglais", "territoire écrit en anglais sur la carte", "Mongols, 12/12 (« MONGOL EMPIRE »)"),
+    ("periode_a_l_envers", "période affichée à l'envers", "Mongols, 12/12 (« 1272 – 1227 »)"),
     ("extraits_perdus", "extrait de l'événement trouvé mais plus à l'écran", "CAN r10, 25/11"),
     ("ecran_vide", "écran sans image", "vidéos des étoiles, 24/11"),
     ("doublon", "même passage vidéo deux fois", "25/11"),

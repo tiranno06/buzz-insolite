@@ -48,6 +48,12 @@ contredit un autre passage du texte ou s'il est absurde.
 Réponds uniquement en JSON :
 {"verdict": "publiable" | "a_revoir", "defauts": [{"gravite": "grave" | "mineur", "phrase": 3, "nature": "texte" | "image",
 "explication": "..."}]}"""
+# (12/12, 1re vidéo des Mongols : « 1236 » à l'écran pendant que la voix disait 1271, laissé « mineur ») cartes d'histoire
+CONSIGNE_CHEF += """
+VIDÉO D'HISTOIRE EN CARTES : l'ANNÉE affichée en gros doit être celle dont parle la phrase (sinon défaut GRAVE « image ») ;
+un territoire écrit en ANGLAIS (« MONGOL EMPIRE ») = défaut GRAVE « image » ; les années racontées doivent avancer dans l'ordre
+(une phrase qui revient en arrière sans le dire = GRAVE « texte ») ; une phrase qui parle de ses sources (« Wikipédia
+rappelle ») = GRAVE « texte ». Des frontières approximatives sont NORMALES."""
 # (06/12) règles de déontologie : un manquement net (détail inventé, vie privée, image prise pour une vraie) = défaut « texte »
 CONSIGNE_CHEF += "\n" + _texte_deontologie()
 

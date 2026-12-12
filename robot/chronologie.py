@@ -1,0 +1,184 @@
+"""Règles du TEXTE des vidéos des niches (12/12, vidéo des Mongols : racontée dans le désordre — 1272, 1260, 1162… puis 1368
+et de nouveau 1227 —, 1re phrase sans verbe, « Wikipédia rappelle que… », la mort de Gengis Khan dite deux fois ; note
+100/100 parce qu'aucune règle ne regardait l'ordre de l'histoire).
+
+`problemes(script, articles, format_)` SIGNALE (code, phrase, texte, grave) ; les fautes sont données à la grande IA qui
+réécrit le texte ENTIER (recit.py). `remettre_dans_l_ordre` est le dernier recours SANS IA (tri stable par année).
+Chaque règle est aussi dans liste_controle (contrôle avant publication) et dans le test `tests/test_recit.py`.
+"""
+import re
+import unicodedata
+
+DETERMINANTS = {"le", "la", "les", "l", "un", "une", "du", "des", "de", "d", "son", "sa", "ses", "au", "aux", "ce", "cet",
+                "cette", "ces", "leur", "leurs", "mon", "ma", "mes", "ton", "ta", "tes", "notre", "votre", "quel", "quelle"}
+PRONOMS_SUJETS = {"je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "qui", "ce", "c", "cela", "ça", "se", "s", "y", "en"}
+# (12/12) une phrase qui parle des SOURCES au lieu de raconter
+META = re.compile(r"\b(wikip[ée]dia|selon (les|ces) (articles?|sources?|pages?)|les (articles|sources) (disent|indiquent|"
+                  r"rappellent|précisent)|d'après (les|ces) (articles?|sources?)|comme le (rappelle|précise|dit) (l'article|la page))\b", re.I)
+EVENEMENTS = {
+    "naissance": r"\b(na[iî]t|naquit|est n[ée]e?|naissance)\b",
+    "mort": r"\b(meurt|mourut|mort|morte|d[ée]c[èe]de|d[ée]c[èe]s|p[ée]rit|tu[ée]e?\b)",
+    "fondation": r"\b(fonde|fond[ée]e?|fondation|cr[ée]e la dynastie)\b",
+    "sacre": r"\b(proclam\w*|couronn\w*|sacr[ée]e?\b|devient (empereur|roi|khan|reine))",
+    "chute": r"\b(s'effondre|effondrement|chute|dispara[iî]t|prend fin|tombe aux mains)\b",
+}
+ANNEE_TEXTE = re.compile(r"\b(\d{3,4})\b")
+FIN_ACCROCHE = 10
+
+
+def _plat(t):
+    return "".join(c for c in unicodedata.normalize("NFD", str(t or "").lower()) if not unicodedata.combining(c))
+
+
+def mots(t):
+    return re.findall(r"[A-Za-zÀ-ÿ]+", str(t or "").replace("’", "'"))
+
+
+def a_un_verbe(phrase):
+    """Vrai si la phrase a un verbe CONJUGUÉ (Lexique) ; une forme qui est aussi un nom (« règne », « attaque ») ne compte
+    pas quand un déterminant la précède (« sous le règne de… »). Sans dictionnaire : on ne juge pas (vrai)."""
+    from .phonetique import verbes
+    V = verbes()
+    if not V:
+        return True
+    ms = [m.lower() for m in mots(phrase)]
+    for i, m in enumerate(ms):
+        if m in V and len(m) >= 2:
+            avant = ms[i - 1] if i else ""
+            if avant in DETERMINANTS and avant not in PRONOMS_SUJETS and m not in ("est", "a", "sont", "ont"):
+                # « le / la / les / l' » sont aussi des pronoms (« le proclame », « les attaquent ») : seul un mot qui est
+                # AUSSI un nom (« le règne ») est pris pour un nom
+                from .phonetique import genre
+                if avant in ("le", "la", "les", "l") and not genre(m):
+                    return True
+                continue                                # « le règne », « une attaque » : un nom
+            return True
+    return False
+
+
+def collee(phrase):
+    """Deux phrases collées sans point (« En 1272 Sous le règne… », « …de gros dégât La maire… »)."""
+    return bool(re.search(r"[a-zà-ÿ0-9,]\s+(Sous|Le|La|Les|Dans|Après|Avant|Pendant|Puis|Mais|Alors|Ensuite|Son|Sa|Ses|"
+                          r"Cette|Ce|Il|Elle|Ils|Elles|En)\s", str(phrase or "")))
+
+
+def annee(p):
+    from .recit import annee_de
+    return annee_de(p)
+
+
+def _noms_propres(t):
+    ms = re.findall(r"\b[A-ZÀ-Ý][a-zà-ÿ'’-]{3,}", str(t or ""))
+    return {_plat(m) for m in ms} - {"selon", "apres", "avant", "pendant", "ensuite", "alors", "mais", "cette", "dans"}
+
+
+def evenement(phrase):
+    t = str(phrase or "").lower()
+    return {k for k, r in EVENEMENTS.items() if re.search(r, t)}
+
+
+def problemes(script, articles=(), format_="histoire"):
+    """Fautes du texte, phrase par phrase : {phrase, code, texte, grave}."""
+    ph = script.get("phrases") or []
+    n = len(ph)
+    out = []
+
+    def faute(i, code, texte, grave=True):
+        out.append(dict(phrase=i, code=code, texte=texte, grave=grave))
+
+    for i, p in enumerate(ph):
+        e = str(p.get("ecrit") or "")
+        if i < n - 1 and not a_un_verbe(e):
+            faute(i, "sans_verbe", "phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)")
+        if collee(e):
+            faute(i, "phrase_collee", "deux phrases collées sans point (majuscule au milieu)")
+        if META.search(e):
+            faute(i, "parle_des_sources", "la phrase parle des sources (Wikipédia, articles) au lieu de raconter")
+        if len(e.split()) > 26:
+            faute(i, "trop_longue", f"phrase trop longue ({len(e.split())} mots, 20 au plus)", grave=False)
+        if "(" in e:
+            faute(i, "parentheses", "parenthèses : la voix ne sait pas les dire", grave=False)
+    if format_ == "histoire" and n >= 3:
+        if ANNEE_TEXTE.search(str(ph[0].get("ecrit") or "")) and any(
+                100 <= int(x) <= 2030 for x in ANNEE_TEXTE.findall(str(ph[0].get("ecrit") or ""))):
+            faute(0, "accroche_datee", "l'accroche contient une date : elle doit donner le fait le plus fou SANS date")
+        if len(str(ph[0].get("ecrit") or "").split()) > FIN_ACCROCHE + 2:
+            faute(0, "accroche_longue", f"accroche de {len(str(ph[0].get('ecrit')).split())} mots (10 au plus)")
+        plus_tard = None
+        for i in range(1, n - 1):
+            a = annee(ph[i])
+            if a is None:
+                continue
+            if plus_tard is not None and a < plus_tard[0] - 1:
+                faute(i, "annee_recule", f"raconté en {a} APRÈS une phrase de {plus_tard[0]} (phrase {plus_tard[1]}) : "
+                                         "l'histoire doit avancer dans le temps")
+            if plus_tard is None or a > plus_tard[0]:
+                plus_tard = (a, i)
+    # le même événement (mort, naissance, fondation, sacre, chute) de la même personne raconté deux fois
+    vus = {}
+    for i, p in enumerate(ph[:-1]):
+        a = annee(p)
+        for ev in evenement(p.get("ecrit")):
+            for nom in _noms_propres(p.get("ecrit")) | ({f"an {a}"} if a is not None and ev in ("mort", "naissance") else set()):
+                if (ev, nom) in vus and vus[(ev, nom)] != i:
+                    faute(i, "evenement_double", f"« {ev} » de {nom.title()} déjà raconté(e) phrase {vus[(ev, nom)]}")
+                    break
+                vus.setdefault((ev, nom), i)
+    for f in (script.get("_dates_fausses") or []):           # wikidata.py : date qui contredit Wikidata
+        faute(f["phrase"], "date_fausse", f["texte"])
+    # une phrase n'a qu'une faute du même code
+    vu, propre = set(), []
+    for f in out:
+        if (f["phrase"], f["code"]) not in vu:
+            vu.add((f["phrase"], f["code"])); propre.append(f)
+    return propre
+
+
+def remettre_dans_l_ordre(script, journal=print):
+    """Dernier recours sans IA : les phrases (sauf l'accroche et la question) triées par année, en gardant l'ordre du texte
+    à année égale ; une phrase sans année suit la phrase d'avant. Renvoie le nombre de phrases déplacées."""
+    ph = script.get("phrases") or []
+    n = len(ph)
+    if n < 5:
+        return 0
+    blocs, cle = [], None
+    for i in range(1, n - 1):
+        a = annee(ph[i])
+        if a is not None or not blocs:
+            cle = a if a is not None else (cle if cle is not None else -10 ** 6)
+            blocs.append([cle, i, [ph[i]]])
+        else:
+            blocs[-1][2].append(ph[i])
+    tri = sorted(blocs, key=lambda b: (b[0], b[1]))
+    if [b[1] for b in tri] == [b[1] for b in blocs]:
+        return 0
+    script["phrases"] = [ph[0]] + [p for b in tri for p in b[2]] + [ph[-1]]
+    bouges = sum(1 for x, y in zip(tri, blocs) if x[1] != y[1])
+    journal(f"  📅 récit remis dans l'ordre des années ({bouges} passage(s) déplacé(s))")
+    return bouges
+
+
+def retirer_meta(script, journal=print):
+    """« Wikipédia rappelle que « … » » → la citation seule, ou la phrase sans sa formule."""
+    from . import nombres
+    n = 0
+    for p in script.get("phrases") or []:
+        e = str(p.get("ecrit") or "")
+        if not META.search(e):
+            continue
+        m = re.search(r"[«\"]\s*(.+?)\s*[»\"]", e)
+        nouveau = m.group(1) if m else re.sub(r"^\s*(" + META.pattern + r")[^,]*,\s*", "", e, flags=re.I)
+        nouveau = nouveau[:1].upper() + nouveau[1:]
+        if not nouveau.endswith((".", "!", "?")):
+            nouveau += "."
+        if nouveau != e and len(nouveau.split()) >= 5:
+            p.update(ecrit=nouveau, voix=nombres.dire_les_nombres(nouveau)); n += 1
+    if n:
+        journal(f"  📏 {n} phrase(s) qui parlaient des sources : formule retirée")
+    return n
+
+
+def periode(script):
+    """(1re, dernière) année du récit, dans l'ORDRE (vidéo des Mongols : « 1272 – 1227 » à l'envers)."""
+    ans = [a for a in (annee(p) for p in script.get("phrases") or []) if a is not None]
+    return (min(ans), max(ans)) if ans else (None, None)

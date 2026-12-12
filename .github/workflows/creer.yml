@@ -123,7 +123,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/buzz-phonetique
-          key: phonetique-v5-${{ steps.mois.outputs.mois }}
+          key: phonetique-v6-${{ steps.mois.outputs.mois }}
       - name: Retrouver les frontières historiques (historical-basemaps, niche « l'Histoire en cartes »)
         uses: actions/cache@v4
         with:

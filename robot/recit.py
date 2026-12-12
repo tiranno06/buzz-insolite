@@ -1,0 +1,306 @@
+"""Écrire une vidéo des niches « comme une discussion avec une grande IA » (12/12, l'auteur : « si je demande moi-même à une
+IA de me créer cette vidéo, ce sera bien mieux que le robot »).
+
+Constat sur la vidéo des Mongols (12/12, 100/100 mais racontée dans le désordre, 1re phrase sans verbe, « Wikipédia
+rappelle que… ») : le texte passait par une longue CHAÎNE (une IA écrit, une petite IA réécrit des phrases une à une, une
+autre en ajoute à la fin, des correcteurs coupent, recollent, retirent) ; aucun maillon ne relisait l'histoire en ENTIER.
+Ce module copie ce qui marche quand on parle soi-même à une IA :
+1. UNE grande IA écrit TOUTE l'histoire d'un seul coup, en suivant un PLAN clair (5 temps, `PLANS`) ;
+2. les vérificateurs (IA d'un autre fournisseur + règles du robot, `chronologie.problemes`) SIGNALENT les fautes, ils ne
+   réécrivent jamais une phrase eux-mêmes ;
+3. la grande IA réécrit alors le texte ENTIER en tenant compte de toutes les remarques (le récit reste d'un seul tenant) ;
+4. un LECTEUR (grande IA) lit la vidéo comme un spectateur exigeant et la note sur 10 ; sous 8, une réécriture de plus.
+Seuls les GRANDS modèles écrivent, vérifient et lisent (`ia.demander_json(seulement_grands=True)`) : jamais un petit modèle
+qui « corrige » 21 phrases (vidéo des Mongols : ministral-14b).
+"""
+import json
+
+from . import ia
+
+PLANS = {
+    "histoire": ("Les origines", "L'ascension", "Les conquêtes", "L'apogée", "La fin"),
+    "et_si": ("La question", "Tout de suite", "Les jours suivants", "Bien plus tard", "Le bilan"),
+}
+
+CONSIGNE_HISTOIRE = """Tu es le MEILLEUR narrateur de documentaires d'histoire en français. Tu écris, D'UN SEUL TENANT, la voix
+d'une vidéo TikTok de 70 à 85 secondes racontée sur une carte animée (les frontières de l'époque s'affichent pendant que tu
+parles). On te donne les sources (pages Wikipédia) et un dossier du sujet.
+
+PLAN IMPOSÉ, en 5 temps (champ "temps" de chaque phrase, de 1 à 5) — garde ces 5 temps, dans cet ordre :
+  1 = les origines · 2 = l'ascension · 3 = les grandes conquêtes ou le tournant · 4 = l'apogée · 5 = la fin et l'héritage.
+Donne aussi "chapitres" : 5 titres de 1 à 3 mots, un par temps, propres au sujet (« La steppe », « Gengis Khan »,
+« Les conquêtes », « L'apogée », « Le déclin »).
+
+RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire) :
+- Phrase 0 = L'ACCROCHE : le fait le plus étonnant du sujet, en 10 mots au plus, phrase COMPLÈTE (sujet + verbe conjugué),
+  SANS date (« Un berger de la steppe a bâti le plus grand empire de l'histoire. »). Elle a "temps": 1 et "annee": null.
+- Ensuite le récit est STRICTEMENT dans l'ordre du temps : chaque phrase (sauf la question) a "annee" = l'année de ce qu'elle
+  raconte (nombre ; négatif avant Jésus-Christ) ; les années ne reculent JAMAIS d'une phrase à la suivante.
+- Chaque phrase : UN fait, une phrase complète avec un sujet et un verbe conjugué, 7 à 20 mots, au présent de narration.
+  Jamais une liste sans verbe, jamais deux phrases collées, jamais de parenthèses.
+- Commence souvent par la date ou un repère (« En 1206, », « Huit ans plus tard, ») et dis OÙ (la carte suit le texte).
+- Chaque événement n'est raconté QU'UNE fois (jamais deux fois la mort du héros).
+- Ne parle JAMAIS des sources (« Wikipédia rappelle », « selon les historiens » sans nom, « les articles disent ») :
+  raconte, comme un narrateur.
+- Rien d'inventé : chaque date, chiffre, nom, lieu vient des sources ; chiffres avec leur unité (« 24 millions de km² »).
+- Les noms en français usuel (Gengis Khan, Kubilaï Khan, Pékin, Samarcande, Bagdad) ; explique en 3 mots qui est une
+  personne la première fois (« son petit-fils Kubilaï »).
+- Mots simples, phrases qui s'enchaînent (« Mais », « Alors », « Pourtant »), tutoiement quand tu parles au spectateur.
+- 14 à 17 phrases en tout, la dernière = la question qui fait débattre + « Dis-le en commentaire ! » ("temps": 5,
+  "annee": null).
+
+Pour chaque phrase : "ecrit" (sous-titres, nombres en chiffres), "voix" (la même, nombres ÉCRITS EN LETTRES), "temps",
+"annee", "lieu" (région, ville ou pays où ça se passe, ou ""), "personne" (la personne centrale de la phrase, ou ""),
+"ecran" (3 mots au plus pour un chiffre fort, sinon ""), "entite" (titre de la page Wikipédia de ce dont parle la phrase).
+Réponds en JSON : {"titre": "6 mots au plus", "accroche": "4 mots au plus, en majuscules", "description": "1 à 2 phrases
+avec un émoji", "question": "...", "hashtags": ["4 hashtags du sujet sans #"], "humeur": "epique / tension / emotion",
+"zone": "la région du monde", "chapitres": [5 titres], "phrases": [...]}"""
+
+CONSIGNE_ET_SI = """Tu es le MEILLEUR vulgarisateur scientifique en français. Tu écris, D'UN SEUL TENANT, la voix d'une vidéo
+TikTok « Et si… ? » de 70 à 85 secondes en motion design. On te donne les sources et un dossier du sujet.
+
+PLAN IMPOSÉ, en 5 temps (champ "temps" de chaque phrase, de 1 à 5) : 1 = la question · 2 = tout de suite (secondes,
+minutes) · 3 = les jours et mois suivants · 4 = bien plus tard (années, siècles) · 5 = le bilan. Donne "chapitres" : 5
+titres de 1 à 3 mots.
+
+RÈGLES (vérifiées ensuite, une faute = tout le texte à réécrire) :
+- Phrase 0 = la question du titre telle quelle (« Et si la Lune disparaissait d'un coup ? »).
+- Puis le scénario dans l'ORDRE du temps, avec un repère de temps au début des phrases (« Une seconde plus tard, »,
+  « Au bout d'un an, ») ; les repères ne reculent jamais.
+- Chaque conséquence s'appuie sur un FAIT des sources et reste prudente (« probablement », « selon les scientifiques ») ;
+  jamais une catastrophe inventée pour faire peur ; jamais « Wikipédia dit ».
+- Chaque phrase : un fait, sujet + verbe conjugué, 7 à 20 mots ; chaque idée une seule fois.
+- 14 à 17 phrases, la dernière = une question au spectateur + « Dis-le en commentaire ! ».
+Pour chaque phrase : "ecrit", "voix" (nombres en lettres), "temps", "annee": null, "lieu", "personne", "ecran", "entite".
+Réponds en JSON : {"titre", "accroche", "description", "question", "hashtags", "humeur", "zone", "chapitres", "phrases"}"""
+
+CONSIGNE_RELIRE = """Tu es VÉRIFICATEUR d'une vidéo d'histoire / de science. On te donne les sources et le texte numéroté.
+Tu ne réécris RIEN : tu SIGNALES chaque faute, phrase par phrase :
+- "faux" : un fait, une date, un chiffre, un nom ou un lieu qui contredit les sources ou n'y est pas ;
+- "ordre" : une phrase racontée avant un événement qui s'est passé avant elle ;
+- "cassee" : phrase sans verbe, incomplète, deux phrases collées, mot qui n'existe pas ;
+- "redite" : un événement déjà raconté ;
+- "source" : la phrase parle des sources au lieu de raconter (« Wikipédia rappelle ») ;
+- "flou" : on ne comprend pas qui fait quoi, ou un nom jamais présenté.
+Réponds en JSON : {"problemes": [{"phrase": numéro, "type": "...", "explication": "...", "piste": "ce qu'il faudrait dire"}]}
+(liste vide si tout est juste)."""
+
+CONSIGNE_LECTEUR = """Tu es un spectateur TikTok EXIGEANT qui adore l'histoire. On te donne le texte complet d'une vidéo (ce que
+dit la voix, phrase par phrase). Lis-le EN ENTIER, comme si tu regardais la vidéo, et juge-le dans son ensemble :
+l'accroche donne-t-elle envie de rester ? l'histoire est-elle dans l'ordre, claire, facile à suivre, captivante jusqu'au
+bout ? chaque phrase est-elle juste, complète, utile ? un nom arrive-t-il sans qu'on sache qui c'est ? y a-t-il une redite,
+une phrase cassée, une phrase qui parle des sources ?
+Réponds en JSON : {"note": nombre de 0 à 10, "points_forts": ["..."], "a_ameliorer": [{"phrase": numéro ou null,
+"remarque": "ce qui ne va pas et comment le dire mieux"}]}"""
+
+CONSIGNE_REECRIRE = """
+TEXTE À RÉÉCRIRE : voici ta version précédente et TOUTES les remarques des vérificateurs et du lecteur. Réécris le texte
+ENTIER (même JSON complet) en corrigeant chaque remarque, sans perdre ce qui était bon, en gardant le plan en 5 temps et
+l'ordre du temps. Une remarque qui contredit les sources est ignorée : les sources font foi."""
+
+NOTE_MIN = 8
+TOURS = 3
+
+
+def _sources(articles, total=16000):
+    from .ecrire import _articles_texte
+    return _articles_texte(articles, total)
+
+
+def consigne(format_):
+    return CONSIGNE_HISTOIRE if format_ == "histoire" else CONSIGNE_ET_SI
+
+
+def _entree(sujet, articles, dossier):
+    from . import dossier as D
+    t = f"SUJET : {sujet.get('titre')}\n"
+    if sujet.get("debut") is not None:
+        t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
+    if dossier:
+        t += "\n" + D.texte_pour_ia(dossier) + "\n"
+    return t + f"\nSOURCES :\n{_sources(articles)}"
+
+
+def _texte_numerote(script):
+    return "\n".join(f"{i}. [temps {p.get('temps') or '?'} · année {p.get('annee') if p.get('annee') is not None else '—'}] "
+                     f"{p.get('ecrit')}" for i, p in enumerate(script.get("phrases") or []))
+
+
+def _completer(d, format_):
+    """Champs propres au récit : temps (1 à 5), année (nombre ou None), chapitres (5 titres)."""
+    plan = PLANS.get(format_, PLANS["histoire"])
+    ch = [str(x).strip()[:24] for x in (d.get("chapitres") or []) if str(x).strip()]
+    d["chapitres"] = (ch + list(plan[len(ch):]))[:5] if len(ch) < 5 else ch[:5]
+    dernier = 1
+    for p in d.get("phrases") or []:
+        if isinstance(p, dict):     # l'IA donne parfois « ecrit » seul : la voix lit le même texte (nombres convertis ensuite)
+            if not str(p.get("voix") or "").strip() and str(p.get("ecrit") or "").strip():
+                p["voix"] = p["ecrit"]
+            if not str(p.get("ecrit") or "").strip() and str(p.get("voix") or "").strip():
+                p["ecrit"] = p["voix"]
+        try:
+            t = int(p.get("temps"))
+        except (TypeError, ValueError):
+            t = dernier
+        p["temps"] = min(5, max(dernier, t, 1))
+        dernier = p["temps"]
+        try:
+            a = p.get("annee")
+            p["annee"] = int(a) if a is not None and str(a).strip().lstrip("-").isdigit() else None
+        except (TypeError, ValueError):
+            p["annee"] = None
+        for k in ("lieu", "personne"):
+            p[k] = str(p.get(k) or "").strip()[:60]
+    return d
+
+
+def ecrire(sujet, articles, format_, dossier=None, journal=print):
+    """1er jet : UNE grande IA écrit toute l'histoire, plan en 5 temps."""
+    from .ecrire import normaliser
+    d, qui = ia.demander_json(consigne(format_), _entree(sujet, articles, dossier), temperature=0.6, max_tokens=9000,
+                              journal=journal, grand=True, seulement_grands=True)
+    d["famille"] = "histoire" if format_ == "histoire" else "science"
+    if dossier:
+        d["_dossier"] = dossier
+    script = normaliser(_completer(d, format_), sujet, format_, qui, journal)
+    script["_recit"] = {"auteur": qui, "tours": [], "lecture": None}
+    journal(f"  ✍️ récit écrit d'un seul tenant par {qui} (plan : {' · '.join(script['chapitres'])})")
+    return script
+
+
+def relire(script, articles, journal=print):
+    """Vérificateur d'un AUTRE fournisseur : liste des fautes (jamais de réécriture)."""
+    fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
+    try:
+        d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
+                                  temperature=0.1, max_tokens=3000, exclure=(fourn,), journal=lambda *a: None, grand=True,
+                                  seulement_grands=True)
+    except ia.AucuneIA:
+        try:                                         # aucun autre fournisseur : le même, mais un grand modèle
+            d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
+                                      temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True, seulement_grands=True)
+        except ia.AucuneIA:
+            journal("  🔎 vérification des faits impossible (aucune grande IA libre)")
+            return None, []
+    out = []
+    for pb in d.get("problemes") or [] if isinstance(d, dict) else []:
+        if isinstance(pb, dict) and str(pb.get("explication") or "").strip():
+            out.append(dict(phrase=pb.get("phrase"), type=str(pb.get("type") or "")[:12],
+                            explication=str(pb.get("explication"))[:240], piste=str(pb.get("piste") or "")[:240]))
+    journal(f"  🔎 vérifié par {qui} : {len(out)} faute(s) signalée(s)")
+    return qui, out
+
+
+def lire(script, journal=print):
+    """Le LECTEUR : lit tout le texte et le note sur 10."""
+    try:
+        d, qui = ia.demander_json(CONSIGNE_LECTEUR, _texte_numerote(script), temperature=0.2, max_tokens=2000,
+                                  journal=lambda *a: None, grand=True, seulement_grands=True)
+    except ia.AucuneIA:
+        journal("  📖 lecteur indisponible (aucune grande IA libre)")
+        return None
+    try:
+        note = float(d.get("note"))
+    except (TypeError, ValueError):
+        note = None
+    rem = [dict(phrase=x.get("phrase"), remarque=str(x.get("remarque") or "")[:240])
+           for x in d.get("a_ameliorer") or [] if isinstance(x, dict) and str(x.get("remarque") or "").strip()]
+    lecture = dict(par=qui, note=note, remarques=rem[:12], forts=[str(x)[:160] for x in d.get("points_forts") or []][:4])
+    journal(f"  📖 lecteur ({qui}) : {note if note is not None else '?'}/10, {len(rem)} remarque(s)")
+    return lecture
+
+
+def reecrire(script, sujet, articles, remarques, format_, journal=print):
+    """La grande IA réécrit le texte ENTIER avec toutes les remarques ; None si la réponse est inutilisable."""
+    from .ecrire import normaliser
+    texte = (_entree(sujet, articles, script.get("_dossier")) + "\n\nTA VERSION PRÉCÉDENTE :\n" +
+             json.dumps({"titre": script.get("titre"), "chapitres": script.get("chapitres"),
+                         "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne")}
+                                     for p in script["phrases"]]}, ensure_ascii=False) +
+             "\n\nREMARQUES :\n" + "\n".join(f"- phrase {r.get('phrase')} : {r.get('texte')}" for r in remarques))
+    try:
+        d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=9000,
+                                  journal=lambda *a: None, grand=True, seulement_grands=True)
+        d["famille"] = script.get("famille")
+        if script.get("_dossier"):
+            d["_dossier"] = script["_dossier"]
+        nouveau = normaliser(_completer(d, format_), sujet, format_, qui, lambda *a: None)
+    except Exception as e:
+        journal(f"  ✍️ réécriture impossible ({str(e)[:100]}) : version précédente gardée")
+        return None
+    nouveau["_recit"] = script.get("_recit") or {}
+    journal(f"  ✍️ texte entier réécrit par {qui} ({len(remarques)} remarque(s) prises en compte)")
+    return nouveau
+
+
+def _dates(script, sujet, journal):
+    """Dates vérifiées dans Wikidata (naissances, morts, fondations…) avant chaque relecture."""
+    from . import wikidata
+    try:
+        wikidata.verifier(script, sujet, journal)
+    except Exception as e:  # Wikidata injoignable : la relecture des IA continue
+        journal(f"  📅 Wikidata indisponible : {str(e)[:120]}")
+
+
+def ameliorer(script, sujet, articles, format_, journal=print):
+    """Vérifier → réécrire en entier → lire, jusqu'à ce que tout soit juste (TOURS au plus). Renvoie le meilleur texte."""
+    from . import chronologie as CH
+    meilleur, meilleur_score = script, None
+    for tour in range(TOURS):
+        _dates(script, sujet, journal)
+        regles = CH.problemes(script, articles, format_)
+        _, faits = relire(script, articles, journal)
+        lecture = lire(script, journal)
+        script.setdefault("_recit", {})["lecture"] = lecture
+        note = (lecture or {}).get("note")
+        graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in ("faux", "ordre", "cassee", "redite", "source")]
+        score = (len(graves), -(note or 0))
+        if meilleur_score is None or score < meilleur_score:
+            meilleur, meilleur_score = script, score
+        script["_recit"].setdefault("tours", []).append(dict(regles=len(regles), fautes=len(faits), note=note))
+        if not graves and (note is None or note >= NOTE_MIN):
+            journal(f"  ✅ récit juste et agréable (tour {tour + 1}, note {note if note is not None else '?'}/10)")
+            return script
+        remarques = ([dict(phrase=p["phrase"], texte=p["texte"]) for p in regles] +
+                     [dict(phrase=f["phrase"], texte=f"{f['type']} : {f['explication']} {('→ ' + f['piste']) if f['piste'] else ''}") for f in faits] +
+                     [dict(phrase=r["phrase"], texte=f"lecteur : {r['remarque']}") for r in (lecture or {}).get("remarques") or []])
+        journal(f"  ✍️ tour {tour + 1} : {len(regles)} règle(s), {len(faits)} faute(s), note {note if note is not None else '?'}/10 → réécriture")
+        nouveau = reecrire(script, sujet, articles, remarques, format_, journal)
+        if nouveau is None:
+            break
+        script = nouveau
+    # dernier tour : la dernière version est jugée elle aussi, la meilleure est gardée
+    _dates(script, sujet, journal)
+    regles = CH.problemes(script, articles, format_)
+    score = (len([p for p in regles if p["grave"]]), -((script.get("_recit") or {}).get("lecture") or {}).get("note", 0) or 0)
+    if meilleur_score is not None and meilleur_score < score:
+        journal("  ↩️ la version précédente était meilleure : elle est gardée")
+        return meilleur
+    return script
+
+
+def chapitres_du_script(script):
+    """Titre du chapitre de chaque phrase (pour l'horloge et la frise)."""
+    ch = script.get("chapitres") or PLANS.get(script.get("format"), PLANS["histoire"])
+    return [ch[min(len(ch), max(1, int(p.get("temps") or 1))) - 1] for p in script.get("phrases") or []]
+
+
+def annee_de(p):
+    """Année d'une phrase : celle donnée par l'IA, sinon la 1re dite."""
+    if isinstance(p.get("annee"), int):
+        return p["annee"]
+    from .histoire import annees_dites
+    a = annees_dites(p.get("ecrit"))
+    return a[0] if a else None
+
+
+def est_niche(format_):
+    return format_ in PLANS
+
+
+def resume_lecture(script):
+    """Une ligne pour la fiche de la vidéo."""
+    r = script.get("_recit") or {}
+    l = r.get("lecture") or {}
+    return {"auteur": r.get("auteur"), "note_lecteur": l.get("note"), "lecteur": l.get("par"), "tours": len(r.get("tours") or [])}
+

@@ -1912,3 +1912,41 @@ Toutes les données ont une licence qui permet l'usage commercial (vérifiée) ;
 - **Écartés** : population urbaine historique de la NASA / SEDAC (licence non indiquée, site injoignable) ;
   OpenHistoricalMap (CC0 mais carte très incomplète hors Europe ; Cliopatria couvre tout le monde, année par année).
 Tests : `tests/test_niches_outils.py`.
+
+## 1re vidéo des Mongols (12/12, 100/100 mais mauvaise) : écriture « comme une discussion » et règles du récit (l'auteur : « intègre toutes les propositions », « mieux vaut copier ce qui marche quand tu parles à une IA »)
+Défauts de la vidéo (run 48979078727, 91 s, 3 h de fabrication) : récit dans le désordre (1272 → 1260 → 1162 … 1368 → 1227,
+mort de Gengis Khan racontée deux fois), 1re phrase cassée sans verbe, « Wikipédia rappelle que… », période « 1272 – 1227 »,
+« MONGOL EMPIRE » en anglais, ancien logo « BUZZ » sur la couverture, bande grise en bas (l'Antarctique), « Empire » appris en
+« Êmpire » par la voix, carte redessinée 4 fois (25 min chacune, sur UNE machine). Causes : de PETITS modèles qui réécrivaient
+phrase par phrase (téléphone arabe), l'étape « profondeur » qui ajoutait des phrases n'importe où, des règles qui ne voyaient
+pas l'ordre des dates. Pour TOUTES les vidéos des niches :
+- **Écriture comme une discussion** (`robot/recit.py`) : UNE grande IA (`ia.demander_json(seulement_grands=True)`,
+  `ia.PETIT_TEXTE` écarte les petits modèles, gemini-2.5-pro en tête de `GRANDS`) écrit TOUT le récit selon un plan en 5 temps
+  (`PLANS` : chapitres, année, lieu, personne de chaque phrase ; 14 à 17 phrases ; accroche de 10 mots au plus SANS date) ;
+  une IA d'un AUTRE fournisseur SIGNALE les fautes (`relire`, jamais de réécriture), un lecteur exigeant note sur 10 (`lire`),
+  puis la grande IA réécrit le texte ENTIER avec toutes les remarques (`reecrire`) ; 3 tours au plus, la meilleure version
+  gardée (`NOTE_MIN` 8). Les dates sont vérifiées dans Wikidata à chaque tour (`robot/wikidata.py` : naissance, mort,
+  fondation, fin, date d'un événement ; ±2 ans, ±6 avec « vers » ; une seule année fausse = remplacée). `principal.texte_niche`
+  remplace pour les niches les réécritures phrase par phrase (profondeur, contrôle du texte).
+- **Règles du récit** (`robot/chronologie.py`, `regles.regles_du_recit`, BLOQUANTES, au catalogue `defauts.CATALOGUE`) :
+  `sans_verbe` (Lexique 3.83 : formes conjuguées, cache `phonetique-v6` ; « le règne » = nom, « le proclame » = verbe),
+  `phrase_collee`, `parle_des_sources`, `accroche_datee`, `accroche_longue`, `annee_recule`, `evenement_double` (même
+  naissance / mort / fondation deux fois), `date_fausse`, `nom_anglais` (étiquette de carte, réparée par `noms_fr.traduire`),
+  `periode_a_l_envers`. `remettre_dans_l_ordre` trie le récit par années (l'accroche reste en tête, la question à la fin).
+  Réparation d'une phrase (`reparation.corriger_phrase`) : grands modèles seulement, refusée si elle casse l'ordre
+  (`_chronologie_sure`). Rédacteur en chef : année affichée ≠ année dite, nom anglais = GRAVE.
+- **Carte** (`histoire.storyboard`, moteur.js) : noms en FRANÇAIS (`robot/noms_fr.py` : table, Wikidata enwiki → frwiki,
+  règles « Kingdom of Georgia » → « Royaume de Géorgie », grande IA), caméra qui voyage de lieu en lieu (`cadre_avant`, recul
+  à mi-chemin), carte inclinée 16°, relief et lueur des territoires, Antarctique masqué, cavalier 🐎 sur les flèches,
+  compteur des superficies (« 24 millions de km² ≈ 2,4 fois l'Europe »), portraits du domaine public (`robot/portraits.py`,
+  Wikipédia → Commons, licence relue, 3 au plus), frise du temps en bas, chapitres dans l'horloge, période min – max, grain
+  et vignette ; rythme 9 s au plus. Pas de règle « image figée » pour les cartes (`tout_montre.ecrans_figes`). Toute vidéo
+  (pas seulement la 3D) est dessinée sur plusieurs machines (`realisateur.rendre`). Étiquette HISTOIRE / ET SI… ?, jamais
+  ACTUALITÉ ; logo de la couverture = celui des réglages (`montage.logo_de_la_chaine`).
+- **Son** : pause de 0,7 s à chaque changement de chapitre (`sons.PAUSE_CHAPITRE`) ; tambours de guerre FABRIQUÉS par le
+  robot (`sons/reconstitution/tambours.mp3`, synthèse ffmpeg) sous une bataille racontée, galop sous une flèche de conquête
+  (`realisateur.sons_histoire`) ; 52 noms de l'histoire mongole dans `phonetique_monde.json` ; la voix n'apprend plus jamais
+  un mot français courant ni une élision (« Empire », « L'Ilkhanat » retirés de prononciation.json).
+- Non fait : une musique différente par chapitre.
+Rejeu : `tests/test_recit.py` (vrai texte dans `tests/donnees/rejeu_mongols` : refusé par les règles ; la bonne version
+passe ; boucle d'écriture simulée). **Toute modification doit garder ce rejeu au vert.**

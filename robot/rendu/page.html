@@ -127,6 +127,26 @@ canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 #chrono.geant .heure::before { width: 22px; height: 22px; }
 #chrono .chapitre { font-weight: 800; font-size: 22px; letter-spacing: .1em; color: #fff; text-shadow: 0 1px 4px #000; }
 /* ---------- viseur de l'accroche (« ● RECONSTITUTION · LIEU · 12:49:57 ») ---------- */
+/* (12/12) cartes de l'Histoire : compteur, portrait d'époque, frise du temps */
+.compteur { position: absolute; right: 56px; top: 450px; text-align: right; padding: 14px 22px; border-radius: 18px;
+  background: rgba(8,14,28,.72); border: 2px solid rgba(255,214,90,.55); box-shadow: 0 10px 30px rgba(0,0,0,.45); max-width: 520px; }
+.compteur b { display: block; font-weight: 900; font-size: 64px; line-height: 1; color: var(--jaune); text-shadow: 0 3px 10px #000; }
+.compteur i { display: block; font-style: normal; font-weight: 800; font-size: 30px; color: #fff; margin-top: 4px; }
+.compteur span { display: block; font-weight: 700; font-size: 26px; color: rgba(255,255,255,.85); margin-top: 6px; }
+.portrait { position: absolute; right: 56px; top: 450px; width: 230px; text-align: center; }
+.portrait img { width: 200px; height: 200px; object-fit: cover; object-position: 50% 22%; border-radius: 50%;
+  border: 6px solid var(--jaune); box-shadow: 0 12px 34px rgba(0,0,0,.6); filter: sepia(.25) contrast(1.05); }
+.portrait b { display: block; font-weight: 900; font-size: 30px; color: #fff; margin-top: 8px; text-shadow: 0 2px 8px #000; }
+.portrait i { display: block; font-style: normal; font-weight: 700; font-size: 24px; color: var(--jaune); text-shadow: 0 2px 8px #000; }
+#frise { position: absolute; left: 110px; right: 190px; top: 1212px; height: 40px; display: none; }
+#frise .ligne, #frise .rempli { position: absolute; left: 0; top: 18px; height: 5px; border-radius: 3px; }
+#frise .ligne { right: 0; background: rgba(255,255,255,.28); }
+#frise .rempli { width: 0; background: var(--jaune); box-shadow: 0 0 12px rgba(255,214,90,.7); }
+#frise i { position: absolute; top: 13px; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+#frise i.vu { background: var(--jaune); }
+#frise u { position: absolute; top: 8px; width: 25px; height: 25px; margin-left: -12px; border-radius: 50%; background: var(--rouge); border: 4px solid #fff; }
+#frise b { position: absolute; top: -26px; font-weight: 800; font-size: 22px; color: rgba(255,255,255,.85); text-shadow: 0 1px 5px #000; }
+#frise b.g { left: -10px; } #frise b.d { right: -10px; }
 #viseur { position: absolute; left: 60px; right: 160px; top: 430px; bottom: 700px; display: none; pointer-events: none; }
 #viseur .coin { position: absolute; width: 70px; height: 70px; border: 0 solid rgba(255,255,255,.9); }
 #viseur .hg { left: 0; top: 0; border-left-width: 5px; border-top-width: 5px; }
@@ -153,6 +173,7 @@ canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     <div id="entete"><div id="marque"><span class="pastille">CURIEUSE TERRE</span><span class="lieu"></span></div><div id="titre"></div><div id="chrono"><div class="heure"></div><div class="etapes"><div class="barres"></div><div class="chapitre"></div></div></div></div>
     <div id="logo"></div>
     <div id="viseur"><div class="coin hg"></div><div class="coin hd"></div><div class="coin bg"></div><div class="coin bd"></div><div class="rec"><b>RECONSTITUTION</b><span></span></div></div>
+    <div id="frise"></div>
     <div id="soustitres"></div>
     <div id="mention"></div>
     <div id="source"></div>

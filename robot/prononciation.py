@@ -373,6 +373,8 @@ def enregistrer_appris(valides, journal=print):
         f = lire(FICHIER) or {"mots": {}}
         from . import phonetique
         for mot, dire in valides.items():
+            if "'" in mot or "’" in mot or (not mot.isupper() and phonetique.mot_courant(mot.lower())):
+                continue                                  # (12/12) jamais un mot français courant ni une élision
             if mot in phonetique.monde():                 # le dictionnaire mondial a déjà la bonne prononciation
                 continue
             if (f["mots"].get(mot) or {}).get("source") != "auteur":     # un mot de l'auteur n'est jamais remplacé
@@ -390,6 +392,13 @@ def candidats(texte, entendus):
     from . import phonetique
     out = []
     for m in rates:
+        m = re.sub(r"^(?:[ldjmnstc]|qu|jusqu|lorsqu|puisqu)['’]", "", m, flags=re.I)   # « L'Ilkhanat » → « Ilkhanat »
+        if not m:
+            continue
+        # (12/12, Mongols : « Empire » appris en « Êmpire ») un mot français courant n'est JAMAIS réécrit, même avec une
+        # majuscule au milieu de la phrase (« l'Empire mongol », « la Grande Muraille »)
+        if not m.isupper() and phonetique.mot_courant(m.lower()):
+            continue
         if not m.isupper() and phonetique.mot_courant(m) and not phonetique.api_fr(m[:1].upper() + m[1:]) \
                 and not (m[:1].isupper() and m not in premiers):
             continue                                    # mot français ordinaire (Lexique 3.83) : jamais réécrit

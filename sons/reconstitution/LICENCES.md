@@ -19,3 +19,5 @@ Ajoutés le 28/11 (pages vérifiées CC0 le 28/11/2026) :
 - `marteau.mp3` : « 100 CC0 metal and wood SFX » (hammer_01) https://opengameart.org/content/100-cc0-metal-and-wood-sfx
 - `fusee.mp3` : « 50 CC0 Sci-Fi SFX » (rocket_01) https://opengameart.org/content/50-cc0-sci-fi-sfx
 Mélangés par `robot/sons.py` (`effets`) aux instants des événements calculés par `realisateur.evenements_sonores`.
+- `tambours.mp3` : tambours de guerre FABRIQUÉS par le robot (synthèse ffmpeg, 12/12/2026), aucun enregistrement repris :
+  appartient à la chaîne. Joué sous les phrases de bataille des vidéos d'histoire (`realisateur.evenements_sonores`).

@@ -32,6 +32,13 @@ export function auMot(s, n) {
   for (let i = 0; i < 3; i++) c = c.replace(PETITS, "").replace(/[\s,;:–—-]+$/, "");
   return c;
 }
+let _grain = null;
+function grain() {                          // motif de grain (toujours le même : mêmes images dans chaque morceau de rendu)
+  if (_grain) return _grain;
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"), d = g.createImageData(256, 256), r = hasard(42);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.floor(r() * 255); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); _grain = g.createPattern(c, "repeat"); return _grain;
+}
 export function hasard(graine) {          // nombres « au hasard » mais toujours les mêmes (même vidéo = mêmes images)
   let s = graine >>> 0 || 1;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -182,9 +189,14 @@ TYPES.carte = async (sc, couche) => {
   // rien de coloré ni aucun lieu : la zone demandée (un lieu seul = un point : on zoome dessus)
   else if (!allumes.length && !points.length) { const z = ZONES[sc.zone] || ZONES.france; const [x0, y1] = merc(z[0], z[1]), [x1, y0] = merc(z[2], z[3]); b = [x0, y0, x1, y1]; }
   const zw = ZONE.droite - ZONE.gauche, zh = ZONE.bas - ZONE.haut;
-  const largeur = Math.max(b[2] - b[0], (b[3] - b[1]) * zw / zh, dn?.boite ? 0.0008 : points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
-  const fin = { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: zw / largeur };
-  const debut = { x: fin.x, y: fin.y, s: fin.s / (sc.depart_zoom ?? 2.4) };
+  const vueDe = bb => {
+    const largeur = Math.max(bb[2] - bb[0], (bb[3] - bb[1]) * zw / zh, dn?.boite ? 0.0008 : points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
+    return { x: (bb[0] + bb[2]) / 2, y: (bb[1] + bb[3]) / 2, s: zw / largeur };
+  };
+  const fin = vueDe(b);
+  // (12/12, proposition n° 10) la caméra VOYAGE de la carte d'avant à celle-ci (avant : la même vue du monde toute la vidéo)
+  let debut = { x: fin.x, y: fin.y, s: fin.s / (sc.depart_zoom ?? 2.4) };
+  if (sc.cadre_avant?.length === 4) { const [x0, y1] = merc(sc.cadre_avant[0], sc.cadre_avant[1]), [x1, y0] = merc(sc.cadre_avant[2], sc.cadre_avant[3]); debut = vueDe([x0, y0, x1, y1]); }
   const rnd = hasard(sc.graine || 7);
   const taches = [];                       // « taches de pluie » (comme une image radar) dans les zones colorées
   if (sc.effet === "pluie" || sc.effet === "orage")
@@ -195,7 +207,8 @@ TYPES.carte = async (sc, couche) => {
     const a_charger = new Map();
     for (let i = 0; i <= 24; i++) {
       const k = ease.douce(i / 24), s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k)) * 1.06;
-      for (const [z, x, y] of tuilesVisibles(zoomPour(s), fin.x, fin.y, s)) { a_charger.set(`${z}/${x}/${y}`, [z, x, y]); a_charger.set(`${z - 1}/${x >> 1}/${y >> 1}`, [z - 1, x >> 1, y >> 1]); }
+      const cxx = mix(debut.x, fin.x, k), cyy = mix(debut.y, fin.y, k);
+      for (const [z, x, y] of tuilesVisibles(zoomPour(s), cxx, cyy, s)) { a_charger.set(`${z}/${x}/${y}`, [z, x, y]); a_charger.set(`${z - 1}/${x >> 1}/${y >> 1}`, [z - 1, x >> 1, y >> 1]); }
     }
     await Promise.all([...a_charger.values()].filter(([z]) => z >= 1).map(([z, x, y]) => tuile(fondSat, z, x, y)._pret));
   }
@@ -216,11 +229,27 @@ TYPES.carte = async (sc, couche) => {
   const reperes = points.map(p => { const e = el("div", "repere" + (p.bataille ? " bataille" : ""), couche, echapper(p.nom)); return e; });
   const etiqs = allumes.filter(z => z.etiquette).map(z => {
     const e = el("div", "repere", couche, echapper(z.etiquette)); const bb = boite(z.g); e._xy = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2]; e._a = z.a; return e; });
+  // (12/12, propositions n° 12 et 15) compteur du chiffre fort + portrait d'époque, posés dans un coin de la carte
+  let compteur = null, portrait = null;
+  if (sc.compteur) {
+    compteur = el("div", "compteur", couche, `<b></b><i>${echapper(sc.compteur.unite || "")}</i>` +
+      (sc.compteur.comparaison ? `<span>${echapper(sc.compteur.comparaison)}</span>` : ""));
+  }
+  if (sc.portrait?.data) {
+    portrait = el("div", "portrait", couche, `<img src="${sc.portrait.data}"><b>${echapper(sc.portrait.nom || "")}</b>` +
+      (sc.portrait.dates ? `<i>${echapper(sc.portrait.dates)}</i>` : ""));
+    try { await portrait.querySelector("img").decode(); } catch (e) { portrait.remove(); portrait = null; }
+    if (portrait && compteur) portrait.style.top = (ZONE.haut + 230) + "px";
+  }
+  const GRAIN = sc.histoire ? grain() : null;
   const dessinCarte = (t, duree) => {
     const k = ease.douce(prog(t, 0, Math.min(duree, sc.zoom_duree ?? 2.6)));
     const derive = 1 + 0.05 * prog(t, 0, duree);           // tout bouge doucement, toujours
-    const s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k)) * derive;
-    const ox = (ZONE.gauche + ZONE.droite) / 2 - fin.x * s, oy = (ZONE.haut + ZONE.bas) / 2 - fin.y * s;
+    // voyage : on dézoome un peu au milieu du trajet quand la caméra se déplace loin (comme un vol au-dessus de la carte)
+    const loin = sc.cadre_avant ? Math.min(1, Math.hypot(fin.x - debut.x, fin.y - debut.y) * fin.s / 900) : 0;
+    const s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k) - 0.35 * loin * Math.sin(Math.PI * k)) * derive;
+    const camx = mix(debut.x, fin.x, k), camy = mix(debut.y, fin.y, k);
+    const ox = (ZONE.gauche + ZONE.droite) / 2 - camx * s, oy = (ZONE.haut + ZONE.bas) / 2 - camy * s;
     const proj = ([x, y]) => [ox + x * s, oy + y * s];
     cx.setTransform(1, 0, 0, 1, 0, 0);
     const fond = cx.createLinearGradient(0, 0, 0, H);
@@ -234,7 +263,7 @@ TYPES.carte = async (sc, couche) => {
       for (const z of tous) { cx.fill(z.p); cx.stroke(z.p); }
     } else if (fondSat) {                           // vraie Terre vue du ciel, un peu assombrie pour que les couleurs ressortent
       cx.fillStyle = "#1a2640"; for (const z of tous) cx.fill(z.p);
-      dessinerSatellite(cx, fondSat, fin.x, fin.y, s);
+      dessinerSatellite(cx, fondSat, camx, camy, s);
       cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = fondSat === "nuit" ? "rgba(30,45,90,.10)" : "rgba(6,12,28,.34)"; cx.fillRect(0, 0, W, H); cx.restore();
       if (sc.frontieres_actuelles !== false) {   // (12/12) une carte d'histoire ne montre pas les frontières d'aujourd'hui
         cx.strokeStyle = fondSat === "nuit" ? "rgba(140,180,255,.55)" : "rgba(255,255,255,.45)"; cx.lineWidth = 1.8 / s; for (const z of tous) cx.stroke(z.p);
@@ -246,6 +275,12 @@ TYPES.carte = async (sc, couche) => {
       if (deps.length) { cx.fillStyle = "#22314f"; cx.strokeStyle = "rgba(200,215,255,.22)"; cx.lineWidth = 1.2 / s; for (const z of deps) { cx.fill(z.p); cx.stroke(z.p); } }
     }
     if (relief) { const [x0, y0, x1, y1] = SB.ombrage.boite; cx.save(); cx.globalAlpha = 0.85; cx.drawImage(relief, x0, y0, x1 - x0, y1 - y0); cx.restore(); }
+    if (sc.histoire) {                       // (12/12, vidéo des Mongols) jamais l'Antarctique en bande grise en bas de l'écran
+      const yS = merc(0, -56)[1];
+      const g = cx.createLinearGradient(0, yS - 0.01, 0, yS + 0.02);
+      g.addColorStop(0, "rgba(8,16,31,0)"); g.addColorStop(1, sc.parchemin ? "#8fa49a" : "#0b1426");
+      cx.fillStyle = g; cx.fillRect(-1, yS - 0.01, 3, 2);
+    }
     for (const z of avant) {                 // le territoire de l'époque d'avant s'efface
       const q = 1 - ease.douce(prog(t, 0.1, 0.9)); if (q <= 0) continue;
       cx.save(); cx.globalAlpha = (fondSat ? 0.26 : 0.85) * q; cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
@@ -265,9 +300,15 @@ TYPES.carte = async (sc, couche) => {
       }
       // une ville précise dans un grand pays (Iowa, 27/11 : tout l'écran rouge) : le pays n'est plus qu'un voile léger
       const leger = points.length && !sc.cadrer_zones ? 0.35 : 1;
+      if (sc.histoire) {                     // (12/12) territoire « en relief » : une ombre portée sous lui, comme un plateau
+        cx.save(); cx.translate(0, 7 / s); cx.globalAlpha = 0.45 * p; cx.fillStyle = "#000"; cx.fill(z.p); cx.restore();
+      }
       cx.save(); cx.globalAlpha = ((fondSat ? 0.10 : 0.25) + (fondSat ? 0.16 : 0.6) * p) * leger; cx.shadowColor = z.couleur; cx.shadowBlur = 40 * p;
       // (Gizeh r8 : aplat rouge opaque) sur le satellite, le pays n'est qu'un voile : la Terre reste visible
       cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
+      if (sc.histoire) {                     // lueur autour de la frontière
+        cx.save(); cx.strokeStyle = z.couleur; cx.lineWidth = 9 / s; cx.globalAlpha = 0.25 * p; cx.shadowColor = z.couleur; cx.shadowBlur = 24; cx.stroke(z.p); cx.restore();
+      }
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
     }
     // courbes d'intensité ressentie : de la plus faible (loin) à la plus forte (près de l'épicentre), qui s'allument une à une
@@ -329,7 +370,13 @@ TYPES.carte = async (sc, couche) => {
       cx.strokeStyle = couleur(f.couleur || "jaune"); cx.lineWidth = 10; cx.lineCap = "round"; cx.shadowColor = "#000"; cx.shadowBlur = 12;
       cx.beginPath(); const n = 40;
       for (let i = 0; i <= n * p; i++) { const u = i / n, x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * bb2[0], y = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * bb2[1]; i ? cx.lineTo(x, y) : cx.moveTo(x, y); }
-      cx.stroke(); cx.restore();
+      cx.stroke();
+      if (f.cavalier && p > 0.02 && p < 0.999) {   // (12/12, n° 14) un cavalier avance au bout de la flèche
+        const u = p, x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * bb2[0], y = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * bb2[1];
+        cx.shadowBlur = 8; cx.font = "54px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "middle";
+        cx.save(); cx.translate(x, y - 26 + 4 * Math.sin(t * 14)); if (bb2[0] > a[0]) cx.scale(-1, 1); cx.fillText("🐎", 0, 0); cx.restore();
+      }
+      cx.restore();
     }
     cx.setTransform(1, 0, 0, 1, 0, 0);
     if (sc.effet === "pluie" || sc.effet === "orage" || sc.effet === "neige") {   // pluie / neige par-dessus la carte
@@ -348,6 +395,18 @@ TYPES.carte = async (sc, couche) => {
       v.addColorStop(0, "rgba(120,80,30,0)"); v.addColorStop(1, "rgba(80,50,20,.55)");
       cx.fillStyle = v; cx.fillRect(0, 0, W, H); cx.restore();
     }
+    if (sc.histoire) {                       // (12/12, n° 17) finition : vignettage doux + grain de pellicule très léger
+      const v = cx.createRadialGradient(W / 2, H * 0.45, H * 0.28, W / 2, H * 0.45, H * 0.72);
+      v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.42)");
+      cx.fillStyle = v; cx.fillRect(0, 0, W, H);
+      if (GRAIN) { cx.save(); cx.globalAlpha = 0.07; const d = Math.floor(t * 24) % 8; cx.fillStyle = GRAIN; cx.translate(d * 37, d * 53); cx.fillRect(-400, -400, W + 800, H + 800); cx.restore(); }
+    }
+    if (compteur) {
+      const k = ease.sortie(prog(t, sc.compteur.a ?? 0.6, 1.6)), v = (sc.compteur.valeur || 0) * k;
+      compteur.querySelector("b").textContent = v >= 1e6 ? `${(Math.round(v / 1e5) / 10).toString().replace(".", ",")} million${v >= 2e6 ? "s" : ""}` : Math.round(v).toLocaleString("fr-FR");
+      apparition(compteur, t, sc.compteur.a ?? 0.6);
+    }
+    if (portrait) apparition(portrait, t, sc.portrait.a ?? 0.5);
     const poses = [];
     const placer = (e, x, y) => {
       const l = Math.max(120, (e.textContent || "").length * 19), h = 54;
@@ -820,7 +879,9 @@ window.rendre = t => {
     const entree = i === 0 || (base && sc.debut === 0) ? 1 : ease.sortie(prog(t, sc.debut, FONDU)),
           sortie = fin >= DUREE - 0.01 ? 1 : 1 - prog(t, fin, FONDU);
     couche.style.opacity = Math.min(entree, sortie);
-    couche.style.transform = `scale(${mix(1.04, 1, entree)})`;    // petite poussée à chaque nouvelle scène
+    couche.style.transform = sc.inclinaison ? `perspective(1900px) rotateX(${sc.inclinaison}deg) scale(${1.16 * mix(1.04, 1, entree)})`
+      : `scale(${mix(1.04, 1, entree)})`;    // petite poussée à chaque nouvelle scène ; (12/12, n° 11) carte d'histoire inclinée
+    if (sc.inclinaison) couche.style.transformOrigin = "50% 62%";
     // (pas de filtre CSS : sans carte graphique il doublait le temps de chaque image ; le voile est dessiné par l'encadré)
     const tl = t - sc.debut;
     const r = dessiner(tl, (base ? finDecor : fin) - sc.debut);
@@ -854,6 +915,23 @@ window.rendre = t => {
       [...c.querySelectorAll(".barre i")].forEach((b, k) => b.style.width = (k < n ? 100 : k > n ? 0 : 100 * borne(prog(t, debutChap, fin - debutChap))) + "%");
       c.querySelector(".chapitre").textContent = CHRONO[i].chapitre ? `${n + 1}/${chap.length} · ${CHRONO[i].chapitre}` : "";
     }
+  }
+  // (12/12, proposition n° 16) frise du temps : de la 1re à la dernière année, un curseur qui avance avec le récit
+  if (SB.frise) {
+    const f = $("#frise"); f.style.display = "block"; f.style.opacity = borne(prog(t, 0.4, 0.5)) * (1 - prog(t, (SB.frise_fin ?? DUREE) - 0.3, 0.3));
+    const marques = SB.frise.marques || [];
+    let an = SB.frise.debut; marques.forEach(m => { if (t >= m.a) an = m.annee; });
+    const pos = x => 100 * (x - SB.frise.debut) / Math.max(1, SB.frise.fin - SB.frise.debut);
+    if (!f._pret) {
+      f.innerHTML = `<div class="ligne"></div><div class="rempli"></div><b class="g">${echapper(SB.frise.debut_txt || "")}</b><b class="d">${echapper(SB.frise.fin_txt || "")}</b>` +
+        marques.map(m => `<i style="left:${pos(m.annee)}%"></i>`).join("") + `<u></u>`;
+      f._pret = true;
+    }
+    const k = ease.douce(borne(prog(t, (marques.find(m => m.annee === an) || {}).a ?? 0, 1.2)));
+    const prec = marques.filter(m => m.a <= t).slice(-2)[0], depuis = prec && prec.annee !== an ? pos(prec.annee) : pos(an);
+    const x = mix(depuis, pos(an), k);
+    f.querySelector(".rempli").style.width = x + "%"; f.querySelector("u").style.left = x + "%";
+    [...f.querySelectorAll("i")].forEach((e, n) => e.classList.toggle("vu", t >= (marques[n] || {}).a));
   }
   // viseur de l'accroche : coins de caméra + « ● RECONSTITUTION » + heure qui défile
   const acc = SCENES.find(s => s.sc.accroche && t >= s.sc.debut && t < s.sc.fin);

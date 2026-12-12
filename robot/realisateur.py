@@ -402,6 +402,9 @@ def _etiquette(script):
     from . import ecrire
     from .commun import reglages
     nom = str((reglages().get("chaine") or {}).get("nom") or "Curieuse Terre").upper()
+    from . import niches                                 # (12/12) une vidéo d'histoire n'est jamais « ACTUALITÉ » (même avec des morts)
+    if script.get("format") in niches.ETIQUETTES and not script.get("etiquette"):
+        return niches.ETIQUETTES[script["format"]]
     e = ecrire.etiquette(script, nom)
     return e
 
@@ -658,7 +661,7 @@ EFFETS = {"choc": ("choc.mp3", 0.85), "explosion": ("explosion.mp3", 1.0), "debr
           "foule": ("foule.mp3", 0.16), "applaudissements": ("applaudissements.mp3", 0.2), "oiseaux": ("oiseaux.mp3", 0.12),
           "riviere": ("riviere.mp3", 0.14), "vent": ("vent.mp3", 0.12), "marteau": ("marteau.mp3", 0.6), "fusee": ("fusee.mp3", 0.6),
           "chien": ("chien.mp3", 0.45), "chat": ("chat.mp3", 0.45), "mouton": ("mouton.mp3", 0.4), "vache": ("vache.mp3", 0.4),
-          "cheval": ("cheval.mp3", 0.3)}
+          "cheval": ("cheval.mp3", 0.3), "tambours": ("tambours.mp3", 0.28)}
 # ambiance continue de chaque décor (très basse, sous la voix) et cri de chaque animal (une fois, quand il entre en scène)
 AMBIANCES = {"stade": "foule", "place": "foule", "campagne": "oiseaux", "ferme": "oiseaux", "foret": "oiseaux",
              "riviere": "riviere", "montagne": "vent", "desert": "vent", "plage": "vent"}
@@ -666,10 +669,33 @@ CRIS = {"chien": "chien", "loup": "chien", "renard": "chien", "chat": "chat", "m
         "vache": "vache", "cheval": "cheval", "zebre": "cheval"}
 
 
+def sons_histoire(sb):
+    """(12/12, Mongols) cartes d'histoire : tambours de guerre sous une bataille racontée (épingle ⚔️), galop des
+    cavaliers quand une flèche de conquête part ; jamais deux fois le même son à moins de 6 s, 6 sons au plus."""
+    if not sb.get("histoire") and not any(s.get("histoire") for s in sb.get("scenes") or []):
+        return []
+    out = []
+    for sc in sb.get("scenes") or []:
+        if sc.get("type") != "carte" or sc.get("boucle"):
+            continue
+        d, f = float(sc.get("debut") or 0), float(sc.get("fin") or 0)
+        if any(p.get("bataille") for p in sc.get("points") or []):
+            out.append(dict(son="tambours", t=round(d + 0.3, 2), duree=round(min(7.5, f - d), 2)))
+        elif sc.get("fleches"):
+            t = d + float(sc["fleches"][0].get("a") or 1.0)
+            out.append(dict(son="cheval", t=round(t, 2), duree=round(min(4.0, f - t), 2)))
+    garde = []
+    for e in sorted(out, key=lambda e: e["t"]):
+        if not any(g["son"] == e["son"] and e["t"] - g["t"] < 6 for g in garde) and e.get("duree", 1) > 0.5:
+            garde.append(e)
+    return garde[:6]
+
+
 def evenements_sonores(sb):
     """Instants des sons de la 3D (en secondes depuis le début de la vidéo) : choc à l'impact, explosion + débris qui
     retombent, feu qui crépite tant que la reconstitution est à l'écran, sirène quand les secours arrivent."""
     scenes, total, out = sb["scenes"], sb["duree"], []
+    out += sons_histoire(sb)
     for k, sc in enumerate(scenes):
         if sc["type"] != "3d":
             continue
@@ -935,6 +961,12 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         sb["chrono_geant"] = True
         if anim.get("ombrage"):
             sb["ombrage"] = anim["ombrage"]
+        fr = anim.get("frise")                           # (12/12) frise du temps : chaque repère à l'instant de sa phrase
+        if isinstance(fr, dict) and fr.get("marques"):
+            sb["frise"] = dict(fr, marques=[dict(annee=m["annee"], a=round(debuts[m["phrase"]], 3)) for m in fr["marques"]
+                                            if isinstance(m.get("phrase"), int) and m["phrase"] < len(debuts)])
+            if len(debuts) >= 1:
+                sb["frise_fin"] = round(debuts[-1], 3)
     try:                                                 # (12/12) logo de la chaîne (Réglages → Ma chaîne)
         from .commun import reglages
         logo = (reglages().get("chaine") or {}).get("logo") or "logo-a.png"
@@ -1254,8 +1286,9 @@ def rendre(sb, sortie, journal=print):
         if libres is not None:
             journal(f"  machines GitHub libres : {libres} (sur {LIMITE_GITHUB} au plus pour un compte gratuit)")
             n = max(1, min(n, libres + 1))                              # (+1 : cette machine dessine aussi)
-    if n > 1 and duree >= 20 and os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN") \
-            and any(s.get("type") == "3d" for s in sb.get("scenes") or []):
+    # (12/12, Mongols : 4 rendus de cartes de 25 min chacun sur UNE machine) : toute vidéo est répartie, pas seulement la 3D
+    # (cartes, motion design : le dessin ne dépend que de t, chaque morceau est identique d'une machine à l'autre)
+    if n > 1 and duree >= 20 and os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN"):
         try:
             return _rendre_reparti(fichier, sortie, n, duree, journal)
         except Exception as e:                                         # secours : tout ici, comme avant
