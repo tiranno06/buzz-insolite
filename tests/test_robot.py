@@ -1475,7 +1475,9 @@ class TestIADeSecours(unittest.TestCase):
             os.environ["CLOUDFLARE_ACCOUNT_ID"] = "abc"
             self.assertTrue(ia.a_cle("cloudflare"))
             self.assertIn("abc", ia.FOURNISSEURS["cloudflare"]["url"].format(**os.environ))
-            self.assertIn("github", ia.VISION_ORDRE)
+            self.assertNotIn("github", ia.VISION_ORDRE)          # GitHub Models fermé le 30/07/2026
+            self.assertNotIn("github", ia.ORDRE)
+            self.assertNotIn("github", [f for f, _ in ia.GRANDS])
         finally:
             ia._EN_LIGNE.clear(); ia._EN_LIGNE.update(ancien); os.environ.clear(); os.environ.update(env)
 

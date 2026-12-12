@@ -2010,3 +2010,8 @@ Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit �
   comparée). Maintenant une vidéo nouvelle OU refaite remplace toute autre vidéo NON PUBLIÉE du même `sujet_id`
   (`principal.versions_remplacees`, aussi à la création dans `creer`, fichier vidéo et miniature supprimés) ; la santé de la
   nuit regroupe par sujet (`sante.cle_sujet`, la plus récente gardée). Test : `TestPasDeDoublon`.
+
+## GitHub Models retiré (12/12, recherche d'outils demandée par l'auteur)
+GitHub Models a FERMÉ le 30/07/2026 : retiré de `ia.ORDRE`, `VISION_ORDRE`, `GRANDS` et des workflows (`GITHUB_MODELS_TOKEN`) ;
+sa fiche reste dans `FOURNISSEURS` mais n'est plus jamais appelée. Rapport complet de la recherche (outils gratuits pour
+l'image, l'animation, les cartes, le son, la voix, les agents IA) : `reports/` de la session, résumé donné à l'auteur.

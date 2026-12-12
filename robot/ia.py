@@ -35,8 +35,9 @@ FOURNISSEURS = {
     "zai": dict(cle="ZAI_API_KEY", url="https://api.z.ai/api/paas/v4/chat/completions", modeles=("glm-4.5-flash", "glm-4.6v-flash")),
     "openrouter": dict(cle="OPENROUTER_API_KEY", url="https://openrouter.ai/api/v1/chat/completions", modeles=()),
 }
-ORDRE = ("mistral", "groq", "gemini", "github", "cerebras", "cloudflare", "zai", "openrouter")
-VISION_ORDRE = ("gemini", "mistral", "github", "cloudflare", "zai", "groq", "openrouter")   # IA qui voient les images
+# (12/12) GitHub Models a FERMÉ le 30/07/2026 : retiré des listes (sa fiche reste, jamais appelée)
+ORDRE = ("mistral", "groq", "gemini", "cerebras", "cloudflare", "zai", "openrouter")
+VISION_ORDRE = ("gemini", "mistral", "cloudflare", "zai", "groq", "openrouter")   # IA qui voient les images
 UTILISES = {}                          # fournisseur → nombre d'appels réussis (affiché dans le journal)
 _SAUTES = set()                        # fournisseurs à quota épuisé pendant ce passage du robot
 _MORTS = set()                         # (fournisseur, modèle) retirés par le fournisseur : plus jamais essayés pendant ce passage
@@ -259,8 +260,8 @@ def date_du_jour():
 # les grands modèles gratuits passent d'abord, quel que soit le fournisseur ; les autres restent en secours.
 GRANDS = (("gemini", "gemini-2.5-pro"), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-2.5-flash"), ("gemini", "gemini-flash-latest"),
           ("groq", "moonshotai/kimi-k2-instruct-0905"), ("cerebras", "qwen-3-235b-a22b-instruct-2507"),
-          ("cerebras", "gpt-oss-120b"), ("mistral", "mistral-medium-latest"), ("github", "openai/gpt-4.1"),
-          ("github", "openai/gpt-4.1-mini"), ("mistral", "mistral-small-latest"), ("groq", "llama-3.3-70b-versatile"))
+          ("cerebras", "gpt-oss-120b"), ("mistral", "mistral-medium-latest"),
+          ("mistral", "mistral-small-latest"), ("groq", "llama-3.3-70b-versatile"))
 
 
 # (12/12, vidéo des Mongols : 21 phrases « corrigées » par ministral-14b, le récit cassé) écrire, vérifier et relire une
