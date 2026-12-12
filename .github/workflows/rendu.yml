@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Retrouver ffmpeg et les tuiles de carte déjà téléchargés
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/paquets-ffmpeg
@@ -49,7 +49,7 @@ jobs:
         with:
           node-version: 22
       - name: Retrouver le navigateur du rendu animé
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('robot/rendu/package.json') }}
