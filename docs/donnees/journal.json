@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T10:18:35+01:00",
+   "niveau": "info",
+   "texte": "⚙️ Réglages enregistrés."
+  },
+  {
    "date": "2026-12-12T10:18:29+01:00",
    "niveau": "info",
    "texte": "🔌 Buffer répond. Comptes TikTok reliés : curieuseterre, petitsdramas"
