@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T17:21:50+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-12T17:20:34+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Comment les Mongols ont tout conquis » (91 s, 13 écrans illustrés) — à publier automatiquement"
