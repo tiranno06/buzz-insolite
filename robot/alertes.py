@@ -296,7 +296,7 @@ def verifier_si_temps(journal=print, force=False):
     B = lire("buzz.json") or {}
     if not force and time.time() - float(B.get("alertes_maj") or 0) < INTERVALLE_S:
         return []
-    if not (reglages().get("buzz") or {}).get("alertes", True):
+    if not (reglages().get("buzz") or {}).get("alertes", True) or (reglages().get("buzz") or {}).get("actif") is False:
         return []
     alertes = relever(journal)
     resultat = {"nouvelles": []}

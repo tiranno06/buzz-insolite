@@ -508,8 +508,17 @@ def releve_du_jour_a_faire(maj, now=None):
         return True
 
 
+def actif():
+    """(12/12) La chaîne est passée à ses niches (« L'Histoire en cartes », « Et si… ? ») : réglage `buzz.actif` faux =
+    plus aucun relevé de l'actualité (ni comptes TikTok, ni alertes officielles)."""
+    return (reglages().get("buzz") or {}).get("actif", True) is not False
+
+
 def main():
     from . import depot
+    if not actif():
+        print("Relevé de l'actualité coupé (réglage buzz.actif : la chaîne fait ses niches) : rien à faire.")
+        return
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not releve_du_jour_a_faire((lire("buzz.json") or {}).get("maj")):
         print("Relevé du jour déjà fait (un relevé par jour, à 6 h) : rien à faire.")
         return

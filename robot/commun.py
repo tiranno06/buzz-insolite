@@ -58,6 +58,7 @@ REGLAGES_DEFAUT = {
         "heures": 72,                                 # âge maximum d'une vidéo virale prise en compte
         "sujets_max": 5,                              # (05/12) seulement le top 5 des nouveaux sujets dans la liste
         "alertes": True,                              # (05/12) alertes officielles USGS / GDACS comme sujets
+        "actif": True,                                # (12/12) faux = plus aucun relevé de l'actualité (chaîne passée aux niches)
     },
     "video": {"style": "anime", "voix": "qwen-narrateur", "qwen_modele": "0.6B", "qwen_clonage": "complet", "valider_scenario": 0, "vitesse": 0.80, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False, "carte": True,
               "images_generiques": False,

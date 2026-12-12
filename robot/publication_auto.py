@@ -228,6 +228,9 @@ def reprendre_coupees(E):
                 noter(f"❌ « {nom} » : la machine de GitHub s'est encore arrêtée en route ({n + 1}e fois). Plus de reprise "
                       "automatique : relance-la à la main si tu veux.", "erreur")
                 continue
+            niches = (reglages().get("creation") or {}).get("niches") or []
+            if niches and not d.get("refaire") and (d.get("format") or "buzz") not in niches:
+                continue                                 # (12/12) une création de l'ancien thème n'est jamais reprise
             if premier in faits or (d.get("refaire") and d["refaire"] not in videos):
                 continue                                 # déjà fait entre-temps (ou vidéo à refaire disparue)
             if premier and premier not in titres:
