@@ -370,5 +370,113 @@
   "page": "https://freesound.org/people/shortiefoeva2/sounds/411080",
   "auteur": "shortiefoeva2",
   "licence": "CC0 (domaine public), freesound via Openverse"
+ },
+ {
+  "fichier": "epique_cl_beethoven_coriolan_overture_op_62_musope.mp3",
+  "titre": "Beethoven - Coriolan Overture, Op. 62 (Musopen Symphony).flac",
+  "humeur": "epique",
+  "categorie": "commons",
+  "recherche": "Musopen Beethoven Symphony",
+  "tempo": 76,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Beethoven_-_Coriolan_Overture%2C_Op._62_%28Musopen_Symphony%29.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Beethoven_-_Coriolan_Overture,_Op._62_(Musopen_Symphony).flac",
+  "auteur": "Ludwig van Beethoven",
+  "licence": "Public domain (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "epique_cl_beethoven_egmont_overture_op_84_musopen_.mp3",
+  "titre": "Beethoven - Egmont Overture, Op. 84 (Musopen Symphony).flac",
+  "humeur": "epique",
+  "categorie": "commons",
+  "recherche": "Musopen Beethoven Symphony",
+  "tempo": 123,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/8/85/Beethoven_-_Egmont_Overture%2C_Op._84_%28Musopen_Symphony%29.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Beethoven_-_Egmont_Overture,_Op._84_(Musopen_Symphony).flac",
+  "auteur": "Ludwig van Beethoven",
+  "licence": "Public domain (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "epique_cl_richard_wagner_treulich_gef_hrt_version_.mp3",
+  "titre": "Richard Wagner - Treulich geführt, version 2.ogg",
+  "humeur": "epique",
+  "categorie": "commons",
+  "recherche": "Musopen Wagner",
+  "tempo": 123,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/2/29/Richard_Wagner_-_Treulich_gef%C3%BChrt%2C_version_2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_Treulich_gef%C3%BChrt,_version_2.ogg",
+  "auteur": "Richard Wagner",
+  "licence": "CC0 (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "emotion_cl_chopin_nocturne_op_37_no_1_ogg.mp3",
+  "titre": "Chopin- Nocturne op. 37 no. 1.ogg",
+  "humeur": "emotion",
+  "categorie": "commons",
+  "recherche": "Musopen Chopin Nocturne",
+  "tempo": 86,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Chopin-_Nocturne_op._37_no._1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Chopin-_Nocturne_op._37_no._1.ogg",
+  "auteur": "Frédéric Chopin",
+  "licence": "CC0 (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "emotion_cl_chopin_nocturne_op_55_no_1_ogg.mp3",
+  "titre": "Chopin - Nocturne-op-55-no-1.ogg",
+  "humeur": "emotion",
+  "categorie": "commons",
+  "recherche": "Musopen Chopin Nocturne",
+  "tempo": 72,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Chopin_-_Nocturne-op-55-no-1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg",
+  "auteur": "Frédéric Chopin",
+  "licence": "CC0 (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "emotion_cl_erik_satie_gymnopedies_la_1_ere_lent_et_.mp3",
+  "titre": "Erik Satie - gymnopedies - la 1 ere. lent et douloureux.ogg",
+  "humeur": "emotion",
+  "categorie": "commons",
+  "recherche": "Musopen Satie",
+  "tempo": 89,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+  "auteur": "Robin Alciatore",
+  "licence": "Public domain (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "tension_cl_modest_mussorgsky_pictures_at_an_exhibit.mp3",
+  "titre": "Modest Mussorgsky - pictures at an exhibition - cum mortuis in lingua mortua - andante non",
+  "humeur": "tension",
+  "categorie": "commons",
+  "recherche": "Musopen Mussorgsky",
+  "tempo": 161,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Modest_Mussorgsky_-_pictures_at_an_exhibition_-_cum_mortuis_in_lingua_mortua_-_andante_non_troppo%2C_con_lamento.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Modest_Mussorgsky_-_pictures_at_an_exhibition_-_cum_mortuis_in_lingua_mortua_-_andante_non_troppo,_con_lamento.ogg",
+  "auteur": "Modest Mussorgsky (1839-1881) (see Musopen for performance author information)",
+  "licence": "Public domain (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "tension_cl_grieg_peer_gynt_suite_no_1_op_46_i_morni.mp3",
+  "titre": "Grieg - Peer Gynt Suite No. 1, Op. 46 - I. Morning Mood (Musopen Symphony).flac",
+  "humeur": "tension",
+  "categorie": "commons",
+  "recherche": "Musopen Grieg Mountain King",
+  "tempo": 152,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_I._Morning_Mood_%28Musopen_Symphony%29.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac",
+  "auteur": "Edvard Grieg",
+  "licence": "Public domain (vérifiée sur Wikimedia Commons)"
+ },
+ {
+  "fichier": "tension_cl_grieg_peer_gynt_suite_no_1_op_46_ii_the_.mp3",
+  "titre": "Grieg - Peer Gynt Suite No. 1, Op. 46 - II. The Death of Aase (Musopen Symphony).flac",
+  "humeur": "tension",
+  "categorie": "commons",
+  "recherche": "Musopen Grieg Mountain King",
+  "tempo": 161,
+  "origine": "https://upload.wikimedia.org/wikipedia/commons/3/35/Grieg_-_Peer_Gynt_Suite_No._1%2C_Op._46_-_II._The_Death_of_Aase_%28Musopen_Symphony%29.flac?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_II._The_Death_of_Aase_(Musopen_Symphony).flac",
+  "auteur": "Edvard Grieg",
+  "licence": "Public domain (vérifiée sur Wikimedia Commons)"
  }
 ]
