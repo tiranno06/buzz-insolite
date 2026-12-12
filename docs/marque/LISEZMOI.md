@@ -1,4 +1,24 @@
-# 🏪 Habiller la chaîne TikTok @buzz.insolite
+# 🌍 Chaîne TikTok « Curieuse Terre » (choix de l'auteur du 12/12)
+
+## Photo de profil
+`logo-curieuse-terre.png` (globe vert et bleu + loupe jaune, 1080 × 1080). TikTok la coupe en rond.
+Profil → Modifier le profil → Changer la photo. Icône du site : `docs/logo-*.png` (même globe, sans texte).
+
+## Nom affiché et pseudo
+Nom : **Curieuse Terre**. Pseudo à essayer dans cet ordre : @curieuseterre, @curieuse.terre, @curieuse_terre, @curieuseterre.fr.
+Une fois le pseudo choisi, l'écrire dans Réglages → Publication (« compte de la chaîne »), pour les statistiques.
+
+## Bio (80 caractères au plus)
+1. 🗺️ L'Histoire en cartes animées et les grands « Et si… ? » en 1 minute 🌍
+2. Les empires, les guerres, les « Et si… ? » : la Terre racontée en cartes 🌍
+3. Une carte, une histoire, une minute 🗺️ Et si… ? chaque semaine 🤔
+
+## Commentaire à épingler sous chaque vidéo
+« 👉 Quel empire ou quel « Et si… ? » veux-tu voir ensuite ? Dis-le ici ! »
+
+---
+
+# (Archives) Ancienne chaîne @buzz.insolite et propositions du 12/12
 
 ## Photo de profil
 `logo-a.png` (rouge, éclair, BUZZ INSOLITE), `logo-b.png` (bulle d'alerte « ! »), `logo-c.png` (monogramme BI).

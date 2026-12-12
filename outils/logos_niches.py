@@ -136,7 +136,40 @@ def logo_mappemonde():
     return im
 
 
-LOGOS = {"carte-blanche": ("Carte Blanche", logo_carte_blanche), "atlas-fou": ("L'Atlas Fou", logo_atlas_fou),
+def loupe(im, cx, cy, r, epaisseur=30):
+    """Loupe jaune (la curiosité) : anneau + manche, contour noir."""
+    d = ImageDraw.Draw(im)
+    ang = math.radians(45)
+    x1, y1 = cx + r * math.cos(ang), cy + r * math.sin(ang)
+    x2, y2 = cx + (r + r * 0.95) * math.cos(ang), cy + (r + r * 0.95) * math.sin(ang)
+    d.line([(x1, y1), (x2, y2)], fill=NOIR, width=epaisseur * 2 + 16)
+    d.line([(x1, y1), (x2, y2)], fill=JAUNE, width=epaisseur * 2)
+    d.ellipse([cx - r - 8, cy - r - 8, cx + r + 8, cy + r + 8], outline=NOIR, width=epaisseur + 16)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=JAUNE, width=epaisseur)
+
+
+def icone_curieuse_terre(taille=T):
+    """Sans texte (icône du site, petite taille) : le globe vu à travers la loupe."""
+    im = fond().resize((taille, taille))
+    k = taille / T
+    g = globe(int(640 * k), 10, 30, (70, 200, 120), (30, 80, 170), grille=(60, 110, 190))
+    poser(im, g, int(170 * k), int(150 * k))
+    loupe(im, int(490 * k), int(470 * k), int(330 * k), max(8, int(46 * k)))
+    return im
+
+
+def logo_curieuse_terre():
+    """Choix de l'auteur du 12/12 : « Curieuse Terre »."""
+    im = fond()
+    poser(im, globe(560, 10, 30, (70, 200, 120), (30, 80, 170), grille=(60, 110, 190)), 230, 70)
+    loupe(im, 510, 350, 300, 40)
+    d = ImageDraw.Draw(im)
+    texte(d, 730, "CURIEUSE", 150, JAUNE, contour=12)
+    texte(d, 890, "TERRE", 120, BLANC, contour=10)
+    return im
+
+
+LOGOS = {"curieuse-terre": ("Curieuse Terre", logo_curieuse_terre), "carte-blanche": ("Carte Blanche", logo_carte_blanche), "atlas-fou": ("L'Atlas Fou", logo_atlas_fou),
          "planete-curieuse": ("Planète Curieuse", logo_planete_curieuse), "mappemonde": ("Mappemonde Express", logo_mappemonde)}
 
 
@@ -165,4 +198,12 @@ if __name__ == "__main__":
         im.save(os.path.join(SORTIE, f"logo-{cle}.png"))
         faits.append((nom, im))
     apercu(faits).save(os.path.join(SORTIE, "logos-niches-apercu.png"))
+    # icônes du site (12/12 : « Curieuse Terre ») : globe + loupe, sans texte (illisible en petit)
+    site = os.path.join(ICI, "..", "docs")
+    ico = icone_curieuse_terre(1024)
+    for nom, t in (("logo-192.png", 192), ("logo-512.png", 512), ("logo-apple.png", 180)):
+        ico.resize((t, t), Image.LANCZOS).save(os.path.join(site, nom))
+    m = Image.new("RGB", (512, 512), NUIT)          # « maskable » : marge de sécurité autour (Android rogne en rond)
+    m.paste(ico.resize((410, 410), Image.LANCZOS), (51, 51))
+    m.save(os.path.join(site, "logo-512-maskable.png"))
     print("logos :", ", ".join(LOGOS))

@@ -398,9 +398,11 @@ def realiser(script, articles, journal=print):
 
 # ------------------------------------------------------------------ numéros de phrases → secondes (après la voix)
 def _etiquette(script):
-    """« BUZZ INSOLITE », ou « ACTUALITÉ » pour un drame (des morts, des victimes)."""
+    """Nom de la chaîne (Réglages → Ma chaîne, « CURIEUSE TERRE »), ou « ACTUALITÉ » pour un drame (des morts, des victimes)."""
     from . import ecrire
-    e = ecrire.etiquette(script, "BUZZ INSOLITE")
+    from .commun import reglages
+    nom = str((reglages().get("chaine") or {}).get("nom") or "Curieuse Terre").upper()
+    e = ecrire.etiquette(script, nom)
     return e
 
 

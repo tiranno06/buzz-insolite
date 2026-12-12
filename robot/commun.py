@@ -75,7 +75,7 @@ REGLAGES_DEFAUT = {
                  # (12/12) niches de la chaîne : la création automatique fait ces formats à tour de rôle (vide = l'actualité)
                  "niches": []},   # 1 vidéo sur 3 en « Vrai ou faux ? » (0 = jamais) ; semaine le dimanche
     "hashtags": {"fixes": ["#insolite", "#actu", "#buzz"], "nombre": 6},
-    "chaine": {"nom": "Buzz Insolite", "logo": "logo-a.png"},   # (12/12) nom et logo de la chaîne (docs/marque/)
+    "chaine": {"nom": "Curieuse Terre", "logo": "logo-curieuse-terre.png"},   # (12/12) nom et logo de la chaîne (docs/marque/)
 }
 
 

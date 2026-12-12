@@ -245,3 +245,14 @@ class TestGrandNettoyage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNomCurieuseTerre(unittest.TestCase):
+    def test_nom_et_logo(self):
+        import os
+        from robot import commun, realisateur
+        ch = commun.REGLAGES_DEFAUT["chaine"]
+        self.assertEqual(ch["nom"], "Curieuse Terre")
+        self.assertTrue(os.path.exists(os.path.join(os.path.dirname(__file__), "..", "docs", "marque", ch["logo"])))
+        e = realisateur._etiquette({"phrases": [{"ecrit": "Une carte ancienne montre la Terre."}], "titre": "Carte"})
+        self.assertNotIn("BUZZ", e)

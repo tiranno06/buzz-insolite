@@ -1849,3 +1849,11 @@ jamais une création d'un format hors des niches. Site : onglet Sujets = les deu
 l'ancien contenu buzz gardé caché dans `#buzz-ancien` pour ses identifiants), Créer = seulement les deux niches (histoire par
 défaut), Réglages sans la détection du buzz ni les formats de l'actualité (gardés cachés), nom de la chaîne du réglage
 `chaine.nom` dans l'en-tête. Le code de l'actualité reste dans le robot (secours), il n'est plus proposé.
+
+## Nom de la chaîne : « Curieuse Terre » (12/12, choix de l'auteur)
+« Terre Curieuse » était déjà pris sur TikTok. Logo `docs/marque/logo-curieuse-terre.png` (globe vert et bleu Natural Earth +
+loupe jaune, `outils/logos_niches.py` : `logo_curieuse_terre`, `icone_curieuse_terre`), icônes du site `docs/logo-*.png`
+(même globe sans texte). Réglage `chaine` = {nom « Curieuse Terre », logo `logo-curieuse-terre.png`} (reglages.json et
+`commun.REGLAGES_DEFAUT`) : logo en haut à droite des vidéos, nom dans l'en-tête du site, manifeste, onglet Ma chaîne. Pastille
+des vidéos = nom de la chaîne en majuscules (`realisateur._etiquette`, plus « BUZZ INSOLITE ») sauf étiquette de la niche
+(HISTOIRE, ET SI… ?) ou d'un drame. Bio, pseudos à essayer et commentaire épinglé : `docs/marque/LISEZMOI.md`.

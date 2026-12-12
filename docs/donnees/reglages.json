@@ -1,36 +1,10 @@
 {
  "buzz": {
   "comptes": [
-   "hugodecrypte",
-   "brutofficiel",
-   "franceinfo",
-   "leparisien",
-   "20minutesfrance",
-   "euronewsfr",
-   "bfmtv",
-   "lemondefr",
-   "konbini",
-   "tf1info",
-   "loopsider",
-   "ouestfrance",
-   "lefigaro",
-   "le.huffpost",
-   "bbcnews",
-   "cnn",
-   "dailymail",
-   "unilad",
-   "ladbible",
-   "washingtonpost",
-   "nytimes",
-   "cbsnews",
-   "skynews",
-   "abcnews",
-   "insider",
-   "aljazeeraenglish",
-   "reuters",
-   "foxnews"
+   "brut",
+   "hugodecrypte"
   ],
-  "vues_min": 500000,
+  "vues_min": 0,
   "jaime_min": 10000,
   "commentaires_min": 5000,
   "heures": 72,
@@ -41,7 +15,7 @@
  },
  "video": {
   "voix": "qwen-narrateur",
-  "vitesse": 0.8,
+  "vitesse": 1.1,
   "duree_min": 62,
   "musique": true,
   "bruitages": false,
@@ -59,11 +33,10 @@
   "valider_scenario": 0
  },
  "publication": {
-  "mode": "cocher",
+  "mode": "auto",
   "auto": false,
   "heures": [
-   "07:00",
-   "12:00"
+   "12:30"
   ],
   "compte": "buzz.insolite",
   "chaine": "buzz.insolite",
@@ -95,5 +68,9 @@
    "#apprendresurtiktok"
   ],
   "nombre": 10
+ },
+ "chaine": {
+  "nom": "Curieuse Terre",
+  "logo": "logo-curieuse-terre.png"
  }
 }

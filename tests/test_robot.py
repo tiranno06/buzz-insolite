@@ -2103,7 +2103,7 @@ class TestGizehR5(unittest.TestCase):
         self.assertEqual(ecrire.etiquette({"phrases": [{"ecrit": "Le ministère confirme 31 morts."}]}), "ACTUALITÉ")
         self.assertEqual(ecrire.etiquette({"phrases": [{"ecrit": "Un homme mange 40 croissants."}]}), "INSOLITE")
         self.assertEqual(ecrire.etiquette({"phrases": [{"ecrit": "Un chat grimpe sur la tour Eiffel."}]}), "ANIMAUX")
-        self.assertEqual(realisateur._etiquette({"phrases": [{"ecrit": "Un homme mange 40 croissants."}]}), "BUZZ INSOLITE")
+        self.assertEqual(realisateur._etiquette({"phrases": [{"ecrit": "Un homme mange 40 croissants."}]}), "CURIEUSE TERRE")   # (12/12) nom de la chaîne
         self.assertEqual(ecrire.etiquette({"etiquette": "LE CHIFFRE DU LUNDI", "phrases": [{"ecrit": "3 morts"}]}), "LE CHIFFRE DU LUNDI")
 
     def test_meme_fait_raconte_deux_fois(self):

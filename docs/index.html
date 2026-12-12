@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Buzz Insolite</title>
+<title>Curieuse Terre</title>
 <meta name="theme-color" content="#0B1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo-192.png">
 <link rel="apple-touch-icon" href="logo-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Buzz Insolite">
+<meta name="apple-mobile-web-app-title" content="Curieuse Terre">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -218,7 +218,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img src="logo-192.png" alt="" width="40" height="40"><div><h1>Buzz Insolite</h1><small id="etat">…</small></div></div>
+  <div class="brand"><img src="logo-192.png" alt="" width="40" height="40"><div><h1>Curieuse Terre</h1><small id="etat">…</small></div></div>
   <button class="btn mini primaire" id="installer" hidden>📲 Installer l'application</button>
 </header>
 <nav class="tabs" role="tablist" aria-label="Navigation">
@@ -372,11 +372,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
     <details class="card">
       <summary>🏪 Ma chaîne : logos et descriptif</summary>
       <p class="petit muted">Photo de profil TikTok (appui long sur une image pour l'enregistrer) : 4 propositions, choisis-en une dans « Ma chaîne » ci-dessous.</p>
-      <div class="rang"><a href="marque/logo-carte-blanche.png" target="_blank"><img src="marque/logo-carte-blanche.png" alt="Carte Blanche" width="90" height="90" style="border-radius:50%"></a>
-        <a href="marque/logo-atlas-fou.png" target="_blank"><img src="marque/logo-atlas-fou.png" alt="L'Atlas Fou" width="90" height="90" style="border-radius:50%"></a>
-        <a href="marque/logo-planete-curieuse.png" target="_blank"><img src="marque/logo-planete-curieuse.png" alt="Planète Curieuse" width="90" height="90" style="border-radius:50%"></a>
-        <a href="marque/logo-mappemonde.png" target="_blank"><img src="marque/logo-mappemonde.png" alt="Mappemonde Express" width="90" height="90" style="border-radius:50%"></a></div>
-      <p class="petit"><b>Nom :</b> <span id="nom-chaine-aff">Buzz Insolite</span><br><b>Bio :</b> <span id="bio">🗺️ L'Histoire en cartes animées et les grands « Et si… ? » de la science, en 1 minute 🌍</span>
+      <div class="rang"><a href="marque/logo-curieuse-terre.png" target="_blank"><img src="marque/logo-curieuse-terre.png" alt="Curieuse Terre" width="110" height="110" style="border-radius:50%"></a></div>
+      <p class="petit"><b>Nom :</b> <span id="nom-chaine-aff">Curieuse Terre</span><br><b>Bio :</b> <span id="bio">🗺️ L'Histoire en cartes animées et les grands « Et si… ? » de la science, en 1 minute 🌍</span>
         <button class="btn mini" type="button" id="bio-copier">📋 Copier</button></p>
     </details>
     <details class="card">
@@ -397,7 +394,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <h3>🏪 Ma chaîne</h3>
         <label class="champ">Nom de la chaîne <input type="text" id="r-nom-chaine" maxlength="40"></label>
         <label class="champ">Logo dans les vidéos (en haut à droite) <select id="r-logo">
-          <option value="logo-a.png">Ancien logo (Buzz Insolite)</option><option value="logo-carte-blanche.png">1. Carte Blanche</option>
+          <option value="logo-curieuse-terre.png">Curieuse Terre (choisi)</option><option value="logo-a.png">Ancien logo (Buzz Insolite)</option><option value="logo-carte-blanche.png">1. Carte Blanche</option>
           <option value="logo-atlas-fou.png">2. L'Atlas Fou</option><option value="logo-planete-curieuse.png">3. Planète Curieuse</option>
           <option value="logo-mappemonde.png">4. Mappemonde Express</option></select></label>
       </div>
@@ -876,7 +873,7 @@ function remplirReglages() {
   $("#r-heures-stats").textContent = MH.length ? `Meilleures heures d'après tes vidéos : ${MH.join(" et ")}.` : "Les statistiques n'ont pas encore assez de vidéos (2 par heure au moins).";
   $("#r-paralleles").value = C.paralleles ?? 5;
   $("#r-niches").value = (C.niches || []).join(",");
-  const Ch = R.chaine || {}; $("#r-nom-chaine").value = Ch.nom || "Buzz Insolite"; $("#r-logo").value = Ch.logo || "logo-a.png";
+  const Ch = R.chaine || {}; $("#r-nom-chaine").value = Ch.nom || "Curieuse Terre"; $("#r-logo").value = Ch.logo || "logo-curieuse-terre.png";
   const F = C.formats || {}; $("#r-vf").value = String(F.vrai_faux ?? 3); $("#r-semaine").checked = F.semaine !== false;
   $("#r-chiffre").value = String(F.chiffre ?? 5); $("#r-region").value = String(F.region ?? 7); $("#r-monde60").checked = F.monde60 !== false;
   $("#r-tags").value = (H.fixes || []).join(" "); $("#r-ntags").value = H.nombre ?? 6;
