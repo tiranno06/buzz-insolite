@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T17:20:34+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Comment les Mongols ont tout conquis » (91 s, 13 écrans illustrés) — à publier automatiquement"
+  },
+  {
    "date": "2026-12-12T10:34:33+01:00",
    "niveau": "attention",
    "texte": "⚠️ Une création coupée par GitHub n'a pas pu être relancée : son sujet n'est plus dans l'onglet Sujets (remplacé par une nouvelle recherche). Relance-la depuis l'onglet Sujets."
