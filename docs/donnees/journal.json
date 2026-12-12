@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T07:03:31+01:00",
+   "niveau": "info",
+   "texte": "📤 « Lune : l’économie qui va exploser » publiée sur TikTok (créneau de 07:00)."
+  },
+  {
    "date": "2026-12-12T06:07:19+01:00",
    "niveau": "info",
    "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Pratiques sexuelles extrêmes chez jeunes adultes »"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T20:48:30+01:00",
    "niveau": "attention",
    "texte": "🔁 « Les 3 actus les plus folles de la semaine » : étape ratée ('voix') — reprise 3/4 à cette étape"
-  },
-  {
-   "date": "2026-12-06T20:47:38+01:00",
-   "niveau": "attention",
-   "texte": "🔁 « Les 3 actus les plus folles de la semaine » : étape ratée ('voix') — reprise 2/4 à cette étape"
   }
  ]
 }
