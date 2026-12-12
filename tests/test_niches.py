@@ -218,5 +218,30 @@ class TestCatalogue(unittest.TestCase):
             self.assertEqual(json.load(f), N.pour_le_site(), "lance « python -m robot.niches » après un changement du catalogue")
 
 
+class TestGrandNettoyage(unittest.TestCase):
+    """(12/12) Fin de l'actualité : plus aucun relevé, et une création de l'ancien thème n'est jamais reprise."""
+
+    def test_releve_coupe(self):
+        from robot import buzz
+        with mock.patch.object(buzz, "reglages", lambda: {"buzz": {"actif": False}}), \
+                mock.patch.object(buzz, "relever", side_effect=AssertionError("relevé lancé")):
+            buzz.main()
+        with mock.patch.object(buzz, "reglages", lambda: {"buzz": {}}):
+            self.assertTrue(buzz.actif())
+
+    def test_ancien_format_jamais_repris(self):
+        from robot import depot, publication_auto as P
+        G = {"en_attente": [], "reprises": {}}
+        with mock.patch.object(depot, "en_ligne", lambda: True), \
+                mock.patch.object(depot, "enregistrer", lambda f, m, **k: f()), \
+                mock.patch.object(P, "reglages", lambda: {"creation": {"niches": ["histoire", "et_si"]}}), \
+                mock.patch.object(P, "creations_coupees", lambda depuis: [("7", "creer (1, )", {"nombre": "1", "format": "region"}),
+                                                                         ("8", "creer (1, )", {"nombre": "1", "format": "histoire"})]), \
+                mock.patch.object(P, "lire", lambda nom: G if nom == "garde.json" else {}), \
+                mock.patch.object(P, "ecrire", lambda nom, x: None), mock.patch.object(P, "noter", lambda *a, **k: None):
+            P.reprendre_coupees(dict(G))
+        self.assertEqual([x["inputs"]["format"] for x in G["en_attente"]], ["histoire"])
+
+
 if __name__ == "__main__":
     unittest.main()

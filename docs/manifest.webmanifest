@@ -9,7 +9,7 @@
  "orientation": "portrait",
  "background_color": "#0B1220",
  "theme_color": "#0B1220",
- "description": "Repérer les actus qui buzzent, créer et publier les vidéos TikTok de la chaîne.",
+ "description": "Créer et publier les vidéos TikTok de la chaîne : l'Histoire en cartes et les « Et si… ? ».",
  "icons": [
   {
    "src": "logo-192.png",
@@ -33,7 +33,7 @@
  "shortcuts": [
   {
    "name": "Les sujets",
-   "short_name": "Buzz",
+   "short_name": "Sujets",
    "url": "./#buzz",
    "icons": [
     {

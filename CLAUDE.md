@@ -1836,3 +1836,16 @@ Scan du 11/12 (~54 comptes de motion design) : cartes d'histoire / de guerre ani
   Planète Curieuse, Mappemonde Express (`docs/marque/LISEZMOI.md` : bios, commentaire épinglé). En attente du choix de l'auteur.
 - Site : Créer → cartes « 🗺️ L'Histoire en cartes » et « 🤔 Et si… ? » avec la liste des prochains sujets (déjà faits barrés,
   un bouton « Créer » par sujet), « Écrire mon propre sujet » dans la niche choisie. Tests : `tests/test_niches.py`.
+
+## GRAND NETTOYAGE : fin de l'actualité, la chaîne repart à zéro avec ses deux niches (12/12, demande de l'auteur)
+Supprimés : les 23 vidéos de l'ancien thème (file.json vide, miniatures, storyboards de l'aperçu ; fichiers vidéo des Releases
+`v-…` / `rendu-…` effacés par l'ordre `menage_releases` de commande.yml — une session Claude ne peut pas supprimer de Release),
+les sujets du buzz (buzz.json, videos_lues.json), les statistiques, le journal, la file d'attente et les reprises (garde.json),
+la création « region » qui tournait (annulée). Réglages : `buzz.actif` false (nouveau : `buzz.actif()` → plus aucun relevé ni
+alerte officielle, le métronome lance encore buzz.yml qui ne fait rien), `buzz.alertes` false, `creation.niches`
+["histoire", "et_si"], séries et formats de l'actualité à 0, `video.citations` false, hashtag fixe #apprendresurtiktok ;
+`creation.auto` false EN ATTENDANT la 1re vidéo d'essai validée par l'auteur. `publication_auto.reprendre_coupees` ne reprend
+jamais une création d'un format hors des niches. Site : onglet Sujets = les deux catalogues (`rendreNiches`, `#niches-vue`,
+l'ancien contenu buzz gardé caché dans `#buzz-ancien` pour ses identifiants), Créer = seulement les deux niches (histoire par
+défaut), Réglages sans la détection du buzz ni les formats de l'actualité (gardés cachés), nom de la chaîne du réglage
+`chaine.nom` dans l'en-tête. Le code de l'actualité reste dans le robot (secours), il n'est plus proposé.

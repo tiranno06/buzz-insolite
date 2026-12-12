@@ -204,6 +204,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
 .estim { padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; color: var(--fg-2); margin: 0 0 12px; }
 .estim b { color: var(--fg); }
 .creer-zone { max-width: 640px; }
+[data-niche] { white-space: nowrap; flex-shrink: 0; }
 
 /* ---- page « Plus » ---- */
 .tuiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
@@ -221,7 +222,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
   <button class="btn mini primaire" id="installer" hidden>📲 Installer l'application</button>
 </header>
 <nav class="tabs" role="tablist" aria-label="Navigation">
-  <button data-tab="buzz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/></svg>Sujets<span class="count" id="n-buzz"></span></button>
+  <button data-tab="buzz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sujets<span class="count" id="n-buzz"></span></button>
   <button data-tab="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m11 9 3 2-3 2z"/></svg>Vidéos<span class="count" id="n-videos"></span></button>
   <button data-tab="creer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Créer</button>
   <button data-tab="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plus</button>
@@ -234,6 +235,10 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
 
   <!-- ================= SUJETS ================= -->
   <section data-vue="buzz">
+    <h2>Sujets</h2>
+    <p class="soustitre">Les deux niches de la chaîne : chaque sujet a ses sources (Wikipédia). Touche « Créer » pour en faire une vidéo.</p>
+    <div class="grille" id="niches-vue"></div>
+    <div id="buzz-ancien" hidden>
     <div class="entete-vue">
       <div><h2>Sujets</h2><p class="soustitre" id="buzz-info"></p></div>
       <div class="rang">
@@ -247,6 +252,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
       <button data-f="ignore">Ignorés</button><button data-f="tous">Tous</button>
     </div>
     <div class="grille" id="buzz-liste"></div>
+    </div>
   </section>
 
   <!-- ================= VIDÉOS ================= -->
@@ -264,7 +270,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
   <section data-vue="creer" hidden>
     <div class="creer-zone">
       <h2>Créer</h2>
-      <p class="soustitre">Le robot prend les meilleurs sujets pas encore traités.</p>
+      <p class="soustitre">Le robot prend les prochains sujets du catalogue, dans l'ordre (ou celui que tu choisis).</p>
       <h3>Combien de vidéos ?</h3>
       <div class="choix-nb" id="c-nb">
         <button type="button" data-n="1">1</button><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="3">3</button>
@@ -273,23 +279,15 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
       <input type="hidden" id="c-nombre" value="2">
       <h3>Quel format ?</h3>
       <div class="choix-fmt" id="c-fmts">
-        <button type="button" data-f="histoire"><span><b>🗺️ L'Histoire en cartes</b><small>Un empire, une guerre : les vraies frontières qui bougent</small></span></button>
+        <button type="button" data-f="histoire" aria-pressed="true"><span><b>🗺️ L'Histoire en cartes</b><small>Un empire, une guerre : les vraies frontières qui bougent</small></span></button>
         <button type="button" data-f="et_si"><span><b>🤔 Et si… ?</b><small>Un scénario scientifique, seconde par seconde</small></span></button>
-        <button type="button" data-f="buzz" aria-pressed="true"><span><b>🔥 Le buzz du jour</b><small>Reconstitution 3D de l'événement</small></span></button>
-        <button type="button" data-f="vrai_faux"><span><b>❓ Vrai ou faux ?</b><small>Une affirmation, puis la réponse</small></span></button>
-        <button type="button" data-f="chiffre"><span><b>🔢 Le chiffre fou</b><small>Un nombre expliqué en une minute</small></span></button>
-        <button type="button" data-f="region"><span><b>📍 Près de chez toi</b><small>Un sujet d'une ville française</small></span></button>
-        <button type="button" data-f="semaine"><span><b>🏆 3 actus de la semaine</b><small>Une seule vidéo, N°3 → N°1</small></span></button>
-        <button type="button" data-f="monde60"><span><b>🌍 Le monde en 60 s</b><small>Une seule vidéo, 4 actus du jour</small></span></button>
       </div>
-      <select id="c-format" hidden><option value="buzz">buzz</option><option value="vrai_faux">vrai_faux</option><option value="semaine">semaine</option>
-        <option value="chiffre">chiffre</option><option value="monde60">monde60</option><option value="region">region</option>
-        <option value="histoire">histoire</option><option value="et_si">et_si</option></select>
+      <select id="c-format" hidden><option value="histoire">histoire</option><option value="et_si">et_si</option></select>
       <div class="card" id="c-niche" hidden><h3 id="c-niche-titre">Prochains sujets</h3><div id="c-niche-liste" class="petit"></div></div>
       <p class="estim" id="c-estim"></p>
       <button class="btn primaire grand" id="c-serie">Lancer 2 vidéos</button>
       <details class="card" style="margin-top:18px"><summary>✍️ Écrire mon propre sujet</summary>
-        <label class="champ">Le sujet <span>Ex. « Un village autrichien change de nom après des moqueries »</span>
+        <label class="champ">Le sujet <span>Ex. « L'empire aztèque » ou « Et si la Terre tournait deux fois plus vite ? » (dans le format choisi ci-dessus)</span>
           <input type="text" id="c-libre" maxlength="200"></label>
         <button class="btn primaire" id="c-un">🎬 Créer cette vidéo</button>
       </details>
@@ -373,16 +371,12 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
     </div>
     <details class="card">
       <summary>🏪 Ma chaîne : logos et descriptif</summary>
-      <p class="petit muted">Photo de profil TikTok (appuie longuement sur une image pour l'enregistrer) :</p>
-      <div class="rang"><a href="marque/logo-a.png" target="_blank"><img src="marque/logo-a.png" alt="Logo A" width="90" height="90" style="border-radius:50%"></a>
-        <a href="marque/logo-b.png" target="_blank"><img src="marque/logo-b.png" alt="Logo B" width="90" height="90" style="border-radius:50%"></a>
-        <a href="marque/logo-c.png" target="_blank"><img src="marque/logo-c.png" alt="Logo C" width="90" height="90" style="border-radius:50%"></a></div>
-      <p class="petit muted">Nouvelle identité (12/12, Histoire en cartes + Et si… ?) : 4 propositions, choisis dans « Réglages » ci-dessous.</p>
+      <p class="petit muted">Photo de profil TikTok (appui long sur une image pour l'enregistrer) : 4 propositions, choisis-en une dans « Ma chaîne » ci-dessous.</p>
       <div class="rang"><a href="marque/logo-carte-blanche.png" target="_blank"><img src="marque/logo-carte-blanche.png" alt="Carte Blanche" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-atlas-fou.png" target="_blank"><img src="marque/logo-atlas-fou.png" alt="L'Atlas Fou" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-planete-curieuse.png" target="_blank"><img src="marque/logo-planete-curieuse.png" alt="Planète Curieuse" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-mappemonde.png" target="_blank"><img src="marque/logo-mappemonde.png" alt="Mappemonde Express" width="90" height="90" style="border-radius:50%"></a></div>
-      <p class="petit"><b>Nom :</b> Buzz Insolite<br><b>Bio :</b> <span id="bio">🔥 Les actus du monde entier qui font le buzz, expliquées en 1 minute ⚡</span>
+      <p class="petit"><b>Nom :</b> <span id="nom-chaine-aff">Buzz Insolite</span><br><b>Bio :</b> <span id="bio">🗺️ L'Histoire en cartes animées et les grands « Et si… ? » de la science, en 1 minute 🌍</span>
         <button class="btn mini" type="button" id="bio-copier">📋 Copier</button></p>
     </details>
     <details class="card">
@@ -392,7 +386,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <li>Touche « 📲 Installer l'application » en haut (ou menu ⋮ → « Installer l'application » / « Ajouter à l'écran d'accueil »).</li>
         <li>Pour ne pas retaper la clé GitHub : touche ci-dessous « Montrer le code », puis scanne-le avec l'appareil photo du téléphone.</li>
       </ol>
-      <p class="petit muted">Appui long sur l'icône : raccourcis 🔥 Buzz, ➕ Créer, 🎬 Vidéos. L'appli s'ouvre même sans réseau (dernières données gardées).</p>
+      <p class="petit muted">Appui long sur l'icône : raccourcis 🗺️ Sujets, ➕ Créer, 🎬 Vidéos. L'appli s'ouvre même sans réseau (dernières données gardées).</p>
       <div class="rang"><button class="btn" id="qr_montrer">📷 Montrer le code</button><button class="btn" id="qr_copier">🔗 Copier le lien</button></div>
       <div id="qr" hidden style="margin-top:10px"><div id="qr_img"></div>
         <p class="petit muted">Ce code contient ta clé : ne le montre à personne. Il se cache tout seul au bout de 2 minutes.</p>
@@ -403,7 +397,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <h3>🏪 Ma chaîne</h3>
         <label class="champ">Nom de la chaîne <input type="text" id="r-nom-chaine" maxlength="40"></label>
         <label class="champ">Logo dans les vidéos (en haut à droite) <select id="r-logo">
-          <option value="logo-a.png">Buzz Insolite (actuel)</option><option value="logo-carte-blanche.png">1. Carte Blanche</option>
+          <option value="logo-a.png">Ancien logo (Buzz Insolite)</option><option value="logo-carte-blanche.png">1. Carte Blanche</option>
           <option value="logo-atlas-fou.png">2. L'Atlas Fou</option><option value="logo-planete-curieuse.png">3. Planète Curieuse</option>
           <option value="logo-mappemonde.png">4. Mappemonde Express</option></select></label>
       </div>
@@ -427,12 +421,13 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <label class="champ">Machines qui fabriquent en même temps <span>une série de 6 vidéos avec 3 machines prend environ 2 fois 30 minutes</span>
           <input type="number" id="r-paralleles" min="1" max="5"></label>
         <label class="case"><input type="checkbox" id="r-cre-auto"> Créer une vidéo toute seule aux heures ci-dessous</label>
-        <label class="champ">Thème des vidéos créées toutes seules <span>les niches remplacent l'actualité</span>
-          <select id="r-niches"><option value="">🔥 L'actualité (buzz, vrai ou faux…)</option><option value="histoire">🗺️ L'Histoire en cartes</option>
+        <label class="champ">Thème des vidéos créées toutes seules <span>une vidéo par créneau, sujets pris dans l'ordre du catalogue</span>
+          <select id="r-niches"><option value="histoire">🗺️ L'Histoire en cartes</option>
             <option value="et_si">🤔 Et si… ?</option><option value="histoire,et_si">🗺️ + 🤔 les deux, à tour de rôle</option></select></label>
-        <label class="case"><input type="checkbox" id="r-series"> Séries : « Le chiffre du lundi » et « Vrai ou faux du vendredi » (1re vidéo du jour)</label>
+        <div hidden><label class="case"><input type="checkbox" id="r-series"> Séries : « Le chiffre du lundi » et « Vrai ou faux du vendredi » (1re vidéo du jour)</label>
         <div class="grille2"><label class="champ">1re heure <input type="time" id="r-cre-h1"></label>
           <label class="champ">2e heure <input type="time" id="r-cre-h2"></label></div>
+        </div><div hidden>
         <label class="champ">« Vrai ou faux ? » <select id="r-vf"><option value="0">jamais</option><option value="2">1 vidéo sur 2</option>
           <option value="3">1 vidéo sur 3</option><option value="5">1 vidéo sur 5</option></select></label>
         <label class="case"><input type="checkbox" id="r-semaine"> « Les 3 actus folles de la semaine » le dimanche (dernier créneau)</label>
@@ -441,8 +436,9 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <label class="champ">« Ça s'est passé près de chez toi » <select id="r-region"><option value="0">jamais</option><option value="5">1 vidéo sur 5</option>
           <option value="7">1 vidéo sur 7</option><option value="10">1 vidéo sur 10</option></select></label>
         <label class="case"><input type="checkbox" id="r-monde60"> « Le monde en 60 secondes » le samedi (dernier créneau)</label>
+        </div>
       </div>
-      <div class="card">
+      <div class="card" hidden>
         <h3>🔥 Détection du buzz</h3>
         <div class="grille2">
           <label class="champ">Vues minimum <input type="number" id="r-vues" min="0" step="50000"></label>
@@ -641,6 +637,24 @@ function carteSujet(s, rang = 0) {
       ${statut === "ignore" ? "" : `<button class="btn mini discret" data-a="sujet_ignorer" data-id="${esc(s.id)}">🙈 Ignorer ce sujet</button>`}
     </details></article>`;
 }
+// (12/12) la chaîne fait ses deux niches : l'onglet Sujets montre leurs catalogues (déjà faits barrés, un bouton par sujet)
+function rendreNiches() {
+  const N = D["niches.json"] || {}, faits = new Set(((D["file.json"] || {}).videos || []).filter(v => v.statut !== "ecartee").map(v => v.sujet_id));
+  const DESC = { histoire: "Un empire, une guerre : les vraies frontières de l'époque qui bougent sur la carte.",
+    et_si: "Un scénario scientifique raconté seconde par seconde, en motion design." };
+  let reste = 0;
+  $("#niches-vue").innerHTML = ["histoire", "et_si"].map(f => {
+    const cat = N[f] || [], libres = cat.filter(x => !faits.has(x.id)); reste += libres.length;
+    return `<article class="card"><h3>${FMT[f]}</h3><p class="muted petit">${DESC[f]}<br>${libres.length} sujets à faire sur ${cat.length}</p>
+      ${cat.map(x => faits.has(x.id) ? `<div class="muted petit">✅ <s>${esc(x.titre)}</s></div>`
+        : `<div class="rang" style="justify-content:space-between;margin:6px 0;flex-wrap:nowrap"><span class="petit">${esc(x.titre)}</span><button class="btn mini" type="button" data-niche="${esc(x.id)}" data-f="${f}">🎬 Créer</button></div>`).join("")
+        || `<p class="muted">Catalogue pas encore chargé.</p>`}</article>`;
+  }).join("");
+  $$("#niches-vue [data-niche]").forEach(b => b.onclick = () => creer({ sujet: b.dataset.niche, format: b.dataset.f }, "Vidéo lancée (environ 20 minutes)."));
+  $("#n-buzz").textContent = "";
+  const nom = ((D["reglages.json"] || {}).chaine || {}).nom;
+  if (nom) { $(".brand h1").textContent = nom; $("#nom-chaine-aff").textContent = nom; }
+}
 function rendreBuzz() {
   const B = D["buzz.json"] || {}, S = B.sujets || [];
   const R = D["reglages.json"]?.buzz || {};
@@ -654,7 +668,7 @@ function rendreBuzz() {
     || (fBuzz === "ignore" && ["sans_source", "echec"].includes(s.statut))).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
   $("#buzz-liste").innerHTML = liste.map(s => carteSujet(s, rang(s))).join("")
     || `<p class="muted">${S.length ? "Rien ici pour l'instant." : "Pas encore de sujet : touche « Chercher de nouveaux sujets »."}</p>`;
-  $("#n-buzz").textContent = S.filter(s => (s.statut || "nouveau") === "nouveau").length || "";
+  $("#n-buzz").textContent = "";
 }
 const NIV = { texte: "📝 Texte", voix: "🗣️ Voix", images: "🖼️ Images", video: "🎬 Vidéo finie", publication: "📤 Publication" };
 function bulletin(v) {
@@ -838,7 +852,7 @@ function rendrePrononciation() {
     <button class="btn mini" type="button" data-pr-suppr="${esc(mot)}" aria-label="Retirer ${esc(mot)}">✕</button></div>`).join("")
     || '<p class="petit muted">Aucun mot pour l\'instant.</p>';
 }
-function rendre() { rendrePrononciation(); rendreBuzz(); rendreVideos(); rendrePublication(); rendreStats(); rendreSante(); rendreJournal(); }
+function rendre() { rendrePrononciation(); rendreBuzz(); rendreNiches(); rendreVideos(); rendrePublication(); rendreStats(); rendreSante(); rendreJournal(); }
 
 // ---------------- réglages ----------------
 function remplirReglages() {
@@ -1091,7 +1105,7 @@ majCreer();
 $("#c-serie").onclick = () => { const f = $("#c-format").value, n = UNE_SEULE(f) ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
   creer({ nombre: String(n), format: f }, `${n} vidéo(s) lancée(s) (environ ${n * 14} minutes).`); };
 $("#c-un").onclick = () => { const t = $("#c-libre").value.trim(), f = $("#c-format").value; if (!t) return toast("Écris d'abord le sujet.");
-  creer({ libre: t, format: ["histoire", "et_si"].includes(f) ? f : "buzz" }, "Vidéo lancée (environ 15 minutes)."); };
+  creer({ libre: t, format: ["histoire", "et_si"].includes(f) ? f : "histoire" }, "Vidéo lancée (environ 15 minutes)."); };
 $("#c-essai").onclick = () => creer({ simulation: "1" }, "Essai lancé (environ 3 minutes).");
 
 async function envoyerBascule(a, id, msg) {

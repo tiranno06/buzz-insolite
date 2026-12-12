@@ -19,6 +19,14 @@ shutil.copytree(os.path.join(RACINE, "docs"), os.environ["ROBOT_DOCS"])
 
 from robot import buzz, commande, ecrire, publication_auto, voix  # noqa: E402
 from robot.commun import PARIS, lire, reglages  # noqa: E402
+import robot.commun as _commun  # noqa: E402
+
+
+def reglages_actualite():
+    """(12/12) La chaîne est passée à ses niches : les tests de l'ACTUALITÉ (buzz, séries, reprises) gardent les réglages
+    d'avant (réglages par défaut du code), quel que soit le fichier reglages.json du site."""
+    vrai = _commun.lire
+    return mock.patch.object(_commun, "lire", lambda nom: {} if nom == "reglages.json" else vrai(nom))
 
 
 class TestCalage(unittest.TestCase):
@@ -108,7 +116,8 @@ class TestBuzz(unittest.TestCase):
 
 class TestTextes(unittest.TestCase):
     def test_hashtags(self):
-        R = reglages()
+        with reglages_actualite():
+            R = reglages()
         h = ecrire.hashtags({"hashtags": ["NASA", "mars planète"]}, {"hashtags_viraux": ["fyp", "espace"], "hashtags": []}, R)
         self.assertEqual(h[:3], ["#nasa", "#marsplanète", "#espace"])
         self.assertIn("#insolite", h)
@@ -198,7 +207,8 @@ class TestNouveautes(unittest.TestCase):
         self.assertEqual(stats.rapprocher(nos, tiktok)["a"]["id"], "99")
 
     def test_format_auto(self):
-        R = reglages()
+        with reglages_actualite():
+            R = reglages()
         dimanche = datetime.datetime(2026, 11, 29, 16, 20, tzinfo=PARIS)
         self.assertEqual(publication_auto.format_auto(R, dimanche, "16:15"), "semaine")
         # (la rotation compte les créations réelles de garde.json : le résultat dépend des données du jour)
@@ -800,8 +810,10 @@ class TestReprisesDesCreationsCoupees(unittest.TestCase):
         depot.enregistrer = lambda f, m, **k: f()
         ecrire_donnees("garde.json", {"en_attente": []})
         ecrire_donnees("buzz.json", {"sujets": [{"id": "nv", "titre": "Affaire Nvidia", "statut": "en_cours"}]})
+        self.actu = reglages_actualite(); self.actu.start()
 
     def tearDown(self):
+        self.actu.stop()
         depot.en_ligne, depot.enregistrer, publication_auto.creations_coupees, publication_auto.noter = self.anciens
         for f, d in self.sauve.items():
             if d is not None:
