@@ -91,7 +91,8 @@
   "49002244798/creer (1, histoire-05707ac084)": {
    "le": "2026-12-12T18:46:37+01:00",
    "quoi": "histoire-05707ac084",
-   "relance": false
+   "relance": true,
+   "annulee_par_auteur": true
   }
  }
 }
