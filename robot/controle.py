@@ -622,7 +622,7 @@ from .listes_de_reference import texte_lois as _texte_lois  # noqa: E402
 CONSIGNE_3D += "\n" + _texte_lois() + "\nUne de ces erreurs bien visible = « incoherent » (« flotte » pour un objet en l'air)."
 
 
-CONSIGNE_MOTION = """Tu contrôles une vidéo TikTok d'actualité en MOTION DESIGN (planches animées : silhouette dessinée d'une
+CONSIGNE_MOTION = """Tu contrôles une vidéo TikTok en MOTION DESIGN (planches animées : silhouette dessinée d'une
 personne avec son nom, bulle de citation, chiffres, puce, flèche entre deux pays, horloge, liste). Ce n'est PAS une scène 3D :
 le fond animé, les silhouettes simples et les grands textes sont VOULUS. Pour chaque image on te donne la phrase dite. Signale
 seulement les VRAIS défauts visibles :

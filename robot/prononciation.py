@@ -243,7 +243,7 @@ def _refs_texte(noms):
 # ------------------------------------------------------------------ noms étrangers de TOUTES les langues, avant la 1re prise
 # (27/11, l'auteur : « Ring Road a une mauvaise phonétique… la bonne prononciation pour toutes les langues principales ») :
 # l'IA dit pour chaque nom sa langue et comment un journaliste français le prononce ; eSpeak-NG (100+ langues) en secours.
-CONSIGNE_ETRANGERS = """Une voix de synthèse FRANÇAISE va lire ce texte d'actualité. Repère chaque nom propre ou mot qui n'est pas
+CONSIGNE_ETRANGERS = """Une voix de synthèse FRANÇAISE va lire ce texte. Repère chaque nom propre ou mot qui n'est pas
 français (lieux, personnes, organisations, expressions anglaises, arabes, espagnoles, chinoises…). Pour chacun, donne sa langue
 (code ISO : en, ar, es, de, it, pt, ru, zh, ja, tr, nl, pl, uk, hi…) et comment un journaliste FRANÇAIS le prononce à la radio,
 écrit en lettres françaises qu'une voix française lira juste (ex. « Ring Road » → « Rinng Rôde », « Mostafa Madbouly » →

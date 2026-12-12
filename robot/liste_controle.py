@@ -294,6 +294,8 @@ def jour_faux(t):
     m = DATE_COMPLETE.search(_plat(t))
     if not m:
         return None
+    if int(m.group(4)) < 1583:            # (12/12, Histoire) avant le calendrier grégorien : jour impossible à recalculer
+        return None
     try:
         vrai = JOURS[calendar.weekday(int(m.group(4)), MOIS.index(m.group(3)) + 1, int(m.group(2)))]
     except ValueError:

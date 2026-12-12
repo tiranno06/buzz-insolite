@@ -81,7 +81,7 @@ PROPRES = ("personne", "duree", "lieu", "contraste", "duel", "trajet", "reseau",
 NARRATIVES = ("trajet", "reseau", "audition", "argent", "document", "chronologie", "mot")   # (06/12) formes qui RACONTENT
 FORMES = PROPRES + MO.FORMES
 
-CONSIGNE = """Tu es motion designer d'une chaîne TikTok d'actualité. La vidéo n'a PAS de reconstitution 3D : elle est
+CONSIGNE = """Tu es motion designer d'une chaîne TikTok (actualité, histoire, « Et si… ? »). La vidéo n'a PAS de reconstitution 3D : elle est
 ENTIÈREMENT en motion design plein écran. RÈGLE PRINCIPALE : TOUT CE QUI EST DIT EST MONTRÉ. Chaque phrase a SA planche
 (1 phrase par planche ; 2 seulement si ce sont deux phrases très courtes sur la même chose) et la planche MONTRE ce que la
 phrase dit : qui, quoi, où, combien, vers où, avec qui — jamais une silhouette seule, jamais un pictogramme vague.

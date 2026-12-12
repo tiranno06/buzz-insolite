@@ -1857,3 +1857,23 @@ loupe jaune, `outils/logos_niches.py` : `logo_curieuse_terre`, `icone_curieuse_t
 `commun.REGLAGES_DEFAUT`) : logo en haut à droite des vidéos, nom dans l'en-tête du site, manifeste, onglet Ma chaîne. Pastille
 des vidéos = nom de la chaîne en majuscules (`realisateur._etiquette`, plus « BUZZ INSOLITE ») sauf étiquette de la niche
 (HISTOIRE, ET SI… ?) ou d'un drame. Bio, pseudos à essayer et commentaire épinglé : `docs/marque/LISEZMOI.md`.
+
+## Tout le robot adapté aux deux niches (12/12, l'auteur : « adapter tous nos outils, toutes les IA et absolument tout le reste »)
+- **Voix des dates et chiffres romains** (`nombres.dates_et_romains`, au début de `dire_les_nombres`) : « Louis XIV » → « Louis
+  quatorze », « XIIIe siècle » → « treizième siècle », « Napoléon Ier » → « premier », « 52 av. J.-C. » → « avant Jésus-Christ »,
+  « -221 » → « 221 avant Jésus-Christ » (jamais devant °C, %, km), « (1939-1945) » → « de 1939 à 1945 » ; « Le », « De »,
+  « Vitamine C » intacts (une lettre seule n'est un chiffre romain que si c'est I, V ou X). Les sous-titres restent écrits.
+- **Noms historiques** : section « histoire » de `robot/donnees/phonetique_monde.json` (Gengis Kane, Témoudjine, Khorezme,
+  Ténotchtitlane, Peurl Arbeur, Tchik-chouloub… ; Charlemagne, Samarcande… gardés tels quels).
+- **Chaque IA sait ce qu'est la vidéo** : `niches.contexte(format)` → `ia.CONTEXTE` (posé au début de `principal.fabriquer`),
+  ajouté au message système de CHAQUE appel (`demander_json`, `regarder_json`) : pas d'actualité, Wikipédia = la référence,
+  dates anciennes / frontières approximatives / chiffres estimés / conséquences hypothétiques = normaux. Consignes du
+  rédacteur en chef, du motion design, du dossier, de la voix… ne disent plus « actualité » seulement. Dossier du sujet aussi
+  pour les niches (`ecrire`).
+- **Règles de l'actualité sautées pour l'histoire** : vie privée (`texte_propre.vie_privee`), titre qui « accuse »
+  (« l'assassinat de César » est un fait) ; jour de la semaine jamais recalculé avant 1583 (`liste_controle.jour_faux`).
+- **Musique** : histoire = épique, « Et si » = suspense quand l'IA dit « neutre » (`ecrire.normaliser`).
+- **Couverture** (`couverture.instant_fort`) : histoire = la carte qui montre le plus de territoires ; « Et si » = la 2e planche.
+- **Santé et essai de la nuit** : buzz coupé (`buzz.actif()` faux) → Wikipédia FR / EN et frontières de l'époque essayées
+  (`sante.verifier_sources_niches`, `essai_nuit`) au lieu de la presse, des vidéos libres et des comptes TikTok ; site : carte
+  « Comptes TikTok » cachée. Tests : `tests/test_niches_adaptation.py`.

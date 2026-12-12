@@ -221,3 +221,32 @@ if __name__ == "__main__":                                   # python -m robot.n
     from .commun import ecrire
     ecrire("niches.json", pour_le_site())
     print({f: len(v) for f, v in pour_le_site().items()})
+
+
+# (12/12) ce que la vidéo EST, donné à CHAQUE IA de la fabrication (ia.CONTEXTE, posé par principal.fabriquer) : sans lui,
+# l'écrivain, le vérificateur, le rédacteur en chef et les contrôles jugeaient une vidéo d'histoire comme une actualité
+# (« date dans le passé », « chiffre non confirmé par la presse », « frontières fausses »).
+CONTEXTE = {
+    "histoire": """
+
+CETTE VIDÉO N'EST PAS UNE ACTUALITÉ : c'est « L'Histoire en cartes » (chaîne Curieuse Terre), un épisode d'HISTOIRE raconté sur
+une carte animée. Les sources sont des pages d'encyclopédie (Wikipédia), pas des articles de presse : elles sont la référence,
+jamais ta mémoire. NORMAL dans ce format : dates anciennes (« 52 av. J.-C. », « XIIIe siècle »), noms anciens de lieux et de
+peuples (Perse, Gaule, Byzance, Khwarezm), frontières DESSINÉES d'après une base de données historique (donc approximatives),
+image satellite d'aujourd'hui sous ces frontières, année affichée en très gros. Les chiffres anciens (armées, morts, surfaces)
+varient selon les historiens : une estimation des sources dite avec « environ » ou « selon les historiens » n'est pas une erreur.
+Une guerre ou un massacre se raconte sans détail sanglant.""",
+    "et_si": """
+
+CETTE VIDÉO N'EST PAS UNE ACTUALITÉ : c'est « Et si… ? » (chaîne Curieuse Terre), un SCÉNARIO scientifique imaginaire raconté
+dans le temps, en motion design. Les sources sont des pages d'encyclopédie (Wikipédia) : elles sont la référence. NORMAL dans ce
+format : conditionnel, conséquences hypothétiques prudentes qui découlent d'un fait des sources (« probablement », « selon les
+scientifiques »), échelles de temps énormes (« dans un million d'années »), dessins simples. Un DÉFAUT = un fait scientifique
+faux (chiffre, loi physique, date), une catastrophe inventée sans appui dans les sources, ou un scénario présenté comme une
+vraie nouvelle.""",
+}
+
+
+def contexte(format_):
+    """Texte ajouté à la consigne de chaque IA pour une vidéo de cette niche ("" hors des niches)."""
+    return CONTEXTE.get(format_ or "", "")

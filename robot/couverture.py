@@ -117,7 +117,20 @@ def instant_fort(sb):
     if acc:
         return min(acc["fin"] - 0.2, acc["debut"] + INSTANT_FORT_S)
     s3d = next((s for s in scenes if s.get("type") == "3d"), None)
-    return min(s3d["fin"] - 0.2, s3d["debut"] + 2.5) if s3d else INSTANT_FORT_S
+    if s3d:
+        return min(s3d["fin"] - 0.2, s3d["debut"] + 2.5)
+    # (12/12, niche « L'Histoire en cartes ») : la carte qui montre le plus de territoires, en son milieu (frontières posées)
+    cartes = [s for s in scenes if s.get("type") == "carte" and s.get("formes") and s.get("fin", 0) > s.get("debut", 0)]
+    if cartes:
+        c = max(cartes, key=lambda s: (len(s.get("formes") or []), -s.get("debut", 0)))
+        return min(c["fin"] - 0.2, (c["debut"] + c["fin"]) / 2)
+    # (12/12, « Et si… ? » en motion design) : la 2e planche bien posée (la 1re = l'accroche, souvent un seul mot)
+    for s in scenes:
+        pl = [p for p in (s.get("planches") or []) if p.get("fin", 0) > p.get("debut", 0)]
+        if s.get("type") == "explication" and pl:
+            p = pl[1] if len(pl) > 1 else pl[0]             # les planches sont datées depuis le début de leur scène
+            return s.get("debut", 0) + min(p["fin"] - 0.2, p["debut"] + 1.6)
+    return INSTANT_FORT_S
 
 
 def fond_propre(sb, dossier, journal=print):

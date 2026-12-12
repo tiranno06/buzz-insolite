@@ -22,7 +22,7 @@ import re
 
 from . import ia
 
-CONSIGNE = """Tu es documentaliste pour une chaîne TikTok d'actualité. On te donne des articles de presse sur UN sujet.
+CONSIGNE = """Tu es documentaliste pour une chaîne TikTok. On te donne des articles (presse, ou encyclopédie pour l'histoire et la science) sur UN sujet.
 Prépare le DOSSIER du sujet, SEULEMENT avec ce que disent les articles (rien d'inventé, rien de supposé), EN FRANÇAIS :
 - "essentiel" : le fait central en 1 phrase simple ;
 - "pourquoi" : pourquoi c'est important ou pourquoi ça fait réagir, en 1 ou 2 phrases simples (l'enjeu, ce qui est grave
@@ -42,7 +42,7 @@ Prépare le DOSSIER du sujet, SEULEMENT avec ce que disent les articles (rien d'
 Réponds uniquement en JSON : {"essentiel":…, "pourquoi":…, "personnes":[…], "termes":[…], "contexte":[…],
 "chronologie":[…], "points":[…], "citations":[…], "suite":…}"""
 
-CONSIGNE_MANQUES = """On te donne le texte d'une vidéo d'actualité (phrases numérotées) et le DOSSIER du sujet.
+CONSIGNE_MANQUES = """On te donne le texte d'une vidéo (phrases numérotées) et le DOSSIER du sujet.
 Dis ce qui MANQUE au texte pour qu'un spectateur qui ne connaît rien au sujet comprenne tout :
 - "points" : les numéros des POINTS CLÉS du dossier que le texte ne raconte pas (même dit autrement = raconté) ;
 - "personnes" : les noms de personnes CITÉES dans le texte sans qu'on dise qui elles sont ;
@@ -154,7 +154,7 @@ tout compris et appris quelque chose. Utilise le DOSSIER DU SUJET :
   par des mots simples ;
 - une phrase dit POURQUOI c'est important (l'enjeu), juste après l'accroche ou le contexte ;
 - utilise au moins une VRAIE citation du dossier, entre guillemets « … », avec qui l'a dite ;
-- avant la question finale, dis ce qui va se passer ENSUITE (la suite du dossier), si elle est connue ;
+- avant la question finale, dis ce qui va se passer ENSUITE (la suite du dossier), si le dossier en donne une ;
 - jamais une phrase vague (« des révélations explosives », « une tempête politique ») sans dire LESQUELLES.{longueur}"""
 
 

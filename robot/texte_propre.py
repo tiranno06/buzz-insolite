@@ -256,7 +256,11 @@ VIE_PRIVEE = {
 
 
 def vie_privee(script, articles):
-    """Phrases sur la vie privée NON confirmées par deux articles au moins : [(phrase, sujet)]."""
+    """Phrases sur la vie privée NON confirmées par deux articles au moins : [(phrase, sujet)].
+    (12/12) Niche « L'Histoire en cartes » : des personnages morts depuis des siècles, racontés par l'encyclopédie ; la
+    santé de Louis XIV ou la mort de Cléopâtre ne sont pas de la vie privée."""
+    if script.get("format") == "histoire":
+        return []
     textes = {}
     for a in articles or []:
         cle = str(a.get("media") or a.get("source") or a.get("url") or len(textes))

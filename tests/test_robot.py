@@ -1256,7 +1256,7 @@ class TestPrononciation(unittest.TestCase):
         self.assertIn("fifa", t)
         self.assertIn("dix-huit heures trente", t)
         self.assertIn("numéro trois", t)
-        self.assertIn("XIV", t)
+        self.assertIn("Louis quatorze", t)          # (12/12) chiffres romains lus
         self.assertIn("pour cent", t)
         self.assertEqual(P.pour_voix("le 1er et la 2e", {}), "le premier et la deuxième")
 

@@ -86,9 +86,10 @@
    "relance": false
   },
   "48956799502/creer (1, histoire-05707ac084)": {
-   "le": "2026-12-12T10:34:33+01:00",
+   "le": "2026-12-12T09:40:00Z",
    "quoi": "histoire-05707ac084",
-   "relance": false
+   "relance": true,
+   "annulee_par_auteur": true
   }
  }
 }

@@ -67,7 +67,20 @@ def main():
             except Exception as e:
                 derniere = e
         raise derniere
-    res.append(_essai("Téléchargement d'une vidéo TikTok d'origine", tiktok))
+    from . import buzz
+    if buzz.actif():
+        res.append(_essai("Téléchargement d'une vidéo TikTok d'origine", tiktok))
+    else:                                        # (12/12) niches : plus de vidéo d'origine ; sources des niches essayées
+        from . import frontieres, sources
+
+        def niches_sources():
+            a = sources.article_wikipedia("Empire mongol", "fr", maxi=2000, journal=lambda *x: None)
+            if not a:
+                raise RuntimeError("Wikipédia ne répond pas")
+            return f"Wikipédia lue ; {len(frontieres.noms(1279))} territoires sur la carte de 1279"
+        res.append(_essai("Sources des niches (Wikipédia, frontières de l'époque)", niches_sources))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=duration=4:size=1280x720:rate=30",
+                        video], check=False)
 
     image = os.path.join(d, "image.jpg")
 

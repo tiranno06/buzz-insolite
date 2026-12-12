@@ -35,7 +35,7 @@ Liste vide s'il n'y a rien à corriger."""
 from .listes_de_reference import texte_deontologie as _texte_deontologie, texte_lois as _texte_lois  # noqa: E402
 CONSIGNE_REALISATEUR += "\n" + _texte_lois() + "\n" + _texte_deontologie()
 
-CONSIGNE_CHEF = """Tu es rédacteur en chef d'une chaîne TikTok d'actualité. Voici le texte dit dans une vidéo et 6 images prises
+CONSIGNE_CHEF = """Tu es rédacteur en chef d'une chaîne TikTok (actualité, histoire, « Et si… ? »). Voici le texte dit dans une vidéo et 6 images prises
 dans l'ordre. Dis s'il y a un défaut GRAVE qui empêche de publier : fait faux ou absurde dans le texte, image vide / noire / cassée,
 objet qui flotte en l'air, image qui contredit clairement le texte, texte illisible ou qui cache tout, contenu choquant (corps,
 sang). Une maquette 3D simple et colorée est NORMALE. Le nom de la chaîne et son logo en haut ne sont jamais un défaut.
@@ -51,9 +51,9 @@ Réponds uniquement en JSON :
 # (06/12) règles de déontologie : un manquement net (détail inventé, vie privée, image prise pour une vraie) = défaut « texte »
 CONSIGNE_CHEF += "\n" + _texte_deontologie()
 
-CONSIGNE_CONFIRMER = """Un relecteur dit qu'une phrase d'une vidéo d'actualité a un défaut GRAVE. Vérifie avec les extraits
+CONSIGNE_CONFIRMER = """Un relecteur dit qu'une phrase d'une vidéo a un défaut GRAVE. Vérifie avec les extraits
 d'articles. Si les articles disent la même chose que la phrase (même fonction, même date, même chiffre), le relecteur SE TROMPE :
-ses connaissances peuvent être anciennes, les articles sont la vérité du jour. Le défaut est réel seulement si les articles
+ses connaissances peuvent être anciennes, les articles (presse du jour, ou encyclopédie pour l'histoire) sont la vérité. Le défaut est réel seulement si les articles
 contredisent la phrase, si la phrase est absurde, hors sujet, ou si elle contredit une autre phrase de la vidéo.
 Réponds uniquement en JSON : {"reel": true|false, "pourquoi": "..."}"""
 

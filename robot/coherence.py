@@ -140,7 +140,7 @@ def question_finale(script):
     return q
 
 
-CONSIGNE_SANS_QUESTION = """Cette phrase d'une vidéo d'actualité est une question posée au public AU MILIEU de la vidéo. Il ne doit
+CONSIGNE_SANS_QUESTION = """Cette phrase d'une vidéo est une question posée au public AU MILIEU de la vidéo. Il ne doit
 y avoir qu'UNE question, à la fin. Remplace-la par UNE phrase d'information de même longueur, tirée UNIQUEMENT des articles
 (un fait précis : témoignage, détail du lieu, conséquence), sans question ni tutoiement, au présent, en français simple.
 Réponds uniquement en JSON : {"ecrit": "phrase avec les nombres en chiffres", "voix": "même phrase, nombres en lettres"}"""

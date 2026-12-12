@@ -196,6 +196,8 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     d'une étape, ce qui est fait est gardé aussi (voix des phrases déjà dites, images déjà trouvées, écrans déjà montés).
     `secours` (dernière tentative) : voix Kokoro, pas de regard de l'IA sur les images."""
     E = etat if etat is not None else {}
+    from . import niches as _niches                       # (12/12) chaque IA sait ce qu'est la vidéo (niche, pas actualité)
+    ia.CONTEXTE = _niches.contexte(format_ or sujet.get("niche"))
     if "vid" not in E:
         vid = f"{maintenant():%Y%m%d-%H%M%S}" + (f"-{os.environ['MACHINE']}" if os.environ.get("MACHINE") else "")
         E.update(vid=vid, dossier=os.path.join(SORTIE, vid), t0=time.time(), B=controle.Bulletin(), faites=[])

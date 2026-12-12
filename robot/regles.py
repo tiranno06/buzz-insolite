@@ -230,7 +230,7 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     # (06/12, Nvidia r6) titre qui accuse à tort, mot qui n'existe pas, « réintégration » sans le départ, planches fausses
     from . import defauts as DF
     for nom in ("titre", "description"):
-        if DF.titre_accusateur(script.get(nom)):
+        if script.get("format") != "histoire" and DF.titre_accusateur(script.get(nom)):   # (12/12) « l'assassinat de César » = un fait
             pb.append(dict(regle="titre_accusateur", ecran=None, champ=nom,
                            message=f"{nom} qui présente une accusation grave comme un fait : « {str(script.get(nom))[:60]} »"))
     for i, p in enumerate(ph):

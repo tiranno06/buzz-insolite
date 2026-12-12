@@ -182,7 +182,7 @@ def ecrire(sujet, articles, journal=print, format_="buzz", dossier=None):
     fam = famille_du_sujet(sujet, articles)
     journal(f"  famille du sujet : {fam} (récit « {familles.info(fam)['recit']} »)")
     trame = familles.consigne(fam) if format_ in ("buzz", "region") else ""
-    profondeur = D.consigne(dossier) if format_ in ("buzz", "region", "chiffre") else ""
+    profondeur = D.consigne(dossier) if format_ in ("buzz", "region", "chiffre", "histoire", "et_si") else ""   # (12/12) niches aussi
     d, qui = ia.demander_json(CONSIGNE + FORMATS.get(format_, "") + trame + profondeur, texte, temperature=0.7, max_tokens=8000,
                               journal=journal, grand=True)
     d["famille"] = fam
@@ -276,6 +276,8 @@ def normaliser(d, sujet, format_, qui, journal=print):
     texte_dit = " ".join(p["ecrit"] for p in phrases)
     d["famille"] = familles.famille_verifiee(d.get("famille"), d)
     d["humeur"] = familles.humeur(d["famille"], texte_dit, d.get("humeur"))   # jamais de musique joyeuse sur un drame
+    if format_ in ("histoire", "et_si") and d["humeur"] == "neutre":   # (12/12) niches : épopée historique, suspense du « Et si »
+        d["humeur"] = "epique" if format_ == "histoire" else "tension"
     d["auteur_ia"] = qui
     d["hashtags"] = liste_hashtags(d.get("hashtags"))
     journal(f"  texte écrit par {qui} : {len(phrases)} phrases")

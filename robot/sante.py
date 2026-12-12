@@ -77,7 +77,9 @@ def quotas_ia(videos):
 
 
 def verifier_sources():
-    from . import images, sources
+    from . import buzz, images, sources
+    if not buzz.actif():                         # (12/12) chaîne passée à ses niches : leurs vraies sources
+        return verifier_sources_niches()
     tests = [
         ("Presse (Bing Actualités)", lambda: f"{len(sources.bing('France', n=5))} articles"),
         ("PeerTube (vidéos libres)", lambda: f"{len(images._cand_peertube('Paris', print))} vidéos"),
@@ -87,6 +89,23 @@ def verifier_sources():
     ]
     if os.environ.get("VIMEO_TOKEN"):
         tests.append(("Vimeo (vidéos libres)", lambda: f"{len(images._cand_vimeo('Paris', print))} vidéos"))
+    return [_ok(n, f) for n, f in tests]
+
+
+def verifier_sources_niches():
+    """(12/12) Sources des niches « l'Histoire en cartes » et « Et si… ? » : pages Wikipédia (français, anglais) et frontières
+    de l'époque (historical-basemaps). La presse, les vidéos libres et les comptes TikTok ne servent plus."""
+    from . import frontieres, sources
+
+    def page(titre, langue):
+        a = sources.article_wikipedia(titre, langue, maxi=2000, journal=lambda *x: None)
+        if not a or len(a.get("texte") or "") < 300:
+            raise RuntimeError("page vide ou refusée")
+        return f"« {a['titre']} » lue"
+    tests = [("Wikipédia en français (sources de l'histoire et des « Et si »)", lambda: page("Empire mongol", "fr")),
+             ("Wikipédia en anglais", lambda: page("Mongol Empire", "en")),
+             ("Frontières de l'époque (historical-basemaps)",
+              lambda: f"{len(frontieres.annees())} cartes du monde, {len(frontieres.noms(1279))} territoires en 1279")]
     return [_ok(n, f) for n, f in tests]
 
 
@@ -414,7 +433,8 @@ def main():
         if ia.a_cle(f):
             journal(f"  modèles {f} : texte {', '.join(ia.modeles(f)) or 'aucun'} ; images {', '.join(ia.modeles(f, vision=True)) or 'aucun'}")
     ias, sources_, buffer_ = verifier_ia(), verifier_sources(), verifier_buffer()
-    series, pauses = comptes_et_pauses(precedent)
+    from . import buzz
+    series, pauses = comptes_et_pauses(precedent) if buzz.actif() else ({}, dict(reglages()["buzz"].get("en_pause") or {}))
     videos = (lire("file.json") or {}).get("videos") or []
     # création automatique en pause (27/11 : nouveau style en cours de mise au point) : aucune vidéo refaite toute seule
     en_pause = not (reglages().get("creation") or {}).get("auto", True)

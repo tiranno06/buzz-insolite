@@ -239,6 +239,11 @@ def _noter_restant(st, entetes):
         pass
 
 
+# (12/12, niches « l'Histoire en cartes » et « Et si… ? ») : ce que la vidéo EST (pas une actualité, sources = encyclopédie,
+# ce qui est normal pour ce format) ; posé par principal.fabriquer et ajouté à la consigne de CHAQUE IA, comme la date du jour
+CONTEXTE = ""
+
+
 def date_du_jour():
     """(Gizeh r15 du 29/11 : le rédacteur en chef a bloqué la vidéo car « 25 novembre 2026 est dans le futur » : les IA
     croient vivre à la date de leurs connaissances) : la VRAIE date est donnée à chaque IA."""
@@ -271,7 +276,7 @@ def ordre_des_essais(exclure=(), grand=False):
 def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(), journal=print, grand=False):
     """Pose la question à la première IA gratuite qui répond. Renvoie (objet JSON, « fournisseur:modèle »).
     grand=True : les grands modèles d'abord (texte, dossier, scénario : ce qui fait la qualité de la vidéo)."""
-    messages = [{"role": "system", "content": consigne + date_du_jour()}, {"role": "user", "content": texte}]
+    messages = [{"role": "system", "content": consigne + date_du_jour() + CONTEXTE}, {"role": "user", "content": texte}]
     derniere = "aucune clé d'IA gratuite (secrets MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)"
     essais = ordre_des_essais(exclure, grand)
     for fourn in dict.fromkeys(f for f, _ in essais):
@@ -336,7 +341,7 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
     de tous les fournisseurs avec des pauses de 15 s → la vidéo est restée bloquée plus d'une heure)."""
     fin = time.time() + delai if delai else None
     contenu = [{"type": "text", "text": texte}] + [{"type": "image_url", "image_url": {"url": _image_b64(c)}} for c in images[:5]]
-    messages = [{"role": "system", "content": consigne + date_du_jour()}, {"role": "user", "content": contenu}]
+    messages = [{"role": "system", "content": consigne + date_du_jour() + CONTEXTE}, {"role": "user", "content": contenu}]
     derniere = "aucune IA qui voit les images (GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY)"
     essais = [(f, m) for f in VISION_ORDRE if a_cle(f) and f not in exclure and f not in _SAUTES
               for m in modeles(f, vision=True)]

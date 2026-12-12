@@ -56,6 +56,75 @@ def _feminin(mot):
         return False
 
 
+# (12/12, niche « l'Histoire en cartes ») : la voix lisait « Louis XIV », « XIIIe siècle », « 52 av. J.-C. » lettre par
+# lettre. Chiffres romains, siècles, ères et intervalles d'années mis en mots AVANT les nombres (les sous-titres gardent
+# l'écriture d'origine : seule la voix change).
+ROMAINS = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+ORDINAUX = {1: "premier", 2: "deuxième", 3: "troisième", 4: "quatrième", 5: "cinquième", 9: "neuvième"}
+
+
+def romain(s):
+    """Valeur d'un chiffre romain bien formé (« XIV » → 14), sinon None."""
+    if not s or not re.fullmatch(r"M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})", s):
+        return None
+    n, avant = 0, 0
+    for c in reversed(s):
+        v = ROMAINS[c]
+        n, avant = (n - v, avant) if v < avant else (n + v, v)
+    return n or None
+
+
+def ordinal(n):
+    """3 → « troisième », 21 → « vingt-et-unième », 1 → « premier »."""
+    if n == 1:
+        return "premier"
+    mots = en_lettres(n)
+    if mots.endswith("s") and (mots.endswith("cents") or mots.endswith("vingts")):
+        mots = mots[:-1]                             # deux cents → deux centième
+    if mots.endswith("e"):
+        mots = mots[:-1]                             # quatre, treize, trente → quatrième, treizième, trentième
+    elif mots.endswith("f"):
+        mots = mots[:-1] + "v"                       # neuf → neuvième
+    elif mots.endswith("q"):
+        mots += "u"                                  # cinq → cinquième
+    return mots + "ième"
+
+
+def dates_et_romains(t):
+    """Siècles, souverains, ères (av. / apr. J.-C.), années négatives et intervalles d'années, dits avec des mots."""
+    ere = r"(?:\s*(av(?:ant|\.)?\s*J\.?-?\s?C\.?|apr(?:ès|\.)?\s*J\.?-?\s?C\.?))"
+    def dit_ere(x):
+        return "avant Jésus-Christ" if x.lower().startswith("av") else "après Jésus-Christ"
+    # ordinaux romains : « XIIIe siècle », « IIIe Reich », « Ier », « Ire », « IIe République »
+    def ordre(m):
+        n = romain(m.group(1))
+        if not n or (len(m.group(1)) == 1 and m.group(1) not in "IVX"):   # « Le », « Ce », « De » ne sont pas des nombres
+            return m.group(0)
+        if m.group(2) in ("er", "re", "ère") and n == 1:
+            return "première" if m.group(2) != "er" else "premier"
+        return ordinal(n)
+    t = re.sub(r"\b([IVXLCDM]+)(er|re|ère|e|ème)\b", ordre, t)
+    # souverains et papes : « Louis XIV », « Elizabeth II », « Charles V » (un I / C / D / M / L seul n'est jamais pris)
+    def roi(m):
+        r = m.group(2)
+        n = romain(r)
+        if not n or (len(r) == 1 and r not in "VX"):
+            return m.group(0)
+        return f"{m.group(1)} {en_lettres(n)}"
+    t = re.sub(r"\b([A-ZÀ-Ý][a-zà-ÿ]+(?:-[A-ZÀ-Ý][a-zà-ÿ]+)?)\s+([IVXLCDM]{1,6})\b(?![\w'’-])", roi, t)
+    # années avec leur ère : « 52 av. J.-C. », « -221 » (année négative en début de groupe)
+    t = re.sub(r"(\d[\d\s  ]*)" + ere, lambda m: f"{m.group(1).strip()} {dit_ere(m.group(2))}", t)
+    t = re.sub(r"(?<![\w\d])[-−–](\d{2,4})\b(?!\s*(?:°|%|km|m\b))",
+               lambda m: f"{m.group(1)} avant Jésus-Christ", t)
+    # intervalles d'années : « (1939-1945) », « 1219-1221 » → « de 1939 à 1945 »
+    t = re.sub(r"\((\d{3,4})\s*[-–]\s*(\d{3,4})\)", r"(de \1 à \2)", t)
+    t = re.sub(r"(?<![\d,])\b(\d{3,4})\s*[-–]\s*(\d{3,4})\b", r"\1 à \2", t)
+    # « 1,5 million » → « un million et demi »
+    t = re.sub(r"\b(\d+),5\s+(million|milliard)s?\b", lambda m: f"{m.group(1)} {m.group(2)}s et demi"
+               if m.group(1) != "1" else f"un {m.group(2)} et demi", t)
+    return t
+
+
 def dire_les_nombres(texte):
     """Remplace dans un texte les nombres écrits en chiffres (« 16 000 », « 3,5 », « 99/100 », « 2027 ») par des mots."""
     def un(m):
@@ -72,7 +141,8 @@ def dire_les_nombres(texte):
             mots += " virgule " + " ".join(UNITES[int(c)] for c in m.group(2)) if len(m.group(2)) > 2 else \
                 " virgule " + en_lettres(int(m.group(2)))
         return mots if brut else brut
-    t = re.sub(r"(\d+)\s?/\s?(\d+)", lambda m: f"{m.group(1)} sur {m.group(2)}", texte)
+    t = dates_et_romains(texte)
+    t = re.sub(r"(\d+)\s?/\s?(\d+)", lambda m: f"{m.group(1)} sur {m.group(2)}", t)
     t = re.sub(r"(\d+)\s?%", r"\1 pour cent", t)
     for unite, mot in (("km", "kilomètres"), ("kg", "kilos"), ("m²", "mètres carrés"), ("°C", "degrés"), ("€", "euros"),
                        ("M€", "millions d'euros"), ("cm", "centimètres")):
