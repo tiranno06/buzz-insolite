@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-13T00:15:25+01:00",
+   "niveau": "info",
+   "texte": "🗑️ « L'Empire mongol, le plus grand » supprimée."
+  },
+  {
    "date": "2026-12-12T22:07:16+01:00",
    "niveau": "info",
    "texte": "🗑️ « Comment les Mongols ont tout conquis » supprimée."
