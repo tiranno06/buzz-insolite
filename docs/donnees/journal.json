@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T21:29:28+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261212-185534-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
    "date": "2026-12-12T21:27:44+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « L'Empire mongol, le plus grand » (83 s, 11 écrans illustrés) — à regarder puis cocher « À publier »"
