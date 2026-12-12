@@ -246,11 +246,21 @@ TYPES.carte = async (sc, couche) => {
     const k = ease.douce(prog(t, 0, Math.min(duree, sc.zoom_duree ?? 2.6)));
     // tout bouge doucement, toujours ; (12/12) à vitesse FIXE (5 % en 8 s), jamais selon la durée de la scène : une phrase
     // allongée ne change pas les images d'avant (morceaux par phrase, robot/morceaux.py)
-    const derive = 1 + 0.05 * Math.min(1, t / 8);
+    let derive = 1 + 0.05 * Math.min(1, t / 8);
+    if (sc.histoire) {                       // (12/12, l'auteur : « je m'endors ») poussée plus forte (14 % en 8 s, vitesse fixe)
+      derive = (1 + 0.14 * Math.min(1, t / 8)) * (1 + 0.09 * (1 - ease.sortie(prog(t, 0, 0.45))));   // + coup de zoom d'entrée
+    }
     // voyage : on dézoome un peu au milieu du trajet quand la caméra se déplace loin (comme un vol au-dessus de la carte)
     const loin = sc.cadre_avant ? Math.min(1, Math.hypot(fin.x - debut.x, fin.y - debut.y) * fin.s / 900) : 0;
     const s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k) - 0.35 * loin * Math.sin(Math.PI * k)) * derive;
-    const camx = mix(debut.x, fin.x, k), camy = mix(debut.y, fin.y, k);
+    let camx = mix(debut.x, fin.x, k), camy = mix(debut.y, fin.y, k);
+    if (sc.histoire) {                       // la caméra flotte (comme un drone), et TREMBLE quand une bataille apparaît
+      let sx = Math.sin(t * 0.9) * 7 + Math.sin(t * 2.3) * 2, sy = Math.cos(t * 0.7) * 6;
+      for (const p of points) if (p.bataille) {
+        const u = t - (p.a ?? 1); if (u >= 0 && u < 0.6) { const f = 22 * (1 - u / 0.6); sx += Math.sin(u * 70) * f; sy += Math.cos(u * 55) * f; }
+      }
+      camx += sx / s; camy += sy / s;
+    }
     const ox = (ZONE.gauche + ZONE.droite) / 2 - camx * s, oy = (ZONE.haut + ZONE.bas) / 2 - camy * s;
     const proj = ([x, y]) => [ox + x * s, oy + y * s];
     cx.setTransform(1, 0, 0, 1, 0, 0);
@@ -309,7 +319,14 @@ TYPES.carte = async (sc, couche) => {
       // (Gizeh r8 : aplat rouge opaque) sur le satellite, le pays n'est qu'un voile : la Terre reste visible
       cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
       if (sc.histoire) {                     // lueur autour de la frontière
-        cx.save(); cx.strokeStyle = z.couleur; cx.lineWidth = 9 / s; cx.globalAlpha = 0.25 * p; cx.shadowColor = z.couleur; cx.shadowBlur = 24; cx.stroke(z.p); cx.restore();
+        const pouls = 0.5 + 0.5 * Math.sin(t * 3.2);   // (12/12) la frontière « respire »
+        cx.save(); cx.strokeStyle = z.couleur; cx.lineWidth = (9 + 6 * pouls) / s; cx.globalAlpha = (0.2 + 0.2 * pouls) * p; cx.shadowColor = z.couleur; cx.shadowBlur = 18 + 22 * pouls; cx.stroke(z.p); cx.restore();
+        cx.save(); cx.strokeStyle = "rgba(255,255,255,.75)"; cx.lineWidth = 2.2 / s; cx.globalAlpha = 0.7 * p;   // pointillés qui défilent
+        cx.setLineDash([14 / s, 18 / s]); cx.lineDashOffset = -t * 60 / s; cx.stroke(z.p); cx.restore();
+        cx.save(); cx.clip(z.p); cx.setTransform(1, 0, 0, 1, 0, 0);   // (12/12) reflet de lumière qui balaie le territoire
+        const u = ((t * 0.32) % 1.4) - 0.2, bx = u * (W + 600) - 300, g = cx.createLinearGradient(bx - 140, 0, bx + 140, 0);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, `rgba(255,255,255,${0.16 * p})`); g.addColorStop(1, "rgba(255,255,255,0)");
+        cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.restore(); cx.setTransform(s, 0, 0, s, ox, oy);
       }
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
     }
@@ -373,6 +390,19 @@ TYPES.carte = async (sc, couche) => {
       cx.beginPath(); const n = 40;
       for (let i = 0; i <= n * p; i++) { const u = i / n, x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * bb2[0], y = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * bb2[1]; i ? cx.lineTo(x, y) : cx.moveTo(x, y); }
       cx.stroke();
+      if (sc.histoire && p > 0.05) {          // (12/12) pointe de flèche + traits clairs qui coulent le long de la flèche
+        const pt = u => [(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * bb2[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * bb2[1]];
+        const [hx, hy] = pt(p), [qx, qy] = pt(Math.max(0, p - 0.03)), ang = Math.atan2(hy - qy, hx - qx);
+        cx.save(); cx.fillStyle = couleur(f.couleur || "jaune"); cx.translate(hx, hy); cx.rotate(ang);
+        cx.beginPath(); cx.moveTo(26, 0); cx.lineTo(-14, -20); cx.lineTo(-14, 20); cx.closePath(); cx.fill(); cx.restore();
+        cx.save(); cx.strokeStyle = "rgba(255,255,255,.85)"; cx.lineWidth = 4; cx.shadowBlur = 0; cx.setLineDash([16, 34]); cx.lineDashOffset = -t * 160;
+        cx.beginPath(); for (let i = 0; i <= n * p; i++) { const [x, y] = pt(i / n); i ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); cx.restore();
+        if (f.cavalier) for (const d of [0.09, 0.17]) {   // deux cavaliers de plus derrière le premier : une armée en marche
+          const u = p - d; if (u <= 0.02 || p >= 0.999) continue;
+          const [x, y] = pt(u); cx.save(); cx.fillStyle = "#fff"; cx.font = "40px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.globalAlpha = 0.85;
+          cx.translate(x, y - 20 + 4 * Math.sin(t * 14 + d * 40)); if (bb2[0] > a[0]) cx.scale(-1, 1); cx.fillText("🐎", 0, 0); cx.restore();
+        }
+      }
       if (f.cavalier && p > 0.02 && p < 0.999) {   // (12/12, n° 14) un cavalier avance au bout de la flèche
         const u = p, x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * bb2[0], y = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * bb2[1];
         cx.shadowBlur = 8; cx.font = "54px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "middle";
@@ -396,6 +426,78 @@ TYPES.carte = async (sc, couche) => {
       const v = cx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
       v.addColorStop(0, "rgba(120,80,30,0)"); v.addColorStop(1, "rgba(80,50,20,.55)");
       cx.fillStyle = v; cx.fillRect(0, 0, W, H); cx.restore();
+    }
+    if (sc.histoire) {                       // (12/12, « pas assez vivant ») ondes, éclairs de bataille, poussière, reflet
+      // (12/12, l'auteur : « bien plus d'éléments vivants ») des cavaliers chevauchent DANS chaque territoire (3 au plus par
+      // territoire, trajets fixes : même image à chaque rendu), un petit nuage de poussière derrière eux
+      cx.save(); cx.setTransform(s, 0, 0, s, ox, oy);
+      const montures = [];
+      allumes.slice(0, 4).forEach((z, zi) => {
+        const p = ease.sortie(prog(t, (z.a ?? 0.2) + 0.4, 0.6)); if (p <= 0) return;
+        const bb = boite(z.etapes?.length ? z.g : z.g), cxw = (bb[0] + bb[2]) / 2, cyw = (bb[1] + bb[3]) / 2;
+        for (let k = 0; k < 3; k++) {
+          const ph = zi * 2.1 + k * 2.4;
+          const wx = cxw + (bb[2] - bb[0]) * 0.32 * Math.sin(t * 0.33 + ph), wy = cyw + (bb[3] - bb[1]) * 0.28 * Math.sin(t * 0.25 + ph * 1.7);
+          const [sx, sy] = proj([wx, wy]);
+          if (!cx.isPointInPath(z.p, sx, sy)) continue;
+          montures.push({ sx, sy, dir: Math.cos(t * 0.33 + ph) >= 0 ? 1 : -1, p, ph });
+        }
+      });
+      cx.restore();
+      for (const m of montures) {
+        for (let d = 1; d <= 4; d++) {        // poussière soulevée
+          cx.fillStyle = `rgba(230,200,150,${0.16 * m.p * (1 - d / 5)})`;
+          cx.beginPath(); cx.arc(m.sx - m.dir * d * 13, m.sy + 6 - d * 1.5, 5 + d * 3, 0, 7); cx.fill();
+        }
+        cx.save(); cx.globalAlpha = m.p; cx.fillStyle = "#fff"; cx.font = "38px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "middle";
+        cx.shadowColor = "#000"; cx.shadowBlur = 6; cx.translate(m.sx, m.sy + 3 * Math.sin(t * 13 + m.ph * 5));
+        if (m.dir > 0) cx.scale(-1, 1); cx.fillText((sc.annee ?? 0) < 1870 ? "🐎" : "🪖", 0, 0); cx.restore();   // armée de l'époque
+      }
+      for (const p of points) {              // bataille : flammes qui dansent et fumée qui monte, tant que la carte reste
+        if (!p.bataille || t < (p.a ?? 1)) continue;
+        const [x, y] = proj(p.xy), age = t - (p.a ?? 1);
+        for (let k = 0; k < 7; k++) {
+          const u = ((age * 0.45 + k / 7) % 1), r = 10 + u * 46;
+          cx.fillStyle = `rgba(55,50,50,${0.6 * (1 - u) * borne(age / 0.4)})`;
+          cx.beginPath(); cx.arc(x + Math.sin(k * 2.7 + age) * 10 + u * 26, y - 22 - u * 150, r, 0, 7); cx.fill();
+        }
+        const f = 1 + 0.12 * Math.sin(age * 17) + 0.08 * Math.sin(age * 29);
+        cx.save(); cx.fillStyle = "#fff"; cx.font = "64px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
+        cx.translate(x, y - 8); cx.scale(f, 2 - f); cx.globalAlpha = borne(age / 0.3); cx.fillText("🔥", 0, 0); cx.restore();
+      }
+      for (let k = 0; k < 5; k++) {          // nuages qui passent au-dessus de la carte, avec leur ombre au sol
+        const x = ((k * 397 + t * (22 + k * 6)) % (W + 700)) - 350, y = 360 + ((k * 263) % 900);
+        const g = cx.createRadialGradient(x + 30, y + 40, 0, x + 30, y + 40, 220);
+        g.addColorStop(0, "rgba(0,0,0,.16)"); g.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = g; cx.fillRect(x - 200, y - 180, 460, 460);
+        const n = cx.createRadialGradient(x, y, 0, x, y, 200);
+        n.addColorStop(0, "rgba(255,255,255,.13)"); n.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = n; cx.fillRect(x - 220, y - 220, 440, 440);
+      }
+      for (const p of points) {
+        const a0 = p.a ?? 1; if (t < a0) continue;
+        const [x, y] = proj(p.xy), coul = p.bataille ? "255,70,50" : "255,214,0";
+        for (let k = 0; k < 2; k++) {
+          const ph = ((t - a0) * 0.8 + k / 2) % 1;
+          cx.strokeStyle = `rgba(${coul},${0.8 * (1 - ph)})`; cx.lineWidth = 4; cx.beginPath(); cx.arc(x, y, 10 + ph * 70, 0, 7); cx.stroke();
+        }
+        if (p.bataille && t - a0 < 0.5) {   // éclair blanc au moment de la bataille
+          const u = (t - a0) / 0.5, g = cx.createRadialGradient(x, y, 0, x, y, 260);
+          g.addColorStop(0, `rgba(255,240,200,${0.8 * (1 - u)})`); g.addColorStop(1, "rgba(255,120,40,0)");
+          cx.fillStyle = g; cx.fillRect(x - 260, y - 260, 520, 520);
+        }
+      }
+      cx.save(); cx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < 70; i++) {         // poussière dorée qui monte lentement (positions fixes : même image à chaque rendu)
+        const px = (i * 467.3) % W, vit = 18 + (i * 37) % 40, py = H - ((i * 811.7 + t * vit) % H);
+        const al = 0.12 + 0.18 * (0.5 + 0.5 * Math.sin(t * 1.7 + i));
+        cx.fillStyle = `rgba(255,214,120,${al})`; cx.beginPath(); cx.arc(px + Math.sin(t * 0.8 + i) * 14, py, 1.5 + (i % 4), 0, 7); cx.fill();
+      }
+      cx.restore();
+      if (t < 1.1) {                         // reflet de lumière qui traverse la carte à chaque nouvelle carte
+        const u = ease.douce(prog(t, 0.05, 1)), x = -300 + u * (W + 600);
+        const g = cx.createLinearGradient(x - 160, 0, x + 160, 0);
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,.16)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        cx.save(); cx.translate(x, H / 2); cx.rotate(0.3); cx.translate(-x, -H / 2); cx.fillStyle = g; cx.fillRect(x - 160, -400, 320, H + 800); cx.restore();
+      }
     }
     if (sc.histoire) {                       // (12/12, n° 17) finition : vignettage doux + grain de pellicule très léger
       const v = cx.createRadialGradient(W / 2, H * 0.45, H * 0.28, W / 2, H * 0.45, H * 0.72);

@@ -34,7 +34,7 @@
   "valider_scenario": 0
  },
  "publication": {
-  "mode": "cocher",
+  "mode": "auto",
   "auto": false,
   "heures": [
    "12:30"

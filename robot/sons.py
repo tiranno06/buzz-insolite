@@ -74,10 +74,10 @@ def battements(fichier):
     return _BATTEMENTS[fichier]
 
 
-PAUSE_CHAPITRE = 0.7   # silence avant un nouveau chapitre d'une vidéo d'histoire / « Et si »
+PAUSE_CHAPITRE = 0.4   # (12/12, « trop mou » : 0,7 → 0,4) silence avant un nouveau chapitre d'une vidéo d'histoire / « Et si »
 
 
-def caler_pauses(phrases, temps, pause=0.18, mini=0.08, maxi=0.45):
+def caler_pauses(phrases, temps, pause=0.12, mini=0.06, maxi=0.3):   # (12/12, « trop mou » : 0,18 → 0,12)
     """Durée du silence après chaque phrase pour que l'écran suivant commence sur un temps de la musique (entre `mini` et
     `maxi` s de silence ; sinon la pause habituelle). Écrit p["_pause"]."""
     t = 0.0

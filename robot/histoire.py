@@ -263,7 +263,7 @@ def remplir_vides(cartes, script, sujet=None, journal=print):
     return sorted(cartes, key=lambda c: c["phrases"][0])
 
 
-RYTHME_MAX_S = 9.0           # (12/12, règle TikTok, resserrée après la vidéo des Mongols : 14 s sur la même carte) une
+RYTHME_MAX_S = 6.5           # (12/12, règle TikTok, resserrée après la vidéo des Mongols : 14 s sur la même carte) une
                              # carte change au moins toutes les 9 s ; la caméra se déplace à chaque carte
 
 
@@ -411,7 +411,7 @@ def storyboard(cartes, script, titre="", zone="", source=""):
             cadre = cadre_tout                       # l'accroche montre tout l'empire, puis la caméra va où l'histoire commence
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
-                  points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=True) for j, f in enumerate(c["fleches"])],
+                  points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
                   frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style != "parchemin",
                   parchemin=style == "parchemin", nuit=False, inclinaison=16,
                   depart_zoom=1.7 if premiere else 1.0, zoom_duree=2.4 if premiere else 1.6, marge=1.12,

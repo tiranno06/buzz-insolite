@@ -34,9 +34,16 @@ Donne aussi "chapitres" : 5 titres de 1 à 3 mots, un par temps, propres au suje
 RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire) :
 - Phrase 0 = L'ACCROCHE : le fait le plus étonnant du sujet, en 10 mots au plus, phrase COMPLÈTE (sujet + verbe conjugué),
   SANS date (« Un berger de la steppe a bâti le plus grand empire de l'histoire. »). Elle a "temps": 1 et "annee": null.
+  Elle doit CHOQUER ou intriguer dès la 1re seconde : un contraste fou, un chiffre énorme, un destin incroyable.
+- Phrase 1 = LA PROMESSE, sans date (« Et tout commence par un enfant chassé de sa propre tribu. ») : elle donne envie de
+  rester jusqu'au bout ; "temps": 1, "annee": null.
+- RYTHME TIKTOK (l'auteur trouvait les vidéos « trop mornes, on s'endort ») : phrases COURTES et percutantes, verbes
+  d'action forts (écrase, rase, fonce, trahit, s'effondre), un rebondissement toutes les 3 phrases (« Mais », « Sauf que »,
+  « Pourtant »), des contrastes, de l'enjeu (qui gagne, qui perd, ce que ça coûte). Jamais de phrase molle ni
+  administrative (« laisse un héritage durable de… »). Le spectateur doit sentir la tension monter jusqu'à l'apogée.
 - Ensuite le récit est STRICTEMENT dans l'ordre du temps : chaque phrase (sauf la question) a "annee" = l'année de ce qu'elle
   raconte (nombre ; négatif avant Jésus-Christ) ; les années ne reculent JAMAIS d'une phrase à la suivante.
-- Chaque phrase : UN fait, une phrase complète avec un sujet et un verbe conjugué, 7 à 20 mots, au présent de narration.
+- Chaque phrase : UN fait, une phrase complète avec un sujet et un verbe conjugué, 6 à 15 mots, au présent de narration.
   Jamais une liste sans verbe, jamais deux phrases collées, jamais de parenthèses.
 - Commence souvent par la date ou un repère (« En 1206, », « Huit ans plus tard, ») et dis OÙ (la carte suit le texte).
 - Chaque événement n'est raconté QU'UNE fois (jamais deux fois la mort du héros).
@@ -87,7 +94,8 @@ Réponds en JSON : {"problemes": [{"phrase": numéro, "type": "...", "explicatio
 
 CONSIGNE_LECTEUR = """Tu es un spectateur TikTok EXIGEANT qui adore l'histoire. On te donne le texte complet d'une vidéo (ce que
 dit la voix, phrase par phrase). Lis-le EN ENTIER, comme si tu regardais la vidéo, et juge-le dans son ensemble :
-l'accroche donne-t-elle envie de rester ? l'histoire est-elle dans l'ordre, claire, facile à suivre, captivante jusqu'au
+l'accroche donne-t-elle envie de rester DÈS LA 1re SECONDE ? y a-t-il de la tension, des rebondissements, du rythme, ou
+est-ce mou, scolaire, ennuyeux (une phrase molle ou administrative = une remarque) ? l'histoire est-elle dans l'ordre, claire, facile à suivre, captivante jusqu'au
 bout ? chaque phrase est-elle juste, complète, utile ? un nom arrive-t-il sans qu'on sache qui c'est ? y a-t-il une redite,
 une phrase cassée, une phrase qui parle des sources ?
 Réponds en JSON : {"note": nombre de 0 à 10, "points_forts": ["..."], "a_ameliorer": [{"phrase": numéro ou null,

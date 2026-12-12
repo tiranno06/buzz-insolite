@@ -1988,3 +1988,20 @@ Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit �
   dépend plus que du curseur. Aussi vu : les grandes IA avaient atteint leur limite du jour (réécriture du récit impossible,
   cartographe sur un petit modèle) ; une relance annulée À LA MAIN doit être marquée `annulee_par_auteur` dans garde.json
   AUSSITÔT, sinon la garde la relance (2 fois ce soir). Tests : `TestMongolsR3` (`tests/test_recit.py`).
+
+## Vidéos plus VIVANTES, voix plus rapide, accroche plus forte (12/12, l'auteur : « je m'endors », « la voix est trop molle », « pas assez hook »)
+- **Voix** : le réglage `video.vitesse` était à 1,1 alors que PLUS PETIT = PLUS RAPIDE (Qwen3 : atempo = 0,90 / vitesse) →
+  la voix était RALENTIE de 10 %. Maintenant 0,75 (atempo 1,2) dans reglages.json, `commun` et le site ; silence entre deux
+  phrases 0,12 s (avant 0,18 ; `sons.caler_pauses`), avant un chapitre 0,4 s (avant 0,7).
+- **Cartes de l'Histoire** (moteur.js, tout calculé d'après t : morceaux par phrase intacts) : coup de zoom à chaque carte
+  et poussée de 14 % en 8 s, caméra qui flotte et TREMBLE à une bataille ; frontières qui respirent + pointillés qui défilent
+  + reflet qui balaie le territoire ; CAVALIERS (🐎 avant 1870, 🪖 ensuite) qui chevauchent dans chaque territoire avec leur
+  poussière ; flèches avec pointe, traits qui coulent et 3 cavaliers ; bataille = éclair, flammes 🔥 qui dansent, fumée qui
+  monte ; ondes sur les villes ; nuages et leur ombre qui passent ; poussière dorée ; reflet de lumière à chaque carte ;
+  une carte change toutes les 6,5 s au plus (`histoire.RYTHME_MAX_S`). ⚠️ Un émoji dessiné sur le canvas prend l'opacité de
+  `fillStyle` : toujours `cx.fillStyle = "#fff"` avant (cavaliers invisibles au 1er essai).
+- **Motion design** (explication.js) : coup de zoom à l'entrée de chaque planche, petit battement à chaque élément qui
+  apparaît sur la voix, poussée plus forte, dérive plus ample, fond 2 fois plus rapide, 110 particules, traits de lumière.
+- **Accroche** (`recit.CONSIGNE_HISTOIRE`) : phrase 0 qui CHOQUE, phrase 1 = la PROMESSE sans date, rythme TikTok (phrases de
+  6 à 15 mots, verbes d'action, un rebondissement toutes les 3 phrases, jamais de phrase molle) ; le lecteur note aussi
+  l'ennui.

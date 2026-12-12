@@ -108,7 +108,7 @@ class TestSon(unittest.TestCase):
     def test_pause_de_chapitre(self):
         ph = [dict(duree=2, temps=1), dict(duree=2, temps=1), dict(duree=2, temps=2), dict(duree=2)]
         sons.caler_pauses(ph, [])
-        self.assertEqual(ph[0]["_pause"], 0.18)
+        self.assertEqual(ph[0]["_pause"], 0.12)
         self.assertEqual(ph[1]["_pause"], sons.PAUSE_CHAPITRE)
 
     def test_tambours_sur_une_bataille(self):
