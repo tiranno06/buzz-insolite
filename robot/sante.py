@@ -349,19 +349,24 @@ def a_menager(videos, releases):
     return tags, archives
 
 
+def cle_sujet(v):
+    """Le sujet d'une vidéo : son `sujet_id` (une niche, un sujet du buzz), sinon son identifiant sans « -rN »."""
+    return "s:" + str(v["sujet_id"]) if v.get("sujet_id") else "i:" + re.sub(r"-r\d+$", "", str(v.get("id")))
+
+
 def doublons(videos):
     """(05/12, l'auteur : « tous les doublons doivent être supprimés ») Versions en trop d'une même vidéo sur le site : par
     sujet (même identifiant sans « -rN »), seule la version la plus récente reste (numéro le plus haut, puis la plus
     récemment créée) ; une version déjà PUBLIÉE n'est jamais retirée (ses statistiques en dépendent)."""
     groupes = {}
-    for v in videos:
-        groupes.setdefault(re.sub(r"-r\d+$", "", str(v.get("id"))), []).append(v)
+    for v in videos:                                     # (12/12, l'auteur : « des doubles ») même SUJET = même vidéo, même
+        groupes.setdefault(cle_sujet(v), []).append(v)   # si elle a été recréée sous un autre identifiant
     out = []
     for vs in groupes.values():
         if len(vs) < 2:
             continue
         num = lambda v: int((re.search(r"-r(\d+)$", str(v.get("id"))) or [0, 0])[1])
-        garde = max(vs, key=lambda v: (num(v), str(v.get("cree_le") or "")))
+        garde = max(vs, key=lambda v: (str(v.get("cree_le") or ""), num(v)))
         out += [v for v in vs if v is not garde and v.get("statut") != "publiee"]
     return out
 

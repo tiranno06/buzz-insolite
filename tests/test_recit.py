@@ -200,3 +200,19 @@ class TestMongolsR3(unittest.TestCase):
     def test_frise_sans_repere_par_carte(self):
         js = open(os.path.join(os.path.dirname(__file__), "..", "robot", "rendu", "moteur.js"), encoding="utf-8").read()
         self.assertNotIn("marques.map(m => `<i", js)
+
+
+class TestPasDeDoublon(unittest.TestCase):
+    """(12/12, l'auteur : « des doubles ») une nouvelle vidéo d'un sujet remplace toutes les anciennes non publiées."""
+
+    def test_meme_sujet_autre_identifiant(self):
+        from robot import principal, sante
+        F = {"videos": [dict(id="20261212-185534-1", sujet_id="histoire-x", statut="a_verifier", cree_le="2026-12-12T19"),
+                        dict(id="20261212-142528-1", sujet_id="histoire-x", statut="nouvelle", cree_le="2026-12-12T14"),
+                        dict(id="20261201-1", sujet_id="histoire-x", statut="publiee", cree_le="2026-12-01"),
+                        dict(id="20261210-1", sujet_id="et_si-y", statut="nouvelle", cree_le="2026-12-10")]}
+        nv = dict(id="20261212-185534-1-r1", sujet_id="histoire-x")
+        vieilles = [x["id"] for x in principal.versions_remplacees(F, nv, "20261212-185534-1")]
+        self.assertEqual(sorted(vieilles), ["20261212-142528-1", "20261212-185534-1"])
+        trop = [x["id"] for x in sante.doublons(F["videos"])]
+        self.assertEqual(trop, ["20261212-142528-1"])

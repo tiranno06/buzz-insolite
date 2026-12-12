@@ -1106,8 +1106,22 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
             _marquer_sujet(s["id"], "echec")
             continue
 
+        vieux_tags = []
+
         def appliquer(v=v, s=s):
             file = lire("file.json") or {"videos": []}
+            # (12/12, l'auteur : « les nouvelles vidéos doivent remplacer les anciennes, aucun doublon ») : une nouvelle vidéo
+            # d'un sujet déjà sur le site remplace les anciennes versions non publiées (fichier vidéo et miniature compris)
+            vieilles = versions_remplacees(file, v, None)
+            file["videos"] = [x for x in file["videos"] if x not in vieilles]
+            vieux_tags[:] = [x.get("tag") for x in vieilles if x.get("tag") and x.get("tag") != v.get("tag")]
+            for x in vieilles:
+                m = os.path.join(MINIATURES, f"{x['id']}.jpg")
+                if os.path.exists(m) and x["id"] != v["id"]:
+                    os.remove(m)
+            if vieilles:
+                noter(f"🧹 « {v['titre']} » remplace {len(vieilles)} ancienne(s) vidéo(s) du même sujet : "
+                      + ", ".join(str(x.get("id")) for x in vieilles))
             file["videos"].insert(0, v)
             ranger_apercu(v, file)
             ecrire_donnees("file.json", file)
@@ -1115,6 +1129,8 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
             noter(f"🎬 Nouvelle vidéo « {v['titre']} » ({v['duree']:.0f} s, {v['ecrans_illustres']} écrans illustrés)"
                   + (" — à publier automatiquement" if v["statut"] == "a_publier" else " — à regarder puis cocher « À publier »"))
         depot.enregistrer(appliquer, f"Nouvelle vidéo : {v['titre']}")
+        for tag in dict.fromkeys(vieux_tags):
+            depot.supprimer_release(tag)
         avancement.finir(True, f"Vidéo prête : {v['titre']}")
         reparer_tout_de_suite(v, journal)
         from . import reparation
@@ -1151,7 +1167,9 @@ def versions_remplacees(F, nv, vid):
     version déjà PUBLIÉE sur TikTok est gardée (ses statistiques en dépendent), sauf si c'est elle qu'on refait."""
     import re
     base = re.sub(r"-r\d+$", "", nv["id"])
-    return [x for x in F.get("videos") or [] if x is not nv and re.sub(r"-r\d+$", "", str(x.get("id"))) == base
+    sujet = nv.get("sujet_id")              # (12/12, l'auteur : « des doubles ») toute autre vidéo du MÊME sujet aussi
+    return [x for x in F.get("videos") or [] if x is not nv
+            and (re.sub(r"-r\d+$", "", str(x.get("id"))) == base or (sujet and x.get("sujet_id") == sujet))
             and (x.get("id") == vid or x.get("statut") != "publiee")]
 
 

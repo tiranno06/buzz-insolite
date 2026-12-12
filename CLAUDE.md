@@ -2005,3 +2005,8 @@ Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit �
 - **Accroche** (`recit.CONSIGNE_HISTOIRE`) : phrase 0 qui CHOQUE, phrase 1 = la PROMESSE sans date, rythme TikTok (phrases de
   6 à 15 mots, verbes d'action, un rebondissement toutes les 3 phrases, jamais de phrase molle) ; le lecteur note aussi
   l'ennui.
+- **Aucun doublon de sujet (12/12, l'auteur : « les nouvelles vidéos doivent remplacer les anciennes »)** : deux vidéos des
+  Mongols restaient sur le site (une 1re fabrication et une nouvelle, identifiants différents : seule la base « -rN » était
+  comparée). Maintenant une vidéo nouvelle OU refaite remplace toute autre vidéo NON PUBLIÉE du même `sujet_id`
+  (`principal.versions_remplacees`, aussi à la création dans `creer`, fichier vidéo et miniature supprimés) ; la santé de la
+  nuit regroupe par sujet (`sante.cle_sujet`, la plus récente gardée). Test : `TestPasDeDoublon`.
