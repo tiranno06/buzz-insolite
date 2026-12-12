@@ -21,7 +21,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6   # installation des outils bien plus rapide (amélioration 12 du 25/11)
       - name: Installer ffmpeg
         run: bash outils/installer_ffmpeg.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Retrouver le navigateur du rendu animé
