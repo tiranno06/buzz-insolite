@@ -454,6 +454,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <div class="grille2">
           <label class="champ">Voix <select id="r-voix">
             <option value="qwen-narrateur">Homme · narrateur (choisi le 04/12, par défaut)</option>
+            <option value="pocket-javert">Homme · Pocket TTS, très rapide (essai du 12/12)</option>
             <option value="qwen-bernard">Homme (Bernard, Qwen3)</option>
             <option value="qwen-narratrice">Femme · narratrice inventée (nouveau 04/12)</option>
             <option value="qwen-auteur">Ta propre voix (une fois préparée)</option>
@@ -466,8 +467,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
           <label class="champ">Style des vidéos <span>« Animé » : tout est dessiné (cartes, chiffres, 3D), aucune image d'un autre média</span><select id="r-style">
             <option value="anime">🎨 Animé (recommandé, depuis le 26/11)</option>
             <option value="classique">🎞️ Classique (extraits et photos)</option></select></label>
-          <label class="champ">Cartes de l'Histoire <span>Le fond des cartes : la Terre vue du ciel, ou un vieux parchemin</span><select id="r-carte-style">
-            <option value="satellite">🛰️ Terre vue du ciel (par défaut)</option>
+          <label class="champ">Cartes de l'Histoire <span>Le fond des cartes : relief en couleurs, la Terre vue du ciel, ou un vieux parchemin</span><select id="r-carte-style"><option value="relief">🏔️ Relief en couleurs, comme un atlas (par défaut)</option>
+            <option value="satellite">🛰️ Terre vue du ciel</option>
             <option value="parchemin">📜 Vieux parchemin</option></select></label>
         </div>
         <div class="card" style="margin:10px 0;padding:12px">
@@ -891,8 +892,8 @@ function remplirReglages() {
   const E = (D["buzz.json"] || {}).comptes || {};
   $("#r-comptes-etat").textContent = Object.keys(E).length ? "Dernier relevé : " + Object.entries(E).map(([k, e]) => `${e.ok ? "🟢" : "🔴"} @${k}`).join("  ") : "";
   $("#r-style").value = V.style === "classique" ? "classique" : "anime";
-  $("#r-carte-style").value = V.carte_style === "parchemin" ? "parchemin" : "satellite";
-  $("#r-voix").value = ["qwen-bernard", "qwen-narrateur", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-narrateur";
+  $("#r-carte-style").value = ["parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "relief";
+  $("#r-voix").value = ["qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-narrateur";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.75;
   $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;

@@ -57,6 +57,51 @@ rappelle ») = GRAVE « texte ». Des frontières approximatives sont NORMALES."
 # (06/12) règles de déontologie : un manquement net (détail inventé, vie privée, image prise pour une vraie) = défaut « texte »
 CONSIGNE_CHEF += "\n" + _texte_deontologie()
 
+# (12/12, recherche d'outils) le rédacteur en chef REGARDE la vidéo finie avec son SON (Gemini) au lieu de 6 images fixes ;
+# il répond d'abord à une GRILLE de questions oui / non (les juges IA sont plus fiables critère par critère qu'avec une note)
+GRILLE = (("accroche", "Les 3 premières secondes donnent-elles envie de rester (image qui bouge, promesse forte) ?"),
+          ("voix_image", "Ce qu'on voit correspond-il à ce que dit la voix au même moment ?"),
+          ("lisible", "Tous les textes à l'écran sont-ils lisibles, sans se chevaucher ni sortir de l'écran ?"),
+          ("vivant", "Quelque chose bouge-t-il ou change-t-il au moins toutes les 4 secondes ?"),
+          ("voix_claire", "La voix est-elle claire, sans mot mal prononcé ni coupure ?"),
+          ("son", "La musique reste-t-elle sous la voix sans la couvrir ?"),
+          ("fin", "La fin pose-t-elle bien la question au spectateur ?"))
+CONSIGNE_CHEF_VIDEO = CONSIGNE_CHEF.replace("6 images prises\ndans l'ordre", "la VIDÉO FINIE avec son son").replace(
+    "Chaque image est prise pendant une phrase (indiquée) : juge-la avec CETTE phrase seulement.",
+    "Le moment où chaque phrase est dite est indiqué (MM:SS) : juge ce qu'on voit à ce moment-là avec CETTE phrase.") + """
+Réponds aussi à la GRILLE : pour chaque question, "oui" ou "non" ; un "non" s'accompagne d'un défaut (mineur, ou grave s'il
+empêche de comprendre la vidéo) avec le numéro de la phrase. Ajoute la clé "grille": {"accroche": "oui", ...}.
+GRILLE :
+""" + "\n".join(f"- {c} : {q}" for c, q in GRILLE)
+
+
+def juge_ecarte():
+    """Le dernier essai de la nuit a montré que le juge des vidéos laisse passer la vidéo piège."""
+    try:
+        from .commun import lire
+        return ((lire("sante.json") or {}).get("essai_nuit") or {}).get("juge_video_fiable") is False
+    except Exception:
+        return False
+
+
+def _mmss(t):
+    return f"{int(t // 60):02d}:{int(t % 60):02d}"
+
+
+def regarder_video_finie(fichier, script, dossier, texte, debuts, exclure=(), debut=None, fin=None, journal=print):
+    """La vidéo finie, allégée, regardée par Gemini (son compris). Renvoie (d, qui) ou lève ia.AucuneIA."""
+    if "gemini" in exclure:
+        raise ia.AucuneIA("Gemini écarté")
+    leger = ia.video_legere(fichier, os.path.join(dossier, "chef_leger.mp4"))
+    if not leger:
+        raise ia.AucuneIA("copie allégée impossible")
+    quand = "\n".join(f"phrase {i} : à {_mmss(a)}" for i, a in enumerate(debuts))
+    d, qui = ia.regarder_video(CONSIGNE_CHEF_VIDEO, "TEXTE DIT :\n" + texte + "\n\nMOMENTS :\n" + quand, leger,
+                               journal=journal, debut=debut, fin=fin)
+    d.setdefault("defauts", [])
+    return d, qui
+
+
 CONSIGNE_CONFIRMER = """Un relecteur dit qu'une phrase d'une vidéo a un défaut GRAVE. Vérifie avec les extraits
 d'articles. Si les articles disent la même chose que la phrase (même fonction, même date, même chiffre), le relecteur SE TROMPE :
 ses connaissances peuvent être anciennes, les articles (presse du jour, ou encyclopédie pour l'histoire) sont la vérité. Le défaut est réel seulement si les articles
@@ -185,6 +230,15 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None)
                                 journal=lambda *a: None, exclure=exclure, grand=True)
 
     def regarder(exclure=()):
+        try:                                               # d'abord : la vidéo entière avec son son (Gemini)
+            if juge_ecarte():
+                raise ia.AucuneIA("le juge a laissé passer la vidéo piège de la nuit")
+            d, qui = regarder_video_finie(fichier, script, dossier, texte, debuts, exclure, journal=journal)
+            non = [c for c, v in (d.get("grille") or {}).items() if str(v).lower().startswith("non")]
+            journal(f"  🎬 vidéo regardée par {qui} (son compris)" + (f" — grille : non à {', '.join(non)}" if non else ""))
+            return d, qui
+        except Exception as e:
+            journal(f"  🎬 vidéo entière non regardée ({str(e)[:100]}) : images fixes")
         d, qui = demander(images[:5], 0, exclure)
         d.setdefault("defauts", [])
         for x in d["defauts"]:
@@ -245,3 +299,71 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None)
     else:
         B.fermer("video", "redacteur_en_chef")
     return d
+
+
+# ------------------------------------------------------------------ juge A / B (12/12, recherche d'outils)
+# Un juge IA préfère souvent la vidéo montrée EN PREMIER (biais de position, publié pour les juges « LLM-as-a-judge ») :
+# l'ancienne et la nouvelle version sont comparées deux fois, A puis B, puis B puis A ; le verdict ne compte que s'il est
+# le MÊME dans les deux ordres. « ancienne » deux fois = la correction a rendu la vidéo pire.
+CONSIGNE_AB = """Tu compares deux versions d'une même vidéo TikTok (même sujet) : VIDÉO A et VIDÉO B, avec leur son.
+Laquelle un spectateur regarderait-il le plus longtemps, sans défaut gênant (texte illisible, image vide ou figée, voix
+ratée, image qui ne colle pas à ce qui est dit, ennui) ? Si elles se valent, réponds "egal".
+Réponds uniquement en JSON : {"meilleure": "A" | "B" | "egal", "raison": "..."}"""
+
+
+def comparer_versions(ancienne, nouvelle, dossier, journal=print):
+    """Renvoie "ancienne", "nouvelle", "egal" ou None (juge indisponible ou qui se contredit)."""
+    a = ia.video_legere(ancienne, os.path.join(dossier, "ab_ancienne.mp4"), hauteur=240)
+    b = ia.video_legere(nouvelle, os.path.join(dossier, "ab_nouvelle.mp4"), hauteur=240)
+    if not a or not b:
+        return None
+    votes = []
+    for ordre in ((a, "ancienne"), (b, "nouvelle")), ((b, "nouvelle"), (a, "ancienne")):
+        try:
+            d, qui = ia.regarder_video(CONSIGNE_AB, "Compare la VIDÉO A et la VIDÉO B.", [ordre[0][0], ordre[1][0]],
+                                       journal=journal)
+        except Exception as e:
+            journal(f"  ⚖️ juge A/B indisponible ({str(e)[:80]})")
+            return None
+        m = str(d.get("meilleure") or "").strip().upper()[:1]
+        votes.append("egal" if m not in ("A", "B") else ordre[0][1] if m == "A" else ordre[1][1])
+        journal(f"  ⚖️ juge A/B ({qui}), {ordre[0][1]} montrée d'abord : {votes[-1]} — {str(d.get('raison'))[:100]}")
+    return votes[0] if votes[0] == votes[1] else None
+
+
+# ------------------------------------------------------------------ vidéo PIÈGE (12/12, recherche d'outils)
+# Pour savoir si on peut se fier au juge qui regarde les vidéos, l'essai de la nuit lui montre une vidéo ABÎMÉE EXPRÈS
+# (4 s d'écran noir et muet, puis deux textes l'un sur l'autre) : un bon juge doit la refuser. Sinon, le lendemain, le
+# rédacteur en chef revient aux images fixes (`sante.json` → essai_nuit.juge_video_fiable).
+PIEGE_PHRASES = ["Le Rhône traverse Lyon avant de rejoindre la mer.", "Il se jette dans la Méditerranée en Camargue.",
+                 "Et toi, connais-tu ce fleuve ?"]
+
+
+def video_piege(dossier):
+    from .commun import POLICES
+    police = os.path.join(POLICES, "Poppins-Bold.ttf")
+    f = os.path.join(dossier, "piege.mp4")
+    dt = (f"drawtext=fontfile={police}:text='LE RHONE':fontsize=90:fontcolor=white:x=(w-tw)/2:y=500,"
+          f"drawtext=fontfile={police}:text='LA CAMARGUE':fontsize=90:fontcolor=yellow:x=(w-tw)/2+20:y=520:enable='gte(t,8)',"
+          f"drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='between(t,4,8)'")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=540x960:rate=24:duration=12",
+                    "-f", "lavfi", "-i", "sine=frequency=330:duration=12", "-vf", dt,
+                    "-af", "volume='if(between(t,4,8),0,0.3)':eval=frame", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "30", "-c:a", "aac", "-shortest", f], check=True, timeout=120)
+    return f
+
+
+def juge_fiable(dossier, journal=print):
+    """True si le juge refuse la vidéo piège, False s'il la laisse passer, None s'il est indisponible."""
+    f = video_piege(dossier)
+    texte = "TEXTE DIT :\n" + "\n".join(f"{i}. {p}" for i, p in enumerate(PIEGE_PHRASES))
+    texte += "\n\nMOMENTS :\nphrase 0 : à 00:00\nphrase 1 : à 00:04\nphrase 2 : à 00:08"
+    try:
+        d, qui = ia.regarder_video(CONSIGNE_CHEF_VIDEO, texte, f, journal=journal)
+    except Exception as e:
+        journal(f"  🪤 juge indisponible ({str(e)[:80]})")
+        return None
+    non = [c for c, v in (d.get("grille") or {}).items() if str(v).lower().startswith("non")]
+    vu = d.get("verdict") == "a_revoir" or bool({"vivant", "lisible", "voix_image", "voix_claire"} & set(non))
+    journal(f"  🪤 vidéo piège ({qui}) : " + ("défaut vu" if vu else "défaut NON vu — juge pas fiable"))
+    return vu

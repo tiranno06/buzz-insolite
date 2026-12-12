@@ -98,8 +98,17 @@ def main():
                                                                max_tokens=200, journal=lambda *a: None)[1]))
     res.append(_essai("IA qui voit", lambda: ia.regarder_json('Réponds en JSON : {"images": [{"n": 1, "decris": "…"}]}',
                                                               "Décris l'image en 3 mots.", [image], journal=lambda *a: None)[1]))
+    from . import equipe                                  # (12/12) le juge qui regarde les vidéos voit-il une vidéo piège ?
+    fiable = {}
+
+    def piege():
+        fiable["v"] = equipe.juge_fiable(d, journal=lambda *a: None)
+        if fiable["v"] is False:
+            raise RuntimeError("le juge a laissé passer la vidéo piège : rédacteur en chef sur images fixes demain")
+        return "défaut vu" if fiable["v"] else "juge indisponible"
+    res.append(_essai("Juge des vidéos (vidéo piège)", piege))
     pannes = [r["nom"] for r in res if not r["ok"]]
-    E = {"le": iso(), "resultats": res, "ok": not pannes}
+    E = {"le": iso(), "resultats": res, "ok": not pannes, "juge_video_fiable": fiable.get("v")}
     for r in res:
         print(("✅ " if r["ok"] else "❌ ") + f"{r['nom']} : {r['detail']} ({r['duree_s']} s)", flush=True)
 

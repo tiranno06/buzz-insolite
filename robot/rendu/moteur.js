@@ -7,6 +7,7 @@ import { creer3d } from "./scenes3d.js";
 import { creerPlan } from "./plan.js";
 import { motion } from "./motion.js";
 import { explication } from "./explication.js";
+import { prechargerEmojis, emojisDeLaPage } from "./emoji3d.js";
 
 const W = 1080, H = 1920, FONDU = 0.35;
 // zone où l'on dessine les cartes et les objets : sous le titre, au-dessus des sous-titres
@@ -100,7 +101,10 @@ const ZONES = {                            // vues toutes prêtes (longitude oue
 // ------------------------------------------------------------------ fond satellite NASA (domaine public)
 // Blue Marble (jour) ou lumières des villes (nuit), servies par rendre.mjs (/tuile/…, gardées en cache). Toutes les tuiles
 // nécessaires au zoom de la scène sont chargées AVANT la 1re image : chaque image est complète et toujours la même.
-export const SAT = { jour: { couche: "BlueMarble_NextGeneration", ext: "jpeg" }, nuit: { couche: "VIIRS_Black_Marble", ext: "png" } };
+export const SAT = { jour: { couche: "BlueMarble_NextGeneration", ext: "jpeg" }, nuit: { couche: "VIIRS_Black_Marble", ext: "png" },
+  // (12/12, recherche d'outils) relief en couleurs de Natural Earth (domaine public), tuiles du dépôt, niveaux 0 à 5
+  relief: { couche: "relief", ext: "jpg", local: true, zmax: 5 } };
+const zoomFond = (fond, s) => Math.min(zoomPour(s), SAT[fond]?.zmax ?? 8);
 const TUILES = new Map();
 const zoomPour = s => Math.max(2, Math.min(8, Math.ceil(Math.log2(s / 256))));
 function tuilesVisibles(z, cx0, cy0, s) {
@@ -112,10 +116,12 @@ function tuilesVisibles(z, cx0, cy0, s) {
 function tuile(fond, z, x, y) {
   const cle = `${fond}/${z}/${x}/${y}`;
   if (!TUILES.has(cle)) {
-    const im = new Image(), { couche, ext } = SAT[fond];
+    let { couche, ext, local } = SAT[fond];
+    const im = new Image();
     im._pret = new Promise(ok => { im.onload = ok; im.onerror = ok; });
+    if (local && globalThis.TUILES_DIRECTES) ({ couche, ext } = SAT.jour), local = false;   // aperçu du site : Blue Marble
     // (28/11) aperçu en direct sur le site : pas de serveur local, les tuiles viennent directement de la NASA (GIBS)
-    im.src = globalThis.TUILES_DIRECTES
+    im.src = local ? `./fonds/${couche}/${z}/${y}/${x}.${ext}` : globalThis.TUILES_DIRECTES
       ? `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${couche}/default/${couche === "VIIRS_Black_Marble" ? "2016-01-01/" : ""}GoogleMapsCompatible_Level8/${z}/${y}/${x}.${ext}`
       : `/tuile/${couche}/${z}/${y}/${x}.${ext}`;
     TUILES.set(cle, im);
@@ -123,7 +129,7 @@ function tuile(fond, z, x, y) {
   return TUILES.get(cle);
 }
 function dessinerSatellite(cx, fond, cx0, cy0, s) {
-  const z = zoomPour(s), n = 2 ** z;
+  const z = zoomFond(fond, s), n = 2 ** z;
   for (const [zz, x, y, xbrut] of tuilesVisibles(z, cx0, cy0, s)) {
     let im = tuile(fond, zz, x, y);
     if (im.naturalWidth) { cx.drawImage(im, xbrut / n, y / n, 1.003 / n, 1.003 / n); continue; }
@@ -202,15 +208,15 @@ TYPES.carte = async (sc, couche) => {
   if (sc.effet === "pluie" || sc.effet === "orage")
     for (const z of allumes) { const bb = boite(z.g); for (let i = 0; i < 7; i++) taches.push({ x: mix(bb[0], bb[2], rnd()), y: mix(bb[1], bb[3], rnd()), r: 0.25 + rnd() * 0.35, ph: rnd() * 6 }); }
   const gouttes = Array.from({ length: 220 }, () => ({ x: rnd() * W, y: rnd() * H, v: 0.7 + rnd() * 0.6, l: 18 + rnd() * 26 }));
-  const fondSat = sc.satellite === false ? null : (sc.nuit ? "nuit" : "jour");
+  const fondSat = sc.satellite === false ? null : sc.fond_carte === "relief" ? "relief" : (sc.nuit ? "nuit" : "jour");
   if (fondSat) {                           // toutes les tuiles du zoom, chargées d'avance (et celles du zoom au-dessus)
     const a_charger = new Map();
     for (let i = 0; i <= 24; i++) {
       const k = ease.douce(i / 24), s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k)) * 1.06;
       const cxx = mix(debut.x, fin.x, k), cyy = mix(debut.y, fin.y, k);
-      for (const [z, x, y] of tuilesVisibles(zoomPour(s), cxx, cyy, s)) { a_charger.set(`${z}/${x}/${y}`, [z, x, y]); a_charger.set(`${z - 1}/${x >> 1}/${y >> 1}`, [z - 1, x >> 1, y >> 1]); }
+      for (const [z, x, y] of tuilesVisibles(fondSat ? zoomFond(fondSat, s) : zoomPour(s), cxx, cyy, s)) { a_charger.set(`${z}/${x}/${y}`, [z, x, y]); a_charger.set(`${z - 1}/${x >> 1}/${y >> 1}`, [z - 1, x >> 1, y >> 1]); }
     }
-    await Promise.all([...a_charger.values()].filter(([z]) => z >= 1).map(([z, x, y]) => tuile(fondSat, z, x, y)._pret));
+    await Promise.all([...a_charger.values()].filter(([z]) => z >= (SAT[fondSat]?.local ? 0 : 1)).map(([z, x, y]) => tuile(fondSat, z, x, y)._pret));
   }
   // (30/11, analyse de 21 vidéos des chaînes modèles) PLAN DU VRAI LIEU : après la plongée satellite, la caméra continue
   // jusqu'au niveau de la rue (vraies rues, leurs noms, bâtiments en relief, vraie photo aérienne en France et aux
@@ -513,7 +519,11 @@ TYPES.carte = async (sc, couche) => {
     if (portrait) apparition(portrait, t, sc.portrait.a ?? 0.5);
     const poses = [];
     const placer = (e, x, y) => {
-      const l = Math.max(120, (e.textContent || "").length * 19), h = 54;
+      const l = Math.max(120, e.offsetWidth || (e.textContent || "").length * 19), h = 54;
+      // (12/12, contrôle des boîtes de texte) jamais hors de l'écran ni sous les boutons de TikTok (à droite, x > 985)
+      // (la carte d'histoire inclinée est agrandie de 16 % autour du centre : bornes plus serrées)
+      const xMin = sc.inclinaison ? 120 : 54, xMax = sc.inclinaison ? 900 : 960;
+      x = Math.max(xMin, Math.min(x, xMax - l + 14)); y = Math.max(ZONE.haut + 40, Math.min(y, 1240));
       for (let essai = 0; essai < 12; essai++) {
         const gene = poses.find(q => Math.abs(q.y - y) < h && x < q.x + q.l && q.x < x + l);
         if (!gene) break;
@@ -826,6 +836,51 @@ TYPES.satellite = async (sc, couche) => {
   };
 };
 
+// ---- GLOBE D'OUVERTURE (12/12, idée n° 9 du rapport) : la Terre (Natural Earth, domaine public) tourne dans l'espace jusqu'à
+// la région de l'histoire, plonge dessus, puis s'efface sur la première carte. Projection orthographique pixel par pixel
+// sur Canvas 2D (pas de carte graphique) ; image = f(t) seulement (morceaux par phrase identiques).
+TYPES.globe = async (sc, couche) => {
+  const img = new Image(); img.src = sc.texture || "./fonds/globe.jpg"; await img.decode().catch(() => {});
+  if (!img.naturalWidth) return () => {};
+  const tw = img.naturalWidth, th = img.naturalHeight;
+  const tc = document.createElement("canvas"); tc.width = tw; tc.height = th;
+  const tcx = tc.getContext("2d"); tcx.drawImage(img, 0, 0); const tex = tcx.getImageData(0, 0, tw, th).data;
+  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
+  const R0 = 300, N = 640;                                   // globe calculé sur 640 px puis agrandi (rapide, lissé)
+  const pc = document.createElement("canvas"); pc.width = pc.height = N; const pcx = pc.getContext("2d"); const id = pcx.createImageData(N, N);
+  const etoiles = Array.from({ length: 160 }, (_, i) => [(Math.sin(i * 91.7) * 0.5 + 0.5) * W, (Math.sin(i * 47.3 + 1) * 0.5 + 0.5) * H, 0.5 + (i % 3)]);
+  const lonC = +sc.lon || 0, latC = +sc.lat || 30, D = sc.duree_globe || 2.6, rad = Math.PI / 180;
+  return t => {
+    const k = ease.douce(prog(t, 0, D * 0.75));
+    const lon0 = lonC + 110 * (1 - k), lat0 = latC * k + 10 * (1 - k);          // tourne vers la région
+    const R = R0 * (1 + 1.6 * ease.douce(prog(t, D * 0.45, D)));               // puis plonge dessus
+    const alpha = 1 - borne(prog(t, D * 0.8, D + 0.4));
+    cx.clearRect(0, 0, W, H);
+    if (alpha <= 0) return;
+    cx.globalAlpha = alpha; cx.fillStyle = "#03060f"; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = "#fff"; for (const [x, y, r] of etoiles) { cx.globalAlpha = alpha * 0.6; cx.fillRect(x, y, r, r); }
+    const d = id.data, sl = Math.sin(lat0 * rad), cl = Math.cos(lat0 * rad), h = N / 2;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const x = (i - h) / h, y = (h - j) / h, r2 = x * x + y * y, o = (j * N + i) * 4;
+      if (r2 > 1) { d[o + 3] = 0; continue; }
+      const z = Math.sqrt(1 - r2);
+      const lat = Math.asin(y * cl + z * sl), lon = lon0 * rad + Math.atan2(x, z * cl - y * sl);
+      let u = ((lon / rad + 180) / 360) % 1; if (u < 0) u += 1;
+      const v = (90 - lat / rad) / 180, q = ((Math.min(th - 1, v * th | 0)) * tw + (u * tw | 0)) * 4;
+      const l = 0.35 + 0.65 * Math.max(0, x * -0.35 + y * 0.45 + z * 0.82);   // lumière du nord-ouest
+      d[o] = tex[q] * l; d[o + 1] = tex[q + 1] * l; d[o + 2] = tex[q + 2] * l; d[o + 3] = 255;
+    }
+    pcx.putImageData(id, 0, 0);
+    const cy = 760;
+    cx.globalAlpha = alpha;
+    const halo = cx.createRadialGradient(W / 2, cy, R * 0.95, W / 2, cy, R * 1.18);
+    halo.addColorStop(0, "rgba(120,180,255,.55)"); halo.addColorStop(1, "rgba(120,180,255,0)");
+    cx.fillStyle = halo; cx.beginPath(); cx.arc(W / 2, cy, R * 1.18, 0, 7); cx.fill();
+    cx.imageSmoothingEnabled = true; cx.drawImage(pc, W / 2 - R, cy - R, 2 * R, 2 * R);
+    cx.globalAlpha = 1;
+  };
+};
+
 // ---- COURBE (évolution : prix, températures, nombre de cas) : la ligne se dessine point par point, la dernière valeur grossit
 TYPES.courbe = async (sc, couche) => {
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
@@ -926,12 +981,39 @@ function soustitres(t) {
   }
 }
 
+// (12/12, recherche d'outils : typographie animée) chaque mot d'un texte devient un bloc animable séparément
+function motsEnBlocs(racine) {
+  const marche = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), noeuds = [];
+  for (let n = marche.nextNode(); n; n = marche.nextNode()) noeuds.push(n);
+  for (const n of noeuds) {
+    const frag = document.createDocumentFragment();
+    for (const morceau of n.textContent.split(/(\s+)/)) {
+      if (!morceau) continue;
+      if (/^\s+$/.test(morceau)) { frag.appendChild(document.createTextNode(morceau)); continue; }
+      const sp = document.createElement("span"); sp.className = "tm"; sp.textContent = morceau; sp.style.display = "inline-block";
+      frag.appendChild(sp);
+    }
+    n.parentNode.replaceChild(frag, n);
+  }
+}
+
+// emojis écrits par le code lui-même (valeurs par défaut des planches, cavaliers, flammes…) : chargés en 3D aussi
+const EMOJIS_DU_CODE = "📰🏢📦🏛️📄🐎🪖🔥👤📏🗼⚔️🗓️📅📌💰⏱️🌍🚀🎯✅❌⚠️💥🌊🏆🔬🧪💡🗺️👑🛡️⛵🚢🏰💀🌋🌪️❄️☀️🌙⭐";
 window.charger = async sb => {
   globalThis.ECHELLE_3D = sb.echelle_3d ?? 2 / 3;          // 3D aux 2/3 de la résolution (vitesse, 28/11)
   SB = sb;
+  if (sb.emoji3d !== false) await prechargerEmojis([JSON.stringify(sb), EMOJIS_DU_CODE]);   // (12/12) emojis en 3D
   $(".lieu").textContent = sb.lieu_date || "";
   $("#titre").innerHTML = marques(sb.titre || "");
-  $("#source").textContent = sb.source || "";
+  motsEnBlocs($("#titre"));                   // (12/12) titre animé MOT PAR MOT (typographie animée)
+  // (12/12, l'auteur : « aucune source décrite sur les vidéos, des vidéos clean ») : ni « Sources : … », ni mention, ni crédit
+  // à l'écran ; les crédits des licences vont dans la description TikTok. sb.sources_a_l_ecran = true pour les remontrer.
+  SANS_SOURCES = sb.sources_a_l_ecran !== true;
+  $("#source").textContent = SANS_SOURCES ? "" : (sb.source || "");
+  if (SANS_SOURCES) {
+    const st = document.createElement("style"); st.textContent = "#source, #mention, .credit { display: none !important; }";
+    document.head.appendChild(st);
+  }
   $("#logo").style.backgroundImage = `url(${sb.logo || "../../docs/marque/logo-a.png"})`;
   if (sb.etiquette) $(".pastille").textContent = sb.etiquette;
   GROUPES = groupes(sb.mots || []);
@@ -965,6 +1047,7 @@ window.charger = async sb => {
     s.finDecor = suivant ? suivant.sc.debut : DUREE;
   });
   await document.fonts.ready;
+  emojisDeLaPage(document);                  // (12/12) pictogrammes de la page en 3D (Fluent Emoji)
   const ti = $("#titre");                    // gros titre : jamais plus de 2 lignes (il chevauchait les étiquettes)
   for (TITRE_MAX = 78; TITRE_MAX > 46; TITRE_MAX -= 2) { ti.style.fontSize = TITRE_MAX + "px"; if (ti.offsetHeight <= TITRE_MAX * 1.02 * 2 + 6) break; }
   return true;
@@ -974,7 +1057,8 @@ let TITRE_MAX = 78, CHRONO = [];
 window.rendre = t => {
   const attentes = [];
   // encadré (chiffre, pictogramme, document…) affiché : le décor derrière s'assombrit un peu, sans jamais disparaître
-  const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !s.sc.sans_voile && !["question", "suite", "calendrier", "motion"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
+  const aPlacer = [];
+  const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !s.sc.sans_voile && !["question", "suite", "calendrier", "motion", "globe"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
     .map(s => Math.min(prog(t, s.sc.debut, FONDU), 1 - prog(t, s.sc.fin, FONDU))));
   SCENES.forEach(({ sc, couche, dessiner, etiqs, finDecor }, i) => {
     const base = BASES.has(sc.type), fin = base ? finDecor : sc.fin, visible = t >= sc.debut - 0.001 && t < fin + FONDU;
@@ -983,6 +1067,12 @@ window.rendre = t => {
     const entree = i === 0 || (base && sc.debut === 0) ? 1 : ease.sortie(prog(t, sc.debut, FONDU)),
           sortie = fin >= DUREE - 0.01 ? 1 : 1 - prog(t, fin, FONDU);
     couche.style.opacity = Math.min(entree, sortie);
+    // (12/12, transitions) carte de l'Histoire : la nouvelle carte entre par un VOLET en diagonale (bord lumineux)
+    if (sc.type === "carte" && sc.inclinaison && i > 0 && entree < 1) {
+      const v = ease.douce(prog(t, sc.debut, FONDU * 1.6)), x = mix(-40, 140, v);
+      couche.style.opacity = 1;
+      couche.style.clipPath = `polygon(0 0, ${x + 30}% 0, ${x - 30}% 100%, 0 100%)`;
+    } else couche.style.clipPath = "";
     couche.style.transform = sc.inclinaison ? `perspective(1900px) rotateX(${sc.inclinaison}deg) scale(${1.16 * mix(1.04, 1, entree)})`
       : `scale(${mix(1.04, 1, entree)})`;    // petite poussée à chaque nouvelle scène ; (12/12, n° 11) carte d'histoire inclinée
     if (sc.inclinaison) couche.style.transformOrigin = "50% 62%";
@@ -990,9 +1080,10 @@ window.rendre = t => {
     const tl = t - sc.debut;
     const r = dessiner(tl, (base ? finDecor : fin) - sc.debut);
     if (r && r.then) attentes.push(r);                       // plan du lieu : l'image attend que toutes ses tuiles soient là
-    const basTitre = $("#entete").getBoundingClientRect().bottom;   // étiquettes juste sous le titre (qui rétrécit)
+    // étiquettes juste sous le titre (qui rétrécit) ET sous l'horloge / l'année géante (12/12 : « L'AVÈNEMENT DE GENGIS
+    // KHAN » passait sur « 1/5 · Origines », relevé par le contrôle des boîtes de texte)
     etiqs.forEach((e, n) => {
-      if (e._auto) e.style.top = Math.max(ZONE.haut - 20, basTitre + 22) + n * 66 + "px";
+      if (e._auto) aPlacer.push([e, n]);                    // placées à la FIN de l'image (titre et horloge à leur taille)
       apparition(e, tl, e._a);
       if (base && voileDecor > 0) e.style.opacity = String(+e.style.opacity * (1 - voileDecor));   // l'encadré prend la place
       // un décor qui reste à l'écran garde ses étiquettes seulement pendant SES phrases (avant : elles revenaient sous la
@@ -1005,6 +1096,12 @@ window.rendre = t => {
   ti.style.fontSize = mix(TITRE_MAX, Math.min(52, TITRE_MAX), p) + "px";
   ti.style.opacity = borne(prog(t, 0, 0.3));
   ti.style.transform = `scale(${mix(0.9, 1, ease.ressort(prog(t, 0, 0.5)))})`;
+  // (12/12) les mots du titre arrivent l'un après l'autre : chacun monte, grossit puis se pose (ressort)
+  ti.querySelectorAll(".tm").forEach((m, i) => {
+    const q = prog(t, 0.05 + i * 0.075, 0.38), r = ease.ressort(q);
+    m.style.opacity = borne(q * 2.2);
+    m.style.transform = q >= 1 ? "" : `translateY(${mix(34, 0, r)}px) scale(${mix(0.6, 1, r)}) rotate(${mix(-6, 0, r)}deg)`;
+  });
   $("#entete").style.opacity = borne(prog(t, 0, 0.25));
   ajusterMention((SCENES.find(s => t >= s.sc.debut && t < s.sc.fin) || SCENES[0])?.sc.mention || "");
   // horloge des faits + chapitres : l'heure change avec la phrase qui la dit, la barre avance d'étape en étape
@@ -1048,6 +1145,13 @@ window.rendre = t => {
     // (29/11, r10 : « 12:32 » sur une scène de nuit) l'horloge ne s'affiche que si l'heure est CONNUE (dite dans le texte)
     vi.querySelector(".rec span").textContent = SB.viseur_heure == null ? `${SB.viseur || ""}` : `${SB.viseur || ""}   ${hh}:${mm}:${ss}`;
   }
+  // (12/12) étiquettes sous le titre ET sous l'horloge / l'année géante, mesurés dans CETTE image (avant : mesurés avant
+  // la mise à jour du titre et de l'horloge, l'image dépendait de la précédente et l'étiquette passait sur « 1/5 · Origines »)
+  if (aPlacer.length) {
+    const chr = $("#chrono"), basChrono = CHRONO.length && chr ? chr.getBoundingClientRect().bottom : 0;
+    const basTitre = Math.max($("#entete").getBoundingClientRect().bottom, basChrono);
+    aPlacer.forEach(([e, n]) => { e.style.top = Math.max(ZONE.haut - 20, basTitre + 22) + n * 66 + "px"; });
+  }
   soustitres(t);
   return attentes.length ? Promise.all(attentes).then(() => true) : true;
 };
@@ -1063,10 +1167,14 @@ export function sansEtToi(texte, titre) {
 
 // (06/12, Fort Hood : « … RELIEF : TERRAIN TILES (MAPZEN, AWS OPEN DATA) » sur 2 lignes, par-dessus « Source : … ») :
 // la mention tient sur UNE ligne, police réduite s'il le faut
-let _mentionVue = null;
+let _mentionVue = null, SANS_SOURCES = true;
 function ajusterMention(txt) {
+  if (SANS_SOURCES) txt = "";
   const m = $("#mention");
   if (!m || _mentionVue === txt) return;
   _mentionVue = txt; m.textContent = txt; m.style.fontSize = "";
-  for (let f = 20; f >= 12 && m.scrollWidth > m.clientWidth + 1; f--) m.style.fontSize = f + "px";
+  m.style.whiteSpace = ""; m.style.top = "";
+  for (let f = 20; f >= 13 && m.scrollWidth > m.clientWidth + 1; f--) m.style.fontSize = f + "px";
+  // (12/12) toujours trop longue (crédits des données) : 2 lignes plutôt qu'un texte qui sort sous les boutons de TikTok
+  if (m.scrollWidth > m.clientWidth + 1) { m.style.whiteSpace = "normal"; m.style.fontSize = "15px"; m.style.top = "1452px"; }
 }

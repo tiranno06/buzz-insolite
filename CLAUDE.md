@@ -2015,3 +2015,33 @@ Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit �
 GitHub Models a FERMÉ le 30/07/2026 : retiré de `ia.ORDRE`, `VISION_ORDRE`, `GRANDS` et des workflows (`GITHUB_MODELS_TOKEN`) ;
 sa fiche reste dans `FOURNISSEURS` mais n'est plus jamais appelée. Rapport complet de la recherche (outils gratuits pour
 l'image, l'animation, les cartes, le son, la voix, les agents IA) : `reports/` de la session, résumé donné à l'auteur.
+
+## Outils du rapport intégrés, 100 % gratuits (12/12, l'auteur : « intègre tout », « reste à 100 % gratuit »)
+- **Juge qui regarde la VIDÉO entière** (son compris) : `ia.regarder_video` (API Gemini gratuite, vidéo allégée en 360p 6 i/s
+  par `ia.video_legere`, 18 Mo au plus) ; le rédacteur en chef regarde d'abord la vidéo finie (`equipe.regarder_video_finie`,
+  grille oui / non `GRILLE` : accroche, voix = image, lisible, vivant, voix claire, son, fin), sinon les images fixes comme avant.
+  **Juge A / B** (`equipe.comparer_versions`) : une vidéo corrigée est comparée à l'ancienne dans les DEUX ordres ; avis gardé
+  seulement s'il est le même (étape comparaison de `principal`). **Vidéo piège** (`equipe.video_piege`, essai de la nuit) : 4 s
+  d'écran noir et deux textes l'un sur l'autre ; un juge qui la laisse passer est mis de côté (`essai_nuit.juge_video_fiable`).
+- **Textes qui se chevauchent, sans IA** (`robot/chevauchements.py`, `rendre.mjs --boites`) : boîtes de tous les textes
+  (page + canvas) à quelques instants → chevauchement, hors de l'écran, sous les boutons de TikTok ; règle « texte_chevauche »
+  À L'ESSAI. Étiquettes de la carte placées à la FIN de l'image (après le titre et l'horloge) et gardées dans l'écran.
+- **Voix Pocket TTS** (Kyutai, poids CC BY 4.0, `robot/pocket_voix.py`, voix `pocket-javert`, CC0) au choix dans Réglages ;
+  installée à la demande (~/venv-pocket). Voix jean / cosette écartées (non commerciales). Non fait : la voix de référence
+  « énergique » Qwen 1.7B (modèle de 4 Go, à faire sur GitHub si l'auteur le demande).
+- **Emojis en 3D** Fluent Emoji 3D (Microsoft, MIT, `robot/rendu/emoji3d/`, 3 391 images) partout où un emoji est dessiné
+  (`emoji3d.js`) ; **titre animé mot par mot** ; **rideau en diagonale** entre deux cartes de l'Histoire.
+- **Fond « atlas en relief »** Natural Earth (domaine public, `outils/fond_relief.py` → `robot/rendu/fonds/relief/`, z0-5) par
+  défaut pour l'Histoire (Réglages → Cartes : relief / satellite / parchemin, `video.carte_style`).
+- **Globe d'ouverture** (`TYPES.globe` de moteur.js, `fonds/globe.jpg`) : la Terre tourne jusqu'à la région puis s'efface sur
+  la 1re carte (2,6 s) ; réglage `video.globe_ouverture` (vrai par défaut). Projection calculée sur Canvas, sans carte graphique.
+- Son : la musique baissait déjà sous la voix (sidechaincompress de `sons.mixer`) ; woosh entre les écrans laissé coupé
+  (l'auteur ne l'aime pas). 3D : postprocessing / N8AO non branchés (les deux niches n'ont plus de 3D).
+- GitHub Models retiré (fermé le 30/07/2026). Tests : `tests/test_outils_rapport.py`.
+
+## Vidéos « clean » : AUCUNE source écrite sur la vidéo (12/12, demande de l'auteur)
+Ni « Sources : … », ni mention du bas (« Frontières : Cliopatria… · Fond : Natural Earth »), ni crédit de photo à l'écran
+(`moteur.js` : `SANS_SOURCES`, `#source`, `#mention`, `.credit` cachés ; `sb.sources_a_l_ecran = true` pour les remontrer ;
+`montage` classique sans « Sources : » au dernier écran). Les crédits EXIGÉS par les licences (CC BY : Cliopatria, Pleiades,
+Itiner-e, portraits…) partent dans la DESCRIPTION TikTok (`principal.credits_donnees` → `credits` de la fiche →
+`publier.texte` « 🎞️ Crédits : … »).

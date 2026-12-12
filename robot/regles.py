@@ -295,6 +295,12 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
                 pb.append(x)
             else:
                 avis.append(x["message"])
+    for d in script.get("_chevauchements") or []:   # (12/12) boîtes des textes relevées dans le moteur (chevauchements.py)
+        x = dict(regle="texte_chevauche", ecran=d.get("phrase"), message=f"à {d['t']:.1f} s : {d['detail']}")
+        if LC.bloquant("texte_chevauche"):
+            pb.append(x)
+        else:
+            avis.append(x["message"])
     script["_avis"] = sorted(set(avis))           # avis des contrôles « à l'essai » : gardés dans la fiche, jamais bloquants
     if hashtags and LC.est_grave(script) and any(LC.hashtag_leger(h) for h in hashtags) \
             and not any(x["regle"] == "hashtag_leger" for x in pb):

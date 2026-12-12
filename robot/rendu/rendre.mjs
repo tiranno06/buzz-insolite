@@ -1,6 +1,7 @@
 // Enregistre une vidéo « 100 % fabriquée » : ouvre page.html dans Chromium sans écran, dessine chaque image (rendre(t))
 // et l'envoie à ffmpeg. 30 images par seconde, 1080 × 1920, H.264 de haute qualité. Le son est ajouté ensuite (Python).
 //   node robot/rendu/rendre.mjs storyboard.json sortie.mp4 [--debut 0] [--fin 10] [--ips 30] [--processus 2]
+//   node robot/rendu/rendre.mjs storyboard.json dossier --boites 1.2,5.8,…   (12/12) boîtes des textes (boites.json)
 //   node robot/rendu/rendre.mjs storyboard.json dossier --images 1.2,5.8,…   (28/11) quelques IMAGES FIXES seulement (img00.jpg…),
 //   en quelques secondes : l'IA contrôle la 3D AVANT le rendu complet (avant : vidéo entière redessinée à chaque défaut vu)
 // Plusieurs morceaux de la vidéo peuvent être dessinés en même temps (--processus, un par paire de cœurs), puis recollés.
@@ -115,9 +116,74 @@ async function imagesFixes(temps, dossier) {   // une image (540 × 960) à chaq
   await page.close();
 }
 
+// (12/12, recherche d'outils) BOÎTES DES TEXTES à chaque instant demandé, sans IA : chaque texte écrit dans la page (DOM) et
+// chaque texte dessiné sur un canvas (fillText / strokeText, avec sa transformation) est relevé, pour repérer deux textes qui
+// se chevauchent ou un texte qui sort de l'écran. Sortie : boites.json dans le dossier.
+const ESPION = () => {
+  window.__textes = [];
+  for (const nom of ["fillText", "strokeText"]) {
+    const orig = CanvasRenderingContext2D.prototype[nom];
+    CanvasRenderingContext2D.prototype[nom] = function (txt, x, y, ...r) {
+      try {
+        const s = String(txt).trim();
+        if (s.length >= 2 && this.globalAlpha > 0.3 && this.canvas.isConnected) {
+          const m = this.measureText(s), T = this.getTransform(), c = this.canvas.getBoundingClientRect();
+          const kx = c.width / this.canvas.width, ky = c.height / this.canvas.height;
+          const al = this.textAlign, w = m.width, x0 = al === "center" ? x - w / 2 : (al === "right" || al === "end") ? x - w : x;
+          const pts = [[x0, y - m.actualBoundingBoxAscent], [x0 + w, y + m.actualBoundingBoxDescent]].map(([a, b]) =>
+            [c.left + (T.a * a + T.c * b + T.e) * kx, c.top + (T.b * a + T.d * b + T.f) * ky]);
+          const op = parseFloat(getComputedStyle(this.canvas).opacity || "1");
+          if (op > 0.3) window.__textes.push({ t: s, x1: Math.min(pts[0][0], pts[1][0]), y1: Math.min(pts[0][1], pts[1][1]),
+            x2: Math.max(pts[0][0], pts[1][0]), y2: Math.max(pts[0][1], pts[1][1]), o: "canvas" });
+        }
+      } catch (e) {}
+      return orig.call(this, txt, x, y, ...r);
+    };
+  }
+};
+const LIRE_DOM = () => {
+  const out = [];
+  const opacite = el => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const st = getComputedStyle(e);
+    if (st.display === "none" || st.visibility === "hidden") return 0; o *= parseFloat(st.opacity || "1"); } return o; };
+  const marche = document.createTreeWalker(document.getElementById("video") || document.body, NodeFilter.SHOW_TEXT);
+  const vus = new Set();
+  for (let n = marche.nextNode(); n; n = marche.nextNode()) {
+    const s = n.textContent.trim(), el = n.parentElement;
+    if (s.length < 2 || !el || vus.has(el)) continue;
+    vus.add(el);
+    if (opacite(el) <= 0.3) continue;
+    const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect();
+    if (b.width < 2 || b.height < 2) continue;
+    const bloc = (el.closest("#calque > [id], #scenes > *") || el).id || "scene";
+    out.push({ t: s.slice(0, 80), x1: b.left, y1: b.top, x2: b.right, y2: b.bottom, o: el.id || String(el.className || el.tagName), bloc });
+  }
+  return out;
+};
+async function boitesTextes(temps, dossier) {
+  fs.mkdirSync(dossier, { recursive: true });
+  const page = await navigateur.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  await page.addInitScript(ESPION);
+  await page.goto(ADRESSE);
+  await page.waitForFunction(() => typeof window.charger === "function", null, { timeout: 60000 }).catch(() => {});
+  await page.evaluate(s => window.charger(s), sb);
+  const res = [];
+  for (const t of temps) {
+    await page.evaluate(() => { window.__textes = []; });
+    await page.evaluate(x => window.rendre(x), Math.round(t * IPS) / IPS);
+    const canvas = await page.evaluate(() => window.__textes);
+    const dom = await page.evaluate(LIRE_DOM);
+    res.push({ t, boites: dom.concat(canvas) });
+  }
+  fs.writeFileSync(path.join(dossier, "boites.json"), JSON.stringify(res));
+  await page.close();
+}
+
 const debutCalcul = Date.now();
 try {
-  if (opt("images") !== null) {
+  if (opt("boites") !== null) {
+    await boitesTextes(opt("boites").split(",").filter(Boolean).map(Number), sortie);
+    console.log(`boîtes des textes relevées en ${Math.round((Date.now() - debutCalcul) / 1000)} s : ${sortie}`);
+  } else if (opt("images") !== null) {
     await imagesFixes(opt("images").split(",").filter(Boolean).map(Number), sortie);
     console.log(`images fixes terminées en ${Math.round((Date.now() - debutCalcul) / 1000)} s : ${sortie}`);
   } else {

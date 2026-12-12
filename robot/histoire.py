@@ -358,6 +358,14 @@ def franciser(cartes, journal=print):
     return fr
 
 
+def _globe_voulu():
+    try:
+        from .commun import reglages
+        return (reglages().get("video") or {}).get("globe_ouverture", True) is not False
+    except Exception:
+        return True
+
+
 def storyboard(cartes, script, titre="", zone="", source=""):
     """La réalisation (même forme que les autres : realisateur.pour_rendu la met en secondes)."""
     ph = script["phrases"]
@@ -393,9 +401,9 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         cadre_tout = [cadre_tout[0], max(cadre_tout[1], -50.0), cadre_tout[2], min(cadre_tout[3], 78.0)]
     try:                                             # (12/12) Réglages → style des cartes : satellite ou vieux parchemin
         from .commun import reglages
-        style = (reglages().get("video") or {}).get("carte_style") or "satellite"
+        style = (reglages().get("video") or {}).get("carte_style") or "relief"
     except Exception:
-        style = "satellite"
+        style = "relief"                             # (12/12) relief en couleurs de Natural Earth par défaut
     PART_CROISSANCE = 0.3
     scenes, avant, cadre_avant = [], [], None
     for i, c in enumerate(cartes):
@@ -414,6 +422,7 @@ def storyboard(cartes, script, titre="", zone="", source=""):
                   points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
                   frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style != "parchemin",
                   parchemin=style == "parchemin", nuit=False, inclinaison=16,
+                  fond_carte="relief" if style == "relief" else "satellite",
                   depart_zoom=1.7 if premiere else 1.0, zoom_duree=2.4 if premiere else 1.6, marge=1.12,
                   etiquettes=[dict(texte=c["etiquette"], phrase=c["phrases"][0])] if c.get("etiquette") else [])
         if cadre:
@@ -473,6 +482,12 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         scenes.append(boucle)
     question = script.get("question") or ph[-1]["ecrit"]
     scenes.append(dict(type="question", phrases=[n - 1], etiquettes=[], texte=question))
+    # (12/12, idée n° 9 du rapport) GLOBE D'OUVERTURE : la Terre tourne jusqu'à la région, puis s'efface sur la 1re carte (ajouté
+    # après les cartes, juste avant la question qui reste la dernière : dessiné par-dessus les cartes)
+    if scenes[0].get("cadre") and _globe_voulu():
+        c0 = scenes[0]["cadre"]
+        scenes.insert(len(scenes) - 1, dict(type="globe", phrases=[scenes[0]["phrases"][0]], lon=round((c0[0] + c0[2]) / 2, 2),
+                              lat=round(max(-60.0, min(70.0, (c0[1] + c0[3]) / 2)), 2), duree_globe=2.6, sans_voile=True))
     # horloge : l'année DITE (celle de la carte), avec le chapitre du plan en 5 temps ; quand l'empire grandit, les années
     # défilent très vite (même chapitre) et s'arrêtent sur l'année dite
     chrono, vu = [], None

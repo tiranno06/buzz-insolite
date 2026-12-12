@@ -863,7 +863,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             s["nuit"] = bool(sc.get("nuit")) or bool(anim.get("nuit"))
             if sc.get("histoire"):                      # (12/12) carte de l'Histoire : frontières de l'époque, crédit
                 from . import frontieres
-                s["mention"] = " · ".join([frontieres.credit(), *(sc.get("credits") or []), "Images : NASA"]
+                fond = "Fond : Natural Earth" if sc.get("fond_carte") == "relief" else "Images : NASA"   # (12/12) relief Natural Earth
+                s["mention"] = " · ".join([frontieres.credit(), *(sc.get("credits") or []), fond]
                                           + (["Relief : AWS Terrain Tiles"] if anim.get("ombrage") else []))
                 if sc.get("lignes"):
                     s["lignes"] = sc["lignes"]

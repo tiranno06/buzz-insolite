@@ -82,7 +82,7 @@ CONTROLES += [
 CODES = {c[0] for c in CONTROLES}
 BLOQUANTS = {c[0] for c in CONTROLES if c[4]}
 EN_ESSAI = {"bon_sens_lieu", "bon_sens_action", "taille_irreelle", "reconstitution_non_signalee", "territoire_dispute",
-            "epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte"}
+            "epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte", "texte_chevauche"}
 
 
 def valides():

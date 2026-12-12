@@ -15,12 +15,13 @@ import shutil
 import subprocess
 import threading
 import urllib.error
+import urllib.request
 import time
 import traceback
 
 from . import citations, langue, refaire, regles, avancement, buzz, carte, controle, depot, ecrire, ia, images, montage, sources
 from . import voix as V
-from .commun import MINIATURES, SORTIE, ecrire as ecrire_donnees, iso, lire, maintenant, noter, reglages, simulation
+from .commun import MINIATURES, ROBOT_UA, SORTIE, ecrire as ecrire_donnees, iso, lire, maintenant, noter, reglages, simulation
 
 
 def sujet_semaine(journal=print):
@@ -187,6 +188,21 @@ def avec_ia(fonction, journal, attente_max_min=90):
 def temoins_resume(v):
     from . import temoins
     return temoins.resume(v)
+
+
+def credits_donnees(sb):
+    """(12/12) Les sources ne sont plus ÉCRITES sur la vidéo (demande de l'auteur : vidéos « clean ») : les crédits exigés par
+    les licences (Cliopatria CC BY, Natural Earth, Pleiades, portraits…) partent dans la description TikTok."""
+    vus = []
+    for s in (sb or {}).get("scenes") or []:
+        for morceau in re.split(r"\s*·\s*", str(s.get("mention") or "")):
+            m = morceau.strip()
+            if m and (":" in m or "©" in m):
+                if m not in vus and not m.lower().startswith(("reconstitution", "motion design", "plan simplifié", "positions")):
+                    vus.append(m)
+        if s.get("credit") and s["credit"] not in vus:
+            vus.append(s["credit"])
+    return vus[:8]
 
 
 def texte_niche(script, sujet, articles_, format_, B, journal=print):
@@ -815,6 +831,19 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         graves = B.resume()["graves_restants"]
         if graves > E.get("graves_avant", 0):
             pire.append(f"{graves} problème(s) grave(s) au lieu de {E.get('graves_avant', 0)}")
+        # (12/12, recherche d'outils) aucun défaut nouveau : le juge regarde les DEUX vidéos (son compris), dans les deux
+        # ordres ; il préfère l'ancienne les deux fois = la correction l'a rendue pire
+        if not pire and E.get("video_avant_url") and not simulation() and os.path.exists(fichier):
+            try:
+                ancienne = os.path.join(dossier, "ancienne_version.mp4")
+                req = urllib.request.Request(E["video_avant_url"], headers={"User-Agent": ROBOT_UA})
+                with urllib.request.urlopen(req, timeout=300) as r, open(ancienne, "wb") as f:
+                    f.write(r.read())
+                from . import equipe
+                if equipe.comparer_versions(ancienne, fichier, dossier, journal) == "ancienne":
+                    pire.append("le juge préfère l'ancienne version dans les deux ordres de présentation")
+            except Exception as e:
+                journal(f"  ⚖️ comparaison des deux vidéos impossible ({str(e)[:100]})")
         E["pire"] = pire
         journal("  ⚖️ la nouvelle version est PIRE que l'ancienne (" + " ; ".join(pire[:4]) + ") : l'ancienne sera gardée"
                 if pire else "  ⚖️ aucun défaut nouveau par rapport à l'ancienne version")
@@ -858,7 +887,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 hashtags=([f"#{script['serie_hashtag']}"] if script.get("serie_hashtag") else []) + ecrire.hashtags(script, sujet, R), duree=round(E["duree"], 1),
                 sources=[dict(media=a["media"], titre=a["titre"], lien=a["lien"]) for a in articles_],
                 verification=script.get("verification"), verifie=script.get("verifie", False),
-                credits=sorted({p["media"]["credit"] for p in script["phrases"] if (p.get("media") or {}).get("credit")}),
+                credits=sorted({p["media"]["credit"] for p in script["phrases"] if (p.get("media") or {}).get("credit")}) + credits_donnees(script.get("_storyboard")),
                 style="anime" if anime else "classique",
                 extraits_perdus=E.get("extraits_perdus", 0), regles_non_respectees=E.get("regles", []),
                 ecrans_illustres=controle.part_illustree(script)[0], ecrans_total=controle.part_illustree(script)[1], format=format_, voix=script.get("voix_utilisee", ""), lieu=script.get("lieu", ""),

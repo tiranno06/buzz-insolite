@@ -82,7 +82,7 @@ def texte(v, mention_ia=False):
                                  ("Google Actualités", "Wikipédia (contexte)", "Descriptions des vidéos TikTok virales", "Sujet du buzz")))[:4]
     pied = ("📰 Sources : " + ", ".join(sources)) if sources else ""
     if v.get("credits"):                                      # licences CC BY : l'auteur est cité aussi dans la description
-        pied += ("\n" if pied else "") + "🎞️ Images : " + " · ".join(v["credits"])[:600]
+        pied += ("\n" if pied else "") + "🎞️ Crédits : " + " · ".join(v["credits"])[:600]
     corps = "\n\n".join(x for x in (v.get("description", "").strip(), v.get("question", "").strip(),
                                       MENTION_IA if mention_ia else "", pied) if x)
     return f"{corps}\n\n{' '.join(v.get('hashtags') or [])}".strip()[:2200]

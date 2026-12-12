@@ -33,6 +33,8 @@ QWEN = {"qwen-bernard": "homme français (Bernard, Qwen3-TTS)",
         "qwen-auteur": "ta propre voix"}
 REFERENCES = {"chatterbox-bernard": "bernard.wav", "qwen-bernard": "bernard.wav", "qwen-narrateur": "narrateur.wav",
               "qwen-narratrice": "narratrice.wav", "qwen-auteur": "auteur.enc"}
+# (12/12, recherche d'outils) Kyutai Pocket TTS : voix d'homme « javert » (CC0), très rapide (robot/pocket_voix.py)
+POCKET = {"pocket-javert": "homme (Pocket TTS, très rapide)"}
 FEMMES = {"qwen-narratrice", "kokoro-ff_siwis"}           # une voix de femme en panne est remplacée par une voix de femme
 # Qwen3-TTS : modèle (réglage video.qwen_modele : "0.6B" rapide, "1.7B" plus fin, ~20 % plus lent sur 4 cœurs, essai du
 # 04/12) et CLONAGE COMPLET (04/12, comme Voicebox : la voix de référence ET son texte, x_vector_only_mode=False ; avant :
@@ -128,7 +130,7 @@ def dire(texte, chemin, nom_voix, vitesse=0.80, brut=None):
     tempo = ""
     if brut:
         k = max(0.8, min(1.4, 0.92 / vitesse))          # Chatterbox parle lentement : même rythme que validé
-        if nom_voix in QWEN:                              # Qwen3-TTS parle déjà à un rythme naturel (essai du 28/11)
+        if nom_voix in QWEN or nom_voix in POCKET:        # Qwen3-TTS parle déjà à un rythme naturel (essai du 28/11)
             k = max(0.9, min(1.25, 0.90 / vitesse))      # (28/11, l'auteur : « accélère un peu »)
         # atempo (découpe dans le temps) : le meilleur pour une voix parlée. Rubber Band (essayé le 27/11) donnait une voix
         # « dans un tunnel » (avis de l'auteur) : il n'est plus utilisé que si VOIX_RUBBERBAND=1
@@ -169,7 +171,7 @@ def emotion(texte, premiere=False):
 # Mémoire prise par UN calcul de voix (Go), mesurée le 04/12 sur une machine comme celles de GitHub (4 cœurs, 16 Go),
 # avec la marge pour le reste du robot. 04/12 : 4 créations sur 5 COUPÉES par GitHub pendant la voix (deux calculs Qwen3
 # en même temps + le reste de la fabrication = mémoire pleine, « The runner has received a shutdown signal »).
-MEMOIRE_VOIX = {"qwen": 8.0, "chatterbox": 5.0}      # Qwen3 : pointes de 6 à 7 Go par calcul (mesuré le 04/12)
+MEMOIRE_VOIX = {"qwen": 8.0, "chatterbox": 5.0, "pocket": 1.5}      # Qwen3 : pointes de 6 à 7 Go par calcul (mesuré le 04/12)
 MEMOIRE_RESTE = 4.0                                   # le robot lui-même, Whisper, le navigateur de la 3D…
 
 
@@ -212,6 +214,20 @@ def _python_qwen(journal=print):
     return py
 
 
+def _python_pocket(journal=print):
+    """Python de l'espace à part de Pocket TTS (installé la 1re fois qu'il sert, ~2 min ; en cache dans creer.yml)."""
+    py = os.environ.get("POCKET_PYTHON") or os.path.expanduser("~/venv-pocket/bin/python")
+    if os.path.exists(py):
+        return py
+    dossier = os.path.dirname(os.path.dirname(py))
+    journal("  installation de la voix Pocket TTS (une fois)…")
+    subprocess.run([sys.executable, "-m", "venv", dossier], check=True)
+    pip = [os.path.join(dossier, "bin", "pip"), "install", "-q"]
+    subprocess.run(pip + ["torch", "--index-url", "https://download.pytorch.org/whl/cpu"], check=True, timeout=1500)
+    subprocess.run(pip + ["pocket-tts==4.0.1"], check=True, timeout=1500)
+    return py
+
+
 def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print, nom_voix=None):
     """Fabrique toutes les phrases avec Chatterbox (ou Qwen3-TTS, moteur="qwen", même voix de référence). Les phrases sont réparties entre plusieurs calculs qui tournent EN MÊME
     TEMPS (chacun charge le modèle une fois et prend sa part des cœurs du processeur)."""
@@ -226,10 +242,12 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
     groupes = [ordre[k::n] for k in range(n)]
     if moteur == "qwen":
         py, script = _python_qwen(journal), "qwen_voix.py"
+    elif moteur == "pocket":
+        py, script = _python_pocket(journal), "pocket_voix.py"
     else:
         py, script = os.environ.get("CHATTERBOX_PYTHON") or os.path.expanduser("~/venv-chatterbox/bin/python"), "chatterbox_voix.py"
     procs = []
-    ref, ref_texte = reference(nom_voix if moteur == "qwen" else "chatterbox-bernard", journal)
+    ref, ref_texte = reference(nom_voix if moteur == "qwen" else "chatterbox-bernard", journal) if moteur != "pocket" else ("", "")
     for k, g in enumerate(groupes):
         travail = bruts[0] + f".travail{k}.json"
         with open(travail, "w", encoding="utf-8") as f:
@@ -237,6 +255,8 @@ def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print
                        "phrases": [{"texte": textes[i], "chemin": bruts[i], "emotion": emotions[i]} for i in g]},
                       f, ensure_ascii=False)
         env = dict(os.environ, OMP_NUM_THREADS=str(coeurs), MKL_NUM_THREADS=str(coeurs), CHATTERBOX_COEURS=str(coeurs))
+        if moteur == "pocket":
+            env["POCKET_VOIX"] = nom_voix.split("-", 1)[1] if nom_voix and "-" in nom_voix else "javert"
         if moteur == "qwen":                          # modèle de Qwen3 dans son propre cache (creer.yml)
             env["HF_HOME"] = os.environ.get("QWEN_HF_HOME") or os.path.expanduser("~/.cache/hf-qwen")
             env.setdefault("QWEN_MODELE", QWEN_MODELES.get(_reglage("qwen_modele", "0.6B"), QWEN_MODELES["0.6B"]))
@@ -362,8 +382,8 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
     une fois. Si Chatterbox est en panne, la voix Kokoro (femme) prend le relais pour toute la vidéo."""
     from . import prononciation as PR
     essayes = {}                                            # mot → écriture phonétique essayée (point 2 : apprentissage)
-    if nom_voix in CHATTERBOX or nom_voix in QWEN:
-        moteur = "qwen" if nom_voix in QWEN else "chatterbox"
+    if nom_voix in CHATTERBOX or nom_voix in QWEN or nom_voix in POCKET:
+        moteur = "qwen" if nom_voix in QWEN else "pocket" if nom_voix in POCKET else "chatterbox"
         a_faire = list(range(len(phrases)))
         for essai in range(2):
             bruts = [phrases[i]["son"] + f".cb{essai}.wav" for i in a_faire]
@@ -377,7 +397,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
                 if nom_voix in FEMMES:                        # (04/12) une voix de femme garde une voix de femme
                     journal(f"  ⚠️ voix {nom_voix} en panne ({str(e)[:120]}) : voix Kokoro (femme) à la place")
                     return _preparer(phrases, "kokoro-ff_siwis", vitesse, journal, suivi, tentes)
-                autre = "chatterbox-bernard" if moteur == "qwen" else "qwen-bernard"
+                autre = "chatterbox-bernard" if moteur == "qwen" else "qwen-narrateur" if moteur == "pocket" else "qwen-bernard"
                 if autre not in tentes and not (autre in QWEN and os.environ.get("VOIX_QWEN", "1") == "0"):
                     journal(f"  ⚠️ voix {moteur} en panne ({str(e)[:120]}) : voix d'homme de secours {autre}")
                     return _preparer(phrases, autre, vitesse, journal, suivi, tentes)

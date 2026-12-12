@@ -265,7 +265,7 @@ def faire_ecran(script, i, d, dossier):
     else:
         grand = "ET TOI ?" if derniere else (p.get("ecran") or "").upper()
         petit = "dis-le en commentaire" if derniere else ""
-        calque(png, etiquette=ecrire.etiquette(script), grand=grand, petit=petit, bas=script.get("sources_ecran", "") if derniere else "")
+        calque(png, etiquette=ecrire.etiquette(script), grand=grand, petit=petit, bas="")   # (12/12) plus de « Sources : » écrit sur la vidéo
     m = os.path.join(dossier, f"ecran{i:02d}.mp4")
     ecran(p.get("media"), d, png, m, dossier)
     return m
@@ -395,6 +395,17 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
             anim = script["animation"]
             sb = realisateur.pour_rendu(anim, script, debuts, mots, total, script.get("source_courte", ""))
         script["_3d_regarde"] = True
+    # (12/12, recherche d'outils) textes qui se chevauchent, sortent de l'écran ou passent sous les boutons de TikTok :
+    # relevés SANS IA dans le moteur (boîtes de chaque texte au milieu de chaque phrase), gardés pour les règles
+    try:
+        from . import chevauchements as CH
+        from .commun import RACINE as _R
+        rel = CH.relever(sb, CH.instants(sb, debuts), os.path.join(dossier, "boites"), _R)
+        script["_chevauchements"] = [dict(d, phrase=CH.phrase_a(d["t"], debuts)) for d in CH.analyser(rel)]
+        for d in script["_chevauchements"]:
+            print(f"  🔲 {d['detail']} (à {d['t']:.1f} s)")
+    except Exception as e:
+        print(f"  🔲 boîtes des textes non relevées ({str(e)[:100]})")
     # (28/11) APERÇU EN DIRECT sur le site : le storyboard part tout de suite (avant le rendu) ; le site le fait jouer dans
     # le navigateur avec le même moteur 3D, à la version exacte du code (GITHUB_SHA)
     sb["moteur"] = os.environ.get("GITHUB_SHA", "main")

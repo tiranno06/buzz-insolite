@@ -114,7 +114,7 @@ class TestControlesALEssai(unittest.TestCase):
         with mock.patch.object(BS, "ne_peut_pas", lambda t, a: (t, a) == ("voiture", "avancer") or vrai(t, a)):
             s["animation"]["scenes"].append(scene_3d([dict(id="v", type="voiture")], [dict(objet="v", faire="avancer", phrase=0)]))
             trouves = self.essais(s)
-        self.assertEqual(set(trouves) | {"epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte"}, LC.EN_ESSAI)
+        self.assertEqual(set(trouves) | {"epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte", "texte_chevauche"}, LC.EN_ESSAI)
         self.assertFalse(any(x["bloquant"] for x in trouves.values()))
         self.assertTrue(all("à l'essai" in x["message"] for x in trouves.values()))
 

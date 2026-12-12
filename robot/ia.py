@@ -382,3 +382,86 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
                     break
     journal(f"    ⚠️ aucune IA qui voit n'a répondu (dernière erreur : {derniere[:200]})")
     raise AucuneIA(derniere)
+
+
+# ------------------------------------------------------------------ IA qui REGARDE une vidéo entière (12/12, recherche d'outils)
+# Gemini (gratuit, modèles « Flash ») comprend une vidéo avec son SON : ~100 jetons par seconde en basse résolution. On lui
+# envoie une copie allégée de la vidéo finie (360 px, 1 image/s comptée par Gemini) ; `debut` / `fin` (secondes) = ne juger
+# qu'un passage (après une correction : seul le morceau refait est revu). Seul Gemini le sait faire gratuitement.
+VIDEO_MODELES = ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro", "gemini-flash-lite-latest")
+VIDEO_URL = "https://generativelanguage.googleapis.com/v1beta/models/{modele}:generateContent"
+VIDEO_MAX_OCTETS = 18_000_000          # envoi direct (« inline ») : la requête entière doit rester sous 20 Mo
+
+
+def video_legere(fichier, sortie, hauteur=360):
+    """Copie allégée de la vidéo pour l'IA (image réduite, son mono 32 kb/s) ; renvoie le chemin ou None."""
+    import subprocess
+    try:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", fichier, "-vf", f"scale=-2:{hauteur},fps=6", "-c:v", "libx264",
+                        "-preset", "veryfast", "-crf", "32", "-c:a", "aac", "-ac", "1", "-b:a", "32k", sortie],
+                       check=True, timeout=300)
+        return sortie if os.path.getsize(sortie) <= VIDEO_MAX_OCTETS else None
+    except Exception:
+        return None
+
+
+def _secondes(s):
+    return f"{max(0.0, float(s)):.1f}s"
+
+
+def regarder_video(consigne, texte, fichier, journal=print, debut=None, fin=None, fps=1, delai=240):
+    """Montre une VIDÉO (son compris) à Gemini et renvoie (objet JSON, « gemini:modèle »). Fichier déjà allégé de préférence.
+    Lève AucuneIA si Gemini n'a pas de clé, est saturé, ou si la vidéo est trop lourde."""
+    import base64
+    if not a_cle("gemini") or "gemini" in _SAUTES:
+        raise AucuneIA("pas de Gemini pour regarder la vidéo")
+    fichiers = list(fichier) if isinstance(fichier, (list, tuple)) else [fichier]   # plusieurs vidéos : comparaison A / B
+    taille = sum(os.path.getsize(f) for f in fichiers)
+    if taille > VIDEO_MAX_OCTETS:
+        raise AucuneIA(f"vidéo trop lourde pour un envoi direct ({taille // 1_000_000} Mo)")
+    parties = []
+    for k, chemin in enumerate(fichiers):
+        with open(chemin, "rb") as f:
+            donnees = base64.b64encode(f.read()).decode()
+        partie = {"inline_data": {"mime_type": "video/mp4", "data": donnees}}
+        meta = {"fps": fps}
+        if debut is not None:
+            meta["start_offset"] = _secondes(debut)
+        if fin is not None:
+            meta["end_offset"] = _secondes(fin)
+        partie["video_metadata"] = meta
+        if len(fichiers) > 1:
+            parties.append({"text": f"VIDÉO {'AB'[k] if k < 2 else k + 1} :"})
+        parties.append(partie)
+    corps = {"system_instruction": {"parts": [{"text": consigne + date_du_jour() + CONTEXTE}]},
+             "contents": [{"role": "user", "parts": parties + [{"text": texte}]}],
+             "generationConfig": {"temperature": 0.1, "maxOutputTokens": 4000, "responseMimeType": "application/json",
+                                  "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+    limite = time.time() + delai
+    derniere = "Gemini muet"
+    for modele in VIDEO_MODELES:
+        if ("gemini", modele) in _MORTS:
+            continue
+        reste = limite - time.time()
+        if reste < 10:
+            break
+        req = urllib.request.Request(VIDEO_URL.format(modele=modele), data=json.dumps(corps).encode(), method="POST",
+                                     headers={"x-goog-api-key": os.environ[FOURNISSEURS["gemini"]["cle"]],
+                                              "Content-Type": "application/json", "User-Agent": ROBOT_UA})
+        st = QUOTAS.setdefault("gemini", {"appels": 0, "refus": 0, "erreurs": 0})
+        try:
+            with urllib.request.urlopen(req, timeout=min(240, reste)) as r:
+                d = json.loads(r.read())
+            st["appels"] += 1
+            parts = ((d.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+            rep = "".join(p.get("text", "") for p in parts)
+            UTILISES["gemini"] = UTILISES.get("gemini", 0) + 1
+            return _objet(lire_json(rep)), f"gemini:{modele}"
+        except urllib.error.HTTPError as e:
+            st["refus" if e.code == 429 else "erreurs"] += 1
+            c = e.read()[:2500].decode("utf-8", "ignore"); derniere = f"gemini {modele} {e.code} : {c[:160]}"
+            _mort("gemini", modele, e.code, c)
+        except (ValueError, urllib.error.URLError, TimeoutError, OSError) as e:
+            derniere = f"gemini {modele} : {str(e)[:120]}"
+    journal(f"    ⚠️ Gemini n'a pas pu regarder la vidéo ({derniere[:200]})")
+    raise AucuneIA(derniere)

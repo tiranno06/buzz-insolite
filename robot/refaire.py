@@ -173,7 +173,7 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
                     articles=articles, script=script, deja=deja, refaite=dict(de=v["id"], etape=etape, remarque=remarque),
                     defauts_avant=defauts_avant, version_avant=photo, voix_forcee=nom_voix,
                     graves_avant=int((v.get("controles") or {}).get("graves_restants") or 0),
-                    clips=[], presse_faite=True, carte_faite=True)
+                    clips=[], presse_faite=True, carte_faite=True, video_avant_url=v.get("url"))
         if h_avant and h_avant["faits"]:
             script["_histoire_avant"] = dict(faits=h_avant["faits"], montres=h_avant["montres"])
         return etat, etape
