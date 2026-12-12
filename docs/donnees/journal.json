@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T09:14:25+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « Pratiques sexuelles extrêmes chez jeunes adultes » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
    "date": "2026-12-12T07:03:31+01:00",
    "niveau": "info",
    "texte": "📤 « Lune : l’économie qui va exploser » publiée sur TikTok (créneau de 07:00)."
@@ -994,11 +999,6 @@
    "date": "2026-12-06T20:49:22+01:00",
    "niveau": "attention",
    "texte": "🔁 « Les 3 actus les plus folles de la semaine » : étape ratée ('voix') — reprise 4/4 à cette étape en mode secours"
-  },
-  {
-   "date": "2026-12-06T20:48:30+01:00",
-   "niveau": "attention",
-   "texte": "🔁 « Les 3 actus les plus folles de la semaine » : étape ratée ('voix') — reprise 3/4 à cette étape"
   }
  ]
 }
