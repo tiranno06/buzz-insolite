@@ -578,7 +578,12 @@ def _sans_mot_inconnu(script, i, mots, articles, journal):
     morceaux = re.split(r"(?<=[^\d]),\s+", p["ecrit"].rstrip(" .!"))
     garde = [m for m in morceaux if not any(re.search(r"\b" + re.escape(w) + r"\b", m) for w in mots)]
     if garde and garde != morceaux and len(" ".join(garde).split()) >= 5:
-        return ", ".join(garde).rstrip(" ,") + "."
+        # (12/12, Mongols r3) « En 1270, sous Kubilai Khan, stimulant le commerce. » : le morceau retiré portait le VERBE →
+        # phrase cassée, bloquée ensuite par « sans verbe ». Le reste doit encore être une vraie phrase.
+        from . import chronologie
+        reste = ", ".join(garde).rstrip(" ,") + "."
+        if chronologie.a_un_verbe(reste) and not phrase_coupee(reste):
+            return reste
     return None
 
 

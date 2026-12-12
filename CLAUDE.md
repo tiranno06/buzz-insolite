@@ -1975,3 +1975,16 @@ Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit �
   « quatre plus » par LanguageTool → un mot écrit tel quel dans les sources n'est jamais « corrigé » (`langue.corriger(articles)`) ;
   3) réécriture du récit perdue sur une réponse illisible → 3 essais en écartant le fournisseur raté, 12 000 jetons ;
   4) Wikidata muet (« 0 entité ») : `normalize=1` n'est permis qu'avec UN titre → retiré, toute erreur écrite au journal.
+- **3e fabrication des Mongols (12/12, run 49006459275, 2 h 32, 49/100) : un texte JUSTE bloqué par des règles fausses** →
+  corrigé pour toutes les vidéos : 1) « Un berger mongol a bâti l'empire » jugé « sans verbe » (« a » seul, 1 lettre, était
+  ignoré) ; 2) « la mort de Kubilai Khan » prise pour une 2e mort de Gengis Khan et « Kubilai Khan proclame la dynastie Yuan »
+  pour un 2e sacre (chaque mot du nom comptait seul : « Khan ») → `chronologie.personnes` (le nom ENTIER) ; deux phrases justes
+  avaient été retirées ; 3) « sécurise », « méritocratique » pris pour des mots inventés → la règle `mot_inconnu` consulte aussi
+  le Wiktionnaire français complet (6 lettres et plus ; « ielle » reste refusé), et retirer le morceau qui porte le mot n'est
+  permis que si le reste garde un verbe (« En 1270, sous Kubilai Khan, stimulant le commerce. » cassée) ; 4) carte de 1162 sans
+  territoire (« Khamag Mongol » absent des frontières) → `histoire.remplir_vides` : territoires des mots-clés du sujet à
+  l'année de la carte, et l'accroche SANS date montre l'empire à son plus grand ; 5) retirer UNE phrase faisait redessiner 10
+  morceaux sur 13 (un repère par carte sur la frise du temps, dessiné sur TOUTES les images) → repères retirés, la frise ne
+  dépend plus que du curseur. Aussi vu : les grandes IA avaient atteint leur limite du jour (réécriture du récit impossible,
+  cartographe sur un petit modèle) ; une relance annulée À LA MAIN doit être marquée `annulee_par_auteur` dans garde.json
+  AUSSITÔT, sinon la garde la relance (2 fois ce soir). Tests : `TestMongolsR3` (`tests/test_recit.py`).

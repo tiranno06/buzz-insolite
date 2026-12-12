@@ -232,6 +232,37 @@ def couvrir(cartes, script, sujet=None):
     return sorted(out, key=lambda c: c["phrases"][0])
 
 
+def _vide(c):
+    return not (c.get("territoires") or c.get("villes") or c.get("fleches"))
+
+
+def remplir_vides(cartes, script, sujet=None, journal=print):
+    """(12/12, Mongols r3 : « rien de ce qui est dit n'est montré » sur les écrans 1 et 2 — carte de 1162 sans territoire,
+    « Khamag Mongol » absent des frontières de l'époque) : 1) une carte vide prend les territoires des mots-clés du sujet
+    À SON ANNÉE (données de l'époque, rien d'inventé) ; 2) l'accroche SANS date montre l'empire à son plus grand (la carte
+    qui a le plus de territoires) : c'est le fait le plus fort, raconté ensuite."""
+    sujet = sujet or {}
+    ph = script.get("phrases") or []
+    for c in cartes:
+        if _vide(c) and c.get("annee") is not None and sujet.get("cles"):
+            terr = territoires_par_cles(c["annee"], sujet.get("cles"))
+            if terr:
+                c["territoires"] = [dict(nom=x, couleur=SECOURS_COULEURS[i % len(SECOURS_COULEURS)], etiquette=_court(x, 22))
+                                    for i, x in enumerate(terr)]
+                journal(f"  🗺️ carte de {c['annee']} sans territoire : {', '.join(terr[:3])} (mots-clés du sujet)")
+    if len(ph) >= 3 and cartes and not annees_dites(ph[0].get("ecrit") or ""):
+        plein = [c for c in cartes if not _vide(c) and 0 not in c["phrases"]]
+        if plein:
+            apogee = max(plein, key=lambda c: (len(c.get("territoires") or []), c.get("annee") or 0))
+            premiere = next((c for c in cartes if 0 in c["phrases"]), None)
+            if premiere is not None and (_vide(premiere) or premiere is not apogee):
+                premiere["phrases"] = [k for k in premiere["phrases"] if k != 0]
+                cartes = [c for c in cartes if c["phrases"]]
+                cartes.insert(0, dict(apogee, phrases=[0], etiquette="", _suite=False, accroche=True))
+                journal(f"  🗺️ accroche : l'empire à son plus grand ({apogee.get('annee')})")
+    return sorted(cartes, key=lambda c: c["phrases"][0])
+
+
 RYTHME_MAX_S = 9.0           # (12/12, règle TikTok, resserrée après la vidéo des Mongols : 14 s sur la même carte) une
                              # carte change au moins toutes les 9 s ; la caméra se déplace à chaque carte
 
@@ -518,6 +549,7 @@ def realiser(script, articles=(), journal=print, sujet=None):
     except Exception as e:
         journal(f"  🗺️ cartographe indisponible ({str(e)[:80]}) : cartes d'après les années du texte")
     cartes = couvrir(cartes, script, sujet)
+    cartes = remplir_vides(cartes, script, sujet, journal)
     try:
         franciser(cartes, journal)
     except Exception as e:

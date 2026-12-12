@@ -43,7 +43,7 @@ def a_un_verbe(phrase):
         return True
     ms = [m.lower() for m in mots(phrase)]
     for i, m in enumerate(ms):
-        if m in V and len(m) >= 2:
+        if m in V and (len(m) >= 2 or m == "a"):     # (12/12, r3) « a bâti » : « a » seul est un verbe
             avant = ms[i - 1] if i else ""
             if avant in DETERMINANTS and avant not in PRONOMS_SUJETS and m not in ("est", "a", "sont", "ont"):
                 # « le / la / les / l' » sont aussi des pronoms (« le proclame », « les attaquent ») : seul un mot qui est
@@ -70,6 +70,18 @@ def annee(p):
 def _noms_propres(t):
     ms = re.findall(r"\b[A-ZÀ-Ý][a-zà-ÿ'’-]{3,}", str(t or ""))
     return {_plat(m) for m in ms} - {"selon", "apres", "avant", "pendant", "ensuite", "alors", "mais", "cette", "dans"}
+
+
+def personnes(t):
+    """(12/12, Mongols r3) les PERSONNES citées en entier (« Gengis Khan », « Kubilai Khan ») : avant, chaque mot comptait
+    seul et « la mort de Kubilai Khan » passait pour une 2e mort de Gengis Khan (« Khan »), phrase juste retirée."""
+    out = set()
+    for m in re.finditer(r"[A-ZÀ-Ý][\w'’-]*(?:\s+(?:de |d'|du |von |van |al-|ibn |ben )?[A-ZÀ-Ý][\w'’-]*)*", str(t or "")):
+        nom = _plat(m.group(0))
+        if len(nom) >= 4 and nom not in {"selon", "apres", "avant", "pendant", "ensuite", "alors", "mais", "cette", "dans",
+                                         "en", "le", "la", "les", "un", "une", "son", "sa", "ses", "par", "vers", "sous"}:
+            out.add(nom)
+    return out
 
 
 def evenement(phrase):
@@ -119,7 +131,7 @@ def problemes(script, articles=(), format_="histoire"):
     for i, p in enumerate(ph[:-1]):
         a = annee(p)
         for ev in evenement(p.get("ecrit")):
-            for nom in _noms_propres(p.get("ecrit")) | ({f"an {a}"} if a is not None and ev in ("mort", "naissance") else set()):
+            for nom in personnes(p.get("ecrit")) | ({f"an {a}"} if a is not None and ev in ("mort", "naissance") else set()):
                 if (ev, nom) in vus and vus[(ev, nom)] != i:
                     faute(i, "evenement_double", f"« {ev} » de {nom.title()} déjà raconté(e) phrase {vus[(ev, nom)]}")
                     break

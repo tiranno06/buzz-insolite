@@ -175,7 +175,14 @@ def _anglais_connu(w):
 def mots_inconnus(texte, articles=None, dico=None):
     """Mots en minuscules (4 lettres et plus, hors citations) qu'aucun dictionnaire ne connaît et qu'aucun article
     n'emploie : « partisanielle », « ielle ». [] si le dictionnaire n'est pas disponible (rien n'est jamais refusé à tort)."""
-    dico = _dico() if dico is None else dico
+    complet = {}
+    if dico is None:
+        dico = _dico()
+        try:                                             # (12/12, Mongols r3) « sécurise », « méritocratique » : absents de
+            from . import phonetique                     # Lexique, connus du Wiktionnaire français COMPLET (formes conjuguées,
+            complet = phonetique.complet("fr") or {}     # mots rares) ; seulement pour 6 lettres et plus (« ielle » reste refusé)
+        except Exception:
+            complet = {}
     if len(dico) < 50000:
         return []
     from .texte_propre import CITATION
@@ -188,6 +195,8 @@ def mots_inconnus(texte, articles=None, dico=None):
         if all(x in dico or len(x) < 4 or re.search(r"\b" + re.escape(_plat(x)) + r"\b", src) for x in morceaux):
             continue
         if w in dico or (w.endswith("s") and w[:-1] in dico):
+            continue
+        if len(w) >= 6 and (w in complet or w.lower() in complet):
             continue
         if _anglais_connu(w):                            # (« hashtags » : absent de Lexique, mot anglais courant)
             continue

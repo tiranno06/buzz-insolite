@@ -164,3 +164,39 @@ class TestMongolsR2(unittest.TestCase):
         self.assertNotIn("normalize", vus[0])
         with self.assertRaises(RuntimeError):
             wikidata._lire(["A", "B"], lire=lambda u: {"error": {"info": "erreur"}})
+
+
+class TestMongolsR3(unittest.TestCase):
+    """3e fabrication des Mongols (12/12, 49/100) : un texte juste bloqué par trois règles qui se trompaient."""
+
+    def test_a_suivi_d_un_participe_est_un_verbe(self):
+        self.assertTrue(CH.a_un_verbe("Un berger mongol a bâti l'empire le plus vaste."))
+
+    def test_deux_khans_differents_ne_sont_pas_une_redite(self):
+        sc = script_de(["Un berger a bâti un empire.", "En 1206, le qurultay proclame Temüjin, rebaptisé Gengis Khan.",
+                        "En 1227, Gengis Khan meurt lors d'une campagne.", "En 1271, Kubilai Khan proclame la dynastie Yuan.",
+                        "En 1294, la mort de Kubilai Khan accélère la désintégration.", "Et toi, qu'en penses-tu ?"])
+        self.assertFalse([f for f in CH.problemes(sc) if f["code"] == "evenement_double"])
+        sc = script_de(["Un berger a bâti un empire.", "En 1227, Gengis Khan meurt en campagne.",
+                        "En 1230, la mort de Gengis Khan change tout.", "Et toi ?"])
+        self.assertTrue([f for f in CH.problemes(sc) if f["code"] == "evenement_double"])
+
+    def test_retirer_un_mot_ne_casse_jamais_la_phrase(self):
+        sc = script_de(["En 1270, sous Kubilai Khan, la Pax Mongolica sécurisx les routes, stimulant le commerce.", "Et toi ?"])
+        self.assertIsNone(regles._sans_mot_inconnu(sc, 0, ["sécurisx"], [], lambda *a: None))
+
+    def test_accroche_sans_date_montre_l_empire_a_son_plus_grand(self):
+        from robot import histoire
+        sc = script_de(["Un berger a bâti l'empire le plus vaste.", "En 1162, Temüjin naît.", "En 1279, l'empire est immense.",
+                        "Et toi ?"])
+        cartes = [dict(phrases=[0, 1], annee=1162, territoires=[], villes=[], fleches=[], etiquette=""),
+                  dict(phrases=[2], annee=1279, territoires=[{"nom": "Empire mongol"}, {"nom": "Horde d'or"}], villes=[],
+                       fleches=[], etiquette="")]
+        out = histoire.remplir_vides(cartes, sc, {}, lambda *a: None)
+        self.assertEqual(out[0]["phrases"], [0])
+        self.assertEqual(out[0]["annee"], 1279)
+        self.assertEqual(out[1]["phrases"], [1])
+
+    def test_frise_sans_repere_par_carte(self):
+        js = open(os.path.join(os.path.dirname(__file__), "..", "robot", "rendu", "moteur.js"), encoding="utf-8").read()
+        self.assertNotIn("marques.map(m => `<i", js)

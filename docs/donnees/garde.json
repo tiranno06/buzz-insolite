@@ -95,9 +95,22 @@
    "annulee_par_auteur": true
   },
   "49022373152/creer (1)": {
-   "le": "2026-12-12T21:29:28+01:00",
+   "le": "2026-12-12T22:05:00+01:00",
    "quoi": "20261212-185534-1",
-   "relance": true
+   "relance": true,
+   "annulee_par_auteur": true
+  },
+  "49022594887/creer (1)": {
+   "le": "2026-12-12T22:05:00+01:00",
+   "quoi": "20261212-185534-1",
+   "relance": true,
+   "annulee_par_auteur": true
+  },
+  "49006459275/creer (1, histoire-05707ac084)": {
+   "le": "2026-12-12T22:05:00+01:00",
+   "quoi": "20261212-185534-1",
+   "relance": true,
+   "annulee_par_auteur": true
   }
  }
 }
