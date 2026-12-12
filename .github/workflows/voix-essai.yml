@@ -1,0 +1,53 @@
+name: Extraits de voix à écouter
+
+# (12/12) fabrique des extraits de voix plus énergiques (Qwen3-TTS VoiceDesign) + la voix actuelle + Pocket TTS,
+# pour que l'auteur choisisse à l'oreille. Rien n'est changé dans les réglages ni dans les vidéos.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer ffmpeg et Rubber Band
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q rubberband-cli sox
+          bash outils/installer_ffmpeg.sh
+      - name: Installer Qwen3-TTS
+        run: |
+          python -m venv ~/venv-qwen
+          ~/venv-qwen/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          ~/venv-qwen/bin/pip install -q qwen-tts==0.1.1 soundfile
+      - name: Fabriquer les voix Qwen (inventées + actuelle)
+        env:
+          HF_HOME: /home/runner/.cache/hf-qwen
+        run: ~/venv-qwen/bin/python outils/voix_energiques.py extraits_voix
+      - name: Voix Pocket TTS (javert, CC0)
+        continue-on-error: true
+        run: |
+          python -m venv ~/venv-pocket
+          ~/venv-pocket/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          ~/venv-pocket/bin/pip install -q pocket-tts==4.0.1
+          python3 - <<'EOF'
+          import json
+          ph = ["Un berger mongol, chassé de sa tribu, va bâtir le plus grand empire de l'Histoire.",
+                "En 1206, les chefs des steppes le proclament Gengis Khan : le maître de tous les peuples."]
+          json.dump({"phrases": [{"texte": t, "chemin": f"/tmp/pocket{i}.wav"} for i, t in enumerate(ph)]}, open("/tmp/pocket.json", "w"))
+          EOF
+          POCKET_VOIX=javert ~/venv-pocket/bin/python robot/pocket_voix.py /tmp/pocket.json
+          ffmpeg -y -v error -i /tmp/pocket0.wav -f lavfi -t 0.12 -i anullsrc=r=24000:cl=mono -i /tmp/pocket1.wav \
+            -filter_complex "[0:a]aresample=24000,aformat=channel_layouts=mono[a];[2:a]aresample=24000,aformat=channel_layouts=mono[c];[a][1:a][c]concat=n=3:v=0:a=1,atempo=1.2" \
+            -ar 44100 -b:a 160k extraits_voix/4_pocket_javert.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extraits-voix
+          path: extraits_voix/
+          retention-days: 7
