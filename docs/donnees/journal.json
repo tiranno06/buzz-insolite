@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T06:07:19+01:00",
+   "niveau": "info",
+   "texte": "🔥 Buzz : 5 sujet(s) au-dessus des seuils — en tête : « Pratiques sexuelles extrêmes chez jeunes adultes »"
+  },
+  {
    "date": "2026-12-11T23:55:32+01:00",
    "niveau": "info",
    "texte": "🚀 « Policiers super-héros à l’hôpital » envoyée sur TikTok"
@@ -994,11 +999,6 @@
    "date": "2026-12-06T20:47:38+01:00",
    "niveau": "attention",
    "texte": "🔁 « Les 3 actus les plus folles de la semaine » : étape ratée ('voix') — reprise 2/4 à cette étape"
-  },
-  {
-   "date": "2026-12-06T20:38:37+01:00",
-   "niveau": "info",
-   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini ; voient : gemini)."
   }
  ]
 }

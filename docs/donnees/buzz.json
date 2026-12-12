@@ -1,179 +1,192 @@
 {
- "maj": "2026-12-11T06:07:33+01:00",
- "alertes_maj": 1797049055.1957457,
+ "maj": "2026-12-12T06:07:18+01:00",
+ "alertes_maj": 1797052038.2216077,
  "comptes": {
   "hugodecrypte": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:27+01:00"
+   "le": "2026-12-12T06:03:02+01:00"
   },
   "brutofficiel": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:33+01:00"
+   "le": "2026-12-12T06:03:05+01:00"
   },
   "franceinfo": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:36+01:00"
+   "le": "2026-12-12T06:03:09+01:00"
   },
   "leparisien": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:39+01:00"
+   "le": "2026-12-12T06:03:12+01:00"
   },
   "20minutesfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:44+01:00"
+   "le": "2026-12-12T06:03:16+01:00"
   },
   "euronewsfr": {
    "ok": true,
    "videos": 7,
-   "le": "2026-12-11T06:02:47+01:00"
+   "le": "2026-12-12T06:03:18+01:00"
   },
   "bfmtv": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:50+01:00"
+   "le": "2026-12-12T06:03:22+01:00"
   },
   "lemondefr": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:02:54+01:00"
+   "le": "2026-12-12T06:03:25+01:00"
   },
   "konbini": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:00+01:00"
+   "le": "2026-12-12T06:03:29+01:00"
   },
   "tf1info": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:04+01:00"
+   "le": "2026-12-12T06:03:32+01:00"
   },
   "loopsider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:07+01:00"
+   "le": "2026-12-12T06:03:35+01:00"
   },
   "ouestfrance": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:10+01:00"
+   "le": "2026-12-12T06:03:39+01:00"
   },
   "lefigaro": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:14+01:00"
+   "le": "2026-12-12T06:03:43+01:00"
   },
   "le.huffpost": {
    "ok": true,
    "videos": 22,
-   "le": "2026-12-11T06:03:18+01:00"
+   "le": "2026-12-12T06:03:46+01:00"
   },
   "bbcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:22+01:00"
+   "le": "2026-12-12T06:03:50+01:00"
   },
   "cnn": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:26+01:00"
+   "le": "2026-12-12T06:03:53+01:00"
   },
   "dailymail": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:29+01:00"
+   "le": "2026-12-12T06:03:57+01:00"
   },
   "unilad": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:34+01:00"
+   "le": "2026-12-12T06:04:00+01:00"
   },
   "ladbible": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:37+01:00"
+   "le": "2026-12-12T06:04:04+01:00"
   },
   "washingtonpost": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:41+01:00"
+   "le": "2026-12-12T06:04:07+01:00"
   },
   "nytimes": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:44+01:00"
+   "le": "2026-12-12T06:04:11+01:00"
   },
   "cbsnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:48+01:00"
+   "le": "2026-12-12T06:04:15+01:00"
   },
   "skynews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:52+01:00"
+   "le": "2026-12-12T06:04:18+01:00"
   },
   "abcnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:55+01:00"
+   "le": "2026-12-12T06:04:22+01:00"
   },
   "insider": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:03:59+01:00"
+   "le": "2026-12-12T06:04:25+01:00"
   },
   "aljazeeraenglish": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:04:03+01:00"
+   "le": "2026-12-12T06:04:28+01:00"
   },
   "reuters": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:04:07+01:00"
+   "le": "2026-12-12T06:04:32+01:00"
   },
   "foxnews": {
    "ok": true,
    "videos": 30,
-   "le": "2026-12-11T06:04:10+01:00"
+   "le": "2026-12-12T06:04:35+01:00"
   }
  },
  "lues": 809,
- "retenues": 1,
+ "retenues": 4,
  "sujets": [
   {
-   "titre": "Netanyahou démissionne après 20 ans de pouvoir",
-   "resume": "Benjamin Netanyahou a quitté son poste de Premier ministre d'Israël après une défaite électorale en octobre 2026. Il est remplacé par Gadi Eisenkot, un ancien officier militaire de centre-droit.",
+   "titre": "Allemagne : extrême droite au pouvoir régional",
+   "resume": "L'AfD, parti d'extrême droite, a remporté les élections en Saxe-Anhalt, devenant pour la première fois depuis 1945 à la tête d'un gouvernement régional. Ses opposants dénoncent son idéologie extrémiste.",
    "mots_cles": [
-    "Netanyahou",
-    "Israël",
-    "élections",
-    "gouvernement",
-    "Eisenkot"
+    "AfD",
+    "Saxe-Anhalt",
+    "extrême droite",
+    "Allemagne",
+    "élections"
    ],
    "mots_cles_en": [
-    "Netanyahu",
-    "Israel",
-    "election",
-    "government",
-    "Eisenkot"
+    "AfD",
+    "Saxony-Anhalt",
+    "far-right",
+    "Germany",
+    "elections"
    ],
    "hashtags": [
-    "politiqueisrael",
-    "netanyahou",
-    "nouveaumandat",
-    "elections2026",
-    "israel"
+    "allemagne",
+    "afd",
+    "extrêmedroite",
+    "politique",
+    "electionsrégionales"
    ],
-   "insolite": 3,
+   "insolite": 7,
    "categorie": "politique",
    "ville_france": "",
    "videos": [
+    {
+     "id": "7716906381726584086",
+     "compte": "bbcnews",
+     "url": "https://www.tiktok.com/@bbcnews/video/7716906381726584086",
+     "vues": 3700000,
+     "jaime": 366100,
+     "commentaires": 17000,
+     "partages": 46900,
+     "date": 1796732268,
+     "texte": "Lawmakers in Germany's state of Saxony-Anhalt have voted for an AfD leader to become state premier, the first time the far-right has won control of a regional government since World War Two. Political opponents had sought to prevent an AfD victory, warning that the party is extremist. #Germany #SaxonyAnhalt #Politics #BBCNews",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716906381726584086?description=1&music_info=1"
+    },
     {
      "id": "7717772586817473805",
      "compte": "dailymail",
@@ -186,26 +199,126 @@
      "texte": "After nearly 20 years as Israel’s prime minister, Benjamin Netanyahu has been ousted from his position. Netanyahu has been replaced by center-right former military officer Gadi Eisenkot after a vote in Israeli Parliament formed a new government following the country’s October election. But Netanyahu isn’t going quietly. Addressing Parliament before the vote, Netanyahu accused Eisenkot of “rejectin",
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7717772586817473805?description=1&music_info=1"
+    },
+    {
+     "id": "7718001814230142222",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7718001814230142222",
+     "vues": 3100000,
+     "jaime": 426500,
+     "commentaires": 5572,
+     "partages": 130000,
+     "date": 1796987430,
+     "texte": "Punch the monkey who went viral after his mother rejected him has died in a Japanese zoo. ’A Japanese macaque kept at Ichikawa City Zoological and Botanical Garden, ‘Punch (1 year old male)’ passed away at 12:10 PM on Friday, December 11, 2026, at the zoo’s animal hospital,' the zoo said on X. It’s believed he died from intestinal failure, believed to be related to a suspected case of balantidiasi",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718001814230142222?description=1&music_info=1"
+    },
+    {
+     "id": "7717978182221188365",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717978182221188365",
+     "vues": 13100000,
+     "jaime": 2100000,
+     "commentaires": 28700,
+     "partages": 670300,
+     "date": 1796981846,
+     "texte": "Punch the monkey who went viral after his mother rejected him has died in a Japanese zoo. ’A Japanese macaque kept at Ichikawa City Zoological and Botanical Garden, ‘Punch (1 year old male)’ passed away at 12:10 PM on Friday, December 11, 2026, at the zoo’s animal hospital,' the zoo said on X. #punch #monkey #news #hardnews",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717978182221188365?description=1&music_info=1"
+    },
+    {
+     "id": "7717977043324980493",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7717977043324980493",
+     "vues": 6500000,
+     "jaime": 846700,
+     "commentaires": 8137,
+     "partages": 295900,
+     "date": 1796981581,
+     "texte": "Punch, the baby monkey whose bond with a stuffed orangutan captured hearts around the world, has died aged just one. Ichikawa City Zoo in Japan confirmed the heartbreaking news, saying he passed away at its animal hospital on Friday. Abandoned by his mother shortly after birth, Punch was hand-raised by keepers and given the plush toy as a source of comfort. His story touched millions online, with ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717977043324980493?description=1&music_info=1"
+    },
+    {
+     "id": "7718056753350380813",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7718056753350380813",
+     "vues": 3300000,
+     "jaime": 331900,
+     "commentaires": 3446,
+     "partages": 84500,
+     "date": 1797000168,
+     "texte": "Punch the baby monkey has died at just 1 year old. He rose to fame earlier this year after videos of him clinging to a toy orangutan went viral. The stuffed animal was used as a substitute for his mother who had abandoned him shortly after birth. Japan’s Ichikawa City Zoo said the cause of death is currently under investigation. #punchthemonkey",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718056753350380813?description=1&music_info=1"
+    },
+    {
+     "id": "7718074525262433550",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7718074525262433550",
+     "vues": 2400000,
+     "jaime": 410800,
+     "commentaires": 2671,
+     "partages": 53400,
+     "date": 1797004273,
+     "texte": "Punch the monkey was lying beside his beloved stuffed orangutan when he died, Ichikawa’s mayor has revealed. The plush toy had been given to him as a surrogate mother after he was abandoned at birth, becoming his constant companion. The little macaque went on to win millions of hearts worldwide, with fans following his journey from loneliness to gradually finding acceptance among other monkeys. Th",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718074525262433550?description=1&music_info=1"
+    },
+    {
+     "id": "7718081618895768845",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7718081618895768845",
+     "vues": 2100000,
+     "jaime": 296400,
+     "commentaires": 2070,
+     "partages": 39000,
+     "date": 1797005956,
+     "texte": "Punch the monkey was lying beside his beloved stuffed orangutan when he died, Ichikawa’s mayor has revealed 💔 The plush toy had been given to him as a surrogate mother after he was abandoned at birth, becoming his constant companion. The little macaque went on to win millions of hearts worldwide, with fans following his journey from loneliness to gradually finding acceptance among other monkeys. T",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718081618895768845?description=1&music_info=1"
+    },
+    {
+     "id": "7718007362593803559",
+     "compte": "hugodecrypte",
+     "url": "https://www.tiktok.com/@hugodecrypte/video/7718007362593803559",
+     "vues": 1900000,
+     "jaime": 230300,
+     "commentaires": 827,
+     "partages": 19000,
+     "date": 1796988630,
+     "texte": "Punch, le petit singe connu pour sa peluche, est décédé ce vendredi ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718007362593803559?description=1&music_info=1"
     }
    ],
    "sous_seuils": false,
-   "id": "d93125fa10",
-   "score": 2224,
-   "derniere_vue": 1796965552.5741627,
-   "vues": 4100000,
-   "jaime": 369700,
-   "commentaires": 5246,
-   "hashtags_viraux": [],
-   "medias": 18,
-   "tendance": {
-    "recherche": "israël gadi eisenkot",
-    "pays": "FR",
-    "trafic": "1000+"
-   },
+   "id": "29dcbee0dd",
+   "score": 18117,
+   "derniere_vue": 1797051964.8425388,
+   "vues": 40200000,
+   "jaime": 5378400,
+   "commentaires": 73669,
+   "hashtags_viraux": [
+    "germany",
+    "saxonyanhalt",
+    "politics",
+    "bbcnews"
+   ],
+   "medias": 15,
+   "tendance": null,
    "statut": "utilise",
-   "vu_le": "2026-12-11T06:06:07+01:00",
-   "reserve_le": "2026-12-11T07:18:53+01:00",
-   "video_id": "20261211-072203-1"
+   "vu_le": "2026-12-09T06:09:39+01:00",
+   "reserve_le": "2026-12-09T08:24:39+01:00",
+   "video_id": "20261209-082719-1",
+   "alias": [
+    "d93125fa10",
+    "dd50758433"
+   ]
   },
   {
    "titre": "Aéroport John Wayne renommé pour propos racistes",
@@ -468,68 +581,6 @@
    "video_id": "20261211-162853-1"
   },
   {
-   "titre": "Allemagne : extrême droite au pouvoir régional",
-   "resume": "L'AfD, parti d'extrême droite, a remporté les élections en Saxe-Anhalt, devenant pour la première fois depuis 1945 à la tête d'un gouvernement régional. Ses opposants dénoncent son idéologie extrémiste.",
-   "mots_cles": [
-    "AfD",
-    "Saxe-Anhalt",
-    "extrême droite",
-    "Allemagne",
-    "élections"
-   ],
-   "mots_cles_en": [
-    "AfD",
-    "Saxony-Anhalt",
-    "far-right",
-    "Germany",
-    "elections"
-   ],
-   "hashtags": [
-    "allemagne",
-    "afd",
-    "extrêmedroite",
-    "politique",
-    "electionsrégionales"
-   ],
-   "insolite": 7,
-   "categorie": "politique",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7716906381726584086",
-     "compte": "bbcnews",
-     "url": "https://www.tiktok.com/@bbcnews/video/7716906381726584086",
-     "vues": 3700000,
-     "jaime": 366100,
-     "commentaires": 17000,
-     "partages": 46900,
-     "date": 1796732268,
-     "texte": "Lawmakers in Germany's state of Saxony-Anhalt have voted for an AfD leader to become state premier, the first time the far-right has won control of a regional government since World War Two. Political opponents had sought to prevent an AfD victory, warning that the party is extremist. #Germany #SaxonyAnhalt #Politics #BBCNews",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716906381726584086?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": false,
-   "id": "29dcbee0dd",
-   "score": 1040,
-   "derniere_vue": 1796792968.0528204,
-   "vues": 3700000,
-   "jaime": 366100,
-   "commentaires": 17000,
-   "hashtags_viraux": [
-    "germany",
-    "saxonyanhalt",
-    "politics",
-    "bbcnews"
-   ],
-   "medias": 15,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-09T06:09:39+01:00",
-   "reserve_le": "2026-12-09T08:24:39+01:00",
-   "video_id": "20261209-082719-1"
-  },
-  {
    "titre": "Mitch McConnell : retour difficile après hospitalisation",
    "resume": "Le sénateur américain Mitch McConnell, 84 ans, a prononcé un discours difficile sur le Sénat après une longue hospitalisation. Il quitte ses fonctions à la fin de l'année, marquant la fin d'une carrière politique majeure.",
    "mots_cles": [
@@ -664,7 +715,7 @@
    "sous_seuils": true,
    "id": "89b8c985de",
    "score": 855,
-   "derniere_vue": 1796965552.5741627,
+   "derniere_vue": 1797051964.8425388,
    "vues": 4300000,
    "jaime": 492200,
    "commentaires": 3332,
@@ -674,8 +725,106 @@
    "statut": "nouveau",
    "vu_le": "2026-12-10T06:04:56+01:00",
    "alias": [
-    "e7e25335f7"
+    "e7e25335f7",
+    "a40a675ca0"
    ]
+  },
+  {
+   "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
+   "resume": "Un développeur a créé une application permettant aux utilisateurs de Spotify de trouver des 'Audio Twins', des inconnus partageant les mêmes goûts musicaux via leurs résultats Spotify Wrapped. Le site rencontre un vif succès.",
+   "mots_cles": [
+    "Spotify",
+    "Audio Twins",
+    "musique",
+    "Wrapped",
+    "réseaux sociaux"
+   ],
+   "mots_cles_en": [
+    "Spotify",
+    "Audio Twins",
+    "music",
+    "Wrapped",
+    "social media"
+   ],
+   "hashtags": [
+    "spotify",
+    "audiotwins",
+    "musique",
+    "réseaux",
+    "culture"
+   ],
+   "insolite": 6,
+   "categorie": "culture",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7715101372097613069",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
+     "vues": 1900000,
+     "jaime": 204300,
+     "commentaires": 720,
+     "partages": 5218,
+     "date": 1796312035,
+     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
+    },
+    {
+     "id": "7716601356408098078",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7716601356408098078",
+     "vues": 1000000,
+     "jaime": 97400,
+     "commentaires": 9501,
+     "partages": 13000,
+     "date": 1796661295,
+     "texte": "The U.S. is exploring plans to turn the Moon into a major hub for mining and manufacturing, with the lunar economy potentially generating more than $300 billion by 2050.  The effort could unlock valuable resources such as helium-3, water and rare earth minerals.  However, major technological hurdles remain, including extreme temperatures, radiation and the challenges of operating machinery in low ",
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716601356408098078?description=1&music_info=1"
+    },
+    {
+     "id": "7718200584469318943",
+     "compte": "aljazeeraenglish",
+     "url": "https://www.tiktok.com/@aljazeeraenglish/video/7718200584469318943",
+     "vues": 1700000,
+     "jaime": 106600,
+     "commentaires": 3136,
+     "partages": 23700,
+     "date": 1797033614,
+     "texte": "Video from inside the Milwaukee Islamic Dawah Center shows the moments after a gunman was taken down. Police are investigating what led a 19-year-old to target and open fire on the mosque during Friday prayers.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718200584469318943?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "45a81d06b0",
+   "score": 440,
+   "derniere_vue": 1797051964.8425388,
+   "vues": 4600000,
+   "jaime": 408300,
+   "commentaires": 13357,
+   "hashtags_viraux": [
+    "mamdani",
+    "nyc",
+    "newyork",
+    "spotify",
+    "spotifywrapped"
+   ],
+   "medias": 9,
+   "tendance": null,
+   "statut": "utilise",
+   "vu_le": "2026-12-06T04:52:36+01:00",
+   "alias": [
+    "398070c698",
+    "1a22667a50",
+    "fb28221615",
+    "348ffbc4df"
+   ],
+   "reserve_le": "2026-12-06T15:28:38+01:00",
+   "video_id": "20261206-153119-1"
   },
   {
    "titre": "Nvidia : audition sénatoriale sur espionnage chinois",
@@ -841,88 +990,6 @@
    "deja_remis": true
   },
   {
-   "titre": "Spotify Wrapped : site pour trouver ses Audio Twins",
-   "resume": "Un développeur a créé une application permettant aux utilisateurs de Spotify de trouver des 'Audio Twins', des inconnus partageant les mêmes goûts musicaux via leurs résultats Spotify Wrapped. Le site rencontre un vif succès.",
-   "mots_cles": [
-    "Spotify",
-    "Audio Twins",
-    "musique",
-    "Wrapped",
-    "réseaux sociaux"
-   ],
-   "mots_cles_en": [
-    "Spotify",
-    "Audio Twins",
-    "music",
-    "Wrapped",
-    "social media"
-   ],
-   "hashtags": [
-    "spotify",
-    "audiotwins",
-    "musique",
-    "réseaux",
-    "culture"
-   ],
-   "insolite": 6,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7715101372097613069",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7715101372097613069",
-     "vues": 1900000,
-     "jaime": 204300,
-     "commentaires": 720,
-     "partages": 5218,
-     "date": 1796312035,
-     "texte": "NYC Mayor Zohran Mamdani has shared his Spotify Wrapped 2026, revealing the songs he had on repeat this year. His top track was ‘Everywhere I Go’ by BNYX, Kid Cudi and Röyksopp, followed by Rick Ross’ ‘Stay Schemin’. KITSCHKRIEG, Lucky Ali and Shamoon Ismail also featured in his top five. #mamdani #nyc #newyork #spotify #spotifywrapped ",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715101372097613069?description=1&music_info=1"
-    },
-    {
-     "id": "7716601356408098078",
-     "compte": "dailymail",
-     "url": "https://www.tiktok.com/@dailymail/video/7716601356408098078",
-     "vues": 1000000,
-     "jaime": 97400,
-     "commentaires": 9501,
-     "partages": 13000,
-     "date": 1796661295,
-     "texte": "The U.S. is exploring plans to turn the Moon into a major hub for mining and manufacturing, with the lunar economy potentially generating more than $300 billion by 2050.  The effort could unlock valuable resources such as helium-3, water and rare earth minerals.  However, major technological hurdles remain, including extreme temperatures, radiation and the challenges of operating machinery in low ",
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716601356408098078?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "45a81d06b0",
-   "score": 389,
-   "derniere_vue": 1796706415.1744535,
-   "vues": 2900000,
-   "jaime": 301700,
-   "commentaires": 10221,
-   "hashtags_viraux": [
-    "mamdani",
-    "nyc",
-    "newyork",
-    "spotify",
-    "spotifywrapped"
-   ],
-   "medias": 9,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-06T04:52:36+01:00",
-   "alias": [
-    "398070c698",
-    "1a22667a50",
-    "fb28221615"
-   ],
-   "reserve_le": "2026-12-06T15:28:38+01:00",
-   "video_id": "20261206-153119-1"
-  },
-  {
    "titre": "Décès de Morgane après attente SAMU à Grenoble",
    "resume": "Une jeune femme de 28 ans est morte d’embolie pulmonaire après plus d’une heure d’attente au téléphone avec le SAMU. Sa famille dénonce un dysfonctionnement du système de secours.",
    "mots_cles": [
@@ -1044,6 +1111,62 @@
    "alias": []
   },
   {
+   "titre": "Équateur : crocodiles utilisés pour cacher des victimes",
+   "resume": "La police équatorienne découvre une mare remplie de crocodiles dans une propriété liée à un gang de narcotrafiquants. Les animaux auraient servi à dissimuler des corps.",
+   "mots_cles": [
+    "Équateur",
+    "crocodiles",
+    "narcotrafic",
+    "gang",
+    "meurtre"
+   ],
+   "mots_cles_en": [
+    "Ecuador",
+    "crocodiles",
+    "drug cartel",
+    "gang",
+    "murder"
+   ],
+   "hashtags": [
+    "equateur",
+    "crocodiles",
+    "narcotrafic",
+    "gang",
+    "meurtre"
+   ],
+   "insolite": 8,
+   "categorie": "societe",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717969645046664470",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717969645046664470",
+     "vues": 2100000,
+     "jaime": 189200,
+     "commentaires": 1289,
+     "partages": 30300,
+     "date": 1796979848,
+     "texte": "🐊 En Équateur, la police a fait une sordide découverte dans la propriété d'un gang de narcotrafiquants. ➡️ Une dizaine de crocodiles étaient rassemblés dans une petite mare d'eau. Dans ce pays miné par le trafic de drogue, ces animaux auraient servi à faire disparaître des victimes.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717969645046664470?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "aa86a5b187",
+   "score": 248,
+   "derniere_vue": 1797051964.8425388,
+   "vues": 2100000,
+   "jaime": 189200,
+   "commentaires": 1289,
+   "hashtags_viraux": [],
+   "medias": 14,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-12T06:06:12+01:00"
+  },
+  {
    "titre": "Joueur expulsé pour tir sur rat en Arabie",
    "resume": "Un footballeur amateur a été exclu d'un match en Arabie Saoudite pour avoir tiré sur un rat. L'incident, filmé, a provoqué des réactions virales sur les réseaux sociaux.",
    "mots_cles": [
@@ -1160,6 +1283,62 @@
    "video_id": "20261210-162437-1"
   },
   {
+   "titre": "Brésil : concours de viande mangée à mains nues",
+   "resume": "Un concours insolite au Brésil oppose des participants utilisant couteaux et fourchettes à un homme mangeant à pleines mains. José Cassiano de Araujo a remporté l’épreuve avec une technique surprenante.",
+   "mots_cles": [
+    "Brésil",
+    "concours",
+    "viande",
+    "mains",
+    "insolite"
+   ],
+   "mots_cles_en": [
+    "Brazil",
+    "eating contest",
+    "meat",
+    "hands",
+    "viral"
+   ],
+   "hashtags": [
+    "brasil",
+    "concoursviande",
+    "mangeramainnue",
+    "insolite",
+    "viral"
+   ],
+   "insolite": 8,
+   "categorie": "insolite",
+   "ville_france": "",
+   "videos": [
+    {
+     "id": "7717650439226887446",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717650439226887446",
+     "vues": 2500000,
+     "jaime": 124000,
+     "commentaires": 1937,
+     "partages": 55700,
+     "date": 1796905526,
+     "texte": "😳🥩 Dix minutes pour manger le plus de viande possible ! Au Brésil, les images de ce concours insolite sont devenues virales. Alors que ses concurrents s’affairaient avec leurs couteaux et leurs fourchettes, José Cassiano de Araujo a opté pour une tout autre technique : manger à pleines mains. Une stratégie payante puisqu’il a remporté la compétition et empoché 15 000 réals brésiliens, soit environ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717650439226887446?description=1&music_info=1"
+    }
+   ],
+   "sous_seuils": true,
+   "id": "090270dddb",
+   "score": 156,
+   "derniere_vue": 1797051964.8425388,
+   "vues": 2500000,
+   "jaime": 124000,
+   "commentaires": 1937,
+   "hashtags_viraux": [],
+   "medias": 4,
+   "tendance": null,
+   "statut": "nouveau",
+   "vu_le": "2026-12-12T06:06:12+01:00"
+  },
+  {
    "titre": "Homme ivre en visio lors audience judiciaire",
    "resume": "Un accusé en audience virtuelle à Détroit a été surpris avec une bouteille de vodka visible à l’écran. Le juge a ordonné sa comparution en personne pour un délit lié à l’alcool.",
    "mots_cles": [
@@ -1197,96 +1376,38 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7716733143545318686?description=1&music_info=1"
+    },
+    {
+     "id": "7717659203439037718",
+     "compte": "tf1info",
+     "url": "https://www.tiktok.com/@tf1info/video/7717659203439037718",
+     "vues": 2000000,
+     "jaime": 198700,
+     "commentaires": 879,
+     "partages": 36500,
+     "date": 1796909400,
+     "texte": "🌟 Avis aux fans du PSG : ce passionné a transformé la façade de sa maison pour les fêtes de fin d'année. Des dizaines de guirlandes lumineuses aux couleurs du club parisien illuminent sa maison ! #PSG",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7717659203439037718?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "66c1a6ac8f",
    "score": 134,
-   "derniere_vue": 1796706415.1744535,
-   "vues": 1400000,
-   "jaime": 166700,
-   "commentaires": 2792,
+   "derniere_vue": 1797051964.8425388,
+   "vues": 3400000,
+   "jaime": 365400,
+   "commentaires": 3671,
    "hashtags_viraux": [],
    "medias": 2,
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-08T06:07:04+01:00",
-   "video_id": "20261208-201109-1"
-  },
-  {
-   "titre": "Loup d'Intermarché revient avec invité surprise",
-   "resume": "Le court-métrage de Noël d’Intermarché met en scène le loup mal-aimé accompagné d’un invité inattendu. Ce personnage revient pour une nouvelle aventure humoristique.",
-   "mots_cles": [
-    "Intermarché",
-    "loup",
-    "Noël",
-    "publicité",
-    "humour"
-   ],
-   "mots_cles_en": [
-    "Intermarché",
-    "wolf",
-    "Christmas",
-    "advert",
-    "humor"
-   ],
-   "hashtags": [
-    "intermarché",
-    "noël",
-    "humour",
-    "publicité",
-    "loup"
-   ],
-   "insolite": 7,
-   "categorie": "culture",
-   "ville_france": "",
-   "videos": [
-    {
-     "id": "7716092684800232726",
-     "compte": "ouestfrance",
-     "url": "https://www.tiktok.com/@ouestfrance/video/7716092684800232726",
-     "vues": 1800000,
-     "jaime": 250200,
-     "commentaires": 521,
-     "partages": 7578,
-     "date": 1796542821,
-     "texte": "Il est de retour et il n'est pas seul ! Le loup « mal aimé » d'Intermarché apparaît de nouveau dans le court métrage de Noël diffusé samedi 5 décembre par l'enseigne. Mais cette fois il a un invité surprise qui lui donne du fil à retordre. En voici quelques extraits.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7716092684800232726?description=1&music_info=1"
-    },
-    {
-     "id": "7715991488345148686",
-     "compte": "cnn",
-     "url": "https://www.tiktok.com/@cnn/video/7715991488345148686",
-     "vues": 1200000,
-     "jaime": 87100,
-     "commentaires": 4971,
-     "partages": 11200,
-     "date": 1796519282,
-     "texte": "More than a month after the 2026 midterm elections, President Donald Trump appeared to slip into a midterm stump speech, suggesting the election hadn’t happened yet, and warning about Republicans losing seats in the election—which they did.",
-     "sous_seuils": true,
-     "indisponible": false,
-     "lecteur": "https://www.tiktok.com/player/v1/7715991488345148686?description=1&music_info=1"
-    }
-   ],
-   "sous_seuils": true,
-   "id": "63097ce2e9",
-   "score": 100,
-   "derniere_vue": 1796792968.0528204,
-   "vues": 3000000,
-   "jaime": 337300,
-   "commentaires": 5492,
-   "hashtags_viraux": [],
-   "medias": 10,
-   "tendance": null,
-   "statut": "utilise",
-   "vu_le": "2026-12-07T06:05:39+01:00",
+   "video_id": "20261208-201109-1",
    "alias": [
-    "953bf9e77b",
-    "fe0e36b001"
-   ],
-   "video_id": "20261207-072207-1"
+    "422f1db00d"
+   ]
   },
   {
    "titre": "L'intelligence artificielle franchit une nouvelle étape",
@@ -1326,21 +1447,53 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7715864043356982567?description=1&music_info=1"
+    },
+    {
+     "id": "7716092684800232726",
+     "compte": "ouestfrance",
+     "url": "https://www.tiktok.com/@ouestfrance/video/7716092684800232726",
+     "vues": 1800000,
+     "jaime": 250200,
+     "commentaires": 521,
+     "partages": 7578,
+     "date": 1796542821,
+     "texte": "Il est de retour et il n'est pas seul ! Le loup « mal aimé » d'Intermarché apparaît de nouveau dans le court métrage de Noël diffusé samedi 5 décembre par l'enseigne. Mais cette fois il a un invité surprise qui lui donne du fil à retordre. En voici quelques extraits.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7716092684800232726?description=1&music_info=1"
+    },
+    {
+     "id": "7715991488345148686",
+     "compte": "cnn",
+     "url": "https://www.tiktok.com/@cnn/video/7715991488345148686",
+     "vues": 1200000,
+     "jaime": 87100,
+     "commentaires": 4971,
+     "partages": 11200,
+     "date": 1796519282,
+     "texte": "More than a month after the 2026 midterm elections, President Donald Trump appeared to slip into a midterm stump speech, suggesting the election hadn’t happened yet, and warning about Republicans losing seats in the election—which they did.",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7715991488345148686?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "89bcf840ad",
-   "score": 88,
-   "derniere_vue": 1796706415.1744535,
-   "vues": 1600000,
-   "jaime": 144700,
-   "commentaires": 1078,
+   "score": 100,
+   "derniere_vue": 1796792968.0528204,
+   "vues": 4600000,
+   "jaime": 482000,
+   "commentaires": 6570,
    "hashtags_viraux": [],
    "medias": 6,
    "tendance": null,
    "statut": "utilise",
    "vu_le": "2026-12-06T12:59:54+01:00",
-   "alias": [],
+   "alias": [
+    "63097ce2e9",
+    "953bf9e77b",
+    "fe0e36b001"
+   ],
    "video_id": "20261206-131459-1"
   },
   {
@@ -1394,15 +1547,29 @@
      "sous_seuils": true,
      "indisponible": false,
      "lecteur": "https://www.tiktok.com/player/v1/7716917292541496598?description=1&music_info=1"
+    },
+    {
+     "id": "7718029616530656526",
+     "compte": "dailymail",
+     "url": "https://www.tiktok.com/@dailymail/video/7718029616530656526",
+     "vues": 2600000,
+     "jaime": 231000,
+     "commentaires": 821,
+     "partages": 18000,
+     "date": 1796993816,
+     "texte": "Security footage captured the terrifying moment a shopkeeper and customer came face-to-face in the dark after the owner accidentally locked the man inside while closing up. The pair were left startled by the unexpected encounter, which unfolded in Hebei, China, on December 5 and looked more like a scene from a horror movie than an ordinary shopping trip. #cctv #funny #viral #china ",
+     "sous_seuils": true,
+     "indisponible": false,
+     "lecteur": "https://www.tiktok.com/player/v1/7718029616530656526?description=1&music_info=1"
     }
    ],
    "sous_seuils": true,
    "id": "64e9033e52",
-   "score": 74,
-   "derniere_vue": 1796792968.0528204,
-   "vues": 3700000,
-   "jaime": 300300,
-   "commentaires": 5598,
+   "score": 86,
+   "derniere_vue": 1797051964.8425388,
+   "vues": 6300000,
+   "jaime": 531300,
+   "commentaires": 6419,
    "hashtags_viraux": [
     "sinformersurtiktok",
     "leparisien"
@@ -1419,7 +1586,8 @@
     "6dd4114277",
     "db2bd6ccd2",
     "980d20bed1",
-    "461b99bae5"
+    "461b99bae5",
+    "a7b6d4a657"
    ],
    "video_id": "20261204-214127-1"
   },
