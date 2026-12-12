@@ -17,7 +17,7 @@ function fond(cx, t, points) {
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
   // halos rouge et jaune qui dérivent (couleurs de la chaîne)
   for (const [c, ph, r] of [["232,50,63", 0, 620], ["255,214,0", 2.1, 520], ["59,140,255", 4.2, 700]]) {
-    const x = W / 2 + Math.sin(t * 0.11 + ph) * 420, y = H * 0.45 + Math.cos(t * 0.09 + ph) * 520;
+    const x = W / 2 + Math.sin(t * 0.24 + ph) * 420, y = H * 0.45 + Math.cos(t * 0.19 + ph) * 520;   // (12/12, « je m'endors ») plus vif
     const h = cx.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${c},.16)`); h.addColorStop(1, `rgba(${c},0)`);
     cx.fillStyle = h; cx.fillRect(0, 0, W, H);
   }
@@ -26,8 +26,15 @@ function fond(cx, t, points) {
   const d = (t * 14) % 60;
   for (let x = -60 + d; x < W; x += 60) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
   for (let y = -60 + d; y < H; y += 60) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+  // (12/12, l'auteur : « pas assez vivant ») traits de lumière qui traversent l'écran en diagonale, toutes les 2,6 s
+  for (let k = 0; k < 2; k++) {
+    const u = ((t + k * 1.3) % 2.6) / 2.6, x = -400 + u * (W + 800);
+    const g2 = cx.createLinearGradient(x - 120, 0, x + 120, 0);
+    g2.addColorStop(0, "rgba(255,255,255,0)"); g2.addColorStop(0.5, `rgba(${k ? "255,214,0" : "143,182,255"},.07)`); g2.addColorStop(1, "rgba(255,255,255,0)");
+    cx.save(); cx.translate(x, H / 2); cx.rotate(0.35); cx.translate(-x, -H / 2); cx.fillStyle = g2; cx.fillRect(x - 120, -400, 240, H + 800); cx.restore();
+  }
   for (const [x, y, rr, ph] of points) {
-    const yy = (y - t * (10 + ph * 16)) % H, a = 0.25 + 0.25 * Math.sin(t * 1.3 + ph * 9);
+    const yy = (y - t * (28 + ph * 46)) % H, a = 0.25 + 0.25 * Math.sin(t * 1.3 + ph * 9);
     cx.globalAlpha = Math.max(0, a); cx.fillStyle = ph > 0.6 ? JAUNE : "#9fc2ff";
     cx.beginPath(); cx.arc(x + Math.sin(t * 0.8 + ph * 6) * 12, yy < 0 ? yy + H : yy, rr, 0, 7); cx.fill();
   }
@@ -411,7 +418,7 @@ const TRANSITIONS = ["glisse", "zoom", "monte", "rideau"];
 export const explication = async (sc, couche) => {
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
   const r = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(41);
-  const points = Array.from({ length: 50 }, () => [r() * W, r() * H, 1.5 + r() * 4, r()]);
+  const points = Array.from({ length: 110 }, () => [r() * W, r() * H, 1.5 + r() * 4, r()]);
   const planches = sc.planches || [];
   return t => {
     cx.clearRect(0, 0, W, H);
@@ -432,9 +439,14 @@ export const explication = async (sc, couche) => {
       cx.globalAlpha = mode === "rideau" ? 1 - sor : Math.min(ent, 1 - sor);
       if (mode === "rideau") { cx.beginPath(); cx.rect(sor * W, 0, W * ent, H); cx.clip(); }
       // la caméra : poussée lente + dérive, toujours en mouvement
-      const k = 1 + 0.07 * ease.douce(borne(tl / dur)) + (mode === "zoom" ? 0.35 * (1 - ent) + 0.5 * sor : 0);
-      const dx = Math.sin(tl * 0.45 + i * 1.7) * 16 + (mode === "glisse" ? (1 - ent) * 160 - sor * 220 : 0);
-      const dy = Math.cos(tl * 0.38 + i) * 10 + (mode === "monte" ? (1 - ent) * 160 - sor * 140 : 0);
+      // (12/12, « je m'endors ») coup de zoom à l'entrée (12 % → 0 en 0,35 s), poussée plus forte, petit « battement »
+      // chaque fois qu'un élément apparaît sur la voix (pl.a), dérive plus ample
+      const punch = 0.12 * (1 - ease.sortie(prog(tl, 0, 0.35)));
+      const bat = Math.max(0, ...(Array.isArray(pl.a) ? pl.a : Object.values(pl.a || {})).filter(a => typeof a === "number" && tl >= a)
+        .map(a => 1 - borne(prog(tl, a, 0.28))));
+      const k = 1 + punch + 0.035 * bat + 0.13 * ease.douce(borne(tl / dur)) + (mode === "zoom" ? 0.35 * (1 - ent) + 0.5 * sor : 0);
+      const dx = Math.sin(tl * 0.7 + i * 1.7) * 30 + (mode === "glisse" ? (1 - ent) * 160 - sor * 220 : 0);
+      const dy = Math.cos(tl * 0.6 + i) * 20 + (mode === "monte" ? (1 - ent) * 160 - sor * 140 : 0);
       cx.translate(W / 2 + dx, Y + dy); cx.scale(k, k); cx.translate(-W / 2, -Y);
       if (PLANCHES[pl.forme]) PLANCHES[pl.forme](cx, pl, tl);
       else if (FORMES[pl.forme]) FORMES[pl.forme](cx, pl, tl, Y);
