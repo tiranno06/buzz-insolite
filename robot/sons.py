@@ -20,7 +20,7 @@ HUMEURS = ("neutre", "tension", "joie", "epique", "emotion")
 TEMPOS = {"joie": (110, 150), "tension": (70, 110), "epique": (90, 140), "emotion": (55, 95), "neutre": (85, 125)}
 
 
-def musique(humeur):
+def musique(humeur, classique=False):
     """Musique de l'ambiance demandée (amélioration 9 du 25/11 : ambiance ET rythme, catalogue sons/musique/catalogue.json
     rempli par robot/musiques.py) ; sans catalogue : les boucles d'origine, comme avant."""
     humeur = humeur if humeur in HUMEURS else "neutre"
@@ -34,6 +34,8 @@ def musique(humeur):
     if cat:
         lo, hi = TEMPOS[humeur]
         meme = [m for m in cat if m["humeur"] == humeur]
+        if classique:                                    # (12/12) l'Histoire : vraie musique classique du domaine public d'abord
+            meme = [m for m in meme if m.get("categorie") == "commons"] or meme
         bons = [m for m in meme if lo <= (m.get("tempo") or 0) <= hi] or meme or [m for m in cat if m["humeur"] == "neutre"]
         if bons:
             return os.path.join(dossier, random.choice(bons)["fichier"])

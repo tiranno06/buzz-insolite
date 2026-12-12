@@ -26,6 +26,7 @@
   "citations_nombre": 12,
   "citations_photos": 6,
   "style": "anime",
+  "carte_style": "satellite",
   "rendu_machines": 12,
   "echelle_3d": 0.6667,
   "qwen_modele": "0.6B",

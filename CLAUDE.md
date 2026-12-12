@@ -1877,3 +1877,38 @@ des vidéos = nom de la chaîne en majuscules (`realisateur._etiquette`, plus «
 - **Santé et essai de la nuit** : buzz coupé (`buzz.actif()` faux) → Wikipédia FR / EN et frontières de l'époque essayées
   (`sante.verifier_sources_niches`, `essai_nuit`) au lieu de la presse, des vidéos libres et des comptes TikTok ; site : carte
   « Comptes TikTok » cachée. Tests : `tests/test_niches_adaptation.py`.
+
+## Outils trouvés par la recherche sur les deux niches (12/12, l'auteur : « intègre tout ce que tu as trouvé »)
+Toutes les données ont une licence qui permet l'usage commercial (vérifiée) ; crédits dans la mention du bas de la vidéo.
+- **Frontières année par année** (`robot/cliopatria.py`, Cliopatria du Seshat, CC BY 4.0, 3400 av. J.-C. – 2024) : source
+  PRINCIPALE de `frontieres.py` (`clio_actif`, `annee_proche` = l'année exacte, `noms`, `formes`, `annees_periode`, `credit()`),
+  historical-basemaps en secours. Téléchargée sur GitHub seulement (ou `CLIOPATRIA=1`), allégée dans `~/.cache/buzz-frontieres/
+  cliopatria/leger.json` (cache creer.yml `frontieres-v2-cliopatria`). **L'empire GRANDIT pendant la scène** : `F.etapes` →
+  `formes[].etapes` (forme de chaque année entre deux cartes, sur les 80 premiers % de la scène, fondu dans moteur.js) et
+  l'ANNÉE DÉFILE (entrées de `chrono` avec `fin_phrase` + `f`, même `groupe` = même barre de chapitre ; `realisateur._instant`).
+- **Voies romaines** (Itiner-e, CC BY 4.0, `outils/voies_romaines.py` → `robot/donnees/voies_romaines.json`, 624 Ko) : fil doré
+  sous les territoires (`sc.lignes`) si le texte parle de Rome et que l'année est entre -300 et 600 (`histoire_donnees`).
+- **Lieux antiques** (Pleiades, CC BY 3.0, `outils/lieux_antiques.py` → `lieux_antiques.json`, 30 000 noms) : Alésia,
+  Carthage, Lutèce… trouvées quand GeoNames ne les connaît pas (`histoire._ville`).
+- **Batailles** (Wikidata, CC0, `outils/batailles.py` → `batailles.json`, 8 816 batailles datées et localisées) : épingle ⚔️
+  (`.repere.bataille`) seulement pour une bataille RACONTÉE (mot de combat + lieu de la bataille dans la phrase, ±40 ans).
+- **Relief ombré** (`robot/ombrage.py`, Terrain Tiles AWS) : une image transparente pour toute la vidéo (`sb.ombrage`),
+  montagnes éclairées du nord-ouest, sous les frontières.
+- **Style « vieux parchemin »** au choix (Réglages → Cartes de l'Histoire, `video.carte_style`) : terres beiges, mer
+  gris-vert, trait d'encre, bords bruns.
+- **Étiquettes qui ne se chevauchent plus** (moteur.js, `placer`) : villes et territoires poussés vers le bas si la place est prise.
+- **Règles TikTok** : quelque chose change toutes les 13 s au plus (`histoire.rythmer` coupe une carte trop longue, la
+  caméra relance) ; **boucle** : la question s'affiche sur la PREMIÈRE carte (`boucle`), la fin ressemble au début.
+- **« Ce jour-là »** (site, onglet Sujets) : les événements du jour lus par le navigateur sur l'API Wikipédia, anniversaires
+  ronds (25, 50, 100 ans) en tête ⭐, bouton « Créer » = sujet d'histoire écrit.
+- **Côtes noyées** (`robot/inondation.py`) : « Et si la glace fondait ? » (Groenland 7 m, toute la glace 70 m) → avant / après
+  calculé sur les vraies hauteurs (Pays-Bas, Belgique, nord de la France), posé par `satellite.appliquer` avec ses textes
+  (`texte_avant` / `texte_apres`) ; chiffres donnés aux IA comme un article. Nouveau sujet « Et si toute la glace de la Terre fondait ? ».
+- **Impact d'astéroïde** (`robot/impact.py`, formules de Collins, Melosh & Marcus 2005) : énergie, cratère, boule de feu,
+  magnitude, souffle → pseudo-article donné aux IA (`niches.articles`) pour les sujets d'astéroïde / météorite.
+- **Musique classique du domaine public** (`musiques.CLASSIQUE`, enregistrements Musopen sur Wikimedia Commons, licence relue
+  fichier par fichier `licence_libre` : domaine public ou CC0 seulement) : workflow « Musiques libres » ; l'Histoire la
+  choisit d'abord (`sons.musique(classique=True)`). Commons refuse le serveur de la session (429) : à lancer sur GitHub.
+- **Écartés** : population urbaine historique de la NASA / SEDAC (licence non indiquée, site injoignable) ;
+  OpenHistoricalMap (CC0 mais carte très incomplète hors Europe ; Cliopatria couvre tout le monde, année par année).
+Tests : `tests/test_niches_outils.py`.

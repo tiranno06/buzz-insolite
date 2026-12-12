@@ -837,7 +837,10 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             s["nuit"] = bool(sc.get("nuit")) or bool(anim.get("nuit"))
             if sc.get("histoire"):                      # (12/12) carte de l'Histoire : frontières de l'époque, crédit
                 from . import frontieres
-                s["mention"] = f"{frontieres.CREDIT} · Images : NASA"
+                s["mention"] = " · ".join([frontieres.credit(), *(sc.get("credits") or []), "Images : NASA"]
+                                          + (["Relief : AWS Terrain Tiles"] if anim.get("ombrage") else []))
+                if sc.get("lignes"):
+                    s["lignes"] = sc["lignes"]
         if sc["type"] == "3d":
             reel = anim.get("reel") if isinstance(anim.get("reel"), dict) else None
             if reel and reel.get("precision") == "route" and sc.get("decor") in ("autoroute", "route", "ville", None):
@@ -917,12 +920,21 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     sb = dict(ips=30, duree=round(total, 3), titre=anim["titre"], lieu_date=anim["lieu_date"], source=anim["source"],
               etiquette=_etiquette(script), mots=mots, scenes=scenes)
     # horloge des faits et chapitres (d'après bonnequestion.tv) : l'heure s'affiche quand la phrase qui la dit commence
-    chrono = [dict(a=round(debuts[c["phrase"]], 3), heure=c["heure"], chapitre=c.get("chapitre") or "")
+    def _instant(c):                                     # (12/12) année intermédiaire : une fraction de la scène
+        a = debuts[c["phrase"]]
+        fp = c.get("fin_phrase")
+        if isinstance(fp, int) and c.get("f"):
+            b = debuts[fp] if fp < len(debuts) else total
+            a += float(c["f"]) * max(0.0, b - a)
+        return round(a, 3)
+    chrono = [dict(a=_instant(c), heure=c["heure"], chapitre=c.get("chapitre") or "", **({"groupe": c["groupe"]} if c.get("groupe") else {}))
               for c in anim.get("chrono") or [] if isinstance(c.get("phrase"), int) and c["phrase"] < len(debuts)]
     if len(chrono) >= 2 or (chrono and anim.get("style") == "histoire"):
         sb["chrono"] = chrono
     if anim.get("style") == "histoire":
         sb["chrono_geant"] = True
+        if anim.get("ombrage"):
+            sb["ombrage"] = anim["ombrage"]
     try:                                                 # (12/12) logo de la chaîne (Réglages → Ma chaîne)
         from .commun import reglages
         logo = (reglages().get("chaine") or {}).get("logo") or "logo-a.png"
@@ -943,7 +955,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     # (05/12, choix n° 3) AVANT / APRÈS vu de l'espace (vraies images Sentinel-2) sur la phrase qui parle des dégâts
     from . import satellite
     if "satellite" not in anim and (os.environ.get("GITHUB_ACTIONS") or os.environ.get("DONNEES_REELLES")):
-        anim["satellite"] = satellite.chercher(script, anim.get("lieu"))
+        from . import inondation                     # (12/12) « Et si la glace fondait » : côtes noyées calculées
+        anim["satellite"] = inondation.chercher(script) or satellite.chercher(script, anim.get("lieu"))
     satellite.appliquer(sb, anim, script, debuts, total)
     # (05/12, choix n° 4) VRAI relief du lieu sous les décors de nature (montagne, forêt, campagne, désert…)
     from . import relief

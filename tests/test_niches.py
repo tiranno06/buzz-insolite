@@ -105,7 +105,7 @@ class TestHistoire(FrontieresDEssai):
         sujet = {"titre": "Mongols", "debut": 1200, "fin": 1300, "cles": ["Mongol Empire", "Great Khanate", "Ilkhanate"]}
         with mock.patch.object(H.ia, "demander_json", side_effect=H.ia.AucuneIA("essai")):
             anim = H.realiser(self.script(), [], lambda *a: None, sujet)
-        cartes = [sc for sc in anim["scenes"] if sc["type"] == "carte"]
+        cartes = [sc for sc in anim["scenes"] if sc["type"] == "carte" and not sc.get("boucle")]
         couvertes = sorted(k for sc in cartes for k in sc["phrases"])
         self.assertEqual(couvertes, [0, 1, 2, 3])
         self.assertEqual(anim["scenes"][-1]["type"], "question")

@@ -151,9 +151,19 @@ TYPES.carte = async (sc, couche) => {
   // (12/12, cartes de l'HISTOIRE) frontières d'une époque fournies par le robot (historical-basemaps) : territoires colorés
   // à leur vraie forme de l'année, et ceux de la scène d'avant qui s'effacent pendant que les nouveaux apparaissent
   for (const f of sc.formes || []) if (f?.geometry)
-    allumes.push({ p: chemin(f.geometry), g: f.geometry, couleur: couleur(f.couleur || sc.couleur || "rouge"), a: f.a ?? 0.2, etiquette: f.etiquette });
+    allumes.push({ p: chemin(f.geometry), g: f.geometry, couleur: couleur(f.couleur || sc.couleur || "rouge"), a: f.a ?? 0.2, etiquette: f.etiquette,
+      // (12/12, Cliopatria) l'empire GRANDIT pendant la scène : formes successives, chacune à sa fraction de la scène
+      etapes: (f.etapes || []).filter(e => e?.geometry).map(e => ({ f: +e.f || 0, p: chemin(e.geometry) })).sort((x, y) => x.f - y.f) });
   const avant = (sc.formes_avant || []).filter(f => f?.geometry).map(f => ({ p: chemin(f.geometry), couleur: couleur(f.couleur || "rouge") }));
   const points = (sc.points || []).map(p => ({ ...p, xy: merc(p.lon, p.lat) }));
+  // (12/12) voies romaines (Itiner-e) : tracés projetés une seule fois
+  // (12/12) relief ombré (ombrage.py) sous les frontières des cartes d'histoire : une image pour toute la vidéo
+  let relief = null;
+  if (sc.histoire && SB?.ombrage?.data) {
+    if (!SB._reliefImg) { const im = new Image(); im.src = SB.ombrage.data; try { await im.decode(); SB._reliefImg = im; } catch (e) { SB._reliefImg = false; } }
+    relief = SB._reliefImg || null;
+  }
+  const lignes = (sc.lignes || []).map(l => ({ pts: (l.c || []).map(([x, y]) => merc(x, y)), p: l.p || 2 }));
   // vue d'arrivée : ce qui est coloré + les villes (sinon la zone demandée)
   let b = [1, 1, 0, 0];
   // un lieu précis (ville) : on plonge sur lui, le pays coloré reste autour ; sinon on cadre ce qui est coloré
@@ -203,7 +213,7 @@ TYPES.carte = async (sc, couche) => {
   const bascule = plan ? (sc.plan_direct ? 0 : Math.min(sc.zoom_duree ?? 2.6, 1.8)) : null;
   const creditPlan = plan ? el("div", "credit", couche, echapper(plan.credit)) : null;
   if (creditPlan) { creditPlan.style.top = (ZONE.bas - 10) + "px"; creditPlan.style.opacity = 0; }
-  const reperes = points.map(p => { const e = el("div", "repere", couche, echapper(p.nom)); return e; });
+  const reperes = points.map(p => { const e = el("div", "repere" + (p.bataille ? " bataille" : ""), couche, echapper(p.nom)); return e; });
   const etiqs = allumes.filter(z => z.etiquette).map(z => {
     const e = el("div", "repere", couche, echapper(z.etiquette)); const bb = boite(z.g); e._xy = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2]; e._a = z.a; return e; });
   const dessinCarte = (t, duree) => {
@@ -213,11 +223,16 @@ TYPES.carte = async (sc, couche) => {
     const ox = (ZONE.gauche + ZONE.droite) / 2 - fin.x * s, oy = (ZONE.haut + ZONE.bas) / 2 - fin.y * s;
     const proj = ([x, y]) => [ox + x * s, oy + y * s];
     cx.setTransform(1, 0, 0, 1, 0, 0);
-    const fond = cx.createLinearGradient(0, 0, 0, H); fond.addColorStop(0, "#08101f"); fond.addColorStop(1, "#0e1a30");
+    const fond = cx.createLinearGradient(0, 0, 0, H);
+    if (sc.parchemin) { fond.addColorStop(0, "#a8b9ad"); fond.addColorStop(1, "#8fa49a"); }   // (12/12) carte ancienne : mer grise-verte
+    else { fond.addColorStop(0, "#08101f"); fond.addColorStop(1, "#0e1a30"); }
     cx.fillStyle = fond; cx.fillRect(0, 0, W, H);
     cx.setTransform(s, 0, 0, s, ox, oy);
     cx.lineJoin = "round";
-    if (fondSat) {                           // vraie Terre vue du ciel, un peu assombrie pour que les couleurs ressortent
+    if (sc.parchemin) {                      // (12/12, idée n° 9) style « vieux parchemin » : terres beiges, trait d'encre
+      cx.fillStyle = "#ead8aa"; cx.strokeStyle = "rgba(90,60,30,.55)"; cx.lineWidth = 2.2 / s;
+      for (const z of tous) { cx.fill(z.p); cx.stroke(z.p); }
+    } else if (fondSat) {                           // vraie Terre vue du ciel, un peu assombrie pour que les couleurs ressortent
       cx.fillStyle = "#1a2640"; for (const z of tous) cx.fill(z.p);
       dessinerSatellite(cx, fondSat, fin.x, fin.y, s);
       cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = fondSat === "nuit" ? "rgba(30,45,90,.10)" : "rgba(6,12,28,.34)"; cx.fillRect(0, 0, W, H); cx.restore();
@@ -230,13 +245,24 @@ TYPES.carte = async (sc, couche) => {
       for (const z of tous) { cx.fill(z.p); if (sc.frontieres_actuelles !== false) cx.stroke(z.p); }
       if (deps.length) { cx.fillStyle = "#22314f"; cx.strokeStyle = "rgba(200,215,255,.22)"; cx.lineWidth = 1.2 / s; for (const z of deps) { cx.fill(z.p); cx.stroke(z.p); } }
     }
+    if (relief) { const [x0, y0, x1, y1] = SB.ombrage.boite; cx.save(); cx.globalAlpha = 0.85; cx.drawImage(relief, x0, y0, x1 - x0, y1 - y0); cx.restore(); }
     for (const z of avant) {                 // le territoire de l'époque d'avant s'efface
       const q = 1 - ease.douce(prog(t, 0.1, 0.9)); if (q <= 0) continue;
       cx.save(); cx.globalAlpha = (fondSat ? 0.26 : 0.85) * q; cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = q; cx.stroke(z.p); cx.globalAlpha = 1;
     }
-    for (const z of allumes) {
-      const p = ease.sortie(prog(t, z.a, 0.6)); if (p <= 0) continue;
+    for (const z0 of allumes) {
+      const p = ease.sortie(prog(t, z0.a, 0.6)); if (p <= 0) continue;
+      let z = z0;
+      if (z0.etapes?.length) {               // forme de l'étape en cours ; la suivante se dessine en fondu (0,5 s)
+        let k = 0; z0.etapes.forEach((e, n) => { if (t >= e.f * duree) k = n; });
+        const e = z0.etapes[k];
+        z = { ...z0, p: e.p };
+        if (k > 0) {                          // fondu de l'étape d'avant vers celle-ci
+          const q = borne(prog(t, e.f * duree, 0.5));
+          if (q < 1) { cx.save(); cx.globalAlpha = (fondSat ? 0.22 : 0.7) * (1 - q); cx.fillStyle = z0.couleur; cx.fill(z0.etapes[k - 1].p); cx.restore(); }
+        }
+      }
       // une ville précise dans un grand pays (Iowa, 27/11 : tout l'écran rouge) : le pays n'est plus qu'un voile léger
       const leger = points.length && !sc.cadrer_zones ? 0.35 : 1;
       cx.save(); cx.globalAlpha = ((fondSat ? 0.10 : 0.25) + (fondSat ? 0.16 : 0.6) * p) * leger; cx.shadowColor = z.couleur; cx.shadowBlur = 40 * p;
@@ -281,6 +307,18 @@ TYPES.carte = async (sc, couche) => {
       g.addColorStop(0, `rgba(255,120,40,${0.6 * visibles})`); g.addColorStop(1, "rgba(255,120,40,0)");
       cx.fillStyle = g; cx.beginPath(); cx.arc(tc.x, tc.y, r, 0, 7); cx.fill();
     }
+    if (lignes.length) {                     // voies romaines : fil doré qui s'allume du centre vers les bords
+      const q = ease.douce(prog(t, 0.4, 1.4));
+      if (q > 0) {
+        cx.save(); cx.lineCap = "round";
+        for (const l of lignes) {
+          cx.strokeStyle = l.p === 1 ? `rgba(255,214,90,${0.85 * q})` : `rgba(255,214,90,${0.45 * q})`;
+          cx.lineWidth = (l.p === 1 ? 2.6 : 1.4) / s;
+          cx.beginPath(); l.pts.forEach((pt, i) => i ? cx.lineTo(pt[0], pt[1]) : cx.moveTo(pt[0], pt[1])); cx.stroke();
+        }
+        cx.restore();
+      }
+    }
     // flèche (perturbation, trajet…) dessinée petit à petit
     for (const f of sc.fleches || []) {
       const p = ease.douce(prog(t, f.a ?? 0.8, f.duree ?? 1.6)); if (p <= 0) continue;
@@ -303,8 +341,26 @@ TYPES.carte = async (sc, couche) => {
       }
       if (sc.effet === "orage") { const e = Math.max(0, Math.sin(t * 2.3) - 0.97) * 30; if (e > 0) { cx.fillStyle = `rgba(255,255,255,${e * 0.4})`; cx.fillRect(0, 0, W, H); } }
     }
-    points.forEach((p, i) => { const [x, y] = proj(p.xy); const e = reperes[i]; e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, p.a ?? 1 + i * 0.35); });
-    etiqs.forEach(e => { const [x, y] = proj(e._xy); e.style.left = x + "px"; e.style.top = y + "px"; e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, (e._a ?? 0.3) + 0.4); });
+    // (12/12) étiquettes qui ne se chevauchent jamais : posées dans l'ordre, poussées vers le bas si la place est prise
+    if (sc.parchemin) {                      // bords bruns du vieux papier
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0);
+      const v = cx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
+      v.addColorStop(0, "rgba(120,80,30,0)"); v.addColorStop(1, "rgba(80,50,20,.55)");
+      cx.fillStyle = v; cx.fillRect(0, 0, W, H); cx.restore();
+    }
+    const poses = [];
+    const placer = (e, x, y) => {
+      const l = Math.max(120, (e.textContent || "").length * 19), h = 54;
+      for (let essai = 0; essai < 12; essai++) {
+        const gene = poses.find(q => Math.abs(q.y - y) < h && x < q.x + q.l && q.x < x + l);
+        if (!gene) break;
+        y = gene.y + h;
+      }
+      poses.push({ x, y, l });
+      e.style.left = x + "px"; e.style.top = y + "px";
+    };
+    points.forEach((p, i) => { const [x, y] = proj(p.xy); const e = reperes[i]; placer(e, x, y); e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, p.a ?? 1 + i * 0.35); });
+    etiqs.forEach(e => { const [x, y] = proj(e._xy); placer(e, x, y); e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, (e._a ?? 0.3) + 0.4); });
   };
   if (!plan) return dessinCarte;
   const p0 = points[0], zFin = sc.zoom_plan ?? 15.6, zDebut = sc.plan_direct ? zFin - 1.6 : 11.2;
@@ -587,7 +643,7 @@ TYPES.satellite = async (sc, couche) => {
   const [av, ap] = await Promise.all([charger(sc.avant), charger(sc.apres)]);
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
   const etiq = (txt, coul) => { const e = el("div", "repere", couche, echapper(txt)); e.style.cssText += `;font:900 40px Poppins;padding:10px 22px;border-radius:14px;background:${coul};color:#fff;top:${ZONE.haut + 150}px`; return e; };
-  const eAv = etiq(`AVANT · ${dateCourte(sc.date_avant)}`, "rgba(30,44,74,.92)"), eAp = etiq(`APRÈS · ${dateCourte(sc.date_apres)}`, "rgba(200,30,40,.95)");
+  const eAv = etiq(sc.texte_avant || `AVANT · ${dateCourte(sc.date_avant)}`, "rgba(30,44,74,.92)"), eAp = etiq(sc.texte_apres || `APRÈS · ${dateCourte(sc.date_apres)}`, "rgba(200,30,40,.95)");
   eAv.style.left = "60px"; eAp.style.right = "150px";
   const cr = el("div", "credit", couche, echapper(sc.credit || "Copernicus Sentinel")); cr.style.top = (ZONE.bas - 10) + "px";
   return (t, duree) => {
@@ -720,7 +776,7 @@ window.charger = async sb => {
   if (CHRONO.length) {
     $("#chrono").style.display = "flex";
     if (sb.chrono_geant) $("#chrono").classList.add("geant");   // (12/12) cartes de l'Histoire : l'ANNÉE en très gros
-    const nb = new Set(CHRONO.map(c => c.chapitre || c.heure)).size;
+    const nb = new Set(CHRONO.map(c => c.chapitre || c.groupe || c.heure)).size;
     for (let i = 0; i < nb; i++) el("div", "barre", $("#chrono .barres"), "<i></i>");
   }
   $("#viseur .rec span").textContent = sb.viseur || "";
@@ -792,9 +848,9 @@ window.rendre = t => {
     const c = $("#chrono"); c.style.opacity = i < 0 ? 0 : borne(prog(t, CHRONO[i].a - 0.05, 0.3));
     if (i >= 0) {
       const h = c.querySelector(".heure"); if (h.textContent !== CHRONO[i].heure) h.textContent = CHRONO[i].heure;
-      const chap = [...new Set(CHRONO.map(x => x.chapitre || x.heure))], n = chap.indexOf(CHRONO[i].chapitre || CHRONO[i].heure);
-      const suivant = CHRONO.find((x, k) => k > i && (x.chapitre || x.heure) !== chap[n]), fin = suivant ? suivant.a : DUREE;
-      const debutChap = CHRONO.find(x => (x.chapitre || x.heure) === chap[n]).a;
+      const chap = [...new Set(CHRONO.map(x => x.chapitre || x.groupe || x.heure))], n = chap.indexOf(CHRONO[i].chapitre || CHRONO[i].groupe || CHRONO[i].heure);
+      const suivant = CHRONO.find((x, k) => k > i && (x.chapitre || x.groupe || x.heure) !== chap[n]), fin = suivant ? suivant.a : DUREE;
+      const debutChap = CHRONO.find(x => (x.chapitre || x.groupe || x.heure) === chap[n]).a;
       [...c.querySelectorAll(".barre i")].forEach((b, k) => b.style.width = (k < n ? 100 : k > n ? 0 : 100 * borne(prog(t, debutChap, fin - debutChap))) + "%");
       c.querySelector(".chapitre").textContent = CHRONO[i].chapitre ? `${n + 1}/${chap.length} · ${CHRONO[i].chapitre}` : "";
     }

@@ -238,6 +238,9 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
     <h2>Sujets</h2>
     <p class="soustitre">Les deux niches de la chaîne : chaque sujet a ses sources (Wikipédia). Touche « Créer » pour en faire une vidéo.</p>
     <div class="grille" id="niches-vue"></div>
+    <article class="card" id="ce-jour" style="margin-top:12px"><h3>📅 Ce jour-là dans l'Histoire</h3>
+      <p class="muted petit">Les grands événements arrivés un <span id="ce-jour-date"></span> (Wikipédia). Les anniversaires
+        « ronds » (50, 100, 500 ans…) sont en tête : un sujet parfait pour une vidéo du jour.</p><div id="ce-jour-liste" class="petit">Chargement…</div></article>
     <div id="buzz-ancien" hidden>
     <div class="entete-vue">
       <div><h2>Sujets</h2><p class="soustitre" id="buzz-info"></p></div>
@@ -463,6 +466,9 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
           <label class="champ">Style des vidéos <span>« Animé » : tout est dessiné (cartes, chiffres, 3D), aucune image d'un autre média</span><select id="r-style">
             <option value="anime">🎨 Animé (recommandé, depuis le 26/11)</option>
             <option value="classique">🎞️ Classique (extraits et photos)</option></select></label>
+          <label class="champ">Cartes de l'Histoire <span>Le fond des cartes : la Terre vue du ciel, ou un vieux parchemin</span><select id="r-carte-style">
+            <option value="satellite">🛰️ Terre vue du ciel (par défaut)</option>
+            <option value="parchemin">📜 Vieux parchemin</option></select></label>
         </div>
         <div class="card" style="margin:10px 0;padding:12px">
           <h3 style="margin-top:0">🗣️ Prononciation</h3>
@@ -649,8 +655,27 @@ function rendreNiches() {
   }).join("");
   $$("#niches-vue [data-niche]").forEach(b => b.onclick = () => creer({ sujet: b.dataset.niche, format: b.dataset.f }, "Vidéo lancée (environ 20 minutes)."));
   $("#n-buzz").textContent = "";
+  ceJourLa();
   const nom = ((D["reglages.json"] || {}).chaine || {}).nom;
   if (nom) { $(".brand h1").textContent = nom; $("#nom-chaine-aff").textContent = nom; }
+}
+// (12/12, idée n° 7) « Ce jour-là » : événements du jour lus par le navigateur sur l'API officielle de Wikipédia (sans clé)
+let ceJourCharge = "";
+async function ceJourLa() {
+  const d = new Date(), mm = String(d.getMonth() + 1).padStart(2, "0"), jj = String(d.getDate()).padStart(2, "0");
+  if (ceJourCharge === mm + jj) return; ceJourCharge = mm + jj;
+  $("#ce-jour-date").textContent = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  try {
+    const r = await fetch(`https://fr.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${jj}`);
+    const ev = ((await r.json()).events || []).filter(e => e.year && e.text);
+    const an = d.getFullYear(), rond = e => { const n = an - e.year; return n % 100 === 0 ? 3 : n % 50 === 0 ? 2 : n % 25 === 0 ? 1 : 0; };
+    ev.sort((a, b) => rond(b) - rond(a) || (b.pages || []).length - (a.pages || []).length);
+    $("#ce-jour-liste").innerHTML = ev.slice(0, 8).map(e => {
+      const n = an - e.year, sujet = (e.pages?.[0]?.normalizedtitle || e.text).slice(0, 90);
+      return `<div class="rang" style="justify-content:space-between;margin:6px 0;flex-wrap:nowrap"><span>${rond(e) ? "⭐ " : ""}<b>${e.year}</b> (il y a ${n} ans) · ${esc(e.text.slice(0, 140))}</span>
+        <button class="btn mini" type="button" data-cejour="${esc(sujet)}">🎬 Créer</button></div>`; }).join("") || "Rien trouvé pour aujourd'hui.";
+    $$("#ce-jour-liste [data-cejour]").forEach(b => b.onclick = () => creer({ libre: b.dataset.cejour, format: "histoire" }, "Vidéo lancée (environ 20 minutes)."));
+  } catch (e) { $("#ce-jour-liste").textContent = "Wikipédia ne répond pas pour l'instant."; ceJourCharge = ""; }
 }
 function rendreBuzz() {
   const B = D["buzz.json"] || {}, S = B.sujets || [];
@@ -866,6 +891,7 @@ function remplirReglages() {
   const E = (D["buzz.json"] || {}).comptes || {};
   $("#r-comptes-etat").textContent = Object.keys(E).length ? "Dernier relevé : " + Object.entries(E).map(([k, e]) => `${e.ok ? "🟢" : "🔴"} @${k}`).join("  ") : "";
   $("#r-style").value = V.style === "classique" ? "classique" : "anime";
+  $("#r-carte-style").value = V.carte_style === "parchemin" ? "parchemin" : "satellite";
   $("#r-voix").value = ["qwen-bernard", "qwen-narrateur", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-narrateur";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.8;
   $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
@@ -889,7 +915,7 @@ $("#form-reglages").onsubmit = e => {
     creation: { niches: $("#r-niches").value.split(",").filter(Boolean), paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, series: $("#r-series").checked, heures: heures("#r-cre-h1", "#r-cre-h2"), formats: { vrai_faux: +$("#r-vf").value, semaine: $("#r-semaine").checked, chiffre: +$("#r-chiffre").value, region: +$("#r-region").value, monde60: $("#r-monde60").checked } },
     buzz: { vues_min: +$("#r-vues").value, jaime_min: +$("#r-jaime").value, commentaires_min: +$("#r-com").value, heures: +$("#r-heures").value,
       comptes: $("#r-comptes").value.split(/\s+/).map(x => x.replace(/^@/, "")).filter(Boolean) },
-    video: { style: $("#r-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
+    video: { style: $("#r-style").value, carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
     hashtags: { fixes: $("#r-tags").value.split(/\s+/).filter(Boolean), nombre: +$("#r-ntags").value }
   };
   commande("reglages", "", JSON.stringify(R), "Réglages envoyés au robot (1 à 2 min).");

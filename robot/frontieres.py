@@ -24,6 +24,54 @@ ANNEES = [-123000, -10000, -8000, -5000, -4000, -3000, -2000, -1500, -1000, -700
           1700, 1715, 1783, 1800, 1815, 1878, 1880, 1900, 1914, 1920, 1930, 1938, 1945, 1960, 1994, 2000, 2010]
 TOLERANCE = 0.08          # degrés : assez fin pour une carte de continent, ~20 fois plus léger
 _INDEX, _FICHIERS = {}, {}
+_UTILISES = set()         # sources vraiment utilisées dans la vidéo (pour le crédit)
+
+
+# (12/12, idée n° 1) Cliopatria (robot/cliopatria.py) = source PRINCIPALE : frontières année par année ; historical-basemaps
+# reste en secours (année hors de 3400 av. J.-C. – 2024, ou données indisponibles). Seulement sur GitHub (ou CLIOPATRIA=1) :
+# les tests restent sans réseau.
+def clio_actif():
+    if os.environ.get("CLIOPATRIA") == "0":
+        return False
+    if not (os.environ.get("GITHUB_ACTIONS") or os.environ.get("CLIOPATRIA") == "1"):
+        return False
+    from . import cliopatria
+    return cliopatria.disponible()
+
+
+def _clio(a):
+    """Vrai si Cliopatria sert pour l'année a."""
+    try:
+        a = int(a)
+    except (TypeError, ValueError):
+        return False
+    if not clio_actif():
+        return False
+    from . import cliopatria as C
+    return C.DEBUT <= a <= C.FIN and len(C.noms(a)) >= 3
+
+
+def credit():
+    """Crédit des frontières réellement montrées."""
+    from .cliopatria import CREDIT as CC
+    if _UTILISES == {"cliopatria"}:
+        return CC
+    if "cliopatria" in _UTILISES:
+        return f"{CC} · {CREDIT}"
+    return CREDIT
+
+
+def annees_periode(debut, fin, n=6):
+    """n années réparties sur la période (cartes de l'époque proposées à l'IA)."""
+    try:
+        d, f = int(debut), int(fin)
+    except (TypeError, ValueError):
+        return []
+    if _clio(d) or _clio(f):
+        if f <= d:
+            return [d]
+        return sorted({round(d + (f - d) * i / (n - 1)) for i in range(n)})
+    return [a for a in annees() if d <= a <= f]
 
 
 def _telecharger(nom):
@@ -61,12 +109,17 @@ def annee_proche(a):
         a = int(a)
     except (TypeError, ValueError):
         return None
+    if _clio(a):                             # Cliopatria : une forme pour CHAQUE année
+        return a
     L = annees()
     avant = [x for x in L if x <= a]
     return max(avant) if avant else (L[0] if L else None)
 
 
 def noms(a):
+    if _clio(a):
+        from . import cliopatria
+        return cliopatria.noms(int(a))
     a = annee_proche(a)
     return list((index().get(a) or {}).get("noms") or []) if a is not None else []
 
@@ -126,20 +179,42 @@ def formes(a, noms_voulus, tol=TOLERANCE):
     """{nom: géométrie allégée} des territoires demandés (nom exact du jeu de données, sans tenir compte des majuscules)."""
     voulus = {str(n).strip().lower(): str(n).strip() for n in noms_voulus or [] if str(n).strip()}
     out = {}
+    if _clio(a):
+        from . import cliopatria
+        for cle, nom in voulus.items():
+            g = cliopatria.forme(nom, int(a))
+            if g:
+                out[nom] = alleger(g, tol) if tol != cliopatria.TOLERANCE else g
+        if out:
+            _UTILISES.add("cliopatria")
+        return out
     for f in _fichier(a).get("features") or []:
         nom = str((f.get("properties") or {}).get("NAME") or "").strip()
         if nom.lower() in voulus and nom not in out:
             g = alleger(f.get("geometry"), tol)
             if g:
                 out[nom] = g
+    if out:
+        _UTILISES.add("basemaps")
     return out
+
+
+def etapes(nom, a1, a2, maxi=5):
+    """(12/12) Formes successives d'un territoire entre deux cartes (Cliopatria seulement) : l'empire grandit à l'écran."""
+    if not _clio(a1) or not _clio(a2):
+        return []
+    from . import cliopatria
+    return cliopatria.etapes(nom, a1, a2, maxi)
 
 
 def boite(geometries, marge=0.12):
     """[ouest, sud, est, nord] qui contient toutes les géométries (marge en part de la taille)."""
     xs, ys = [], []
     for g in geometries:
-        for poly in (g or {}).get("coordinates") or []:
+        polys = (g or {}).get("coordinates") or []
+        if (g or {}).get("type") == "Polygon":           # (12/12) Cliopatria donne aussi des Polygon simples
+            polys = [polys]
+        for poly in polys:
             for p in poly[0]:
                 xs.append(p[0]); ys.append(p[1])
     if not xs:

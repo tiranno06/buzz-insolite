@@ -278,7 +278,7 @@ def monter(script, dossier, sortie, suivi=None):
     écrans touchés, puis la vidéo est réassemblée (voix, sous-titres et musique sont refaits en entier, c'est rapide)."""
     ph = script["phrases"]
     if script.get("musique", True) and not script.get("_musique"):     # une seule musique par vidéo (même après corrections)
-        script["_musique"] = sons.musique(script.get("humeur", "neutre")) or ""
+        script["_musique"] = sons.musique(script.get("humeur", "neutre"), classique=script.get("format") == "histoire") or ""
     # coupes d'écran PILE sur le rythme de la musique : le silence entre deux phrases varie de 0,08 à 0,45 s
     sons.caler_pauses(ph, sons.battements(script["_musique"]) if script.get("_musique") else [], PAUSE)
     debuts, total = debuts_et_total(ph)
@@ -338,7 +338,7 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
     from . import realisateur
     ph = script["phrases"]
     if script.get("musique", True) and not script.get("_musique"):
-        script["_musique"] = sons.musique(script.get("humeur", "neutre")) or ""
+        script["_musique"] = sons.musique(script.get("humeur", "neutre"), classique=script.get("format") == "histoire") or ""
     sons.caler_pauses(ph, sons.battements(script["_musique"]) if script.get("_musique") else [], PAUSE)
     debuts, total = debuts_et_total(ph)
     # (11/12) vidéo de 58 à 61,5 s : l'écran final (« Et toi ? ») reste un peu plus longtemps au lieu d'ajouter des phrases

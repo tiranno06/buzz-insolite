@@ -22,6 +22,13 @@ RECHERCHES = {"joie": ["upbeat music loop", "happy background music"], "tension"
               "epique": ["epic orchestral music", "cinematic music"], "emotion": ["sad piano music", "emotional piano"],
               "neutre": ["background music loop", "lofi music"]}
 PAR_AMBIANCE = 5
+# (12/12, idée n° 13) vraie musique CLASSIQUE du domaine public : enregistrements Musopen versés sur Wikimedia Commons
+# (œuvre ET enregistrement dans le domaine public ou CC0, licence relue fichier par fichier) → l'Histoire en cartes
+CLASSIQUE = {"epique": ["Musopen Beethoven Symphony", "Musopen Wagner", "Musopen Dvorak Symphony", "Musopen Holst"],
+             "emotion": ["Musopen Chopin Nocturne", "Musopen Satie", "Musopen Beethoven Moonlight"],
+             "tension": ["Musopen Mussorgsky", "Musopen Saint-Saens Danse macabre", "Musopen Grieg Mountain King"],
+             "neutre": ["Musopen Bach", "Musopen Mozart", "Musopen Vivaldi"]}
+LICENCES_LIBRES = ("public domain", "pd", "cc0", "cc-pd")
 MOTS_INTERDITS = ("whoosh", "horn", "hit", "sfx", "effect", "impact", "riser", "stinger", "voice", "vocal", "speech", "jingle")
 
 
@@ -44,6 +51,31 @@ def morceaux(recherche):
         out.append(dict(url=r["url"], titre=titre, page=r.get("foreign_landing_url") or r["url"],
                         auteur=r.get("creator") or "", source=r.get("source") or ""))
     return out
+
+
+def licence_libre(meta):
+    """Vrai si la page Commons dit domaine public / CC0 (pas de CC BY-SA ni NC : pas de crédit obligatoire ni limite)."""
+    nom = str((meta.get("LicenseShortName") or {}).get("value") or "").lower()
+    return any(nom.startswith(x) for x in LICENCES_LIBRES) and "nc" not in nom.split("-")
+
+
+def classiques(recherche):
+    """Enregistrements classiques libres de Wikimedia Commons (OGG / FLAC / MP3), 40 s à 12 min."""
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{recherche} filetype:audio",
+                                "gsrnamespace": 6, "gsrlimit": 15, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mediatype"})
+    d = json.loads(_lire(f"https://commons.wikimedia.org/w/api.php?{q}"))
+    out = []
+    for p in (d.get("query") or {}).get("pages", {}).values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        duree = float(ii.get("duration") or 0)
+        if not licence_libre(meta) or (duree and not 40 <= duree <= 720):
+            continue
+        auteur = re.sub(r"<[^>]+>", "", str((meta.get("Artist") or {}).get("value") or ""))[:80]
+        out.append(dict(url=ii.get("url"), titre=p.get("title", "").replace("File:", "")[:90], page=ii.get("descriptionurl") or "",
+                        auteur=auteur, source="Wikimedia Commons (Musopen)",
+                        licence=str((meta.get("LicenseShortName") or {}).get("value") or "")))
+    return [x for x in out if x["url"]]
 
 
 def tempo(fichier):
@@ -90,8 +122,38 @@ def main():
                 finally:
                     if os.path.exists(brut):
                         os.remove(brut)
+    for humeur, recherches in CLASSIQUE.items():
+        pris = sum(1 for m in catalogue if m["humeur"] == humeur and m.get("categorie") == "commons")
+        for recherche in recherches:
+            if pris >= 3:
+                break
+            try:
+                liste = classiques(recherche)
+            except Exception as e:
+                print(f"{recherche} : recherche impossible ({e})"); continue
+            for x in liste[:2]:
+                if pris >= 3 or x["url"] in deja:
+                    continue
+                nom = f"{humeur}_cl_{re.sub(r'[^a-z0-9]+', '_', x['titre'].lower()).strip('_')[:40]}.mp3"
+                brut = os.path.join(DOSSIER, "brut.audio")
+                try:
+                    with open(brut, "wb") as f:
+                        f.write(_lire(x["url"], 300))
+                    sortie = os.path.join(DOSSIER, nom)
+                    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", brut, "-t", "150", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                                    "-ac", "2", "-ar", "44100", "-b:a", "128k", sortie], check=True, timeout=300)
+                    catalogue.append(dict(fichier=nom, titre=x["titre"], humeur=humeur, categorie="commons", recherche=recherche,
+                                          tempo=tempo(sortie), origine=x["url"], page=x["page"], auteur=x["auteur"],
+                                          licence=f"{x['licence']} (vérifiée sur Wikimedia Commons)"))
+                    deja.add(x["url"]); pris += 1
+                    print(f"✓ {nom} ({humeur}, classique)")
+                except Exception as e:
+                    print(f"✗ {x['titre']} : {e}")
+                finally:
+                    if os.path.exists(brut):
+                        os.remove(brut)
     for f in sorted(os.listdir(DOSSIER)):                     # les boucles d'origine (ACE-Step) aussi, avec leur tempo
-        if f.endswith(".mp3") and "_ov_" not in f and not any(m["fichier"] == f for m in catalogue):
+        if f.endswith(".mp3") and "_ov_" not in f and "_cl_" not in f and not any(m["fichier"] == f for m in catalogue):
             catalogue.append(dict(fichier=f, titre=f[:-4], humeur=f.split("_")[0], categorie="ace-step",
                                   tempo=tempo(os.path.join(DOSSIER, f)), origine="jt-auto (ACE-Step, Apache 2.0)",
                                   licence="Apache 2.0"))

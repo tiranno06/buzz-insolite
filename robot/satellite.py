@@ -173,7 +173,8 @@ def appliquer(sb, anim, script, debuts, total):
         if b > total - 2 or any(x < b and a < y for x, y in autres):
             continue
         sb["scenes"].append(dict(type="satellite", debut=round(a, 3), fin=round(b, 3), avant=d["avant"], apres=d["apres"],
-                                 date_avant=d["date_avant"], date_apres=d["date_apres"], credit=d["credit"]))
+                                 date_avant=d["date_avant"], date_apres=d["date_apres"], credit=d["credit"],
+                                 **{k: d[k] for k in ("texte_avant", "texte_apres") if d.get(k)}))
         sb["scenes"].sort(key=lambda s: s["debut"])
         return True
     return False

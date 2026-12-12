@@ -128,7 +128,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/buzz-frontieres
-          key: frontieres-v1
+          key: frontieres-v2-cliopatria
       - name: Retrouver Grammalecte (relecture du français, GPL 3, outil à part)
         uses: actions/cache@v4
         with:

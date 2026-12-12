@@ -113,6 +113,8 @@ ET_SI = [
          en=["Geomagnetic reversal"]),
     dict(titre="Et si toute la glace du Groenland fondait ?", fr=["Inlandsis du Groenland", "Élévation du niveau de la mer"],
          en=["Greenland ice sheet", "Sea level rise"]),
+    dict(titre="Et si toute la glace de la Terre fondait ?", fr=["Élévation du niveau de la mer", "Calotte glaciaire"],
+         en=["Sea level rise", "Ice sheet"]),
     dict(titre="Et si le Gulf Stream s'arrêtait ?", fr=["Circulation thermohaline", "Gulf Stream"],
          en=["Atlantic meridional overturning circulation"]),
     dict(titre="Et si les abeilles disparaissaient ?", fr=["Syndrome d'effondrement des colonies d'abeilles", "Pollinisation"],
@@ -209,6 +211,12 @@ def articles(s, journal=print):
             out.append(a)
     if not out:                                           # page introuvable : recherche Wikipédia sur le titre
         out = sources.contexte_wikipedia(s["titre"], n=3, journal=journal)
+    # (12/12) vrais chiffres calculés, donnés à l'IA comme un article (jamais inventés par elle)
+    from . import impact, inondation
+    for calcul in (impact.article(s["titre"]), inondation.article(s["titre"])):
+        if calcul:
+            out.append(calcul)
+            journal(f"  🧮 {calcul['titre']}")
     return out
 
 

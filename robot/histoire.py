@@ -107,6 +107,9 @@ def _ville(v, textes):
     try:
         from .carte import _geonames
         g = _geonames(str(v["nom"]))
+        if not g:                                    # (12/12) ville antique (Alésia, Carthage…) : Pleiades
+            from .histoire_donnees import lieu_antique
+            g = lieu_antique(v["nom"])
         if g:
             lat, lon = float(g["lat"]), float(g["lon"])
     except Exception:
@@ -226,10 +229,32 @@ def couvrir(cartes, script, sujet=None):
     return sorted(out, key=lambda c: c["phrases"][0])
 
 
+RYTHME_MAX_S = 13.0          # (12/12, règle TikTok) quelque chose change à l'écran toutes les 10 à 15 s
+
+
+def duree_estimee(p):
+    return max(1.5, len(str(p.get("ecrit") or "").split()) / 3.5)
+
+
+def rythmer(cartes, ph):
+    """Une carte qui resterait plus de 13 s à l'écran est coupée en deux scènes (la 2e relance la caméra)."""
+    out = []
+    for c in cartes:
+        bloc = list(c["phrases"])
+        while len(bloc) >= 2 and sum(duree_estimee(ph[k]) for k in bloc) > RYTHME_MAX_S:
+            m = max(1, len(bloc) // 2)
+            out.append(dict(c, phrases=bloc[:m]))
+            c = dict(c, etiquette="", _suite=True)
+            bloc = bloc[m:]
+        out.append(dict(c, phrases=bloc))
+    return out
+
+
 def storyboard(cartes, script, titre="", zone="", source=""):
     """La réalisation (même forme que les autres : realisateur.pour_rendu la met en secondes)."""
     ph = script["phrases"]
     n = len(ph)
+    cartes = rythmer(cartes, ph)
     geos = {}
     for c in cartes:
         noms = [t["nom"] for t in c["territoires"]]
@@ -240,34 +265,99 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         c["_geo"] = [(t, g[t["nom"]]) for t in c["territoires"] if t["nom"] in g]
         for t, gg in c["_geo"]:
             geos[(c["carte"], t["nom"])] = gg
-    tout = [gg for c in cartes for _, gg in c["_geo"]]
+    # (12/12, Cliopatria) l'empire GRANDIT pendant la scène : formes des années entre la carte d'avant et celle-ci
+    precedente = None
+    for c in cartes:
+        c["_etapes"] = {}
+        if precedente is not None and c["carte"] != precedente:
+            for t, _ in c["_geo"]:
+                try:
+                    et = F.etapes(t["nom"], precedente, c["carte"])
+                except Exception:
+                    et = []
+                if len(et) >= 2:
+                    c["_etapes"][t["nom"]] = et
+        precedente = c["carte"]
+    tout = [gg for c in cartes for _, gg in c["_geo"]] + [g for c in cartes for et in c["_etapes"].values() for _, g in et]
     cadre = F.boite(tout) if tout else None
     pts = [v for c in cartes for v in c["villes"]]
     if cadre and pts:
         cadre = [min(cadre[0], min(v["lon"] for v in pts) - 2), min(cadre[1], min(v["lat"] for v in pts) - 2),
                  max(cadre[2], max(v["lon"] for v in pts) + 2), max(cadre[3], max(v["lat"] for v in pts) + 2)]
+    try:                                             # (12/12) Réglages → style des cartes : satellite ou vieux parchemin
+        from .commun import reglages
+        style = (reglages().get("video") or {}).get("carte_style") or "satellite"
+    except Exception:
+        style = "satellite"
     scenes, avant = [], []
     for i, c in enumerate(cartes):
         premiere = i == 0
         formes = [dict(geometry=gg, couleur=t["couleur"], etiquette=t["etiquette"], a=(0.6 if premiere else 0.2) + 0.2 * j)
                   for j, (t, gg) in enumerate(c["_geo"])]
+        for f, (t, _) in zip(formes, c["_geo"]):
+            et = c["_etapes"].get(t["nom"])
+            if et:                                   # étapes réparties sur les 80 premiers % de la scène
+                f["etapes"] = [dict(f=round(0.8 * k / (len(et) - 1), 3), annee=a, geometry=g) for k, (a, g) in enumerate(et)]
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
                   points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8) for j, f in enumerate(c["fleches"])],
-                  frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=True, nuit=False,
+                  frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style != "parchemin",
+                  parchemin=style == "parchemin", nuit=False,
                   depart_zoom=2.0 if premiere else 1.06, zoom_duree=2.6 if premiere else 1.2, marge=1.08,
                   etiquettes=[dict(texte=c["etiquette"], phrase=c["phrases"][0])] if c.get("etiquette") else [])
         if cadre:
             sc["cadre"] = cadre
+        # (12/12) batailles RACONTÉES dans la scène (Wikidata, CC0) : épingle ⚔️ à leur vrai lieu
+        from . import histoire_donnees as HD
+        deja = {_plat(v["nom"]) for v in sc["points"]}
+        for k in c["phrases"]:
+            for b in HD.batailles_dites(ph[k]["ecrit"], c["annee"]):
+                if _plat(b["nom"]) not in deja and len(sc["points"]) < 5:
+                    deja.add(_plat(b["nom"]))
+                    sc["points"].append(dict(nom="⚔️ " + b["nom"][:28], lat=b["lat"], lon=b["lon"], bataille=True))
+        # (12/12) Antiquité romaine : le réseau des voies romaines (Itiner-e, CC BY 4.0) sous les territoires
+        if cadre:
+            texte_tout = " ".join(p["ecrit"] for p in ph) + " " + str(titre or script.get("titre") or "")
+            voies = HD.voies_romaines(cadre, c["annee"], texte_tout)
+            if voies:
+                sc["lignes"] = voies
+                sc["credits"] = [HD.CREDIT_VOIES]
         scenes.append(sc)
         avant = formes
+    for sc0, c in zip(scenes, cartes):              # la suite d'une carte coupée : rien ne réapparaît, la caméra relance
+        if c.get("_suite"):
+            sc0["formes_avant"] = []
+            sc0["fleches"] = []
+            sc0["depart_zoom"], sc0["zoom_duree"] = 1.12, 3.0
+            for f in sc0["formes"]:
+                f["a"] = 0.0
+                f.pop("etapes", None)
+    # (12/12, règle TikTok de la boucle) la question s'affiche sur la PREMIÈRE carte : la dernière image ressemble à la
+    # première, la vidéo repart sans coupure visible
+    if scenes:
+        boucle = {k: v for k, v in scenes[0].items() if k not in ("formes_avant", "fleches", "etiquettes", "points")}
+        boucle.update(phrases=[n - 1], boucle=True, depart_zoom=scenes[0].get("depart_zoom", 2.0), zoom_duree=600.0,
+                      formes=[{**{k: v for k, v in f.items() if k != "etapes"}, "a": 0.0} for f in scenes[0]["formes"]],
+                      formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant], points=[], fleches=[], etiquettes=[])
+        scenes.append(boucle)
     question = script.get("question") or ph[-1]["ecrit"]
     scenes.append(dict(type="question", phrases=[n - 1], etiquettes=[], texte=question))
     chrono, vu = [], None
     for c in cartes:
         a = nom_annee(c["annee"])
+        etapes_annees = sorted({e["annee"] for f in next((sc["formes"] for sc in scenes if sc.get("phrases") == c["phrases"]), [])
+                                for e in f.get("etapes") or []})
+        if len(etapes_annees) >= 3 and a:              # l'année défile avec l'empire qui grandit (même barre de chapitre)
+            k = len(etapes_annees) - 1
+            for j, x in enumerate(etapes_annees[:-1]):
+                nx = nom_annee(x)
+                if nx and nx != vu:
+                    chrono.append(dict(phrase=c["phrases"][0], fin_phrase=c["phrases"][-1] + 1, f=round(0.8 * j / k, 3),
+                                       heure=nx, groupe=a))
+                    vu = nx
         if a and a != vu:
-            chrono.append(dict(phrase=c["phrases"][0], heure=a, chapitre=""))
+            chrono.append(dict(phrase=c["phrases"][0], heure=a, chapitre="", groupe=a,
+                               **({"fin_phrase": c["phrases"][-1] + 1, "f": 0.8} if len(etapes_annees) >= 3 else {})))
             vu = a
     t = str(titre or script.get("titre") or "")[:60]
     if "**" not in t and t.split():
@@ -277,7 +367,14 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         t = " ".join(mots)
     periode = " – ".join(dict.fromkeys(x for x in (nom_annee(cartes[0]["annee"]), nom_annee(cartes[-1]["annee"])) if x)) if cartes else ""
     from .affichage import couper_au_mot
-    return dict(style="histoire", famille="histoire", titre=t, lieu=None, nuit=False, chrono=chrono, cles={},
+    ombre = None
+    try:                                             # (12/12) relief ombré sous les frontières (GitHub seulement)
+        from . import ombrage
+        if cadre and ombrage.actif():
+            ombre = ombrage.calculer(cadre)
+    except Exception as e:
+        print(f"  ⛰️ relief ombré impossible ({str(e)[:80]})")
+    return dict(style="histoire", famille="histoire", titre=t, lieu=None, nuit=False, chrono=chrono, cles={}, ombrage=ombre,
                 lieu_date=couper_au_mot(" · ".join(x for x in (str(zone or "").upper(), periode) if x), 48),
                 source=source[:110], scenes=scenes)
 
@@ -287,9 +384,7 @@ def _noms_pour_ia(script, sujet):
     dites = {F.annee_proche(a) for p in script["phrases"] for a in annees_dites(p["ecrit"])} - {None}
     d, f = sujet.get("debut"), sujet.get("fin")
     if isinstance(d, int) and isinstance(f, int):
-        periode = [a for a in F.annees() if d <= a <= f]
-        pas = max(1, len(periode) // 6)
-        dites |= set(periode[::pas])
+        dites |= set(F.annees_periode(d, f))
     annees = sorted(dites)[:9]
     return "\n".join(f"ANNÉE {nom_annee(a)} : " + " | ".join(F.noms(a)[:260]) for a in annees)
 
