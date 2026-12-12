@@ -1,7 +1,7 @@
 {
  "en_attente": [],
  "credits": {
-  "le": "2026-12-11T21:05:18+01:00",
+  "le": "2026-12-12T09:17:00+01:00",
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
@@ -77,6 +77,11 @@
   },
   "48940853200/creer (1, 89b8c985de,07774ba677,83c5a67f5b)": {
    "le": "2026-12-12T09:14:25+01:00",
+   "quoi": "89b8c985de,07774ba677,83c5a67f5b",
+   "relance": false
+  },
+  "48951392261/creer (1, 89b8c985de,07774ba677,83c5a67f5b)": {
+   "le": "2026-12-12T09:20:03+01:00",
    "quoi": "89b8c985de,07774ba677,83c5a67f5b",
    "relance": false
   }

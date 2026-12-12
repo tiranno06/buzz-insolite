@@ -1,6 +1,21 @@
 {
  "evenements": [
   {
+   "date": "2026-12-12T09:17:08+01:00",
+   "niveau": "info",
+   "texte": "🧹 Ménage : 0 fichier(s) vidéo qui n'étaient plus sur le site supprimé(s)."
+  },
+  {
+   "date": "2026-12-12T09:17:04+01:00",
+   "niveau": "info",
+   "texte": "🧹 Ménage : 24 fichier(s) vidéo qui n'étaient plus sur le site supprimé(s)."
+  },
+  {
+   "date": "2026-12-12T09:17:00+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-12T09:15:19+01:00",
    "niveau": "info",
    "texte": "🧹 Grand nettoyage : toutes les vidéos et tous les sujets de l'ancien thème (actualité) sont supprimés. La chaîne repart à zéro avec ses deux niches : 🗺️ L'Histoire en cartes et 🤔 Et si… ?"
