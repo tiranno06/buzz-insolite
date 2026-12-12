@@ -1950,3 +1950,21 @@ pas l'ordre des dates. Pour TOUTES les vidéos des niches :
 - Non fait : une musique différente par chapitre.
 Rejeu : `tests/test_recit.py` (vrai texte dans `tests/donnees/rejeu_mongols` : refusé par les règles ; la bonne version
 passe ; boucle d'écriture simulée). **Toute modification doit garder ce rejeu au vert.**
+
+## UNE PHRASE = UN MORCEAU DE VIDÉO (12/12, idée de l'auteur : « les IA corrigent sans altérer tout le reste de la vidéo »)
+Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit → toute la fin était redessinée (7 à 25 min).
+`robot/morceaux.py`, pour toutes les vidéos dessinées (3D, motion design, cartes) :
+- chaque phrase commence pile sur une image (`aligner`, dans `montage.monter_anime` : pause allongée de moins d'1/30 s,
+  silences au 1/100 000 s) ; `sb["coupes_images"]` (début de chaque phrase) et `sb["uids"]` (phrase de chaque morceau) ;
+- rendre.mjs pose une image-clé au début de chaque phrase ; après un rendu complet, `decouper` range la vidéo en un morceau
+  par phrase (`anime.mp4.morceaux/` + `morceaux.json`, sans réencoder, nombre d'images vérifié) ;
+- après une correction (`realisateur.rendre` → `corriger`), chaque morceau est comparé à l'ancien morceau de la MÊME phrase
+  (même uid, même nombre d'images ; images de contrôle tous les 15 images, `image_changee`) : identique = repris tel quel
+  même s'il a glissé dans le temps ; seuls les autres sont redessinés (`realisateur._rendre_plages` : sur plusieurs machines
+  si possible) ; tout est recollé sans réencoder, sinon rendu complet comme avant ;
+- moteur.js : la lente dérive de la carte va à vitesse FIXE (5 % en 8 s), jamais selon la durée de la scène (sinon une
+  phrase allongée changeait toutes les images de sa scène) ; le fondu au début d'un morceau dépend de la phrase d'avant :
+  il est redessiné si elle change (normal) ;
+- les morceaux et leur storyboard vont dans l'archive de travail (`refaire.archiver`) : « Refaire » ne redessine que les
+  phrases qui changent. Essai réel (carte des Mongols, 6 s) : point ajouté sur la 3e phrase = 1 morceau sur 3 redessiné ;
+  2e phrase allongée de 0,5 s = la 1re reprise telle quelle. Tests : `tests/test_morceaux.py`.

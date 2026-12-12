@@ -64,6 +64,9 @@ const navigateur = await chromium.launch({
   args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-vsync", "--font-render-hinting=none"],
 });
 
+// (12/12) une image-clé aussi au DÉBUT DE CHAQUE PHRASE (sb.coupes_images, temps absolu) : la vidéo est rangée en un morceau
+// par phrase, et une phrase corrigée est redessinée seule (robot/morceaux.py)
+const CLES = premiere => [`eq(mod(n+${premiere},${IPS}),0)`, ...(sb.coupes_images || []).map(c => `eq(n+${premiere},${c})`)].join("+");
 async function morceau(n, a, b, fichier) {   // dessine les images de a à b (secondes) dans `fichier`
   const page = await navigateur.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const erreurs = [];
@@ -79,7 +82,7 @@ async function morceau(n, a, b, fichier) {   // dessine les images de a à b (se
   // et recollé à sa place sans réencoder le reste (realisateur.rendre_partiel)
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(IPS), "-c:v", "mjpeg", "-i", "-",
     "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", String(IPS),
-    "-force_key_frames", `expr:eq(mod(n+${premiere},${IPS}),0)`, "-movflags", "+faststart", fichier],
+    "-force_key_frames", `expr:${CLES(premiere)}`, "-movflags", "+faststart", fichier],
     { stdio: ["pipe", "inherit", "inherit"] });
   for (let i = premiere; i < derniere; i++) {
     await page.evaluate(t => window.rendre(t), i / IPS);

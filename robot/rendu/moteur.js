@@ -244,7 +244,9 @@ TYPES.carte = async (sc, couche) => {
   const GRAIN = sc.histoire ? grain() : null;
   const dessinCarte = (t, duree) => {
     const k = ease.douce(prog(t, 0, Math.min(duree, sc.zoom_duree ?? 2.6)));
-    const derive = 1 + 0.05 * prog(t, 0, duree);           // tout bouge doucement, toujours
+    // tout bouge doucement, toujours ; (12/12) à vitesse FIXE (5 % en 8 s), jamais selon la durée de la scène : une phrase
+    // allongée ne change pas les images d'avant (morceaux par phrase, robot/morceaux.py)
+    const derive = 1 + 0.05 * Math.min(1, t / 8);
     // voyage : on dézoome un peu au milieu du trajet quand la caméra se déplace loin (comme un vol au-dessus de la carte)
     const loin = sc.cadre_avant ? Math.min(1, Math.hypot(fin.x - debut.x, fin.y - debut.y) * fin.s / 900) : 0;
     const s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k) - 0.35 * loin * Math.sin(Math.PI * k)) * derive;

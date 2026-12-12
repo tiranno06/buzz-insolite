@@ -47,6 +47,14 @@ def archiver(script, articles, bulletin, dossier, vid):
             t.add(os.path.join(dossier, nom), nom)
         if os.path.isdir(os.path.join(dossier, "memoire_voix")):
             t.add(os.path.join(dossier, "memoire_voix"), "memoire_voix")
+        # (12/12) la vidéo dessinée rangée en un morceau par phrase + son storyboard : « Refaire » ne redessine que les phrases
+        # qui changent (robot/morceaux.py)
+        anime = os.path.join(dossier, "anime.mp4")
+        if os.path.isdir(anime + ".morceaux") and os.path.exists(anime + ".json"):
+            poids = sum(os.path.getsize(os.path.join(anime + ".morceaux", f)) for f in os.listdir(anime + ".morceaux"))
+            if poids <= TAILLE_MAX_MEDIAS:
+                t.add(anime + ".json", "anime.mp4.json")
+                t.add(anime + ".morceaux", "anime.mp4.morceaux")
         if taille <= TAILLE_MAX_MEDIAS:
             for m in sorted(medias):
                 if os.path.exists(os.path.join(dossier, m)):

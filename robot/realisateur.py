@@ -1048,57 +1048,73 @@ def _gh(*args, timeout=120):
 
 
 def _rendre_reparti(fichier, sortie, n, duree, journal):
-    """(28/11) RENDU RÉPARTI sur n machines GitHub (gratuites : dépôt public) : storyboard déposé dans une Release
-    temporaire, une tâche rendu.yml par morceau, le 1er morceau dessiné ici pendant ce temps ; morceaux recollés SANS
-    réencodage ; un morceau en retard ou en échec est dessiné ici (la vidéo est toujours terminée)."""
-    import secrets
+    """(28/11) RENDU RÉPARTI sur n machines GitHub (gratuites : dépôt public) : la vidéo est coupée en n plages égales
+    (sur des images entières), dessinées en même temps, puis recollées SANS réencodage."""
     import shutil
-    import time
     ips = 30
     images = int(round(duree * ips))
-    bornes = [round(images * k / n) / ips for k in range(n + 1)]          # coupes sur des images entières
-    tag = f"rendu-{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}"
-    dossier = os.path.join(os.path.dirname(sortie) or ".", tag)
+    bornes = [round(images * k / n) / ips for k in range(n + 1)]
+    dossier = os.path.join(os.path.dirname(sortie) or ".", "rendu-tout")
     os.makedirs(dossier, exist_ok=True)
+    try:
+        fichiers = _rendre_plages(fichier, list(zip(bornes[:-1], bornes[1:])), dossier, journal, machines=n)
+        from . import morceaux
+        morceaux.recoller(fichiers, sortie)
+        return sortie
+    finally:
+        shutil.rmtree(dossier, ignore_errors=True)
+
+
+def _rendre_plages(fichier, plages, dossier, journal, machines=None):
+    """(12/12) Dessine des PLAGES de la vidéo [(début, fin) en secondes] et renvoie leurs fichiers. La 1re est dessinée ici ;
+    sur GitHub, les autres partent sur d'autres machines (Release temporaire + rendu.yml) ; une plage en retard ou en échec
+    est dessinée ici (la vidéo est toujours terminée)."""
+    import secrets
+    import time
+    os.makedirs(dossier, exist_ok=True)
+    n = len(plages)
+    if machines is None:
+        machines = 1
+        if n > 1 and os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN") \
+                and sum(b - a for a, b in plages[1:]) >= 8:
+            libres = places_libres()
+            machines = n if libres is None else min(n, libres + 1)
+    if machines <= 1 or n == 1:
+        return [_rendre_local(fichier, os.path.join(dossier, f"plage-{k}.mp4"), journal, a, b) for k, (a, b) in enumerate(plages)]
+    tag = f"rendu-{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}"
     sbj = os.path.join(dossier, "storyboard.json")
-    shutil.copy(fichier, sbj)
+    if os.path.abspath(sbj) != os.path.abspath(fichier):
+        import shutil
+        shutil.copy(fichier, sbj)
     r = _gh("release", "create", tag, sbj, "--prerelease", "--title", "rendu temporaire", "--notes", "morceaux d'un rendu en cours")
     if r.returncode:
-        raise RuntimeError(f"Release temporaire impossible : {r.stderr[-200:]}")
+        journal(f"  Release temporaire impossible ({r.stderr[-120:]}) : tout est dessiné ici")
+        return [_rendre_local(fichier, os.path.join(dossier, f"plage-{k}.mp4"), journal, a, b) for k, (a, b) in enumerate(plages)]
     try:
-        lances = []
         for k in range(1, n):
-            r = _gh("workflow", "run", "rendu.yml", "-f", f"etiquette={tag}", "-f", f"morceau={k}",
-                    "-f", f"debut={bornes[k]:.4f}", "-f", f"fin={bornes[k + 1]:.4f}")
-            if not r.returncode:
-                lances.append(k)
-        journal(f"  rendu réparti : {len(lances) + 1} machine(s) pour {duree:.0f} s de vidéo")
+            _gh("workflow", "run", "rendu.yml", "-f", f"etiquette={tag}", "-f", f"morceau={k}",
+                "-f", f"debut={plages[k][0]:.4f}", "-f", f"fin={plages[k][1]:.4f}")
+        journal(f"  rendu réparti : {n} machine(s) pour {sum(b - a for a, b in plages):.0f} s de vidéo")
         t0 = time.time()
-        morceaux = {0: _rendre_local(fichier, os.path.join(dossier, "morceau-0.mp4"), journal, bornes[0], bornes[1])}
-        attente = max(600.0, (time.time() - t0) * 2.5 + 300)              # le temps du 1er morceau ×2,5 (+ installation)
-        while time.time() - t0 < attente and len(morceaux) < n:
+        faits = {0: _rendre_local(fichier, os.path.join(dossier, "morceau-0.mp4"), journal, *plages[0])}
+        par_seconde = (time.time() - t0) / max(1.0, plages[0][1] - plages[0][0])
+        attente = max(600.0, par_seconde * max(b - a for a, b in plages) * 2.5 + 300)   # (+ installation des machines)
+        while time.time() - t0 < attente and len(faits) < n:
             r = _gh("release", "view", tag, "--json", "assets")
             noms = {a["name"] for a in (json.loads(r.stdout).get("assets") if not r.returncode else [])}
             for k in range(1, n):
-                if k not in morceaux and f"morceau-{k}.mp4" in noms:
+                if k not in faits and f"morceau-{k}.mp4" in noms:
                     d = _gh("release", "download", tag, "--pattern", f"morceau-{k}.mp4", "--dir", dossier, "--clobber", timeout=600)
                     if not d.returncode and os.path.exists(os.path.join(dossier, f"morceau-{k}.mp4")):
-                        morceaux[k] = os.path.join(dossier, f"morceau-{k}.mp4")
-            if len(morceaux) < n:
+                        faits[k] = os.path.join(dossier, f"morceau-{k}.mp4")
+            if len(faits) < n:
                 time.sleep(20)
-        for k in range(1, n):                                            # en retard ou en échec : dessiné ici
-            if k not in morceaux:
+        for k in range(1, n):
+            if k not in faits:
                 journal(f"  morceau {k} non reçu : dessiné sur cette machine")
-                morceaux[k] = _rendre_local(fichier, os.path.join(dossier, f"morceau-{k}.mp4"), journal, bornes[k], bornes[k + 1])
-        liste = os.path.join(dossier, "liste.txt")
-        with open(liste, "w", encoding="utf-8") as f:
-            f.writelines(f"file '{os.path.abspath(morceaux[k])}'\n" for k in range(n))
-        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy",
-                            "-movflags", "+faststart", sortie], capture_output=True, text=True)
-        if r.returncode or not os.path.exists(sortie):
-            raise RuntimeError(f"morceaux impossibles à recoller : {r.stderr[-200:]}")
+                faits[k] = _rendre_local(fichier, os.path.join(dossier, f"morceau-{k}.mp4"), journal, *plages[k])
         journal(f"  rendu réparti terminé en {time.time() - t0:.0f} s")
-        return sortie
+        return [faits[k] for k in range(n)]
     finally:
         _gh("release", "delete", tag, "--yes", "--cleanup-tag")
 
@@ -1269,8 +1285,22 @@ def rendre(sb, sortie, journal=print):
     V_ = reglages()["video"]
     sb = dict(sb, echelle_3d=float(V_.get("echelle_3d") or 0.6667))
     fichier = sortie + ".json"
+    from . import morceaux
+    # (12/12, idée de l'auteur) UNE PHRASE = UN MORCEAU : après une correction, seuls les morceaux (phrases) qui changent
+    # sont redessinés, les autres sont repris tels quels, même si leur phrase a glissé dans le temps
+    if sb.get("coupes_images") and os.path.exists(fichier) and os.path.isdir(morceaux.dossier_de(sortie)):
+        try:
+            fait = morceaux.corriger(fichier, sb, sortie, lambda f, pl, d: _rendre_plages(f, pl, d, journal),
+                                     lambda s_, t, d: apercus(s_, t, d, journal=lambda *a: None), image_changee, journal)
+        except Exception as e:
+            journal(f"  ✂️ correction par morceaux impossible ({str(e)[:120]}) : rendu complet")
+            fait = None
+        if fait:
+            with open(fichier, "w", encoding="utf-8") as f:
+                json.dump(sb, f, ensure_ascii=False)
+            return sortie
     # (28/11) vidéo déjà dessinée (correction du contrôle final) : seuls les passages qui changent sont redessinés
-    if os.path.exists(sortie) and os.path.exists(fichier):
+    elif os.path.exists(sortie) and os.path.exists(fichier):
         provisoire = sortie + ".partiel.mp4"
         if rendre_partiel(fichier, sb, sortie, provisoire, journal):
             os.replace(provisoire, sortie)
@@ -1288,12 +1318,17 @@ def rendre(sb, sortie, journal=print):
             n = max(1, min(n, libres + 1))                              # (+1 : cette machine dessine aussi)
     # (12/12, Mongols : 4 rendus de cartes de 25 min chacun sur UNE machine) : toute vidéo est répartie, pas seulement la 3D
     # (cartes, motion design : le dessin ne dépend que de t, chaque morceau est identique d'une machine à l'autre)
+    fait = None
     if n > 1 and duree >= 20 and os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN"):
         try:
-            return _rendre_reparti(fichier, sortie, n, duree, journal)
+            fait = _rendre_reparti(fichier, sortie, n, duree, journal)
         except Exception as e:                                         # secours : tout ici, comme avant
             journal(f"  rendu réparti impossible ({str(e)[:120]}) : rendu sur cette machine")
-    return _rendre_local(fichier, sortie, journal)
+    if not fait:
+        fait = _rendre_local(fichier, sortie, journal)
+    if sb.get("coupes_images") is not None:
+        morceaux.decouper(sortie, sb, journal)                         # un morceau par phrase, pour les corrections
+    return fait
 
 
 def _lieu_date(x):

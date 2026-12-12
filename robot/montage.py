@@ -360,17 +360,20 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
     manque = DUREE_VISEE - total
     if ph and 0 < manque <= ALLONGER_FIN_MAX:
         ph[-1]["_pause"] = round(ph[-1]["_pause"] + manque, 3)
-        debuts, total = debuts_et_total(ph)
+    # (12/12, idée de l'auteur) UNE PHRASE = UN MORCEAU : chaque phrase commence pile sur une image (robot/morceaux.py)
+    from . import morceaux
+    morceaux.aligner(ph)
+    debuts, total = debuts_et_total(ph)
     silences = {}
     for p in ph:
-        cle = f"{p['_pause']:.3f}"
+        cle = f"{p['_pause']:.5f}"
         if cle not in silences:
             silences[cle] = os.path.join(dossier, f"pause{cle}.wav")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", cle,
                             silences[cle]], check=True)
     with open(os.path.join(dossier, "voix.txt"), "w") as f:
         for p in ph:
-            f.write(f"file '{p['son']}'\nfile '{silences[format(p['_pause'], '.3f')]}'\n")
+            f.write(f"file '{p['son']}'\nfile '{silences[format(p['_pause'], '.5f')]}'\n")
     voix = os.path.join(dossier, "voix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(dossier, "voix.txt"), voix], check=True)
     anim = script["animation"]
@@ -413,6 +416,8 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
                     avancement.publier_storyboard(sb)
     except Exception as e:
         print(f"  (aperçu / validation : {str(e)[:80]})")
+    sb["coupes_images"] = morceaux.coupes(debuts)               # une image-clé au début de chaque phrase
+    sb["uids"] = [p.get("uid", i) for i, p in enumerate(ph)]     # le morceau suit SA phrase, même si elle glisse
     images = os.path.join(dossier, "anime.mp4")
     def _cles_texte(x):                               # clés mêlées (3 et "3") : json ne sait pas les trier
         if isinstance(x, dict):
