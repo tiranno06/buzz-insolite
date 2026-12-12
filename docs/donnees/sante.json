@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-11T20:27:32+01:00",
+ "maj": "2026-12-12T19:03:53+01:00",
  "ia": [
   {
    "nom": "mistral",
@@ -44,117 +44,72 @@
  ],
  "sources": [
   {
-   "nom": "Presse (Bing Actualités)",
+   "nom": "Wikipédia en français (sources de l'histoire et des « Et si »)",
    "ok": true,
-   "detail": "2 articles"
+   "detail": "« Empire mongol » lue"
   },
   {
-   "nom": "PeerTube (vidéos libres)",
+   "nom": "Wikipédia en anglais",
    "ok": true,
-   "detail": "20 vidéos"
+   "detail": "« Mongol Empire » lue"
   },
   {
-   "nom": "Internet Archive (vidéos libres)",
+   "nom": "Frontières de l'époque (historical-basemaps)",
    "ok": true,
-   "detail": "8 vidéos"
-  },
-  {
-   "nom": "Wikimedia Commons",
-   "ok": true,
-   "detail": "Paris"
-  },
-  {
-   "nom": "YouTube Creative Commons",
-   "ok": true,
-   "detail": "20 vidéos"
-  },
-  {
-   "nom": "Vimeo (vidéos libres)",
-   "ok": true,
-   "detail": "0 vidéos"
+   "detail": "54 cartes du monde, 128 territoires en 1279"
   }
  ],
  "buffer": {
   "nom": "Buffer",
   "ok": true,
-  "detail": "buzz.insolite, petitsdramas"
+  "detail": "curieuseterre, petitsdramas"
  },
  "comptes": {
-  "lus": 28,
-  "total": 28,
+  "lus": 0,
+  "total": 0,
   "en_pause": []
  },
- "comptes_muets": {
-  "hugodecrypte": 0,
-  "brutofficiel": 0,
-  "franceinfo": 0,
-  "leparisien": 0,
-  "20minutesfrance": 0,
-  "euronewsfr": 0,
-  "bfmtv": 0,
-  "lemondefr": 0,
-  "konbini": 0,
-  "tf1info": 0,
-  "loopsider": 0,
-  "ouestfrance": 0,
-  "lefigaro": 0,
-  "le.huffpost": 0,
-  "bbcnews": 0,
-  "cnn": 0,
-  "dailymail": 0,
-  "unilad": 0,
-  "ladbible": 0,
-  "washingtonpost": 0,
-  "nytimes": 0,
-  "cbsnews": 0,
-  "skynews": 0,
-  "abcnews": 0,
-  "insider": 0,
-  "aljazeeraenglish": 0,
-  "reuters": 0,
-  "foxnews": 0
- },
+ "comptes_muets": {},
  "durees": {
-  "comparaison": 18,
-  "images": 72,
-  "controle_final": 1480,
-  "rangement": 36,
-  "ecriture": 10,
-  "reparation": 1479,
-  "montage": 668,
-  "regles": 824,
-  "texte": 76,
-  "chef": 171,
-  "articles": 0,
-  "voix": 241,
-  "total": 5064
+  "controle_final": 2509,
+  "montage": 1655,
+  "images": 35,
+  "ecriture": 33,
+  "voix": 1014,
+  "texte": 856,
+  "regles": 1870,
+  "rangement": 35,
+  "chef": 338,
+  "reparation": 2175,
+  "articles": 1,
+  "total": 10506
  },
  "creations_24h": {
-  "reussies": 7,
-  "ratees": 3,
-  "en_cours": 3
+  "reussies": 6,
+  "ratees": 2,
+  "en_cours": 1
  },
  "quotas": {
   "mistral": {
-   "appels": 26,
-   "refus": 200,
+   "appels": 25,
+   "refus": 170,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
   },
   "groq": {
-   "appels": 0,
+   "appels": 1,
    "refus": 0,
-   "erreurs": 88,
+   "erreurs": 6,
    "restant_demandes": "999",
    "limite_demandes": "1000",
-   "restant_mots": "7608",
+   "restant_mots": "7540",
    "sature": false
   },
   "gemini": {
-   "appels": 69,
-   "refus": 4,
-   "erreurs": 11,
+   "appels": 10,
+   "refus": 1,
+   "erreurs": 2,
    "sature": false
   },
   "github": {
@@ -182,11 +137,18 @@
    "sature": false
   },
   "openrouter": {
-   "appels": 4,
-   "refus": 4,
+   "appels": 18,
+   "refus": 16,
    "erreurs": 0,
    "sature": true
   }
+ },
+ "premier_coup": {
+  "videos": 1,
+  "bonnes": 1,
+  "part": 1.0,
+  "objectif": 0.8,
+  "texte": "1/1 vidéos publiables du 1er coup (100%, objectif 80%)"
  },
  "reparations": [
   {
@@ -331,65 +293,5 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : github, cerebras, cloudflare, zai",
- "essai_nuit": {
-  "le": "2026-12-12T17:21:49+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 555 tests in 597.967s  OK (skipped=2)",
-    "duree_s": 602.7
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.7 s de voix",
-    "duree_s": 37.1
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.2 s de voix",
-    "duree_s": 56.7
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.5
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 20.1
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : None, photo agrandie",
-    "duree_s": 0.5
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.6
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "mistral:ministral-14b-2512",
-    "duree_s": 65.5
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 2.7
-   }
-  ],
-  "ok": true
- }
+ "resume": "⚠️ En panne : github, cerebras, cloudflare, zai · 1/1 vidéos publiables du 1er coup (100%, objectif 80%)"
 }
