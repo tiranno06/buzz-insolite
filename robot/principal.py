@@ -201,7 +201,7 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
     liste_controle.nettoyer(script, articles_, journal)
-    n = langue.corriger(script, journal)
+    n = langue.corriger(script, journal, articles_)
     if n:
         B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True, solution="LanguageTool + IA")
     script["question"] = coherence.question_finale(script) if hasattr(coherence, "question_finale") else script.get("question")
@@ -330,7 +330,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         from . import liste_controle                          # (06/12, Fort Hood) faux amis, raisons inventées, famille,
         liste_controle.nettoyer(script, articles_, journal)   # hashtags légers, commentaires de lecteurs dans les articles
         coherence.decouper(script, journal)
-        n = langue.corriger(script, journal)                  # orthographe et grammaire des sous-titres (LanguageTool)
+        n = langue.corriger(script, journal, articles_)       # orthographe et grammaire des sous-titres (LanguageTool)
         if n:
             B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True,
                       solution="LanguageTool + IA")

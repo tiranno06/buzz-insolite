@@ -99,7 +99,7 @@ def _wikidata(titres_en, lire=None):
     if not titres:
         return {}
     q = urllib.parse.urlencode(dict(action="wbgetentities", sites="enwiki", titles="|".join(titres), props="labels|sitelinks",
-                                    languages="fr", sitefilter="frwiki|enwiki", format="json", normalize=1))
+                                    languages="fr", sitefilter="frwiki|enwiki", format="json"))   # (12/12) « normalize » : 1 seul titre permis
     url = f"https://www.wikidata.org/w/api.php?{q}"
     if lire:
         d = lire(url)

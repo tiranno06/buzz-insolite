@@ -137,3 +137,30 @@ class TestLogoDeLaChaine(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMongolsR2(unittest.TestCase):
+    """2e fabrication des Mongols (12/12) : la voix plantait sur « Hongrie → ^((haspiré))\\ongri », « ulus » devenu « plus »."""
+
+    def test_prononciation_illisible_ignoree(self):
+        from robot import prononciation as P
+        t = P.pour_voix("La Hongrie est envahie en 1241.", {"Hongrie": "^((haspiré))\\ongri"})
+        self.assertIn("Hongrie", t)
+        self.assertEqual(P.pour_voix("Il prend Zhongdu.", {"Zhongdu": "Djong-dou"}), "Il prend Djong-dou.")
+
+    def test_mot_des_sources_jamais_corrige(self):
+        from robot import langue
+        sc = script_de(["En 1260, l'empire se divise en quatre ulus."])
+        faute = {"offset": sc["phrases"][0]["ecrit"].index("ulus"), "length": 4, "message": "faute",
+                 "rule": {"category": {"id": "TYPOS"}}, "replacements": [{"value": "plus"}]}
+        with mock.patch.object(langue, "verifier_texte", lambda t: [faute]):
+            n = langue.corriger(sc, lambda *a: None, [{"texte": "Les quatre ulus de l'empire mongol."}])
+        self.assertEqual(n, 0)
+        self.assertIn("ulus", sc["phrases"][0]["ecrit"])
+
+    def test_wikidata_sans_normalize(self):
+        vus = []
+        wikidata._lire(["Gengis Khan", "Kubilai Khan"], lire=lambda u: vus.append(u) or {"entities": {}})
+        self.assertNotIn("normalize", vus[0])
+        with self.assertRaises(RuntimeError):
+            wikidata._lire(["A", "B"], lire=lambda u: {"error": {"info": "erreur"}})

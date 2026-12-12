@@ -218,15 +218,25 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
                          "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne")}
                                      for p in script["phrases"]]}, ensure_ascii=False) +
              "\n\nREMARQUES :\n" + "\n".join(f"- phrase {r.get('phrase')} : {r.get('texte')}" for r in remarques))
-    try:
-        d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=9000,
-                                  journal=lambda *a: None, grand=True, seulement_grands=True)
-        d["famille"] = script.get("famille")
-        if script.get("_dossier"):
-            d["_dossier"] = script["_dossier"]
-        nouveau = normaliser(_completer(d, format_), sujet, format_, qui, lambda *a: None)
-    except Exception as e:
-        journal(f"  ✍️ réécriture impossible ({str(e)[:100]}) : version précédente gardée")
+    # (12/12, Mongols r2 : un modèle a répondu un JSON illisible et toute la réécriture était perdue) : 3 essais, en
+    # écartant chaque fois le fournisseur qui a raté
+    exclure, nouveau, erreur = [], None, ""
+    for _ in range(3):
+        try:
+            d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=12000,
+                                      journal=lambda *a: None, grand=True, seulement_grands=True, exclure=tuple(exclure))
+            d["famille"] = script.get("famille")
+            if script.get("_dossier"):
+                d["_dossier"] = script["_dossier"]
+            nouveau = normaliser(_completer(d, format_), sujet, format_, qui, lambda *a: None)
+            break
+        except Exception as e:
+            erreur = str(e)
+            qui_rate = next((f for f in ia.FOURNISSEURS if erreur.lower().startswith(f)), None)
+            if qui_rate and qui_rate not in exclure:
+                exclure.append(qui_rate)
+    if nouveau is None:
+        journal(f"  ✍️ réécriture impossible ({erreur[:100]}) : version précédente gardée")
         return None
     nouveau["_recit"] = script.get("_recit") or {}
     journal(f"  ✍️ texte entier réécrit par {qui} ({len(remarques)} remarque(s) prises en compte)")

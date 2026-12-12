@@ -140,7 +140,9 @@ def pour_voix(texte, dico=None):
     t = re.sub(r"\b(\d+),5\s+(million|milliard)s?\b", lambda m: f"{m.group(1)} {m.group(2)}{'s' if m.group(1) != '1' else ''} et demi", t)
     t = re.sub(r"(?<![\d,.])(\d+)\s?-\s?(\d+)(?![\d,.])", r"\1 à \2", t)
     for mot, dire in sorted(dico.items(), key=lambda x: -len(x[0])):     # expressions longues d'abord
-        t = re.sub(rf"(?<![\wÀ-ÿ]){re.escape(mot)}(?![\wÀ-ÿ])", dire, t,
+        if not _lisible(dire):          # (12/12, Mongols : « Hongrie → ^((haspiré))\ongri » a fait planter la voix)
+            continue
+        t = re.sub(rf"(?<![\wÀ-ÿ]){re.escape(mot)}(?![\wÀ-ÿ])", lambda m, d=dire: d, t,
                    flags=0 if mot.isupper() else re.I)
     def sigle(m):
         s = m.group(0)
@@ -318,8 +320,12 @@ def preparer_etrangers(textes, journal=print):
         return {}
     trouves, reste = {}, []
     for n in noms:
+        # (12/12, Mongols : « Pologne → pologn », « Hongrie → ^((haspiré))\ongri ») un nom qui a sa page dans le Wiktionnaire
+        # FRANÇAIS (Pologne, Hongrie, Transoxiane…) s'écrit déjà comme il se dit : la voix française le lit tel quel
+        if all(phonetique.api_fr(w) or phonetique.mot_courant(w.lower()) for w in n.split()):
+            continue
         d = nom_par_dictionnaire(n, texte=" ".join(textes))
-        if d and d.lower() != n.lower():
+        if d and d.lower() != n.lower() and _lisible(d):
             trouves[n] = d
         elif d is None:
             reste.append(n)
@@ -338,7 +344,7 @@ def preparer_etrangers(textes, journal=print):
         for n in reste:                                     # secours : les mots connus des dictionnaires, le reste tel quel
             if n not in trouves:
                 d = nom_par_dictionnaire(n, secours=True, texte=" ".join(textes))
-                if d and d.lower() != n.lower():
+                if d and d.lower() != n.lower() and _lisible(d):
                     trouves[n] = d
     APPRIS.update(trouves)
     if trouves:

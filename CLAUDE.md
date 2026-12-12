@@ -1968,3 +1968,10 @@ Avant : une phrase corrigée qui durait 1 s de plus décalait TOUT ce qui suit �
 - les morceaux et leur storyboard vont dans l'archive de travail (`refaire.archiver`) : « Refaire » ne redessine que les
   phrases qui changent. Essai réel (carte des Mongols, 6 s) : point ajouté sur la 3e phrase = 1 morceau sur 3 redessiné ;
   2e phrase allongée de 0,5 s = la 1re reprise telle quelle. Tests : `tests/test_morceaux.py`.
+- **2e fabrication des Mongols (12/12, run 49002244798, arrêtée à l'étape voix)** → corrigé pour toutes les vidéos :
+  1) « Hongrie → ^((haspiré))\ongri » (prononciation tirée du Wiktionnaire mal convertie) faisait PLANTER la voix (`re.sub`
+  lisait « \o » comme un code) : remplacement par une fonction, toute prononciation illisible ignorée (`_lisible`), et un nom
+  qui a sa page dans le Wiktionnaire FRANÇAIS (Pologne, Hongrie, Transoxiane) n'est jamais réécrit ; 2) « quatre ulus » devenu
+  « quatre plus » par LanguageTool → un mot écrit tel quel dans les sources n'est jamais « corrigé » (`langue.corriger(articles)`) ;
+  3) réécriture du récit perdue sur une réponse illisible → 3 essais en écartant le fournisseur raté, 12 000 jetons ;
+  4) Wikidata muet (« 0 entité ») : `normalize=1` n'est permis qu'avec UN titre → retiré, toute erreur écrite au journal.

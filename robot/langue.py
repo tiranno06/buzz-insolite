@@ -76,8 +76,12 @@ def meilleure_suggestion(mot, reps):
     return r if d <= 2 and not (fin and len(reps) > 1 and d > 0 and mot[-1:].lower() in "e" and r[-1:].lower() == "é") else None
 
 
-def corriger(script, journal=print):
-    """Relit les sous-titres de toutes les phrases (une seule demande) et corrige. Renvoie le nombre de phrases corrigées."""
+def corriger(script, journal=print, articles=None):
+    """Relit les sous-titres de toutes les phrases (une seule demande) et corrige. Renvoie le nombre de phrases corrigées.
+    `articles` : (12/12, Mongols : « quatre ulus » devenu « quatre plus ») un mot écrit tel quel dans les sources (terme
+    historique, mot étranger) n'est JAMAIS « corrigé »."""
+    sources = " ".join(str(a.get("texte") or a.get("resume") or "") + " " + str(a.get("titre") or "")
+                       for a in articles or []).lower()
     ph = script["phrases"]
     for p in ph:                                            # verbes pronominaux sans « se » (sans réseau, avant LanguageTool)
         avant = p.get("ecrit") or ""
@@ -112,6 +116,8 @@ def corriger(script, journal=print):
             mot = ecrit[a:b]
             if any(x <= a < y for x, y in citations_):
                 continue                                      # CITATION entre guillemets : jamais touchée (« racli » 25/11)
+            if mot.strip() and sources and re.search(rf"(?<![\wÀ-ÿ]){re.escape(mot.strip().lower())}(?![\wÀ-ÿ])", sources):
+                continue                                      # mot des sources (« ulus », « kurultai ») : jamais touché
             reps = [r["value"] for r in f.get("replacements") or []]
             if f["rule"]["category"]["id"] == "TYPOS":
                 if mot[:1].isupper() or not reps:

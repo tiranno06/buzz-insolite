@@ -47,13 +47,15 @@ def _lire(titres, lire=None):
     if not titres:
         return {}
     q = urllib.parse.urlencode(dict(action="wbgetentities", sites="frwiki", titles="|".join(titres), props="claims|labels|aliases",
-                                    languages="fr|en", format="json", normalize=1))
+                                    languages="fr|en", format="json"))   # (12/12) « normalize » : 1 seul titre permis
     if lire:
         d = lire(f"{API}?{q}")
     else:
         req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as r:
             d = json.loads(r.read().decode("utf-8"))
+    if d.get("error"):              # (12/12, Mongols r2 : erreur muette → « 0 entité datée » sans explication)
+        raise RuntimeError(f"Wikidata : {d['error'].get('info') or d['error']}")
     return d.get("entities") or {}
 
 
@@ -62,7 +64,8 @@ def faits(titres, lire=None):
     out = {}
     try:
         ents = _lire(titres, lire)
-    except Exception:
+    except Exception as e:
+        print(f"  📅 Wikidata illisible : {str(e)[:120]}")
         return out
     for e in ents.values():
         if not isinstance(e, dict) or "claims" not in e:
