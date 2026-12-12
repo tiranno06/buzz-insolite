@@ -5,9 +5,6 @@
   "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
  },
  "creation": {
-  "2026-11-27": [
-   "07:15"
-  ],
   "2026-12-06": [
    "07:15",
    "16:15"
@@ -31,6 +28,9 @@
   "2026-12-11": [
    "07:15",
    "16:15"
+  ],
+  "2026-12-12": [
+   "07:15"
   ]
  },
  "publication": {
