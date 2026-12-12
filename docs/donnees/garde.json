@@ -15,16 +15,6 @@
   ]
  },
  "reprises": {
-  "48388245255/creer (1)": {
-   "le": "2026-12-09T22:09:08+01:00",
-   "quoi": "20261209-180737-1",
-   "relance": false
-  },
-  "48406105167/creer (1)": {
-   "le": "2026-12-09T23:47:21+01:00",
-   "quoi": "20261209-180737-1",
-   "relance": false
-  },
   "48423954471/creer (1)": {
    "le": "2026-12-10T00:48:26+01:00",
    "quoi": "20261209-180737-1",
@@ -121,14 +111,6 @@
   "49023389806/creer (1)": {
    "le": "2026-12-12T22:00:14+01:00",
    "quoi": "20261212-185534-1",
-   "relance": true,
-   "annulee_par_auteur": true
-  },
-  "49025209261/creer (1)": {
-   "relance": true,
-   "annulee_par_auteur": true
-  },
-  "49038082415/creer (1)": {
    "relance": true,
    "annulee_par_auteur": true
   }
