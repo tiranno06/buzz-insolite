@@ -79,6 +79,13 @@ def appliquer_reglages(d):
         R["creation"]["paralleles"] = max(1, min(5, int(C["paralleles"])))
     if "series" in C:
         R["creation"]["series"] = bool(C["series"])
+    if "niches" in C:                                  # (12/12) création automatique dans les niches de la chaîne
+        R["creation"]["niches"] = [x for x in (C["niches"] or []) if x in ("histoire", "et_si")][:2]
+    Ch = d.get("chaine") or {}                         # (12/12) nom et logo de la chaîne (habillage des vidéos)
+    if "nom" in Ch:
+        R["chaine"]["nom"] = str(Ch["nom"]).strip()[:40] or REGLAGES_DEFAUT["chaine"]["nom"]
+    if "logo" in Ch and re.fullmatch(r"logo-[a-z0-9-]{1,30}\.png", str(Ch["logo"])):
+        R["chaine"]["logo"] = str(Ch["logo"])
     F = C.get("formats") or {}
     if "vrai_faux" in F:
         R["creation"]["formats"]["vrai_faux"] = max(0, min(10, int(F["vrai_faux"])))

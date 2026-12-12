@@ -833,6 +833,9 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             plan_du_lieu(s, anim, a)
             s["mention"] = "Images : NASA · Carte : Natural Earth, © OpenStreetMap" + (f" · {mention_source}" if mention_source else "")
             s["nuit"] = bool(sc.get("nuit")) or bool(anim.get("nuit"))
+            if sc.get("histoire"):                      # (12/12) carte de l'Histoire : frontières de l'époque, crédit
+                from . import frontieres
+                s["mention"] = f"{frontieres.CREDIT} · Images : NASA"
         if sc["type"] == "3d":
             reel = anim.get("reel") if isinstance(anim.get("reel"), dict) else None
             if reel and reel.get("precision") == "route" and sc.get("decor") in ("autoroute", "route", "ville", None):
@@ -914,8 +917,17 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     # horloge des faits et chapitres (d'après bonnequestion.tv) : l'heure s'affiche quand la phrase qui la dit commence
     chrono = [dict(a=round(debuts[c["phrase"]], 3), heure=c["heure"], chapitre=c.get("chapitre") or "")
               for c in anim.get("chrono") or [] if isinstance(c.get("phrase"), int) and c["phrase"] < len(debuts)]
-    if len(chrono) >= 2:
+    if len(chrono) >= 2 or (chrono and anim.get("style") == "histoire"):
         sb["chrono"] = chrono
+    if anim.get("style") == "histoire":
+        sb["chrono_geant"] = True
+    try:                                                 # (12/12) logo de la chaîne (Réglages → Ma chaîne)
+        from .commun import reglages
+        logo = (reglages().get("chaine") or {}).get("logo") or "logo-a.png"
+        if logo != "logo-a.png" and os.path.exists(os.path.join(os.path.dirname(__file__), "..", "docs", "marque", logo)):
+            sb["logo"] = f"../../docs/marque/{logo}"
+    except Exception:
+        pass
     if anim.get("viseur"):
         sb["viseur"] = anim["viseur"]
         h = re.match(r"(\d{1,2})\s*[h:]\s*(\d{2})?", chrono[0]["heure"]) if chrono else None

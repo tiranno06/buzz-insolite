@@ -326,6 +326,11 @@ def serie_du_jour(R, now, h):
 def format_auto(R, now, h):
     """Séries du lundi et du vendredi ; dimanche, dernier créneau : « 3 actus de la semaine » ; samedi soir : « Le monde en
     60 secondes » ; sinon « Vrai ou faux ? » une vidéo sur N ; sinon buzz."""
+    # (12/12) la chaîne passe à ses NICHES (« l'Histoire en cartes », « Et si… ? ») : elles se suivent à tour de rôle
+    niches = [x for x in (R["creation"].get("niches") or []) if x in ("histoire", "et_si")]
+    if niches:
+        deja = sum(len(x) for x in (lire("garde.json") or {}).get("creation", {}).values())
+        return niches[deja % len(niches)]
     serie = serie_du_jour(R, now, h)
     if serie:
         return serie[0]

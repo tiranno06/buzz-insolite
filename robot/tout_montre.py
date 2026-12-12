@@ -52,6 +52,10 @@ def non_montrees(script):
     if not isinstance(anim, dict) or n < 2:
         return []
     out = []
+    if anim.get("style") == "histoire":                 # (12/12) carte de l'Histoire : chaque phrase a sa carte animée
+        vues = {k for sc in anim.get("scenes") or [] if sc.get("type") == "carte"
+                and (sc.get("formes") or sc.get("points") or sc.get("fleches")) for k in sc.get("phrases") or []}
+        return [k for k in range(n - 1) if k not in vues]
     if anim.get("style") == "explication":
         sc = next((x for x in anim.get("scenes") or [] if x.get("type") == "explication"), None)
         par = {}
@@ -131,7 +135,7 @@ def montrer(script, ks, journal=print):
     le nombre de phrases traitées."""
     ks = sorted({int(k) for k in ks})
     anim = script.get("animation")
-    if not ks or not isinstance(anim, dict):
+    if not ks or not isinstance(anim, dict) or anim.get("style") == "histoire":
         return 0
     if anim.get("style") == "explication":
         return len(ks) if EX.refaire_planches(script, ks, journal) else 0
@@ -202,6 +206,8 @@ def relancer(script, ks, journal=print):
     if not isinstance(anim, dict):
         return 0
     ks = sorted({int(k) for k in ks})
+    if anim.get("style") == "histoire":
+        return 0
     if anim.get("style") != "explication":
         return montrer(script, ks, journal)
     sc = next((x for x in anim.get("scenes") or [] if x.get("type") == "explication"), None)

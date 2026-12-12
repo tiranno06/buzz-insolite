@@ -395,6 +395,8 @@ def nos_hashtags(script=None):
     try:
         from .commun import reglages
         out |= {str(h).lstrip("#") for h in (reglages().get("hashtags") or {}).get("fixes") or []}
+        from .ecrire import HASHTAGS_NICHES
+        out |= {h for v in HASHTAGS_NICHES.values() for h in v}
     except Exception:
         pass
     if script and script.get("serie_hashtag"):

@@ -148,6 +148,11 @@ TYPES.carte = async (sc, couche) => {
     const iso = d.iso ?? d, x = tous.find(z => z.iso === iso || z.nom === d.nom);
     if (x) allumes.push({ ...x, couleur: couleur(d.couleur || sc.couleur || "rouge"), a: d.a ?? 0.3, etiquette: d.etiquette });
   }
+  // (12/12, cartes de l'HISTOIRE) frontières d'une époque fournies par le robot (historical-basemaps) : territoires colorés
+  // à leur vraie forme de l'année, et ceux de la scène d'avant qui s'effacent pendant que les nouveaux apparaissent
+  for (const f of sc.formes || []) if (f?.geometry)
+    allumes.push({ p: chemin(f.geometry), g: f.geometry, couleur: couleur(f.couleur || sc.couleur || "rouge"), a: f.a ?? 0.2, etiquette: f.etiquette });
+  const avant = (sc.formes_avant || []).filter(f => f?.geometry).map(f => ({ p: chemin(f.geometry), couleur: couleur(f.couleur || "rouge") }));
   const points = (sc.points || []).map(p => ({ ...p, xy: merc(p.lon, p.lat) }));
   // vue d'arrivée : ce qui est coloré + les villes (sinon la zone demandée)
   let b = [1, 1, 0, 0];
@@ -162,8 +167,10 @@ TYPES.carte = async (sc, couche) => {
     p: c.lignes.map(l => l.map(q => merc(q[0], q[1]))) }));
   const foyers = (dn?.foyers || []).map((f, i, L) => ({ xy: merc(f[0], f[1]), r: 1 + Math.min(3, Math.sqrt(f[2] || 1) / 3), a: 1.0 + 2.6 * i / Math.max(1, L.length) }));
   const epi = dn?.epicentre ? merc(dn.epicentre[0], dn.epicentre[1]) : null;
+  // (12/12) cadre FIXE pour toute une suite de cartes (la caméra ne saute pas d'une époque à l'autre)
+  if (sc.cadre?.length === 4) { const [x0, y1] = merc(sc.cadre[0], sc.cadre[1]), [x1, y0] = merc(sc.cadre[2], sc.cadre[3]); b = [x0, y0, x1, y1]; }
   // rien de coloré ni aucun lieu : la zone demandée (un lieu seul = un point : on zoome dessus)
-  if (!allumes.length && !points.length) { const z = ZONES[sc.zone] || ZONES.france; const [x0, y1] = merc(z[0], z[1]), [x1, y0] = merc(z[2], z[3]); b = [x0, y0, x1, y1]; }
+  else if (!allumes.length && !points.length) { const z = ZONES[sc.zone] || ZONES.france; const [x0, y1] = merc(z[0], z[1]), [x1, y0] = merc(z[2], z[3]); b = [x0, y0, x1, y1]; }
   const zw = ZONE.droite - ZONE.gauche, zh = ZONE.bas - ZONE.haut;
   const largeur = Math.max(b[2] - b[0], (b[3] - b[1]) * zw / zh, dn?.boite ? 0.0008 : points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
   const fin = { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: zw / largeur };
@@ -214,12 +221,19 @@ TYPES.carte = async (sc, couche) => {
       cx.fillStyle = "#1a2640"; for (const z of tous) cx.fill(z.p);
       dessinerSatellite(cx, fondSat, fin.x, fin.y, s);
       cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = fondSat === "nuit" ? "rgba(30,45,90,.10)" : "rgba(6,12,28,.34)"; cx.fillRect(0, 0, W, H); cx.restore();
-      cx.strokeStyle = fondSat === "nuit" ? "rgba(140,180,255,.55)" : "rgba(255,255,255,.45)"; cx.lineWidth = 1.8 / s; for (const z of tous) cx.stroke(z.p);
+      if (sc.frontieres_actuelles !== false) {   // (12/12) une carte d'histoire ne montre pas les frontières d'aujourd'hui
+        cx.strokeStyle = fondSat === "nuit" ? "rgba(140,180,255,.55)" : "rgba(255,255,255,.45)"; cx.lineWidth = 1.8 / s; for (const z of tous) cx.stroke(z.p);
+      }
       if (deps.length) { cx.strokeStyle = "rgba(255,255,255,.22)"; cx.lineWidth = 1.1 / s; for (const z of deps) cx.stroke(z.p); }
     } else {
       cx.fillStyle = "#1a2640"; cx.strokeStyle = "rgba(160,180,220,.35)"; cx.lineWidth = 1.4 / s;
-      for (const z of tous) { cx.fill(z.p); cx.stroke(z.p); }
+      for (const z of tous) { cx.fill(z.p); if (sc.frontieres_actuelles !== false) cx.stroke(z.p); }
       if (deps.length) { cx.fillStyle = "#22314f"; cx.strokeStyle = "rgba(200,215,255,.22)"; cx.lineWidth = 1.2 / s; for (const z of deps) { cx.fill(z.p); cx.stroke(z.p); } }
+    }
+    for (const z of avant) {                 // le territoire de l'époque d'avant s'efface
+      const q = 1 - ease.douce(prog(t, 0.1, 0.9)); if (q <= 0) continue;
+      cx.save(); cx.globalAlpha = (fondSat ? 0.26 : 0.85) * q; cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
+      cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = q; cx.stroke(z.p); cx.globalAlpha = 1;
     }
     for (const z of allumes) {
       const p = ease.sortie(prog(t, z.a, 0.6)); if (p <= 0) continue;
@@ -705,6 +719,7 @@ window.charger = async sb => {
   CHRONO = (sb.chrono || []).filter(c => c && c.heure != null).sort((a, b) => a.a - b.a);
   if (CHRONO.length) {
     $("#chrono").style.display = "flex";
+    if (sb.chrono_geant) $("#chrono").classList.add("geant");   // (12/12) cartes de l'Histoire : l'ANNÉE en très gros
     const nb = new Set(CHRONO.map(c => c.chapitre || c.heure)).size;
     for (let i = 0; i < nb; i++) el("div", "barre", $("#chrono .barres"), "<i></i>");
   }

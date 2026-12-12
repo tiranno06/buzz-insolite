@@ -273,6 +273,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
       <input type="hidden" id="c-nombre" value="2">
       <h3>Quel format ?</h3>
       <div class="choix-fmt" id="c-fmts">
+        <button type="button" data-f="histoire"><span><b>🗺️ L'Histoire en cartes</b><small>Un empire, une guerre : les vraies frontières qui bougent</small></span></button>
+        <button type="button" data-f="et_si"><span><b>🤔 Et si… ?</b><small>Un scénario scientifique, seconde par seconde</small></span></button>
         <button type="button" data-f="buzz" aria-pressed="true"><span><b>🔥 Le buzz du jour</b><small>Reconstitution 3D de l'événement</small></span></button>
         <button type="button" data-f="vrai_faux"><span><b>❓ Vrai ou faux ?</b><small>Une affirmation, puis la réponse</small></span></button>
         <button type="button" data-f="chiffre"><span><b>🔢 Le chiffre fou</b><small>Un nombre expliqué en une minute</small></span></button>
@@ -281,7 +283,9 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <button type="button" data-f="monde60"><span><b>🌍 Le monde en 60 s</b><small>Une seule vidéo, 4 actus du jour</small></span></button>
       </div>
       <select id="c-format" hidden><option value="buzz">buzz</option><option value="vrai_faux">vrai_faux</option><option value="semaine">semaine</option>
-        <option value="chiffre">chiffre</option><option value="monde60">monde60</option><option value="region">region</option></select>
+        <option value="chiffre">chiffre</option><option value="monde60">monde60</option><option value="region">region</option>
+        <option value="histoire">histoire</option><option value="et_si">et_si</option></select>
+      <div class="card" id="c-niche" hidden><h3 id="c-niche-titre">Prochains sujets</h3><div id="c-niche-liste" class="petit"></div></div>
       <p class="estim" id="c-estim"></p>
       <button class="btn primaire grand" id="c-serie">Lancer 2 vidéos</button>
       <details class="card" style="margin-top:18px"><summary>✍️ Écrire mon propre sujet</summary>
@@ -373,6 +377,11 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
       <div class="rang"><a href="marque/logo-a.png" target="_blank"><img src="marque/logo-a.png" alt="Logo A" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-b.png" target="_blank"><img src="marque/logo-b.png" alt="Logo B" width="90" height="90" style="border-radius:50%"></a>
         <a href="marque/logo-c.png" target="_blank"><img src="marque/logo-c.png" alt="Logo C" width="90" height="90" style="border-radius:50%"></a></div>
+      <p class="petit muted">Nouvelle identité (12/12, Histoire en cartes + Et si… ?) : 4 propositions, choisis dans « Réglages » ci-dessous.</p>
+      <div class="rang"><a href="marque/logo-carte-blanche.png" target="_blank"><img src="marque/logo-carte-blanche.png" alt="Carte Blanche" width="90" height="90" style="border-radius:50%"></a>
+        <a href="marque/logo-atlas-fou.png" target="_blank"><img src="marque/logo-atlas-fou.png" alt="L'Atlas Fou" width="90" height="90" style="border-radius:50%"></a>
+        <a href="marque/logo-planete-curieuse.png" target="_blank"><img src="marque/logo-planete-curieuse.png" alt="Planète Curieuse" width="90" height="90" style="border-radius:50%"></a>
+        <a href="marque/logo-mappemonde.png" target="_blank"><img src="marque/logo-mappemonde.png" alt="Mappemonde Express" width="90" height="90" style="border-radius:50%"></a></div>
       <p class="petit"><b>Nom :</b> Buzz Insolite<br><b>Bio :</b> <span id="bio">🔥 Les actus du monde entier qui font le buzz, expliquées en 1 minute ⚡</span>
         <button class="btn mini" type="button" id="bio-copier">📋 Copier</button></p>
     </details>
@@ -390,6 +399,14 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <button class="btn mini" id="qr_cacher">Cacher</button></div>
     </details>
     <form id="form-reglages">
+      <div class="card">
+        <h3>🏪 Ma chaîne</h3>
+        <label class="champ">Nom de la chaîne <input type="text" id="r-nom-chaine" maxlength="40"></label>
+        <label class="champ">Logo dans les vidéos (en haut à droite) <select id="r-logo">
+          <option value="logo-a.png">Buzz Insolite (actuel)</option><option value="logo-carte-blanche.png">1. Carte Blanche</option>
+          <option value="logo-atlas-fou.png">2. L'Atlas Fou</option><option value="logo-planete-curieuse.png">3. Planète Curieuse</option>
+          <option value="logo-mappemonde.png">4. Mappemonde Express</option></select></label>
+      </div>
       <div class="card">
         <h3>📤 Publication</h3>
         <label class="champ">Quand une vidéo est fabriquée…
@@ -410,6 +427,9 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <label class="champ">Machines qui fabriquent en même temps <span>une série de 6 vidéos avec 3 machines prend environ 2 fois 30 minutes</span>
           <input type="number" id="r-paralleles" min="1" max="5"></label>
         <label class="case"><input type="checkbox" id="r-cre-auto"> Créer une vidéo toute seule aux heures ci-dessous</label>
+        <label class="champ">Thème des vidéos créées toutes seules <span>les niches remplacent l'actualité</span>
+          <select id="r-niches"><option value="">🔥 L'actualité (buzz, vrai ou faux…)</option><option value="histoire">🗺️ L'Histoire en cartes</option>
+            <option value="et_si">🤔 Et si… ?</option><option value="histoire,et_si">🗺️ + 🤔 les deux, à tour de rôle</option></select></label>
         <label class="case"><input type="checkbox" id="r-series"> Séries : « Le chiffre du lundi » et « Vrai ou faux du vendredi » (1re vidéo du jour)</label>
         <div class="grille2"><label class="champ">1re heure <input type="time" id="r-cre-h1"></label>
           <label class="champ">2e heure <input type="time" id="r-cre-h2"></label></div>
@@ -519,6 +539,8 @@ const DEMO_DATA = {
     video: { voix: "qwen-narrateur", vitesse: 0.8 }, publication: { mode: "cocher", auto: true, heures: ["12:30", "19:00"], compte: "" },
     creation: { auto: false, par_jour: 2, heures: ["07:15", "16:15"] }, hashtags: { fixes: ["#insolite", "#actu", "#buzz"], nombre: 6 } },
   "garde.json": {},
+  "niches.json": { histoire: [{ id: "histoire-demo", titre: "Comment les Mongols ont conquis le plus grand empire de l'histoire" }],
+    et_si: [{ id: "et_si-demo", titre: "Et si la Lune disparaissait ?" }] },
   "prononciation.json": { mots: { "Ferguson": { dire: "Feurgueusonne", source: "auteur" }, "Gueye": { dire: "Guèye", source: "robot" } } },
   "stats.json": { maj: ilya(1), chaine: "ma_chaine", lues: 12, retrouvees: 9, videos_mesurees: 8, vues_total: 412000, vues_mediane: 18000,
     meilleures_heures: ["12:00", "19:00"], heures: [{ nom: "19:00", videos: 4, vues_mediane: 26000, vues_moyennes: 41000 }, { nom: "12:00", videos: 4, vues_mediane: 15000, vues_moyennes: 19000 }],
@@ -577,8 +599,8 @@ const creer = (inputs, msg) => ordre("creer.yml", { nombre: "1", sujet: "", libr
 
 // ---------------- rendu ----------------
 let fBuzz = "nouveau", fVid = "nouvelle";
-const FMT = { vrai_faux: "❓ Vrai ou faux", semaine: "🏆 3 actus de la semaine", chiffre: "🔢 Chiffre fou", monde60: "🌍 Le monde en 60 s", region: "📍 Près de chez toi" };
-const NOM_GROUPE = n => ({ buzz: "🔥 Buzz du jour", vrai_faux: "❓ Vrai ou faux", semaine: "🏆 3 actus", chiffre: "🔢 Chiffre fou", monde60: "🌍 Monde en 60 s", region: "📍 Près de chez toi", neutre: "🎵 neutre", tension: "🎵 suspense", joie: "🎵 joyeuse" }[n] || n);
+const FMT = { histoire: "🗺️ L'Histoire en cartes", et_si: "🤔 Et si… ?", vrai_faux: "❓ Vrai ou faux", semaine: "🏆 3 actus de la semaine", chiffre: "🔢 Chiffre fou", monde60: "🌍 Le monde en 60 s", region: "📍 Près de chez toi" };
+const NOM_GROUPE = n => ({ histoire: "🗺️ Histoire en cartes", et_si: "🤔 Et si… ?", buzz: "🔥 Buzz du jour", vrai_faux: "❓ Vrai ou faux", semaine: "🏆 3 actus", chiffre: "🔢 Chiffre fou", monde60: "🌍 Monde en 60 s", region: "📍 Près de chez toi", neutre: "🎵 neutre", tension: "🎵 suspense", joie: "🎵 joyeuse" }[n] || n);
 function tableau(titre, liste) {
   if (!(liste || []).length) return "";
   const max = Math.max(...liste.map(e => e.vues_mediane), 1);
@@ -839,6 +861,8 @@ function remplirReglages() {
   const MH = (D["stats.json"] || {}).meilleures_heures || [];
   $("#r-heures-stats").textContent = MH.length ? `Meilleures heures d'après tes vidéos : ${MH.join(" et ")}.` : "Les statistiques n'ont pas encore assez de vidéos (2 par heure au moins).";
   $("#r-paralleles").value = C.paralleles ?? 5;
+  $("#r-niches").value = (C.niches || []).join(",");
+  const Ch = R.chaine || {}; $("#r-nom-chaine").value = Ch.nom || "Buzz Insolite"; $("#r-logo").value = Ch.logo || "logo-a.png";
   const F = C.formats || {}; $("#r-vf").value = String(F.vrai_faux ?? 3); $("#r-semaine").checked = F.semaine !== false;
   $("#r-chiffre").value = String(F.chiffre ?? 5); $("#r-region").value = String(F.region ?? 7); $("#r-monde60").checked = F.monde60 !== false;
   $("#r-tags").value = (H.fixes || []).join(" "); $("#r-ntags").value = H.nombre ?? 6;
@@ -849,7 +873,8 @@ $("#form-reglages").onsubmit = e => {
   const R = {
     publication: { mode: $("#r-mode").value, auto: $("#r-pub-auto").checked, heures: heures("#r-pub-h1", "#r-pub-h2"), compte: $("#r-compte").value.trim(),
       chaine: $("#r-chaine").value.trim(), heures_auto: $("#r-heures-auto").checked },
-    creation: { paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, series: $("#r-series").checked, heures: heures("#r-cre-h1", "#r-cre-h2"), formats: { vrai_faux: +$("#r-vf").value, semaine: $("#r-semaine").checked, chiffre: +$("#r-chiffre").value, region: +$("#r-region").value, monde60: $("#r-monde60").checked } },
+    chaine: { nom: $("#r-nom-chaine").value.trim(), logo: $("#r-logo").value },
+    creation: { niches: $("#r-niches").value.split(",").filter(Boolean), paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, series: $("#r-series").checked, heures: heures("#r-cre-h1", "#r-cre-h2"), formats: { vrai_faux: +$("#r-vf").value, semaine: $("#r-semaine").checked, chiffre: +$("#r-chiffre").value, region: +$("#r-region").value, monde60: $("#r-monde60").checked } },
     buzz: { vues_min: +$("#r-vues").value, jaime_min: +$("#r-jaime").value, commentaires_min: +$("#r-com").value, heures: +$("#r-heures").value,
       comptes: $("#r-comptes").value.split(/\s+/).map(x => x.replace(/^@/, "")).filter(Boolean) },
     video: { style: $("#r-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
@@ -1049,13 +1074,24 @@ function majCreer() {
   const fin = new Date(Date.now() + Math.ceil(n / places) * typ * 1e3).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
   $("#c-estim").innerHTML = `Prête${n > 1 ? "s" : ""} vers <b>${fin}</b> · environ ${Math.round(typ / 60)} min${n > 1 ? ` chacune, ${Math.min(n, places)} en même temps` : ""}.`;
   $("#c-serie").textContent = `Lancer ${n} vidéo${n > 1 ? "s" : ""}`;
+  // (12/12) niches : les prochains sujets du catalogue (ceux déjà en vidéo sont barrés), un bouton par sujet
+  const niche = ["histoire", "et_si"].includes(f), cat = ((D_["niches.json"] || {})[f]) || [];
+  $("#c-niche").hidden = !niche;
+  if (niche) {
+    const faits = new Set(((D_["file.json"] || {}).videos || []).filter(v => v.statut !== "ecartee").map(v => v.sujet_id));
+    $("#c-niche-titre").textContent = `${FMT[f]} · ${cat.filter(x => !faits.has(x.id)).length} sujets pas encore faits sur ${cat.length}`;
+    $("#c-niche-liste").innerHTML = cat.map(x => faits.has(x.id) ? `<div class="muted">✅ <s>${esc(x.titre)}</s></div>`
+      : `<div class="rang" style="justify-content:space-between;margin:4px 0"><span>${esc(x.titre)}</span><button class="btn mini" type="button" data-niche="${esc(x.id)}">🎬 Créer</button></div>`).join("");
+    $$("#c-niche-liste [data-niche]").forEach(b => b.onclick = () => creer({ sujet: b.dataset.niche, format: f }, "Vidéo lancée (environ 15 minutes)."));
+  }
 }
 $$("#c-nb button").forEach(b => b.onclick = () => { $("#c-nombre").value = b.dataset.n; majCreer(); });
 $$("#c-fmts button").forEach(b => b.onclick = () => { $("#c-format").value = b.dataset.f; majCreer(); });
 majCreer();
 $("#c-serie").onclick = () => { const f = $("#c-format").value, n = UNE_SEULE(f) ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
   creer({ nombre: String(n), format: f }, `${n} vidéo(s) lancée(s) (environ ${n * 14} minutes).`); };
-$("#c-un").onclick = () => { const t = $("#c-libre").value.trim(); if (!t) return toast("Écris d'abord le sujet."); creer({ libre: t }, "Vidéo lancée (environ 7 minutes)."); };
+$("#c-un").onclick = () => { const t = $("#c-libre").value.trim(), f = $("#c-format").value; if (!t) return toast("Écris d'abord le sujet.");
+  creer({ libre: t, format: ["histoire", "et_si"].includes(f) ? f : "buzz" }, "Vidéo lancée (environ 15 minutes)."); };
 $("#c-essai").onclick = () => creer({ simulation: "1" }, "Essai lancé (environ 3 minutes).");
 
 async function envoyerBascule(a, id, msg) {

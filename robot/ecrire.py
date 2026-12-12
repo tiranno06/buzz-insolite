@@ -141,7 +141,34 @@ FORMAT « ÇA S'EST PASSÉ PRÈS DE CHEZ TOI » : une actu insolite d'une ville 
 FORMAT « LES 3 ACTUS LES PLUS FOLLES DE LA SEMAINE » : on te donne TROIS sujets. Présente-les du 3e au 1er (le plus fou en
 dernier), 4 à 5 phrases chacun ; la 1re phrase de chaque sujet a pour "ecran" « N°3 », « N°2 » puis « N°1 ». Accroche du
 début : « Les 3 actus les plus folles de la semaine ! ». Question finale : laquelle est la plus folle ?""",
+    # (12/12) les deux NICHES de la chaîne (robot/niches.py) : ce n'est PAS une actualité, les sources sont des pages Wikipédia
+    "histoire": """
+FORMAT « L'HISTOIRE EN CARTES » (ce n'est PAS une actualité : un moment d'HISTOIRE raconté sur une carte animée) :
+- récit dans l'ORDRE du temps, du début à la fin ; presque chaque phrase commence par sa DATE (« En 1206, », « Dix ans plus
+  tard, », « En 1279, ») et dit OÙ ça se passe (pays, région, ville, fleuve…) : la carte suit le texte ;
+- 1re phrase = le fait le plus fou du sujet (« À son apogée, cet empire allait de la Corée à la Hongrie. »), 8 mots au plus ;
+- des chiffres concrets tirés des sources (surface, armées, durée, distance), toujours avec leur unité ;
+- des mots simples, au présent de narration, tutoiement ; aucun fait absent des sources ;
+- question finale qui fait débattre (« Selon toi, quel empire était le plus impressionnant ? Dis-le en commentaire ! »).
+Hashtags : #histoire #carte + 2 du sujet.""",
+    "et_si": """
+FORMAT « ET SI… ? » (ce n'est PAS une actualité : un scénario scientifique raconté seconde par seconde) :
+- 1re phrase = la question du titre, posée telle quelle (« Et si la Lune disparaissait d'un coup ? ») ;
+- puis le scénario dans l'ORDRE du temps, avec des repères de temps au début des phrases (« Une seconde plus tard, »,
+  « Au bout d'une heure, », « Après un an, », « Dans un million d'années, ») ;
+- chaque conséquence s'appuie sur un FAIT des sources (« La Lune crée les marées, donc… ») et reste prudente
+  (« selon les scientifiques », « probablement ») : jamais une catastrophe inventée pour faire peur ;
+- des chiffres concrets tirés des sources, avec leur unité ;
+- une phrase rappelle que c'est un scénario (« Rassure-toi : ça n'arrivera pas demain. ») si c'est le cas ;
+- question finale (« Et toi, tu ferais quoi la première heure ? Dis-le en commentaire ! »).
+Hashtags : #etsi #science + 2 du sujet.""",
 }
+
+# (12/12) un scénario « Et si… ? » : les conséquences HYPOTHÉTIQUES qui découlent d'un fait des sources sont permises
+VERIF_ET_SI = """
+ATTENTION, FORMAT « ET SI… ? » : la vidéo raconte un scénario IMAGINAIRE. Une conséquence hypothétique n'est PAS une erreur
+si elle découle directement d'un fait des sources et reste prudente (« probablement », « selon les scientifiques ») ; corrige
+seulement un FAIT faux (chiffre, nom, date, loi physique) ou une conséquence qui contredit les sources."""
 
 
 def ecrire(sujet, articles, journal=print, format_="buzz", dossier=None):
@@ -265,7 +292,7 @@ def verifier(script, articles, journal=print, seulement=None):
         return script
     lignes = "\n".join(f"{i}. {'[À JUGER] ' if i in a_juger else ''}{p['ecrit']}" for i, p in enumerate(script["phrases"]))
     try:
-        d, qui = ia.demander_json(CONSIGNE_VERIF, f"ARTICLES :\n{_articles_texte(articles)}\n\nTEXTE :\n{lignes}",
+        d, qui = ia.demander_json(CONSIGNE_VERIF + (VERIF_ET_SI if script.get("format") == "et_si" else ""), f"ARTICLES :\n{_articles_texte(articles)}\n\nTEXTE :\n{lignes}",
                                   temperature=0.1, exclure=(fourn,), journal=journal, grand=True)
     except ia.AucuneIA:
         journal("  aucune 2e IA disponible : texte non vérifié")
@@ -306,6 +333,9 @@ def verifier(script, articles, journal=print, seulement=None):
     return script
 
 
+HASHTAGS_NICHES = {"histoire": ("histoire", "carte", "apprendresurtiktok"), "et_si": ("etsi", "science", "apprendresurtiktok")}
+
+
 def hashtags(script, sujet, R):
     """4 à 6 hashtags : sujet, ceux des vidéos virales du même sujet, puis ceux de la chaîne."""
     nb = int(R["hashtags"].get("nombre", 6))
@@ -313,6 +343,8 @@ def hashtags(script, sujet, R):
     tags += [h for h in liste_hashtags(sujet.get("hashtags_viraux")) if h not in ("fyp", "pourtoi", "foryou", "viral")][:2]
     tags += liste_hashtags(sujet.get("hashtags"))
     fixes = [nettoyer_hashtag(h) for h in R["hashtags"].get("fixes") or []]
+    if script.get("format") in HASHTAGS_NICHES:   # (12/12) niches : leurs propres hashtags, jamais #actu / #buzz
+        fixes = list(HASHTAGS_NICHES[script["format"]])
     from .liste_controle import hashtag_leger, est_grave
     if est_grave(script):                     # (06/12, Fort Hood : #insolite #buzz sur une exécution) jamais sur un drame
         fixes = [f for f in fixes if not hashtag_leger(f)]

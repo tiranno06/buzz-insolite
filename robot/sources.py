@@ -267,6 +267,42 @@ def contexte_wikipedia(requete, n=2, journal=print):
     return out
 
 
+# Wikimedia demande un nom de robot clair (jamais un faux navigateur)
+UA_WIKI = "BuzzInsoliteRobot/1.0 (robot de videos educatives ; depot GitHub buzz-insolite)"
+
+
+def article_wikipedia(titre, langue="fr", maxi=12000, journal=print):
+    """(12/12, niches « Histoire en cartes » et « Et si… ? ») Le texte d'UNE page Wikipédia précise (pas une recherche) :
+    c'est la source vérifiable de ces vidéos. Renvoie un article {media, titre, lien, resume, texte} ou None."""
+    import json, time
+    try:
+        q = urllib.parse.urlencode({"action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1,
+                                    "titles": titre, "format": "json"})
+        for k in range(3):
+            try:
+                req = urllib.request.Request(f"https://{langue}.wikipedia.org/w/api.php?{q}", headers={"User-Agent": UA_WIKI})
+                d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or k == 2:
+                    raise
+                time.sleep(3 * (k + 1))
+        page = next(iter(d["query"]["pages"].values()))
+        ext = page.get("extract") or ""
+        # les listes de fin (références, liens, bibliographie) n'apportent rien
+        ext = re.split(r"\n==+ ?(Notes et références|Références|Voir aussi|Bibliographie|Liens externes|"
+                       r"References|See also|Further reading|External links|Notes) ?==+", ext)[0]
+        if len(ext) < 300:
+            return None
+        vrai = page.get("title") or titre
+        return dict(media="Wikipédia" if langue == "fr" else f"Wikipedia ({langue})", titre=vrai,
+                    lien=f"https://{langue}.wikipedia.org/wiki/{urllib.parse.quote(vrai.replace(' ', '_'))}",
+                    resume=ext[:300], texte=ext[:maxi])
+    except Exception as e:
+        journal(f"  page Wikipédia « {titre} » ({langue}) illisible ({str(e)[:80]})")
+        return None
+
+
 def chercher_large(sujet, mots_cles=(), videos=(), journal=print, minimum=2500, mots_en=()):
     """Comme `chercher`, mais n'abandonne jamais (demande de l'auteur du 24/11 : une vidéo commencée va jusqu'au bout) :
     si les articles sont trop maigres, autres recherches (titre seul, mots-clés deux par deux), puis contexte Wikipédia, puis

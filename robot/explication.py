@@ -125,9 +125,11 @@ Réponds uniquement en JSON : {"titre": "", "lieu_date": "", "source": "", "cles
 
 def choisir(script, reglages=None):
     """Vrai si la vidéo est en motion design plein écran (sujet sans action physique)."""
+    if script.get("format") == "et_si":             # (12/12) « Et si… ? » : toujours en motion design
+        return True
     if reglages is not None and not ((reglages.get("video") or {}).get("motion_base", True)):
         return False
-    if script.get("format") in ("semaine", "monde60"):
+    if script.get("format") in ("semaine", "monde60", "histoire"):
         return False
     phrases = [p["ecrit"] for p in script.get("phrases") or []]
     texte = " ".join(phrases)
@@ -186,10 +188,21 @@ FAITS = {
 FAITS_PAR_DEFAUT = ("objet", "personne", "chiffres", "lieu", "chronologie", "liste")
 
 
+# (12/12) niche « Et si… ? » : un scénario raconté dans le temps, 4 temps fixes à lui
+TEMPS_ET_SI = ("La question", "Tout de suite", "Les jours suivants", "Bien plus tard")
+ET_SI_MENUS = (("objet", "mot", "chiffres", "lieu"), ("chronologie", "duree", "chiffres", "objet", "contraste"),
+               ("chronologie", "duree", "chiffres", "liste", "lieu", "contraste"),
+               ("chronologie", "duree", "contraste", "liste", "chiffres", "objet"))
+
+
 def recette(script):
     """Pour chaque phrase (sauf la question) : (chapitre, formes permises). Phrase 0 = l'essentiel (accroche) ; ~20 %
     suivants = le contexte ; le milieu = les faits (menu de la famille) ; les ~20 % de la fin = le bilan."""
     n = max(0, len(script.get("phrases") or []) - 1)
+    if script.get("format") == "et_si":             # la question, puis tout de suite / les jours suivants / bien plus tard
+        tiers = max(1, round((n - 1) / 3))
+        return [(TEMPS_ET_SI[0], ET_SI_MENUS[0]) if k == 0 else
+                (TEMPS_ET_SI[min(3, 1 + (k - 1) // tiers)], ET_SI_MENUS[min(3, 1 + (k - 1) // tiers)]) for k in range(n)]
     faits = FAITS.get(script.get("famille"), FAITS_PAR_DEFAUT)
     ctx = max(1, round(n * 0.2))
     fin = max(1, round(n * 0.2)) if n >= 6 else 0

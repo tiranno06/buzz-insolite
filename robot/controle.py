@@ -560,6 +560,9 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
                         "-q:v", "4", img], check=False)
         if os.path.exists(img) and os.path.getsize(img) > 0:
             lots.append((i, img))
+    if anime and (script.get("animation") or {}).get("style") == "histoire":
+        # (12/12) cartes de l'Histoire : frontières tirées des données (historical-basemaps), rien à juger comme une 3D
+        return fautifs
     if anime:                                             # reconstitution 3D : une IA regarde chaque plan (27/11)
         # (28/11) déjà regardée sur images fixes AVANT le rendu, et regardée de NOUVEAU ici sur la vidéo finie (idée de
         # l'auteur) : une correction ne redessine que les passages changés (realisateur.rendre_partiel)

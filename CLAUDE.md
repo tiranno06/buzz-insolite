@@ -1798,3 +1798,41 @@ le travail du précédent) et une IA libre de tout inventer (scènes, chapitres)
    aucune règle non respectée) dans `sante.json` (`premier_coup`) et le résumé de la santé ; objectif 80 %
    (`OBJECTIF_PREMIER_COUP`). **Banc d'essai** : les vraies vidéos rejouées avec la recette (`TestBancDEssai`).
 Tests : `tests/test_recettes.py`.
+
+## NOUVELLES NICHES : « L'Histoire en cartes » et « Et si… ? » (12/12, choix de l'auteur après le scan TikTok)
+Scan du 11/12 (~54 comptes de motion design) : cartes d'histoire / de guerre animées = 558 000 vues en médiane (17 vidéos sur
+40 au-dessus d'1 million), « Et si… ? » = 1,3 à 1,9 million, presque personne en français. L'auteur garde la chaîne actuelle
+(peu de vidéos publiées) et la fait passer à ces deux niches ; l'actualité reste possible à la main.
+- **Catalogue** `robot/niches.py` : `HISTOIRE` (36 sujets) et `ET_SI` (30), chacun avec ses pages Wikipédia précises (FR puis EN,
+  `sources.article_wikipedia`, nom de robot clair `UA_WIKI` ; Wikipédia refuse le serveur de la session (429), marche sur GitHub)
+  et, pour l'histoire, la période (`debut`, `fin`) et les mots-clés des territoires (`cles`, secours sans IA). `prochains` =
+  sujets pas encore en vidéo (file.json `sujet_id`, une vidéo écartée libère le sujet) ; `du_texte` = sujet écrit à la main ;
+  `docs/donnees/niches.json` = catalogue du site (`python -m robot.niches` après tout changement ; test qui le vérifie).
+- **Robot** (`principal`) : formats `histoire` et `et_si` (`NICHES`) : sujets du catalogue (un différent par machine dans
+  `planifier`), pas de contrôle de richesse de la presse, articles = pages Wikipédia, pas de citations ni de vidéos libres ;
+  étiquette « HISTOIRE » / « ET SI… ? » (`niches.ETIQUETTES`) ; hashtags de la niche au lieu de #insolite #actu #buzz
+  (`ecrire.HASHTAGS_NICHES`, jamais jugés mal écrits). Écriture : `ecrire.FORMATS` (histoire : récit dans l'ordre, date et lieu
+  en tête de phrase ; et_si : la question, puis repères de temps, chaque conséquence appuyée sur un fait des sources et
+  prudente) ; vérification d'un « Et si » : `VERIF_ET_SI` (une conséquence hypothétique tirée des sources n'est pas une erreur).
+- **Frontières de l'époque** `robot/frontieres.py` : historical-basemaps d'A. Ourednik (GPL 3, usage commercial permis, PAS copié
+  dans le dépôt : téléchargé au moment de fabriquer, cache `~/.cache/buzz-frontieres` dans creer.yml, crédit `CREDIT` dans la
+  vidéo), 54 cartes du monde de -123000 à 2010 ; `annee_proche` (la carte d'avant, jamais d'après), `noms(annee)`, `formes`
+  (géométries allégées par Douglas-Peucker, ~10 Ko pour 4 khanats mongols), `boite`.
+- **Réalisation** `robot/histoire.py` (style `histoire`) : une IA cartographe découpe le texte en cartes (année racontée,
+  1 à 4 territoires RECOPIÉS de la liste de la carte de l'époque, villes citées, flèches de conquête) ; `valider` : nom absent
+  de la carte = retiré (petite faute corrigée par difflib), ville absente du texte et des sources = retirée (coordonnées de
+  GeoNames si connues), étiquette aux mots inventés retirée ; sans IA (`secours`) : l'année dite dans chaque phrase et les
+  territoires des mots-clés ; `couvrir` : chaque phrase a sa carte. Storyboard : scènes carte (`formes` de l'année,
+  `formes_avant` qui s'effacent, un seul `cadre` pour toute la vidéo, `frontieres_actuelles: false`, `plan: false`, satellite
+  Blue Marble), l'année en TRÈS gros (`sb.chrono_geant`, `#chrono.geant`), puis la question. Jamais en 3D ni en motion design ;
+  pas de regard de l'IA sur la vidéo finie (les frontières viennent des données) ; `tout_montre` : une phrase est montrée si sa
+  carte a des territoires, des villes ou des flèches.
+- **« Et si… ? »** : toujours en motion design (`explication.choisir`, même si `motion_base` est coupé), recette à 4 temps
+  `TEMPS_ET_SI` (La question · Tout de suite · Les jours suivants · Bien plus tard) et ses menus `ET_SI_MENUS`.
+- **Création automatique** : réglage `creation.niches` (vide = actualité ; `["histoire", "et_si"]` = à tour de rôle,
+  `publication_auto.format_auto`) ; site : Réglages → « Thème des vidéos créées toutes seules ».
+- **Identité** : réglage `chaine` {nom, logo} (Réglages → 🏪 Ma chaîne) ; le logo choisi est posé en haut à droite des vidéos
+  (`sb.logo`). 4 propositions (`outils/logos_niches.py` : vrai globe Natural Earth vu d'en haut) : Carte Blanche, L'Atlas Fou,
+  Planète Curieuse, Mappemonde Express (`docs/marque/LISEZMOI.md` : bios, commentaire épinglé). En attente du choix de l'auteur.
+- Site : Créer → cartes « 🗺️ L'Histoire en cartes » et « 🤔 Et si… ? » avec la liste des prochains sujets (déjà faits barrés,
+  un bouton « Créer » par sujet), « Écrire mon propre sujet » dans la niche choisie. Tests : `tests/test_niches.py`.

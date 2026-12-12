@@ -40,6 +40,7 @@ def sujet_semaine(journal=print):
 
 
 MULTI = ("semaine", "monde60")                                # formats qui réunissent plusieurs sujets
+NICHES = ("histoire", "et_si")                                # (12/12) les niches de la chaîne (robot/niches.py), hors actualité
 
 
 def sujet_monde60(journal=print):
@@ -90,6 +91,9 @@ def planifier(nombre, format_="buzz", sujet="", libre="", paralleles=3, journal=
     qu'une autre série ne les prenne pas. Renvoie [{"k": n° de machine, "sujets": "id,id,…"}]."""
     if libre.strip() or sujet or format_ in MULTI:
         return [{"k": 1, "sujets": sujet}]
+    if format_ in NICHES:                                 # (12/12) un sujet différent du catalogue pour chaque machine
+        from . import niches
+        return [{"k": k + 1, "sujets": s["id"]} for k, s in enumerate(niches.prochains(format_, nombre))]
     S = [s for s in (lire("buzz.json") or {}).get("sujets") or [] if libre_pour_moi(s)]
     if not S:
         journal("Aucun sujet du buzz libre : chaque machine prendra un titre à la une de la presse")
@@ -116,6 +120,15 @@ def choisir_sujets(n, sujet_id="", libre="", journal=print, format_="buzz"):
         return sujet_semaine(journal)
     if format_ == "monde60":
         return sujet_monde60(journal)
+    if format_ in NICHES:                                 # (12/12) Histoire en cartes / Et si… ? : le catalogue de la niche
+        from . import niches
+        if libre.strip():
+            return [niches.du_texte(format_, libre)]
+        if sujet_id:
+            trouves = [niches.trouver(format_, i) for i in sujet_id.split(",") if i]
+            if any(trouves):
+                return [x for x in trouves if x]
+        return niches.prochains(format_, n + 1)
     if libre.strip():
         return [dict(id=buzz.identifiant(libre), titre=libre.strip()[:90], resume=libre.strip(), mots_cles=[], hashtags=[],
                      videos=[], libre=True)]
@@ -219,6 +232,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             pass
         elif simulation():
             E["articles"] = []
+        elif sujet.get("niche"):                              # (12/12) niches : les pages Wikipédia du sujet
+            from . import niches
+            E["articles"] = niches.articles(sujet, journal)
         elif sujet.get("parties"):                            # 3 actus de la semaine : 2 articles par sujet
             E["articles"] = [a for s in sujet["parties"] for a in sources.chercher(s["titre"], s.get("mots_cles") or [], maxi=2,
                                                                                     journal=journal)]
@@ -322,7 +338,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         deja |= avancement.medias_des_autres()               # jamais les mêmes passages que les autres vidéos en construction
         script["images_generiques"] = R["video"].get("images_generiques", False)
         if "clips" not in E:                                  # VRAIES vidéos du sujet (licence libre), de TOUTES les sources
-            E["clips"] = [] if simulation() or format_ in MULTI else \
+            E["clips"] = [] if simulation() or format_ in MULTI or format_ in NICHES else \
                 images.videos_du_sujet(sujet["titre"], sujet.get("mots_cles") or [], dossier, journal, maxi=5,
                                        ecrans=len(script["phrases"]), mots_en=sujet.get("mots_cles_en") or [])
         ph = script["phrases"]
@@ -424,6 +440,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             from . import explication
             if simulation():
                 script["animation"] = realisateur.valider({}, script, [], journal)
+            elif format_ == "histoire":                       # (12/12) l'Histoire en cartes : frontières de l'époque
+                from . import histoire
+                script["animation"] = histoire.realiser(script, E["articles"], journal, sujet)
             elif format_ not in MULTI and explication.choisir(script, R):            # (05/12, l'auteur : « oui vas-y ») sujet SANS action physique
                 journal(f"  🎞️ sujet « {script.get('famille')} » sans action physique : motion design plein écran (pas de 3D)")
                 script["animation"] = explication.realiser(script, E["articles"], journal)
@@ -482,6 +501,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         serie = serie_de(format_)
         if serie:
             script["etiquette"], script["serie_hashtag"] = serie[1], serie[2]
+        if format_ in NICHES:                                 # (12/12) « HISTOIRE », « ET SI… ? »
+            from . import niches
+            script["etiquette"] = niches.ETIQUETTES[format_]
         script["musique"] = R["video"].get("musique", True); script["bruitages"] = R["video"].get("bruitages", True)
         script["transitions"] = R["video"].get("transitions", False)
         noms = [a["media"] for a in E["articles"] if a.get("media") and len(a.get("texte") or "") >= 400 and a["media"] not in
@@ -862,7 +884,7 @@ def placer_citations(script, scenes, sujet, dossier, deja, journal, R, E, format
     """Courtes citations des vidéos d'origine (voir robot/citations.py) : 4 ou 5 extraits de 10 à 15 s, un par vidéo
     d'origine, répartis dans la vidéo (le 1er sur l'accroche). Une scène trop courte est prolongée par la suivante pour
     montrer au moins 10 s d'affilée (sans dépasser la longueur de l'extrait)."""
-    if E.get("citations_faites") or simulation() or format_ in MULTI or not R["video"].get("citations", True):
+    if E.get("citations_faites") or simulation() or format_ in MULTI or format_ in NICHES or not R["video"].get("citations", True):
         return
     E["citations_faites"] = True
     ph = script["phrases"]
@@ -1009,7 +1031,7 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
         journal(f"▶ Sujet : {s['titre']}")
         if etat is None:
             etat = {}
-            if not (s.get("libre") or format_ in MULTI or simulation()):
+            if not (s.get("libre") or s.get("niche") or format_ in MULTI or simulation()):
                 # Seulement des sujets SANS problème (demande de l'auteur du 24/11) : au moins 3 médias différents avec un
                 # vrai article, réunis dans une seule vidéo. Un sujet trop maigre n'est pas commencé : sujet suivant.
                 arts = sources.chercher_large(s["titre"], s.get("mots_cles") or [], s.get("videos") or [], journal,
@@ -1112,6 +1134,9 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
     v["_nouvel_id"] = f"{base}-r{n}"
     sujet = next((s for s in (lire("buzz.json") or {}).get("sujets") or [] if s["id"] == v.get("sujet_id")), None) or \
         dict(id=v.get("sujet_id") or base, titre=v.get("sujet") or v["titre"], resume="", mots_cles=[], videos=[])
+    if v.get("format") in NICHES:                         # (12/12) niches : le sujet du catalogue (pages Wikipédia, période)
+        from . import niches
+        sujet = niches.trouver(v["format"], v.get("sujet_id")) or dict(niches.du_texte(v["format"], sujet["titre"]), id=sujet["id"])
     dossier = os.path.join(SORTIE, v["_nouvel_id"])
     avancement.demarrer(v["_nouvel_id"], "video", f"On refait : {v['titre']}")
     try:
@@ -1194,7 +1219,7 @@ def main():
     a.add_argument("--nombre", type=int, default=1)
     a.add_argument("--sujet", default="")
     a.add_argument("--libre", default="")
-    a.add_argument("--format", default="buzz", choices=("buzz", "vrai_faux", "semaine", "chiffre", "monde60", "region"))
+    a.add_argument("--format", default="buzz", choices=("buzz", "vrai_faux", "semaine", "chiffre", "monde60", "region", "histoire", "et_si"))
     a.add_argument("--auto", action="store_true", help="création automatique : seulement si activée dans les réglages")
     a.add_argument("--plan", action="store_true", help="répartir une série entre plusieurs machines (sortie GitHub « plan »)")
     a.add_argument("--paralleles", type=int, default=0)
