@@ -2092,3 +2092,9 @@ pendant « cinq ans plus tard ». Pour TOUTES les vidéos d'histoire :
   contrôles, sinon planche sûre ; `NOMS_FORMES` = noms lisibles des animations). 6 tours au plus ; sans réponse = dessin tel
   quel. Les choix restent dans le script (`_plans_auteur`, `_remarques_auteur`). Tests : `tests/test_plans_histoire.py`
   (vrai texte des Mongols dans `tests/donnees/rejeu_mongols_plans`, chaque plan dessiné par node).
+
+## Vidéo des Mongols du 13/12 (3 h 52, « à vérifier ») : les plongées 3D comptent comme MONTRÉES
+La règle « rien de ce qui est dit n'est montré » (`tout_montre.non_montrees`, style histoire) ne comptait que les cartes avec
+territoires : 7 phrases jouées par une plongée 3D jugées « non montrées » → 1 h 40 de réparation inutile, puis « à vérifier ».
+Corrigé : une scène `plongee` avec un `plan` montre ses phrases ; `controle.ecran_montre_encore` relit le storyboard rangé
+(phrase k au milieu de `coupes_images`) et lève ce faux blocage sur les vidéos déjà faites. Test : `TestPlongeesMontrees`.

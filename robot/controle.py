@@ -971,11 +971,31 @@ def regles_encore(v):
             continue                                       # hashtags de NOS séries
         if re.search(r"deux planches identiques", m) and not planches_identiques_encore(v):
             continue                                       # comparaison trop grossière (deux planches « mot » différentes)
+        r = re.match(r"écran (\d+) : rien de ce qui est dit n'est montré", m)
+        if r and ecran_montre_encore(v, int(r.group(1)) - 1):
+            continue                                       # (13/12) plongée 3D de l'Histoire oubliée par l'ancienne règle
         d = re.match(r"vidéo de (\d+) s : il faut PLUS", m)
         if d and (v.get("duree") or 0) >= 61:
             continue
         out.append(m)
     return out
+
+
+def ecran_montre_encore(v, k):
+    """(13/12, Mongols) relit le storyboard rangé : au milieu de la phrase k, une plongée 3D ou une carte avec territoires est
+    à l'écran = la phrase est montrée (l'ancienne règle ne comptait pas les plongées). Sans storyboard : le blocage reste."""
+    from .commun import lire
+    sb = lire(f"storyboards/{v.get('id')}.json")
+    if not isinstance(sb, dict) or not sb.get("coupes_images"):
+        return False
+    ips = sb.get("ips") or 30
+    c = list(sb["coupes_images"]) + [round((sb.get("duree") or 0) * ips)]
+    if not 0 <= k < len(c) - 1:
+        return False
+    t = (c[k] + c[k + 1]) / 2 / ips
+    return any(sc.get("debut", 0) <= t < sc.get("fin", 0) and (
+        (sc.get("type") == "plongee" and sc.get("plan")) or (sc.get("type") == "carte" and sc.get("formes")))
+        for sc in sb.get("scenes") or [])
 
 
 def planches_identiques_encore(v):

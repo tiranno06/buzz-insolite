@@ -239,3 +239,19 @@ class TestPlongeeDessinee(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlongeesMontrees(unittest.TestCase):
+    """(13/12, Mongols) une phrase jouée par une plongée 3D est MONTRÉE : jamais la règle « rien de montré »."""
+
+    def test_plongee_compte_comme_montree(self):
+        from robot import tout_montre as TM
+        ph = [dict(ecrit=f"Phrase {k}.") for k in range(4)]
+        anim = dict(style="histoire", scenes=[
+            dict(type="plongee", plan="accroche", phrases=[0]),
+            dict(type="carte", formes=[{"nom": "Empire mongol"}], phrases=[1]),
+            dict(type="plongee", plan="siege", phrases=[2]),
+            dict(type="question", phrases=[3])])
+        self.assertEqual(TM.non_montrees(dict(phrases=ph, animation=anim)), [])
+        anim["scenes"][2]["plan"] = None
+        self.assertEqual(TM.non_montrees(dict(phrases=ph, animation=anim)), [2])
