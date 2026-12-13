@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-13T17:38:38+01:00",
+   "niveau": "erreur",
+   "texte": "❌ « histoire » : la machine de GitHub s'est encore arrêtée en route (5e fois). Plus de reprise automatique : relance-la à la main si tu veux."
+  },
+  {
    "date": "2026-12-13T16:59:58+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « La foudre de l'Empire mongol » (68 s, 11 écrans illustrés) — à regarder puis cocher « À publier »"
