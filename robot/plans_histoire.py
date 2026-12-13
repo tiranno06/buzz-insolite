@@ -20,6 +20,7 @@ Rien n'est inventé : un lieu vient du texte, des sources, des données de batai
 Wikidata) ou du territoire de la carte ; un plan montre une action que la phrase RACONTE.
 """
 import copy
+import json
 import math
 import os
 import re
@@ -39,7 +40,7 @@ PLANS = {
                          mots=(r"envahi", r"invasion", r"deferl", r"relance(nt)? l'offensive", r"offensive", r"ravag", r"deverse"),
                          camera="survol", son="galop", moment="jour", part=0.66),
     "siege":        dict(nom="Siège", voit="la ville et ses murailles, les catapultes, les flèches enflammées, la ville qui brûle",
-                         mots=(r"assieg", r"siege", r"\brase", r"pill", r"saccag", r"incendi", r"brul", r"detrui(t|sent|ra)", r"prend(re)? (la|d'assaut)",
+                         mots=(r"assieg", r"siege", r"\brase", r"pill", r"saccag", r"incendi", r"brul", r"detrui(t|sent|ra)", r"prend(re|nent)? (d'assaut|la (ville|cite|capitale|forteresse))",
                                r"tomb(e|ent) aux mains", r"capitale .{0,20}tombe", r"s'empare(nt)? de (la (ville|cite|capitale))"),
                          camera="orbite", son="siege", moment="soir", part=0.66),
     "bataille":     dict(nom="Bataille", voit="deux armées face à face, la charge, le choc, la caméra qui tremble",
@@ -53,11 +54,12 @@ PLANS = {
     "rassemblement": dict(nom="Rassemblement", voit="des cavaliers arrivent de partout vers un grand cercle de tentes, bannières levées",
                           mots=(r"unifi", r"rassembl", r"reuni", r"feder", r"allie", r"alliance", r"clans", r"tribus"),
                           camera="descente", son="foule", moment="jour", part=0.62),
-    "couronnement": dict(nom="Couronnement", voit="le chef sur une estrade, la foule et les bannières devant lui, contre-plongée",
-                         mots=(r"devient (le )?(khan|empereur|roi|reine|sultan|pharaon|calife|tsar|chef)", r"couronn", r"sacre", r"proclam",
-                               r"s'empare du pouvoir", r"prend le pouvoir", r"monte sur le trone", r"succede", r"elu", r"dynastie"),
+    "couronnement": dict(nom="Couronnement", voit="vue d'ensemble : le chef sur une estrade au milieu du camp de yourtes (ou devant la ville et le palais), la foule et l'armée autour, son nom écrit sur lui",
+                         mots=(r"devient (le )?([\w\-]+ ){0,2}(khan|empereur|imperatrice|roi|reine|sultan|pharaon|calife|tsar|chef)\b", r"couronn", r"sacre",
+                               r"proclam", r"s'empare du pouvoir", r"prend(re)? le pouvoir", r"prend(re)? la tete", r"monte sur le trone",
+                               r"succede", r"\belu\b", r"fonde(nt)? (la|une) dynastie", r"herit(e|ier)"),
                          camera="contre_plongee", son="foule", moment="aube", part=0.62),
-    "mort":         dict(nom="Mort du chef", voit="une tente seule au crépuscule, bannière noire, quelques hommes qui se recueillent",
+    "mort":         dict(nom="Mort du chef", voit="vue d'ensemble au crépuscule : la tente du défunt au milieu du camp en deuil, bannière noire, son nom écrit sur la tente",
                          mots=(r"\bmeurt", r"\bmort\b", r"\bmort de", r"s'eteint", r"decede", r"\bdeces", r"tue\b", r"assassin", r"perit", r"succomb",
                                r"rend l'ame", r"disparait brutalement"),
                          camera="lente", son="silence", moment="soir", part=0.66),
@@ -92,7 +94,7 @@ PLANS = {
     "carte":        dict(nom="Carte seule", voit="la carte : l'empire grandit, les années défilent", mots=(), camera="carte", son="", moment="jour", part=0),
 }
 # l'ordre de reconnaissance : le plus précis d'abord (une mort l'emporte sur « campagne militaire »)
-ORDRE = ("mort", "couronnement", "partage", "siege", "bataille", "flotte", "traversee", "rassemblement", "fondation", "apogee",
+ORDRE = ("mort", "chute", "couronnement", "partage", "siege", "bataille", "flotte", "traversee", "rassemblement", "fondation", "apogee",
          "revolte", "epidemie", "traite", "commerce", "chute", "invasion", "chevauchee", "soumission", "enfance")
 IMPORTANCE = {"accroche": 10, "bataille": 9, "siege": 9, "mort": 8, "couronnement": 7, "partage": 7, "apogee": 7, "invasion": 7,
               "chevauchee": 7, "soumission": 5, "flotte": 6, "chute": 6, "rassemblement": 5, "fondation": 5, "traversee": 5, "revolte": 5,
@@ -110,6 +112,9 @@ REGLES = [
     ("A5", "Jamais deux plongées du même plan de suite : le plan suivant change de caméra (côté, hauteur, mouvement).", True),
     ("A6", "La dernière image rappelle la première (boucle TikTok) : la question s'affiche sur la carte du début.", True),
     ("A7", "Le nom du lieu et l'année s'affichent en grand au début de chaque plongée (« PÉKIN · 1215 »).", True),
+    ("A9", "Jamais un plan cloné : chaque plongée est construite pour SA phrase (lieu, personnes, décor, disposition) ; un plan déjà joué revient toujours autrement.", True),
+    ("A10", "Plan d'ensemble seulement : on voit le sujet ET tout ce qui l'entoure (camp, ville, armée, paysage) ; aucun plan serré, aucun zoom avant.", True),
+    ("B13", "Les personnes et les peuples cités sont nommés dans la scène (étiquette sur le chef, l'armée, la ville) ; jamais une personne écrite comme un lieu.", True),
     ("A8", "Une plongée d'action montre du mouvement dès sa première image (jamais une scène vide qui se met en place).", True),
     # B. vérité
     ("B1", "Chaque plongée a lieu au VRAI endroit : ville citée, bataille connue (Wikidata), lieu antique (Pleiades), sinon le territoire de la carte.", True),
@@ -127,13 +132,13 @@ REGLES = [
     # C. caméra
     ("C1", "Entrée en plongée : la carte zoome sur le lieu, flash bref, la caméra descend du ciel jusqu'à l'action (1 s).", True),
     ("C2", "Sortie : la caméra remonte, la carte reprend zoomée sur le lieu puis recule, et l'empire grandit.", True),
-    ("C3", "Plan moyen ou large : l'action occupe le tiers du milieu de l'écran, lisible sur un téléphone.", True),
+    ("C3", "Plan d'ensemble (170 à 270 m) : le sujet au milieu de tout ce qui l'entoure, lisible sur un téléphone ; jamais de poussée vers l'avant.", True),
     ("C4", "La caméra regarde vers le nord : la gauche de l'image est l'ouest, comme sur la carte.", True),
-    ("C5", "Chevauchée : travelling de côté qui suit la tête de la colonne.", True),
-    ("C6", "Bataille : vue de côté en hauteur, la caméra tremble au choc.", True),
+    ("C5", "Chevauchée : vue d'ensemble de trois quarts qui suit la colonne.", True),
+    ("C6", "Bataille : vue d'ensemble en hauteur sur les deux armées, la caméra tremble au choc.", True),
     ("C7", "Siège : la caméra tourne lentement autour de la ville.", True),
-    ("C8", "Couronnement : contre-plongée sur l'estrade.", True),
-    ("C9", "Mort : poussée très lente vers la tente, pas de mouvement brusque.", True),
+    ("C8", "Couronnement : vue d'ensemble de l'estrade, de la foule et du camp ou de la ville.", True),
+    ("C9", "Mort : vue d'ensemble du camp en deuil qui glisse lentement, pas de mouvement brusque.", True),
     ("C10", "Apogée / accroche : la caméra s'envole d'un coup jusqu'au ciel.", True),
     ("C11", "Jamais de caméra sous le sol ni dans une montagne (hauteur au-dessus du relief).", True),
     # D. rythme et durée
@@ -324,17 +329,119 @@ def noms_propres(texte):
     return out
 
 
-def titre_du_plan(code, texte, lieu):
-    """A7 : ce qu'on écrit en grand au début de la plongée : la personne (couronnement, mort…), sinon la cible (ville,
-    royaume), sinon le lieu s'il vient d'une ville ; jamais le nom générique du territoire de la carte."""
-    noms = noms_propres(texte)
-    if code in ("couronnement", "mort", "enfance", "rassemblement") and noms:
-        return noms[0]
-    if noms and code not in ("accroche", "apogee", "partage"):
-        return noms[-1]
-    if lieu and lieu.get("source") != "territoire de la carte":
+def titre_du_plan(code, texte, lieu, cible=""):
+    """A7 : ce qu'on écrit en grand au début de la plongée : le LIEU (la cible nommée, la ville, le territoire retrouvé),
+    jamais une personne (13/12, Mongols : « ÖGEDEI » écrit comme un lieu) ; les personnes sont des étiquettes dans la scène."""
+    if code in ("accroche", "apogee"):
+        return ""
+    if cible:
+        return cible
+    if lieu and lieu.get("source") not in ("territoire de la carte", None, ""):
         return lieu.get("nom") or ""
     return ""
+
+
+# (13/12) pays cités (« en Chine ») : le centre de la région, quand aucune ville ni aucun territoire n'est retrouvé
+PAYS = {"chine": (35.5, 112.0), "perse": (32.5, 53.5), "iran": (32.5, 53.5), "russie": (55.5, 38.0), "inde": (23.0, 79.0),
+        "coree": (37.5, 127.5), "japon": (35.5, 136.0), "hongrie": (47.2, 19.4), "pologne": (52.0, 19.5), "egypte": (27.0, 30.5),
+        "syrie": (34.8, 38.5), "irak": (33.2, 43.7), "mesopotamie": (33.2, 43.7), "anatolie": (39.0, 33.0), "mongolie": (47.0, 103.0),
+        "france": (46.6, 2.5), "gaule": (46.6, 2.5), "italie": (42.8, 12.5), "espagne": (40.2, -3.7), "grece": (39.0, 22.0),
+        "angleterre": (52.5, -1.5), "allemagne": (51.0, 10.0), "ukraine": (49.0, 31.5), "afghanistan": (34.0, 66.0),
+        "asie centrale": (41.0, 64.0), "transoxiane": (40.5, 65.5), "vietnam": (16.0, 107.0), "birmanie": (21.0, 96.0)}
+
+
+def pays_dit(texte):
+    t = _plat(texte)
+    for nom, (lat, lon) in sorted(PAYS.items(), key=lambda x: -len(x[0])):
+        if re.search(rf"\b(en|au|aux|du|de la|de l'|d') ?{re.escape(nom)}\b", t):
+            return dict(nom=nom.title(), lat=lat, lon=lon, source="pays cité")
+    return None
+
+
+# (13/12, l'auteur : « ce qui est dit doit vraiment être créé ») : qui agit et sur qui, d'après la phrase elle-même
+GROUPE = re.compile(r"\b(empire|dynastie|royaume|khanat|sultanat|chine|asie|europe|perse|terres?|territoire|steppe|"
+                    r"[a-z]+(ien|ienne|ois|aise)s?)\b")
+DESIGNE = re.compile(r"\b(il|elle|le (redoutable |grand |vieux |jeune |terrible )?(conquerant|khan|empereur|chef|roi|souverain|sultan))\b")
+
+
+def acteurs(texte, code, lieu, dernier_chef=""):
+    """(chef, cible) : la personne ou le peuple qui agit (étiquette sur le chef, l'armée ou le défunt) et ce qu'il vise
+    (étiquette sur la ville, le pays ou l'armée d'en face). Rien d'inventé : seulement des noms DITS dans la phrase, ou le
+    chef de la phrase d'avant quand la phrase le désigne (« il », « le conquérant »)."""
+    noms = noms_propres(texte)
+    ln = _plat((lieu or {}).get("nom", ""))
+    chef, cible = "", ""
+    if lieu and lieu.get("source") not in ("territoire de la carte", None, "") and lieu.get("nom"):
+        cible = lieu["nom"]
+    for n_ in noms:
+        pn = _plat(n_)
+        if ln and (pn in ln or ln in pn):
+            continue
+        if pn in ("empire", "dynastie", "royaume", "et", "mais", "pourtant", "en", "le", "la", "les", "son", "sa"):
+            continue
+        if GROUPE.search(pn) and not pn.endswith("khan") and chef:
+            cible = cible or n_
+            continue
+        if not chef:
+            chef = n_
+        elif not cible:
+            cible = n_
+    if not chef and dernier_chef and code in ("mort", "couronnement", "chevauchee", "invasion", "bataille") and DESIGNE.search(_plat(texte)):
+        chef = dernier_chef
+    m = re.search(r"\bdynastie ([A-ZÀ-Ý][\w\-]+)", texte)
+    if m and _plat(cible) == _plat(m.group(1)):
+        cible = "Dynastie " + m.group(1)
+    if m and _plat(chef) == _plat(m.group(1)):
+        chef = "Dynastie " + m.group(1)
+    if code in ("couronnement", "mort", "partage") and cible and not lieu:
+        cible = ""
+    return chef, cible
+
+
+def _court(x, n=22):
+    x = str(x or "").strip().upper()
+    if len(x) <= n:
+        return x
+    return x[:n].rsplit(" ", 1)[0]
+
+
+def composition(code, texte, lieu):
+    """Ce que la scène montre EN PLUS du plan, d'après les mots de la phrase (règle B5 : rien d'inventé)."""
+    t = _plat(texte)
+    c = {}
+    if code == "couronnement":
+        ville = re.search(r"dynastie|capitale|palais|trone|empereur|chine|\bcour\b", t) or (lieu or {}).get("source") == "ville de la carte"
+        c["decor"] = "ville" if ville else "camp"
+        c["defile"] = bool(re.search(r"armee|troupes|soldats|guerriers|reorganis", t))
+    elif code == "siege":
+        c["feu"] = bool(re.search(r"pill|saccag|incendi|brul|\brase|detrui|flamme", t))
+    elif code == "chute":
+        c["ruine"] = True
+    elif code == "mort":
+        c["campagne"] = bool(re.search(r"campagne|guerre|siege|bataille|expedition", t))
+    elif code == "invasion":
+        c["feu"] = bool(re.search(r"ravag|pill|brul|incendi|detrui|massacr|devast", t))
+    return c
+
+
+def signature(pl):
+    """Ce qui rend une plongée unique : deux plongées de même signature = un plan CLONÉ (interdit, règle A9)."""
+    L = pl.get("lieu") or {}
+    return (pl.get("plan"), pl.get("variante", 0), round(float(L.get("lat", 0)), 1), round(float(L.get("lon", 0)), 1),
+            _plat(pl.get("chef")), _plat(pl.get("cible")), json.dumps(pl.get("composition") or {}, sort_keys=True))
+
+
+def clones(anim):
+    """Paires de phrases dont les plongées sont identiques (même plan, même lieu, mêmes acteurs, même décor)."""
+    vus, out = {}, []
+    for sc in (anim or {}).get("scenes") or []:
+        if sc.get("type") == "plongee":
+            s_ = signature(sc)
+            if s_ in vus:
+                out.append((vus[s_], sc["phrases"][0]))
+            else:
+                vus[s_] = sc["phrases"][0]
+    return out
 
 
 def _chercher_lieu(nom):
@@ -405,15 +512,19 @@ def lieu_de_phrase(k, texte, sc_carte, annee, chercher=_chercher_lieu):
         if g:
             return dict(g, source="GeoNames / Pleiades")
     noms = noms_propres(texte)
-    for nom in reversed(noms):                       # la cible nommée parmi les territoires de l'époque
-        L = lieu_par_territoire(nom, annee)
-        if L:
-            return L
+    for nom in reversed(noms):                       # la cible nommée parmi les territoires de l'époque (± 5 ans : un
+        for a_ in ((annee, annee + 5, annee - 5) if isinstance(annee, int) else (annee,)):   # royaume né l'année même)
+            L = lieu_par_territoire(nom, a_)
+            if L:
+                return L
+    P = pays_dit(texte)
+    if P:
+        return P
     formes = (sc_carte or {}).get("formes") or []
     if formes:
         c = centre(formes[0].get("geometry") or {})
-        if c:
-            return dict(nom=str(formes[0].get("etiquette") or "").strip(), lat=c[0], lon=c[1], source="territoire de la carte")
+        if c:                                        # (13/12) jamais l'étiquette de la carte (« GENGIS KHAN ») comme nom de lieu
+            return dict(nom="", lat=c[0], lon=c[1], source="territoire de la carte")
     return None
 
 
@@ -441,6 +552,8 @@ def choisir_plans(script, anim=None):
         code = "accroche" if k == 0 else plan_de(p["ecrit"], k, n)
         if code:
             plans[k] = code
+    def imp(k):                                      # (13/12, Djébé oublié) une phrase qui nomme un acteur ou un lieu compte plus
+        return IMPORTANCE.get(plans[k], 5) + (2 if noms_propres(ph[k]["ecrit"]) else 0)
     # D4 : jamais plus de 5 plongées de suite (chacune finit déjà sur la carte) : dans la série, on retire la moins importante
     while True:
         series, k = [], 0
@@ -459,7 +572,7 @@ def choisir_plans(script, anim=None):
         fenetre = [x for x in longue[:6] if x not in auteur and x != 0]
         if not fenetre:
             break
-        del plans[min(fenetre, key=lambda x: (IMPORTANCE.get(plans[x], 5), -x))]
+        del plans[min(fenetre, key=lambda x: (imp(x), -x))]
     # D3 : 80 % des phrases au plus ; on retire d'abord une plongée calme entourée de deux plongées (jamais un trou de la
     # moitié de la vidéo sans plongée, Mongols du 13/12)
     maxi = max(1, int(0.8 * (n - 1)))
@@ -468,7 +581,7 @@ def choisir_plans(script, anim=None):
         if not cands:
             break
         voisins = lambda k: (k - 1 in plans) + (k + 1 in plans)
-        k = max(cands, key=lambda k: (voisins(k), -IMPORTANCE.get(plans[k], 5), k))
+        k = max(cands, key=lambda k: (voisins(k), -imp(k), k))
         del plans[k]
     # A3 : la promesse (phrase 1) reste dans l'action si elle n'a rien
     if n > 3 and 1 not in plans and 1 not in auteur:
@@ -517,7 +630,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
         _ = reglages
     except Exception:
         relief_ok = False
-    plongees, precedent, dernier_plan = {}, None, None
+    plongees, precedent, dernier_plan, deja, dernier_chef = {}, None, None, {}, ""
     principal = cartes[0]
     for k in sorted(plans):
         code = plans[k]
@@ -549,13 +662,17 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
                 relief = R.chercher(lieu["lat"], lieu["lon"], journal=lambda *a: None)
             except Exception:
                 relief = None
-        variante = 0
-        if dernier_plan and dernier_plan[0] == code and dernier_plan[1] == k - 1:
-            variante = dernier_plan[2] + 1                           # A5 : même plan de suite = autre caméra
+        # A5 / A9 (13/12) : un plan déjà joué ailleurs dans la vidéo = une AUTRE variante (côté, disposition, caméra)
+        variante = deja.get(code, 0)
+        deja[code] = variante + 1
         dernier_plan = (code, k, variante)
         P = PLANS[code]
         from .histoire import nom_annee
-        titre_lieu = titre_du_plan(code, texte, lieu).upper()[:22]
+        chef, cible = acteurs(texte, code, lieu, dernier_chef)
+        if chef and not GROUPE.search(_plat(chef)):
+            dernier_chef = chef
+        compo = composition(code, texte, lieu)
+        titre_lieu = titre_du_plan(code, texte, lieu, cible).upper()[:22]
         plongees[k] = dict(
             type="plongee", phrases=[k], plan=code, variante=variante, camera=P["camera"],
             lieu=dict(nom=lieu.get("nom") or "", lat=lieu["lat"], lon=lieu["lon"], source=lieu.get("source", "")),
@@ -565,7 +682,10 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
             armee=taille_armee(code, texte), moderne=moderne, asie_est=asie_est(lieu["lat"], lieu["lon"]),
             titre_lieu="" if code == "accroche" else titre_lieu,
             annee="" if code == "accroche" or not isinstance(annee, int) else nom_annee(annee),
-            part=P["part"], remarque=remarques.get(k, ""), sans_voile=True)
+            part=P["part"], remarque=remarques.get(k, ""), sans_voile=True,
+            chef=_court(chef), cible=_court(cible) if _plat(cible) != _plat(titre_lieu) else "", composition=compo)
+        while signature(plongees[k]) in {signature(x) for j, x in plongees.items() if j != k}:
+            plongees[k]["variante"] += 1                             # A9 : jamais un plan cloné
         precedent = lieu
     if not plongees:
         return anim

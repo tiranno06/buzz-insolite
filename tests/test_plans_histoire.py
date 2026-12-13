@@ -255,3 +255,58 @@ class TestPlongeesMontrees(unittest.TestCase):
         self.assertEqual(TM.non_montrees(dict(phrases=ph, animation=anim)), [])
         anim["scenes"][2]["plan"] = None
         self.assertEqual(TM.non_montrees(dict(phrases=ph, animation=anim)), [2])
+
+
+class TestPlansFidelesSansClone(unittest.TestCase):
+    """(13/12, l'auteur : « des plans clonés », « ce qui est dit doit vraiment être créé », « aucun zoom, un plan global »)."""
+    PHRASES = ["Des nomades à cheval ont bâti le plus grand empire.", "En 1206, il devient Gengis Khan et unifie les tribus mongoles.",
+               "Cinq ans plus tard, les Mongols assiègent et pillent Pékin.", "En 1218, son général Djébé annexe les terres du Kara-Khitaï.",
+               "En 1219, Gengis Khan ravage l'immense Empire khwarazmien.",
+               "Mais en 1227, le redoutable conquérant meurt lors d'une campagne militaire.",
+               "En 1229, son fils Ögedei prend la tête de l'empire unifié.", "En 1260, une guerre civile éclate et divise le territoire en quatre.",
+               "En 1271, son petit-fils Kubilaï Khan fonde la dynastie Yuan en Chine.",
+               "Pourtant, la dynastie Yuan s'effondre en Chine en 1368."]
+
+    def test_bon_plan_pour_chaque_phrase(self):
+        n = len(self.PHRASES) + 1                              # + la question finale
+        plans = [PH.plan_de(t, k, n) for k, t in enumerate(self.PHRASES)]
+        self.assertEqual(plans[1:], ["couronnement", "siege", "soumission", "invasion", "mort", "couronnement", "partage",
+                                     "couronnement", "chute"])   # Ögedei « prend la tête » n'est plus un siège, la chute de Yuan n'est plus un couronnement
+
+    def test_acteurs_dits_dans_la_phrase(self):
+        A = lambda k, code, lieu=None, avant="": PH.acteurs(self.PHRASES[k], code, lieu, avant)
+        self.assertEqual(A(3, "soumission"), ("Djébé", "Kara-Khitaï"))
+        self.assertEqual(A(5, "mort", None, "Gengis Khan")[0], "Gengis Khan")      # « le redoutable conquérant » = le chef d'avant
+        self.assertEqual(A(6, "couronnement")[0], "Ögedei")
+        self.assertEqual(A(9, "chute", PH.pays_dit(self.PHRASES[9]))[0], "Dynastie Yuan")
+        self.assertEqual(PH.pays_dit(self.PHRASES[8])["nom"], "Chine")
+
+    def test_jamais_une_personne_comme_lieu(self):
+        forme = dict(etiquette="GENGIS KHAN", geometry=dict(type="Polygon", coordinates=[[[100, 45], [102, 45], [102, 47], [100, 45]]]))
+        with mock.patch.object(PH, "lieu_par_territoire", lambda *a: None):
+            L = PH.lieu_de_phrase(5, self.PHRASES[5], dict(formes=[forme]), 1227, chercher=lambda *a, **k: None)
+        self.assertEqual(L["nom"], "")
+        self.assertEqual(PH.titre_du_plan("mort", self.PHRASES[5], L), "")
+
+    def test_decor_selon_la_phrase(self):
+        self.assertEqual(PH.composition("couronnement", self.PHRASES[6], None)["decor"], "camp")
+        self.assertEqual(PH.composition("couronnement", self.PHRASES[8], None)["decor"], "ville")
+        self.assertTrue(PH.composition("siege", self.PHRASES[2], None)["feu"])
+
+    def test_aucun_clone_dans_la_video(self):
+        script, anim, lieux = donnees()
+        a = copy.deepcopy(anim)
+        mise_en_scene(script, a, lieux)
+        self.assertEqual(PH.clones(a), [])
+        # un plan joué deux fois revient avec une autre variante
+        vus = {}
+        for sc in a["scenes"]:
+            if sc.get("type") == "plongee":
+                self.assertNotIn((sc["plan"], sc["variante"]), vus)
+                vus[(sc["plan"], sc["variante"])] = 1
+
+    def test_cameras_d_ensemble(self):
+        js = open(os.path.join(ICI, "..", "robot", "rendu", "plongee.js"), encoding="utf-8").read()
+        self.assertNotIn("contre_plongee\": p.set", js)
+        self.assertNotRegex(js, r"c\.z \+ \d+ - t \*")           # plus aucune poussée vers l'avant
+        self.assertTrue(any(r[0] == "A10" for r in PH.REGLES))

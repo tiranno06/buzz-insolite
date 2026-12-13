@@ -335,10 +335,10 @@ async function recette(T, scene, sc, h) {
   const plan = sc.plan, coul = sc.couleur || "rouge", adv = sc.adversaire || "bleu", N = sc.armee || 160, mod = !!sc.moderne;
   const els = [], ajoute = e => (els.push(e), e);
   const capPlan = sc.cap ?? (plan === "accroche" ? 180 : 270);
-  const V = T.Vector3;
+  const V = T.Vector3, gv = (sc.variante || 0) * 13, C = sc.composition || {};
   if (plan === "accroche" || plan === "apogee") {
     // A1 : la charge, droit vers la caméra (l'armée vient du nord, la caméra l'attend au sud) ; apogée : parade immense
-    const a = ajoute(armee(T, scene, { n: Math.max(N, 260), x: 0, z: -120, cap: 180, vitesse: plan === "apogee" ? 8 : 15, couleur: coul, moderne: mod, graine: 21 }, h));
+    const a = ajoute(armee(T, scene, { n: Math.max(N, 260), x: 0, z: -120, cap: 180, vitesse: plan === "apogee" ? 8 : 15, couleur: coul, moderne: mod, graine: 21 + gv }, h));
     for (let i = 0; i < 6; i++) ajoute(bannierePlantee(T, scene, -60 + i * 24, h(-60 + i * 24, 60), 60 + (i % 2) * 8, coul));
     return { els, cible: () => a.tete, axe: new V(0, 0, 1), armee: a };
   }
@@ -348,38 +348,41 @@ async function recette(T, scene, sc, h) {
     for (let c = 0; c < cols; c++) {
       const off = (c - (cols - 1) / 2) * 70;
       a.push(ajoute(armee(T, scene, { n: plan === "commerce" ? 40 : Math.round(N / cols), x: -dir.x * 90 + perp.x * off, z: -dir.z * 90 + perp.z * off,
-        cap: capPlan, vitesse: plan === "commerce" ? 3 : 14, couleur: plan === "commerce" ? "#8a6a48" : coul, moderne: mod, graine: 31 + c }, h)));
+        cap: capPlan, vitesse: plan === "commerce" ? 3 : 14, couleur: plan === "commerce" ? "#8a6a48" : coul, moderne: mod, graine: 31 + c + gv }, h)));
     }
     if (plan === "invasion") {                   // villages qui brûlent au loin
-      ajoute(ville(T, scene, { x: dir.x * 260 + perp.x * 120, z: dir.z * 260 + perp.z * 120, rayon: 28, feu: 0.5, asie: sc.asie_est, graine: 3 }, h));
+      ajoute(ville(T, scene, { x: dir.x * 260 + perp.x * 120, z: dir.z * 260 + perp.z * 120, rayon: 28, feu: C.feu === false ? null : 0.5, asie: sc.asie_est, graine: 3 + gv }, h));
     }
     return { els, cible: () => a[0].tete, axe: dir, armee: a[0] };
   }
   if (plan === "siege" || plan === "soumission" || plan === "fondation" || plan === "chute") {
-    const vi = ajoute(ville(T, scene, { x: 0, z: -40, rayon: 62, asie: sc.asie_est, drapeau: adv, graine: 7,
-      feu: plan === "siege" ? 0.6 : plan === "chute" ? 0 : null,
+    const vi = ajoute(ville(T, scene, { x: 0, z: -40, rayon: 62, asie: sc.asie_est, drapeau: adv, graine: 7 + gv,
+      feu: plan === "siege" ? (C.feu ? 0.6 : 0.12) : plan === "chute" ? 0.35 : null,
       porte_a: plan === "soumission" ? 1.6 : null, drapeau_apres: plan === "soumission" ? coul : null, drapeau_a: 2.4 }, h));
     if (plan !== "fondation") {
-      const a = ajoute(armee(T, scene, { n: N, x: 0, z: plan === "siege" ? 140 : 230, cap: 0, vitesse: plan === "siege" ? 0.6 : 11,
-        arrivee: plan === "soumission" ? 1.4 : null, couleur: coul, moderne: mod, graine: 41, rangs: 26 }, h));
+      const a = ajoute(armee(T, scene, { n: N, x: 0, z: plan === "siege" ? 140 : 170, cap: 0, vitesse: plan === "siege" ? 0.6 : 11,
+        arrivee: plan === "soumission" ? 1.4 : null, couleur: coul, moderne: mod, graine: 41 + gv, rangs: 26 }, h));
       if (plan === "siege") {
         ajoute(catapultes(T, scene, { n: 4, x: 0, z: 118 }, h, vi.centre));
         ajoute(volees(T, scene, new V(0, h(0, 130), 130), vi.centre));
       }
-      return { els, cible: () => vi.centre, axe: new V(0, 0, -1), ville: vi, armee: a };
+      // A10 (13/12) : le plan d'ensemble vise le MILIEU entre la ville et l'armée : on voit les deux
+      const mi = new V();
+      return { els, cible: () => mi.copy(vi.centre).lerp(a.tete, 0.42), axe: new V(0, 0, -1), ville: vi, armee: a,
+        ancres: plan === "chute" ? { chef: () => vi.centre } : null };   // la chute d'une dynastie : son nom sur SA ville
     }
     return { els, cible: () => vi.centre, axe: new V(0, 0, -1), ville: vi };
   }
   if (plan === "bataille") {                     // deux armées qui se chargent et se percutent à t = 1,6 s (C6)
     const choc = 1.7;
-    const a = ajoute(armee(T, scene, { n: N, x: -14 * choc - 4, z: 0, cap: 90, vitesse: 14, arrivee: choc, couleur: coul, moderne: mod, graine: 51, rangs: 18 }, h));
-    const b = ajoute(armee(T, scene, { n: Math.round(N * 0.9), x: 14 * choc + 4, z: 0, cap: 270, vitesse: 14, arrivee: choc, couleur: adv, moderne: mod, graine: 52, rangs: 18 }, h));
+    const a = ajoute(armee(T, scene, { n: N, x: -14 * choc - 4, z: 0, cap: 90, vitesse: 14, arrivee: choc, couleur: coul, moderne: mod, graine: 51 + gv, rangs: 18 }, h));
+    const b = ajoute(armee(T, scene, { n: Math.round(N * 0.9), x: 14 * choc + 4, z: 0, cap: 270, vitesse: 14, arrivee: choc, couleur: adv, moderne: mod, graine: 52 + gv, rangs: 18 }, h));
     ajoute(volees(T, scene, new V(-120, h(-120, 0), 0), new V(40, h(40, 0), 0), 50));
     return { els, cible: () => new V(0, h(0, 0), 0), axe: new V(1, 0, 0), choc, armee: a, autre: b };
   }
   if (plan === "rassemblement" || plan === "partage" || plan === "traite") {
     const camp = ajoute(campement(T, scene, { n: plan === "traite" ? 4 : 22, rayon: plan === "traite" ? 14 : 38,
-      couleurs: plan === "partage" ? ["#c0392b", "#d4a017", "#2e86c1", "#7d3c98"].map(x => x) : null, graine: 61 }, h));
+      couleurs: plan === "partage" ? ["#c0392b", "#d4a017", "#2e86c1", "#7d3c98"].map(x => x) : null, graine: 61 + gv }, h));
     const caps = plan === "partage" ? [0, 90, 180, 270] : [90, 180, 270, 0, 135];
     const cols = plan === "partage" ? ["rouge", "jaune", "bleu", "violet"] : [coul, coul, coul, coul, coul];
     caps.forEach((c, i) => {
@@ -387,7 +390,7 @@ async function recette(T, scene, sc, h) {
       // rassemblement : les colonnes ARRIVENT vers le centre ; partage : elles PARTENT du centre dans 4 directions
       const depart = plan === "partage" ? d.clone().multiplyScalar(30) : d.clone().multiplyScalar(-260);
       ajoute(armee(T, scene, { n: Math.round(N / caps.length), x: depart.x, z: depart.z, cap: c, vitesse: plan === "partage" ? 9 : 15,
-        arrivee: plan === "rassemblement" ? 13 : null, couleur: cols[i], moderne: mod, graine: 70 + i }, h));
+        arrivee: plan === "rassemblement" ? 13 : null, couleur: cols[i], moderne: mod, graine: 70 + i + gv }, h));
       ajoute(bannierePlantee(T, scene, d.x * 20, h(d.x * 20, d.z * 20), d.z * 20, cols[i]));
     });
     void camp;
@@ -402,67 +405,87 @@ async function recette(T, scene, sc, h) {
       for (let i = 0; i < 10; i++) { const p = modele(T, "personne", { id: `p${i}` }, i * 3 + 1); p.position.set(-14 + (i % 5) * 7, h(0, 6), 8 + Math.floor(i / 5) * 5); p.rotation.y = -Math.PI / 2; scene.add(p); gens.push([p, plan === "revolte" ? "torche" : "repos"]); }
     }
     for (let i = 0; i < 5; i++) ajoute(bannierePlantee(T, scene, -16 + i * 8, estrade.position.y + 1.5, -15, coul));
-    ajoute(armee(T, scene, { n: N, x: 0, z: 40, cap: 0, vitesse: 0.3, couleur: coul, moderne: mod, graine: 81, rangs: 30 }, h));
+    let vi = null;
+    if (C.decor === "ville") vi = ajoute(ville(T, scene, { x: 0, z: -120, rayon: 58, asie: sc.asie_est, drapeau: coul, graine: 17 + gv }, h));
+    else ajoute(campement(T, scene, { n: 26, rayon: 70, z: -20, graine: 19 + gv }, h));
+    ajoute(armee(T, scene, { n: N, x: 0, z: 40, cap: 0, vitesse: C.defile ? 4 : 0.3, couleur: coul, moderne: mod, graine: 81 + gv, rangs: 30 }, h));
     els.push({ maj: t => gens.forEach(([g, geste]) => poseAnimal(g, geste, t)) });
-    return { els, cible: () => new V(0, estrade.position.y + 3, -10), axe: new V(0, 0, -1) };
+    const chef = new V(0, estrade.position.y + 4, -10);
+    const vise = new V(0, chef.y, vi ? -40 : 8);
+    return { els, cible: () => vise, axe: new V(0, 0, -1), ancres: { chef: () => chef, cible: vi ? () => vi.centre : null } };
   }
   if (plan === "mort" || plan === "enfance" || plan === "epidemie") {
     await prechargerModeles(["personne"]);
     const g = new T.Group(); scene.add(g);
     yourte(T, g, 0, -6, h(0, -6), undefined, plan === "mort");
-    if (plan === "mort") ajoute(bannierePlantee(T, scene, 6, h(6, -2), -2, "noir", true));
+    if (plan === "mort") {
+      ajoute(bannierePlantee(T, scene, 6, h(6, -2), -2, "noir", true));
+      ajoute(campement(T, scene, { n: 22, rayon: 60, graine: 23 + gv }, h));
+      if (C.campagne) ajoute(armee(T, scene, { n: N, x: 0, z: -150, cap: 0, vitesse: 0.2, couleur: coul, moderne: mod, graine: 25 + gv, rangs: 30 }, h));
+    }
     const gens = [];
     if (modelePret("personne")) {
       const n = plan === "enfance" ? 1 : 5;
       for (let i = 0; i < n; i++) { const p = modele(T, "personne", { id: `d${i}` }, i * 5 + 2); const a = Math.PI * (0.15 + i * 0.17);
         p.position.set(Math.cos(a) * 9, h(0, 0), Math.sin(a) * 9 - 2); p.rotation.y = Math.atan2(Math.sin(a), -Math.cos(a)); scene.add(p); gens.push(p); }
     }
-    if (plan === "enfance") ajoute(armee(T, scene, { n: 40, x: 60, z: -160, cap: 60, vitesse: 4, couleur: "gris", moderne: mod, graine: 91 }, h));   // le camp qui s'éloigne
+    if (plan === "enfance") ajoute(armee(T, scene, { n: 40, x: 60, z: -160, cap: 60, vitesse: 4, couleur: "gris", moderne: mod, graine: 91 + gv }, h));   // le camp qui s'éloigne
     els.push({ maj: t => gens.forEach(g_ => poseAnimal(g_, "repos", t)) });
-    return { els, cible: () => new V(0, h(0, -4) + 2, -4), axe: new V(0, 0, -1) };
+    const yo = new V(0, h(0, -4) + 6, -4);
+    return { els, cible: () => yo, axe: new V(0, 0, -1), ancres: { chef: () => yo } };
   }
   if (plan === "flotte") {
     const b = ajoute(bateaux(T, scene, { n: 16, cap: capPlan, asie: sc.asie_est, vitesse: 5 }));
     return { els, cible: t => new V(0, 0, 0), axe: new V(1, 0, 0), bateaux: b };
   }
-  const a = ajoute(armee(T, scene, { n: N, x: -80, z: 0, cap: capPlan, couleur: coul, moderne: mod, graine: 99 }, h));
+  const a = ajoute(armee(T, scene, { n: N, x: -80, z: 0, cap: capPlan, couleur: coul, moderne: mod, graine: 99 + gv }, h));
   return { els, cible: () => a.tete, axe: a.dir };
 }
 
 // ------------------------------------------------------------------ la CAMÉRA de chaque plan (règles C1 à C11)
+// (13/12, l'auteur : « aucun zoom, un plan global du sujet et de tout ce qui l'entoure », règle A10) : chaque caméra est un
+// PLAN D'ENSEMBLE à distance fixe (jamais de poussée vers l'avant), qui glisse doucement sur le côté ; la variante (plan
+// déjà joué ailleurs dans la vidéo, règle A9) change le côté d'où l'on filme.
+export const LARGES = { charge: [190, 60], travelling: [200, 75], survol: [240, 125], survol_haut: [270, 175], orbite: [240, 95],
+  approche: [220, 85], bataille: [210, 80], descente: [230, 110], contre_plongee: [170, 50], lente: [170, 55], defaut: [210, 80] };
+const COTES_VAR = [0, -0.75, 0.75, -1.25, 1.25];
 function cameraDe(sc, R, h, T) {
-  const V = T.Vector3, var_ = (sc.variante || 0) % 3, cote = var_ === 1 ? -1 : 1;
+  const V = T.Vector3, v = sc.variante || 0, cote = v % 2 ? -1 : 1;
+  const [D0, H0] = LARGES[sc.camera] || LARGES.defaut, petit = /^(couronnement|mort|enfance|epidemie|revolte|traite)$/.test(sc.plan);
+  const D = petit ? D0 * 0.62 : D0, Hc = petit ? H0 * 0.7 : H0;
+  let a0 = COTES_VAR[v % COTES_VAR.length];
+  if (sc.camera === "travelling") {                 // de trois quarts devant la colonne (écran vertical), côté sud
+    const ax = R.axe; a0 = Math.atan2(ax.x, ax.z) * 0.5 + cote * 0.55;
+  }
   return (t, duree) => {
     const c = R.cible(t).clone(), p = new V();
-    switch (sc.camera) {
-      case "charge": {                              // A1 : au ras du sol devant la charge, puis envol (C10)
-        p.set(c.x + 8 * cote, c.y + 5, c.z + 38 - Math.min(10, t * 2)); break; }
-      case "envol": { const k = ease.douce(prog(t, 0.6, Math.max(1.5, duree - 0.8))); p.set(c.x + 60, c.y + mix(8, 260, k), c.z + mix(60, 160, k)); break; }
-      case "travelling": {                          // C5 : de trois quarts devant la colonne, côté sud (le nord reste en haut)
-        // (13/12) écran VERTICAL : la colonne vue de côté sortait du cadre ; vue de trois quarts, elle s'enfonce dans l'image
-        const ax = R.axe, perp = new V(-ax.z, 0, ax.x); if (perp.z < 0) perp.negate();
-        const loin = var_ === 2 ? 1.6 : 1;
-        p.set(c.x + ax.x * 55 * loin + perp.x * 50 * loin, c.y + (var_ === 2 ? 48 : 20), c.z + ax.z * 55 * loin + perp.z * 50 * loin);
-        c.addScaledVector(ax, -12); break; }
-      case "survol": p.set(c.x - R.axe.x * 60, c.y + 110 + t * 4, c.z + 150); break;
-      case "survol_haut": p.set(c.x + 20, c.y + 190 + t * 14, c.z + 170 + t * 6); break;
-      case "orbite": { const a = 0.9 + cote * 0.10 * t + var_ * 0.6, r = 230; p.set(c.x + Math.sin(a) * r, c.y + 95, c.z + Math.cos(a) * r); break; }
-      case "approche": p.set(c.x + 25 * cote, c.y + 45, c.z + 300 - t * 14); break;
-      case "bataille": { p.set(c.x + 15 * cote, c.y + 52, c.z + 150 - t * 6);
-        const u = t - (R.choc ?? 99); if (u >= 0 && u < 0.7) { const f = 2.2 * (1 - u / 0.7); p.x += Math.sin(u * 70) * f; p.y += Math.cos(u * 55) * f; } break; }
-      case "descente": { const k = ease.douce(prog(t, 0, Math.max(2, duree))); p.set(c.x + 40 * cote, c.y + mix(220, 70, k), c.z + mix(220, 140, k)); break; }
-      case "contre_plongee": p.set(c.x + 6 * cote, c.y - 1.5, c.z + 34 - t * 1.6); break;
-      case "lente": p.set(c.x + 12 * cote, c.y + 7, c.z + 42 - t * 2.2); break;
-      default: p.set(c.x + 60, c.y + 40, c.z + 120);
+    if (sc.camera === "envol") {                    // fin de l'accroche : on s'élève jusqu'à la carte
+      const k = ease.douce(prog(t, 0.6, Math.max(1.5, duree - 0.8))); p.set(c.x + 80, c.y + mix(60, 300, k), c.z + mix(190, 240, k));
+    } else {
+      const a = a0 + cote * 0.012 * t;              // glissement latéral lent, à distance CONSTANTE
+      p.set(c.x + Math.sin(a) * D, c.y + Hc, c.z + Math.cos(a) * D);
+      if (sc.camera === "bataille") { const u = t - (R.choc ?? 99); if (u >= 0 && u < 0.7) { const f = 2.2 * (1 - u / 0.7); p.x += Math.sin(u * 70) * f; p.y += Math.cos(u * 55) * f; } }
     }
-    // C1 : entrée — la caméra descend du ciel (1 s) ; sortie — elle remonte (0,5 s) vers la carte qui reprend
+    // C1 : entrée — la caméra descend doucement du ciel (1 s) ; sortie — elle remonte (0,5 s) vers la carte qui reprend
     const e = sc.plan === "accroche" ? 0 : 1 - ease.sortie(prog(t, 0, 1.0));
-    p.x += e * 30; p.y += e * 520; p.z += e * 260;
+    p.y += e * 220; p.z += e * 60;
     if (sc.camera !== "envol") { const s = ease.douce(prog(t, duree - 0.55, 0.55)); p.y += s * 380; p.z += s * 120; }
     else { const s = ease.douce(prog(t, duree - 0.9, 0.9)); p.y += s * 700; }
     const sol = h(p.x, p.z) + 1.8; if (p.y < sol) p.y = sol;             // C11 : jamais sous le sol
     return { p, c };
   };
+}
+
+// (13/12, règle B13) les personnes et les peuples DITS dans la phrase, écrits dans la scène sur ce qu'ils désignent
+function etiquette(cx, x, y, texte, couleur, dessous = false) {
+  cx.save(); cx.font = "800 34px Poppins, sans-serif"; const w = cx.measureText(texte).width + 36, hb = 54;
+  const bx = Math.max(24, Math.min(W - 24 - w, x - w / 2)), by = Math.max(300, Math.min(1300, dessous ? y + 70 : y - 120));
+  cx.strokeStyle = "rgba(255,255,255,.85)"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(Math.max(bx + 10, Math.min(bx + w - 10, x)), dessous ? by : by + hb); cx.stroke();
+  cx.beginPath(); cx.arc(x, y, 7, 0, 6.283); cx.fillStyle = couleur; cx.fill(); cx.stroke();
+  cx.fillStyle = "rgba(12,16,30,.82)"; cx.beginPath(); cx.roundRect(bx, by, w, hb, 14); cx.fill();
+  cx.fillStyle = couleur; cx.fillRect(bx, by + 10, 6, hb - 20);
+  cx.fillStyle = "#fff"; cx.textBaseline = "middle"; cx.shadowColor = "rgba(0,0,0,.6)"; cx.shadowBlur = 6; cx.fillText(texte, bx + 22, by + hb / 2 + 1);
+  cx.restore();
 }
 
 // ------------------------------------------------------------------ la scène
@@ -480,6 +503,11 @@ export async function creerPlongee(sc, couche, T) {
   terrain(T, scene, sc, h);
   const R = await recette(T, scene, sc, h);
   const camera = new T.PerspectiveCamera(sc.focale ?? 50, W / H, 1, 5000), cam = cameraDe(sc, R, h, T);
+  const An = R.ancres || {}, ancres = [];
+  const vChef = An.chef || (R.armee ? () => R.armee.tete : null), vCible = An.cible || (R.ville ? () => R.ville.centre : R.autre ? () => R.autre.tete : null);
+  if (sc.chef && vChef) ancres.push([sc.chef, vChef, "#f5c518"]);
+  if (sc.cible && vCible) ancres.push([sc.cible, vCible, "#e74c3c"]);
+  const ecran = new T.Vector3();
   // A7 : le nom du lieu et l'année en grand au début (et la vraie direction d'une chevauchée, B2)
   const carton = sc.titre_lieu || sc.annee ? el("div", "carton-lieu", couche,
     `${sc.titre_lieu ? `<b>${echapper(sc.titre_lieu)}</b>` : ""}${sc.annee ? `<i>${echapper(sc.annee)}</i>` : ""}` +
@@ -495,6 +523,12 @@ export async function creerPlongee(sc, couche, T) {
     // vignette de cinéma (bords sombres) : l'œil va au centre (C3)
     const g = cx.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.45, H * 0.75);
     g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.45)"); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    const va = borne((t - 1.1) / 0.4) * (1 - borne((t - (duree - 0.7)) / 0.4));
+    if (va > 0.01) for (const [txt, f, col] of ancres) {
+      ecran.copy(f(t)); ecran.y += 4; ecran.project(camera);
+      if (ecran.z > 1 || Math.abs(ecran.x) > 0.95 || Math.abs(ecran.y) > 0.95) continue;
+      cx.globalAlpha = va; etiquette(cx, (ecran.x + 1) / 2 * W, (1 - ecran.y) / 2 * H, txt, col, col !== "#f5c518"); cx.globalAlpha = 1;
+    }
     flash.style.opacity = String(0.85 * (1 - borne(t / 0.35)));
     if (carton) {
       const a = borne((t - 0.45) / 0.35) * (1 - borne((t - 2.9) / 0.4));

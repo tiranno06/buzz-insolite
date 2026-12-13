@@ -2098,3 +2098,26 @@ La règle « rien de ce qui est dit n'est montré » (`tout_montre.non_montrees`
 territoires : 7 phrases jouées par une plongée 3D jugées « non montrées » → 1 h 40 de réparation inutile, puis « à vérifier ».
 Corrigé : une scène `plongee` avec un `plan` montre ses phrases ; `controle.ecran_montre_encore` relit le storyboard rangé
 (phrase k au milieu de `coupes_images`) et lève ce faux blocage sur les vidéos déjà faites. Test : `TestPlongeesMontrees`.
+
+## Plans fidèles à la phrase, jamais clonés, toujours d'ensemble (13/12, l'auteur après la vidéo des Mongols : « des plans clonés », « ce qui est dit doit vraiment être créé », « aucun zoom, un plan global du sujet et de tout ce qui l'entoure »)
+Défauts de la vidéo : « Ögedei prend la tête de l'empire » joué en SIÈGE (« prend la »), « la dynastie Yuan s'effondre » joué
+comme le couronnement de Kubilaï (même plan copié), « GENGIS KHAN », « ÖGEDEI », « DIVISÉ EN QUATRE » écrits comme des LIEUX
+(étiquette de la carte reprise), caméras à 34-42 m qui poussaient vers l'avant. Règles pour TOUTES les vidéos d'histoire
+(`robot/plans_histoire.py`, `robot/rendu/plongee.js`) :
+- **Bon plan** : siège seulement pour « prendre d'assaut / prendre la ville » ; couronnement = « devient khan / empereur »,
+  « prend la tête », « fonde la dynastie », « succède »… ; la chute passe AVANT le couronnement (`ORDRE`).
+- **Qui et quoi, d'après la phrase** (`acteurs`) : le chef (nom dit, ou le chef d'avant pour « il / le conquérant ») et la
+  cible (ville, pays, peuple, « Dynastie Yuan ») → `chef` / `cible` de la plongée, écrits DANS la scène sur ce qu'ils désignent
+  (`etiquette` de plongee.js : jaune sur le chef / l'armée, rouge sur la ville / l'adversaire) ; règle B13.
+- **Jamais une personne comme lieu** : le lieu de secours (territoire de la carte) n'a plus de nom ; le carton n'écrit qu'un vrai
+  lieu ou la cible (`titre_du_plan`) ; pays cités « en Chine » (`PAYS`, `pays_dit`) ; territoire nommé cherché à ±5 ans.
+- **Décor selon la phrase** (`composition`) : couronnement dans un camp de yourtes (kurultaï) ou devant la ville / le palais
+  (dynastie, capitale, Chine) ; siège qui brûle seulement si pillage / incendie dit ; mort au milieu du camp en deuil (et
+  l'armée si « campagne ») ; chute = ville en ruine qui fume, le nom de la dynastie sur sa ville.
+- **Jamais de clone** (règle A9) : un plan déjà joué AILLEURS dans la vidéo revient avec une autre `variante` (autre côté de la
+  caméra, autre disposition : graines + 13 × variante) ; `signature` / `clones` : deux plongées identiques sont interdites.
+- **Plans d'ensemble** (règle A10, `LARGES` de plongee.js) : 170 à 270 m (×0,62 pour une estrade ou une tente), distance
+  CONSTANTE, simple glissement latéral, plus aucune poussée vers l'avant ni contre-plongée au ras du sol ; la caméra vise le
+  milieu entre la ville et l'armée ; descente d'entrée adoucie.
+- Choix D3 / D4 : une phrase qui nomme quelqu'un ou quelque chose compte plus (Djébé n'est plus oublié).
+Tests : `TestPlansFidelesSansClone` (`tests/test_plans_histoire.py`).
