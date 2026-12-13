@@ -18,9 +18,9 @@ import subprocess
 from . import ia
 from .commun import RACINE
 
-BASES = ("carte", "3d", "photo", "fond", "explication")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
+BASES = ("carte", "3d", "photo", "fond", "explication", "plongee")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
 TYPES = ("suite", "carte", "chiffre", "frise", "citation", "barres", "3d", "question", "mot", "icone", "document", "calendrier", "personnes", "jauge",
-         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion", "explication")
+         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion", "explication", "plongee", "globe")
 UNITES_FORTES = ("millions", "million", "milliards", "milliard", "mille", "%", "pour cent")
 OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "bateau", "train", "batiment", "arbre", "personne",
              "muret", "mur", "cube_eau", "foule", "police", "pompiers", "ambulance", "batiment_officiel",
@@ -675,7 +675,25 @@ def sons_histoire(sb):
     if not sb.get("histoire") and not any(s.get("histoire") for s in sb.get("scenes") or []):
         return []
     out = []
-    for sc in sb.get("scenes") or []:
+    # (13/12, règles E1 à E3) son de chaque PLONGÉE : galop, tambours, feu, foule, vent
+    SONS_PLANS = {"accroche": ["cheval"], "chevauchee": ["cheval"], "invasion": ["cheval", "feu"], "apogee": ["cheval", "foule"],
+                  "traversee": ["cheval", "riviere"], "soumission": ["cheval"], "bataille": ["tambours", "choc"], "siege": ["tambours", "feu"],
+                  "rassemblement": ["foule", "cheval"], "couronnement": ["foule"], "revolte": ["foule", "feu"], "mort": ["vent"],
+                  "enfance": ["vent"], "partage": ["vent"], "chute": ["feu", "vent"], "epidemie": ["vent"], "flotte": ["vent"],
+                  "fondation": ["marteau"], "commerce": ["vent"], "traite": ["vent"]}
+    scenes = sb.get("scenes") or []
+    for i, sc in enumerate(scenes):
+        if sc.get("type") != "plongee":
+            continue
+        d = float(sc.get("debut") or 0)
+        f = next((float(x["debut"]) for x in scenes[i + 1:] if x.get("type") in BASES), float(sb.get("duree") or d + 4))
+        for j, son in enumerate(SONS_PLANS.get(sc.get("plan"), [])):
+            t = d + 0.15 + (1.7 if son == "choc" else 0.0)
+            if son == "choc" and sc.get("plan") == "bataille":
+                out.append(dict(son="choc", t=round(d + 1.7, 2)))
+            elif t < f - 0.3:
+                out.append(dict(son=son, t=round(t, 2), duree=round(min(6.5, f - t), 2)))
+    for sc in scenes:
         if sc.get("type") != "carte" or sc.get("boucle"):
             continue
         d, f = float(sc.get("debut") or 0), float(sc.get("fin") or 0)
@@ -688,7 +706,7 @@ def sons_histoire(sb):
     for e in sorted(out, key=lambda e: e["t"]):
         if not any(g["son"] == e["son"] and e["t"] - g["t"] < 6 for g in garde) and e.get("duree", 1) > 0.5:
             garde.append(e)
-    return garde[:6]
+    return garde[:24]
 
 
 def evenements_sonores(sb):
@@ -816,7 +834,10 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     for k, sc in enumerate(anim["scenes"]):
         a = debuts[sc["phrases"][0]]
         b = debuts[sc["phrases"][-1] + 1] if sc["phrases"][-1] + 1 < len(debuts) else total
-        s = {k2: v for k2, v in sc.items() if k2 not in ("phrases",)}
+        if sc.get("debut_part"):                          # (13/12) la carte reprend APRÈS la plongée, au milieu de la phrase
+            k0 = sc["phrases"][0]
+            a += float(sc["debut_part"]) * max(0.0, (debuts[k0 + 1] if k0 + 1 < len(debuts) else total) - debuts[k0])
+        s = {k2: v for k2, v in sc.items() if k2 not in ("phrases", "debut_part", "_copie_remontee", "_remontee")}
         s.update(debut=round(a, 3), fin=round(b, 3))
         quand = lambda x, defaut=0.3: round(max(0.0, debuts[int(x)] - a), 2) if str(x).isdigit() and int(x) < len(debuts) else defaut
         s["etiquettes"] = [dict(texte=_ordre_unite(str(e if isinstance(e, str) else e.get("texte", "")))[:28].upper(),

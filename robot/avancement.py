@@ -329,10 +329,55 @@ def attendre_validation(minutes, journal=print):
         _envoyer(force=True)
 
 
-def repondre_validation(fichier, ok, remarque=""):
-    """Réponse de l'auteur (ordre du site) posée sur la branche avancement, à côté de la barre de la machine."""
-    _pousser(json.dumps({"ok": bool(ok), "remarque": remarque, "maj": iso(), "etat": "reponse"}, ensure_ascii=False),
-             nom="ok-" + fichier)
+def repondre_validation(fichier, ok, remarque="", plans=None, remarques=None):
+    """Réponse de l'auteur (ordre du site) posée sur la branche avancement, à côté de la barre de la machine.
+    (13/12) Story-board des vidéos d'histoire : `plans` {phrase: code du plan} et `remarques` {phrase: texte}."""
+    d = {"ok": bool(ok), "remarque": remarque, "maj": iso(), "etat": "reponse"}
+    if plans:
+        d["plans"] = {str(k): str(v)[:30] for k, v in dict(plans).items() if str(k).isdigit()}
+    if remarques:
+        d["remarques"] = {str(k): str(v)[:300] for k, v in dict(remarques).items() if str(k).isdigit() and str(v).strip()}
+    _pousser(json.dumps(d, ensure_ascii=False), nom="ok-" + fichier)
+
+
+def publier_planches(d):
+    """(13/12) STORY-BOARD À VALIDER : une petite image par phrase + le plan choisi (fichier « planches-av-… »)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or not _etat:
+        return False
+    d = dict(d, maj=iso(), etat="planches", id=_etat.get("id", ""), titre_video=_etat.get("titre", ""))
+    with _VERROU:
+        try:
+            _pousser(json.dumps(d, ensure_ascii=False), nom="planches-" + _nom())
+            return True
+        except subprocess.CalledProcessError:
+            return False
+
+
+def attendre_reponse(minutes, depuis, journal=print, etape="🎬 À toi : valide le story-board", relancer=None):
+    """(13/12) Attend une réponse de l'auteur postérieure à `depuis` (heure ISO). Renvoie le dict de la réponse, ou None
+    au bout de `minutes`. `relancer()` est appelée toutes les 80 min (les fichiers de plus de 2 h sont effacés)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or not _etat or not minutes:
+        return None
+    moi, debut, relance = "ok-" + _nom(), time.time(), time.time()
+    etape_avant = (_etat.get("etape"), _etat.get("detail"))
+    _etat.update(validation="plans", etape=etape,
+                 detail=f"sans réponse dans {minutes} min, la vidéo est dessinée telle quelle")
+    _envoyer(force=True)
+    try:
+        while time.time() - debut < minutes * 60:
+            d = _lire_branche().get(moi)
+            if d and str(d[1].get("maj") or "") >= depuis:
+                return d[1]
+            if relancer and time.time() - relance > 80 * 60:
+                relance = time.time()
+                relancer()
+            time.sleep(20)
+        journal("  🎬 pas de réponse : la vidéo est dessinée telle quelle")
+        return None
+    finally:
+        _etat.pop("validation", None)
+        _etat.update(etape=etape_avant[0], detail=etape_avant[1] or "")
+        _envoyer(force=True)
 
 
 def _age_min(d):

@@ -103,8 +103,14 @@ class TestHistoire(FrontieresDEssai):
     def test_sans_ia_chaque_phrase_a_sa_carte(self):
         H = _r("histoire")
         sujet = {"titre": "Mongols", "debut": 1200, "fin": 1300, "cles": ["Mongol Empire", "Great Khanate", "Ilkhanate"]}
+        # (13/12) avec les plongées 3D : chaque phrase reste montrée (par une carte ou une plongée sur l'action)
         with mock.patch.object(H.ia, "demander_json", side_effect=H.ia.AucuneIA("essai")):
             anim = H.realiser(self.script(), [], lambda *a: None, sujet)
+        self.assertEqual(sorted({k for sc in anim["scenes"] if sc["type"] in ("carte", "plongee") and not sc.get("boucle")
+                                 for k in sc["phrases"]}), [0, 1, 2, 3])
+        # la couche des cartes seule (sans plongées)
+        with mock.patch.object(H.ia, "demander_json", side_effect=H.ia.AucuneIA("essai")):
+            anim = H.realiser(dict(self.script(), _sans_plongees=True), [], lambda *a: None, sujet)
         cartes = [sc for sc in anim["scenes"] if sc["type"] == "carte" and not sc.get("boucle")]
         couvertes = sorted(k for sc in cartes for k in sc["phrases"])
         self.assertEqual(couvertes, [0, 1, 2, 3])

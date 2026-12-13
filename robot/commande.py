@@ -53,6 +53,8 @@ def appliquer_reglages(d):
         R["video"]["voix"] = Vd["voix"]
     if "valider_scenario" in Vd:                       # (04/12) pause avant le dessin 3D : 0 = jamais, sinon minutes
         R["video"]["valider_scenario"] = max(0, min(60, int(Vd["valider_scenario"] or 0)))
+    if "valider_plans" in Vd:                          # (13/12) story-board des niches à valider : 0 = jamais, sinon minutes
+        R["video"]["valider_plans"] = max(0, min(280, int(Vd["valider_plans"] or 0)))
     if Vd.get("qwen_modele") in ("0.6B", "1.7B"):           # (04/12) finesse de la voix Qwen3 : rapide ou grand modèle
         R["video"]["qwen_modele"] = Vd["qwen_modele"]
     if "vitesse" in Vd:
@@ -212,7 +214,9 @@ def main():
         from . import avancement
         d = json.loads(texte or "{}")
         if re.fullmatch(r"av-[\w-]+\.json", vid or ""):
-            avancement.repondre_validation(vid, bool(d.get("ok")), str(d.get("remarque") or "")[:600])
+            avancement.repondre_validation(vid, bool(d.get("ok")), str(d.get("remarque") or "")[:600],
+                                           d.get("plans") if isinstance(d.get("plans"), dict) else None,
+                                           d.get("remarques") if isinstance(d.get("remarques"), dict) else None)
         return
     if action in ("publier_maintenant", "publier_force"):
         from . import controle

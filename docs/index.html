@@ -489,6 +489,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <label class="case"><input type="checkbox" id="r-carte"> Carte animée du lieu</label>
         <label class="champ">Valider le scénario 3D avant le dessin <span>le robot attend ton « ✅ » sur la barre d'avancement (sinon il dessine quand même)</span><select id="r-valider">
           <option value="0">Non, jamais attendre</option><option value="15">Oui, attendre 15 min au plus</option><option value="30">Oui, attendre 30 min au plus</option></select></label>
+        <label class="champ">Story-board à valider (vidéos lancées depuis le site) <span>une image par phrase et le plan choisi ; tu changes ce que tu veux, puis la vidéo est dessinée</span><select id="r-valider-plans">
+          <option value="0">Non, dessiner tout de suite</option><option value="60">Oui, attendre 1 h au plus</option><option value="180">Oui, attendre 3 h au plus</option><option value="280">Oui, attendre 4 h 40 au plus</option></select></label>
         <label class="case"><input type="checkbox" id="r-generiques"> Images de banques (Pixabay…) quand il n'y a pas de vraie photo du sujet</label>
         <label class="case"><input type="checkbox" id="r-citations"> Extraits et photos de l'événement (vidéos d'origine de tous les comptes suivis, photos des articles ; source affichée)</label>
         <label>Nombre d'extraits par vidéo (au plus) <select id="r-citations-nb"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label>
@@ -502,6 +504,15 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
   </section>
 </main>
 
+<dialog id="planches" style="background:var(--bg);color:var(--fg);width:min(860px,96vw);max-height:92vh;overflow:auto;padding:16px 14px 90px">
+  <div class="rang" style="justify-content:space-between;align-items:center"><b style="font-size:1.15em">🎬 Story-board à valider</b><button class="btn mini" onclick="$('#planches').close()">✕ Fermer</button></div>
+  <p class="muted petit" id="pl-intro"></p>
+  <div id="pl-lignes"></div>
+  <div style="position:sticky;bottom:-90px;background:var(--bg);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line-2)">
+    <button class="btn" style="background:#1f9d55;color:#fff;flex:1" onclick="validerPlanches(true)">✅ Fabriquer la vidéo</button>
+    <button class="btn" style="flex:1" onclick="validerPlanches(false)">🔁 Appliquer mes changements</button>
+  </div>
+</dialog>
 <dialog id="lecteur"><form method="dialog"><button class="btn mini">✕ Fermer</button></form><video id="lv" controls playsinline></video></dialog>
 
 <script>
@@ -896,7 +907,7 @@ function remplirReglages() {
   $("#r-carte-style").value = ["parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "relief";
   $("#r-voix").value = ["qwen-epique", "qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-epique";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.75;
-  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
+  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-valider-plans").value = String(V.valider_plans ?? 180); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;
   const MH = (D["stats.json"] || {}).meilleures_heures || [];
   $("#r-heures-stats").textContent = MH.length ? `Meilleures heures d'après tes vidéos : ${MH.join(" et ")}.` : "Les statistiques n'ont pas encore assez de vidéos (2 par heure au moins).";
@@ -917,7 +928,7 @@ $("#form-reglages").onsubmit = e => {
     creation: { niches: $("#r-niches").value.split(",").filter(Boolean), paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, series: $("#r-series").checked, heures: heures("#r-cre-h1", "#r-cre-h2"), formats: { vrai_faux: +$("#r-vf").value, semaine: $("#r-semaine").checked, chiffre: +$("#r-chiffre").value, region: +$("#r-region").value, monde60: $("#r-monde60").checked } },
     buzz: { vues_min: +$("#r-vues").value, jaime_min: +$("#r-jaime").value, commentaires_min: +$("#r-com").value, heures: +$("#r-heures").value,
       comptes: $("#r-comptes").value.split(/\s+/).map(x => x.replace(/^@/, "")).filter(Boolean) },
-    video: { style: $("#r-style").value, carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
+    video: { style: $("#r-style").value, carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, valider_plans: +$("#r-valider-plans").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
     hashtags: { fixes: $("#r-tags").value.split(/\s+/).filter(Boolean), nombre: +$("#r-ntags").value }
   };
   commande("reglages", "", JSON.stringify(R), "Réglages envoyés au robot (1 à 2 min).");
@@ -933,7 +944,7 @@ $("#r-buffer").onclick = () => commande("buffer_test", "", "", "Test envoyé : l
 
 // ---------------- avancement de la fabrication (une barre par machine) ----------------
 let suiviActif = false, demandeLe = 0, avTaches = {}, avLu = 0, avMinuteur = 0; const vuesFinies = new Set(), avCache = {};
-let avStoryboards = new Set();
+let avStoryboards = new Set(), avPlanches = new Set(), plEnCours = null;
 const lienApercu = src => `apercu.html?sb=${encodeURIComponent(src)}&repo=${encodeURIComponent(conn().repo || "")}`;
 async function lireAvancements() {
   const c = conn(); if (!c.repo || !c.token) return [];
@@ -943,7 +954,8 @@ async function lireAvancements() {
   const tous = (await r.json()).filter(f => f.name.endsWith(".json"));
   // storyboards des vidéos en construction (« sb-… », 28/11) : pas des barres ; ils donnent le bouton « 👁️ Aperçu 3D »
   avStoryboards = new Set(tous.filter(f => f.name.startsWith("sb-")).map(f => f.name.slice(3)));
-  const fichiers = tous.filter(f => !f.name.startsWith("sb-") && !f.name.startsWith("ok-"));   // « ok-… » = réponses de l'auteur
+  avPlanches = new Set(tous.filter(f => f.name.startsWith("planches-")).map(f => f.name.slice(9)));   // (13/12) story-boards
+  const fichiers = tous.filter(f => !f.name.startsWith("sb-") && !f.name.startsWith("ok-") && !f.name.startsWith("planches-"));   // « ok-… » = réponses de l'auteur
   // Relu toutes les 5 s (demande de l'auteur du 25/11) : seuls les fichiers qui ont CHANGÉ sont retéléchargés (mémoire par
   // empreinte « sha »), pour rester loin de la limite de GitHub (5 000 demandes par heure).
   const out = await Promise.all(fichiers.map(f => avCache[f.name]?.sha === f.sha ? avCache[f.name].d :
@@ -994,6 +1006,7 @@ function barre(a) {
     <span class="muted petit">${fini ? "" : `${Math.round(a.pourcent)} % de la vidéo · encore ~${Math.max(1, Math.round(a.reste_s / 60))} min${finPrevue(a)}`}</span></div>
     <div class="barre"><div style="width:${a.pourcent || 0}%"></div></div><div class="muted petit">🤖 machine ${esc(a.machine || "1")} · ${esc(a.titre || "")}</div>
     ${!fini && avStoryboards.has(a._fichier) ? `<a class="btn mini" style="margin-top:6px" href="${lienApercu(`https://raw.githubusercontent.com/${conn().repo}/avancement/sb-${a._fichier}`)}" target="_blank" rel="noopener">👁️ Aperçu 3D (pendant le rendu)</a>` : ""}
+    ${!fini && a.validation === "plans" ? `<div style="margin-top:8px"><button class="btn" style="background:#E0262F;color:#fff" onclick="ouvrirPlanches('${esc(a._fichier)}')">🎬 À toi : voir et valider le story-board</button></div>` : ""}
     ${!fini && a.validation === "attente" ? `<div style="margin-top:6px"><button class="btn mini" style="background:#1f9d55;color:#fff" onclick="validerScenario('${esc(a._fichier)}', true)">✅ C'est bon, dessine</button>
       <button class="btn mini" onclick="validerScenario('${esc(a._fichier)}', false)">✏️ Corriger…</button></div>` : ""}</div>`;
 }
@@ -1002,6 +1015,43 @@ function validerScenario(fichier, ok) {
   const remarque = ok ? "" : (prompt("Qu'est-ce qui ne va pas dans la reconstitution ? (ex. « le camion doit être à gauche »)") || "").trim();
   if (!ok && !remarque) return;
   commande("valider_scenario", fichier, JSON.stringify({ ok, remarque }), ok ? "Validé : le dessin commence (1 à 2 min)." : "Remarque envoyée : le robot corrige puis dessine.");
+}
+// (13/12) STORY-BOARD À VALIDER : une image par phrase, le plan choisi par le réalisateur ; l'auteur garde ou change
+async function ouvrirPlanches(fichier) {
+  const c = conn(); if (!c.repo || !c.token) return toast("Il faut la clé GitHub (Réglages).");
+  const r = await fetch(`https://api.github.com/repos/${c.repo}/contents/planches-${fichier}?ref=avancement&t=${Date.now()}`,
+    { headers: { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github.raw+json" } });
+  if (!r.ok) return toast("Le story-board n'est pas encore prêt : réessaie dans une minute.");
+  const d = await r.json();
+  plEnCours = { fichier, d };
+  $("#pl-intro").innerHTML = `${esc(d.titre_sujet || d.titre_video || "")} · tour ${d.tour} · ${d.regles || 0} règles du réalisateur appliquées.<br>
+    Chaque ligne = une phrase de la voix. Tu peux changer ${d.motion ? "l'animation" : "le plan"} ou écrire ce que tu veux voir (ex. ${d.motion ? "« montre le compteur des morts »" : "« plus de cavaliers », « reste sur la carte »"}).
+    Sans réponse, la vidéo est dessinée telle quelle vers ${new Date(new Date(d.attente_depuis).getTime() + (d.minutes || 0) * 60e3).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}.`;
+  const options = (actuel) => (d.motion ? [] : [`<option value="carte"${actuel === "carte" ? " selected" : ""}>🗺️ Rester sur la carte</option>`])
+    .concat((d.catalogue || []).map(p => `<option value="${esc(p.code)}"${p.code === actuel ? " selected" : ""}>${esc(p.nom)}</option>`)).join("");
+  $("#pl-lignes").innerHTML = (d.lignes || []).map(L => {
+    const fige = L.plan === "accroche" || L.plan === "question";
+    return `<div class="carte" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:10px">
+      ${L.image ? `<img src="${L.image}" alt="" style="width:110px;border-radius:8px;flex:none">` : `<div style="width:110px;height:196px;border-radius:8px;background:#1b2540;flex:none"></div>`}
+      <div style="flex:1;min-width:0">
+        <div class="muted petit">Phrase ${L.k + 1}${L.lieu ? ` · 📍 ${esc(L.lieu)}` : ""}${L.direction ? ` · ${esc(L.direction)}` : ""}</div>
+        <div style="margin:4px 0 6px">« ${esc(L.texte)} »</div>
+        <div><b>${esc(L.nom)}</b> <span class="muted petit">— ${esc(L.voit)}</span></div>
+        ${fige ? "" : `<select class="pl-plan" data-k="${L.k}" data-avant="${esc(L.plan)}" style="margin-top:6px;max-width:100%">${options(L.plan)}</select>
+        <input class="pl-rem" data-k="${L.k}" placeholder="Ta remarque sur ce plan (facultatif)" value="${esc(L.remarque || "")}" style="margin-top:6px;width:100%">`}
+      </div></div>`;
+  }).join("");
+  $("#planches").showModal();
+}
+function validerPlanches(ok) {
+  if (!plEnCours) return;
+  const plans = {}, remarques = {};
+  document.querySelectorAll("#pl-lignes .pl-plan").forEach(x => { if (x.value !== x.dataset.avant) plans[x.dataset.k] = x.value; });
+  document.querySelectorAll("#pl-lignes .pl-rem").forEach(x => { if (x.value.trim()) remarques[x.dataset.k] = x.value.trim(); });
+  if (!ok && !Object.keys(plans).length && !Object.keys(remarques).length) return toast("Change au moins un plan ou écris une remarque.");
+  $("#planches").close();
+  commande("valider_scenario", plEnCours.fichier, JSON.stringify(ok ? { ok: true } : { ok: false, plans, remarques }),
+    ok ? "Validé : la vidéo est dessinée (quelques minutes)." : "Changements envoyés : le nouveau story-board arrive dans 2 à 3 min.");
 }
 async function suivre(nouvelle) {
   if (nouvelle) demandeLe = Date.now();

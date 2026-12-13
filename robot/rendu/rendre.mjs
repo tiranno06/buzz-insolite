@@ -108,6 +108,7 @@ async function imagesFixes(temps, dossier) {   // une image (540 × 960) à chaq
   const cdp = await page.context().newCDPSession(page);
   for (const [k, t] of temps.entries()) {
     await page.evaluate(x => window.rendre(x), Math.round(t * IPS) / IPS);
+    if (process.env.DEBUG_RENDU) console.log(t, await page.evaluate(() => JSON.stringify(globalThis.__plongee || null)));
     const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 80,
       clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 0.5 } });
     fs.writeFileSync(path.join(dossier, `img${String(k).padStart(2, "0")}.jpg`), Buffer.from(data, "base64"));

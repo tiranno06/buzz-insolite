@@ -1635,3 +1635,5 @@ export async function creer3d(sc, couche, T) {
     cx.clearRect(0, 0, W, H); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high"; cx.drawImage(R.domElement, 0, 0, W, H);
   };
 }
+// (13/12) briques partagées avec les PLONGÉES des vidéos d'histoire (plongee.js)
+export { moteur as moteurRendu, prechargerModeles, modele, modelePret, poseAnimal, chargerCiel };

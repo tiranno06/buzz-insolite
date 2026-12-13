@@ -83,6 +83,7 @@ jobs:
         machine: ${{ fromJSON(needs.plan.outputs.plan) }}
     env:
       MACHINE: ${{ matrix.machine.k }}
+      ORIGINE: ${{ inputs.origine }}             # (13/12) « site » = l'auteur valide le story-board avant le dessin
       SIMULATION: ${{ inputs.simulation || '0' }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

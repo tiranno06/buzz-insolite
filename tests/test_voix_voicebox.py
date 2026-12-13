@@ -88,7 +88,7 @@ class TestValidationScenario(unittest.TestCase):
         with mock.patch.object(avancement, "repondre_validation") as r, \
                 mock.patch.dict(os.environ, {"ACTION": "valider_scenario", "ID": "av-123-1.json", "TEXTE": '{"ok": false, "remarque": "plus large"}'}):
             commande.main()
-            r.assert_called_once_with("av-123-1.json", False, "plus large")
+            r.assert_called_once_with("av-123-1.json", False, "plus large", None, None)
 
 
 if __name__ == "__main__":

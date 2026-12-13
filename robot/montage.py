@@ -406,6 +406,17 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
             print(f"  🔲 {d['detail']} (à {d['t']:.1f} s)")
     except Exception as e:
         print(f"  🔲 boîtes des textes non relevées ({str(e)[:100]})")
+    # (13/12) STORY-BOARD À VALIDER (niches lancées depuis le site) : une image par phrase sur le site, l'auteur change les
+    # plans ou écrit une remarque, le réalisateur refait la mise en scène ; pas de réponse = dessin tel quel
+    try:
+        from . import validation_plans as VP
+        if VP.doit_valider(script):
+            nouveau = VP.boucle(script, lambda: realisateur.pour_rendu(script["animation"], script, debuts, mots, total,
+                                                                      script.get("source_courte", "")), debuts, dossier, print)
+            if nouveau:
+                sb = nouveau
+    except Exception as e:
+        print(f"  🎬 story-board à valider : impossible ({str(e)[:120]}), dessin tel quel")
     # (28/11) APERÇU EN DIRECT sur le site : le storyboard part tout de suite (avant le rendu) ; le site le fait jouer dans
     # le navigateur avec le même moteur 3D, à la version exacte du code (GITHUB_SHA)
     sb["moteur"] = os.environ.get("GITHUB_SHA", "main")

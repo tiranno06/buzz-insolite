@@ -1,0 +1,241 @@
+"""(13/12) Réalisateur des vidéos d'histoire : plongées 3D sur l'action, retour à la carte, story-board validé par l'auteur.
+Rejeu sur le vrai texte des Mongols (tests/donnees/rejeu_mongols_plans), sans réseau ni IA."""
+import copy
+import gzip
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+
+from robot import plans_histoire as PH
+from robot import validation_plans as VP
+
+ICI = os.path.dirname(__file__)
+
+
+def donnees():
+    with gzip.open(os.path.join(ICI, "donnees", "rejeu_mongols_plans", "donnees.json.gz"), "rt", encoding="utf-8") as f:
+        d = json.load(f)
+    return d["script"], d["anim"], d["lieux"]
+
+
+def mise_en_scene(script, anim, lieux):
+    with mock.patch.object(PH, "lieu_de_phrase", lambda k, *a, **kw: lieux.get(str(k))):
+        return PH.mettre_en_scene(anim, script, lambda *a: None, relief_reel=False)
+
+
+def couvertes(anim):
+    """Phrases montrées par une carte ou une plongée."""
+    out = set()
+    for s in anim["scenes"]:
+        if s.get("type") in ("carte", "plongee"):
+            out.update(s.get("phrases") or [])
+    return out
+
+
+class TestPlanDeChaquePhrase(unittest.TestCase):
+    def test_plans_reconnus(self):
+        self.assertEqual(PH.plan_de("Ses cavaliers assiègent Pékin et rasent la ville", 3, 10), "siege")
+        self.assertEqual(PH.plan_de("Son fidèle général Djebé galope vers l'ouest", 3, 10), "chevauchee")
+        self.assertIsNone(PH.plan_de("Ce cavalier a-t-il forgé le monde moderne ?", 9, 10))   # D5 : la question reste sur la carte
+
+    def test_annees_relatives(self):
+        a = PH.annees_des_phrases(["En 1210, il attaque.", "Cinq ans plus tard, Pékin tombe.", "L'année suivante, il repart."])
+        self.assertEqual(a, [1210, 1215, 1216])
+
+    def test_direction(self):
+        self.assertEqual(PH.direction_dite("Djebé galope vers l'ouest"), 270)
+        self.assertEqual(PH.nom_du_cap(270), "L'OUEST")
+
+    def test_regles_nombreuses(self):
+        self.assertGreaterEqual(len(PH.REGLES), 40)
+        self.assertEqual(len({r[0] if isinstance(r, (list, tuple)) else r.get("code") for r in PH.REGLES}), len(PH.REGLES))
+
+
+class TestMiseEnScene(unittest.TestCase):
+    def setUp(self):
+        self.script, self.anim, self.lieux = donnees()
+
+    def test_plongees_sur_l_action(self):
+        anim = mise_en_scene(self.script, copy.deepcopy(self.anim), self.lieux)
+        pl = [s for s in anim["scenes"] if s.get("type") == "plongee"]
+        self.assertGreaterEqual(len(pl), 8)
+        self.assertEqual(pl[0]["plan"], "accroche")
+        self.assertEqual(anim["scenes"][-1]["type"], "question")           # la question reste à la fin
+        n = len(self.script["phrases"])
+        self.assertEqual(couvertes(anim), set(range(n - 1)) | (couvertes(anim) & {n - 1}))   # aucune phrase oubliée
+        siege = next(s for s in pl if s["plan"] == "siege")
+        self.assertTrue(siege["titre_lieu"])
+        self.assertFalse(pl[0]["annee"])                                    # l'accroche ne montre pas d'année
+        # D4 : jamais plus de 5 plongées de suite
+        ks = sorted(s["phrases"][0] for s in pl)
+        suite, plus_longue = 1, 1
+        for a, b in zip(ks, ks[1:]):
+            suite = suite + 1 if b == a + 1 else 1
+            plus_longue = max(plus_longue, suite)
+        self.assertLessEqual(plus_longue, 5)
+
+    def test_retour_a_la_carte_qui_grandit(self):
+        anim = mise_en_scene(self.script, copy.deepcopy(self.anim), self.lieux)
+        sc = anim["scenes"]
+        for i, s in enumerate(sc[:-1]):
+            if s.get("type") == "plongee" and s["part"] < 1:
+                suiv = sc[i + 1]
+                self.assertEqual(suiv.get("type"), "carte")
+                self.assertTrue(suiv.get("_remontee"))                       # C2 : on remonte du lieu vers la carte
+                self.assertTrue(suiv.get("cadre_avant"))
+
+    def test_deux_fois_meme_resultat(self):
+        """F2 : une 2e mise en scène (choix de l'auteur) repart des cartes d'origine : jamais de phrase perdue."""
+        anim = mise_en_scene(self.script, copy.deepcopy(self.anim), self.lieux)
+        une = json.dumps(anim["scenes"], sort_keys=True)
+        anim = mise_en_scene(self.script, anim, self.lieux)
+        self.assertEqual(json.dumps(anim["scenes"], sort_keys=True), une)
+
+    def test_choix_de_l_auteur(self):
+        anim = mise_en_scene(self.script, copy.deepcopy(self.anim), self.lieux)
+        avant = {s["phrases"][0]: s["plan"] for s in anim["scenes"] if s.get("type") == "plongee"}
+        k_siege = next(k for k, c in avant.items() if c == "siege")
+        k_libre = next(k for k in range(1, len(self.script["phrases"]) - 1) if k not in avant and str(k) in self.lieux or
+                       (k not in avant and k > 0))
+        change = PH.appliquer_choix(self.script, {"plans": {str(k_siege): "carte"},
+                                                  "remarques": {str(k_libre): "je veux voir la bataille"}})
+        self.assertTrue(change)
+        self.lieux.setdefault(str(k_libre), dict(nom="Ici", lat=45.0, lon=90.0, source="test"))
+        anim = mise_en_scene(self.script, anim, self.lieux)
+        apres = {s["phrases"][0]: s for s in anim["scenes"] if s.get("type") == "plongee"}
+        self.assertNotIn(k_siege, apres)                                     # « rester sur la carte »
+        self.assertEqual(apres[k_libre]["plan"], "bataille")                 # la remarque choisit le plan
+        self.assertEqual(apres[k_libre]["remarque"], "je veux voir la bataille")
+        n = len(self.script["phrases"])
+        self.assertTrue(set(range(n - 1)) <= couvertes(anim))
+        self.assertFalse(PH.appliquer_choix(self.script, {"plans": {str(k_siege): "carte"}}))   # rien de neuf
+
+    def test_resume_pour_le_site(self):
+        anim = mise_en_scene(self.script, copy.deepcopy(self.anim), self.lieux)
+        L = PH.resume(anim, self.script)
+        self.assertEqual(len(L), len(self.script["phrases"]))
+        self.assertEqual(L[0]["plan"], "accroche")
+        self.assertEqual(L[-1]["plan"], "question")
+        codes = {c["code"] for c in PH.catalogue()}
+        self.assertIn("siege", codes)
+        self.assertNotIn("accroche", codes)
+
+
+class TestStoryboardAValider(unittest.TestCase):
+    def test_seulement_depuis_le_site(self):
+        s = dict(format="histoire", valider_plans=180)
+        self.assertTrue(VP.doit_valider(s, "site"))
+        self.assertFalse(VP.doit_valider(s, ""))                             # création automatique : jamais d'attente
+        self.assertFalse(VP.doit_valider(dict(s, valider_plans=0), "site"))
+        self.assertFalse(VP.doit_valider(dict(s, format="buzz"), "site"))
+        self.assertFalse(VP.doit_valider(dict(s, _plans_valides=True), "site"))
+
+    def test_instants_dans_la_plongee(self):
+        sb = dict(duree=12, scenes=[dict(type="plongee", phrases=[0], debut=0), dict(type="carte", phrases=[0, 1], debut=2.0),
+                                    dict(type="plongee", phrases=[2], debut=6.0), dict(type="carte", phrases=[2], debut=8.0),
+                                    dict(type="question", phrases=[3], debut=10.0)])
+        t = VP.instants(sb, [0, 3, 6, 10], 4)
+        self.assertEqual(len(t), 3)                                          # pas d'image pour la question
+        self.assertTrue(0 < t[0] < 2.0)                                      # au milieu de la plongée de l'accroche
+        self.assertTrue(3 <= t[1] < 6)
+        self.assertTrue(6 < t[2] < 8.0)
+
+    def test_boucle_sans_reponse_dessine_tel_quel(self):
+        script = dict(format="histoire", valider_plans=10, phrases=[dict(ecrit="a"), dict(ecrit="b")],
+                      animation=dict(style="histoire", scenes=[]))
+        sb = dict(duree=4, scenes=[])
+        with mock.patch("robot.realisateur.apercus", return_value=[]), \
+             mock.patch("robot.avancement.publier_planches", return_value=True) as pub, \
+             mock.patch("robot.avancement.attendre_reponse", return_value=None):
+            r = VP.boucle(script, lambda: sb, [0, 2], tempfile.mkdtemp(), lambda *a: None)
+        self.assertIsNone(r)
+        self.assertTrue(script["_plans_valides"])
+        self.assertEqual(pub.call_count, 1)
+
+    def test_boucle_applique_les_choix(self):
+        s0, anim, lieux = donnees()
+        anim = mise_en_scene(s0, copy.deepcopy(anim), lieux)
+        script = dict(s0, valider_plans=30, animation=anim)
+        k_siege = next(s["phrases"][0] for s in anim["scenes"] if s.get("plan") == "siege")
+        reponses = iter([{"ok": False, "plans": {str(k_siege): "carte"}}, {"ok": True}])
+        compte = {"sb": 0}
+
+        def refaire():
+            compte["sb"] += 1
+            return dict(duree=60, scenes=[])
+        with mock.patch("robot.realisateur.apercus", return_value=[]), \
+             mock.patch("robot.avancement.publier_planches", return_value=True) as pub, \
+             mock.patch("robot.avancement.attendre_reponse", side_effect=lambda *a, **k: next(reponses)), \
+             mock.patch.object(PH, "lieu_de_phrase", lambda k, *a, **kw: lieux.get(str(k))):
+            r = VP.boucle(script, refaire, [i * 4 for i in range(len(s0["phrases"]))], tempfile.mkdtemp(), lambda *a: None)
+        self.assertIsNotNone(r)
+        self.assertEqual(pub.call_count, 2)                                  # 2e story-board publié après les changements
+        self.assertNotIn(k_siege, {s["phrases"][0] for s in script["animation"]["scenes"] if s.get("type") == "plongee"})
+
+
+class TestStoryboardEtSi(unittest.TestCase):
+    PHRASES = ["Et si la Lune disparaissait demain ?", "Tout de suite, les marées baisseraient des deux tiers.",
+               "Les nuits deviendraient beaucoup plus sombres.", "En quelques années, l'axe de la Terre se mettrait à osciller.",
+               "Les saisons deviendraient folles.", "Des millions d'espèces perdraient leurs repères.",
+               "Et toi, tu regarderais encore le ciel la nuit ?"]
+
+    def script(self):
+        from robot import explication as EX
+        s = dict(format="et_si", titre="Et si la Lune disparaissait ?", famille="science",
+                 phrases=[dict(ecrit=t, duree=4.0, uid=i) for i, t in enumerate(self.PHRASES)])
+        with mock.patch("robot.ia.demander_json", side_effect=RuntimeError("sans IA")):
+            s["animation"] = EX.realiser(s, [], lambda *a: None)
+        return s
+
+    def test_lignes_et_choix(self):
+        s = self.script()
+        L = VP.lignes_motion(s["animation"], s)
+        self.assertEqual(len(L), len(self.PHRASES))
+        self.assertEqual(L[-1]["plan"], "question")
+        self.assertTrue(all(x["nom"] for x in L))
+        doc = VP.contenu(s, s["animation"], {}, 1, 30, "x")
+        self.assertTrue(doc["motion"])
+        codes = {c["code"] for c in doc["catalogue"]}
+        self.assertIn("chronologie", codes)
+        with mock.patch("robot.ia.demander_json", side_effect=RuntimeError("sans IA")):
+            ok = VP.appliquer(s, {"plans": {"2": "contraste"}, "remarques": {"4": "montre les saisons qui changent"}}, lambda *a: None)
+        self.assertTrue(ok)
+        self.assertEqual(s["_remarques_auteur"]["4"], "montre les saisons qui changent")
+        sc = next(x for x in s["animation"]["scenes"] if x["type"] == "explication")
+        self.assertEqual(sorted(k for p in sc["planches"] for k in p["phrases"]), list(range(len(self.PHRASES) - 1)))
+        with mock.patch("robot.ia.demander_json", side_effect=RuntimeError("sans IA")):
+            self.assertFalse(VP.appliquer(s, {"remarques": {"4": "montre les saisons qui changent"}}, lambda *a: None))
+
+
+@unittest.skipUnless(shutil.which("node") and os.path.isdir(os.path.join(ICI, "..", "robot", "rendu", "node_modules")),
+                     "node et robot/rendu/node_modules nécessaires")
+class TestPlongeeDessinee(unittest.TestCase):
+    def test_une_image_de_chaque_plongee(self):
+        """Chaque plan sait se dessiner (aucune erreur dans la page)."""
+        dossier = tempfile.mkdtemp()
+        scenes, t, debuts = [], 0.0, []
+        for code in ("chevauchee", "siege", "bataille", "mort", "apogee", "partage", "flotte", "couronnement"):
+            scenes.append(dict(type="plongee", phrases=[len(debuts)], debut=t, plan=code, variante=0, camera=PH.PLANS[code]["camera"],
+                               lieu=dict(nom="Test", lat=45.0, lon=100.0), biome="steppe", relief=None, cap=270, direction="",
+                               moment=PH.PLANS[code]["moment"], couleur="rouge", adversaire="bleu", armee=200, moderne=False,
+                               asie_est=True, titre_lieu="TEST", annee="1215", part=1, remarque="", sans_voile=True))
+            debuts.append(t)
+            t += 3.0
+        sb = dict(ips=30, duree=t, titre="Essai", lieu_date="", source="", scenes=scenes, mots=[], chrono=[])
+        f = os.path.join(dossier, "sb.json")
+        with open(f, "w") as fh:
+            json.dump(sb, fh)
+        temps = ",".join(f"{d + 1.5:.2f}" for d in debuts)
+        r = subprocess.run(["node", os.path.join(ICI, "..", "robot", "rendu", "rendre.mjs"), f, dossier, "--images", temps],
+                           capture_output=True, text=True, timeout=600)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        for k in range(len(debuts)):
+            self.assertGreater(os.path.getsize(os.path.join(dossier, f"img{k:02d}.jpg")), 20000)
+
+
+if __name__ == "__main__":
+    unittest.main()

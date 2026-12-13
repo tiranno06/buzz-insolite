@@ -2052,3 +2052,43 @@ L'auteur trouvait la voix « trop molle ». `outils/voix_energiques.py` + workfl
 puis Qwen3 0.6B les imite sur 2 phrases des Mongols comme dans une vraie vidéo (+ voix actuelle et Pocket pour comparer) ;
 extraits en artefact de la tâche. Choisie : **`qwen-epique`** (référence `sons/voix/narrateur_epique.wav` + son texte dans
 `references.json`), voix par défaut (`commun`, `reglages.json`, site, essai de la nuit). Le narrateur posé reste au choix.
+
+## Réalisateur des vidéos d'histoire : plongées 3D sur l'action + story-board à valider (13/12, l'auteur : « à chaque action, un gros zoom réaliste », « valider les plans d'abord », « fait tout »)
+Constat sur la vidéo des Mongols du 13/12 (85 s, 49/100) : presque toute la vidéo sur la carte du monde, année bloquée à 1210
+pendant « cinq ans plus tard ». Pour TOUTES les vidéos d'histoire :
+- **Le réalisateur** (`robot/plans_histoire.py`) : catalogue de 21 PLANS (`PLANS` : accroche, chevauchée, invasion, siège,
+  bataille, soumission, rassemblement, couronnement, mort du chef, partage, fondation, traversée, flotte, enfance, apogée,
+  chute, commerce, révolte, épidémie, traité, carte), chacun avec ce qu'on voit, les mots qui le déclenchent (`plan_de`,
+  `ORDRE`), sa caméra, son son et son importance ; **livre de 43 règles** (`REGLES`, codes A accroche, B fidélité aux faits,
+  C transitions, D rythme, E son, F auteur) : accroche = charge de cavalerie droit vers la caméra puis envol jusqu'à la carte
+  (A1, A2), jamais plus de 5 plongées de suite (D4), 80 % des phrases au plus (D3), une plongée trop courte (< 2,6 s) couvre
+  toute sa phrase (D1), la question reste sur la carte (D5), l'année de chaque phrase (« cinq ans plus tard » → 1215,
+  `annees_des_phrases`, B4 corrige l'horloge), le VRAI lieu (`lieu_de_phrase` : ville de la carte → bataille racontée →
+  GeoNames / Pleiades → territoire nommé de l'époque `lieu_par_territoire` → centre du territoire), la direction dite
+  (« vers l'ouest » → les cavaliers galopent vers la gauche de l'écran, carton rouge « ← VERS L'OUEST »), le décor d'après
+  le lieu (`biome` : steppe, désert, plaine, forêt, montagne, neige, côte, rivière ; vrai relief sur GitHub), armée moderne
+  après 1870. `mettre_en_scene` découpe chaque carte autour des plongées : la carte zoome ×16 sur le lieu (`plonge_fin`),
+  la plongée joue l'action, puis la carte reprend ZOOMÉE sur le lieu et recule (`_remontee`, `cadre_avant`) pendant que le
+  territoire grandit ; elle repart TOUJOURS des cartes d'origine (`anim["_avant_plongees"]`) : rejouable autant de fois que
+  l'auteur change d'avis. Le globe d'ouverture disparaît quand il y a une accroche.
+- **Plongées 3D** (`robot/rendu/plongee.js`, scène de BASE `plongee`) : terrain du biome (bruit aplati près de l'action, vrai
+  relief mêlé, eau), armées en instances (cheval + cavalier + jambes au galop, lances, bannières, poussière), ville fortifiée
+  (murs, créneaux, tours à toit de pagode en Asie de l'Est, 140 maisons, palais, porte qui s'ouvre, incendies), yourtes,
+  campement, catapultes, volées de flèches, navires ; une caméra par plan (charge, envol, travelling de 3/4 avant,
+  survol, orbite, approche, bataille qui tremble au choc, descente, contre-plongée) qui descend du ciel au début et remonte
+  à la fin ; carton du lieu (nom, année, direction). Sons des plans (`realisateur.sons_histoire` : galop, tambours + choc,
+  feu, foule, vent, rivière, marteau ; 24 sons au plus). `realisateur.pour_rendu` : `debut_part` (la carte reprend au
+  milieu de la phrase).
+- **Story-board à valider** (`robot/validation_plans.py`, réglage `video.valider_plans` 180 min, Réglages → « Story-board à
+  valider ») : seulement les vidéos des niches lancées DEPUIS LE SITE (`ORIGINE=site`, creer.yml), jamais la création
+  automatique. Juste avant le dessin (`montage.monter_anime`) : une image fixe par phrase (`instants` : au milieu de la
+  plongée, sinon de la phrase), petites vignettes JPEG (240 px) + le plan de chaque phrase → fichier `planches-av-…` de la
+  branche avancement (`avancement.publier_planches`, republié toutes les 80 min) ; la barre d'avancement montre « 🎬 À toi :
+  voir et valider le story-board » → fenêtre `#planches` du site (image, texte, plan, liste des plans, remarque) →
+  « ✅ Fabriquer la vidéo » ou « 🔁 Appliquer mes changements » (ordre `valider_scenario` avec `plans` / `remarques`,
+  `avancement.attendre_reponse` n'accepte qu'une réponse postérieure au story-board). Histoire : `plans_histoire.appliquer_choix`
+  (« rester sur la carte », un autre plan, une remarque qui nomme un plan : « je veux voir le siège ») puis nouvelle mise en
+  scène ; « Et si… ? » : `explication.refaire_selon_auteur` (une grande IA refait SEULEMENT les planches demandées, mêmes
+  contrôles, sinon planche sûre ; `NOMS_FORMES` = noms lisibles des animations). 6 tours au plus ; sans réponse = dessin tel
+  quel. Les choix restent dans le script (`_plans_auteur`, `_remarques_auteur`). Tests : `tests/test_plans_histoire.py`
+  (vrai texte des Mongols dans `tests/donnees/rejeu_mongols_plans`, chaque plan dessiné par node).

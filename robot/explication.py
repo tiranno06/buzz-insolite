@@ -1027,7 +1027,7 @@ def sans_vide(planches):
     return out
 
 
-def refaire_planches(script, ks, journal=print):
+def refaire_planches(script, ks, journal=print, remplacements=None):
     """(Nvidia r4 du 05/12 : la réparation a réécrit la phrase sur Trump, mais la planche « 🏛️ DONALD » est restée à l'écran
     sous la nouvelle phrase) : les planches des phrases `ks` (texte changé, image fautive) sont REFAITES d'après le texte
     d'aujourd'hui ; les autres phrases de la même planche la gardent. Vrai si quelque chose a changé."""
@@ -1040,6 +1040,7 @@ def refaire_planches(script, ks, journal=print):
     if sc is None or not ks:
         return False
     sures = {pl["phrases"][0]: pl for pl in secours(script)}
+    sures.update({int(k): v for k, v in (remplacements or {}).items()})       # (13/12) planches voulues par l'auteur
     sans_num = lambda c: re.sub(r"^\d+\s*·\s*", "", str(c or ""))
     gardees = []
     for pl in sc.get("planches") or []:
@@ -1049,7 +1050,8 @@ def refaire_planches(script, ks, journal=print):
     for k in sorted(ks):
         voisin = next((p for p in gardees if p["phrases"] and abs(p["phrases"][0] - k) <= 1), None)
         gardees.append(dict(sures[k], chapitre=(voisin or {}).get("chapitre", "")))
-        journal(f"  🎞️ planche de la phrase {k + 1} refaite d'après le nouveau texte ({sures[k]['forme']})")
+        journal(f"  🎞️ planche de la phrase {k + 1} refaite ({sures[k]['forme']}"
+                + (", demandée par l'auteur)" if k in (remplacements or {}) else ", d'après le nouveau texte)"))
     gardees.sort(key=lambda p: p["phrases"][0])
     sc["planches"] = numeroter(appliquer_recette(fusionner_identiques(bilan_affiche(couvrir(gardees, script), script, journal)), script))
     sc["phrases"] = list(range(n - 1))
@@ -1057,6 +1059,43 @@ def refaire_planches(script, ks, journal=print):
         if x.get("type") == "question":
             x["phrases"] = [n - 1]
     return True
+
+
+NOMS_FORMES = {"personne": "Personne qui parle", "duree": "Horloge (durée)", "lieu": "Lieu (pictogramme et cartes)",
+               "contraste": "Avant ✗ / après ✓", "duel": "Duel (face à face)", "trajet": "Trajet (A → B)",
+               "reseau": "Réseau (qui est lié à qui)", "audition": "Audition (tribune)", "argent": "Argent (compteur)",
+               "document": "Document qui s'écrit", "chronologie": "Frise du temps", "mot": "Mots forts en très grand",
+               "puce": "Puce électronique", "serveurs": "Serveurs", "objet": "Objet géant (pictogramme 3D)",
+               "flux": "Flux (ce qui circule)", "bourse": "Bourse (hausse / baisse)", "chiffres": "Chiffres clés",
+               "liste": "Liste"}
+
+
+def refaire_selon_auteur(script, choix, journal=print):
+    """(13/12) STORY-BOARD « ET SI… ? » VALIDÉ PAR L'AUTEUR : `choix` = {phrase: (forme voulue ou "", remarque)}. Une grande
+    IA refait SEULEMENT ces planches (même consigne, mêmes contrôles `valider` : rien d'inventé) ; une planche refusée ou
+    d'une autre forme que celle demandée = planche sûre de `secours`. Vrai si quelque chose a changé."""
+    n = len(script["phrases"])
+    choix = {int(k): v for k, v in (choix or {}).items() if str(k).isdigit() and 0 <= int(k) < n - 1}
+    if not choix:
+        return False
+    texte = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))
+    lignes = "\n".join(f"- phrase {k} : " + (f"forme « {f} » ; " if f else "") + (f"remarque de l'auteur : {r}" if r else "")
+                       for k, (f, r) in sorted(choix.items()))
+    demande = (f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\n{texte_recette(script)}\n\n"
+               f"L'AUTEUR A REGARDÉ LE STORY-BOARD ET DEMANDE DE REFAIRE CES PLANCHES (une planche par phrase demandée, rien "
+               f"d'autre ; respecte la forme demandée ; la remarque dit ce qu'il veut voir, sans rien inventer) :\n{lignes}")
+    neuves = {}
+    try:
+        rr, fournisseur = ia.demander_json(CONSIGNE, demande, temperature=0.3, max_tokens=2500, journal=lambda *a: None, grand=True)
+        for pl in valider(rr.get("planches") or [], script, journal):
+            ks = [k for k in pl["phrases"] if k in choix]
+            if len(ks) == len(pl["phrases"]) and (not choix[ks[0]][0] or pl["forme"] == choix[ks[0]][0]):
+                for k in ks:
+                    neuves.setdefault(k, dict(pl, phrases=[k]))
+        journal(f"  🎞️ planches refaites à ta demande : {len(neuves)}/{len(choix)} par l'IA ({fournisseur})")
+    except Exception as e:
+        journal(f"  🎞️ IA indisponible pour refaire les planches ({str(e)[:60]}) : planches sûres d'après le texte")
+    return refaire_planches(script, list(choix), journal, remplacements=neuves)
 
 
 def bilan_affiche(planches, script, journal=print):

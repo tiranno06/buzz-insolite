@@ -578,6 +578,11 @@ def realiser(script, articles=(), journal=print, sujet=None):
     source = "Sources : " + ", ".join(dict.fromkeys(noms)) if noms else ""
     anim = storyboard(cartes, script, (brut or {}).get("titre") if isinstance(brut, dict) else "",
                       (brut or {}).get("zone") if isinstance(brut, dict) else "", source)
+    try:                                             # (13/12) le RÉALISATEUR : plongées sur l'action entre les cartes
+        from . import plans_histoire
+        anim = plans_histoire.mettre_en_scene(anim, script, journal, sujet)
+    except Exception as e:
+        journal(f"  🎬 plongées impossibles ({str(e)[:120]}) : cartes seules")
     journal("  🗺️ cartes : " + " · ".join(f"{nom_annee(c['annee'])} ({len(c['phrases'])} ph., "
                                           f"{', '.join(t['nom'] for t in c['territoires'][:3]) or 'aucun territoire'})" for c in cartes))
     return anim

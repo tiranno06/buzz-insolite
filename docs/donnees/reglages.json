@@ -31,7 +31,8 @@
   "echelle_3d": 0.6667,
   "qwen_modele": "0.6B",
   "qwen_clonage": "complet",
-  "valider_scenario": 0
+  "valider_scenario": 0,
+  "valider_plans": 180
  },
  "publication": {
   "mode": "auto",
