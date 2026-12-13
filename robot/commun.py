@@ -60,7 +60,7 @@ REGLAGES_DEFAUT = {
         "alertes": True,                              # (05/12) alertes officielles USGS / GDACS comme sujets
         "actif": True,                                # (12/12) faux = plus aucun relevé de l'actualité (chaîne passée aux niches)
     },
-    "video": {"style": "anime", "voix": "qwen-epique", "qwen_modele": "0.6B", "qwen_clonage": "complet", "valider_scenario": 0, "valider_plans": 180, "vitesse": 0.75, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False, "carte": True,
+    "video": {"style": "anime", "voix": "qwen-epique", "qwen_modele": "0.6B", "qwen_clonage": "complet", "valider_scenario": 0, "valider_plans": 0, "vitesse": 0.75, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False, "carte": True,
               "images_generiques": False,
               "citations": True, "citations_nombre": 12, "citations_photos": 6,
               "rendu_machines": 12,        # (28/11) rendu 3D réparti sur N machines GitHub (au plus : les places libres) (1 = tout sur la même machine)

@@ -2079,8 +2079,8 @@ pendant « cinq ans plus tard ». Pour TOUTES les vidéos d'histoire :
   à la fin ; carton du lieu (nom, année, direction). Sons des plans (`realisateur.sons_histoire` : galop, tambours + choc,
   feu, foule, vent, rivière, marteau ; 24 sons au plus). `realisateur.pour_rendu` : `debut_part` (la carte reprend au
   milieu de la phrase).
-- **Story-board à valider** (`robot/validation_plans.py`, réglage `video.valider_plans` 180 min, Réglages → « Story-board à
-  valider ») : seulement les vidéos des niches lancées DEPUIS LE SITE (`ORIGINE=site`, creer.yml), jamais la création
+- **Story-board à valider** (`robot/validation_plans.py`, réglage `video.valider_plans` en minutes, Réglages → « Story-board à
+  valider » ; **COUPÉ par défaut depuis le 13/12, choix de l'auteur : `valider_plans` 0 = la vidéo se fabrique sans attendre**) : seulement les vidéos des niches lancées DEPUIS LE SITE (`ORIGINE=site`, creer.yml), jamais la création
   automatique. Juste avant le dessin (`montage.monter_anime`) : une image fixe par phrase (`instants` : au milieu de la
   plongée, sinon de la phrase), petites vignettes JPEG (240 px) + le plan de chaque phrase → fichier `planches-av-…` de la
   branche avancement (`avancement.publier_planches`, republié toutes les 80 min) ; la barre d'avancement montre « 🎬 À toi :

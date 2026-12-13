@@ -907,7 +907,7 @@ function remplirReglages() {
   $("#r-carte-style").value = ["parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "relief";
   $("#r-voix").value = ["qwen-epique", "qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-epique";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.75;
-  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-valider-plans").value = String(V.valider_plans ?? 180); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
+  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-valider-plans").value = String(V.valider_plans ?? 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;
   const MH = (D["stats.json"] || {}).meilleures_heures || [];
   $("#r-heures-stats").textContent = MH.length ? `Meilleures heures d'après tes vidéos : ${MH.join(" et ")}.` : "Les statistiques n'ont pas encore assez de vidéos (2 par heure au moins).";
