@@ -1,0 +1,51 @@
+name: Bibliothèques de dessins libres
+
+# (13/12, l'auteur : « télécharge entièrement et complètement toutes ces bibliothèques de dessins libres ») Chaque
+# bibliothèque à licence commerciale (game-icons, Fluent Emoji, Noto, Twemoji, OpenMoji, Iconify, Kenney, milsymbol,
+# drapeaux, symboles de carte, polices d'histoire, emojis animés…) est copiée EN ENTIER depuis sa source officielle par
+# outils/bibliotheques_dessins.py, puis déposée dans la Release « dessins » avec catalogue.json (licence et crédit de chacune).
+on:
+  schedule:
+    - cron: "17 3 21 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Télécharger chaque bibliothèque en entier
+        run: python outils/bibliotheques_dessins.py /tmp/dessins
+      - name: Déposer dans la Release « dessins »
+        run: |
+          gh release view dessins >/dev/null 2>&1 || gh release create dessins --title "Bibliothèques de dessins libres" \
+            --notes "Copies complètes des bibliothèques de dessins libres (usage commercial permis). Licence et crédit de chacune : catalogue.json."
+          for f in /tmp/dessins/catalogue.json $(ls -S /tmp/dessins/*.zip); do
+            [ -f "$f" ] || continue
+            for essai in 1 2 3 4 5; do
+              if gh release upload dessins "$f" --clobber; then break; fi
+              [ "$essai" = 5 ] && { echo "::error::$(basename "$f") non envoyé"; exit 1; }
+              sleep $((60 * essai))
+            done
+            sleep 2
+          done
+      - name: Résumé
+        run: |
+          python - <<'P' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          c = json.load(open("/tmp/dessins/catalogue.json"))
+          print("| Bibliothèque | Licence | Taille |\n|---|---|---|")
+          for b in c["bibliotheques"]:
+              print(f"| {b['nom']} | {b['licence']} | {b['taille_mo']} Mo |")
+          for r in c["refus"]:
+              print(f"| ⚠️ {r['nom']} | introuvable | — |")
+          P

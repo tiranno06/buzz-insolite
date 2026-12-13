@@ -33,7 +33,8 @@
   "qwen_clonage": "complet",
   "valider_scenario": 0,
   "valider_plans": 0,
-  "rapide": true
+  "rapide": true,
+  "histoire_rendu": "motion"
  },
  "publication": {
   "mode": "auto",

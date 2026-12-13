@@ -310,3 +310,24 @@ class TestPlansFidelesSansClone(unittest.TestCase):
         self.assertNotIn("contre_plongee\": p.set", js)
         self.assertNotRegex(js, r"c\.z \+ \d+ - t \*")           # plus aucune poussée vers l'avant
         self.assertTrue(any(r[0] == "A10" for r in PH.REGLES))
+
+
+class TestMotion3D(unittest.TestCase):
+    """(13/12, l'auteur : « repasser sur ce style-là ») les plongées sont dessinées en « Motion 3D » : maquette illustrée
+    posée sur la vraie carte (robot/rendu/tableau.js) ; l'ancienne 3D reste au choix (video.histoire_rendu = "3d")."""
+
+    def test_motion_par_defaut(self):
+        from unittest import mock
+        with mock.patch("robot.commun.reglages", return_value={"video": {}}):
+            self.assertEqual(PH.rendu_histoire(), "motion")
+        with mock.patch("robot.commun.reglages", return_value={"video": {"histoire_rendu": "3d"}}):
+            self.assertEqual(PH.rendu_histoire(), "3d")
+
+    def test_chaque_plan_a_sa_maquette(self):
+        js = open(os.path.join(ICI, "..", "robot", "rendu", "tableau.js"), encoding="utf-8").read()
+        for code in PH.PLANS:
+            if code != "carte":
+                self.assertIn(f'"{code}"', js, code)
+        moteur = open(os.path.join(ICI, "..", "robot", "rendu", "moteur.js"), encoding="utf-8").read()
+        self.assertIn('sc.rendu === "3d" ? creerPlongee', moteur)
+        self.assertIn("EMOJIS_TABLEAU", moteur)

@@ -597,6 +597,15 @@ def choisir_plans(script, anim=None):
     return plans
 
 
+def rendu_histoire():
+    """(13/12, l'auteur) « motion » (défaut) = maquette illustrée sur la vraie carte (tableau.js) ; « 3d » = ancienne plongée 3D."""
+    try:
+        from .commun import reglages
+        return "3d" if (reglages().get("video") or {}).get("histoire_rendu") == "3d" else "motion"
+    except Exception:
+        return "motion"
+
+
 def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     """Pose les plongées entre les cartes. `anim` = storyboard de histoire.storyboard (modifié et renvoyé)."""
     if not isinstance(anim, dict) or anim.get("style") != "histoire" or script.get("_sans_plongees"):
@@ -683,7 +692,8 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
             titre_lieu="" if code == "accroche" else titre_lieu,
             annee="" if code == "accroche" or not isinstance(annee, int) else nom_annee(annee),
             part=P["part"], remarque=remarques.get(k, ""), sans_voile=True,
-            chef=_court(chef), cible=_court(cible) if _plat(cible) != _plat(titre_lieu) else "", composition=compo)
+            chef=_court(chef), cible=_court(cible) if _plat(cible) != _plat(titre_lieu) else "", composition=compo,
+            rendu=rendu_histoire())
         while signature(plongees[k]) in {signature(x) for j, x in plongees.items() if j != k}:
             plongees[k]["variante"] += 1                             # A9 : jamais un plan cloné
         precedent = lieu

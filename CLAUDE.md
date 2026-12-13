@@ -2128,3 +2128,29 @@ pour ~25 min de vrai travail. Réglage `video.rapide` (vrai par défaut, `princi
 2 tours au plus et 20 min au plus (`recit.TOURS_RAPIDE`, `BUDGET_RAPIDE_S`, la meilleure version gardée) ; étape
 « reparation » sautée (un défaut grave reste SIGNALÉ dans le bulletin, vidéo « à vérifier ») ; `reparation.relancer` ne
 refait jamais une vidéo toute seule. Mettre `rapide` à false pour revenir à l'ancien fonctionnement. Tests : `tests/test_mode_rapide.py`.
+
+## « MOTION 3D » pour l'Histoire : maquettes illustrées sur la vraie carte (13/12, l'auteur : « repasser sur ce style-là »)
+Les plongées en vraie 3D (plongee.js) sont remplacées par des TABLEAUX en motion design (`robot/rendu/tableau.js`,
+`creerTableau`) : la carte satellite autour du VRAI lieu (NASA Blue Marble) est couchée en perspective (vue de 3/4, horizon
+dans la brume, carte dessinée par bandes en Canvas 2D) et des figurines illustrées en relief (Fluent Emoji 3D, MIT : 🏇 🏰 🏯
+⛺ 🤴 👑 🔥 💥 ⛵ 🐪…) jouent l'action de la phrase, avec ombre au sol, galop qui sautille, fanions de la couleur de chaque
+armée, poussière, volées de flèches, feu et fumée, éclats au choc. Une recette par plan (accroche, chevauchée, invasion,
+siège, bataille, soumission, rassemblement, couronnement, mort, chute, partage, fondation, apogée, traversée, flotte,
+enfance, commerce, révolte, épidémie, traité) ; même choix de plan, mêmes acteurs, même composition, même variante que
+`plans_histoire.py` (rien n'a changé côté « quoi montrer »). Plan d'ensemble FIXE (A10) : la caméra glisse de côté, jamais
+de zoom ; nord vers l'horizon, est à droite (C4). Étiquettes jaune (chef) / rouge (cible), carton du lieu, flash d'entrée.
+Sans carte graphique : 20 images fixes (une par plan) en 8 s, démarrage compris. Réglage `video.histoire_rendu` : « motion » (défaut) ou « 3d »
+(`plans_histoire.rendu_histoire` → `sc.rendu`, `TYPES.plongee` de moteur.js). Emojis préchargés (`EMOJIS_TABLEAU`).
+⚠️ Les Fluent Emoji regardent vers la GAUCHE : une figurine qui va vers l'est est retournée (`flip`). Tests : `TestMotion3D`.
+
+## Bibliothèques de dessins libres copiées EN ENTIER (13/12, l'auteur : « télécharge entièrement et complètement toutes ces bibliothèques »)
+`outils/bibliotheques_dessins.py` + workflow « Bibliothèques de dessins libres » (`dessins.yml`, à la main et chaque mois) :
+game-icons (CC BY 3.0), Fluent Emoji complet (MIT), Noto Emoji (Apache), Twemoji (CC BY 4.0), OpenMoji (CC BY-SA 4.0),
+milsymbol (MIT), personnages DiceBear CC0 (Open Peeps…), flag-icons (MIT), Maki / Temaki (CC0), packs Kenney copiés sur
+OpenGameArt (CC0 ; kenney.nl jamais aspiré : page « noai »), polices d'histoire (OFL : Cinzel, IM Fell, EB Garamond,
+Uncial Antiqua, MedievalSharp, Pirata One…), TOUS les jeux d'icônes d'Iconify à licence commerciale (licence de chaque jeu
+dans `_licences.json` ; NC, GPL, inconnues écartées), emojis ANIMÉS de Google en Lottie (CC BY 4.0). Un zip par
+bibliothèque dans la Release « dessins » + `catalogue.json` (licence, crédit à écrire, sources, taille). Exclus : unDraw,
+LottieFiles, SVG Repo, meubles WappenWiki d'Armoria (NC), Openclipart (serveur muet). Crédit dans la description TikTok
+pour toute bibliothèque CC BY utilisée. Recherche complète (outils, licences, exclus) : rapport « Motion design des cartes
+historiques » (session du 13/12).
