@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-13T16:28:22+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-13T10:56:59+01:00",
    "niveau": "info",
    "texte": "🔁 « L'incroyable conquête de l'Empire mongol » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : Rédacteur en chef : L'année affichée en gros reste 1210 alors que la phrase indique « Cinq » — l'ancienne version est remplacée"
