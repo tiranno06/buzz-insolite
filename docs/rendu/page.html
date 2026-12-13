@@ -11,6 +11,7 @@
 @font-face { font-family: "Poppins"; src: url("../../polices/Poppins-Bold.ttf"); font-weight: 700; }
 @font-face { font-family: "Poppins"; src: url("../../polices/Poppins-ExtraBold.ttf"); font-weight: 800; }
 @font-face { font-family: "Poppins"; src: url("../../polices/Poppins-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "Cinzel"; src: url("../../polices/Cinzel.ttf"); font-weight: 400 900; }   /* (13/12) titres d'histoire, OFL */
 :root {
   --rouge: #e8323f; --jaune: #ffd600; --nuit: #0b1222; --nuit2: #16213a; --blanc: #ffffff; --gris: #9aa6bd;
   --ombre: 0 3px 0 rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.55);
@@ -59,7 +60,7 @@ canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 .etiquette.contour { background: transparent; color: #fff; border: 3px solid #fff; }
 .carton-lieu { position: absolute; left: 50%; top: 470px; transform: translate(-50%, 0); text-align: center; opacity: 0; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.9); }
-.carton-lieu b { font-weight: 900; font-size: 84px; letter-spacing: 6px; color: #fff; line-height: 1; }
+.carton-lieu b { font-family: "Cinzel", "Poppins", serif; font-weight: 900; font-size: 84px; letter-spacing: 6px; color: #fff; line-height: 1; }
 .carton-lieu i { font-style: normal; font-weight: 800; font-size: 46px; color: var(--jaune, #ffd600); letter-spacing: 3px; }
 .carton-lieu span { margin-top: 8px; font-weight: 800; font-size: 38px; color: #fff; background: rgba(232,50,63,.92); padding: 6px 18px; border-radius: 12px; letter-spacing: 2px; }
 .flash-plongee { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
