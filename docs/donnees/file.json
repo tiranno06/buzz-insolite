@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261213-130722-1",
-   "tag": "v-20261213-130722-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261213-130722-1/buzz-20261213-130722-1.mp4",
-   "titre": "La foudre de l'Empire mongol",
-   "accroche": "LE PLUS GRAND EMPIRE",
+   "id": "20261213-190854-1",
+   "tag": "v-20261213-190854-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261213-190854-1/buzz-20261213-190854-1.mp4",
+   "titre": "L'Empire mongol : l'ascension colossale",
+   "accroche": "STEPPE BÂTIT L'EMPIRE",
    "sujet_id": "histoire-05707ac084",
    "sujet": "Comment les Mongols ont conquis le plus grand empire de l'histoire",
    "buzz": {
@@ -14,15 +14,16 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Comment des tribus nomades ont conquis l'Eurasie pour bâtir le plus vaste empire d'un seul tenant 🏹🐎",
-   "question": "Ce cavalier était-il un génie militaire ou un tyran sanguinaire ?",
+   "description": "De la steppe à l'Eurasie, les Mongols ont tout renversé 🌍",
+   "question": "Quel héritage ces conquêtes ont-elles laissé sur le monde ?",
    "hashtags": [
-    "#mongols",
+    "#mongolie",
+    "#gengiskhan",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 67.7,
+   "duree": 74.6,
    "sources": [
     {
      "media": "Wikipédia",
@@ -43,44 +44,40 @@
    "verification": null,
    "verifie": false,
    "credits": [
+    "Dessins : game-icons.net (CC BY 3.0)",
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
-    "Portraits : Wikimedia Commons (domaine public)",
     "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles"
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)"
    ],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "écran 3 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 5 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 6 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 7 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 11 : rien de ce qui est dit n'est montré à l'écran"
-   ],
-   "ecrans_illustres": 11,
-   "ecrans_total": 11,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
    "format": "histoire",
    "voix": "qwen-epique",
    "lieu": "",
    "humeur": "epique",
    "categorie": "actualite",
    "texte": [
-    "Des nomades à cheval ont bâti le plus grand empire.",
-    "En 1206, il devient Gengis Khan et réorganise toute son armée.",
-    "Cinq ans plus tard, les Mongols assiègent et pillent Pékin.",
-    "En 1218, son général Djébé annexe les terres du Kara-Khitaï.",
-    "En 1219, Gengis Khan ravage l'immense Empire khwarazmien en Asie centrale.",
-    "Mais en 1227, le redoutable conquérant meurt lors d'une campagne militaire.",
-    "En 1229, son fils Ögedei prend la tête de l'empire unifié.",
-    "En 1260, une guerre civile éclate et divise le territoire en quatre.",
-    "En 1271, son petit-fils Kubilaï Khan fonde la dynastie Yuan en Chine.",
-    "En 1272, l'Empire mongol culmine à environ 23,5 millions de kilomètres carrés.",
-    "Pourtant, la dynastie Yuan s'effondre en Chine en 1368.",
-    "Ce cavalier était-il un génie militaire ou un tyran sanguinaire ? Dis-le en commentaire !"
+    "Berger de la steppe a bâti l'empire le plus vaste.",
+    "Et tout commence par un enfant banni de son clan.",
+    "En 1162, Temüjin naît dans les steppes mongoles.",
+    "En 1170, son père meurt et sa tribu l’abandonne.",
+    "En 1206, le qurultay proclame Temüjin Gengis Khan.",
+    "En 1209, il lance la première campagne contre les Xia.",
+    "En 1215, ses troupes percent Zhongdu et s’emparent de Pékin.",
+    "En 1219, il envahit l’Empire khwarazien, ravageant villes et marchands.",
+    "En 1227, Gengis Khan meurt en pleine campagne contre les Xia.",
+    "En 1241, ses armées battent les forces européennes à Legnica.",
+    "En 1260, l’empire se fissure en quatre ulus indépendants.",
+    "En 1271, Kublai Khan proclame la dynastie Yuan en Chine.",
+    "En 1368, les Yuan tombent, marquant la fin du pouvoir mongol en Chine.",
+    "En 1370, la Pax Mongolica laisse un réseau commercial florissant à travers l’Eurasie.",
+    "Quel héritage ces conquêtes ont-elles laissé sur le monde ? Dis-le en commentaire !"
    ],
-   "famille": "record",
+   "famille": "decouverte",
    "histoire": {
     "faits": 1,
     "montres": 1
@@ -92,396 +89,73 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-13T16:59:56+01:00",
+   "cree_le": "2026-12-13T20:01:12+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 20,
+     "appels": 4,
      "refus": 1,
-     "erreurs": 2
+     "erreurs": 3
     },
     "groq": {
-     "appels": 2,
-     "refus": 1,
+     "appels": 1,
+     "refus": 0,
      "erreurs": 4,
-     "restant_demandes": "998",
+     "restant_demandes": "999",
      "limite_demandes": "1000",
-     "restant_mots": "902"
+     "restant_mots": "8000"
     },
     "mistral": {
-     "appels": 1,
-     "refus": 35,
+     "appels": 3,
+     "refus": 27,
      "erreurs": 0,
-     "restant_minute": "0"
+     "restant_minute": "1"
     },
     "openrouter": {
-     "appels": 37,
-     "refus": 0,
-     "erreurs": 5
+     "appels": 2,
+     "refus": 3,
+     "erreurs": 1
     }
    },
-   "fabrication_s": 13954,
+   "fabrication_s": 3138,
    "controles": {
-    "note": 0,
+    "note": 100,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": null,
+      "niveau": "voix",
+      "ecran": 28,
       "gravite": "moyen",
-      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 8.0/10",
+      "probleme": "voix et sous-titres ne correspondent pas (59%)",
       "corrige": true,
-      "essais": 1,
-      "solution": ""
-     },
-     {
-      "niveau": "regles",
-      "ecran": 16,
-      "gravite": "grave",
-      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "écran 3 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 19,
-      "gravite": "grave",
-      "probleme": "écran 5 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 23,
-      "gravite": "grave",
-      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "écran 10 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 25,
-      "gravite": "grave",
-      "probleme": "écran 11 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 12 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "écran 14 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 19,
-      "gravite": "grave",
-      "probleme": "écran 4 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "écran 5 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "écran 7 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 23,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 25,
-      "gravite": "grave",
-      "probleme": "écran 10 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 11 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "écran 13 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "écran 4 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 23,
-      "gravite": "grave",
-      "probleme": "écran 7 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 25,
-      "gravite": "grave",
-      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 10 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "écran 12 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": true,
-      "essais": 1,
-      "solution": "réparé automatiquement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 20,
-      "gravite": "grave",
-      "probleme": "écran 3 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "écran 5 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 23,
-      "gravite": "grave",
-      "probleme": "écran 6 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 24,
-      "gravite": "grave",
-      "probleme": "écran 7 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 25,
-      "gravite": "grave",
-      "probleme": "écran 8 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 26,
-      "gravite": "grave",
-      "probleme": "écran 9 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "écran 11 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : Année affichée en gros 1210 alors que la phrase parle de 1206. ; Année affichée en gros 1241 alors que la phrase parle de 1260. ; L'année affichée en gros est 1368, alors que la ph",
-      "corrige": false,
-      "essais": 1,
-      "details": [
-       {
-        "phrase": 1,
-        "nature": "image",
-        "explication": "Année affichée en gros 1210 alors que la phrase parle de 1206."
-       },
-       {
-        "phrase": 7,
-        "nature": "image",
-        "explication": "Année affichée en gros 1241 alors que la phrase parle de 1260."
-       },
-       {
-        "phrase": 11,
-        "nature": "image",
-        "explication": "L'année affichée en gros est 1368, alors que la phrase 11 ne mentionne aucune année (c'est une question ouverte sur Gengis Khan ; 1368 correspond à la phrase 10)."
-       }
-      ]
+      "essais": 2,
+      "prises": 3,
+      "solution": "phrase retirée"
      }
     ],
     "sautes": [],
-    "corriges": 28,
-    "restants": 8,
-    "graves_restants": 8
+    "corriges": 1,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 67467,
+   "couverture_ms": 74367,
    "durees": {
-    "articles": 1,
-    "ecriture": 77,
-    "texte": 5010,
-    "images": 26,
-    "voix": 859,
-    "montage": 314,
-    "controle_final": 89,
-    "regles": 166,
-    "chef": 16,
-    "reparation": 7356,
-    "rangement": 49
+    "articles": 0,
+    "ecriture": 150,
+    "texte": 122,
+    "images": 16,
+    "voix": 852,
+    "montage": 376,
+    "controle_final": 1468,
+    "regles": 55,
+    "chef": 17,
+    "reparation": 0,
+    "rangement": 79
    },
    "refaite": null,
    "pire": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261213-130722-1.json"
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261213-190854-1.json"
   }
  ]
 }
