@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "17 3 21 * *"
   workflow_dispatch:
+    inputs:
+      seulement:
+        description: "Noms des bibliothèques à refaire (vide = toutes)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -24,12 +29,25 @@ jobs:
         with:
           python-version: "3.12"
       - name: Télécharger chaque bibliothèque en entier
-        run: python outils/bibliotheques_dessins.py /tmp/dessins
+        run: python outils/bibliotheques_dessins.py /tmp/dessins ${{ inputs.seulement }}
       - name: Déposer dans la Release « dessins »
         run: |
           gh release view dessins >/dev/null 2>&1 || gh release create dessins --title "Bibliothèques de dessins libres" \
             --notes "Copies complètes des bibliothèques de dessins libres (usage commercial permis). Licence et crédit de chacune : catalogue.json."
-          for f in /tmp/dessins/catalogue.json $(ls -S /tmp/dessins/*.zip); do
+          # (13/12) une copie partielle complète le catalogue existant au lieu de l'écraser
+          gh release download dessins -p catalogue.json -O /tmp/ancien.json 2>/dev/null || true
+          python - <<'P'
+          import json, os
+          n = json.load(open("/tmp/dessins/catalogue.json"))
+          if os.path.exists("/tmp/ancien.json"):
+              a = json.load(open("/tmp/ancien.json"))
+              faits = {b["nom"] for b in n["bibliotheques"]} | {r["nom"] for r in n["refus"]}
+              n["bibliotheques"] = [b for b in a.get("bibliotheques", []) if b["nom"] not in faits] + n["bibliotheques"]
+              n["refus"] = [r for r in a.get("refus", []) if r["nom"] not in faits] + n["refus"]
+          json.dump(n, open("/tmp/dessins/catalogue.json", "w"), ensure_ascii=False, indent=1)
+          P
+          gh release upload dessins /tmp/dessins/catalogue.json --clobber
+          for f in $(ls -S /tmp/dessins/*.zip); do
             [ -f "$f" ] || continue
             for essai in 1 2 3 4 5; do
               if gh release upload dessins "$f" --clobber; then break; fi

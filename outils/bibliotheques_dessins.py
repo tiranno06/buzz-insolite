@@ -53,13 +53,7 @@ BIBLIOTHEQUES = [
         "https://opengameart.org/sites/default/files/kenney_medievalRTSpack.zip",
         "https://opengameart.org/sites/default/files/kenney_piratepack.zip",
         "https://opengameart.org/sites/default/files/kenney_particlePack.zip",
-        "https://opengameart.org/sites/default/files/kenney_tinybattle.zip",
-        "https://opengameart.org/sites/default/files/kenney_mappack.zip",
-        "https://opengameart.org/sites/default/files/kenney_cartographypack.zip",
-        "https://opengameart.org/sites/default/files/kenney_flagpack.zip",
-        "https://opengameart.org/sites/default/files/kenney_boardgameicons.zip",
-        "https://opengameart.org/sites/default/files/kenney_animalpack.zip",
-        "https://opengameart.org/sites/default/files/kenney_sketchtown.zip"],
+        "https://opengameart.org/sites/default/files/kenney_boardgameicons.zip"],   # (13/12) les autres noms devinés : 404
      "Packs 2D de Kenney copiés sur OpenGameArt (stratégie médiévale, pirates, particules, cartes, drapeaux…). "
      "kenney.nl n'est pas lu : son téléchargement passe par un script et la page demande à ne pas être aspirée."),
     ("polices-histoire", "OFL 1.1", "", ["gfonts:cinzel", "gfonts:cinzeldecorative", "gfonts:imfelldwpica", "gfonts:imfellenglish",
@@ -72,7 +66,10 @@ BIBLIOTHEQUES = [
 def lire(url, essais=3, delai=5):
     for k in range(essais):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+            h = dict(UA)
+            if url.startswith("https://api.github.com/") and os.environ.get("GH_TOKEN"):   # (13/12) sinon « rate limit exceeded »
+                h["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=300) as r:
                 return r.read()
         except Exception as e:
             derniere = e
