@@ -1,3 +1,168 @@
 {
- "videos": []
+ "videos": [
+  {
+   "id": "20261213-095822-1",
+   "tag": "v-20261213-095822-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261213-095822-1/buzz-20261213-095822-1.mp4",
+   "titre": "L'incroyable conquête de l'Empire mongol",
+   "accroche": "LE PLUS GRAND EMPIRE",
+   "sujet_id": "histoire-05707ac084",
+   "sujet": "Comment les Mongols ont conquis le plus grand empire de l'histoire",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "Comment des cavaliers nomades ont bâti le plus vaste empire continu de l'histoire en quelques décennies 🏹",
+   "question": "Ce cavalier nomade a-t-il forgé le monde moderne ?",
+   "hashtags": [
+    "#mongolie",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 85.7,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Empire mongol",
+     "lien": "https://fr.wikipedia.org/wiki/Empire_mongol"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Gengis Khan",
+     "lien": "https://fr.wikipedia.org/wiki/Gengis_Khan"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Mongol Empire",
+     "lien": "https://en.wikipedia.org/wiki/Mongol_Empire"
+    }
+   ],
+   "verification": null,
+   "verifie": false,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Portraits : Wikimedia Commons (domaine public)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "actualite",
+   "texte": [
+    "Des nomades ont bâti le plus vaste empire de l'histoire.",
+    "Pourtant, le jeune Gengis Khan survit d'abord abandonné par sa tribu.",
+    "En 1206, Temüjin unifie les clans nomades et devient Gengis Khan.",
+    "Le nouveau chef soumet d'abord le royaume des Xia occidentaux en 1210.",
+    "Cinq ans plus tard, ses cavaliers assiègent et rasent la cité de Pékin.",
+    "Son fidèle général Djebé galope vers l'ouest et annexe le Kara-Khitaï en 1218.",
+    "Alors en 1219, Gengis Khan fonce anéantir le puissant Empire khwarazmien.",
+    "Mais le redoutable conquérant s'éteint brutalement en campagne militaire en août 1227.",
+    "Ses successeurs relancent l'offensive vers l'Europe et détruisent Kiev en 1240.",
+    "Son petit-fils Kubilaï Khan s'empare du pouvoir et proclame la dynastie Yuan en 1271.",
+    "L'empire mongol culmine en 1272 à plus de 23 millions de kilomètres carrés.",
+    "Les Mongols achèvent la conquête totale de la Chine méridionale en 1279.",
+    "Mais la mort de Kubilaï en 1294 brise définitivement l'unité de ce géant.",
+    "En 1304, quatre khanats rivaux se partagent définitivement les ruines du grand empire.",
+    "Ce cavalier nomade a-t-il forgé le monde moderne ? Dis-le en commentaire !"
+   ],
+   "famille": "economie",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-13T10:33:45+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 10,
+     "refus": 0,
+     "erreurs": 2
+    },
+    "groq": {
+     "appels": 3,
+     "refus": 0,
+     "erreurs": 0,
+     "restant_demandes": "998",
+     "limite_demandes": "1000",
+     "restant_mots": "2231"
+    },
+    "mistral": {
+     "appels": 3,
+     "refus": 18,
+     "erreurs": 0,
+     "restant_minute": "1"
+    }
+   },
+   "fabrication_s": 2123,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (gemini:gemini-flash-latest) : 6.5/10",
+      "corrige": false,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : L'année affichée en gros reste 1210 alors que la phrase indique « Cinq ans plus tard » (la prise de ",
+      "corrige": false,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 4,
+        "nature": "image",
+        "explication": "L'année affichée en gros reste 1210 alors que la phrase indique « Cinq ans plus tard » (la prise de Pékin s'est déroulée en 1215) : l'année 1215 devrait être affichée."
+       }
+      ]
+     }
+    ],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 85467,
+   "durees": {
+    "articles": 1,
+    "ecriture": 52,
+    "texte": 311,
+    "images": 63,
+    "voix": 883,
+    "montage": 553,
+    "controle_final": 139,
+    "regles": 59,
+    "chef": 40,
+    "reparation": 0,
+    "rangement": 65
+   },
+   "refaite": null,
+   "pire": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261213-095822-1.json"
+  }
+ ]
 }
