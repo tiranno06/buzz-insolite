@@ -2172,3 +2172,16 @@ historiques » (session du 13/12).
   les étiquettes des maquettes. Tests : `TestRechercheMotion3D`.
 - Pas encore branchés (rapport) : OpenHistoricalMap, ORBIS, emojis animés de Google (lecteur Lottie image par image à
   mesurer), trajets de campagnes reconstruits avec les batailles Wikidata.
+
+## 1re vidéo des Mongols en Motion 3D (13/12, 75 s, 100/100, 53 min) : défauts vus et corrigés pour toutes les vidéos d'histoire
+Bons : maquettes sur la vraie carte (campement, cercueil, trône, Pékin, chameaux), noms sur le chef. Défauts → règles :
+1) frise du bas et « EURASIE · 1162 – 1227 » alors que le récit allait jusqu'en 1370 (seules les années des CARTES comptaient)
+→ `plans_histoire.frise_et_periode` : de la 1re à la dernière année RACONTÉE, un repère par nouvelle année ; 2) « MORT DE
+GENGIS KHAN » restée affichée en 1241 et 1260 → une étiquette de carte ne suit que le morceau de SA phrase (`mettre_en_scene`)
+et s'efface à la fin de sa phrase (`e.z` de `realisateur.pour_rendu`, `d._z` dans moteur.js) ; 3) voile rouge plein écran quand
+la carte reprend zoomée sur le lieu (ou plonge vers la maquette) → plus la caméra est près, plus l'aplat du territoire
+s'efface (`aplat` de moteur.js, frontière gardée) ; 4) « Berger de la steppe a bâti… » → `chronologie.article_manquant` /
+`ajouter_article` (étape texte, Lexique : nom commun en tête sans déterminant → Un / Une / Des ; jamais un nom propre, un
+mois, une préposition, ni « Enfant banni, il… ») + règle grave `accroche_sans_article` ; 5) « 1219 » sur la maquette du bébé
+AVANT « En 1162, Temüjin naît » → une année prise de la carte (pas dite) ne dépasse jamais la prochaine année dite
+(`annees_des_phrases`). Tests : `TestDefautsMongols1312`.

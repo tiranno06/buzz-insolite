@@ -56,6 +56,78 @@ def a_un_verbe(phrase):
     return False
 
 
+# mots qui commencent une phrase SANS déterminant (prépositions, locutions, mois…) même si Lexique les connaît aussi comme noms
+SANS_ARTICLE = {"pendant", "durant", "face", "grace", "seul", "seule", "seuls", "seules", "rien", "personne", "ensemble", "faute",
+                "suite", "lors", "cause", "chaque", "tout", "toute", "tous", "toutes", "aucun", "aucune", "plusieurs", "certains",
+                "certaines", "quelques", "jamais", "ici", "voici", "voila", "bref", "resultat", "bilan", "cap", "direction", "place",
+                "janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre",
+                "decembre", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "dieu", "midi", "minuit",
+                "avant", "apres", "sous", "contre", "malgre", "depuis", "vers", "hier", "demain", "aujourd", "soudain", "puis",
+                "enfin", "alors", "ainsi", "pourtant", "cependant", "dix", "cent", "mille", "million", "millions"}
+
+
+def article_manquant(phrase):
+    """(13/12, Mongols : « Berger de la steppe a bâti l'empire le plus vaste. ») Une phrase qui commence par un NOM COMMUN
+    sans déterminant → l'article à ajouter (« Un », « Une », « Des »), sinon « ». Jamais pour un nom propre (mot suivi d'une
+    majuscule, mot absent de Lexique), un mois, une préposition, ni une phrase sans verbe (un titre)."""
+    from .phonetique import GENRES, charger, genre
+    charger()
+    if not GENRES:
+        return ""
+    m = re.match(r"\s*([A-ZÀ-Ý][a-zà-ÿ]+)(\s+)([^\s]+)", str(phrase or ""))
+    if not m:
+        return ""
+    mot, suivant = m.group(1), m.group(3)
+    bas = mot.lower()
+    if re.match(r"[^,]+,\s*(il|elle|ils|elles|on)\b", str(phrase), re.I):
+        return ""                                   # apposition correcte : « Enfant banni, il devient… »
+    if bas in DETERMINANTS or bas in PRONOMS_SUJETS or _plat(bas) in SANS_ARTICLE or suivant[:1].isupper() or not re.match(r"[a-zà-ÿ]", suivant):
+        return ""
+    g = genre(bas)
+    nature = _nature(bas)
+    if nature != "NOM" or not a_un_verbe(phrase):
+        return ""
+    pluriel = bas.endswith(("s", "x")) and bas[:-1] in GENRES and bas not in ("fils", "pays", "corps", "temps")
+    if pluriel:
+        return "Des"
+    return "Une" if g == "f" else "Un"
+
+
+_NATURES = {}
+
+
+def _nature(mot):
+    """Nature grammaticale du mot dans Lexique (NOM, VER, ADJ…), « » si inconnu."""
+    if not _NATURES:
+        import os
+        from .phonetique import CACHE
+        try:
+            with open(os.path.join(CACHE, "lexique383_genres.tsv"), encoding="utf-8") as f:
+                for l in f:
+                    c = l.rstrip("\n").split("\t")
+                    if len(c) >= 3:
+                        _NATURES[c[0]] = c[2]
+        except OSError:
+            _NATURES[""] = ""
+    return _NATURES.get(mot) or ""
+
+
+def ajouter_article(script, journal=print):
+    """Ajoute l'article oublié au début de l'accroche (« Berger de la steppe… » → « Un berger de la steppe… »)."""
+    from . import nombres
+    ph = script.get("phrases") or []
+    if not ph:
+        return 0
+    e = str(ph[0].get("ecrit") or "")
+    art = article_manquant(e)
+    if not art:
+        return 0
+    nouveau = f"{art} {e[:1].lower()}{e[1:].lstrip()}"
+    ph[0].update(ecrit=nouveau, voix=nombres.dire_les_nombres(nouveau))
+    journal(f"  📏 accroche sans article : « {e[:40]}… » → « {nouveau[:44]}… »")
+    return 1
+
+
 def collee(phrase):
     """Deux phrases collées sans point (« En 1272 Sous le règne… », « …de gros dégât La maire… »)."""
     return bool(re.search(r"[a-zà-ÿ0-9,]\s+(Sous|Le|La|Les|Dans|Après|Avant|Pendant|Puis|Mais|Alors|Ensuite|Son|Sa|Ses|"
@@ -114,6 +186,8 @@ def problemes(script, articles=(), format_="histoire"):
         if ANNEE_TEXTE.search(str(ph[0].get("ecrit") or "")) and any(
                 100 <= int(x) <= 2030 for x in ANNEE_TEXTE.findall(str(ph[0].get("ecrit") or ""))):
             faute(0, "accroche_datee", "l'accroche contient une date : elle doit donner le fait le plus fou SANS date")
+        if article_manquant(ph[0].get("ecrit")):
+            faute(0, "accroche_sans_article", "l'accroche commence par un nom sans article (« Berger de… » → « Un berger de… »)")
         if len(str(ph[0].get("ecrit") or "").split()) > FIN_ACCROCHE + 2:
             faute(0, "accroche_longue", f"accroche de {len(str(ph[0].get('ecrit')).split())} mots (10 au plus)")
         plus_tard = None

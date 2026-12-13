@@ -844,6 +844,11 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                                 a=quand(e["phrase"]) + 0.2 if isinstance(e, dict) and "phrase" in e else 0.25 + 0.45 * n,
                                 style=(e.get("style") if isinstance(e, dict) else None) or ("rouge" if n == 0 and sc["type"] == "carte" else ""))
                            for n, e in enumerate(etiquettes_prioritaires(sc.get("etiquettes"))) if e]
+        if anim.get("style") == "histoire":              # (13/12, Mongols) « MORT DE GENGIS KHAN » restait sous 1241 et 1260 :
+            for e0, e in zip([x for x in etiquettes_prioritaires(sc.get("etiquettes")) if x], s["etiquettes"]):
+                k = e0.get("phrase") if isinstance(e0, dict) else None   # une étiquette de carte s'efface à la fin de SA phrase
+                if str(k).isdigit() and int(k) + 1 < len(debuts) and debuts[int(k) + 1] < b - 0.3:
+                    e["z"] = round(max(e["a"] + 1.0, debuts[int(k) + 1] - a), 2)
         if sc["type"] == "explication":                 # (05/12) planches du motion design plein écran : phrases → secondes
             pls = []
             for pl in sc.get("planches") or []:

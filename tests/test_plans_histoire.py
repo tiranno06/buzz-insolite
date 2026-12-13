@@ -351,3 +351,49 @@ class TestRechercheMotion3D(unittest.TestCase):
         from robot import principal
         sb = dict(scenes=[dict(type="plongee", rendu="motion", credit="Dessins : game-icons.net (CC BY 3.0)")])
         self.assertIn("Dessins : game-icons.net (CC BY 3.0)", principal.credits_donnees(sb))
+
+
+class TestDefautsMongols1312(unittest.TestCase):
+    """(13/12, vidéo des Mongols en Motion 3D) frise et période jusqu'à la dernière année racontée, étiquette de carte limitée
+    à SA phrase, pas d'année de carte avant la 1re année dite, voile rouge quand la caméra est très près, accroche sans article."""
+
+    def test_annee_de_carte_jamais_avant_la_premiere_dite(self):
+        ph = [{"ecrit": "Un berger de la steppe a bâti l'empire."}, {"ecrit": "Et tout commence par un enfant banni."},
+              {"ecrit": "En 1162, Temüjin naît dans les steppes."}, {"ecrit": "En 1170, son père meurt."}]
+        a = PH.annees_des_phrases(ph, [1219, 1219, 1162, 1162])
+        self.assertEqual(a, [None, None, 1162, 1170])
+
+    def test_frise_et_periode_jusqu_a_la_derniere_annee(self):
+        anim = {"frise": dict(debut=1162, fin=1227, debut_txt="1162", fin_txt="1227", marques=[]),
+                "lieu_date": "EURASIE · 1162 – 1227"}
+        PH.frise_et_periode(anim, [None, None, 1162, 1227, 1241, 1370])
+        self.assertEqual((anim["frise"]["debut"], anim["frise"]["fin"]), (1162, 1370))
+        self.assertEqual(anim["lieu_date"], "EURASIE · 1162 – 1370")
+        self.assertEqual([m["annee"] for m in anim["frise"]["marques"]], [1162, 1227, 1241, 1370])
+
+    def test_etiquette_reste_sur_sa_phrase(self):
+        script, anim, lieux = donnees()
+        for sc in anim["scenes"]:
+            if sc.get("type") == "carte" and len(sc.get("phrases") or []) >= 3:
+                sc["etiquettes"] = [dict(texte="MORT DE GENGIS KHAN", phrase=sc["phrases"][0])]
+        a = mise_en_scene(script, anim, lieux)
+        for sc in a["scenes"]:
+            for e in sc.get("etiquettes") or []:
+                self.assertIn(e["phrase"], sc["phrases"])
+        js = open(os.path.join(ICI, "..", "robot", "rendu", "moteur.js"), encoding="utf-8").read()
+        self.assertIn("d._z = e.z", js)            # l'étiquette s'efface à la fin de sa phrase
+        self.assertIn("aplat = 1 - 0.82 * pres", js)   # caméra très près : plus de voile rouge plein écran
+
+    def test_accroche_sans_article(self):
+        from robot import chronologie as CH
+        from robot.phonetique import GENRES, charger
+        charger()
+        if not GENRES:
+            self.skipTest("Lexique absent")
+        self.assertEqual(CH.article_manquant("Berger de la steppe a bâti l'empire le plus vaste."), "Un")
+        for bon in ("Un berger a bâti l'empire.", "Gengis Khan a bâti un empire.", "Pendant vingt ans, il conquiert tout.",
+                    "Enfant banni, il devient le maître du monde.", "Mars devient rouge.", "Rome brûle pendant six jours."):
+            self.assertEqual(CH.article_manquant(bon), "", bon)
+        s = {"phrases": [{"ecrit": "Berger de la steppe a bâti l'empire le plus vaste."}]}
+        CH.ajouter_article(s, lambda *a: None)
+        self.assertEqual(s["phrases"][0]["ecrit"], "Un berger de la steppe a bâti l'empire le plus vaste.")

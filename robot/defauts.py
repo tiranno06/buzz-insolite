@@ -36,6 +36,7 @@ CATALOGUE = [
     ("evenement_double", "le même événement raconté deux fois", "Mongols, 12/12 (mort de Gengis Khan deux fois)"),
     ("accroche_datee", "accroche qui commence par une date", "Mongols, 12/12"),
     ("accroche_longue", "accroche de plus de 12 mots", "Mongols, 12/12"),
+    ("accroche_sans_article", "accroche qui commence par un nom sans article", "Mongols, 13/12 (« Berger de la steppe… »)"),
     ("date_fausse", "date contraire à Wikidata", "Mongols, 12/12"),
     ("nom_anglais", "territoire écrit en anglais sur la carte", "Mongols, 12/12 (« MONGOL EMPIRE »)"),
     ("periode_a_l_envers", "période affichée à l'envers", "Mongols, 12/12 (« 1272 – 1227 »)"),

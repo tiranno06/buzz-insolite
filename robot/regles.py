@@ -127,7 +127,8 @@ from .liste_controle import CODES as LC_CODES
 
 
 RECIT_CODES = {"sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
-               "evenement_double", "date_fausse", "nom_anglais", "periode_a_l_envers"}
+               "evenement_double", "date_fausse", "nom_anglais", "periode_a_l_envers",
+               "accroche_sans_article"}
 
 
 def regles_du_recit(script, articles=()):

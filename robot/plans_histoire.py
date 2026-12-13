@@ -185,22 +185,60 @@ def annees_des_phrases(phrases, annees_cartes=None):
     """L'année racontée dans chaque phrase : dite (« en 1215 »), relative (« cinq ans plus tard », « l'année suivante »),
     sinon celle d'avant (ou celle de la carte). None tant qu'aucune année n'est connue."""
     from .histoire import annees_dites
-    out, courante = [], None
+    out, courante, source, src = [], None, [], None
     for i, p in enumerate(phrases):
         t = _plat(p.get("ecrit") if isinstance(p, dict) else p)
         dites = annees_dites(p.get("ecrit") if isinstance(p, dict) else p)
         rel = re.search(r"\b(\d+|" + "|".join(NOMBRES) + r")\s+ans?\s+plus\s+tard", t)
         if dites:
-            courante = dites[0]
+            courante, src = dites[0], "dite"
         elif rel and courante is not None:
             x = rel.group(1)
             courante += int(x) if x.isdigit() else NOMBRES[x]
+            src = "dite" if src == "dite" else src
         elif re.search(r"l'annee suivante|un an plus tard", t) and courante is not None:
             courante += 1
         elif courante is None and annees_cartes and i < len(annees_cartes) and isinstance(annees_cartes[i], int):
-            courante = annees_cartes[i]
+            courante, src = annees_cartes[i], "carte"
         out.append(courante)
+        source.append("dite" if dites else src)
+    # (13/12, Mongols) « Et tout commence par un enfant » affichait 1219 (l'année de la carte) avant « En 1162, Temüjin naît » :
+    # une année PRISE de la carte (pas dite) ne dépasse jamais la prochaine année dite → pas d'année plutôt qu'une fausse
+    prochaine = None
+    for i in range(len(out) - 1, -1, -1):
+        if source[i] == "dite":
+            prochaine = out[i]
+        elif out[i] is not None and prochaine is not None and out[i] > prochaine and source[i] == "carte":
+            out[i] = None
     return out
+
+
+def frise_et_periode(anim, annees):
+    """(13/12, Mongols) la frise du bas et « EURASIE · 1162 – 1227 » ne prenaient que les années des CARTES (la dernière carte
+    couvrait 1227 → 1370) : elles vont de la 1re à la dernière année RACONTÉE, un repère à chaque nouvelle année."""
+    from .histoire import nom_annee
+    vues = [a for a in annees if isinstance(a, int)]
+    fr = anim.get("frise") if isinstance(anim.get("frise"), dict) else None
+    if len(vues) < 2 or max(vues) <= min(vues):
+        return anim
+    d, f = min(vues), max(vues)
+    ancienne = None
+    if fr:
+        ancienne = " – ".join(dict.fromkeys(x for x in (fr.get("debut_txt"), fr.get("fin_txt")) if x))
+        d, f = min(d, fr.get("debut", d)), max(f, fr.get("fin", f))
+    marques, vu = [], None
+    for k, a in enumerate(annees):
+        if isinstance(a, int) and a != vu:
+            marques.append(dict(annee=a, phrase=k))
+            vu = a
+    anim["frise"] = dict(debut=d, fin=f, debut_txt=nom_annee(d), fin_txt=nom_annee(f), marques=marques)
+    nouvelle = " – ".join(dict.fromkeys(x for x in (nom_annee(d), nom_annee(f)) if x))
+    ld = str(anim.get("lieu_date") or "")
+    if ancienne and ancienne in ld:
+        anim["lieu_date"] = ld.replace(ancienne, nouvelle)
+    elif not re.search(r"\d", ld):
+        anim["lieu_date"] = " · ".join(x for x in (ld, nouvelle) if x)
+    return anim
 
 
 # ------------------------------------------------------------------ lieux réels (B1), décor (B6), direction (B2, B3)
@@ -631,6 +669,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
             if k < n:
                 annees_cartes[k] = sc.get("annee")
     annees = annees_des_phrases(ph, annees_cartes)
+    frise_et_periode(anim, annees)
     plans = choisir_plans(script, anim)
     remarques = {int(k): v for k, v in (script.get("_remarques_auteur") or {}).items() if str(k).isdigit()}
     try:
@@ -726,6 +765,8 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
             k0 = kk[0]
             c = copy.deepcopy(sc)
             c["phrases"] = kk
+            if isinstance(c.get("etiquettes"), list):  # (13/12) une étiquette reste sur le morceau de SA phrase
+                c["etiquettes"] = [e for e in c["etiquettes"] if not isinstance(e, dict) or e.get("phrase") in kk]
             if not (premiere_carte and k0 == ks[0] and k0 not in plongees):
                 if k0 in plongees:
                     c["debut_part"] = plongees[k0]["part"]

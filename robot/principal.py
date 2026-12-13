@@ -223,6 +223,7 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
                              tours=recit.TOURS_RAPIDE if rapide else None, budget_s=recit.BUDGET_RAPIDE_S if rapide else None)
     wikidata.corriger(script, journal)
     CH.retirer_meta(script, journal)
+    CH.ajouter_article(script, journal)
     coherence.sans_markdown(script, journal)
     coherence.decouper(script, journal)
     if format_ == "histoire":
