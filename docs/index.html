@@ -453,7 +453,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <h3>🎙️ Voix et description</h3>
         <div class="grille2">
           <label class="champ">Voix <select id="r-voix">
-            <option value="qwen-narrateur">Homme · narrateur (choisi le 04/12, par défaut)</option>
+            <option value="qwen-epique">Homme · épique, énergique (choisi le 13/12, par défaut)</option>
+            <option value="qwen-narrateur">Homme · narrateur posé (avant le 13/12)</option>
             <option value="pocket-javert">Homme · Pocket TTS, très rapide (essai du 12/12)</option>
             <option value="qwen-bernard">Homme (Bernard, Qwen3)</option>
             <option value="qwen-narratrice">Femme · narratrice inventée (nouveau 04/12)</option>
@@ -536,7 +537,7 @@ const DEMO_DATA = {
   "journal.json": { evenements: [{ date: ilya(2), niveau: "info", texte: "🎬 Nouvelle vidéo « 1 an enfermés sur « Mars » » (62 s, 13 écrans illustrés)" },
     { date: ilya(0.5), niveau: "info", texte: "🔥 Buzz : 1 sujet(s) au-dessus des seuils" }] },
   "reglages.json": { buzz: { comptes: ["hugodecrypte", "brut", "bfmtv"], vues_min: 500000, jaime_min: 10000, commentaires_min: 1000, heures: 72 },
-    video: { voix: "qwen-narrateur", vitesse: 0.75 }, publication: { mode: "cocher", auto: true, heures: ["12:30", "19:00"], compte: "" },
+    video: { voix: "qwen-epique", vitesse: 0.75 }, publication: { mode: "cocher", auto: true, heures: ["12:30", "19:00"], compte: "" },
     creation: { auto: false, par_jour: 2, heures: ["07:15", "16:15"] }, hashtags: { fixes: ["#insolite", "#actu", "#buzz"], nombre: 6 } },
   "garde.json": {},
   "niches.json": { histoire: [{ id: "histoire-demo", titre: "Comment les Mongols ont conquis le plus grand empire de l'histoire" }],
@@ -893,7 +894,7 @@ function remplirReglages() {
   $("#r-comptes-etat").textContent = Object.keys(E).length ? "Dernier relevé : " + Object.entries(E).map(([k, e]) => `${e.ok ? "🟢" : "🔴"} @${k}`).join("  ") : "";
   $("#r-style").value = V.style === "classique" ? "classique" : "anime";
   $("#r-carte-style").value = ["parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "relief";
-  $("#r-voix").value = ["qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-narrateur";
+  $("#r-voix").value = ["qwen-epique", "qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-epique";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.75;
   $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;

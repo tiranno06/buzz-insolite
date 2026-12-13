@@ -2329,8 +2329,8 @@ class TestVoixQwenParDefaut(unittest.TestCase):
         import json
         from robot import commun
         # (04/12) choix de l'auteur après écoute : le narrateur inventé (Qwen3-TTS, clonage complet)
-        self.assertIn('"voix": "qwen-narrateur"', open(commun.__file__, encoding="utf-8").read())
-        self.assertEqual(json.load(open("docs/donnees/reglages.json", encoding="utf-8"))["video"]["voix"], "qwen-narrateur")
+        self.assertIn('"voix": "qwen-epique"', open(commun.__file__, encoding="utf-8").read())
+        self.assertEqual(json.load(open("docs/donnees/reglages.json", encoding="utf-8"))["video"]["voix"], "qwen-epique")
 
     def test_ordre_des_secours(self):
         from unittest import mock

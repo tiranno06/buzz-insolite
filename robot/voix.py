@@ -28,10 +28,13 @@ CHATTERBOX = {"chatterbox-bernard": "homme français (Bernard)"}
 QWEN = {"qwen-bernard": "homme français (Bernard, Qwen3-TTS)",
         # (04/12, d'après Voicebox, l'atelier de voix libre de jamiepine) voix INVENTÉES décrites par des mots (Qwen3-TTS
         # VoiceDesign, fabriquées une fois : sons/voix/narrateur.wav, narratrice.wav), puis imitées à chaque vidéo
-        "qwen-narrateur": "homme (narrateur, voix inventée)", "qwen-narratrice": "femme (narratrice, voix inventée)",
+        "qwen-narrateur": "homme (narrateur, voix inventée)",
+        # (13/12, choix de l'auteur après écoute de 5 extraits : « le num 3 ») voix ÉPIQUE plus énergique (Qwen3 VoiceDesign 1.7B,
+        # outils/voix_energiques.py, sons/voix/narrateur_epique.wav), voix par défaut
+        "qwen-epique": "homme (épique, énergique, par défaut)", "qwen-narratrice": "femme (narratrice, voix inventée)",
         # la voix de l'AUTEUR (son propre enregistrement, chiffré dans le dépôt public : sons/voix/auteur.enc + VOIX_CLE)
         "qwen-auteur": "ta propre voix"}
-REFERENCES = {"chatterbox-bernard": "bernard.wav", "qwen-bernard": "bernard.wav", "qwen-narrateur": "narrateur.wav",
+REFERENCES = {"chatterbox-bernard": "bernard.wav", "qwen-bernard": "bernard.wav", "qwen-narrateur": "narrateur.wav", "qwen-epique": "narrateur_epique.wav",
               "qwen-narratrice": "narratrice.wav", "qwen-auteur": "auteur.enc"}
 # (12/12, recherche d'outils) Kyutai Pocket TTS : voix d'homme « javert » (CC0), très rapide (robot/pocket_voix.py)
 POCKET = {"pocket-javert": "homme (Pocket TTS, très rapide)"}

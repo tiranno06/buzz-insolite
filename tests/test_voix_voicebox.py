@@ -10,7 +10,7 @@ from robot import voix
 
 class TestVoixVoicebox(unittest.TestCase):
     def test_references_et_textes(self):
-        for nom in ("qwen-bernard", "qwen-narrateur", "qwen-narratrice"):
+        for nom in ("qwen-bernard", "qwen-narrateur", "qwen-narratrice", "qwen-epique"):
             chemin, texte = voix.reference(nom, lambda *a: None)
             self.assertTrue(os.path.exists(chemin), chemin)
             self.assertGreater(len(texte.split()), 10)        # le texte dit : indispensable au clonage complet

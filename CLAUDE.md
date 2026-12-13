@@ -2045,3 +2045,10 @@ Ni « Sources : … », ni mention du bas (« Frontières : Cliopatria… · Fon
 `montage` classique sans « Sources : » au dernier écran). Les crédits EXIGÉS par les licences (CC BY : Cliopatria, Pleiades,
 Itiner-e, portraits…) partent dans la DESCRIPTION TikTok (`principal.credits_donnees` → `credits` de la fiche →
 `publier.texte` « 🎞️ Crédits : … »).
+
+## Voix ÉPIQUE par défaut (13/12, choix de l'auteur après écoute de 5 extraits : « le num 3 »)
+L'auteur trouvait la voix « trop molle ». `outils/voix_energiques.py` + workflow « Extraits de voix à écouter »
+(`voix-essai.yml`, à la main) : Qwen3-TTS 1.7B VoiceDesign invente 3 voix d'homme énergiques (conteur, TikTok, épique),
+puis Qwen3 0.6B les imite sur 2 phrases des Mongols comme dans une vraie vidéo (+ voix actuelle et Pocket pour comparer) ;
+extraits en artefact de la tâche. Choisie : **`qwen-epique`** (référence `sons/voix/narrateur_epique.wav` + son texte dans
+`references.json`), voix par défaut (`commun`, `reglages.json`, site, essai de la nuit). Le narrateur posé reste au choix.

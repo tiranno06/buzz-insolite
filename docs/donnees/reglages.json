@@ -14,7 +14,7 @@
   "actif": false
  },
  "video": {
-  "voix": "qwen-narrateur",
+  "voix": "qwen-epique",
   "vitesse": 1.1,
   "duree_min": 62,
   "musique": true,
