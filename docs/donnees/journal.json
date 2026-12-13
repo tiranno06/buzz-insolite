@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-13T10:56:59+01:00",
+   "niveau": "info",
+   "texte": "🔁 « L'incroyable conquête de l'Empire mongol » refaite (corriger) : note 49/100, corrige : « Réparation automatique d'un défaut grave : Rédacteur en chef : L'année affichée en gros reste 1210 alors que la phrase indique « Cinq » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-13T10:33:46+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « L'incroyable conquête de l'Empire mongol » (86 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"

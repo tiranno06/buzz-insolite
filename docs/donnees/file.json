@@ -1,9 +1,9 @@
 {
  "videos": [
   {
-   "id": "20261213-095822-1",
-   "tag": "v-20261213-095822-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261213-095822-1/buzz-20261213-095822-1.mp4",
+   "id": "20261213-095822-1-r1",
+   "tag": "v-20261213-095822-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261213-095822-1-r1/buzz-20261213-095822-1-r1.mp4",
    "titre": "L'incroyable conquête de l'Empire mongol",
    "accroche": "LE PLUS GRAND EMPIRE",
    "sujet_id": "histoire-05707ac084",
@@ -43,7 +43,7 @@
    "verification": null,
    "verifie": false,
    "credits": [
-    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Frontières historiques : historical-basemaps (A. Ourednik, GPL 3)",
     "Portraits : Wikimedia Commons (domaine public)",
     "Fond : Natural Earth",
     "Relief : AWS Terrain Tiles"
@@ -87,82 +87,68 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-13T10:33:45+01:00",
+   "cree_le": "2026-12-13T10:56:58+01:00",
    "ia_quotas": {
-    "gemini": {
-     "appels": 10,
-     "refus": 0,
-     "erreurs": 2
-    },
-    "groq": {
-     "appels": 3,
-     "refus": 0,
-     "erreurs": 0,
-     "restant_demandes": "998",
-     "limite_demandes": "1000",
-     "restant_mots": "2231"
-    },
     "mistral": {
-     "appels": 3,
-     "refus": 18,
+     "appels": 1,
+     "refus": 6,
      "erreurs": 0,
      "restant_minute": "1"
+    },
+    "gemini": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 1
     }
    },
-   "fabrication_s": 2123,
+   "fabrication_s": 1151,
    "controles": {
     "note": 49,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "lecteur (gemini:gemini-flash-latest) : 6.5/10",
-      "corrige": false,
-      "essais": 1,
-      "solution": "texte entier réécrit par la grande IA"
-     },
-     {
       "niveau": "video",
       "ecran": "redacteur_en_chef",
       "gravite": "grave",
-      "probleme": "Rédacteur en chef : L'année affichée en gros reste 1210 alors que la phrase indique « Cinq ans plus tard » (la prise de ",
+      "probleme": "Rédacteur en chef : L'année affichée en gros reste fixée à 1210 alors que la phrase parle des événements survenus « Cinq",
       "corrige": false,
       "essais": 1,
       "details": [
        {
         "phrase": 4,
         "nature": "image",
-        "explication": "L'année affichée en gros reste 1210 alors que la phrase indique « Cinq ans plus tard » (la prise de Pékin s'est déroulée en 1215) : l'année 1215 devrait être affichée."
+        "explication": "L'année affichée en gros reste fixée à 1210 alors que la phrase parle des événements survenus « Cinq ans plus tard » (la prise de Pékin en 1215). L'année affichée doit être 1215."
        }
       ]
      }
     ],
     "sautes": [],
     "corriges": 0,
-    "restants": 2,
-    "graves_restants": 2
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
    "couverture_ms": 85467,
    "durees": {
-    "articles": 1,
-    "ecriture": 52,
-    "texte": 311,
-    "images": 63,
-    "voix": 883,
-    "montage": 553,
-    "controle_final": 139,
-    "regles": 59,
-    "chef": 40,
+    "images": 0,
+    "voix": 66,
+    "montage": 435,
+    "controle_final": 160,
+    "regles": 82,
+    "chef": 54,
     "reparation": 0,
-    "rangement": 65
+    "comparaison": 273,
+    "rangement": 72
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261213-095822-1",
+    "etape": "corriger",
+    "remarque": "Réparation automatique d'un défaut grave : Rédacteur en chef : L'année affichée en gros reste 1210 alors que la phrase indique « Cinq"
+   },
    "pire": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261213-095822-1.json"
+   "refaite_de": "20261213-095822-1",
+   "apercu": "donnees/storyboards/20261213-095822-1-r1.json"
   }
  ]
 }
