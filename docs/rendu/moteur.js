@@ -96,6 +96,41 @@ function boite(geom, b = [1, 1, 0, 0]) {
   }
   return b;
 }
+// (13/12, recherche « Motion 3D ») flubber (MIT, vendor/flubber.min.js) : un empire se TRANSFORME d'une année à l'autre
+// (sa plus grande partie glisse vers sa nouvelle forme) au lieu d'un simple fondu. Chargé une fois, sans réseau extérieur.
+let FLUBBER = null;
+async function flubber() {
+  if (FLUBBER !== null) return FLUBBER;
+  try { const ex = {}; new Function("exports", "module", await (await fetch("./vendor/flubber.min.js")).text())(ex, { exports: ex }); FLUBBER = ex.interpolate ? ex : false; }
+  catch (e) { FLUBBER = false; }
+  return FLUBBER;
+}
+// (13/12, recherche « Motion 3D ») milsymbol (MIT, vendor/milsymbol.js) : le BLOC D'UNITÉ des cartes militaires (cavalerie)
+// posé au départ de chaque flèche de conquête, à la couleur de l'armée.
+let MILSYMBOL = null;
+async function milsymbol() {
+  if (MILSYMBOL !== null) return MILSYMBOL;
+  try { const m = { exports: {} }; new Function("exports", "module", await (await fetch("./vendor/milsymbol.js")).text())(m.exports, m); MILSYMBOL = m.exports?.Symbol ? m.exports : false; }
+  catch (e) { MILSYMBOL = false; }
+  return MILSYMBOL;
+}
+function grandAnneau(geom) {                // l'anneau extérieur le plus étendu, en coordonnées « monde » × 10 000
+  const polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
+  let meilleur = null, aire = -1;
+  for (const poly of polys) {
+    const r = (poly[0] || []).map(([lon, lat]) => merc(lon, lat).map(v => v * 1e4));
+    let a = 0; for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length]; a += x1 * y2 - x2 * y1; }
+    if (Math.abs(a) > aire) { aire = Math.abs(a); meilleur = r; }
+  }
+  return meilleur && meilleur.length > 2 ? meilleur : null;
+}
+function morphe(F, ga, gb) {                // fonction q → Path2D (monde) qui passe de l'anneau a à l'anneau b
+  try {
+    const f = F.interpolate(ga, gb, { string: false, maxSegmentLength: 40 });
+    return q => { const pts = f(q), p = new Path2D(); pts.forEach(([x, y], i) => (i ? p.lineTo(x / 1e4, y / 1e4) : p.moveTo(x / 1e4, y / 1e4))); p.closePath(); return p; };
+  } catch (e) { return null; }
+}
+
 const ZONES = {                            // vues toutes prêtes (longitude ouest, sud, est, nord)
   france: [-5.3, 41.2, 9.8, 51.3], monde: [-170, -58, 190, 78], europe: [-12, 34, 35, 66], usa: [-126, 23, -66, 50],
 };
@@ -168,7 +203,22 @@ TYPES.carte = async (sc, couche) => {
   for (const f of sc.formes || []) if (f?.geometry)
     allumes.push({ p: chemin(f.geometry), g: f.geometry, couleur: couleur(f.couleur || sc.couleur || "rouge"), a: f.a ?? 0.2, etiquette: f.etiquette,
       // (12/12, Cliopatria) l'empire GRANDIT pendant la scène : formes successives, chacune à sa fraction de la scène
-      etapes: (f.etapes || []).filter(e => e?.geometry).map(e => ({ f: +e.f || 0, p: chemin(e.geometry) })).sort((x, y) => x.f - y.f) });
+      etapes: (f.etapes || []).filter(e => e?.geometry).map(e => ({ f: +e.f || 0, p: chemin(e.geometry), g: e.geometry })).sort((x, y) => x.f - y.f) });
+  if (sc.histoire && (sc.fleches || []).some(f => f.cavalier)) {   // blocs d'unités (cavalerie), préparés une fois
+    const ms = await milsymbol();
+    if (ms) for (const f of sc.fleches) if (f.cavalier) {
+      try { f._bloc = new ms.Symbol("SFGPUCR----", { size: 46, fillColor: couleur(f.couleur || "jaune"), colorMode: "Light", outlineWidth: 3, outlineColor: "#111" }).asCanvas(); }
+      catch (e) { f._bloc = null; }
+    }
+  }
+  if (sc.histoire && sc.morphe !== false) {   // (13/12) morphing d'une étape à la suivante, préparé une fois
+    const F = await flubber();
+    if (F) for (const z of allumes) (z.etapes || []).forEach((e, k) => {
+      if (!k) return;
+      const a = grandAnneau(z.etapes[k - 1].g), b = grandAnneau(e.g);
+      if (a && b) e.morphe = morphe(F, a, b);
+    });
+  }
   const avant = (sc.formes_avant || []).filter(f => f?.geometry).map(f => ({ p: chemin(f.geometry), couleur: couleur(f.couleur || "rouge") }));
   const points = (sc.points || []).map(p => ({ ...p, xy: merc(p.lon, p.lat) }));
   // (12/12) voies romaines (Itiner-e) : tracés projetés une seule fois
@@ -317,7 +367,10 @@ TYPES.carte = async (sc, couche) => {
         let k = 0; z0.etapes.forEach((e, n) => { if (t >= e.f * duree) k = n; });
         const e = z0.etapes[k];
         z = { ...z0, p: e.p };
-        if (k > 0) {                          // fondu de l'étape d'avant vers celle-ci
+        if (k > 0 && e.morphe) {              // (13/12) l'empire se transforme pendant 0,9 s (flubber)
+          const q = ease.douce(borne(prog(t, e.f * duree, 0.9)));
+          if (q < 1) { const pm = e.morphe(q); z = { ...z0, p: pm }; }
+        } else if (k > 0) {                   // fondu de l'étape d'avant vers celle-ci
           const q = borne(prog(t, e.f * duree, 0.5));
           if (q < 1) { cx.save(); cx.globalAlpha = (fondSat ? 0.22 : 0.7) * (1 - q); cx.fillStyle = z0.couleur; cx.fill(z0.etapes[k - 1].p); cx.restore(); }
         }
@@ -409,6 +462,10 @@ TYPES.carte = async (sc, couche) => {
         cx.beginPath(); cx.moveTo(26, 0); cx.lineTo(-14, -20); cx.lineTo(-14, 20); cx.closePath(); cx.fill(); cx.restore();
         cx.save(); cx.strokeStyle = "rgba(255,255,255,.85)"; cx.lineWidth = 4; cx.shadowBlur = 0; cx.setLineDash([16, 34]); cx.lineDashOffset = -t * 160;
         cx.beginPath(); for (let i = 0; i <= n * p; i++) { const [x, y] = pt(i / n); i ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); cx.restore();
+        if (f._bloc) {                       // bloc d'unité au départ de la flèche (cartes militaires)
+          const b = f._bloc, k = ease.sortie(borne(p * 4));
+          cx.save(); cx.globalAlpha = k; cx.shadowBlur = 10; cx.drawImage(b, a[0] - b.width / 2, a[1] - b.height / 2 - 30 * (1 - k)); cx.restore();
+        }
         if (f.cavalier) for (const d of [0.09, 0.17]) {   // deux cavaliers de plus derrière le premier : une armée en marche
           const u = p - d; if (u <= 0.02 || p >= 0.999) continue;
           const [x, y] = pt(u); cx.save(); cx.fillStyle = "#fff"; cx.font = "40px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.globalAlpha = 0.85;
