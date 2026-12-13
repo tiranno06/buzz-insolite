@@ -4,6 +4,7 @@
 // la même seconde donne toujours la même image (rendu image par image, 30 images par seconde, par rendre.mjs).
 import * as THREE from "three";
 import { creer3d } from "./scenes3d.js";
+import { creerPlongee } from "./plongee.js";
 import { creerPlan } from "./plan.js";
 import { motion } from "./motion.js";
 import { explication } from "./explication.js";
@@ -142,7 +143,7 @@ function dessinerSatellite(cx, fond, cx0, cy0, s) {
 
 // ------------------------------------------------------------------ les scènes
 const TYPES = {};
-export const BASES = new Set(["carte", "3d", "photo", "fond", "explication"]);   // le « monde » qui reste à l'écran ; le reste s'affiche PAR-DESSUS
+export const BASES = new Set(["carte", "3d", "photo", "fond", "explication", "plongee"]);   // le « monde » qui reste à l'écran ; le reste s'affiche PAR-DESSUS
 
 // ---- CARTE : pays / départements colorés, villes, flèche, pluie / neige, zoom lent
 TYPES.carte = async (sc, couche) => {
@@ -258,8 +259,12 @@ TYPES.carte = async (sc, couche) => {
     }
     // voyage : on dézoome un peu au milieu du trajet quand la caméra se déplace loin (comme un vol au-dessus de la carte)
     const loin = sc.cadre_avant ? Math.min(1, Math.hypot(fin.x - debut.x, fin.y - debut.y) * fin.s / 900) : 0;
-    const s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k) - 0.35 * loin * Math.sin(Math.PI * k)) * derive;
+    let s = Math.exp(mix(Math.log(debut.s), Math.log(fin.s), k) - 0.35 * loin * Math.sin(Math.PI * k)) * derive;
     let camx = mix(debut.x, fin.x, k), camy = mix(debut.y, fin.y, k);
+    if (sc.plonge_fin) {                     // (13/12, règle C1) la carte plonge sur le lieu de l'action qui suit (zoom fort)
+      const kp = Math.pow(prog(t, duree - 0.8, 0.8), 2), [px, py] = merc(sc.plonge_fin.lon, sc.plonge_fin.lat);
+      camx = mix(camx, px, Math.min(1, kp * 1.6)); camy = mix(camy, py, Math.min(1, kp * 1.6)); s *= Math.exp(Math.log(16) * kp);
+    }
     if (sc.histoire) {                       // la caméra flotte (comme un drone), et TREMBLE quand une bataille apparaît
       let sx = Math.sin(t * 0.9) * 7 + Math.sin(t * 2.3) * 2, sy = Math.cos(t * 0.7) * 6;
       for (const p of points) if (p.bataille) {
@@ -949,6 +954,7 @@ TYPES.suite = async () => () => {};
 
 // ---- 3D (reconstitutions, objets de comparaison) : voir scenes3d.js
 TYPES["3d"] = (sc, couche) => creer3d(sc, couche, THREE);
+TYPES.plongee = (sc, couche) => creerPlongee(sc, couche, THREE);   // (13/12) zoom réaliste sur l'action (histoire)
 
 // ------------------------------------------------------------------ habillage : titre, sous-titres, étiquettes, source
 let SB = null, SCENES = [], GROUPES = [], DUREE = 0;
