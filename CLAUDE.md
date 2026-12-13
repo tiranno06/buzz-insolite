@@ -2154,3 +2154,21 @@ bibliothèque dans la Release « dessins » + `catalogue.json` (licence, crédit
 LottieFiles, SVG Repo, meubles WappenWiki d'Armoria (NC), Openclipart (serveur muet). Crédit dans la description TikTok
 pour toute bibliothèque CC BY utilisée. Recherche complète (outils, licences, exclus) : rapport « Motion design des cartes
 historiques » (session du 13/12).
+
+## Recherche « Motion 3D » intégrée (13/12, l'auteur : « intègre tout ça »)
+- **Dessins historiques** game-icons.net (CC BY 3.0, `robot/rendu/dessins/` : 36 silhouettes choisies, auteurs dans
+  `LICENCE.md`) : catapulte, trébuchet, baliste, tour de siège, bélier, galère / drakkar / caravelle (selon l'année),
+  château de pierre, pagode, rempart, trône, couronne impériale, cercueil, parchemin, étendards… « Moulinette de style »
+  (`tableau.piece`) : chaque silhouette devient une pièce de maquette (couleur de la palette `TEINTES`, épaisseur, contour,
+  reflet), faite une fois ; dessin absent = l'emoji reste. Boulets en arc (`pierres`). Crédit « Dessins : game-icons.net
+  (CC BY 3.0) » posé sur chaque scène (`credit`) → description TikTok (`principal.credits_donnees`).
+- **Morphing des empires** : flubber (MIT, `vendor/flubber.min.js`) : d'une étape à la suivante, la plus grande partie du
+  territoire se transforme en 0,9 s (`moteur.morphe`, `grandAnneau`) au lieu d'un fondu ; `sc.morphe = false` pour couper.
+- **Blocs d'unités** : milsymbol (MIT, `vendor/milsymbol.js`) : symbole OTAN de cavalerie à la couleur de l'armée au départ
+  de chaque flèche de conquête (`f._bloc`).
+- **Police Cinzel** (OFL, `polices/Cinzel.ttf`) pour le nom du lieu des maquettes ; **étalonnage chaud + grain** fabriqués
+  dans tableau.js (aucune licence) ; mer et zones dessinées SOUS les figurines (`R.sol`).
+- **Zones sûres de TikTok** : la plus stricte des guides (173 px à droite) pour le contrôle `chevauchements` (à l'essai) et
+  les étiquettes des maquettes. Tests : `TestRechercheMotion3D`.
+- Pas encore branchés (rapport) : OpenHistoricalMap, ORBIS, emojis animés de Google (lecteur Lottie image par image à
+  mesurer), trajets de campagnes reconstruits avec les batailles Wikidata.

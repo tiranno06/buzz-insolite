@@ -105,9 +105,38 @@ function dessinerCiel(cx, t, M, graine) {
   }
 }
 
+// ---------------------------------------------------------------- dessins historiques (game-icons.net, CC BY 3.0)
+// « Moulinette de style » (recherche du 13/12) : chaque silhouette devient une PIÈCE DE MAQUETTE de la même famille que les
+// Fluent Emoji : couleur de la palette, épaisseur (relief vers le bas), contour sombre, reflet en haut. Faite une fois.
+export const TEINTES = { bois: "#9a6a3c", pierre: "#b9b2a4", or: "#e8b923", fer: "#6f7680", toile: "#e9dcc0", rouge: "#c8323c",
+  bleu: "#3b6fd1", pagode: "#c23b2e", sombre: "#4a3a2c" };
+const PIECES = new Map();
+async function piece(nom, teinte) {
+  const cle = `${nom}|${teinte}`;
+  if (PIECES.has(cle)) return PIECES.get(cle);
+  PIECES.set(cle, null);
+  try {
+    const img = new Image(); img.src = `./dessins/${nom}.svg`; await img.decode();
+    const N = 256, ep = 16, m = 8, coul = TEINTES[teinte] || teinte;
+    const sil = (c) => { const k = document.createElement("canvas"); k.width = k.height = N; const x = k.getContext("2d");
+      x.drawImage(img, 0, 0, N, N); x.globalCompositeOperation = "source-in"; x.fillStyle = c; x.fillRect(0, 0, N, N); return k; };
+    const plein = sil(coul), dessous = sil("rgba(40,28,20,1)"), bord = sil("#1d1712");
+    const out = document.createElement("canvas"); out.width = N + 2 * m; out.height = N + 2 * m + ep; const o = out.getContext("2d");
+    for (let k = ep; k > 0; k--) { o.globalAlpha = 0.55; o.drawImage(dessous, m, m + k); }               // épaisseur
+    o.globalAlpha = 1;
+    for (const [dx, dy] of [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, 2], [-2, 2], [2, -2]]) o.drawImage(bord, m + dx, m + dy);
+    o.drawImage(plein, m, m);
+    o.globalCompositeOperation = "source-atop";                                                          // reflet et ombrage doux
+    const g = o.createLinearGradient(0, m, 0, m + N); g.addColorStop(0, "rgba(255,255,255,.38)"); g.addColorStop(0.5, "rgba(255,255,255,0)");
+    g.addColorStop(1, "rgba(0,0,0,.28)"); o.fillStyle = g; o.fillRect(0, 0, out.width, out.height);
+    PIECES.set(cle, out);
+  } catch (e) { PIECES.set(cle, null); }                // dessin absent : la figurine emoji reste
+  return PIECES.get(cle);
+}
+
 // ---------------------------------------------------------------- figurines
 function figurine(cx, P, it) {
-  const img = imageEmoji(it.e); const p = P(it.x, it.z, it.lift || 0); if (!p) return null;
+  const img = (it.d && PIECES.get(it.d)) || imageEmoji(it.e); const p = P(it.x, it.z, it.lift || 0); if (!p) return null;
   const taille = it.h * p.s; if (taille < 3 || p.y < YH - 40) return p;
   const a = it.alpha ?? 1; if (a <= 0.01) return p;
   cx.save(); cx.globalAlpha = a;
@@ -116,7 +145,7 @@ function figurine(cx, P, it) {
   }
   cx.translate(p.x, p.y - (it.bob || 0) * p.s); cx.rotate(it.rot || 0); cx.scale(it.flip ? -1 : 1, it.ecrase || 1);
   if (img) cx.drawImage(img, -taille / 2, -taille * 0.94, taille, taille);
-  else { cx.font = `${Math.round(taille)}px "Noto Color Emoji"`; cx.textAlign = "center"; cx.textBaseline = "bottom"; cx.fillStyle = "#fff"; cx.fillText(it.e, 0, 0); }
+  else if (it.e) { cx.font = `${Math.round(taille)}px "Noto Color Emoji"`; cx.textAlign = "center"; cx.textBaseline = "bottom"; cx.fillStyle = "#fff"; cx.fillText(it.e, 0, 0); }
   cx.restore();
   if (it.fanion) fanion(cx, p.x + (it.flip ? -1 : 1) * taille * 0.15, p.y - taille * 0.9 - (it.bob || 0) * p.s, taille, it.fanion, it.flip);
   return p;
@@ -184,6 +213,14 @@ function voleeDeFleches(cx, P, A, B, t, t0, periode, n, graine) {   // flèches 
   }
   cx.restore();
 }
+function pierres(cx, P, A, B, t, t0, periode, graine) {     // boulets des catapultes / trébuchets, en arc haut
+  const r = hasard(graine);
+  for (let k = 0; k < 3; k++) {
+    const dt = r() * periode, u = ((t - t0 - dt) % periode) / periode; if (t - t0 - dt < 0) continue;
+    const p = P(mix(A[0], B[0], u), mix(A[1], B[1], u), 5 + Math.sin(Math.PI * u) * 24); if (!p) continue;
+    cx.fillStyle = "#3b3530"; cx.beginPath(); cx.arc(p.x, p.y, Math.max(2.5, 1.1 * p.s), 0, 6.283); cx.fill();
+  }
+}
 function poussiere(cx, P, items, t) {                 // nuage de poussière derrière ce qui galope
   cx.save();
   for (let k = 0; k < items.length; k += 3) {
@@ -213,11 +250,14 @@ function recette(sc) {
   const cav = moderne ? "🪖" : "🏇", fant = moderne ? "🪖" : "💂";
   const ville = asie ? "🏯" : "🏰", maisons = asie ? ["🏯", "🏘️", "🛖"] : ["🏘️", "🏘️", "🛖", "⛪"];
   const n = Math.max(12, Math.min(48, sc.armee || 28));
-  const R = { fig: [], fx: [], ancres: {} };
+  const R = { fig: [], fx: [], sol: [], ancres: {}, besoins: [] };   // sol = dessiné SOUS les figurines (mer, zones)
+  const D = (nom, teinte) => { R.besoins.push([nom, teinte]); return `${nom}|${teinte}`; };   // pièce de maquette (game-icons)
+  const an = (() => { const m = /(\d+)/.exec(String(sc.annee || "")); return m ? (/av/.test(sc.annee) ? -m[1] : +m[1]) : 1200; })();
   const fixe = liste => R.fig.push(() => liste);
   const anim = f => R.fig.push(f);
   const villeEn = (x, z, graine, ruine = 0) => {
-    fixe([{ e: ville, h: 34, x, z }, ...tasDe(maisons, 14, [x, z + 6], 26, 12, graine)]);
+    fixe([{ e: ville, d: asie ? D("pagoda", "pagode") : D("castle", "pierre"), h: 36, x, z }, ...tasDe(maisons, 14, [x, z + 6], 26, 12, graine),
+          ...[-16, 0, 16].map(dx => ({ d: D("defensive-wall", "pierre"), e: "", h: 9, x: x + dx, z: z + 16 + Math.abs(dx) * 0.2 }))]);
     return [x, z];
   };
   switch (sc.plan) {
@@ -246,6 +286,12 @@ function recette(sc) {
       const b = armee({ n: 16, rangs: 2, x: 40 * cote, z: 10, versX: -12 * cote, t0: 0.4, t1: 3.8, e: fant, h: 6.5, flip: cote < 0, fanion: nous, graine: 9 + gv });
       anim(a); anim(b); fixe(tasDe(["⛺"], 8, [-30 * cote, 24], 12, 8, 30 + gv));
       if (sc.plan === "siege") {
+        const engins = [[-30 * cote, 14, an < 1150 ? "catapult" : "trebuchet"], [-14 * cote, 18, "catapult"], [24 * cote, 16, an < 1150 ? "ballista" : "trebuchet"]];
+        fixe(engins.map(([x, z, n]) => ({ d: D(n, "bois"), e: "", h: 11, x, z, flip: x > 0 })));
+        R.fx.push((cx, P, t) => engins.forEach(([x, z], i) => pierres(cx, P, [x, z - 2], [c[0] + (i - 1) * 6, c[1] + 4], t, 0.8 + i * 0.4, 2.2, 7 + i + gv)));
+        anim(t => [{ d: D("siege-tower", "bois"), e: "", h: 16, x: mix(-22 * cote, -9 * cote, ease.douce(borne((t - 0.5) / 4))), z: c[1] + 13 },
+                   { d: D("siege-ram", "bois"), e: "", h: 8, x: mix(10 * cote, 3 * cote, ease.douce(borne((t - 0.8) / 3.5))), z: c[1] + 17,
+                     bob: Math.max(0, Math.sin(t * 6)) * 0.4 }]);
         R.fx.push((cx, P, t) => voleeDeFleches(cx, P, [-28 * cote, 6], [c[0], c[1]], t, 1.2, 1.6, 26, 3 + gv));
         const forts = C.feu ? 3 : 1;
         anim(t => [...Array(forts)].flatMap((_, i) => t > 2.2 + i * 0.7 ? feu(c[0] + (i - 1) * 10, c[1] + 4, 12, t, i) : []));
@@ -262,6 +308,7 @@ function recette(sc) {
       const b = armee({ n: Math.round(n * 0.9), rangs: 4, x: 56 * cote, z: -6, versX: -44 * cote, t0: 0.2, t1: 3.2,
                         e: moderne ? "🪖" : (v % 2 ? "🛡️" : fant), h: 6.8, flip: cote < 0, fanion: eux, graine: 13 + gv });
       anim(a); anim(b);
+      anim(t => [[a(t)[1], "rouge", nous], [b(t)[1], "bleu", eux]].map(([u, k, c]) => ({ d: D("knight-banner", c), e: "🚩", h: 12, x: u.x, z: u.z - 4, flip: u.flip })));
       anim(t => [0, 1, 2, 3].flatMap(i => eclat(null, () => null, (i - 1.5) * 9, -5 + (i % 2) * 6, t, 3.0 + i * 0.45, 12)));
       R.fx.push((cx, P, t) => { poussiere(cx, P, a(t), t); poussiere(cx, P, b(t), t); [0, 1, 2, 3].forEach(i => eclat(cx, P, (i - 1.5) * 9, -5 + (i % 2) * 6, t, 3.0 + i * 0.45)); });
       R.fx.push((cx, P, t) => voleeDeFleches(cx, P, [44 * cote, -8], [-30 * cote, -2], t, 0.6, 1.8, 18, 17 + gv));
@@ -284,7 +331,7 @@ function recette(sc) {
       }));
       const centre = [0, -6];
       if (sc.plan === "couronnement") {
-        fixe([{ e: "🤴", h: 11, x: centre[0], z: centre[1] }]);
+        fixe([{ d: D("stone-throne", "or"), e: "", h: 15, x: centre[0], z: centre[1] - 3 }, { e: "🤴", h: 11, x: centre[0], z: centre[1] }]);
         anim(t => { const u = ease.sortie(borne((t - 1.4) / 1.2)); return [{ e: "👑", h: 6, x: centre[0], z: centre[1] + 0.2, lift: mix(30, 10.5, u), alpha: borne((t - 1.2) / 0.3), ombre: false },
           ...(t > 2.6 ? [{ e: "✨", h: 8 + 2 * Math.sin(t * 6), x: centre[0] + 5, z: centre[1], lift: 12, ombre: false }] : [])]; });
         if (C.defile) anim(armee({ n: 16, rangs: 2, x: -50, z: 16, versX: 100, t0: 0.5, t1: 7, e: cav, h: 6.5, flip: true, fanion: nous, graine: 31 + gv }));
@@ -292,14 +339,14 @@ function recette(sc) {
         anim(t => [{ e: t < 2.4 ? "👶" : "🧒", h: t < 2.4 ? 7 : 9, x: centre[0], z: centre[1], alpha: 1 },
                    { e: "🐎", h: 10, x: centre[0] + 12, z: centre[1] + 2, alpha: borne((t - 2.6) / 0.6) }]);
       } else {
-        fixe([{ e: "🚩", h: 14, x: centre[0], z: centre[1] }]);
+        fixe([{ d: D("vertical-banner", nous), e: "🚩", h: 16, x: centre[0], z: centre[1] }]);
       }
       R.ancres.chef = () => [centre[0], centre[1], 14];
       break;
     }
     case "mort": {
       fixe(tasDe(["⛺", "⛺", "🛖"], 16, [0, -24], 40, 9, 40 + gv));
-      fixe([{ e: "⚰️", h: 9, x: 0, z: -4 }]);
+      fixe([{ d: D("coffin", "bois"), e: "⚰️", h: 9, x: 0, z: -4 }]);
       const r = hasard(41 + gv);
       fixe([...Array(18)].map((_, k) => { const a = k / 18 * 6.283; return { e: k % 3 ? "🧎‍♂️" : "🧍‍♂️", h: 5.5, x: Math.cos(a) * 14, z: -4 + Math.sin(a) * 9 }; }));
       anim(t => [0, 1, 2, 3].map(k => ({ e: "🕯️", h: 3.5 + 0.3 * Math.sin(t * 7 + k), x: (k - 1.5) * 5, z: 2 + r() * 0, alpha: borne((t - 0.5 - k * 0.3) / 0.5) })));
@@ -312,7 +359,7 @@ function recette(sc) {
       fixe(tasDe(maisons, 12, [c[0], c[1] + 6], 26, 12, 50 + gv));
       anim(t => {      // la grande ville s'effondre : la figurine penche, s'enfonce, devient ruine
         const u = Math.pow(borne((t - 1.0) / 2.2), 2);
-        return [{ e: u < 0.85 ? ville : "🏚️", h: 34 * (1 - 0.35 * u), x: c[0], z: c[1], rot: 0.22 * u * cote, ecrase: 1 - 0.25 * u },
+        return [{ e: u < 0.85 ? ville : "🏚️", d: u < 0.85 ? (asie ? D("pagoda", "pagode") : D("castle", "pierre")) : D("castle-ruins", "pierre"), h: 36 * (1 - 0.35 * u), x: c[0], z: c[1], rot: 0.22 * u * cote, ecrase: 1 - 0.25 * u },
                 ...(t > 1.4 ? feu(c[0] - 6, c[1] + 3, 11, t, 1) : []), ...(t > 2.0 ? feu(c[0] + 8, c[1] + 5, 9, t, 2) : [])];
       });
       R.fx.push((cx, P, t) => { if (t > 1.2) { fumee(cx, P, c[0], c[1], t, 16, 0, true); fumee(cx, P, c[0] + 8, c[1] + 4, t, 10, 0.5, true); } });
@@ -321,7 +368,7 @@ function recette(sc) {
     }
     case "partage": {
       const coins = [[-28, -28, "rouge"], [28, -28, "bleu"], [-28, 18, "vert"], [28, 18, "jaune"]];
-      R.fx.push((cx, P, t) => {     // le territoire se découpe en 4 couleurs, les traits se tracent
+      R.sol.push((cx, P, t) => {     // le territoire se découpe en 4 couleurs, les traits se tracent
         const u = ease.sortie(borne((t - 0.4) / 1.6));
         coins.forEach(([x, z, c]) => { const a = P(x - 26, z - 22), b = P(x + 26, z + 22); if (!a || !b) return;
           cx.save(); cx.globalAlpha = 0.28 * u; cx.fillStyle = couleur(c);
@@ -341,22 +388,23 @@ function recette(sc) {
                 ...[...Array(16)].map((_, k) => { const a = r() * 6.283, d = 12 + r() * 22; return { e: maisons[k % maisons.length], h: 11 * ease.sortie(borne(u * 1.6 - k / 16)), x: c[0] + Math.cos(a) * d, z: c[1] + 6 + Math.sin(a) * d * 0.7 }; })]; });
       else {
         villeEn(c[0], c[1], 81 + gv); fixe(tasDe([ville, ...maisons], 10, [0, -40], 80, 16, 82 + gv));
-        anim(t => [{ e: "👑", h: 16 + Math.sin(t * 2) * 0.6, x: c[0], z: c[1] + 2, lift: 24, ombre: false, alpha: borne((t - 0.6) / 0.6) },
+        anim(t => [{ e: "👑", d: D("imperial-crown", "or"), h: 16 + Math.sin(t * 2) * 0.6, x: c[0], z: c[1] + 2, lift: 24, ombre: false, alpha: borne((t - 0.6) / 0.6) },
                    { e: "💰", h: 9, x: c[0] + 18, z: c[1] + 12, alpha: borne((t - 1.6) / 0.6) }]);
       }
       R.ancres.chef = () => [c[0], c[1], 30];
       break;
     }
     case "flotte": {
-      R.fx.push((cx, P, t) => {      // la mer : bande bleue qui ondule sur la carte
+      R.sol.push((cx, P, t) => {      // la mer : bande bleue qui ondule sur la carte
         const a = P(-200, -60), b = P(200, -60), c = P(200, 40), d = P(-200, 40); if (!a || !c) return;
         cx.save(); cx.fillStyle = "rgba(40,110,170,.62)"; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.lineTo(c.x, c.y); cx.lineTo(d.x, d.y); cx.fill();
         cx.strokeStyle = "rgba(255,255,255,.35)"; cx.lineWidth = 2;
         for (let k = 0; k < 14; k++) { const z = -55 + k * 7, p = P(-60 + ((t * 6 + k * 23) % 120), z); if (p) { cx.beginPath(); cx.arc(p.x, p.y, 10 * p.s / 6, Math.PI * 1.1, Math.PI * 1.9); cx.stroke(); } }
         cx.restore();
       });
-      const a = armee({ n: 16, rangs: 3, x: -46 * sens, z: -16, versX: 80 * sens, t0: 0, t1: 7, e: moderne ? "🚢" : "⛵", h: 12, ecart: 11, flip: sens > 0 && moderne, fanion: nous, graine: 91 + gv, galop: false });
-      anim(t => a(t).map((q, i) => ({ ...q, bob: Math.sin(t * 2.2 + i) * 0.5, rot: Math.sin(t * 1.7 + i) * 0.04 })));
+      const a = armee({ n: 16, rangs: 3, x: -46 * sens, z: -16, versX: 80 * sens, t0: 0, t1: 7, e: moderne ? "🚢" : "⛵", h: 12, ecart: 11, flip: sens > 0,  fanion: nous, graine: 91 + gv, galop: false });
+      const bateau = moderne ? null : D(an < 1000 ? "drakkar" : an < 1450 ? "galley" : "caravel", "bois");
+      anim(t => a(t).map((q, i) => ({ ...q, d: bateau, h: bateau ? 14 : q.h, bob: Math.sin(t * 2.2 + i) * 0.5, rot: Math.sin(t * 1.7 + i) * 0.04 })));
       R.ancres.chef = t => { const u = a(t)[8]; return [u.x, u.z, 14]; };
       break;
     }
@@ -384,7 +432,7 @@ function recette(sc) {
     }
     case "traite": {
       fixe([{ e: "🚩", h: 14, x: -18, z: -6, fanion: null }, { e: "🏳️", h: 14, x: 18, z: -6 }]);
-      anim(t => [{ e: "📜", h: 10, x: 0, z: -2, lift: 2, ombre: false, alpha: borne((t - 0.5) / 0.5) },
+      anim(t => [{ e: "📜", d: D("scroll-quill", "toile"), h: 10, x: 0, z: -2, lift: 2, ombre: false, alpha: borne((t - 0.5) / 0.5) },
                  { e: "✍️", h: 7, x: 3 + Math.sin(t * 5) * 1.5, z: -1, lift: 5, ombre: false, alpha: borne((t - 1.3) / 0.4) * (1 - borne((t - 3.4) / 0.4)) },
                  { e: "🤝", h: 11, x: 0, z: -2, lift: 14, ombre: false, alpha: borne((t - 3.6) / 0.5) }]);
       fixe(tasDe(["⛺"], 10, [0, -24], 40, 8, 110 + gv));
@@ -399,9 +447,16 @@ function recette(sc) {
   return R;
 }
 
+function grainFixe() {                                // grain toujours le même (graine fixe), 4 positions qui tournent
+  const k = document.createElement("canvas"); k.width = W + 256; k.height = H + 256; const c = k.getContext("2d"), r = hasard(4242);
+  const im = c.createImageData(k.width, k.height);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 110 + r() * 145; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  c.putImageData(im, 0, 0); return k;
+}
+
 function etiquette(cx, x, y, texte, coul, dessous = false) {
   cx.save(); cx.font = "800 34px Poppins, sans-serif"; const w = cx.measureText(texte).width + 36, hb = 54;
-  const bx = Math.max(24, Math.min(W - 24 - w, x - w / 2)), by = Math.max(300, Math.min(1300, dessous ? y + 60 : y - 120));
+  const bx = Math.max(60, Math.min(W - 173 - w, x - w / 2))   /* zones sûres de TikTok (13/12) */, by = Math.max(300, Math.min(1300, dessous ? y + 60 : y - 120));
   cx.strokeStyle = "rgba(255,255,255,.85)"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(Math.max(bx + 10, Math.min(bx + w - 10, x)), dessous ? by : by + hb); cx.stroke();
   cx.beginPath(); cx.arc(x, y, 7, 0, 6.283); cx.fillStyle = coul; cx.fill(); cx.stroke();
   cx.fillStyle = "rgba(12,16,30,.82)"; cx.beginPath(); cx.roundRect(bx, by, w, hb, 14); cx.fill();
@@ -414,6 +469,9 @@ function etiquette(cx, x, y, texte, coul, dessous = false) {
 export async function creerTableau(sc, couche) {
   const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
   const M = MOMENTS[sc.moment] || MOMENTS.jour, g = await carteAuSol(sc), R = recette(sc);
+  await Promise.all(R.besoins.map(([n, c]) => piece(n, c)));
+  try { await document.fonts.load('900 84px "Cinzel"'); } catch (e) { /* Poppins reste */ }
+  const grain = grainFixe();
   const v = sc.variante || 0, cote = [1, -1, 0.5, -0.5, 0][v % 5];
   const ancres = [];
   if (sc.chef && R.ancres.chef) ancres.push([sc.chef, R.ancres.chef, "#f5c518", false]);
@@ -428,11 +486,15 @@ export async function creerTableau(sc, couche) {
     globalThis.__plongee = { plan: sc.plan, rendu: "motion", camX };
     dessinerCiel(cx, t, M, sc.graine || 1);
     dessinerSol(cx, g, camX, M);
+    for (const f of R.sol) f(cx, P, t, duree);
     const items = R.fig.flatMap(f => f(t, duree)).filter(Boolean);
     items.sort((a, b) => a.z - b.z);                  // du plus loin au plus proche
     for (const it of items) figurine(cx, P, it);
     for (const f of R.fx) f(cx, P, t, duree);
-    // vignette de cinéma et grain doux (l'œil va au centre)
+    // étalonnage chaud de maquette + grain de pellicule (fabriqués ici : aucune licence)
+    cx.save(); cx.globalCompositeOperation = "soft-light"; cx.fillStyle = "rgba(255,214,160,.22)"; cx.fillRect(0, 0, W, H); cx.restore();
+    cx.save(); cx.globalAlpha = 0.07; const o = Math.floor(t * 30) % 4; cx.drawImage(grain, -o * 37 % 256, -o * 53 % 256); cx.restore();
+    // vignette de cinéma (l'œil va au centre)
     const vg = cx.createRadialGradient(W / 2, H * 0.5, H * 0.28, W / 2, H * 0.5, H * 0.78);
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.42)"); cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
     const va = borne((t - 1.1) / 0.4) * (1 - borne((t - (duree - 0.7)) / 0.4));

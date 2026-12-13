@@ -694,6 +694,8 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
             part=P["part"], remarque=remarques.get(k, ""), sans_voile=True,
             chef=_court(chef), cible=_court(cible) if _plat(cible) != _plat(titre_lieu) else "", composition=compo,
             rendu=rendu_histoire())
+        if plongees[k]["rendu"] == "motion":        # (13/12) dessins game-icons.net : crédit exigé (CC BY 3.0) → description TikTok
+            plongees[k]["credit"] = "Dessins : game-icons.net (CC BY 3.0)"
         while signature(plongees[k]) in {signature(x) for j, x in plongees.items() if j != k}:
             plongees[k]["variante"] += 1                             # A9 : jamais un plan cloné
         precedent = lieu

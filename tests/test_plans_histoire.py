@@ -331,3 +331,23 @@ class TestMotion3D(unittest.TestCase):
         moteur = open(os.path.join(ICI, "..", "robot", "rendu", "moteur.js"), encoding="utf-8").read()
         self.assertIn('sc.rendu === "3d" ? creerPlongee', moteur)
         self.assertIn("EMOJIS_TABLEAU", moteur)
+
+
+class TestRechercheMotion3D(unittest.TestCase):
+    """(13/12, l'auteur : « intègre tout ça ») dessins game-icons recolorés, morphing flubber, blocs d'unités milsymbol,
+    police Cinzel, grain, zones sûres de TikTok."""
+
+    def test_dessins_et_licences(self):
+        d = os.path.join(ICI, "..", "robot", "rendu", "dessins")
+        for n in ("catapult", "trebuchet", "siege-tower", "galley", "caravel", "drakkar", "castle", "stone-throne", "coffin"):
+            self.assertTrue(os.path.exists(os.path.join(d, f"{n}.svg")), n)
+        self.assertIn("CC BY 3.0", open(os.path.join(d, "LICENCE.md"), encoding="utf-8").read())
+        v = os.path.join(ICI, "..", "robot", "rendu", "vendor")
+        for f in ("flubber.min.js", "flubber.LICENSE", "milsymbol.js", "MILSYMBOL-LICENSE"):
+            self.assertTrue(os.path.exists(os.path.join(v, f)), f)
+        self.assertTrue(os.path.exists(os.path.join(ICI, "..", "polices", "Cinzel.ttf")))
+
+    def test_credit_dans_la_description(self):
+        from robot import principal
+        sb = dict(scenes=[dict(type="plongee", rendu="motion", credit="Dessins : game-icons.net (CC BY 3.0)")])
+        self.assertIn("Dessins : game-icons.net (CC BY 3.0)", principal.credits_donnees(sb))

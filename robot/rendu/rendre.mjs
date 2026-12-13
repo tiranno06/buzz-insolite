@@ -23,7 +23,7 @@ const PROC = Math.max(1, +(opt("processus") || Math.max(1, Math.floor(os.cpus().
 
 // petit serveur local : le navigateur refuse de lire les fichiers (cartes, polices) directement sur le disque
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".geojson": "application/json",
-  ".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
+  ".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml" };
 // tuiles satellite de la NASA (GIBS, domaine public) : téléchargées une fois, gardées en cache sur le disque
 const CACHE_TUILES = path.join(process.env.ROBOT_CACHE || path.join(os.homedir(), ".cache", "buzz-insolite"), "tuiles");
 async function servirTuile(url, r) {

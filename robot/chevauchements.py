@@ -15,7 +15,8 @@ import subprocess
 
 LARGEUR, HAUTEUR = 1080, 1920
 PART_MIN = 0.25                       # part de la plus petite boîte recouverte pour parler de chevauchement
-ZONE_BOUTONS = (985, 640, 1550)       # x à partir duquel, entre y = 640 et y = 1550, les boutons de TikTok cachent le texte
+ZONE_BOUTONS = (907, 640, 1550)       # x à partir duquel, entre y = 640 et y = 1550, les boutons de TikTok cachent le texte
+# (13/12, recherche « Motion 3D » : aucune règle officielle, on prend la plus stricte des guides, 173 px à droite ; avant 95 px)
 MARGE = 4
 
 
