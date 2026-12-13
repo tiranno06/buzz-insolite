@@ -2121,3 +2121,10 @@ comme le couronnement de Kubilaï (même plan copié), « GENGIS KHAN », « ÖG
   milieu entre la ville et l'armée ; descente d'entrée adoucie.
 - Choix D3 / D4 : une phrase qui nomme quelqu'un ou quelque chose compte plus (Djébé n'est plus oublié).
 Tests : `TestPlansFidelesSansClone` (`tests/test_plans_histoire.py`).
+
+## MODE RAPIDE par défaut (13/12, l'auteur : « pourquoi est-ce si lent ? », choix n° 1)
+Vidéo des Mongols : 3 h 50 dont 1 h 23 de relecture / réécriture du texte par les IA et 2 h 03 de réparations automatiques,
+pour ~25 min de vrai travail. Réglage `video.rapide` (vrai par défaut, `principal.mode_rapide`) : récit relu et réécrit
+2 tours au plus et 20 min au plus (`recit.TOURS_RAPIDE`, `BUDGET_RAPIDE_S`, la meilleure version gardée) ; étape
+« reparation » sautée (un défaut grave reste SIGNALÉ dans le bulletin, vidéo « à vérifier ») ; `reparation.relancer` ne
+refait jamais une vidéo toute seule. Mettre `rapide` à false pour revenir à l'ancien fonctionnement. Tests : `tests/test_mode_rapide.py`.

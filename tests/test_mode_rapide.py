@@ -1,0 +1,30 @@
+"""(13/12, l'auteur : « pourquoi est-ce si lent ? ») mode rapide : 2 tours d'écriture au plus, aucune réparation en boucle,
+jamais de vidéo refaite toute seule ; un défaut restant est signalé."""
+import unittest
+from unittest import mock
+
+from robot import commun, principal, recit, reparation
+
+
+class TestModeRapide(unittest.TestCase):
+    def test_reglage_par_defaut(self):
+        self.assertTrue(commun.REGLAGES_DEFAUT["video"]["rapide"])
+        self.assertTrue(principal.mode_rapide())
+
+    def test_une_seule_reecriture(self):
+        script = {"phrases": [{"ecrit": "En 1206, Temüdjin devient Gengis Khan."}]}
+        reecrit = []
+        with mock.patch.object(recit, "_dates"), \
+             mock.patch("robot.chronologie.problemes", return_value=[dict(phrase=1, texte="x", grave=True)]), \
+             mock.patch.object(recit, "relire", return_value=(None, [])), \
+             mock.patch.object(recit, "lire", return_value={"note": 5}), \
+             mock.patch.object(recit, "reecrire", side_effect=lambda s, *a, **k: reecrit.append(1) or dict(s)):
+            recit.ameliorer(script, {}, [], "histoire", lambda *a: None, tours=recit.TOURS_RAPIDE)
+        self.assertEqual(len(reecrit), recit.TOURS_RAPIDE)
+        self.assertLessEqual(recit.TOURS_RAPIDE, 2)
+
+    def test_jamais_refaite_toute_seule(self):
+        v = {"id": "x", "titre": "t", "controles": {"lignes": [{"probleme": "p", "gravite": "grave", "corrige": False}]}}
+        with mock.patch("robot.depot.en_ligne", return_value=True), mock.patch("subprocess.run") as run:
+            self.assertFalse(reparation.relancer(v, lambda *a: None))
+            run.assert_not_called()

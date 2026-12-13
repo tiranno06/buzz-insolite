@@ -229,6 +229,9 @@ def relancer(v, journal=print):
     graves = [l["probleme"] for l in (v.get("controles") or {}).get("lignes") or [] if not l.get("corrige") and l.get("gravite") == "grave"]
     if not graves or v.get("essai") or not depot.en_ligne():
         return False
+    if commun.reglages()["video"].get("rapide", True):     # (13/12) mode rapide : signalé, jamais refait tout seul
+        journal("  ⏩ mode rapide : défaut grave signalé, la vidéo n'est pas refaite toute seule")
+        return False
     if version(v["id"]) >= VERSIONS_MAX:
         commun.noter(f"🚨 « {v['titre']} » : défaut grave toujours là après {VERSIONS_MAX} versions refaites seules — "
                      f"{graves[0][:120]}", "erreur")

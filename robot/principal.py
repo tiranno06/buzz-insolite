@@ -205,11 +205,22 @@ def credits_donnees(sb):
     return vus[:8]
 
 
+def mode_rapide():
+    """(13/12, l'auteur : « pourquoi est-ce si lent ? ») mode rapide, par défaut : 2 tours d'écriture au plus, et AUCUNE
+    réparation automatique en boucle ni vidéo refaite toute seule ; un défaut restant est SIGNALÉ (« à vérifier »)."""
+    try:
+        return bool(reglages()["video"].get("rapide", True))
+    except Exception:
+        return True
+
+
 def texte_niche(script, sujet, articles_, format_, B, journal=print):
     """(12/12, « comme une discussion avec une grande IA ») texte des niches : vérifié, réécrit EN ENTIER par la grande IA
     qui l'a écrit, lu par un lecteur ; puis seulement des retouches sûres sans IA ; une faute qui reste = grave."""
     from . import chronologie as CH, coherence, liste_controle, recit, wikidata
-    script = recit.ameliorer(script, sujet, articles_, format_, journal)
+    rapide = mode_rapide()
+    script = recit.ameliorer(script, sujet, articles_, format_, journal,
+                             tours=recit.TOURS_RAPIDE if rapide else None, budget_s=recit.BUDGET_RAPIDE_S if rapide else None)
     wikidata.corriger(script, journal)
     CH.retirer_meta(script, journal)
     coherence.sans_markdown(script, journal)
@@ -773,6 +784,12 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     # remontée, puis TOUT est revérifié (règles, histoire, rédacteur en chef) ; 3 tours ; il en reste = vidéo refaite aussitôt
     def reparation_():
         from . import reparation
+        if mode_rapide():
+            reste = B.restants("grave")
+            if reste:
+                journal("  ⏩ mode rapide : pas de réparation automatique, défaut(s) signalé(s) — "
+                        + " ; ".join(l["probleme"][:80] for l in reste))
+            return
         for tour in range(reparation.TOURS):
             a_faire = reparation.a_reparer(script, B)
             if not a_faire:

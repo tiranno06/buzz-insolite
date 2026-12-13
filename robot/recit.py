@@ -108,6 +108,8 @@ l'ordre du temps. Une remarque qui contredit les sources est ignorée : les sour
 
 NOTE_MIN = 8
 TOURS = 3
+TOURS_RAPIDE = 2            # (13/12, mode rapide) 2 tours de relecture au plus
+BUDGET_RAPIDE_S = 20 * 60   # au-delà, la meilleure version est gardée
 
 
 def _sources(articles, total=16000):
@@ -260,11 +262,15 @@ def _dates(script, sujet, journal):
         journal(f"  📅 Wikidata indisponible : {str(e)[:120]}")
 
 
-def ameliorer(script, sujet, articles, format_, journal=print):
+def ameliorer(script, sujet, articles, format_, journal=print, tours=None, budget_s=None):
     """Vérifier → réécrire en entier → lire, jusqu'à ce que tout soit juste (TOURS au plus). Renvoie le meilleur texte."""
     from . import chronologie as CH
-    meilleur, meilleur_score = script, None
-    for tour in range(TOURS):
+    import time
+    meilleur, meilleur_score, debut = script, None, time.time()
+    for tour in range(tours or TOURS):
+        if budget_s and tour and time.time() - debut > budget_s:
+            journal(f"  ⏱️ mode rapide : {budget_s // 60} min de relecture atteintes, la meilleure version est gardée")
+            break
         _dates(script, sujet, journal)
         regles = CH.problemes(script, articles, format_)
         _, faits = relire(script, articles, journal)
