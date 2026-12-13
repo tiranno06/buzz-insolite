@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { creer3d } from "./scenes3d.js";
 import { creerPlongee } from "./plongee.js";
+import { creerTableau, EMOJIS_TABLEAU } from "./tableau.js";
 import { creerPlan } from "./plan.js";
 import { motion } from "./motion.js";
 import { explication } from "./explication.js";
@@ -114,7 +115,7 @@ function tuilesVisibles(z, cx0, cy0, s) {
     for (let y = Math.max(0, Math.floor((cy0 - hh) * n)); y <= Math.min(n - 1, Math.floor((cy0 + hh) * n)); y++) out.push([z, ((x % n) + n) % n, y, x]);
   return out;
 }
-function tuile(fond, z, x, y) {
+export function tuile(fond, z, x, y) {
   const cle = `${fond}/${z}/${x}/${y}`;
   if (!TUILES.has(cle)) {
     let { couche, ext, local } = SAT[fond];
@@ -954,7 +955,8 @@ TYPES.suite = async () => () => {};
 
 // ---- 3D (reconstitutions, objets de comparaison) : voir scenes3d.js
 TYPES["3d"] = (sc, couche) => creer3d(sc, couche, THREE);
-TYPES.plongee = (sc, couche) => creerPlongee(sc, couche, THREE);   // (13/12) zoom réaliste sur l'action (histoire)
+// (13/12, l'auteur : « repasser sur ce style-là ») « Motion 3D » : maquette illustrée posée sur la vraie carte (tableau.js)
+TYPES.plongee = (sc, couche) => (sc.rendu === "3d" ? creerPlongee(sc, couche, THREE) : creerTableau(sc, couche));   // (13/12) zoom réaliste sur l'action (histoire)
 
 // ------------------------------------------------------------------ habillage : titre, sous-titres, étiquettes, source
 let SB = null, SCENES = [], GROUPES = [], DUREE = 0;
@@ -1008,7 +1010,7 @@ const EMOJIS_DU_CODE = "📰🏢📦🏛️📄🐎🪖🔥👤📏🗼⚔️�
 window.charger = async sb => {
   globalThis.ECHELLE_3D = sb.echelle_3d ?? 2 / 3;          // 3D aux 2/3 de la résolution (vitesse, 28/11)
   SB = sb;
-  if (sb.emoji3d !== false) await prechargerEmojis([JSON.stringify(sb), EMOJIS_DU_CODE]);   // (12/12) emojis en 3D
+  if (sb.emoji3d !== false) await prechargerEmojis([JSON.stringify(sb), EMOJIS_DU_CODE, EMOJIS_TABLEAU]);   // (12/12) emojis en 3D
   $(".lieu").textContent = sb.lieu_date || "";
   $("#titre").innerHTML = marques(sb.titre || "");
   motsEnBlocs($("#titre"));                   // (12/12) titre animé MOT PAR MOT (typographie animée)
