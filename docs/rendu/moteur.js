@@ -323,6 +323,9 @@ TYPES.carte = async (sc, couche) => {
       }
       camx += sx / s; camy += sy / s;
     }
+    // (13/12, Mongols) caméra très près (reprise zoomée après une maquette, plongée vers le lieu) : le territoire remplissait
+    // tout l'écran d'un voile rouge → plus on est près, plus son aplat s'efface (la frontière et la carte restent)
+    const pres = sc.histoire ? borne(Math.log(Math.max(1, s / (fin.s * derive))) / Math.log(5)) : 0, aplat = 1 - 0.82 * pres;
     const ox = (ZONE.gauche + ZONE.droite) / 2 - camx * s, oy = (ZONE.haut + ZONE.bas) / 2 - camy * s;
     const proj = ([x, y]) => [ox + x * s, oy + y * s];
     cx.setTransform(1, 0, 0, 1, 0, 0);
@@ -357,7 +360,7 @@ TYPES.carte = async (sc, couche) => {
     }
     for (const z of avant) {                 // le territoire de l'époque d'avant s'efface
       const q = 1 - ease.douce(prog(t, 0.1, 0.9)); if (q <= 0) continue;
-      cx.save(); cx.globalAlpha = (fondSat ? 0.26 : 0.85) * q; cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
+      cx.save(); cx.globalAlpha = (fondSat ? 0.26 : 0.85) * q * aplat; cx.fillStyle = z.couleur; cx.fill(z.p); cx.restore();
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = q; cx.stroke(z.p); cx.globalAlpha = 1;
     }
     for (const z0 of allumes) {
@@ -376,9 +379,9 @@ TYPES.carte = async (sc, couche) => {
         }
       }
       // une ville précise dans un grand pays (Iowa, 27/11 : tout l'écran rouge) : le pays n'est plus qu'un voile léger
-      const leger = points.length && !sc.cadrer_zones ? 0.35 : 1;
+      const leger = (points.length && !sc.cadrer_zones ? 0.35 : 1) * aplat;
       if (sc.histoire) {                     // (12/12) territoire « en relief » : une ombre portée sous lui, comme un plateau
-        cx.save(); cx.translate(0, 7 / s); cx.globalAlpha = 0.45 * p; cx.fillStyle = "#000"; cx.fill(z.p); cx.restore();
+        cx.save(); cx.translate(0, 7 / s); cx.globalAlpha = 0.45 * p * aplat; cx.fillStyle = "#000"; cx.fill(z.p); cx.restore();
       }
       cx.save(); cx.globalAlpha = ((fondSat ? 0.10 : 0.25) + (fondSat ? 0.16 : 0.6) * p) * leger; cx.shadowColor = z.couleur; cx.shadowBlur = 40 * p;
       // (Gizeh r8 : aplat rouge opaque) sur le satellite, le pays n'est qu'un voile : la Terre reste visible
@@ -390,7 +393,7 @@ TYPES.carte = async (sc, couche) => {
         cx.setLineDash([14 / s, 18 / s]); cx.lineDashOffset = -t * 60 / s; cx.stroke(z.p); cx.restore();
         cx.save(); cx.clip(z.p); cx.setTransform(1, 0, 0, 1, 0, 0);   // (12/12) reflet de lumière qui balaie le territoire
         const u = ((t * 0.32) % 1.4) - 0.2, bx = u * (W + 600) - 300, g = cx.createLinearGradient(bx - 140, 0, bx + 140, 0);
-        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, `rgba(255,255,255,${0.16 * p})`); g.addColorStop(1, "rgba(255,255,255,0)");
+        g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, `rgba(255,255,255,${0.16 * p * aplat})`); g.addColorStop(1, "rgba(255,255,255,0)");
         cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.restore(); cx.setTransform(s, 0, 0, s, ox, oy);
       }
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
@@ -1101,7 +1104,7 @@ window.charger = async sb => {
     const dessiner = await (TYPES[sc.type] || TYPES.chiffre)(sc, couche);
     const etiqs = (sc.etiquettes || []).map((e, i) => {
       const d = el("div", "etiquette " + (e.style || ""), couche, marques(e.texte));
-      d.style.left = (e.x ?? 70) + "px"; d.style.top = (e.y ?? (ZONE.haut + 10 + i * 70)) + "px"; d._a = e.a ?? 0.25 + i * 0.4; d._auto = e.y == null;
+      d.style.left = (e.x ?? 70) + "px"; d.style.top = (e.y ?? (ZONE.haut + 10 + i * 70)) + "px"; d._a = e.a ?? 0.25 + i * 0.4; d._auto = e.y == null; d._z = e.z;   // (13/12, Mongols) fin de l'étiquette : la fin de SA phrase
       return d;
     });
     SCENES.push({ sc, couche, dessiner, etiqs });
@@ -1153,6 +1156,7 @@ window.rendre = t => {
       if (base && voileDecor > 0) e.style.opacity = String(+e.style.opacity * (1 - voileDecor));   // l'encadré prend la place
       // un décor qui reste à l'écran garde ses étiquettes seulement pendant SES phrases (avant : elles revenaient sous la
       // question et se superposaient à celles de la scène suivante)
+      if (e._z != null && tl >= e._z) e.style.opacity = String(+e.style.opacity * (1 - prog(tl, e._z, 0.3)));
       if (base && t >= sc.fin) e.style.opacity = String(+e.style.opacity * (1 - prog(t, sc.fin, 0.25)));
     });
   });
