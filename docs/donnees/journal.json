@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-13T16:59:58+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « La foudre de l'Empire mongol » (68 s, 11 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
+   "date": "2026-12-13T16:59:58+01:00",
+   "niveau": "info",
+   "texte": "🧹 « La foudre de l'Empire mongol » remplace 1 ancienne(s) vidéo(s) du même sujet : 20261213-095822-1-r1"
+  },
+  {
    "date": "2026-12-13T16:28:22+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
