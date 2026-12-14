@@ -172,17 +172,32 @@ def voix_simulation(p, chemin):
     return d, [(m, k * pas, (k + 1) * pas) for k, m in enumerate(mots)]
 
 
-def avec_ia(fonction, journal, attente_max_min=90):
-    """Appelle une étape qui a besoin d'une IA gratuite ; si toutes sont saturées, attend 5 min et réessaie (jamais d'abandon)."""
+class IAEpuisees(Exception):
+    """(14/12) Aucune IA gratuite n'a répondu pendant `ATTENTE_IA_MIN` minutes : limites du jour atteintes. La création
+    s'ARRÊTE avec un message clair (relancer plus tard), au lieu d'attendre des heures."""
+
+
+ATTENTE_IA_MIN = 15          # (14/12, vidéo des Mongols bloquée 1 h 45 à l'écriture : avant 90 min × 3 essais × 4 tentatives)
+IA_EPUISEES = []             # rempli quand une création s'arrête faute d'IA (la tâche finit alors sans « échec »)
+
+
+def avec_ia(fonction, journal, attente_max_min=None):
+    """Appelle une étape qui a besoin d'une IA gratuite ; si toutes sont saturées, attend 5 min et réessaie, 15 min au plus
+    (une limite à la minute passe en quelques minutes ; au-delà, c'est la limite du JOUR : IAEpuisees)."""
+    attente_max_min = ATTENTE_IA_MIN if attente_max_min is None else attente_max_min
     debut = time.time()
     while True:
         try:
             return fonction()
         except ia.AucuneIA as e:
-            if time.time() - debut > attente_max_min * 60:
-                raise
+            if time.time() - debut >= attente_max_min * 60:
+                raise IAEpuisees(str(e)[:200]) from e
             journal(f"  IA gratuites saturées ({str(e)[:80]}) : nouvel essai dans 5 minutes")
             time.sleep(300)
+
+
+MESSAGE_IA_EPUISEES = ("IA gratuites épuisées pour aujourd'hui (limites du jour atteintes) : création arrêtée, "
+                       "à relancer demain")
 
 
 def temoins_resume(v):
@@ -279,7 +294,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 return
             except Exception as e:
                 traceback.print_exc()
-                if essai == 2:
+                if essai == 2 or isinstance(e, IAEpuisees):     # IA épuisées : refaire l'étape ne servirait à rien
                     raise
                 journal(f"  ⟳ étape « {ETAPES[nom]} » ratée ({str(e)[:120]}) : elle recommence (essai {essai + 2}/3)")
                 time.sleep(15)
@@ -1141,6 +1156,11 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
             try:
                 v = fabriquer(s, R, len(faites) + 1, nombre, journal, format_, secours=secours, etat=etat, attendre=attendre)
                 break
+            except IAEpuisees as e:
+                IA_EPUISEES.append(s.get("id"))
+                avancement.finir(False, MESSAGE_IA_EPUISEES)
+                noter(f"⏸️ « {s['titre']} » : {MESSAGE_IA_EPUISEES} ({str(e)[:100]})", "attention")
+                return faites
             except Exception as e:
                 traceback.print_exc()
                 if tentative < 3:
@@ -1255,6 +1275,10 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         try:
             nv = fabriquer(sujet, R, 1, 1, journal, v.get("format") or "buzz", secours=tentative == 3, etat=etat)
             break
+        except IAEpuisees:
+            avancement.finir(False, MESSAGE_IA_EPUISEES)
+            noter(f"⏸️ Refaire « {v['titre']} » : {MESSAGE_IA_EPUISEES} (l'ancienne vidéo est gardée)", "attention")
+            return GARDEE
         except Exception as e:
             traceback.print_exc()
             if tentative < 3:
@@ -1381,7 +1405,7 @@ def main():
     limite = max(1, min(5, int(reglages()["creation"].get("paralleles", 5))))
     attendre = None if simulation() else (lambda: avancement.attendre_son_tour(limite))   # file commune, après le texte
     faites = creer(max(1, min(10, o.nombre)), o.sujet, o.libre, format_=o.format, attendre=attendre)
-    if not faites:
+    if not faites and not IA_EPUISEES:                      # (14/12) IA épuisées = arrêt voulu, pas une panne à relancer
         raise SystemExit(1)
 
 

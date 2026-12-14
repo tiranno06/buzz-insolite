@@ -2240,3 +2240,11 @@ Tests : `TestCartePlanches` (`tests/test_plans_histoire.py`, vrai texte du 14/12
   campagne » = invasion (« caravanes » n'en fait plus du commerce) ; « capture Zhongdu », « prend Pékin » = siège ; sujet
   avec apposition (« Ögedei, son troisième fils, devient… ») ; « le qurultay proclame Temüjin grand khan » → rôle « grand
   khan… » (jamais le nom redit). Test : `TestCartePlanchesR2`.
+
+## IA épuisées : la création s'arrête au lieu d'attendre des heures (14/12, vidéo des Mongols bloquée 1 h 45 à « Écriture du texte »)
+Avant : sans IA (limites du jour), `principal.avec_ia` attendait 90 min, puis l'étape recommençait 3 fois et la création
+4 fois (jusqu'à la fin des 350 min de la tâche). Maintenant : 15 min d'attente au plus (`ATTENTE_IA_MIN` : une limite à la
+minute passe en quelques minutes), puis `IAEpuisees` → ni nouvel essai de l'étape ni reprise ; barre d'avancement et
+journal : « IA gratuites épuisées pour aujourd'hui… à relancer demain » ; la tâche finit SANS échec (`IA_EPUISEES`) pour que
+la garde ne la relance pas (une refaite garde l'ancienne vidéo). Tests : `TestIAEpuisees` (`tests/test_mode_rapide.py`).
+

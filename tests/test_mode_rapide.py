@@ -28,3 +28,36 @@ class TestModeRapide(unittest.TestCase):
         with mock.patch("robot.depot.en_ligne", return_value=True), mock.patch("subprocess.run") as run:
             self.assertFalse(reparation.relancer(v, lambda *a: None))
             run.assert_not_called()
+
+
+class TestIAEpuisees(unittest.TestCase):
+    """(14/12, vidéo des Mongols bloquée 1 h 45 à « Écriture du texte ») sans grande IA, la création s'arrête au bout de
+    15 min avec un message clair, au lieu d'attendre 90 min × 3 essais × 4 tentatives."""
+
+    def test_attente_bornee(self):
+        from robot import ia, principal as P
+        self.assertEqual(P.ATTENTE_IA_MIN, 15)
+        appels = []
+
+        def jamais():
+            appels.append(1)
+            raise ia.AucuneIA("limite du jour")
+        with mock.patch("robot.principal.time.sleep") as dort, \
+                mock.patch("robot.principal.time.time", side_effect=[0, 0, 400, 800, 1000]):
+            with self.assertRaises(P.IAEpuisees):
+                P.avec_ia(jamais, lambda *a: None)
+        self.assertEqual(len(appels), 4)
+        self.assertEqual(dort.call_count, 3)
+
+    def test_reussite_sans_attente(self):
+        from robot import principal as P
+        self.assertEqual(P.avec_ia(lambda: 42, lambda *a: None), 42)
+
+    def test_pas_de_reprise_ni_echec(self):
+        """Une étape qui finit en IAEpuisees n'est ni refaite (3 essais) ni reprise (4 tentatives) ; la tâche finit sans échec."""
+        import inspect
+        from robot import principal as P
+        src = inspect.getsource(P)
+        self.assertIn("isinstance(e, IAEpuisees)", src)
+        self.assertIn("except IAEpuisees as e:", src)
+        self.assertIn("if not faites and not IA_EPUISEES", src)
