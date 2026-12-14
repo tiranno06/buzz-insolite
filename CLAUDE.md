@@ -2185,3 +2185,26 @@ s'efface (`aplat` de moteur.js, frontière gardée) ; 4) « Berger de la steppe 
 mois, une préposition, ni « Enfant banni, il… ») + règle grave `accroche_sans_article` ; 5) « 1219 » sur la maquette du bébé
 AVANT « En 1162, Temüjin naît » → une année prise de la carte (pas dite) ne dépasse jamais la prochaine année dite
 (`annees_des_phrases`). Tests : `TestDefautsMongols1312`.
+
+## Figurines d'ÉPOQUE dans les maquettes de l'Histoire (14/12, l'auteur : « des bâtiments modernes en 1260 », « des personnages normaux au lieu de cavaliers mongols »)
+Les emojis modernes des maquettes « Motion 3D » (garde à bonnet de poil, tente de camping, maison rose, pagode japonaise,
+prince et bébé de dessin animé, moutons, microbe, drapeau blanc, poignée de main…) sont remplacés par des figurines DESSINÉES
+par le code (`robot/rendu/kit.js`, aucune licence) dans le style de la CULTURE et de l'ÉPOQUE : `figure(culture, nom, v, an,
+couleur)` → cavalier, fantassin, personne, insurgé, agenouillé, chef, chef à cheval, enfant, bébé, cheval, tente, grande tente,
+maison, ville, rempart, ruine, étendard, bateau, trône, insigne, catafalque, brasero, coffre, ballot, échafaudage, table, malade,
+décor (touffe, arbre, sapin, rocher, roseau, dune, montagne). 10 cultures (`CULTURES`) : steppe (yourtes, archers à cheval à
+bonnet de fourrure sur poneys, étendards tug à queues de cheval, sacre sur le feutre blanc avec les 9 étendards blancs), chine
+(rempart de briques grises, porte à pavillon et toits courbes, casques à houppe, guandao, jonques), islam (maisons de terre,
+coupoles turquoise et minarets, turbans, cimeterres, pavillons ronds), europe_medievale (château, colombages, chevaliers à
+lance et caparaçon, pavillons rayés), viking (longues maisons au toit de gazon, casques sans cornes, drakkars), antique
+(temple, domus, légionnaires à scutum, aigle, galères, laurier), europe_moderne (palais, maisons de pierre, tricorne avant 1790
+puis shako, fusils, galions, canons), amerique (pyramide à degrés, plumes, macuahuitl, porteurs : ni chevaux ni chameaux avant
+1520), sahel (mosquée de terre à pieux, cases rondes), moderne (après 1870 : soldats à pied, casques, immeubles, vapeurs).
+Deux cultures par plongée (`plans_histoire`) : `culture` = le PEUPLE du récit (`peuple_du_sujet` d'après le titre du sujet,
+gardé dans `script["_peuple"]`) pour l'armée, le chef, le camp ; `culture_lieu` = le LIEU à l'année dite (`culture_du_lieu` :
+Mongolie, steppes, Chine, Perse, al-Andalus qui recule, Balkans ottomans, Anatolie byzantine, Rus', Amériques, Sahel…) pour la
+ville, les habitants et l'adversaire ; après 1870 tout est moderne (B9). Pékin assiégé par les Mongols = cavaliers mongols
+devant un rempart chinois. Couronne flottante seulement pour les cultures qui en ont (Europe, Rome : laurier, Chine : sceau,
+steppe : tug d'or). Emojis gardés : 🐫 / 🐪, 🔥, 💥, ✨, 🚢. Tests : `TestFiguresDEpoque`, `TestFiguresDEpoqueDessinees`
+(`tests/test_plans_histoire.py`). **Toute nouvelle maquette utilise `K(culture, nom)` de tableau.js, jamais un emoji d'objet
+ou de personne.**

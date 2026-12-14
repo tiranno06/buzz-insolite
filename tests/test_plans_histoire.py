@@ -397,3 +397,72 @@ class TestDefautsMongols1312(unittest.TestCase):
         s = {"phrases": [{"ecrit": "Berger de la steppe a bâti l'empire le plus vaste."}]}
         CH.ajouter_article(s, lambda *a: None)
         self.assertEqual(s["phrases"][0]["ecrit"], "Un berger de la steppe a bâti l'empire le plus vaste.")
+
+
+class TestFiguresDEpoque(unittest.TestCase):
+    """(14/12, l'auteur : « des bâtiments modernes alors qu'on parle de l'an 1260 », « des personnages normaux au lieu de
+    cavaliers mongols ») chaque maquette est dessinée dans le style de la culture et de l'époque (robot/rendu/kit.js)."""
+
+    def test_culture_du_lieu(self):
+        cas = [((47, 107, 1206), "steppe"), ((39.9, 116.4, 1215), "chine"), ((35.7, 58.0, 1219), "islam"),
+               ((50.45, 30.5, 1240), "europe_medievale"), ((41.9, 12.5, -50), "antique"), ((60, 10, 900), "viking"),
+               ((48.8, 2.3, 1805), "europe_moderne"), ((19.4, -99.1, 1500), "amerique"), ((19.4, -99.1, 1600), "europe_moderne"),
+               ((16.8, -3.0, 1324), "sahel"), ((49, 5, 1916), "moderne"), ((37.4, -4.8, 1000), "islam"),
+               ((37.4, -4.8, 1500), "europe_moderne"), ((41.0, 28.9, 1453), "islam")]
+        for (lat, lon, an), attendu in cas:
+            self.assertEqual(PH.culture_du_lieu(lat, lon, an), attendu, (lat, lon, an))
+
+    def test_peuple_du_sujet(self):
+        self.assertEqual(PH.peuple_du_sujet("Comment les Mongols ont conquis le plus grand empire de l'histoire"), "steppe")
+        self.assertEqual(PH.peuple_du_sujet("Comment Rome est passée d'une ville à un empire"), "antique")
+        self.assertEqual(PH.peuple_du_sujet("La campagne de Russie de Napoléon"), "europe_moderne")
+        self.assertEqual(PH.peuple_du_sujet("Les Vikings : de la Scandinavie à l'Amérique"), "viking")
+        self.assertIsNone(PH.peuple_du_sujet("Un sujet sans peuple connu"))
+        self.assertEqual(PH.cultures_du_plan("steppe", "chine", 1215), ("steppe", "chine"))
+        self.assertEqual(PH.cultures_du_plan("europe_moderne", "europe_moderne", 1916), ("moderne", "moderne"))
+
+    def test_mongols_dessines_en_mongols(self):
+        script, anim, lieux = donnees()
+        script["sujet_titre"] = "Comment les Mongols ont conquis le plus grand empire de l'histoire"
+        a = mise_en_scene(script, anim, lieux)
+        pl = [s for s in a["scenes"] if s.get("type") == "plongee"]
+        self.assertTrue(pl)
+        self.assertTrue(all(s["culture"] == "steppe" for s in pl))         # l'armée et le chef sont mongols partout
+        siege = next(s for s in pl if s["plan"] == "siege" and "kin" in s["lieu"]["nom"])
+        self.assertEqual(siege["culture_lieu"], "chine")                    # Pékin : rempart et toits chinois
+
+    def test_plus_aucun_emoji_moderne(self):
+        js = open(os.path.join(ICI, "..", "robot", "rendu", "tableau.js"), encoding="utf-8").read()
+        for e in ("💂", "⛺", "🛖", "🏘️", "🤴", "👶", "🧒", "🐑", "🏚️", "🏯", "🏰", "🪖", "📦", "✊", "🦠", "🏳️", "✍️", "🤝", "🏗️", "⚰️"):
+            self.assertNotIn(e, js, e)
+        kit = open(os.path.join(ICI, "..", "robot", "rendu", "kit.js"), encoding="utf-8").read()
+        for mot in ("yourte", "tug", "porte_chine", "coupole", "chateau", "temple", "pyramide", "mosquee_terre", "drakkar", "jonque"):
+            self.assertIn(mot, kit, mot)
+
+
+@unittest.skipUnless(shutil.which("node") and os.path.isdir(os.path.join(ICI, "..", "robot", "rendu", "node_modules")),
+                     "node et robot/rendu/node_modules nécessaires")
+class TestFiguresDEpoqueDessinees(unittest.TestCase):
+    def test_chaque_culture_se_dessine(self):
+        """Chaque culture × quelques plans : la page se dessine sans erreur."""
+        dossier = tempfile.mkdtemp()
+        scenes, t, debuts = [], 0.0, []
+        for cul in PH.CULTURES:
+            for code in ("siege", "couronnement", "commerce"):
+                scenes.append(dict(type="plongee", phrases=[len(debuts)], debut=t, plan=code, variante=0, camera=PH.PLANS[code]["camera"],
+                                   lieu=dict(nom="Test", lat=45.0, lon=10.0), biome="plaine", relief=None, cap=90, direction="",
+                                   moment=PH.PLANS[code]["moment"], couleur="rouge", adversaire="bleu", armee=20, moderne=cul == "moderne",
+                                   asie_est=False, titre_lieu="", annee="1200", part=1, remarque="", sans_voile=True, rendu="motion",
+                                   culture=cul, culture_lieu=cul, an=1916 if cul == "moderne" else 1200, composition={}))
+                debuts.append(t)
+                t += 3.0
+        sb = dict(ips=30, duree=t, titre="Essai", lieu_date="", source="", scenes=scenes, mots=[], chrono=[])
+        f = os.path.join(dossier, "sb.json")
+        with open(f, "w") as fh:
+            json.dump(sb, fh)
+        temps = ",".join(f"{d + 2.0:.2f}" for d in debuts)
+        r = subprocess.run(["node", os.path.join(ICI, "..", "robot", "rendu", "rendre.mjs"), f, dossier, "--images", temps],
+                           capture_output=True, text=True, timeout=600)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        for k in range(len(debuts)):
+            self.assertGreater(os.path.getsize(os.path.join(dossier, f"img{k:02d}.jpg")), 20000)

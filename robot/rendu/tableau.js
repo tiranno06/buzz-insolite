@@ -10,10 +10,11 @@
 // Sans carte graphique : du Canvas 2D (carte couchée par bandes, figurines triées par profondeur) — très rapide.
 import { borne, prog, ease, mix, hasard, el, echapper, couleur, merc, tuile } from "./moteur.js";
 import { imageEmoji } from "./emoji3d.js";
+import { figure } from "./kit.js";
 
 const W = 1080, H = 1920;
 // emojis utilisés par les tableaux (préchargés avec ceux de la vidéo)
-export const EMOJIS_TABLEAU = "🧍‍♂️🧎‍♂️🚶‍♂️🏇🐎🐪⛵🚢🏰🏯⛺🛖💂🤴👑🏳️🏘️🛡️🪖🔥💥⚔️🚩🦠💀🪦⚰️🕯️📜🤝✍️🏗️🏛️👶🧒💰📦✊🌲🌳🏔️✨🪨🧑🧔👥🕌⛪🏚️🌾🐑";
+export const EMOJIS_TABLEAU = "🐫🐪🚢🔥💥✨";   // (14/12) le reste est dessiné par kit.js, dans le style de l'époque
 
 // ---------------------------------------------------------------- caméra et projection (carte couchée)
 const F = 1500;          // focale en pixels
@@ -31,9 +32,10 @@ const MOMENTS = {        // ciel (haut, bas), brume, teinte du sol
   nuit: { ciel: ["#0b1430", "#2d3d6a"], brume: "#33406a", teinte: "rgba(10,20,60,.45)" },
 };
 const BIOMES = {         // couleur de secours du sol (si la carte satellite manque) et petits décors
-  steppe: ["#7f8a46", "#a9a463", "🌾"], desert: ["#cfa564", "#e9cd92", "🪨"], plaine: ["#5f7d3a", "#86a052", "🌳"],
-  foret: ["#3f5a2f", "#5b7640", "🌲"], montagne: ["#77725f", "#9a9378", "🏔️"], neige: ["#dfe6ec", "#f4f7fa", "🌲"],
-  cote: ["#7d8f4c", "#c9b78a", "🌳"], riviere: ["#5f7d3a", "#7a9448", "🌳"],
+  steppe: ["#7f8a46", "#a9a463", ["touffe", "touffe", "rocher"]], desert: ["#cfa564", "#e9cd92", ["rocher", "dune", "touffe"]],
+  plaine: ["#5f7d3a", "#86a052", ["arbre", "touffe", "arbre"]], foret: ["#3f5a2f", "#5b7640", ["sapin", "arbre", "sapin"]],
+  montagne: ["#77725f", "#9a9378", ["rocher", "sapin", "rocher"]], neige: ["#dfe6ec", "#f4f7fa", ["sapin_neige", "rocher"]],
+  cote: ["#7d8f4c", "#c9b78a", ["touffe", "arbre", "rocher"]], riviere: ["#5f7d3a", "#7a9448", ["roseau", "arbre", "touffe"]],
 };
 
 function projeteur(camX) {
@@ -159,19 +161,19 @@ function fanion(cx, x, y, taille, coul, flip) {     // petit drapeau de la coule
 }
 
 // une armée : n figurines en formation qui vont de A à B entre t0 et t1, galop qui sautille
-function armee({ n = 24, rangs = 4, x, z, versX = 0, versZ = 0, t0 = 0, t1 = 4, e = "🏇", h = 7, ecart = 4.2, flip = false,
+function armee({ n = 24, rangs = 4, x, z, versX = 0, versZ = 0, t0 = 0, t1 = 4, e = "", d = null, h = 7, ecart = 4.2, flip = false,
                  fanion: fa = null, graine = 1, galop = true }) {
   const r = hasard(graine), u = [];
   const par = Math.ceil(n / rangs);
   for (let k = 0; k < n; k++) {
     const i = k % par, j = Math.floor(k / par);
     u.push({ dx: (i - (par - 1) / 2) * ecart + (r() - 0.5) * 1.6, dz: (j - (rangs - 1) / 2) * ecart * 0.9 + (r() - 0.5) * 1.4,
-             ph: r() * 6.283, v: 0.9 + r() * 0.2, fan: k % 5 === 2 });
+             ph: r() * 6.283, v: 0.9 + r() * 0.2, fan: k % 5 === 2, i: (k * 7 + j) % 11 });
   }
   return t => u.map(q => {
     const a = ease.douce(borne((t - t0) / Math.max(0.1, t1 - t0) * q.v));
     const bouge = t > t0 && t < t1 + 0.3 && galop;
-    return { e, h, x: x + q.dx + versX * a, z: z + q.dz + versZ * a, flip,
+    return { e, d: d ? d[q.i % d.length] : null, h, x: x + q.dx + versX * a, z: z + q.dz + versZ * a, flip,
              bob: bouge ? Math.abs(Math.sin(t * 9 + q.ph)) * h * 0.12 : 0, rot: bouge ? Math.sin(t * 9 + q.ph) * 0.05 : 0,
              fanion: fa && q.fan ? fa : null };
   });
@@ -243,123 +245,150 @@ function eclat(cx, P, x, z, t, t0, taille = 14) {     // le choc : un éclair bl
 // Chaque recette rend { scene(t, duree) → liste de figurines, effets(cx, P, t, duree), ancres: {chef, cible} → [x, z, haut] }.
 function recette(sc) {
   const v = sc.variante || 0, gv = v * 13, cote = v % 2 ? -1 : 1;
-  const C = sc.composition || {}, moderne = !!sc.moderne, asie = !!sc.asie_est;
+  const C = sc.composition || {};
+  const an = Number.isFinite(sc.an) ? sc.an : (() => { const m = /(\d+)/.exec(String(sc.annee || "")); return m ? (/av/.test(sc.annee) ? -m[1] : +m[1]) : 1200; })();
+  // (14/12) cultures : celle du PEUPLE du récit (armée, chef, camp) et celle du LIEU (ville, habitants, adversaire)
+  const cN = sc.culture || (sc.moderne ? "moderne" : sc.asie_est ? "chine" : an < 500 ? "antique" : an < 1500 ? "europe_medievale" : "europe_moderne");
+  const cL = sc.culture_lieu || cN;
   const nous = couleur(sc.couleur || "rouge"), eux = couleur(sc.adversaire || "bleu");
   const sens = /OUEST/.test(sc.direction || "") ? -1 : /EST/.test(sc.direction || "") ? 1
     : Number.isFinite(sc.cap) ? (Math.sin(sc.cap * Math.PI / 180) >= 0 ? 1 : -1) : cote;
-  const cav = moderne ? "🪖" : "🏇", fant = moderne ? "🪖" : "💂";
-  const ville = asie ? "🏯" : "🏰", maisons = asie ? ["🏯", "🏘️", "🛖"] : ["🏘️", "🏘️", "🛖", "⛪"];
-  const n = Math.max(12, Math.min(48, sc.armee || 28));
-  const R = { fig: [], fx: [], sol: [], ancres: {}, besoins: [] };   // sol = dessiné SOUS les figurines (mer, zones)
+  const R = { fig: [], fx: [], sol: [], ancres: {}, besoins: [], cultures: [cN, cL] };   // sol = dessiné SOUS les figurines
   const D = (nom, teinte) => { R.besoins.push([nom, teinte]); return `${nom}|${teinte}`; };   // pièce de maquette (game-icons)
-  const an = (() => { const m = /(\d+)/.exec(String(sc.annee || "")); return m ? (/av/.test(sc.annee) ? -m[1] : +m[1]) : 1200; })();
+  const K = (cul, nom, i = 0, col = null) => {        // figurine d'époque (kit.js), rangée avec les pièces
+    const cle = `kit|${cul}|${nom}|${i}|${an}|${col}`; if (!PIECES.has(cle)) PIECES.set(cle, figure(cul, nom, i, an, col)); return cle;
+  };
+  const KS = (cul, nom, n = 4) => [...Array(n)].map((_, i) => K(cul, nom, i));
+  const cav = KS(cN, "cavalier"), fant = KS(cN, "fantassin"), cavE = KS(cL, "cavalier"), fantE = KS(cL, "fantassin");
+  const maisons = KS(cL, "maison", 3), gens = KS(cL, "personne", 5), tentes = KS(cN, "tente", 3);
+  const couronne = ["europe_medievale", "europe_moderne", "antique", "chine", "steppe"].includes(cN);   // insigne du pouvoir de SA culture
+  const steppe = cN === "steppe", canon = cN === "moderne" || cN === "europe_moderne" || an >= 1450;
+  const n = Math.max(12, Math.min(48, sc.armee || 28));
   const fixe = liste => R.fig.push(() => liste);
   const anim = f => R.fig.push(f);
-  const villeEn = (x, z, graine, ruine = 0) => {
-    fixe([{ e: ville, d: asie ? D("pagoda", "pagode") : D("castle", "pierre"), h: 36, x, z }, ...tasDe(maisons, 14, [x, z + 6], 26, 12, graine),
-          ...[-16, 0, 16].map(dx => ({ d: D("defensive-wall", "pierre"), e: "", h: 9, x: x + dx, z: z + 16 + Math.abs(dx) * 0.2 }))]);
+  const villeEn = (x, z, graine) => {
+    fixe([{ d: K(cL, "ville", v), e: "", h: 36, x, z }, ...tasDe(maisons, 14, [x, z + 6], 26, 12, graine).map(q => ({ ...q, d: q.e, e: "" })),
+          ...[-24, -8, 8, 24].map(dx => ({ d: K(cL, "rempart"), e: "", h: 10, x: x + dx, z: z + 17 + Math.abs(dx) * 0.15 }))]);
     return [x, z];
   };
+  const chefCheval = (a, k) => t => { const u = a(t)[k]; return [{ ...u, d: K(cN, "chef_cavalier"), e: "", h: u.h * 1.12, z: u.z + 0.2, fanion: null }]; };
+  const etendards = (pos, col) => pos.map(([x, z]) => ({ d: K(cN, "etendard", 0, col), e: "", h: 15, x, z }));
   switch (sc.plan) {
     case "accroche": {      // A1 : la charge, droit vers la caméra (de biais), poussière
-      const a = armee({ n: 40, rangs: 5, x: -30 * cote, z: -70, versX: 34 * cote, versZ: 95, t0: 0, t1: 4.5, e: cav, h: 8, flip: cote > 0, fanion: nous, graine: 3 + gv });
-      anim(a); R.fx.push((cx, P, t) => poussiere(cx, P, a(t), t));
+      const a = armee({ n: 40, rangs: 5, x: -30 * cote, z: -70, versX: 34 * cote, versZ: 95, t0: 0, t1: 4.5, d: cav, h: 8, flip: cote > 0, fanion: steppe ? null : nous, graine: 3 + gv });
+      anim(a); anim(chefCheval(a, 37)); R.fx.push((cx, P, t) => poussiere(cx, P, a(t), t));
+      if (steppe) anim(t => a(t).filter((_, i) => i % 9 === 4).map(u => ({ d: K(cN, "etendard", 0, nous), e: "", h: 13, x: u.x + 1, z: u.z - 0.5, bob: u.bob, flip: u.flip })));
       R.ancres.chef = t => { const u = a(t)[20]; return [u.x, u.z, 10]; };
       break;
     }
     case "chevauchee": case "invasion": case "traversee": {
-      const a = armee({ n, rangs: 4, x: -48 * sens, z: -10 + (v % 3) * 6, versX: 92 * sens, versZ: -14, t0: 0.2, t1: 6.5, e: cav, h: 7.5,
-                        flip: sens > 0, fanion: nous, graine: 5 + gv });
-      anim(a); R.fx.push((cx, P, t) => poussiere(cx, P, a(t), t));
+      const a = armee({ n, rangs: 4, x: -48 * sens, z: -10 + (v % 3) * 6, versX: 92 * sens, versZ: -14, t0: 0.2, t1: 6.5, d: cav, h: 7.5,
+                        flip: sens > 0, fanion: steppe ? null : nous, graine: 5 + gv });
+      const tete = n - 1 - Math.floor(n / 8);        // le chef galope en tête de colonne
+      anim(a); anim(chefCheval(a, sens > 0 ? n - 1 : 0)); R.fx.push((cx, P, t) => poussiere(cx, P, a(t), t));
+      anim(t => a(t).filter((_, i) => i % 7 === 3).map(u => ({ d: K(cN, "etendard", 0, nous), e: "", h: 12, x: u.x + 1, z: u.z - 0.5, bob: u.bob, flip: u.flip })));
       if (sc.plan === "invasion") {        // les villages sur le passage brûlent seulement si le texte le dit (composition)
         const vill = [[30 * sens, -30], [10 * sens, -48], [52 * sens, -16]];
-        fixe(vill.flatMap(([x, z], i) => tasDe(["🛖", "🏘️"], 4, [x, z], 7, 10, 40 + i + gv)));
+        fixe(vill.flatMap(([x, z], i) => tasDe(maisons, 4, [x, z], 7, 10, 40 + i + gv).map(q => ({ ...q, d: q.e, e: "" }))));
         if (C.feu !== false) { anim(t => vill.flatMap(([x, z], i) => (t > 2 + i * 0.8 ? feu(x, z + 2, 9, t, i) : []))); R.fx.push((cx, P, t) => vill.forEach(([x, z], i) => t > 2 + i * 0.8 && fumee(cx, P, x, z, t, 10, i * 0.3, true))); }
       }
-      if (sc.plan === "traversee") fixe(tasDe(["🏔️", "🌲", "🏔️"], 12, [0, -120], 90, 30, 70 + gv));
-      R.ancres.chef = t => { const u = a(t)[Math.floor(n / 2)]; return [u.x, u.z, 10]; };
+      if (sc.plan === "traversee") fixe(tasDe([K("nature", "montagne", 0), K("nature", "montagne", 1), K("nature", "sapin", 0)], 12, [0, -120], 90, 30, 70 + gv).map(q => ({ ...q, d: q.e, e: "" })));
+      R.ancres.chef = t => { const u = a(t)[Math.min(n - 1, tete)]; return [u.x, u.z, 10]; };
       break;
     }
     case "siege": case "soumission": {
       const c = villeEn(0, -18, 90 + gv);
-      const a = armee({ n, rangs: 4, x: -46 * cote, z: 8, versX: 18 * cote, versZ: -4, t0: 0, t1: 3.5, e: cav, h: 7, flip: cote > 0, fanion: nous, graine: 7 + gv });
-      const b = armee({ n: 16, rangs: 2, x: 40 * cote, z: 10, versX: -12 * cote, t0: 0.4, t1: 3.8, e: fant, h: 6.5, flip: cote < 0, fanion: nous, graine: 9 + gv });
-      anim(a); anim(b); fixe(tasDe(["⛺"], 8, [-30 * cote, 24], 12, 8, 30 + gv));
+      const a = armee({ n, rangs: 4, x: -46 * cote, z: 8, versX: 18 * cote, versZ: -4, t0: 0, t1: 3.5, d: cav, h: 7, flip: cote > 0, fanion: steppe ? null : nous, graine: 7 + gv });
+      const b = armee({ n: 16, rangs: 2, x: 40 * cote, z: 10, versX: -12 * cote, t0: 0.4, t1: 3.8, d: fant, h: 6.5, flip: cote < 0, fanion: steppe ? null : nous, graine: 9 + gv });
+      anim(a); anim(b); fixe(tasDe(tentes, 8, [-30 * cote, 24], 12, 9, 30 + gv).map(q => ({ ...q, d: q.e, e: "" })));
+      fixe(etendards([[-36 * cote, 16], [36 * cote, 18]], nous));
       if (sc.plan === "siege") {
-        const engins = [[-30 * cote, 14, an < 1150 ? "catapult" : "trebuchet"], [-14 * cote, 18, "catapult"], [24 * cote, 16, an < 1150 ? "ballista" : "trebuchet"]];
-        fixe(engins.map(([x, z, n]) => ({ d: D(n, "bois"), e: "", h: 11, x, z, flip: x > 0 })));
+        const engin = canon ? "cannon" : an < 1150 && cN !== "chine" && cN !== "steppe" ? "catapult" : "trebuchet";
+        const engins = [[-30 * cote, 14, engin], [-14 * cote, 18, canon ? "cannon" : "catapult"], [24 * cote, 16, canon ? "cannon" : an < 1150 ? "ballista" : "trebuchet"]];
+        fixe(engins.map(([x, z, nm]) => ({ d: D(nm, "bois"), e: "", h: 11, x, z, flip: x > 0 })));
         R.fx.push((cx, P, t) => engins.forEach(([x, z], i) => pierres(cx, P, [x, z - 2], [c[0] + (i - 1) * 6, c[1] + 4], t, 0.8 + i * 0.4, 2.2, 7 + i + gv)));
-        anim(t => [{ d: D("siege-tower", "bois"), e: "", h: 16, x: mix(-22 * cote, -9 * cote, ease.douce(borne((t - 0.5) / 4))), z: c[1] + 13 },
+        if (!canon) anim(t => [{ d: D("siege-tower", "bois"), e: "", h: 16, x: mix(-22 * cote, -9 * cote, ease.douce(borne((t - 0.5) / 4))), z: c[1] + 13 },
                    { d: D("siege-ram", "bois"), e: "", h: 8, x: mix(10 * cote, 3 * cote, ease.douce(borne((t - 0.8) / 3.5))), z: c[1] + 17,
                      bob: Math.max(0, Math.sin(t * 6)) * 0.4 }]);
         R.fx.push((cx, P, t) => voleeDeFleches(cx, P, [-28 * cote, 6], [c[0], c[1]], t, 1.2, 1.6, 26, 3 + gv));
         const forts = C.feu ? 3 : 1;
         anim(t => [...Array(forts)].flatMap((_, i) => t > 2.2 + i * 0.7 ? feu(c[0] + (i - 1) * 10, c[1] + 4, 12, t, i) : []));
         R.fx.push((cx, P, t) => { for (let i = 0; i < forts; i++) if (t > 2.2 + i * 0.7) fumee(cx, P, c[0] + (i - 1) * 10, c[1], t, 12, i * 0.27, true); });
-      } else {
-        anim(t => (t > 2.6 ? [{ e: "🏳️", h: 14 * ease.sortie(borne((t - 2.6) / 0.6)), x: c[0] + 6, z: c[1] + 1, lift: 18, ombre: false }] : []));
+      } else {      // soumission : les notables sortent de la ville et s'agenouillent devant le vainqueur
+        const env = [...Array(6)].map((_, i) => [c[0] + (i - 2.5) * 4, c[1] + 22 + (i % 2) * 2]);
+        anim(t => env.map(([x, z], i) => { const u = borne((t - 1.2 - i * 0.15) / 1.4);
+          return { d: u < 1 ? K(cL, "personne", i) : K(cL, "agenouille", i), e: "", h: 5.5, x: mix(c[0], x, ease.douce(u)), z: mix(c[1] + 16, z, ease.douce(u)), alpha: borne((t - 1.0 - i * 0.15) / 0.4), flip: cote < 0 }; }));
       }
       R.ancres.chef = t => { const u = a(t)[Math.floor(n / 2)]; return [u.x, u.z, 10]; };
       R.ancres.cible = () => [c[0], c[1], 30];
       break;
     }
     case "bataille": {
-      const a = armee({ n, rangs: 4, x: -58 * cote, z: -4, versX: 46 * cote, t0: 0.2, t1: 3.2, e: cav, h: 7.5, flip: cote > 0, fanion: nous, graine: 11 + gv });
+      const a = armee({ n, rangs: 4, x: -58 * cote, z: -4, versX: 46 * cote, t0: 0.2, t1: 3.2, d: cav, h: 7.5, flip: cote > 0, fanion: steppe ? null : nous, graine: 11 + gv });
       const b = armee({ n: Math.round(n * 0.9), rangs: 4, x: 56 * cote, z: -6, versX: -44 * cote, t0: 0.2, t1: 3.2,
-                        e: moderne ? "🪖" : (v % 2 ? "🛡️" : fant), h: 6.8, flip: cote < 0, fanion: eux, graine: 13 + gv });
+                        d: v % 2 ? fantE : cavE, h: 7.2, flip: cote < 0, fanion: eux, graine: 13 + gv });
       anim(a); anim(b);
-      anim(t => [[a(t)[1], "rouge", nous], [b(t)[1], "bleu", eux]].map(([u, k, c]) => ({ d: D("knight-banner", c), e: "🚩", h: 12, x: u.x, z: u.z - 4, flip: u.flip })));
+      anim(t => [[a(t)[1], cN, nous], [b(t)[1], cL, eux]].map(([u, cul, col]) => ({ d: K(cul, "etendard", 0, col), e: "", h: 14, x: u.x, z: u.z - 4, flip: u.flip })));
       anim(t => [0, 1, 2, 3].flatMap(i => eclat(null, () => null, (i - 1.5) * 9, -5 + (i % 2) * 6, t, 3.0 + i * 0.45, 12)));
       R.fx.push((cx, P, t) => { poussiere(cx, P, a(t), t); poussiere(cx, P, b(t), t); [0, 1, 2, 3].forEach(i => eclat(cx, P, (i - 1.5) * 9, -5 + (i % 2) * 6, t, 3.0 + i * 0.45)); });
-      R.fx.push((cx, P, t) => voleeDeFleches(cx, P, [44 * cote, -8], [-30 * cote, -2], t, 0.6, 1.8, 18, 17 + gv));
+      if (cN !== "moderne") R.fx.push((cx, P, t) => voleeDeFleches(cx, P, [-44 * cote, -6], [30 * cote, -4], t, 0.6, 1.8, steppe ? 30 : 14, 17 + gv));
       R.ancres.chef = t => { const u = a(t)[Math.floor(n / 2)]; return [u.x, u.z, 10]; };
       R.ancres.cible = t => { const u = b(t)[Math.floor(n / 2)]; return [u.x, u.z, 10]; };
       break;
     }
     case "rassemblement": case "couronnement": case "enfance": {
       const camp = C.decor === "ville" ? null : [0, -20];
-      if (camp) fixe(tasDe(["⛺", "⛺", "🛖"], sc.plan === "enfance" ? 8 : 22, camp, 46, 9, 20 + gv));
-      else { villeEn(0, -42, 21 + gv); fixe([{ e: asie ? "🏯" : "🏛️", h: 30, x: 0, z: -24 }]); }
-      // la foule qui se rassemble autour du chef
-      const foule = hasard(60 + gv), gens = [...Array(sc.plan === "enfance" ? 6 : 34)].map((_, k) => {
-        const a = foule() * 6.283, d = 12 + foule() * 22; return { a, d, e: ["🧍‍♂️", "🚶‍♂️", "💂", "🧍‍♂️"][k % 4], ph: foule() * 6 };
+      if (camp) fixe([...tasDe(tentes, sc.plan === "enfance" ? 8 : 22, camp, 46, 10, 20 + gv).map(q => ({ ...q, d: q.e, e: "" })),
+                      { d: K(cN, "grande_tente"), e: "", h: 22, x: 0, z: -34 }]);
+      else villeEn(0, -42, 21 + gv);
+      // la foule qui se rassemble autour du chef (gens de SON peuple : guerriers et habitants)
+      const pf = [...KS(cN, "personne", 3), ...KS(cN, "fantassin", 2)];
+      const fo = hasard(60 + gv), foule = [...Array(sc.plan === "enfance" ? 6 : 34)].map((_, k) => {
+        const a = fo() * 6.283, d = 12 + fo() * 22; return { a, d, k, ph: fo() * 6 };
       });
-      anim(t => gens.map(g => {
-        const u = ease.sortie(borne((t - 0.2 - g.ph * 0.1) / 1.6));
-        return { e: g.e, h: 5.5, x: Math.cos(g.a) * mix(g.d + 30, g.d, u), z: -6 + Math.sin(g.a) * mix(g.d + 20, g.d, u) * 0.7, alpha: u,
-                 bob: Math.abs(Math.sin(t * 3 + g.ph)) * 0.4 };
+      const sacre = sc.plan === "couronnement";
+      anim(t => foule.map(g => {
+        const u = ease.sortie(borne((t - 0.2 - g.ph * 0.1) / 1.6)), incline = sacre && t > 2.2 + g.ph * 0.05;
+        return { d: incline ? K(cN, "agenouille", g.k % 4) : pf[g.k % pf.length], e: "", h: 5.5, x: Math.cos(g.a) * mix(g.d + 30, g.d, u),
+                 z: -6 + Math.sin(g.a) * mix(g.d + 20, g.d, u) * 0.7, alpha: u, flip: Math.cos(g.a) < 0,
+                 bob: incline ? 0 : Math.abs(Math.sin(t * 3 + g.ph)) * 0.4 };
       }));
       const centre = [0, -6];
-      if (sc.plan === "couronnement") {
-        fixe([{ d: D("stone-throne", "or"), e: "", h: 15, x: centre[0], z: centre[1] - 3 }, { e: "🤴", h: 11, x: centre[0], z: centre[1] }]);
-        anim(t => { const u = ease.sortie(borne((t - 1.4) / 1.2)); return [{ e: "👑", h: 6, x: centre[0], z: centre[1] + 0.2, lift: mix(30, 10.5, u), alpha: borne((t - 1.2) / 0.3), ombre: false },
-          ...(t > 2.6 ? [{ e: "✨", h: 8 + 2 * Math.sin(t * 6), x: centre[0] + 5, z: centre[1], lift: 12, ombre: false }] : [])]; });
-        if (C.defile) anim(armee({ n: 16, rangs: 2, x: -50, z: 16, versX: 100, t0: 0.5, t1: 7, e: cav, h: 6.5, flip: true, fanion: nous, graine: 31 + gv }));
+      if (sacre) {
+        // le chef sur le siège du pouvoir de SA culture (feutre blanc du kurultaï, trône du dragon, trône d'Europe…)
+        fixe([{ d: K(cN, "trone"), e: "", h: 15, x: centre[0], z: centre[1] - 3 }, { d: K(cN, "chef"), e: "", h: 11, x: centre[0], z: centre[1] }]);
+        if (steppe) fixe(etendards([...Array(9)].map((_, i) => [centre[0] + (i - 4) * 5, centre[1] - 12 - Math.abs(i - 4) * 1.2]), "#f2ede2"));   // les 9 étendards blancs
+        else if (couronne) anim(t => { const u = ease.sortie(borne((t - 1.4) / 1.2)); return [{ d: K(cN, "insigne"), e: "", h: 7, x: centre[0], z: centre[1] + 0.2, lift: mix(30, 11, u), alpha: borne((t - 1.2) / 0.3), ombre: false }]; });
+        anim(t => (t > 2.6 ? [{ e: "✨", h: 8 + 2 * Math.sin(t * 6), x: centre[0] + 5, z: centre[1], lift: 12, ombre: false }] : []));
+        if (C.defile) anim(armee({ n: 16, rangs: 2, x: -50, z: 16, versX: 100, t0: 0.5, t1: 7, d: cav, h: 6.5, flip: true, fanion: steppe ? null : nous, graine: 31 + gv }));
       } else if (sc.plan === "enfance") {
-        anim(t => [{ e: t < 2.4 ? "👶" : "🧒", h: t < 2.4 ? 7 : 9, x: centre[0], z: centre[1], alpha: 1 },
-                   { e: "🐎", h: 10, x: centre[0] + 12, z: centre[1] + 2, alpha: borne((t - 2.6) / 0.6) }]);
+        anim(t => [{ d: t < 2.4 ? K(cN, "bebe") : K(cN, "enfant"), e: "", h: t < 2.4 ? 7 : 9, x: centre[0], z: centre[1], alpha: 1 },
+                   { d: K(cN, "personne", 1), e: "", h: 7, x: centre[0] - 6, z: centre[1] - 1 },
+                   { d: K(cN, "cheval", 1), e: "", h: 10, x: centre[0] + 12, z: centre[1] + 2, alpha: borne((t - 2.6) / 0.6) }]);
       } else {
-        fixe([{ d: D("vertical-banner", nous), e: "🚩", h: 16, x: centre[0], z: centre[1] }]);
+        fixe([{ d: K(cN, "chef"), e: "", h: 9, x: centre[0], z: centre[1] }, ...etendards([[-6, centre[1] - 2], [6, centre[1] - 2]], nous)]);
       }
       R.ancres.chef = () => [centre[0], centre[1], 14];
       break;
     }
     case "mort": {
-      fixe(tasDe(["⛺", "⛺", "🛖"], 16, [0, -24], 40, 9, 40 + gv));
-      fixe([{ d: D("coffin", "bois"), e: "⚰️", h: 9, x: 0, z: -4 }]);
-      const r = hasard(41 + gv);
-      fixe([...Array(18)].map((_, k) => { const a = k / 18 * 6.283; return { e: k % 3 ? "🧎‍♂️" : "🧍‍♂️", h: 5.5, x: Math.cos(a) * 14, z: -4 + Math.sin(a) * 9 }; }));
-      anim(t => [0, 1, 2, 3].map(k => ({ e: "🕯️", h: 3.5 + 0.3 * Math.sin(t * 7 + k), x: (k - 1.5) * 5, z: 2 + r() * 0, alpha: borne((t - 0.5 - k * 0.3) / 0.5) })));
-      if (C.campagne) anim(armee({ n: 20, rangs: 2, x: -60 * cote, z: -46, versX: 20 * cote, t0: 0, t1: 6, e: cav, h: 6, flip: cote > 0, fanion: nous, graine: 43 + gv, galop: false }));
+      fixe([...tasDe(tentes, 16, [0, -24], 40, 9, 40 + gv).map(q => ({ ...q, d: q.e, e: "" })), { d: K(cN, "grande_tente"), e: "", h: 20, x: 0, z: -30 }]);
+      fixe([{ d: K(cN, "catafalque"), e: "", h: 10, x: 0, z: -4 }]);
+      fixe([...Array(18)].map((_, k) => { const a = k / 18 * 6.283; return { d: K(cN, k % 3 ? "agenouille" : "personne", k % 4), e: "", h: 5.5, x: Math.cos(a) * 14, z: -4 + Math.sin(a) * 9, flip: Math.cos(a) < 0 }; }));
+      const feux = [[-9, 3], [9, 3]];
+      fixe(feux.map(([x, z]) => ({ d: K(cN, "brasero"), e: "", h: 5, x, z })));
+      anim(t => feux.flatMap(([x, z], k) => [{ e: "🔥", h: 3.4 + 0.4 * Math.sin(t * 7 + k), x, z: z + 0.1, lift: 3.4, ombre: false, alpha: borne((t - 0.5 - k * 0.3) / 0.5) }]));
+      if (steppe) fixe(etendards([[-14, -12], [14, -12]], "#2a2018"));   // étendards noirs du deuil (tug de guerre)
+      if (C.campagne) anim(armee({ n: 20, rangs: 2, x: -60 * cote, z: -46, versX: 20 * cote, t0: 0, t1: 6, d: cav, h: 6, flip: cote > 0, fanion: steppe ? null : nous, graine: 43 + gv, galop: false }));
       R.ancres.chef = () => [0, -4, 10];
       break;
     }
     case "chute": {
       const c = [0, -16];
-      fixe(tasDe(maisons, 12, [c[0], c[1] + 6], 26, 12, 50 + gv));
-      anim(t => {      // la grande ville s'effondre : la figurine penche, s'enfonce, devient ruine
+      fixe(tasDe(maisons, 12, [c[0], c[1] + 6], 26, 12, 50 + gv).map(q => ({ ...q, d: q.e, e: "" })));
+      anim(t => {      // la grande ville s'effondre : elle penche, s'enfonce, devient ruine
         const u = Math.pow(borne((t - 1.0) / 2.2), 2);
-        return [{ e: u < 0.85 ? ville : "🏚️", d: u < 0.85 ? (asie ? D("pagoda", "pagode") : D("castle", "pierre")) : D("castle-ruins", "pierre"), h: 36 * (1 - 0.35 * u), x: c[0], z: c[1], rot: 0.22 * u * cote, ecrase: 1 - 0.25 * u },
+        return [{ e: "", d: u < 0.85 ? K(cL, "ville", v) : K(cL, "ruine"), h: 36 * (1 - 0.35 * u), x: c[0], z: c[1], rot: 0.22 * u * cote, ecrase: 1 - 0.25 * u },
                 ...(t > 1.4 ? feu(c[0] - 6, c[1] + 3, 11, t, 1) : []), ...(t > 2.0 ? feu(c[0] + 8, c[1] + 5, 9, t, 2) : [])];
       });
       R.fx.push((cx, P, t) => { if (t > 1.2) { fumee(cx, P, c[0], c[1], t, 16, 0, true); fumee(cx, P, c[0] + 8, c[1] + 4, t, 10, 0.5, true); } });
@@ -378,18 +407,19 @@ function recette(sc) {
         const h1 = P(-56, -5), h2 = P(mix(-56, 56, u), -5), v1 = P(0, -52), v2 = P(0, mix(-52, 42, u));
         cx.beginPath(); cx.moveTo(h1.x, h1.y); cx.lineTo(h2.x, h2.y); cx.moveTo(v1.x, v1.y); cx.lineTo(v2.x, v2.y); cx.stroke(); cx.restore();
       });
-      anim(t => coins.map(([x, z, c], i) => ({ e: "🚩", h: 12 * ease.sortie(borne((t - 1.6 - i * 0.35) / 0.5)), x, z, fanion: null })));
+      anim(t => coins.map(([x, z, c], i) => ({ d: K(cN, "etendard", 0, couleur(c)), e: "", h: 13 * ease.sortie(borne((t - 1.6 - i * 0.35) / 0.5)), x, z })));
+      anim(t => coins.map(([x, z], i) => ({ d: K(cN, "cavalier", i), e: "", h: 7, x: x + 5, z: z + 1, alpha: borne((t - 2.0 - i * 0.35) / 0.4) })));
       break;
     }
     case "fondation": case "apogee": {
       const c = [0, -16];
       if (sc.plan === "fondation") anim(t => { const u = borne((t - 0.6) / 2.6), r = hasard(80 + gv);
-        return [{ e: u < 0.4 ? "🏗️" : (asie ? "🏯" : "🏛️"), h: 28 * (0.6 + 0.4 * u), x: c[0], z: c[1] },
-                ...[...Array(16)].map((_, k) => { const a = r() * 6.283, d = 12 + r() * 22; return { e: maisons[k % maisons.length], h: 11 * ease.sortie(borne(u * 1.6 - k / 16)), x: c[0] + Math.cos(a) * d, z: c[1] + 6 + Math.sin(a) * d * 0.7 }; })]; });
+        return [{ d: u < 0.4 ? K(cL, "echafaudage") : K(cL, "ville", v), e: "", h: 28 * (0.6 + 0.4 * u), x: c[0], z: c[1] },
+                ...[...Array(16)].map((_, k) => { const a = r() * 6.283, d = 12 + r() * 22; return { d: maisons[k % maisons.length], e: "", h: 11 * ease.sortie(borne(u * 1.6 - k / 16)), x: c[0] + Math.cos(a) * d, z: c[1] + 6 + Math.sin(a) * d * 0.7 }; })]; });
       else {
-        villeEn(c[0], c[1], 81 + gv); fixe(tasDe([ville, ...maisons], 10, [0, -40], 80, 16, 82 + gv));
-        anim(t => [{ e: "👑", d: D("imperial-crown", "or"), h: 16 + Math.sin(t * 2) * 0.6, x: c[0], z: c[1] + 2, lift: 24, ombre: false, alpha: borne((t - 0.6) / 0.6) },
-                   { e: "💰", h: 9, x: c[0] + 18, z: c[1] + 12, alpha: borne((t - 1.6) / 0.6) }]);
+        villeEn(c[0], c[1], 81 + gv); fixe(tasDe([K(cL, "ville", v + 1), ...maisons], 10, [0, -40], 80, 16, 82 + gv).map(q => ({ ...q, d: q.e, e: "" })));
+        anim(t => [...(couronne ? [{ d: K(cN, "insigne"), e: "", h: 16 + Math.sin(t * 2) * 0.6, x: c[0], z: c[1] + 2, lift: 22, ombre: false, alpha: borne((t - 0.6) / 0.6) }] : []),
+                   { d: K(cN, "coffre"), e: "", h: 9, x: c[0] + 18, z: c[1] + 12, alpha: borne((t - 1.6) / 0.6) }]);
       }
       R.ancres.chef = () => [c[0], c[1], 30];
       break;
@@ -402,47 +432,56 @@ function recette(sc) {
         for (let k = 0; k < 14; k++) { const z = -55 + k * 7, p = P(-60 + ((t * 6 + k * 23) % 120), z); if (p) { cx.beginPath(); cx.arc(p.x, p.y, 10 * p.s / 6, Math.PI * 1.1, Math.PI * 1.9); cx.stroke(); } }
         cx.restore();
       });
-      const a = armee({ n: 16, rangs: 3, x: -46 * sens, z: -16, versX: 80 * sens, t0: 0, t1: 7, e: moderne ? "🚢" : "⛵", h: 12, ecart: 11, flip: sens > 0,  fanion: nous, graine: 91 + gv, galop: false });
-      const bateau = moderne ? null : D(an < 1000 ? "drakkar" : an < 1450 ? "galley" : "caravel", "bois");
-      anim(t => a(t).map((q, i) => ({ ...q, d: bateau, h: bateau ? 14 : q.h, bob: Math.sin(t * 2.2 + i) * 0.5, rot: Math.sin(t * 1.7 + i) * 0.04 })));
+      const navire = K(cN, "bateau", 0, nous);
+      const a = armee({ n: 16, rangs: 3, x: -46 * sens, z: -16, versX: 80 * sens, t0: 0, t1: 7, d: [navire], h: 14, ecart: 11, flip: sens > 0, graine: 91 + gv, galop: false });
+      anim(t => a(t).map((q, i) => ({ ...q, bob: Math.sin(t * 2.2 + i) * 0.5, rot: Math.sin(t * 1.7 + i) * 0.04, ombre: false })));
       R.ancres.chef = t => { const u = a(t)[8]; return [u.x, u.z, 14]; };
       break;
     }
     case "commerce": {
-      const a = armee({ n: 12, rangs: 1, x: -60 * sens, z: -8, versX: 110 * sens, t0: 0, t1: 8, e: "🐪", h: 8, ecart: 7, flip: sens > 0, graine: 95 + gv, galop: false });
+      // bête de bât de l'époque : chameau (route de la soie, désert), cheval de bât (Europe), porteurs (Amériques avant 1520)
+      const chameaux = ["steppe", "chine", "islam", "sahel", "antique"].includes(cN), porteurs = cN === "amerique";
+      const bete = chameaux ? { e: ["steppe", "chine"].includes(cN) ? "🐫" : "🐪" } : { e: "", d: porteurs ? KS(cN, "personne", 3) : KS(cN, "cheval", 3) };
+      const a = armee({ n: 12, rangs: 1, x: -60 * sens, z: -8, versX: 110 * sens, t0: 0, t1: 8, ...bete, h: porteurs ? 6 : 8, ecart: 7, flip: sens > 0, graine: 95 + gv, galop: false });
       anim(t => a(t).map((q, i) => ({ ...q, bob: Math.abs(Math.sin(t * 4 + i)) * 0.5 })));
-      anim(t => a(t).filter((_, i) => i % 3 === 1).map(q => ({ e: "📦", h: 3.5, x: q.x, z: q.z + 0.1, lift: 7, ombre: false })));
-      fixe([...tasDe(maisons, 6, [-64 * sens, -20], 10, 10, 96 + gv), ...tasDe(maisons, 6, [64 * sens, -24], 10, 10, 97 + gv)]);
+      anim(t => a(t).filter((_, i) => porteurs || i % 3 === 1).map(q => ({ d: K(cN, "ballot"), e: "", h: porteurs ? 3 : 4, x: q.x, z: q.z + 0.1, lift: porteurs ? 5 : 6.5, ombre: false })));
+      anim(t => a(t).filter((_, i) => i % 4 === 0).map(q => ({ d: K(cN, "personne", 2), e: "", h: 5.5, x: q.x - 3 * sens, z: q.z + 1.5, flip: q.flip })));
+      fixe([...tasDe(maisons, 6, [-64 * sens, -20], 10, 10, 96 + gv), ...tasDe(maisons, 6, [64 * sens, -24], 10, 10, 97 + gv)].map(q => ({ ...q, d: q.e, e: "" })));
       break;
     }
     case "revolte": {
       const c = villeEn(0, -30, 98 + gv);
-      const r = hasard(99 + gv), gens = [...Array(30)].map(() => [r() * 70 - 35, 18 + r() * 16, r() * 6]);
-      anim(t => gens.map(([x, z, ph]) => ({ e: "✊", h: 5, x: mix(x, x * 0.5, borne(t / 5)), z: mix(z, z - 22, borne(t / 5)), bob: Math.abs(Math.sin(t * 6 + ph)) * 1.2 })));
+      const r = hasard(99 + gv), ins = KS(cL, "insurge", 4), foule = [...Array(30)].map((_, i) => [r() * 70 - 35, 18 + r() * 16, r() * 6, i]);
+      anim(t => foule.map(([x, z, ph, i]) => ({ d: ins[i % 4], e: "", h: 6, x: mix(x, x * 0.5, borne(t / 5)), z: mix(z, z - 22, borne(t / 5)), bob: Math.abs(Math.sin(t * 6 + ph)) * 0.8 })));
       anim(t => (t > 2.5 ? feu(c[0] + 8, c[1] + 6, 10, t, 0) : []));
+      R.fx.push((cx, P, t) => { if (t > 2.5) fumee(cx, P, c[0] + 8, c[1] + 4, t, 10, 0.2, true); });
       R.ancres.cible = () => [c[0], c[1], 30];
       break;
     }
-    case "epidemie": {
+    case "epidemie": {      // la maladie : malades couchés, proches agenouillés, miasmes sombres (jamais un microbe moderne)
       villeEn(0, -20, 100 + gv);
-      const r = hasard(101 + gv), virus = [...Array(26)].map(() => [r() * 90 - 45, r() * 60 - 50, r() * 6]);
-      anim(t => virus.map(([x, z, ph]) => ({ e: "🦠", h: 4.5, x: x + Math.sin(t + ph) * 3, z: z + Math.cos(t * 0.8 + ph) * 2, lift: 6 + Math.sin(t * 2 + ph) * 2, alpha: borne((t - ph * 0.2) / 0.8), ombre: false })));
-      anim(t => [{ e: "💀", h: 12, x: 18, z: -4, alpha: borne((t - 2) / 0.8) }]);
+      const r = hasard(101 + gv), pos = [...Array(12)].map(() => [r() * 60 - 30, r() * 18 + 2]);
+      anim(t => pos.flatMap(([x, z], i) => { const a = borne((t - 0.4 - i * 0.18) / 0.6);
+        return [{ d: K(cL, "malade"), e: "", h: 7, x, z, alpha: a }, ...(i % 2 ? [{ d: K(cL, "agenouille", i), e: "", h: 5.5, x: x + 5, z: z - 0.5, alpha: a, flip: true }] : [])]; }));
+      R.fx.push((cx, P, t) => { for (let k = 0; k < 5; k++) fumee(cx, P, -30 + k * 15, -14, t * 0.6, 14, k * 0.2, true); });
       break;
     }
-    case "traite": {
-      fixe([{ e: "🚩", h: 14, x: -18, z: -6, fanion: null }, { e: "🏳️", h: 14, x: 18, z: -6 }]);
-      anim(t => [{ e: "📜", d: D("scroll-quill", "toile"), h: 10, x: 0, z: -2, lift: 2, ombre: false, alpha: borne((t - 0.5) / 0.5) },
-                 { e: "✍️", h: 7, x: 3 + Math.sin(t * 5) * 1.5, z: -1, lift: 5, ombre: false, alpha: borne((t - 1.3) / 0.4) * (1 - borne((t - 3.4) / 0.4)) },
-                 { e: "🤝", h: 11, x: 0, z: -2, lift: 14, ombre: false, alpha: borne((t - 3.6) / 0.5) }]);
-      fixe(tasDe(["⛺"], 10, [0, -24], 40, 8, 110 + gv));
+    case "traite": {        // deux chefs face à face, le traité sur la table, chaque camp avec ses étendards
+      fixe([{ d: K(cN, "table"), e: "", h: 9, x: 0, z: -4 }, { d: K(cN, "chef"), e: "", h: 9, x: -9, z: -3, flip: true },
+            { d: K(cL === cN ? cN : cL, "chef"), e: "", h: 9, x: 9, z: -3 },
+            { d: K(cN, "etendard", 0, nous), e: "", h: 14, x: -18, z: -7 }, { d: K(cL, "etendard", 0, eux), e: "", h: 14, x: 18, z: -7 }]);
+      anim(t => [{ e: "", d: D("scroll-quill", "toile"), h: 7, x: 0, z: -2, lift: 8, ombre: false, alpha: borne((t - 0.5) / 0.5) }]);
+      fixe([...tasDe(tentes, 6, [-24, -26], 16, 8, 110 + gv), ...tasDe(KS(cL, "tente", 3), 6, [24, -26], 16, 8, 111 + gv)].map(q => ({ ...q, d: q.e, e: "" })));
+      R.ancres.chef = () => [-9, -3, 12];
       break;
     }
     default: break;
   }
-  // décor du terrain : arbres, touffes, rochers, toujours au même endroit (la maquette n'est jamais vide)
+  // décor du terrain selon le biome (touffes, arbres, rochers dessinés), toujours au même endroit
   const B = BIOMES[sc.biome] || BIOMES.steppe, rd = hasard(200 + (sc.graine || 1));
-  const deco = [...Array(150)].map(() => ({ e: B[2], h: 3.5 + rd() * 3, x: rd() * 220 - 110, z: rd() * 250 - 240 })).filter(d => Math.abs(d.x) > 44 || d.z < -64);
+  const decos = B[2].map((nm, i) => K("nature", nm, i));
+  const deco = [...Array(150)].map((_, i) => ({ d: decos[i % decos.length], e: "", h: 3.5 + rd() * 3, x: rd() * 220 - 110, z: rd() * 250 - 240 }))
+    .filter(d => Math.abs(d.x) > 44 || d.z < -64);
   R.fig.unshift(() => deco);
   return R;
 }

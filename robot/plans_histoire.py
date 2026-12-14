@@ -300,6 +300,82 @@ def asie_est(lat, lon):
     return lat is not None and lon is not None and 18 <= lat <= 50 and 98 <= lon <= 145
 
 
+# ---------------------------------------------------------------- cultures (14/12, l'auteur : « des bâtiments modernes en 1260 »)
+# Chaque maquette est dessinée dans le style de SON époque et de SA culture (robot/rendu/kit.js) : yourtes et cavaliers
+# archers pour les Mongols, remparts et toits courbes en Chine, coupoles en Perse, châteaux et chevaliers en Europe…
+# Deux cultures par plongée : celle du PEUPLE du récit (l'armée, le chef) et celle du LIEU (la ville, l'adversaire).
+CULTURES = ("steppe", "chine", "islam", "europe_medievale", "viking", "antique", "europe_moderne", "amerique", "sahel",
+            "moderne")
+PEUPLES = [      # mots du titre du sujet → culture du peuple qui agit (le 1er trouvé gagne)
+    (r"mongol|gengis|tamerlan|timour|huns?\b|attila|horde|khan", "steppe"),
+    (r"viking|normand", "viking"),
+    (r"ottoman|califat|omeyyade|abbasside|sultan|perse sassanide|seldjoukide|moghol|mali\b|saladin", "islam"),
+    (r"romain|rome|cesar|carthage|alexandre|macedoine|grec|acheme|perse|egypt|pharaon|punique|qin\b|premier empereur", "antique"),
+    (r"chine|chinois|han\b|ming|song\b|tang\b", "chine"),
+    (r"charlemagne|croisade|cent ans|reconquista|byzantin|constantinople|carolingien", "europe_medievale"),
+    (r"napoleon|britannique|espagnol|azteque|inca|conquete de l.ouest|secession|russie|louis xiv|revolution", "europe_moderne"),
+    (r"guerre mondiale|urss|berlin|decolonisation|japon|partage de l.afrique|chute des empires", "moderne"),
+]
+
+
+def culture_du_lieu(lat, lon, annee):
+    """Culture visible à cet endroit à cette date (bâtiments, habitants)."""
+    a = annee if isinstance(annee, int) else 1200
+    if lat is None or lon is None:
+        return "moderne" if a >= 1870 else "antique" if a < 500 else "europe_medievale" if a < 1500 else "europe_moderne"
+    if a >= 1870:
+        return "moderne"
+    if lon < -30:                                     # Amériques
+        return "amerique" if a < 1520 else "europe_moderne"
+    if 41 <= lat <= 53 and 87 <= lon <= 120:
+        return "steppe"                               # Mongolie (avant la Chine : ses coordonnées touchent l'Asie de l'Est)
+    if asie_est(lat, lon):
+        return "chine"
+    if (40 <= lat <= 56 and 46 <= lon <= 125) or (44 <= lat <= 49 and 28 <= lon <= 46 and a < 1500):
+        return "steppe"                               # steppes d'Asie centrale, de Mongolie, steppe pontique
+    if lat < 17 and -18 <= lon <= 52:
+        return "sahel"                                # Afrique au sud du Sahara (Mali, Songhaï…)
+    europe = lat >= 36 and -12 <= lon <= 40
+    if europe and not (lon >= 26 and lat < 42.5):
+        if lat < 43.5 and lon < 3 and 711 <= a < 1492 and lat < 40.5 + (1492 - a) / 260:
+            return "islam"                            # al-Andalus : recule vers le sud au fil de la Reconquista
+        if a >= 1400 and lat < 46 and lon >= 18:
+            return "islam"                            # Balkans ottomans
+        if a < 500:
+            return "antique" if lat < 47 else "viking" if lat > 54 else "antique"
+        if lat > 54 and 4 <= lon <= 32 and a < 1100:
+            return "viking"
+        return "europe_medievale" if a < 1500 else "europe_moderne"
+    if 5 <= lat <= 43 and -18 <= lon <= 92:           # Afrique du Nord, Proche-Orient, Anatolie, Perse, Inde
+        if a < 640:
+            return "antique"
+        if lon >= 26 and lat >= 36 and a < 1071:
+            return "europe_medievale"                 # Anatolie byzantine
+        return "islam"
+    if lat > 50 and 28 <= lon <= 60:
+        return "europe_medievale" if a < 1500 else "europe_moderne"   # Rus' puis Moscovie
+    return "antique" if a < 500 else "europe_medievale" if a < 1500 else "europe_moderne"
+
+
+def peuple_du_sujet(titre, cles=()):
+    """Culture du peuple qui AGIT dans le récit (armée, chef), d'après le titre du sujet ; None = celle du lieu."""
+    t = _plat(" ".join([titre or ""] + [str(c) for c in (cles or [])]))
+    for motif, c in PEUPLES:
+        if re.search(motif, t):
+            return c
+    return None
+
+
+def cultures_du_plan(peuple, lieu_culture, annee):
+    """(nous, eux) : l'armée et le chef du récit ; la ville et l'adversaire du lieu. Après 1870 tout est moderne (B9)."""
+    if isinstance(annee, int) and annee >= 1870:
+        return "moderne", "moderne"
+    nous = peuple or lieu_culture
+    if nous == "moderne":
+        nous = lieu_culture
+    return nous, lieu_culture
+
+
 def centre(geom):
     """Centre du plus grand anneau d'une forme GeoJSON (lat, lon)."""
     try:
@@ -671,6 +747,10 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     annees = annees_des_phrases(ph, annees_cartes)
     frise_et_periode(anim, annees)
     plans = choisir_plans(script, anim)
+    if sujet or not script.get("_peuple"):           # le peuple du récit est gardé (une 2e mise en scène n'a pas le sujet)
+        script["_peuple"] = peuple_du_sujet(script.get("sujet_titre") or (sujet or {}).get("titre") or script.get("titre") or "",
+                                            (sujet or {}).get("cles") or ()) or ""
+    peuple = script.get("_peuple") or None
     remarques = {int(k): v for k, v in (script.get("_remarques_auteur") or {}).items() if str(k).isdigit()}
     try:
         from .commun import reglages
@@ -733,6 +813,14 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
             part=P["part"], remarque=remarques.get(k, ""), sans_voile=True,
             chef=_court(chef), cible=_court(cible) if _plat(cible) != _plat(titre_lieu) else "", composition=compo,
             rendu=rendu_histoire())
+        plongees[k]["culture"], plongees[k]["culture_lieu"] = cultures_du_plan(
+            peuple, culture_du_lieu(lieu["lat"], lieu["lon"], annee if isinstance(annee, int) else None), annee)
+        if not isinstance(annee, int):                # accroche sans date : l'époque du récit
+            ans = [a for a in annees if isinstance(a, int)]
+            if ans:
+                plongees[k]["culture"], plongees[k]["culture_lieu"] = cultures_du_plan(
+                    peuple, culture_du_lieu(lieu["lat"], lieu["lon"], ans[0]), ans[0])
+        plongees[k]["an"] = annee if isinstance(annee, int) else next((a for a in annees if isinstance(a, int)), None)
         if plongees[k]["rendu"] == "motion":        # (13/12) dessins game-icons.net : crédit exigé (CC BY 3.0) → description TikTok
             plongees[k]["credit"] = "Dessins : game-icons.net (CC BY 3.0)"
         while signature(plongees[k]) in {signature(x) for j, x in plongees.items() if j != k}:
