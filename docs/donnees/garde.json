@@ -129,6 +129,12 @@
   "49135949961/creer (1, histoire-05707ac084)": {
    "annulee_par_auteur": true,
    "relance": false
+  },
+  "49293109906/creer (1, histoire-05707ac084)": {
+   "le": "2026-12-14T15:10:00+01:00",
+   "quoi": "histoire-05707ac084",
+   "relance": false,
+   "annulee_par_auteur": true
   }
  }
 }
