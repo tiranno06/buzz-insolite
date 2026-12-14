@@ -182,10 +182,14 @@ def plan_de(texte, k=0, n=1):
 # (14/12, vidéo des Mongols) « Temüjin ÉCRASE ses rivaux » jouait le partage, « ses héritiers GALOPENT » le couronnement,
 # « la dynastie Ming CHASSE les Mongols » l'enfance : ces verbes décident avant tout le reste (sauf une mort ou une chute)
 PRIORITAIRES = (("mort", r"\bmeurt|s'eteint|\bdecede"),
-                ("enfance", r"\b(un|le|cet) (jeune )?enfant\b|\borphelin"),
+                ("enfance", r"\b(un|le|cet) (jeune )?enfant\b|\borphelin|\bnai(t|ssent)\b|\bnaissance\b|\bvoit le jour"),
                 ("revolte", r"\bchasse(nt)? (definitivement |enfin |a jamais )?(les|l')"),
                 ("bataille", r"\becras(e|ent|ant)|\bvainc|aneanti|\bbat (les|ses|l')"),
-                ("chevauchee", r"\bgalop|chevauch|\bfonce|\bfond(ent)? sur"))
+                ("chevauchee", r"\bgalop|chevauch|\bfonce|\bfond(ent)? sur"),
+                # (14/12, 2e vidéo des Mongols) « envahit le Khwarezm, ravageant villes et CARAVANES » était du commerce,
+                # « capture Zhongdu » et « lance la première campagne contre les Xia » ne donnaient rien
+                ("invasion", r"\benvahi|\bcampagne (militaire )?contre|\blance (une|la|sa|ses) ([\w-]+ ){0,2}(campagne|offensive|armee)"),
+                ("siege", r"\bcaptur(e|ent|ant)\b|\bprend(ent)? (d'assaut )?(la ville de )?[a-z]+(,| \(| sous| apres| en\b|\.)"))
 
 
 # ------------------------------------------------------------------ années de chaque phrase (B4)
@@ -987,7 +991,7 @@ def sujet(texte, dernier=""):
     m = re.match(TITRES_PROCHES + r"\s+" + nom, t) or re.match(r"(?:le|la) (?:jeune|grand|vieux|futur|redoutable|terrible) " + nom, t)
     if m:
         return m.group(1)
-    m = re.match(nom + r"\s+(?=[a-zà-ÿ])", t)
+    m = re.match(nom + r"(?:,\s+(?:son|sa|leur|le|la|l'|un|une)\b[^,]{2,40},)?\s+(?=[a-zà-ÿ])", t)
     if m and not GROUPE.search(_plat(m.group(1))) and _plat(m.group(1)).split()[0] not in (
             "le", "la", "les", "l'", "un", "une", "des", "ses", "son", "sa", "il", "elle", "ils", "ce", "cette", "mais", "et"):
         return m.group(1)
@@ -1002,12 +1006,15 @@ def _apres(texte, chef):
     from . import explication as EX
     t = sans_debut(texte)
     if chef and t.startswith(chef):
-        reste = t[len(chef):]
+        reste = re.sub(r"^,\s+[^,]{2,40},", "", t[len(chef):])      # « Ögedei, son troisième fils, devient… »
     else:
         m = re.match(TITRES_PROCHES + r"\s+[A-ZÀ-Ý][\w\-’']+(?:\s+(?:[A-ZÀ-Ý][\w\-’']+|khan))*\s+", t[:1].lower() + t[1:]) \
             or re.match(r"(?:le|la) (?:jeune|grand|vieux|futur) [A-ZÀ-Ý][\w\-’']+(?:\s+[A-ZÀ-Ý][\w\-’']+)*\s+", t) \
             or GROUPE_SUJET.match(t[:1].lower() + t[1:])
         reste = t[m.end():] if m else t
+    if chef and chef in reste:                        # « le qurultay proclame Temüjin grand khan » → « grand khan »
+        apres = reste.split(chef, 1)[1].strip(" ,")
+        reste = apres if len(apres.split()) >= 2 else reste
     x = EX._morceau(reste, 0, 7)
     if " et " in x and len(x.split(" et ", 1)[1].split()) < 3 and len(x.split()) < len(reste.split(" et ")[0].split()) + 4:
         x = x.split(" et ", 1)[0]

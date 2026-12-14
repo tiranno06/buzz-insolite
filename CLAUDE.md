@@ -2235,3 +2235,8 @@ phrase une scène, un lieu, deux peuples, une époque, des bâtiments : chaque d
   vers 23,5 millions.
 Tests : `TestCartePlanches` (`tests/test_plans_histoire.py`, vrai texte du 14/12) ; les tests des maquettes demandent
 `histoire_rendu = "motion"` (`_MAQUETTES`).
+- **2e vidéo des Mongols en carte + planches (14/12) : seulement 2 planches** → reconnus pour toutes les vidéos d'histoire
+  (`PRIORITAIRES`) : naissance (« naît », « voit le jour ») = enfance ; « envahit », « campagne contre », « lance la
+  campagne » = invasion (« caravanes » n'en fait plus du commerce) ; « capture Zhongdu », « prend Pékin » = siège ; sujet
+  avec apposition (« Ögedei, son troisième fils, devient… ») ; « le qurultay proclame Temüjin grand khan » → rôle « grand
+  khan… » (jamais le nom redit). Test : `TestCartePlanchesR2`.

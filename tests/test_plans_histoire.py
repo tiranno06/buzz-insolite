@@ -596,3 +596,38 @@ class TestCartePlanches(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr[-800:])
         for k in range(3):
             self.assertGreater(os.path.getsize(os.path.join(dossier, f"img{k:02d}.jpg")), 20000)
+
+
+class TestCartePlanchesR2(unittest.TestCase):
+    """(14/12, 2e vidéo des Mongols en carte + planches : seulement 2 planches) naissance, campagne, prise d'une ville,
+    invasion et nouveau chef (« Ögedei, son troisième fils, devient… ») sont reconnus."""
+
+    TEXTE = ["Un peuple conquiert tout et tout commence quand un jeune orphelin défie son clan.",
+             "En 1162, le futur Temüjin naît dans les steppes mongoles.",
+             "En 1187, il subit une défaite cuisante contre Djamuqa, chef rival.",
+             "En 1206, le qurultay proclame Temüjin grand khan, Gengis Khan.",
+             "En 1209, il lance la première campagne contre les Xia occidentaux.",
+             "En 1215, il capture Zhongdu, future Pékin, sous le drapeau mongol.",
+             "En 1219, il envahit le Khwarezm, ravageant villes et caravanes.",
+             "En 1227, Gengis Khan meurt en campagne contre les Xia rebelles.",
+             "En 1229, Ögedei, son troisième fils, devient le nouveau grand khan.",
+             "En 1241, les Mongols écrasent l'armée polono-allemande à Liegnitz.",
+             "Génie ou barbare ? Dis-le en commentaire !"]
+
+    def test_plans(self):
+        attendus = {1: "enfance", 4: "invasion", 5: "siege", 6: "invasion", 7: "mort", 8: "couronnement", 9: "bataille"}
+        for k, code in attendus.items():
+            self.assertEqual(PH.plan_de(self.TEXTE[k], k, len(self.TEXTE)), code, self.TEXTE[k])
+
+    def test_sujet_et_action(self):
+        self.assertEqual(PH.sujet(self.TEXTE[8], "Gengis Khan"), "Ögedei")
+        self.assertEqual(PH._apres(self.TEXTE[8], "Ögedei"), "devient le nouveau grand khan")
+        self.assertEqual(PH._apres(self.TEXTE[3], "Temüjin"), "grand khan")
+
+    def test_planches(self):
+        with mock.patch("robot.plans_histoire.rendu_histoire", return_value="planches"):
+            sc, an, _ = donnees()
+            s = dict(sc, phrases=[dict(ecrit=t) for t in self.TEXTE])
+            a = PH.mettre_en_scene(copy.deepcopy(an), s, lambda *x: None)
+        cal = [x for x in a["scenes"] if x["type"] == "calque"]
+        self.assertGreaterEqual(len(cal), 4)
