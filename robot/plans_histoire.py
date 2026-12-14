@@ -64,7 +64,7 @@ PLANS = {
                                r"rend l'ame", r"disparait brutalement"),
                          camera="lente", son="silence", moment="soir", part=0.66),
     "partage":      dict(nom="Partage", voit="l'empire se fend : des camps aux bannières de couleurs différentes s'éloignent",
-                         mots=(r"partag", r"divis", r"morcel", r"eclat", r"brise", r"rivaux", r"se dispute", r"scission", r"guerre civile",
+                         mots=(r"partag", r"divis", r"morcel", r"eclat", r"brise", r"se dispute", r"scission", r"guerre civile",
                                r"fragment", r"unite (de|du)"),
                          camera="survol_haut", son="vent", moment="soir", part=0.62),
     "fondation":    dict(nom="Fondation", voit="les murailles d'une ville sortent de terre, les maisons apparaissent",
@@ -170,10 +170,22 @@ def plan_de(texte, k=0, n=1):
     t = _plat(texte)
     if k == n - 1 and n > 1:
         return None                                  # D5 : la question finale est sur la carte
+    for code, motif in PRIORITAIRES:                 # (14/12) un verbe d'action précis passe avant un mot plus vague
+        if re.search(motif, t):
+            return code
     for code in ORDRE:
         if any(re.search(m, t) for m in PLANS[code]["mots"]):
             return code
     return None
+
+
+# (14/12, vidéo des Mongols) « Temüjin ÉCRASE ses rivaux » jouait le partage, « ses héritiers GALOPENT » le couronnement,
+# « la dynastie Ming CHASSE les Mongols » l'enfance : ces verbes décident avant tout le reste (sauf une mort ou une chute)
+PRIORITAIRES = (("mort", r"\bmeurt|s'eteint|\bdecede"),
+                ("enfance", r"\b(un|le|cet) (jeune )?enfant\b|\borphelin"),
+                ("revolte", r"\bchasse(nt)? (definitivement |enfin |a jamais )?(les|l')"),
+                ("bataille", r"\becras(e|ent|ant)|\bvainc|aneanti|\bbat (les|ses|l')"),
+                ("chevauchee", r"\bgalop|chevauch|\bfonce|\bfond(ent)? sur"))
 
 
 # ------------------------------------------------------------------ années de chaque phrase (B4)
@@ -712,12 +724,14 @@ def choisir_plans(script, anim=None):
 
 
 def rendu_histoire():
-    """(13/12, l'auteur) « motion » (défaut) = maquette illustrée sur la vraie carte (tableau.js) ; « 3d » = ancienne plongée 3D."""
+    """(14/12, l'auteur : « uniquement du motion design, sans aucune reconstitution ») « planches » (défaut) = la carte reste et
+    des planches de motion design se posent dessus ; « motion » = maquettes illustrées (tableau.js) ; « 3d » = plongées 3D."""
     try:
         from .commun import reglages
-        return "3d" if (reglages().get("video") or {}).get("histoire_rendu") == "3d" else "motion"
+        v = (reglages().get("video") or {}).get("histoire_rendu")
+        return v if v in ("3d", "motion") else "planches"
     except Exception:
-        return "motion"
+        return "planches"
 
 
 def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
@@ -746,6 +760,9 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
                 annees_cartes[k] = sc.get("annee")
     annees = annees_des_phrases(ph, annees_cartes)
     frise_et_periode(anim, annees)
+    if rendu_histoire() == "planches":
+        _corriger_chrono(anim, annees)
+        return poser_planches(anim, script, annees, journal)
     plans = choisir_plans(script, anim)
     if sujet or not script.get("_peuple"):           # le peuple du récit est gardé (une 2e mise en scène n'a pas le sujet)
         script["_peuple"] = peuple_du_sujet(script.get("sujet_titre") or (sujet or {}).get("titre") or script.get("titre") or "",
@@ -918,6 +935,202 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     journal("  🎬 réalisateur : " + " · ".join(f"{k}:{PLANS[plongees[k]['plan']]['nom']}"
                                               + (f" ({plongees[k]['lieu']['nom']})" if plongees[k]['lieu']['nom'] else "")
                                               for k in sorted(plongees)))
+    return anim
+
+
+# ------------------------------------------------------------------ 3 bis. CARTE + PLANCHES (14/12, choix de l'auteur)
+# Plus aucune reconstitution : la carte de l'époque reste à l'écran (l'empire grandit, les années défilent) et, sur une
+# phrase sur deux au plus, une planche de motion design se pose PAR-DESSUS (scène « calque ») : la personne, le chiffre,
+# la bataille ou les mots forts DE LA PHRASE. Tout ce qui est écrit vient de la phrase (rien à deviner : ni décor, ni
+# peuple, ni bâtiment). Jamais sur l'accroche ni sur la question, jamais deux phrases de suite, jamais sur la phrase dont
+# le chiffre s'affiche déjà sur la carte (compteur).
+EMOJI_PLAN = {"bataille": "⚔️", "siege": "🏰", "invasion": "🏹", "chevauchee": "🐎", "soumission": "🛡️", "traversee": "🧭",
+              "flotte": "⛵", "commerce": "🐫", "revolte": "🔥", "epidemie": "☠️", "traite": "📜", "partage": "💔",
+              "chute": "💥", "apogee": "🗺️", "fondation": "🧱", "rassemblement": "🚩"}
+PERSONNE_PLAN = {"couronnement": "👑", "mort": "🕯️", "enfance": "", "fondation": "🧱"}
+NOMBRE_NOM = re.compile(r"\b(\d[\d\s.]*|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|vingt|cent|mille)\s+"
+                        r"((?:[a-zà-ÿ]+ ){0,1}[a-zà-ÿ]{4,})", re.I)
+ADJECTIFS = {"grands", "grandes", "petits", "petites", "nouveaux", "nouvelles", "vastes", "puissants", "puissantes", "anciens",
+             "anciennes", "premiers", "premieres", "derniers", "dernieres", "autres"}
+PAS_UNE_CHOSE = re.compile(r"^(ans?|années?|plus|fois|jours?|mois|siecles?|siècles?)\b", re.I)
+
+
+DEBUT_PHRASE = re.compile(r"^(?:(?:en|vers|d[eè]s|au|puis|mais|pourtant|alors|enfin|ensuite|et|or|cinq|dix|deux|trois|quelques|"
+                          r"ans|ann[ée]es|plus|tard|ao[uû]t|[a-zéû]+bre|janvier|f[ée]vrier|mars|avril|mai|juin|juillet|\d+)\b[\s,]*|"
+                          r"(?:lors|apr[eè]s|avec|dans|sous|face|pendant|durant|selon|malgr[eé]|[aà] la mort)\b[^,]{0,40},\s*)", re.I)
+TITRES_PROCHES = (r"(?:son|sa|ses|leur) (?:fid[eè]le |jeune |vieux |grand )?(?:g[ée]n[ée]ral|petit-fils|fils|fille|fr[eè]re|"
+                  r"[ée]pouse|h[ée]ritier|successeur|alli[ée]|neveu|oncle|p[eè]re|m[eè]re)")
+GROUPE_SUJET = re.compile(r"^(?:il|elle|ils|elles|(?:le|la|les|l'|ses|son|sa|leur|leurs|ce|cette|ces|des|un|une) ?(?:(?:jeune|grand|"
+                          r"grande|vieux|terrible|redoutable|nouveau|nouvelle|fid[eè]le|petit-fils|g[ée]n[ée]ral|puissant|vaste|"
+                          r"quatre|trois|deux|cinq) )*[\w’-]+(?: (?:[A-ZÀ-Ý][\w'’-]+|mongol|mongols|rivaux|ottoman|romain|nomades?))*)\s+")
+
+
+def sans_debut(texte):
+    """« En 1206, lors d'un grand qurultay, il devient… » → « il devient… » (dates, liaisons et compléments retirés)."""
+    t = texte.strip()
+    for _ in range(12):
+        u = DEBUT_PHRASE.sub("", t, count=1)
+        if u == t:
+            break
+        t = u
+    return t
+
+
+def sujet(texte, dernier=""):
+    """(14/12, vidéo des Mongols : « ses cavaliers rasent Samarcande » faisait de Samarcande le « chef » qui meurt ensuite)
+    La PERSONNE sujet de la phrase : un nom propre en tête (après « En 1206, », « Puis »…), « son général Djébé »,
+    « le jeune Gengis Khan », ou « il / le conquérant » = la personne d'avant. Sinon rien (un groupe, une armée, une ville
+    ne sont pas une personne)."""
+    t = sans_debut(texte)
+    t = t[:1].lower() + t[1:] if t[:3].lower() in ("son", "sa ", "ses", "leu", "le ", "la ") else t
+    nom = r"([A-ZÀ-Ý][\w\-’']+(?:\s+(?:[A-ZÀ-Ý][\w\-’']+|khan))*)"
+    m = re.match(TITRES_PROCHES + r"\s+" + nom, t) or re.match(r"(?:le|la) (?:jeune|grand|vieux|futur|redoutable|terrible) " + nom, t)
+    if m:
+        return m.group(1)
+    m = re.match(nom + r"\s+(?=[a-zà-ÿ])", t)
+    if m and not GROUPE.search(_plat(m.group(1))) and _plat(m.group(1)).split()[0] not in (
+            "le", "la", "les", "l'", "un", "une", "des", "ses", "son", "sa", "il", "elle", "ils", "ce", "cette", "mais", "et"):
+        return m.group(1)
+    if re.match(r"(?:il|elle)\b|(?:le|la) (?:redoutable |grand |vieux |jeune |terrible |nouveau )?(?:conqu[ée]rant|khan|empereur|"
+                r"chef|roi|souverain|sultan|reine|imp[ée]ratrice)\b", t, re.I):
+        return dernier
+    return ""
+
+
+def _apres(texte, chef):
+    """Ce que fait le sujet (« Temüjin écrase ses rivaux et soumet les tribus » → « écrase ses rivaux et soumet les tribus »)."""
+    from . import explication as EX
+    t = sans_debut(texte)
+    if chef and t.startswith(chef):
+        reste = t[len(chef):]
+    else:
+        m = re.match(TITRES_PROCHES + r"\s+[A-ZÀ-Ý][\w\-’']+(?:\s+(?:[A-ZÀ-Ý][\w\-’']+|khan))*\s+", t[:1].lower() + t[1:]) \
+            or re.match(r"(?:le|la) (?:jeune|grand|vieux|futur) [A-ZÀ-Ý][\w\-’']+(?:\s+[A-ZÀ-Ý][\w\-’']+)*\s+", t) \
+            or GROUPE_SUJET.match(t[:1].lower() + t[1:])
+        reste = t[m.end():] if m else t
+    x = EX._morceau(reste, 0, 7)
+    if " et " in x and len(x.split(" et ", 1)[1].split()) < 3 and len(x.split()) < len(reste.split(" et ")[0].split()) + 4:
+        x = x.split(" et ", 1)[0]
+    return x.strip()
+
+
+def nombre_dit(texte):
+    """« quatre royaumes rivaux » → « 4 ROYAUMES » ; jamais une année, une durée ni le chiffre du compteur de la carte."""
+    from .histoire import compteur_de
+    if compteur_de(texte):
+        return ""
+    for m in NOMBRE_NOM.finditer(texte):
+        n, nom = m.group(1).strip(), m.group(2)
+        if PAS_UNE_CHOSE.search(nom):
+            continue
+        v = NOMBRES.get(n.lower()) if not n[0].isdigit() else int(re.sub(r"\D", "", n) or 0)
+        if not v or (n[0].isdigit() and 1000 <= v <= 2100 and len(re.sub(r"\D", "", n)) == 4):
+            continue
+        mots = nom.split()
+        tete = mots[1] if len(mots) > 1 and _plat(mots[0]) in ADJECTIFS else mots[0]
+        return f"{v} {tete}".upper()
+    return ""
+
+
+def planche_de(k, texte, code, annee, chef, cible):
+    """La planche d'une phrase (forme connue de explication.js / motion.js), tout tiré de la phrase."""
+    from . import explication as EX
+    from .histoire import nom_annee
+    an = nom_annee(annee) if isinstance(annee, int) else ""
+    nb = nombre_dit(texte)
+    action = _apres(texte, chef)
+    if nb:                                           # le chiffre seul : la phrase est déjà dans les sous-titres
+        pl = dict(forme="chiffres", infos=[dict(valeur=nb, texte="")])
+    elif code in PERSONNE_PLAN and chef and not GROUPE.search(_plat(chef)):
+        pl = dict(forme="personne", nom=chef, role=EX._court(action, 40), points=[an] if an else [],
+                  couleur="#9aa3b5" if code == "mort" else None, emoji=PERSONNE_PLAN[code] or None,
+                  initiales="".join(w[0] for w in chef.split()[:2]).upper())
+    elif code in EMOJI_PLAN:
+        titre = cible or chef or " ".join(EX.mots_forts(texte, 2))
+        pl = dict(forme="lieu", emoji=EMOJI_PLAN[code], titre=EX._court(titre, 32),
+                  cartes=[dict(grand=an, petit=EX._court(action or " ".join(EX.mots_forts(texte, 2)), 30))] if an else [])
+    else:                                            # (14/12) rien de sûr à montrer : la carte suffit (jamais de mots en vrac)
+        return None
+    pl = {c: v for c, v in pl.items() if v not in (None, "", [])}
+    if pl.get("forme") == "chiffres":
+        pl["infos"] = [dict(valeur=nb, texte="")]
+    pl["phrases"] = [k]
+    if not EX.montre(pl, texte):                     # règle principale : la planche montre CE QUI EST DIT
+        return None
+    return pl
+
+
+def _portrait_de(nom, portraits):
+    """Le portrait d'époque (portraits.py) de cette personne, s'il a été trouvé : (clé de phrase, portrait) ou (None, None)."""
+    pn = _plat(nom)
+    for cle, pt in (portraits or {}).items():
+        q = _plat((pt or {}).get("nom", ""))
+        if pt.get("data") and q and (q == pn or (len(pn) > 4 and (pn in q or q in pn))):
+            return cle, pt
+    return None, None
+
+
+def poser_planches(anim, script, annees, journal=print):
+    """Pose les scènes « calque » (planches sur la carte). Rejouable : les anciennes planches et plongées sont retirées."""
+    ph = script["phrases"]
+    n = len(ph)
+    if anim.get("_avant_plongees"):                  # une vidéo faite avec des plongées repart de ses cartes d'origine
+        anim["scenes"] = copy.deepcopy(anim.pop("_avant_plongees"))
+    scenes = [s for s in anim["scenes"] if s.get("type") not in ("plongee", "calque") and not s.get("_copie_remontee")]
+    for s in scenes:
+        for cle in ("debut_part", "plonge_fin", "_remontee"):
+            s.pop(cle, None)
+    from .histoire import compteur_de
+    auteur = {int(k): v for k, v in (script.get("_plans_auteur") or {}).items() if str(k).isdigit()}
+    cand, dernier_chef, faits = [], "", {}
+    for k in range(1, n - 1):
+        texte = ph[k]["ecrit"]
+        code = plan_de(texte, k, n)
+        chef = sujet(texte, dernier_chef)
+        _, cible = acteurs(texte, code, None, "")
+        if not cible or _plat(cible) == _plat(chef):
+            autres = [x for x in noms_propres(texte) if _plat(x) != _plat(chef) and _plat(x) not in _plat(chef)
+                      and _plat(x).split()[0] not in ("en", "puis", "mais", "pourtant", "alors", "et")]
+            cible = autres[-1] if autres else ""
+        if chef:
+            dernier_chef = chef
+        if auteur.get(k) == "carte" or compteur_de(texte):
+            continue
+        pl = planche_de(k, texte, code, annees[k] if k < len(annees) else None, chef, cible)
+        if not pl:
+            continue
+        if pl["forme"] == "personne":                # le vrai portrait dans le médaillon ; il quitte alors le coin de la carte
+            cle, pt = _portrait_de(pl["nom"], script.get("_portraits"))
+            if pt:
+                pl["portrait"] = pt["data"]
+                pl.pop("initiales", None)
+        faits[k] = pl
+        imp = IMPORTANCE.get(code, 2) + (3 if pl["forme"] in ("personne", "chiffres") else 0) + (5 if auteur.get(k) else 0)
+        cand.append((imp, k))
+    pris = set()
+    maxi = max(1, (n - 2) // 2)
+    for _, k in sorted(cand, key=lambda x: (-x[0], x[1])):
+        if len(pris) >= maxi:
+            break
+        if k - 1 in pris or k + 1 in pris:
+            continue
+        pris.add(k)
+    calques = [dict(type="calque", phrases=[k], planches=[faits[k]], sans_voile=True) for k in sorted(pris)]
+    montres = {_plat(faits[k]["nom"]) for k in pris if faits[k].get("portrait")}
+    for s in scenes:                                 # pas deux fois le même portrait (coin de la carte + planche)
+        if isinstance(s.get("portrait"), dict) and _plat(s["portrait"].get("nom", "")) in montres:
+            s.pop("portrait", None)
+    sortie = []
+    for s in scenes:
+        sortie.append(s)
+    for c in calques:                                # chaque planche juste après la scène de sa phrase
+        k = c["phrases"][0]
+        i = max((j for j, s in enumerate(sortie) if (s.get("phrases") or [99])[0] <= k), default=len(sortie) - 1)
+        sortie.insert(i + 1, c)
+    anim["scenes"] = sortie
+    anim["plans"] = {str(k): faits[k]["forme"] for k in sorted(pris)}
+    anim["regles_realisateur"] = len(REGLES)
+    journal("  🎬 planches sur la carte : " + (" · ".join(f"{k}:{faits[k]['forme']}" for k in sorted(pris)) or "aucune"))
     return anim
 
 

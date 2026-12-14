@@ -54,14 +54,25 @@ function lignesDe(cx, s, larg) {
   if (l) out.push(l); return out;
 }
 // une personne : avatar stylisé (aucune vraie photo), nom, rôle ; l'anneau prend la couleur de son camp
-function avatar(cx, x, y, r, couleur, t, a0 = 0) {
+function avatar(cx, x, y, r, couleur, t, a0 = 0, pl = null) {
   const p = ease.ressort(prog(t, a0, 0.6));
   cx.save(); cx.translate(x, y); cx.scale(p, p); cx.globalAlpha = borne(prog(t, a0, 0.25));
   const g = cx.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "#22324f"); g.addColorStop(1, "#0d1527");
   cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r, 0, 7); cx.fill();
   cx.save(); cx.beginPath(); cx.arc(0, 0, r - 6, 0, 7); cx.clip();
-  cx.fillStyle = "#c9d6ee"; cx.beginPath(); cx.arc(0, -r * 0.18, r * 0.36, 0, 7); cx.fill();
-  cx.beginPath(); cx.ellipse(0, r * 0.78, r * 0.68, r * 0.52, 0, Math.PI, 0); cx.fill();
+  if (pl && pl._img) {                                 // (14/12, histoire) le vrai portrait d'époque (domaine public)
+    const im = pl._img, k = Math.max((2 * r) / im.width, (2 * r) / im.height);
+    cx.drawImage(im, -im.width * k / 2, -im.height * k * 0.42, im.width * k, im.height * k);
+  } else if (pl && pl.initiales) {                     // (14/12, histoire) sans portrait : un médaillon gravé, jamais un bonhomme moderne
+    const g2 = cx.createRadialGradient(-r * 0.3, -r * 0.3, 10, 0, 0, r); g2.addColorStop(0, "#f3d98a"); g2.addColorStop(1, "#8a6a1f");
+    cx.fillStyle = g2; cx.fillRect(-r, -r, 2 * r, 2 * r);
+    cx.strokeStyle = "rgba(60,40,5,.55)"; cx.lineWidth = 5; cx.beginPath(); cx.arc(0, 0, r * 0.8, 0, 7); cx.stroke();
+    cx.fillStyle = "#3b2a06"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.font = `900 ${Math.round(r * 0.78)}px Cinzel, Poppins`;
+    cx.fillText(pl.initiales, 0, r * 0.06);
+  } else {
+    cx.fillStyle = "#c9d6ee"; cx.beginPath(); cx.arc(0, -r * 0.18, r * 0.36, 0, 7); cx.fill();
+    cx.beginPath(); cx.ellipse(0, r * 0.78, r * 0.68, r * 0.52, 0, Math.PI, 0); cx.fill();
+  }
   cx.restore();
   cx.strokeStyle = couleur; cx.lineWidth = 10; cx.beginPath();
   cx.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ease.douce(prog(t, a0 + 0.2, 0.8))); cx.stroke();
@@ -172,7 +183,7 @@ const SYMBOLE = v => /euro|€/i.test(v) ? "€" : /livre/i.test(v) ? "£" : /yu
 // ---------------------------------------------------------------- les planches
 const PLANCHES = {
   personne(cx, pl, t) {
-    avatar(cx, W / 2, Y - 170, 150, pl.couleur || JAUNE, t, 0);
+    avatar(cx, W / 2, Y - 170, 150, pl.couleur || JAUNE, t, 0, pl);
     apparait(cx, t, At(pl, "nom", 0.15), W / 2, Y + 60, () => texte(cx, auMot(String(pl.nom || "").toUpperCase(), 22), 0, 0, 76, 900, "#fff"), 25);
     cx.font = "700 40px Poppins";
     lignesDe(cx, pl.role || "", W - 240).slice(0, 2).forEach((l, i) => apparait(cx, t, At(pl, "role", 0.4), W / 2, Y + 120 + i * 48,
@@ -410,6 +421,14 @@ function compteArgent(v, p) {                         // « 53 millions de dolla
   return m[1] + (n * p).toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[  ]/g, " ") + m[3];
 }
 
+// (14/12) voile d'une planche posée sur la carte : sombre au centre (la planche se lit), la carte reste visible sur les bords
+function voileCalque(cx, t, pl) {
+  const a = pl ? borne(prog(t, pl.debut ?? 0, 0.35)) * (1 - borne(prog(t, pl.fin ?? 1e9, 0.35))) : 1;
+  const g = cx.createRadialGradient(W / 2, Y, 120, W / 2, Y, 900);
+  g.addColorStop(0, `rgba(6,10,24,${0.86 * a})`); g.addColorStop(0.55, `rgba(6,10,24,${0.7 * a})`); g.addColorStop(1, `rgba(6,10,24,${0.22 * a})`);
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+}
+
 // ---------------------------------------------------------------- la scène
 // (06/12, Nvidia r9 : chaque planche glissait de la même façon puis restait figée) : la CAMÉRA bouge toujours (poussée lente,
 // légère dérive), chaque planche entre et sort d'une façon différente (glisse, zoom, monte, rideau), un éclair jaune marque
@@ -420,9 +439,16 @@ export const explication = async (sc, couche) => {
   const r = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(41);
   const points = Array.from({ length: 110 }, () => [r() * W, r() * H, 1.5 + r() * 4, r()]);
   const planches = sc.planches || [];
+  if (sc.calque) { try { await document.fonts.load('900 84px "Cinzel"'); } catch (e) { /* Poppins reste */ } }
+  for (const pl of planches) {                         // (14/12) portraits d'époque chargés AVANT la 1re image
+    if (!pl.portrait) continue;
+    const im = new Image(); im.src = pl.portrait;
+    try { await im.decode(); pl._img = im; } catch (e) { pl._img = null; }
+  }
+  const calque = !!sc.calque;                         // (14/12) Histoire : la planche se pose SUR la carte qui continue derrière
   return t => {
     cx.clearRect(0, 0, W, H);
-    fond(cx, t, points);
+    if (calque) voileCalque(cx, t, planches[0]); else fond(cx, t, points);
     planches.forEach((pl, i) => {
       const fin = pl.fin, visible = t >= pl.debut - 0.01 && t < fin + SORTIE;
       if (!visible) return;
@@ -430,7 +456,7 @@ export const explication = async (sc, couche) => {
       const ent = ease.sortie(prog(tl, 0, ENTREE)), sor = i === planches.length - 1 ? 0 : ease.douce(prog(t, fin, SORTIE));
       cx.save();
       // chapitre (fixe)
-      if (pl.chapitre) {
+      if (pl.chapitre && !calque) {
         cx.globalAlpha = Math.min(ent, 1 - sor);
         cx.font = "900 32px Poppins"; const s = pl.chapitre.toUpperCase(), lw = cx.measureText(s).width + 50;
         cx.fillStyle = ROUGE; cx.beginPath(); cx.roundRect(70, 400, lw, 54, 14); cx.fill();
@@ -451,7 +477,7 @@ export const explication = async (sc, couche) => {
       if (PLANCHES[pl.forme]) PLANCHES[pl.forme](cx, pl, tl);
       else if (FORMES[pl.forme]) FORMES[pl.forme](cx, pl, tl, Y);
       cx.restore();
-      if (i > 0 && tl < 0.4) {                        // éclair jaune du changement de planche
+      if ((i > 0 || calque) && tl < 0.4) {                        // éclair jaune du changement de planche
         const u = tl / 0.4; cx.save(); cx.globalAlpha = 0.55 * (1 - u); cx.fillStyle = JAUNE;
         cx.translate(-300 + u * (W + 600), 0); cx.rotate(0.25); cx.fillRect(-40, -200, 80, H + 400); cx.restore();
       }

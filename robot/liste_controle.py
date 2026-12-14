@@ -126,7 +126,7 @@ def _scenes(script):
 
 def _planches(script):
     """Les planches du motion design plein écran (elles écrivent aussi des titres, des noms et des pictogrammes)."""
-    return [pl for sc in _scenes(script) if sc.get("type") == "explication" for pl in sc.get("planches") or [] if isinstance(pl, dict)]
+    return [pl for sc in _scenes(script) if sc.get("type") in ("explication", "calque") for pl in sc.get("planches") or [] if isinstance(pl, dict)]
 
 
 def _textes_scene(sc):

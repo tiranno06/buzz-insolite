@@ -15,6 +15,18 @@ from robot import validation_plans as VP
 
 ICI = os.path.dirname(__file__)
 
+# (14/12) les vidéos d'histoire sont en « carte + planches » par défaut ; les maquettes et les plongées restent au choix
+# (video.histoire_rendu) et leurs tests les essaient en les demandant
+_MAQUETTES = mock.patch("robot.plans_histoire.rendu_histoire", return_value="motion")
+
+
+def setUpModule():
+    _MAQUETTES.start()
+
+
+def tearDownModule():
+    _MAQUETTES.stop()
+
 
 def donnees():
     with gzip.open(os.path.join(ICI, "donnees", "rejeu_mongols_plans", "donnees.json.gz"), "rt", encoding="utf-8") as f:
@@ -316,12 +328,17 @@ class TestMotion3D(unittest.TestCase):
     """(13/12, l'auteur : « repasser sur ce style-là ») les plongées sont dessinées en « Motion 3D » : maquette illustrée
     posée sur la vraie carte (robot/rendu/tableau.js) ; l'ancienne 3D reste au choix (video.histoire_rendu = "3d")."""
 
-    def test_motion_par_defaut(self):
-        from unittest import mock
-        with mock.patch("robot.commun.reglages", return_value={"video": {}}):
-            self.assertEqual(PH.rendu_histoire(), "motion")
-        with mock.patch("robot.commun.reglages", return_value={"video": {"histoire_rendu": "3d"}}):
-            self.assertEqual(PH.rendu_histoire(), "3d")
+    def test_motion_au_choix(self):
+        _MAQUETTES.stop()                                  # la vraie fonction (remplacée pour les autres tests)
+        try:
+            with mock.patch("robot.commun.reglages", return_value={"video": {}}):
+                self.assertEqual(PH.rendu_histoire(), "planches")       # (14/12) choix de l'auteur
+            with mock.patch("robot.commun.reglages", return_value={"video": {"histoire_rendu": "motion"}}):
+                self.assertEqual(PH.rendu_histoire(), "motion")
+            with mock.patch("robot.commun.reglages", return_value={"video": {"histoire_rendu": "3d"}}):
+                self.assertEqual(PH.rendu_histoire(), "3d")
+        finally:
+            _MAQUETTES.start()
 
     def test_chaque_plan_a_sa_maquette(self):
         js = open(os.path.join(ICI, "..", "robot", "rendu", "tableau.js"), encoding="utf-8").read()
@@ -465,4 +482,117 @@ class TestFiguresDEpoqueDessinees(unittest.TestCase):
                            capture_output=True, text=True, timeout=600)
         self.assertEqual(r.returncode, 0, r.stderr[-800:])
         for k in range(len(debuts)):
+            self.assertGreater(os.path.getsize(os.path.join(dossier, f"img{k:02d}.jpg")), 20000)
+
+
+class TestCartePlanches(unittest.TestCase):
+    """(14/12, l'auteur : « uniquement du motion design, sans aucune reconstitution ») la carte reste à l'écran et une
+    planche de motion design (personne, chiffre, bataille) se pose dessus, une phrase sur deux au plus ; tout vient de la
+    phrase. Vrai texte de la vidéo des Mongols du 14/12 (5 défauts de scène vus sur la version « maquettes »)."""
+
+    TEXTE = ["Un chef nomade a conquis le plus grand empire continental.",
+             "Et tout commence par un enfant traqué dans la steppe.",
+             "En 1203, Temüjin écrase ses rivaux et soumet les tribus nomades.",
+             "En 1206, lors d'un grand qurultay, il devient Gengis Khan.",
+             "Il impose aussitôt une discipline militaire de fer à ses cavaliers.",
+             "En 1215, ses guerriers foncent vers le nord et prennent Pékin.",
+             "En 1218, son général Djebé annexe le vaste domaine des Kara-Khitans.",
+             "Puis en 1219, Gengis Khan fond sur l'Empire khwarazmien.",
+             "En 1220, ses cavaliers rasent Samarcande et causent d'importantes pertes humaines.",
+             "En août 1227, le terrible conquérant meurt pendant une campagne militaire.",
+             "Pourtant, ses héritiers galopent sans relâche de la Russie au Proche-Orient.",
+             "En 1271, son petit-fils Kubilaï Khan fonde la dynastie Yuan.",
+             "En 1272, le territoire mongol atteint 23,5 millions de kilomètres carrés.",
+             "Mais l'empire se déchire et éclate vite en quatre royaumes rivaux.",
+             "En 1368, la nouvelle dynastie Ming chasse définitivement les Mongols de Chine.",
+             "Gengis Khan était-il un barbare sanguinaire ou un bâtisseur de génie ? Dis-le en commentaire !"]
+
+    def setUp(self):
+        self.p = mock.patch("robot.plans_histoire.rendu_histoire", return_value="planches")
+        self.p.start()
+        sc, an, _ = donnees()
+        self.d = dict(script=sc, anim=an)
+
+    def tearDown(self):
+        self.p.stop()
+
+    def _faire(self, portraits=None):
+        s = dict(self.d["script"], phrases=[dict(ecrit=t) for t in self.TEXTE])
+        if portraits is not None:
+            s["_portraits"] = portraits
+        a = PH.mettre_en_scene(copy.deepcopy(self.d["anim"]), s, lambda *x: None)
+        return a, s
+
+    def test_les_plans_de_la_video(self):
+        n = len(self.TEXTE)
+        attendus = {2: "bataille", 10: "chevauchee", 14: "revolte", 1: "enfance", 7: "chevauchee"}
+        for k, code in attendus.items():
+            self.assertEqual(PH.plan_de(self.TEXTE[k], k, n), code, self.TEXTE[k])
+
+    def test_sujet_jamais_une_ville(self):
+        dernier = ""
+        vus = []
+        for t in self.TEXTE:
+            dernier = PH.sujet(t, dernier) or dernier
+            vus.append(dernier)
+        self.assertEqual(vus[3], "Temüjin")                      # « il devient Gengis Khan »
+        self.assertEqual(vus[6], "Djebé")
+        self.assertEqual(vus[9], "Gengis Khan")                   # « le terrible conquérant », jamais Samarcande
+        self.assertEqual(vus[11], "Kubilaï Khan")
+        self.assertNotIn("Samarcande", vus)
+
+    def test_planches_sur_la_carte(self):
+        a, s = self._faire()
+        types = [sc["type"] for sc in a["scenes"]]
+        self.assertNotIn("plongee", types)
+        cal = [sc for sc in a["scenes"] if sc["type"] == "calque"]
+        ks = sorted(sc["phrases"][0] for sc in cal)
+        n = len(self.TEXTE)
+        self.assertTrue(3 <= len(ks) <= (n - 2) // 2)
+        self.assertNotIn(0, ks)
+        self.assertNotIn(n - 1, ks)
+        self.assertNotIn(12, ks)                                  # le chiffre est déjà sur la carte (compteur)
+        self.assertFalse(any(b - a_ == 1 for a_, b in zip(ks, ks[1:])))   # jamais deux phrases de suite
+        par = {sc["phrases"][0]: sc["planches"][0] for sc in cal}
+        for pl in par.values():
+            self.assertIn(pl["forme"], ("personne", "lieu", "chiffres"))
+            self.assertNotEqual(pl.get("nom"), "Samarcande")
+        if 3 in par:
+            self.assertEqual((par[3]["nom"], par[3]["role"]), ("Temüjin", "devient Gengis Khan"))
+        if 13 in par:
+            self.assertEqual(par[13]["infos"][0]["valeur"], "4 ROYAUMES")
+        # rejouable (choix de l'auteur) : même résultat
+        a2 = PH.mettre_en_scene(copy.deepcopy(a), s, lambda *x: None)
+        self.assertEqual([x["type"] for x in a2["scenes"]], types)
+
+    def test_portrait_dans_le_medaillon(self):
+        pt = {"11": dict(data="data:image/png;base64,AAAA", nom="Kubilaï Khan")}
+        a, _ = self._faire(pt)
+        pls = [sc["planches"][0] for sc in a["scenes"] if sc["type"] == "calque"]
+        kub = [pl for pl in pls if pl.get("nom") == "Kubilaï Khan"]
+        if kub:
+            self.assertEqual(kub[0]["portrait"], pt["11"]["data"])
+            self.assertNotIn("initiales", kub[0])
+            self.assertFalse(any((sc.get("portrait") or {}).get("nom") == "Kubilaï Khan" for sc in a["scenes"]))
+        autres = [pl for pl in pls if pl["forme"] == "personne" and pl.get("nom") != "Kubilaï Khan"]
+        self.assertTrue(all(pl.get("initiales") for pl in autres))
+
+    def test_planches_dessinees(self):
+        """Une planche de chaque forme se dessine sur la carte (aucune erreur dans la page)."""
+        dossier = tempfile.mkdtemp()
+        pls = [dict(forme="personne", nom="Temüjin", role="devient Gengis Khan", points=["1206"], emoji="👑", initiales="T"),
+               dict(forme="lieu", emoji="⚔️", titre="Temüjin", cartes=[dict(grand="1203", petit="écrase ses rivaux")]),
+               dict(forme="chiffres", infos=[dict(valeur="4 ROYAUMES", texte="")])]
+        scenes = [dict(type="fond", debut=0, fin=9)]
+        for i, pl in enumerate(pls):
+            scenes.append(dict(type="calque", debut=i * 3.0, fin=i * 3.0 + 3, sans_voile=True,
+                               planches=[dict(pl, debut=0, fin=3)]))
+        sb = dict(ips=30, duree=9, titre="Essai", lieu_date="", source="", scenes=scenes, mots=[], chrono=[])
+        f = os.path.join(dossier, "sb.json")
+        with open(f, "w") as fh:
+            json.dump(sb, fh)
+        r = subprocess.run(["node", os.path.join(ICI, "..", "robot", "rendu", "rendre.mjs"), f, dossier, "--images", "1.5,4.5,7.5"],
+                           capture_output=True, text=True, timeout=600)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        for k in range(3):
             self.assertGreater(os.path.getsize(os.path.join(dossier, f"img{k:02d}.jpg")), 20000)

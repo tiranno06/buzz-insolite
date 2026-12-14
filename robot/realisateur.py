@@ -20,7 +20,7 @@ from .commun import RACINE
 
 BASES = ("carte", "3d", "photo", "fond", "explication", "plongee")                    # décors qui restent à l'écran (le moteur pose le reste par-dessus)
 TYPES = ("suite", "carte", "chiffre", "frise", "citation", "barres", "3d", "question", "mot", "icone", "document", "calendrier", "personnes", "jauge",
-         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion", "explication", "plongee", "globe")
+         "echelle", "avant_apres", "courbe", "fond", "fiche", "motion", "explication", "plongee", "globe", "calque")
 UNITES_FORTES = ("millions", "million", "milliards", "milliard", "mille", "%", "pour cent")
 OBJETS_3D = ("voiture", "camion", "citerne", "bus", "moto", "avion", "helico", "bateau", "train", "batiment", "arbre", "personne",
              "muret", "mur", "cube_eau", "foule", "police", "pompiers", "ambulance", "batiment_officiel",
@@ -849,7 +849,7 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                 k = e0.get("phrase") if isinstance(e0, dict) else None   # une étiquette de carte s'efface à la fin de SA phrase
                 if str(k).isdigit() and int(k) + 1 < len(debuts) and debuts[int(k) + 1] < b - 0.3:
                     e["z"] = round(max(e["a"] + 1.0, debuts[int(k) + 1] - a), 2)
-        if sc["type"] == "explication":                 # (05/12) planches du motion design plein écran : phrases → secondes
+        if sc["type"] in ("explication", "calque"):     # (05/12) planches du motion design plein écran : phrases → secondes
             pls = []
             for pl in sc.get("planches") or []:
                 ks = [int(k) for k in pl.get("phrases") or [] if str(k).isdigit() and int(k) < len(debuts)]

@@ -2208,3 +2208,30 @@ devant un rempart chinois. Couronne flottante seulement pour les cultures qui en
 steppe : tug d'or). Emojis gardés : 🐫 / 🐪, 🔥, 💥, ✨, 🚢. Tests : `TestFiguresDEpoque`, `TestFiguresDEpoqueDessinees`
 (`tests/test_plans_histoire.py`). **Toute nouvelle maquette utilise `K(culture, nom)` de tableau.js, jamais un emoji d'objet
 ou de personne.**
+
+## L'Histoire en CARTE + MOTION DESIGN, plus aucune reconstitution (14/12, l'auteur : « uniquement du motion design, sans aucune reconstitution 3D »)
+Pourquoi : les 5 défauts de la vidéo des Mongols du 14/12 venaient TOUS des maquettes (le robot devait deviner pour chaque
+phrase une scène, un lieu, deux peuples, une époque, des bâtiments : chaque devinette pouvait être fausse). Réglage
+`video.histoire_rendu` = **"planches"** (défaut ; « motion » = maquettes, « 3d » = plongées, gardés au choix, code intact).
+- `plans_histoire.poser_planches` (appelé par `mettre_en_scene`) : la CARTE de l'époque reste à l'écran toute la vidéo (l'empire
+  grandit, les années défilent, flèches, compteur) ; sur une phrase sur deux AU PLUS, une scène « calque » (type NON-base :
+  la carte continue derrière) pose UNE planche de motion design par-dessus, avec un voile sombre au centre seulement
+  (`voileCalque` d'explication.js, `TYPES.calque` de moteur.js). Jamais sur l'accroche ni la question, jamais deux phrases de
+  suite, jamais sur la phrase dont le chiffre est déjà au compteur de la carte ; les plus importantes d'abord (personne,
+  chiffre, plans d'action). Rejouable (choix de l'auteur) : anciennes planches et plongées retirées.
+- `planche_de` : tout vient de LA PHRASE, rien à deviner : **chiffres** (« quatre royaumes » → « 4 ROYAUMES », le chiffre seul,
+  `nombre_dit`, jamais une année ni le compteur), **personne** (couronnement, mort, enfance, fondation : nom, ce qu'il fait
+  `_apres`, année, 👑 / 🕯️ ; médaillon doré gravé de ses INITIALES (Cinzel), ou le VRAI portrait d'époque de `portraits.py`,
+  qui quitte alors le coin de la carte ; jamais une silhouette moderne), **lieu** (bataille ⚔️, siège 🏰, chevauchée 🐎,
+  soumission 🛡️, révolte 🔥, flotte ⛵… : la cible, l'année, l'action). Rien de sûr = PAS de planche (la carte suffit :
+  plus jamais de mots en vrac) ; une planche qui ne montre rien de la phrase (`explication.montre`) = pas de planche.
+- **Sujet de la phrase** (`sujet`, `sans_debut`) : un nom propre en tête (après « En 1206, lors d'un qurultay, »), « son général
+  Djebé », « le jeune Gengis Khan », « il / le terrible conquérant » = la personne d'avant ; jamais une ville (« ses cavaliers
+  rasent Samarcande » puis « le conquérant meurt » faisait mourir Samarcande).
+- **Choix du plan** (`PRIORITAIRES`, pour tous les rendus) : « écrase / vainc / anéantit » = bataille (« rivaux » ne veut
+  plus dire partage), « galopent / foncent / fond sur » = chevauchée, « chasse les Mongols » = révolte, « un enfant » =
+  enfance, avant les mots plus vagues.
+- Défaut n° 1 du 14/12 (superficie « 14,4 millions ») : FAUX défaut, l'image avait été prise pendant que le compteur montait
+  vers 23,5 millions.
+Tests : `TestCartePlanches` (`tests/test_plans_histoire.py`, vrai texte du 14/12) ; les tests des maquettes demandent
+`histoire_rendu = "motion"` (`_MAQUETTES`).
