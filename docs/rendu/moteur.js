@@ -1009,6 +1009,7 @@ TYPES.jauge = async (sc, couche) => {
 // ---- MOTION DESIGN (05/12) : animation qui explique la phrase (puce, serveurs, objet, flux A → B, bourse, chiffres, liste)
 TYPES.motion = (sc, couche) => motion(sc, couche);
 TYPES.explication = (sc, couche) => explication(sc, couche);
+TYPES.calque = (sc, couche) => explication(Object.assign({}, sc, { calque: true }), couche);   // (14/12) planche sur la carte (histoire)
 
 // ---- SUITE : rien par-dessus, on revoit le décor (la 3D qui reprend après un encadré)
 TYPES.suite = async () => () => {};
