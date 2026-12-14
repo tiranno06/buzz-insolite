@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-14T17:41:24+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-14T11:11:13+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « L'incroyable conquête de l'Empire mongol » (84 s, 15 écrans illustrés) — à regarder puis cocher « À publier »"
