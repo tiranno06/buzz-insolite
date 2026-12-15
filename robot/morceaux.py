@@ -160,6 +160,9 @@ def a_reprendre(ancien_sb, sb, apercus, image_changee, journal=print, dossier_tm
     return {k: e for k, e in paires if k not in differents}
 
 
+PLAGE_MAX_S = 12
+
+
 def corriger(ancien_json, sb, video, rendre_plages, apercus, image_changee, journal=print):
     """Après une correction : ne redessine que les morceaux (phrases) qui changent. `rendre_plages(json, [(a, b)], dossier)`
     dessine des plages d'images (secondes) et renvoie leurs fichiers. Renvoie video, ou None = rendu complet à faire."""
@@ -179,10 +182,12 @@ def corriger(ancien_json, sb, video, rendre_plages, apercus, image_changee, jour
     duree = float(sb["duree"])
     if not refaire:
         journal("  ✂️ correction sans effet visible : tous les morceaux sont repris tels quels")
-    # plages à redessiner : morceaux voisins réunis (moins de tâches)
+    # plages à redessiner : morceaux voisins réunis (moins de tâches), mais jamais plus de PLAGE_MAX_S secondes par plage
+    # (15/12, Rome : 11 morceaux voisins = UNE plage de 62 s dessinée sur une seule machine en 26 min ; découpée, elle part
+    # sur plusieurs machines en ~5 min)
     plages = []
     for k in refaire:
-        if plages and plages[-1][1] == k - 1:
+        if plages and plages[-1][1] == k - 1 and (pl[k][1] - pl[plages[-1][0]][0]) / IPS <= PLAGE_MAX_S:
             plages[-1][1] = k
         else:
             plages.append([k, k])

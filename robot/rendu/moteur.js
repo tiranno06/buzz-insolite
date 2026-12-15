@@ -585,10 +585,12 @@ TYPES.carte = async (sc, couche) => {
     if (portrait) apparition(portrait, t, sc.portrait.a ?? 0.5);
     const poses = [];
     const placer = (e, x, y) => {
-      const l = Math.max(120, e.offsetWidth || (e.textContent || "").length * 19), h = 54;
-      // (12/12, contrôle des boîtes de texte) jamais hors de l'écran ni sous les boutons de TikTok (à droite, x > 985)
-      // (la carte d'histoire inclinée est agrandie de 16 % autour du centre : bornes plus serrées)
-      const xMin = sc.inclinaison ? 120 : 54, xMax = sc.inclinaison ? 900 : 960;
+      const l = Math.max(120, e.offsetWidth || (e.textContent || "").length * 24), h = 54;
+      // (12/12, contrôle des boîtes de texte) jamais hors de l'écran ni sous les boutons de TikTok (à droite, x > 907)
+      // (15/12, Rome : « PARTHES, RIVAUX », « bataille d'Actium » sous les boutons : la carte inclinée est agrandie de
+      // 16 % autour du centre APRÈS ce calcul → la borne est ramenée d'autant : bord droit ≤ 890 une fois agrandi)
+      const k = sc.inclinaison ? 1.16 : 1;
+      const xMin = Math.round(540 - (540 - 60) / k), xMax = Math.round(540 + (890 - 540) / k);
       x = Math.max(xMin, Math.min(x, xMax - l + 14)); y = Math.max(ZONE.haut + 40, Math.min(y, 1240));
       for (let essai = 0; essai < 12; essai++) {
         const gene = poses.find(q => Math.abs(q.y - y) < h && x < q.x + q.l && q.x < x + l);

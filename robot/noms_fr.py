@@ -21,7 +21,8 @@ MANUEL = {
     "Yuan dynasty": "Dynastie Yuan", "Ming dynasty": "Dynastie Ming", "Qing dynasty": "Dynastie Qing",
     "Golden Horde": "Horde d'or", "Ilkhanate": "Ilkhanat", "Chagatai Khanate": "Khanat de Djaghataï",
     "Byzantine Empire": "Empire byzantin", "Holy Roman Empire": "Saint-Empire", "Roman Empire": "Empire romain",
-    "Roman Republic": "République romaine", "Ottoman Empire": "Empire ottoman", "Abbasid Caliphate": "Califat abbasside",
+    "Roman Republic": "République romaine", "Kingdom of Numidia": "Royaume de Numidie",
+    "Greek City-States": "Cités grecques", "Etruscans": "Étrusques", "Parthian Empire": "Empire parthe", "Ottoman Empire": "Empire ottoman", "Abbasid Caliphate": "Califat abbasside",
     "Umayyad Caliphate": "Califat omeyyade", "Fatimid Caliphate": "Califat fatimide", "Seljuk Empire": "Empire seldjoukide",
     "Sultanate of Rum": "Sultanat de Roum", "Delhi Sultanate": "Sultanat de Delhi", "Mamluk Sultanate": "Sultanat mamelouk",
     "Kievan Rus": "Rus de Kiev", "Kingdom of Hungary": "Royaume de Hongrie", "Kingdom of Poland": "Royaume de Pologne",
@@ -118,6 +119,23 @@ def _wikidata(titres_en, lire=None):
     return out
 
 
+# (15/12, Rome : « Kingdom of Numidia » → « Jugurtha » (la page Wikipédia du territoire menait à son roi), « Greek
+# City-States » → « Polis ») : un nom qui dit la NATURE du territoire (royaume, empire, cités…) doit la garder en français
+NATURES = ((r"\bkingdoms?\b", r"royaume"), (r"\bempire\b", r"empire"), (r"\bcity-states?\b|\bcities\b", r"cit[ée]"),
+           (r"\brepublic\b", r"r[ée]publique"), (r"\bcaliphate\b", r"califat"), (r"\bsultanate\b", r"sultanat"),
+           (r"\bkhanate\b", r"khanat"), (r"\bdynasty\b", r"dynastie|empire"), (r"\bduchy\b", r"duch[ée]"),
+           (r"\bprincipality\b", r"principaut[ée]"), (r"\bconfederation\b|\bleague\b", r"conf[ée]d[ée]ration|ligue"),
+           (r"\btribes?\b", r"tribu|peuple|s$"))
+
+
+def meme_nature(nom, fr):
+    """Vrai si la traduction garde la nature du territoire dite dans le nom anglais (ou si le nom n'en dit aucune)."""
+    for en, fr_motif in NATURES:
+        if re.search(en, str(nom), re.I):
+            return bool(re.search(fr_motif, str(fr), re.I))
+    return True
+
+
 def traduire(noms, wikis=None, journal=print, lire=None, avec_ia=True):
     """{nom anglais: nom français} pour une liste de noms de territoires. `wikis` : {nom: titre wikipédia anglais}."""
     out = {n: _CACHE[n] for n in noms if n in _CACHE}
@@ -132,7 +150,7 @@ def traduire(noms, wikis=None, journal=print, lire=None, avec_ia=True):
             wd = _wikidata([wikis.get(n) or n for n in reste], lire)
             for n in list(reste):
                 fr = wd.get((wikis.get(n) or n).replace("_", " "))
-                if fr and not anglais(fr):
+                if fr and not anglais(fr) and meme_nature(n, fr):
                     out[n] = fr; reste.remove(n)
         except Exception as e:
             journal(f"  🌐 Wikidata injoignable pour les noms ({str(e)[:60]})")
@@ -147,7 +165,7 @@ def traduire(noms, wikis=None, journal=print, lire=None, avec_ia=True):
                                       "d'histoire et de Wikipédia en français). Réponds en JSON {\"noms\": {\"nom anglais\": \"nom français\"}}.",
                                       "\n".join(reste), temperature=0.1, max_tokens=1500, journal=lambda *a: None, grand=True)
             for n, fr in ((d or {}).get("noms") or {}).items():
-                if n in reste and isinstance(fr, str) and fr.strip() and not anglais(fr):
+                if n in reste and isinstance(fr, str) and fr.strip() and not anglais(fr) and meme_nature(n, fr):
                     out[n] = fr.strip()[:40]; reste.remove(n)
         except Exception:
             pass

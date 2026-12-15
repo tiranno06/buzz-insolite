@@ -2248,3 +2248,25 @@ minute passe en quelques minutes), puis `IAEpuisees` → ni nouvel essai de l'é
 journal : « IA gratuites épuisées pour aujourd'hui… à relancer demain » ; la tâche finit SANS échec (`IA_EPUISEES`) pour que
 la garde ne la relance pas (une refaite garde l'ancienne vidéo). Tests : `TestIAEpuisees` (`tests/test_mode_rapide.py`).
 
+
+## Vidéo « De la cité à l'Empire romain » (15/12, 62 s, 80/100, 2 h 23) : défauts vus et corrigés pour toutes les vidéos
+Bons : carte de l'époque, voies romaines, portraits de César et Trajan, texte relu par Wikidata. Défauts → règles :
+1) **3 phrases datées RETIRÉES pour une voix jugée mauvaise à tort** (« En 31 av. J.-C., … Actium », « En 27 av. J.-C., …
+Auguste », « 100 av. J.-C. ») : Whisper écrit « 367 avant J.-C. » ou « -367 », ce qui ne ressemblait ni au texte écrit ni au
+texte dit → « le nouveau maître instaure le principat » sans dire qui, 60 min de prises de voix pour rien. `voix.compris`
+(partout où la voix est jugée) convertit aussi ce qu'a écrit Whisper comme la voix (`nombres.dire_les_nombres`) avant de
+comparer ; et dans les niches, une phrase qui porte une date ou un nom propre n'est JAMAIS retirée pour la voix
+(`controle.porte_le_recit`) ; 2) **accroche « DE LA CITÉ À »** : « rome » relu en minuscules pris pour une faute par
+LanguageTool → une correction qui ne change que la majuscule n'est pas une faute ; accroche de secours = le titre entier ou
+coupé au mot sans petit mot qui pend (`regles.accroche_de_secours`) ; 3) **« la mort de Marc Aurèle » retirée comme « hors
+sujet »** (absent des 12 000 premiers signes de la page Wikipédia) → dans les niches, un nom absent ne suffit plus, il faut
+que presque aucun mot ne parle du sujet ; le dossier entier compte comme référence ; 4) **noms de la carte** : « Kingdom of
+Numidia » → « Jugurtha », « Greek City-States » → « Polis » → une traduction doit garder la NATURE du territoire
+(`noms_fr.meme_nature` : royaume, empire, cités, république…) ; 5) **une seule planche** pour 14 phrases : « En 44 av. J.-C., »
+et « Au IIe siècle, » cachaient le sujet (`DEBUT_PHRASE`) ; nouveaux plans reconnus (titre d'Auguste, se proclame dictateur =
+couronnement ; assassiné / la mort de = mort ; instaure = fondation ; étend l'Empire jusqu'au = apogée ; tomber en = chute),
+lieu de la bataille après « à » (Actium, pas Marc Antoine), « un million de résidents », rôle sans mot qui pend
+(`sans_mot_qui_pend`) ; 6) **noms sous les boutons de TikTok** (« PARTHES, RIVAUX », « bataille d'Actium », portrait de César) :
+bornes de `placer` corrigées pour la carte agrandie de 16 %, portrait décalé ; 7) **redessin de 62 s sur UNE machine
+(26 min)** : morceaux voisins réunis en plages de 12 s au plus (`morceaux.PLAGE_MAX_S`) → répartis sur plusieurs machines ;
+8) catégorie « actualite » → le format de la niche. Tests : `tests/test_rome.py`.

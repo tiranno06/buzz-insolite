@@ -107,6 +107,10 @@ def hors_sujet(ph, articles, script=None):
     script = script or {}
     autour = " ".join([_texte_articles(articles), str(script.get("titre") or ""), str(script.get("sujet_titre") or ""),
                        str((script.get("_dossier") or {}).get("essentiel") or "")])
+    if script.get("_dossier"):
+        import json as _json
+        autour += " " + _json.dumps(script["_dossier"], ensure_ascii=False)
+    niche = script.get("format") in ("histoire", "et_si")
     out = []
     for i in range(1, len(ph) - 1):
         e = ph[i].get("ecrit") or ""
@@ -118,7 +122,14 @@ def hors_sujet(ph, articles, script=None):
             continue
         absents = sum(1 for m in noms if m not in base)
         part = sum(1 for m in mots if m[:6] in base) / len(mots)
-        if (noms and absents == len(noms) and part < 0.35) or (absents >= 2 and absents > len(noms) / 2) or part < 0.2:
+        if niche:
+            # (15/12, Rome : « Pourtant, en 180, la mort de Marc Aurèle clôt brutalement cet âge d'or » retirée : Marc
+            # Aurèle n'était pas dans les 12 000 premiers signes de la page Wikipédia) : dans les niches, le récit raconte
+            # un grand sujet dont les pages ne sont lues qu'en partie ; un nom absent ne suffit pas, il faut que PRESQUE
+            # aucun mot de la phrase ne parle du sujet
+            if part < 0.15 and (not noms or absents == len(noms)):
+                out.append(i)
+        elif (noms and absents == len(noms) and part < 0.35) or (absents >= 2 and absents > len(noms) / 2) or part < 0.2:
             out.append(i)
     return out
 
@@ -457,7 +468,7 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             journal(f"  règle « titre », écran {i + 1} : « {ph[i]['ecran']} » retiré")
             ph[i]["ecran"] = ""; ph[i].pop("_sig", None); images_.add(i)
         elif r == "accroche":
-            script["accroche"] = " ".join(str(script.get("titre") or "").upper().split()[:4]); champs.add("accroche")
+            script["accroche"] = accroche_de_secours(script.get("titre")); champs.add("accroche")
         elif r == "texte_non_verifie":                       # nouvel essai de vérification des faits
             avant = [p.get("ecrit") for p in ph]
             ecrire.verifier(script, articles, journal)
@@ -594,6 +605,13 @@ def _sans_mot_inconnu(script, i, mots, articles, journal):
     return None
 
 
+def accroche_de_secours(titre):
+    """(15/12, Rome : « DE LA CITÉ À » : les 4 premiers mots du titre, coupés sur « à ») : le titre ENTIER s'il est court,
+    sinon coupé au mot entier, sans petit mot qui pend à la fin."""
+    from .affichage import couper_au_mot
+    return couper_au_mot(" ".join(str(titre or "").split()), 30).upper()
+
+
 def _accroche_fautive(accroche, titre=""):
     """Accroche avec une faute (« VAGUES MORTELLES EN COASTE », 25/11) : relue par LanguageTool en minuscules ; un mot
     du titre de la vidéo n'est jamais compté comme faute. Service injoignable = pas de faute signalée."""
@@ -605,6 +623,10 @@ def _accroche_fautive(accroche, titre=""):
     titre_bas = _sans_accents(titre)
     for f in fautes:
         mot = accroche.lower()[f["offset"]:f["offset"] + f["length"]]
+        # (15/12, Rome : « rome conquiert le monde » → « rome » pris pour une faute : un nom propre relu en minuscules) :
+        # un mot dont la correction ne change que la MAJUSCULE n'est pas une faute
+        if any(str(r.get("value", "")).lower() == mot for r in f.get("replacements") or []):
+            continue
         if f.get("rule", {}).get("category", {}).get("id") == "TYPOS" and _sans_accents(mot) not in titre_bas:
             return True
     return False

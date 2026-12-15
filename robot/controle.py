@@ -509,7 +509,7 @@ def sous_titres_ecoutes(fichier, phrases, debuts):
     for i, p in enumerate(phrases):
         a, b = debuts[i] - 0.2, debuts[i] + p["duree"] + 0.3
         mots = [m for m in entendus if a <= (m[1] + m[2]) / 2 <= b]
-        r = max(V.ressemblance(p["voix"], mots), V.ressemblance(p["ecrit"], mots))
+        r = V.compris(p, mots)
         if r < 0.6:
             out[i] = r
     return out
@@ -823,7 +823,8 @@ def corriger_ecrans(script, fautifs, dossier, B, journal=print, nom_voix="", vit
             for k in range(3):
                 n = l["prises"] = l.get("prises", 0) + 1
                 from . import coherence
-                if n >= 3 and 0 < i < len(ph) - 1 and _duree_sans(ph, i) >= 62 and not coherence.phrase_essentielle(p.get("ecrit")):
+                if n >= 3 and 0 < i < len(ph) - 1 and _duree_sans(ph, i) >= 62 and not coherence.phrase_essentielle(p.get("ecrit")) \
+                        and not porte_le_recit(script, p.get("ecrit")):
                     commun.retirer_phrase(script, i)     # dernier recours : la phrase est retirée (vidéo assez longue)
                     l.update(solution="phrase retirée", corrige=True)
                     break
@@ -843,6 +844,16 @@ def corriger_ecrans(script, fautifs, dossier, B, journal=print, nom_voix="", vit
                 l.setdefault("solution", "voix refaite")
                 if not p.get("_voix_defaut"):
                     break
+
+
+def porte_le_recit(script, ecrit):
+    """(15/12, vidéo de Rome : « En 31 av. J.-C., Octave écrase Marc Antoine à Actium » et « En 27 av. J.-C., Octave devient
+    Auguste » retirées pour une voix imparfaite → « Le nouveau maître instaure le principat » sans dire qui) : dans les
+    niches, une phrase qui porte une date ou un nom propre fait avancer le récit : jamais retirée pour la voix."""
+    if script.get("format") not in ("histoire", "et_si"):
+        return False
+    t = str(ecrit or "")
+    return bool(re.search(r"\d", t) or re.search(r"(?<=\s)[A-ZÉÈÀÂÔÎ][a-zéèêëàâîïôöûüç'-]{2,}", t))
 
 
 def _duree_sans(ph, i):

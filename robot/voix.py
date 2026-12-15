@@ -313,6 +313,26 @@ def ressemblance(texte, entendus):
     return difflib.SequenceMatcher(None, A, proches, autojunk=False).ratio()
 
 
+def compris(p, mots=None):
+    """Part de la phrase comprise par Whisper. (15/12, vidéo de Rome : « Dès 367 av. J.-C. » entendu « 367 avant J.-C. »
+    ne ressemblait ni au texte écrit ni au texte dit → 3 phrases datées retirées pour une « mauvaise voix » qui était bonne,
+    l'histoire trouée : Actium et Auguste disparus.) Ce qu'a écrit Whisper est aussi converti comme la voix (nombres, dates,
+    « av. J.-C. ») avant de comparer."""
+    mots = p.get("mots") if mots is None else mots
+    mots = list(mots or [])
+    texte_v = p["voix"]; texte_e = p.get("ecrit") or texte_v
+    r = max(ressemblance(texte_v, mots), ressemblance(texte_e, mots))
+    if r < 1 and mots:
+        try:
+            from . import nombres
+            dits = nombres.dire_les_nombres(" ".join(str(m[0]) for m in mots)).split()
+            r = max(r, ressemblance(texte_v, [(w, 0, 0) for w in dits]),
+                    ressemblance(nombres.dire_les_nombres(texte_e), [(w, 0, 0) for w in dits]))
+        except Exception:
+            pass
+    return r
+
+
 def _cle_voix(texte, nom_voix, vitesse):
     import hashlib
     from .prononciation import pour_voix                   # un mot mieux prononcé = voix refaite (clé différente)
@@ -412,7 +432,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
                 p["duree"] = dire(p["voix"], p["son"], nom_voix, vitesse, brut=b)
                 p["mots"] = mots_entendus(p["son"])
                 # Whisper écrit « 31 » quand la voix dit « trente et un » : on compare aux deux versions du texte
-                compris = max(ressemblance(p["voix"], p["mots"]), ressemblance(p.get("ecrit", p["voix"]), p["mots"]))
+                compris = compris_de(p)
                 bafouille = p["duree"] > 0.7 * len(p["voix"].split()) + 1.5      # voix qui traîne ou répète
                 p["_voix_defaut"] = ("mots mal prononcés" if compris < SEUIL_COMPRIS else "voix qui traîne" if bafouille else "")
                 if p["_voix_defaut"]:
@@ -436,7 +456,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
             p = phrases[k]
             p["duree"] = dire(PR.pour_voix(p["voix"]), p["son"], nom_voix, vitesse)
             p["mots"] = mots_entendus(p["son"])
-            compris = max(ressemblance(p["voix"], p["mots"]), ressemblance(p.get("ecrit", p["voix"]), p["mots"]))
+            compris = compris_de(p)
             if compris < SEUIL_COMPRIS and PR.candidats(p.get("ecrit") or p["voix"], p["mots"]):
                 refaire.append(k)
             if suivi:
@@ -473,7 +493,7 @@ def _garder_appris(phrases, essayes, journal):
     valides = {}
     for mot, dire in essayes.items():
         concernees = [p for p in phrases if mot in (p.get("ecrit") or p["voix"]) and p.get("mots") is not None]
-        if concernees and all(max(ressemblance(p["voix"], p["mots"]), ressemblance(p.get("ecrit", p["voix"]), p["mots"])) >= 0.75
+        if concernees and all(compris(p) >= 0.75
                               for p in concernees):
             valides[mot] = dire
         else:
@@ -580,3 +600,6 @@ def caler(affiches, entendus, d_phrase):
             ap = next((t[j][0] for j in range(k + 1, len(t)) if t[j]), d_phrase)
             t[k] = (av, max(av, ap))
     return t
+
+
+compris_de = compris

@@ -181,7 +181,7 @@ def plan_de(texte, k=0, n=1):
 
 # (14/12, vidéo des Mongols) « Temüjin ÉCRASE ses rivaux » jouait le partage, « ses héritiers GALOPENT » le couronnement,
 # « la dynastie Ming CHASSE les Mongols » l'enfance : ces verbes décident avant tout le reste (sauf une mort ou une chute)
-PRIORITAIRES = (("mort", r"\bmeurt|s'eteint|\bdecede"),
+PRIORITAIRES = (("mort", r"\bmeurt|s'eteint|\bdecede|\bassassine|\bla mort de\b"),
                 ("enfance", r"\b(un|le|cet) (jeune )?enfant\b|\borphelin|\bnai(t|ssent)\b|\bnaissance\b|\bvoit le jour"),
                 ("revolte", r"\bchasse(nt)? (definitivement |enfin |a jamais )?(les|l')"),
                 ("bataille", r"\becras(e|ent|ant)|\bvainc|aneanti|\bbat (les|ses|l')"),
@@ -189,7 +189,14 @@ PRIORITAIRES = (("mort", r"\bmeurt|s'eteint|\bdecede"),
                 # (14/12, 2e vidéo des Mongols) « envahit le Khwarezm, ravageant villes et CARAVANES » était du commerce,
                 # « capture Zhongdu » et « lance la première campagne contre les Xia » ne donnaient rien
                 ("invasion", r"\benvahi|\bcampagne (militaire )?contre|\blance (une|la|sa|ses) ([\w-]+ ){0,2}(campagne|offensive|armee)"),
-                ("siege", r"\bcaptur(e|ent|ant)\b|\bprend(ent)? (d'assaut )?(la ville de )?[a-z]+(,| \(| sous| apres| en\b|\.)"))
+                ("siege", r"\bcaptur(e|ent|ant)\b|\bprend(ent)? (d'assaut )?(la ville de )?[a-z]+(,| \(| sous| apres| en\b|\.)"),
+                # (15/12, vidéo de Rome : César, Auguste, Trajan, la chute de 1453 ne donnaient aucune planche)
+                ("couronnement", r"\btitre d(e |')|\bse proclame (empereur|roi|dictateur|imperator|consul|calife|sultan)|"
+                                 r"\bdevient (empereur|roi|reine|dictateur|calife|sultan|pharaon)|\bsacre"),
+                ("apogee", r"\betend(ent)? (l'empire|ses frontieres|son territoire|leur territoire|la domination)|"
+                           r"\bjusqu'(au|a la|aux|en) [a-z]+ ?[a-z]*\b.*\b(conqu|etend|repouss)|\bapogee"),
+                ("fondation", r"\binstaure"),    # « fonde la dynastie » reste un couronnement
+                ("chute", r"\btomb(e|er|ent)\b (en|sous|aux mains)|\bs'effondre|\bla chute de|\bdisparait en"))
 
 
 # ------------------------------------------------------------------ années de chaque phrase (B4)
@@ -959,7 +966,10 @@ ADJECTIFS = {"grands", "grandes", "petits", "petites", "nouveaux", "nouvelles", 
 PAS_UNE_CHOSE = re.compile(r"^(ans?|années?|plus|fois|jours?|mois|siecles?|siècles?)\b", re.I)
 
 
-DEBUT_PHRASE = re.compile(r"^(?:(?:en|vers|d[eè]s|au|puis|mais|pourtant|alors|enfin|ensuite|et|or|cinq|dix|deux|trois|quelques|"
+# (15/12, Rome : « En 44 av. J.-C., Jules César… » et « Au IIe siècle, … » : la date n'était pas retirée → aucun sujet
+# trouvé, plus aucune planche sur César, Octave, Marc Aurèle)
+DEBUT_PHRASE = re.compile(r"^(?:(?:av|apr)\.?\s*J\.?-?C\.?[\s,]*|(?:avant|apr[eè]s)\s+J[ée]sus-Christ[\s,]*|"
+                          r"[IVXLC]+(?:e|er|[eè]me)\s+si[eè]cle(?:\s+(?:av|apr)\.?\s*J\.?-?C\.?)?[\s,]*|(?:en|vers|d[eè]s|au|puis|mais|pourtant|alors|enfin|ensuite|et|or|cinq|dix|deux|trois|quelques|"
                           r"ans|ann[ée]es|plus|tard|ao[uû]t|[a-zéû]+bre|janvier|f[ée]vrier|mars|avril|mai|juin|juillet|\d+)\b[\s,]*|"
                           r"(?:lors|apr[eè]s|avec|dans|sous|face|pendant|durant|selon|malgr[eé]|[aà] la mort)\b[^,]{0,40},\s*)", re.I)
 TITRES_PROCHES = (r"(?:son|sa|ses|leur) (?:fid[eè]le |jeune |vieux |grand )?(?:g[ée]n[ée]ral|petit-fils|fils|fille|fr[eè]re|"
@@ -988,7 +998,8 @@ def sujet(texte, dernier=""):
     t = sans_debut(texte)
     t = t[:1].lower() + t[1:] if t[:3].lower() in ("son", "sa ", "ses", "leu", "le ", "la ") else t
     nom = r"([A-ZÀ-Ý][\w\-’']+(?:\s+(?:[A-ZÀ-Ý][\w\-’']+|khan))*)"
-    m = re.match(TITRES_PROCHES + r"\s+" + nom, t) or re.match(r"(?:le|la) (?:jeune|grand|vieux|futur|redoutable|terrible) " + nom, t)
+    m = re.match(TITRES_PROCHES + r"\s+" + nom, t) or re.match(r"(?:le|la) (?:jeune|grand|vieux|futur|redoutable|terrible) " + nom, t) \
+        or re.match(r"(?:[Ll]a )?[Mm]ort (?:de |d['’])" + nom, t)        # (15/12) « la mort de Marc Aurèle clôt… »
     if m:
         return m.group(1)
     m = re.match(nom + r"(?:,\s+(?:son|sa|leur|le|la|l'|un|une)\b[^,]{2,40},)?\s+(?=[a-zà-ÿ])", t)
@@ -996,7 +1007,7 @@ def sujet(texte, dernier=""):
             "le", "la", "les", "l'", "un", "une", "des", "ses", "son", "sa", "il", "elle", "ils", "ce", "cette", "mais", "et"):
         return m.group(1)
     if re.match(r"(?:il|elle)\b|(?:le|la) (?:redoutable |grand |vieux |jeune |terrible |nouveau )?(?:conqu[ée]rant|khan|empereur|"
-                r"chef|roi|souverain|sultan|reine|imp[ée]ratrice)\b", t, re.I):
+                r"chef|roi|souverain|sultan|reine|imp[ée]ratrice|ma[iî]tre|dictateur)\b", t, re.I):
         return dernier
     return ""
 
@@ -1026,6 +1037,13 @@ def nombre_dit(texte):
     from .histoire import compteur_de
     if compteur_de(texte):
         return ""
+    m = re.search(r"\b(\d+(?:[.,]\d+)?|un|une|deux|trois|quatre|cinq|dix|cent)\s+(millions?|milliards?)\s+d(?:e |['’])"
+                  r"([a-zà-ÿ]{4,})", texte, re.I)
+    if m:                                            # (15/12, Rome : « un million de résidents ») → « 1 MILLION DE RÉSIDENTS »
+        n = m.group(1).lower()
+        v = NOMBRES.get(n) or n
+        unite = m.group(2).lower().rstrip("s") + ("s" if str(v) not in ("1",) else "")
+        return f"{v} {unite} de {m.group(3)}".upper().replace("DE A", "D'A").replace("DE H", "D'H")
     for m in NOMBRE_NOM.finditer(texte):
         n, nom = m.group(1).strip(), m.group(2)
         if PAS_UNE_CHOSE.search(nom):
@@ -1039,6 +1057,18 @@ def nombre_dit(texte):
     return ""
 
 
+def sans_mot_qui_pend(t):
+    """(15/12, Rome : « se proclame dictateur à vie avant d'être ») : un rôle ne finit jamais sur un mot qui annonce une suite."""
+    t = str(t or "").strip(" ,;:")
+    for _ in range(4):
+        u = re.sub(r"\s+(?:avant|apr[eè]s|pour|sans|de|du|des|d['’](?:[eê]tre|avoir)|à|au|aux|et|ou|puis|par|en|le|la|les|"
+                   r"un|une|son|sa|ses|qui|que|dont|cet|cette|ce)$", "", t, flags=re.I).strip(" ,;:")
+        if u == t:
+            break
+        t = u
+    return t
+
+
 def planche_de(k, texte, code, annee, chef, cible):
     """La planche d'une phrase (forme connue de explication.js / motion.js), tout tiré de la phrase."""
     from . import explication as EX
@@ -1046,14 +1076,25 @@ def planche_de(k, texte, code, annee, chef, cible):
     an = nom_annee(annee) if isinstance(annee, int) else ""
     nb = nombre_dit(texte)
     action = _apres(texte, chef)
+    titre_recu = re.search(r"\btitre d(?:e |['’])([A-ZÀ-Ý][\w’'-]+)", texte)
+    if code == "couronnement" and titre_recu and chef and titre_recu.group(1) not in chef:
+        x = titre_recu.group(1)                      # (15/12) « reçoit le titre d'Auguste » (pas « offre à Octave… »)
+        action = f"reçoit le titre {'d’' if x[0] in 'AEIOUÉÈÂÎYH' else 'de '}{x}"
     if nb:                                           # le chiffre seul : la phrase est déjà dans les sous-titres
         pl = dict(forme="chiffres", infos=[dict(valeur=nb, texte="")])
     elif code in PERSONNE_PLAN and chef and not GROUPE.search(_plat(chef)):
-        pl = dict(forme="personne", nom=chef, role=EX._court(action, 40), points=[an] if an else [],
+        pl = dict(forme="personne", nom=chef, role=sans_mot_qui_pend(EX._court(action, 40)), points=[an] if an else [],
                   couleur="#9aa3b5" if code == "mort" else None, emoji=PERSONNE_PLAN[code] or None,
                   initiales="".join(w[0] for w in chef.split()[:2]).upper())
     elif code in EMOJI_PLAN:
-        titre = cible or chef or " ".join(EX.mots_forts(texte, 2))
+        # (15/12, Rome : « Octave écrase Marc Antoine et Cléopâtre à Actium » titrée « Marc Antoine ») : pour une bataille,
+        # un siège ou une conquête, le LIEU dit après « à / près de / jusqu'au » passe avant l'adversaire
+        lieu = re.findall(r"\b(?:à|près d['’]|près de|jusqu['’](?:au|à|aux))\s+"
+                          r"((?:(?:golfe|mont|fleuve|mer|lac|détroit|désert) )?(?:le |la )?[A-ZÀ-Ý][\w’'-]+(?:\s+[A-ZÀ-Ý][\w’'-]+)*)",
+                          texte)
+        tete = re.match(r"((?:L['’]|Le |La |Les )?[A-ZÀ-Ý][\w’'-]+)", sans_debut(texte))   # « L'Empire survivra… »
+        titre = (lieu[-1] if lieu and code in ("bataille", "siege", "invasion", "apogee", "soumission") else "") \
+            or cible or chef or (tete.group(1) if tete and code == "chute" else "") or " ".join(EX.mots_forts(texte, 2))
         pl = dict(forme="lieu", emoji=EMOJI_PLAN[code], titre=EX._court(titre, 32),
                   cartes=[dict(grand=an, petit=EX._court(action or " ".join(EX.mots_forts(texte, 2)), 30))] if an else [])
     else:                                            # (14/12) rien de sûr à montrer : la carte suffit (jamais de mots en vrac)
@@ -1099,6 +1140,9 @@ def poser_planches(anim, script, annees, journal=print):
             autres = [x for x in noms_propres(texte) if _plat(x) != _plat(chef) and _plat(x) not in _plat(chef)
                       and _plat(x).split()[0] not in ("en", "puis", "mais", "pourtant", "alors", "et")]
             cible = autres[-1] if autres else ""
+        if code == "couronnement" and not chef:     # (15/12) « le Sénat offre à Octave le titre d'Auguste » → Octave
+            m = re.search(r"\bà ([A-ZÀ-Ý][\w’'-]+(?:\s+[A-ZÀ-Ý][\w’'-]+)*)", texte)
+            chef = (m.group(1) if m else "") or cible
         if chef:
             dernier_chef = chef
         if auteur.get(k) == "carte" or compteur_de(texte):
