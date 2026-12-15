@@ -98,7 +98,44 @@ Ne signale PAS les phrases bonnes. Réponds uniquement en JSON :
 def _articles_texte(articles, total=16000):
     """Tous les articles, chacun avec sa part de place (avant : les premiers prenaient tout et les autres étaient coupés)."""
     part = max(1200, total // max(1, len(articles)))
-    return "\n\n".join(f"[{a['media']}] {a['titre']}\n{(a.get('texte') or a.get('resume') or '')[:part]}" for a in articles)[:total]
+    return "\n\n".join(f"[{a['media']}] {a['titre']}\n{extrait(a.get('texte') or a.get('resume') or '', part)}"
+                       for a in articles)[:total]
+
+
+SECTION = re.compile(r"\n+(=+) ?([^=\n]+?) ?=+\n+")
+
+
+def extrait(texte, part):
+    """(15/12, proposition F) Le texte d'un article réduit à `part` signes SANS perdre la fin : une longue page Wikipédia est
+    découpée en sections (« == La République == ») et CHAQUE section garde son début (avant : seul le début de la page était
+    lu ; la vidéo de Rome ne voyait rien après 367 av. J.-C. et la mort de Marc Aurèle paraissait « hors sujet »)."""
+    texte = str(texte or "")
+    if len(texte) <= part:
+        return texte
+    morceaux = SECTION.split(texte)
+    intro, sections = morceaux[0], []
+    for k in range(1, len(morceaux) - 2, 3):
+        corps = morceaux[k + 2].strip()
+        if len(corps) >= 150:
+            sections.append((morceaux[k + 1].strip(), corps))
+    if not sections:
+        return _coupe(texte, part)
+    reste = part - min(len(intro), part // 5)
+    chacun = max(250, reste // len(sections) - 20)
+    out = [_coupe(intro, part // 5)] if intro.strip() else []
+    for titre, corps in sections:
+        out.append(f"## {titre}\n{_coupe(corps, chacun)}")
+    return "\n".join(out)[:part]
+
+
+def _coupe(t, n):
+    """Les n premiers signes, coupés à la fin d'une phrase."""
+    t = t.strip()
+    if len(t) <= n:
+        return t
+    b = t[:n]
+    p = max(b.rfind(". "), b.rfind(".\n"))
+    return b[:p + 1] if p > n // 3 else b
 
 
 def nettoyer_hashtag(h):
@@ -316,7 +353,9 @@ def verifier(script, articles, journal=print, seulement=None):
                 continue
             script["phrases"][i].update(voix=nombres.dire_les_nombres(corr), ecrit=corr); corrigees += 1
         elif i not in (0, len(script["phrases"]) - 1) and not script["phrases"][i].get("reponse"):
-            commun.retirer_phrase(script, i); retirees += 1
+            from . import protection                    # (15/12, B) une phrase du récit : 2e preuve avant de la retirer
+            if protection.retirer(script, i, "verification", str(pb.get("raison") or ""), articles, journal):
+                retirees += 1
     script["verifie"] = True
     avant = script.get("verification") or {"corrigees": 0, "retirees": 0, "problemes": []}
     script["verification"] = {"par": qui, "corrigees": avant["corrigees"] + corrigees, "retirees": avant["retirees"] + retirees,

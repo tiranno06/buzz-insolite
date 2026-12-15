@@ -109,11 +109,15 @@ def redites(script, journal=print):
 def sans_redites(script, journal=print, duree_min=62.0, articles=None):
     from . import commun
     paires = redites(script, journal)
+    from . import protection
+    n = 0
     for garder, retirer in sorted(paires, key=lambda p: -p[1]):
         ph = script["phrases"]
+        if not protection.peut_retirer(script, retirer, "redite", f"redit la phrase {garder + 1}", articles, journal):
+            continue
         journal(f"  📏 texte propre : redite retirée (« {str(ph[retirer].get('ecrit'))[:60]} » redit la phrase {garder})")
-        commun.retirer_phrase(script, retirer)
-    return len(paires)
+        commun.retirer_phrase(script, retirer); n += 1
+    return n
 
 
 # ------------------------------------------------------------------------------------------------------ 2. citations
@@ -316,12 +320,12 @@ def remplissage(t, autres=""):
 
 
 def sans_remplissage(script, journal=print):
-    from . import commun
+    from . import commun, protection
     ph = script.get("phrases") or []
     n = 0
     for i in range(len(ph) - 2, 0, -1):
         autres = " ".join(q.get("ecrit") or "" for k, q in enumerate(ph) if k != i)
-        if remplissage(ph[i].get("ecrit"), autres):
+        if remplissage(ph[i].get("ecrit"), autres) and protection.peut_retirer(script, i, "remplissage", "phrase sans verbe ni fait"):
             journal(f"  📏 texte propre : phrase de remplissage retirée (« {ph[i].get('ecrit')} »)")
             commun.retirer_phrase(script, i); ph = script["phrases"]; n += 1
     return n

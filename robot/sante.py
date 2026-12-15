@@ -422,6 +422,18 @@ def menage_automatique(journal=print):
     return tags, effacees
 
 
+def compter_fausses_alertes(fa, videos):
+    """(15/12, H) Les fausses alertes trouvées par la 2e preuve pendant la fabrication (fiche de chaque vidéo,
+    `fausses_alertes`) rejoignent le fichier commun : un contrôle qui se trompe souvent passe en simple avis."""
+    from . import protection
+    for v in videos:
+        for x in v.get("fausses_alertes") or []:
+            if x.get("code"):
+                protection.ajouter(fa, x["code"], video=v.get("id", ""), phrase=x.get("phrase", ""), qui="robot",
+                                   le=v.get("cree_le"))
+    return fa
+
+
 def main():
     precedent = lire("sante.json") or {}
     journal = print
@@ -457,6 +469,10 @@ def main():
          + (f" · {premier_coup(videos)['texte']}" if premier_coup(videos)["videos"] else "")}
 
     def appliquer():
+        fa = compter_fausses_alertes(lire("fausses_alertes.json") or {}, (lire("file.json") or {}).get("videos") or [])
+        ecrire("fausses_alertes.json", fa)
+        from . import protection
+        S["controles_en_avis"] = protection.en_avis(fa)
         ecrire("sante.json", S)
         R = reglages(); R["buzz"]["en_pause"] = pauses; ecrire("reglages.json", R)
         if remis:

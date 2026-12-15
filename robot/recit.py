@@ -112,7 +112,7 @@ TOURS_RAPIDE = 2            # (13/12, mode rapide) 2 tours de relecture au plus
 BUDGET_RAPIDE_S = 20 * 60   # au-delà, la meilleure version est gardée
 
 
-def _sources(articles, total=16000):
+def _sources(articles, total=30000):
     from .ecrire import _articles_texte
     return _articles_texte(articles, total)
 
@@ -128,6 +128,10 @@ def _entree(sujet, articles, dossier):
         t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
     if dossier:
         t += "\n" + D.texte_pour_ia(dossier) + "\n"
+    from . import squelette as SQ                     # (15/12, E) événements marquants datés : pas de grand saut muet
+    sq = SQ.texte_pour_ia(SQ.squelette(sujet, articles))
+    if sq:
+        t += "\n" + sq + "\n"
     return t + f"\nSOURCES :\n{_sources(articles)}"
 
 
@@ -174,6 +178,8 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
         d["_dossier"] = dossier
     script = normaliser(_completer(d, format_), sujet, format_, qui, journal)
     script["_recit"] = {"auteur": qui, "tours": [], "lecture": None}
+    from . import squelette as SQ
+    script["_squelette"] = SQ.squelette(sujet, articles)
     journal(f"  ✍️ récit écrit d'un seul tenant par {qui} (plan : {' · '.join(script['chapitres'])})")
     return script
 
@@ -249,6 +255,8 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
         journal(f"  ✍️ réécriture impossible ({erreur[:100]}) : version précédente gardée")
         return None
     nouveau["_recit"] = script.get("_recit") or {}
+    if script.get("_squelette"):
+        nouveau["_squelette"] = script["_squelette"]
     journal(f"  ✍️ texte entier réécrit par {qui} ({len(remarques)} remarque(s) prises en compte)")
     return nouveau
 

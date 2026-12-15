@@ -121,9 +121,9 @@ def main():
         if depot.en_ligne():
             # les crédits des IA sont vérifiés AVANT (demande de l'auteur du 25/11) : sinon la création attend
             from . import credits
-            ok, resume, _ = credits.verifier(1)
+            ok, resume, detail = credits.verifier(1)
             if not ok:
-                credits.mettre_en_attente({"nombre": "1", "format": format_, "origine": f"auto {h}"}, resume.lstrip("⏸️ "))
+                credits.mettre_en_attente({"nombre": "1", "format": format_, "origine": f"auto {h}"}, resume.lstrip("⏸️ "), detail)
                 continue
             subprocess.run(["gh", "workflow", "run", "creer.yml", "-f", "nombre=1", "-f", f"format={format_}",
                             "-f", f"origine=auto {h}"], check=False, env=dict(os.environ))
@@ -274,10 +274,15 @@ def relancer_attente(E):
         if not attente:
             return
     from . import credits
+    prets = [x for x in attente if credits.pret(x)]      # (15/12, D) celles qui attendent 9 h 05 restent dans la file
+    if not prets:
+        print(f"{len(attente)} création(s) en attente de la remise à zéro des IA ({attente[0].get('pas_avant', '')})")
+        return
     ok, resume, _ = credits.verifier(1)
     if not ok:
         print(f"{len(attente)} création(s) en attente : {resume}")
         return
+    attente = prets
     # (04/12, l'auteur : « la vidéo en attente ne démarre pas ») : autant de créations que de PLACES libres (2 vidéos en
     # fabrication au plus), plus une seule par passage ; et creer.yml relance la garde dès qu'une vidéo finit
     demandes = a_lancer(attente, credits.places())

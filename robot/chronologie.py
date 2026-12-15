@@ -210,6 +210,13 @@ def problemes(script, articles=(), format_="histoire"):
                     faute(i, "evenement_double", f"« {ev} » de {nom.title()} déjà raconté(e) phrase {vus[(ev, nom)]}")
                     break
                 vus.setdefault((ev, nom), i)
+    if format_ == "histoire":                                # (15/12, E) grand saut dans le temps sans rien en dire
+        from . import squelette as SQ
+        sq = script.get("_squelette") or (SQ.batailles(articles) + SQ.depuis_sources(articles) if articles else [])
+        for i, a, b, sautes in SQ.trous(script, sq):
+            faute(i, "trou_chronologique", f"saut de {SQ.ecrire_annee(a)} à {SQ.ecrire_annee(b)} sans rien dire de ce qui "
+                  "s'est passé entre les deux (" + " ; ".join(f"{SQ.ecrire_annee(x['annee'])} : {x['nom'][:70]}" for x in sautes)
+                  + ") : raconte le plus important, ou ajoute une transition", grave=False)
     for f in (script.get("_dates_fausses") or []):           # wikidata.py : date qui contredit Wikidata
         faute(f["phrase"], "date_fausse", f["texte"])
     # une phrase n'a qu'une faute du même code

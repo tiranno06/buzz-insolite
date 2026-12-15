@@ -430,7 +430,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
             for i, b in zip(a_faire, bruts):
                 p = phrases[i]
                 p["duree"] = dire(p["voix"], p["son"], nom_voix, vitesse, brut=b)
-                p["mots"] = mots_entendus(p["son"])
+                p["mots"] = mots_entendus(p["son"], p.get("ecrit") or p.get("voix"))
                 # Whisper écrit « 31 » quand la voix dit « trente et un » : on compare aux deux versions du texte
                 compris = compris_de(p)
                 bafouille = p["duree"] > 0.7 * len(p["voix"].split()) + 1.5      # voix qui traîne ou répète
@@ -455,7 +455,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
         for k in a_faire:
             p = phrases[k]
             p["duree"] = dire(PR.pour_voix(p["voix"]), p["son"], nom_voix, vitesse)
-            p["mots"] = mots_entendus(p["son"])
+            p["mots"] = mots_entendus(p["son"], p.get("ecrit") or p.get("voix"))
             compris = compris_de(p)
             if compris < SEUIL_COMPRIS and PR.candidats(p.get("ecrit") or p["voix"], p["mots"]):
                 refaire.append(k)
@@ -524,7 +524,28 @@ def norm(m):
 GROQ_WHISPER = {"refus": 0}
 
 
-def _groq_mots(chemin):
+_PETITS = set("en au aux le la les un une des il elle ils elles on son sa ses leur leurs ce cet cette ces de du dans sur "
+               "pour par avec mais et ou puis alors quand après avant sous dès depuis tu ton ta tes et si".split())
+
+
+def vocabulaire(texte, n=200):
+    """(15/12, proposition C) Les mots difficiles d'une phrase, donnés à Whisper comme indice (« prompt ») : noms propres,
+    dates et nombres tels qu'ils sont ÉCRITS (« Actium, Octave, 31 av. J.-C. »). Whisper les écrit alors correctement au lieu
+    de « Actioum » ou « -31 » (vidéo de Rome : 3 phrases justes refaites 6 fois puis retirées). Jamais la phrase entière :
+    Whisper pourrait recopier le texte attendu même si la voix se trompe."""
+    t = str(texte or "")
+    out = []
+    for m in re.finditer(r"\b\d[\d\s.,]*(?:\s*(?:av\.|apr\.)\s*J\.-C\.|\s*(?:avant|après) Jésus-Christ)?|"
+                         r"(?:^|(?<=[\s'’(«-]))[A-ZÀ-Ý][\w'’-]{1,}(?:\s+[A-ZÀ-Ý][\w'’-]+)*|\b[IVX]{2,}e siècle", t):
+        mot = m.group(0).strip(" ,.")
+        if mot.split()[0].lower() in _PETITS and len(mot.split()) == 1:
+            continue
+        if mot and mot not in out:
+            out.append(mot)
+    return ", ".join(out)[:n]
+
+
+def _groq_mots(chemin, indice=""):
     """Whisper de Groq (gratuit, clé GROQ_API_KEY déjà utilisée par les IA) : quelques secondes au lieu de plusieurs minutes
     sur le processeur de GitHub. None si indisponible (quota, panne) : Whisper local prend le relais."""
     import json
@@ -537,6 +558,8 @@ def _groq_mots(chemin):
     borne = uuid.uuid4().hex
     champs = [("model", "whisper-large-v3-turbo"), ("language", "fr"), ("response_format", "verbose_json"),
               ("timestamp_granularities[]", "word"), ("temperature", "0")]
+    if indice:
+        champs.append(("prompt", indice))
     corps = b"".join(f"--{borne}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode() for k, v in champs)
     corps += (f"--{borne}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"voix.flac\"\r\n"
               "Content-Type: audio/flac\r\n\r\n").encode() + son + f"\r\n--{borne}--\r\n".encode()
@@ -558,14 +581,17 @@ def _groq_mots(chemin):
     return None
 
 
-def mots_entendus(chemin):
-    """[(mot, début, fin)] réellement prononcés dans le fichier : Whisper de Groq d'abord (rapide), sinon Whisper local."""
-    mots = _groq_mots(chemin)
+def mots_entendus(chemin, attendu=None):
+    """[(mot, début, fin)] réellement prononcés dans le fichier : Whisper de Groq d'abord (rapide), sinon Whisper local.
+    `attendu` : texte écrit de la phrase ; seuls ses noms propres et ses dates sont donnés comme indice (`vocabulaire`)."""
+    indice = vocabulaire(attendu) if attendu else ""
+    mots = _groq_mots(chemin, indice)
     if mots is not None and (mots or os.path.getsize(chemin) < 20000):
         return mots
     import numpy as np
     brut = subprocess.check_output(["ffmpeg", "-v", "error", "-i", chemin, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"])
-    segs, _ = _whisper().transcribe(np.frombuffer(brut, np.float32), language="fr", word_timestamps=True, beam_size=5)
+    segs, _ = _whisper().transcribe(np.frombuffer(brut, np.float32), language="fr", word_timestamps=True, beam_size=5,
+                                    initial_prompt=indice or None)
     return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 
 

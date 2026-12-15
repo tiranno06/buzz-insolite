@@ -271,7 +271,7 @@ def contexte_wikipedia(requete, n=2, journal=print):
 UA_WIKI = "BuzzInsoliteRobot/1.0 (robot de videos educatives ; depot GitHub buzz-insolite)"
 
 
-def article_wikipedia(titre, langue="fr", maxi=12000, journal=print):
+def article_wikipedia(titre, langue="fr", maxi=60000, journal=print):
     """(12/12, niches « Histoire en cartes » et « Et si… ? ») Le texte d'UNE page Wikipédia précise (pas une recherche) :
     c'est la source vérifiable de ces vidéos. Renvoie un article {media, titre, lien, resume, texte} ou None."""
     import json, time

@@ -206,7 +206,7 @@ def articles(s, journal=print):
         if a:
             out.append(a)
     for t in s.get("wiki_en") or []:
-        a = sources.article_wikipedia(t, "en", maxi=8000, journal=journal)
+        a = sources.article_wikipedia(t, "en", maxi=30000, journal=journal)
         if a:
             out.append(a)
     if not out:                                           # page introuvable : recherche Wikipédia sur le titre

@@ -14,7 +14,7 @@ description ; citation en anglais, redite, vie privée non confirmée, remplissa
 import re
 import os
 
-from . import commun, controle, ecrire, ia, nombres
+from . import commun, controle, ecrire, ia, nombres, protection
 
 MOIS = "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre"
 _VOUS = re.compile(r"\b(vous|votre|vos|imaginez|découvrez|regardez|dites|pensez-vous|saviez-vous)\b", re.I)
@@ -313,6 +313,9 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
             pb.append(x)
         else:
             avis.append(x["message"])
+    from . import protection                    # (15/12, B + H) problèmes refusés par la 2e preuve = simples avis
+    pb, muets_ = protection.filtrer(script, pb)
+    avis += muets_
     script["_avis"] = sorted(set(avis))           # avis des contrôles « à l'essai » : gardés dans la fiche, jamais bloquants
     if hashtags and LC.est_grave(script) and any(LC.hashtag_leger(h) for h in hashtags) \
             and not any(x["regle"] == "hashtag_leger" for x in pb):
@@ -430,7 +433,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             nouveau = _demander(CONSIGNE_COUPEE, texte, journal)
             if not nouveau or phrase_coupee(nouveau) or controle.phrase_absurde(nouveau):
                 nouveau = _FIN_COUPEE.sub("", ph[i]["ecrit"].strip().strip(".")).strip(" ,;:") + "."   # sûr : la fin coupée part
-            if 0 < i < len(ph) - 1 and (controle.phrase_absurde(nouveau) or len(nouveau.split()) < 4):
+            if 0 < i < len(ph) - 1 and (controle.phrase_absurde(nouveau) or len(nouveau.split()) < 4) \
+                    and protection.peut_retirer(script, i, "phrase_coupee", pb.get("message", ""), articles, journal):
                 journal(f"  règle « phrase coupée » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
                 commun.retirer_phrase(script, i)
                 return textes, images_ | {-1}, champs
@@ -438,6 +442,9 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             _changer(ph[i], nouveau); textes.add(i)
         elif r == "hors_sujet" and i is not None and 0 < i < len(ph) - 1:
             # (Nvidia du 05/12) une phrase qui parle d'autre chose est RETIRÉE (jamais réécrite : on ne sait pas d'où elle vient)
+            # (15/12, B) une phrase du récit ne part qu'avec une 2e preuve
+            if not protection.peut_retirer(script, i, "hors_sujet", pb.get("message", ""), articles, journal):
+                continue
             journal(f"  règle « hors sujet » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:60]} »)")
             commun.retirer_phrase(script, i)
             return textes, images_ | {-1}, champs
@@ -453,7 +460,7 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
                     and not controle.phrase_absurde(nouveau):
                 journal(f"  règle « répétition », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
                 _changer(ph[i], nouveau); textes.add(i)
-            else:                                                 # sûr : la phrase qui redit est retirée
+            elif protection.peut_retirer(script, i, "repetition", pb.get("message", ""), articles, journal):
                 journal(f"  règle « répétition » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
                 commun.retirer_phrase(script, i)
                 return textes, images_ | {-1}, champs
@@ -490,7 +497,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
         elif r == "citation_anglaise" and i is not None:
             from . import texte_propre as TP
             TP.citations_en_francais(script, journal, articles)
-            if i in TP.citations_anglaises(script) and 0 < i < len(ph) - 1:
+            if i in TP.citations_anglaises(script) and 0 < i < len(ph) - 1 \
+                    and protection.peut_retirer(script, i, "citation_anglaise", pb.get("message", ""), articles, journal):
                 journal(f"  règle « citation en anglais » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:40]} »)")
                 commun.retirer_phrase(script, i)
                 return textes, images_ | {-1}, champs
@@ -498,6 +506,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
         elif r in ("redite", "vie_privee", "remplissage") and i is not None and 0 < i < len(ph) - 1:
             if r != "vie_privee" and controle._duree_sans(ph, i) < 61:
                 continue                                  # trop court sans elle : la réparation la remplace par un fait
+            if not protection.peut_retirer(script, i, r, pb.get("message", ""), articles, journal):
+                continue
             journal(f"  règle « {r} » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:50]} »)")
             commun.retirer_phrase(script, i)
             return textes, images_ | {-1}, champs              # indices décalés : tout est revérifié au tour suivant
@@ -541,7 +551,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
                 champs.add("titre"); images_.add(-1)
         elif r == "mot_inconnu" and i is not None:
             nouveau = _sans_mot_inconnu(script, i, pb.get("mots") or [], articles, journal)
-            if nouveau is None and 0 < i < len(ph) - 1 and not _essentielle(ph[i]["ecrit"]):
+            if nouveau is None and 0 < i < len(ph) - 1 and not _essentielle(ph[i]["ecrit"]) \
+                    and protection.peut_retirer(script, i, "mot_inconnu", pb.get("message", ""), articles, journal):
                 journal(f"  règle « mot inconnu » : écran {i + 1} retiré (« {ph[i].get('ecrit', '')[:50]} »)")
                 commun.retirer_phrase(script, i)
                 return textes, images_ | {-1}, champs

@@ -155,14 +155,14 @@ BILAN = (("morts", r"morts?|décès|tués?|victimes?|personnes? (?:sont )?(?:mor
 
 def _sans_remplissage(script, journal, duree_min):
     """Retire les images inventées (comparaisons poétiques, « imagine-toi… ») : une vidéo d'actualité ne dit que des faits."""
-    from . import commun, controle
+    from . import commun, controle, protection
     n = 0
     ph = script.get("phrases") or []
     for i in range(len(ph) - 2, 0, -1):
         e = ph[i].get("ecrit") or ""
         if re.search(REMPLISSAGE_PHRASE, e, re.I):
             reste = [q for j, q in enumerate(ph) if j != i]
-            if controle.duree_estimee(reste) >= duree_min:
+            if controle.duree_estimee(reste) >= duree_min and protection.peut_retirer(script, i, "imagination", "phrase d'imagination"):
                 commun.retirer_phrase(script, i); ph = script["phrases"]
                 journal(f"  📏 cohérence : phrase d'imagination retirée (« {e[:60]} ») : seulement des faits")
                 n += 1
@@ -187,7 +187,7 @@ def _sans_doublons(script, journal, duree_min, peut_allonger=False):
     """(r13 : « l'impact a déclenché un feu qui a envahi plusieurs véhicules, dont des bus bondés » puis, plus loin, « le feu
     a rapidement envahi plusieurs bus bondés ») : un fait déjà raconté n'est pas redit ; la redite est retirée (si la vidéo
     reste assez longue)."""
-    from . import commun, controle
+    from . import commun, controle, protection
     ph = script.get("phrases") or []
     n = 0
     for i in range(len(ph) - 2, 1, -1):
@@ -200,7 +200,8 @@ def _sans_doublons(script, journal, duree_min, peut_allonger=False):
                 reste = [q for k, q in enumerate(ph) if k != i]
                 # (r16 : « Plus de deux douzaines de voitures et motos » dit 2 fois : l'estimation à 3,5 mots/s disait la
                 # vidéo trop courte sans elle) : avec des articles, la redite part et des FAITS sont ajoutés ensuite
-                if peut_allonger or controle.duree_estimee(reste) >= duree_min:
+                if (peut_allonger or controle.duree_estimee(reste) >= duree_min) \
+                        and protection.peut_retirer(script, i, "redite", f"redit la phrase {j + 1}", journal=journal):
                     journal(f"  📏 cohérence : redite retirée (« {ph[i].get('ecrit', '')[:60]} » redit la phrase {j})")
                     commun.retirer_phrase(script, i); ph = script["phrases"]; n += 1
                 break
@@ -609,7 +610,7 @@ def _feu_a_sa_place(script, journal):
 def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
     """Avant la voix : tournures fautives connues ; UNE seule question au public, à la fin (r10 : « Qu'aurais-tu fait… ? » au
     milieu, puis « tu en penses quoi ? », puis une 3e question sur la carte)."""
-    from . import commun, controle
+    from . import commun, controle, protection
     n = 0
     for p in script.get("phrases") or []:
         for k in ("ecrit", "voix"):
@@ -642,7 +643,8 @@ def corriger_texte(script, journal=print, duree_min=62.0, articles=None):
         e = ph[i].get("ecrit") or ""
         if "?" in e and re.search(r"\b(?:tu|toi|te|t['’]|ton|ta|tes|vous)\b", e, re.I):
             reste = [q for j, q in enumerate(ph) if j != i]
-            if controle.duree_estimee(reste) >= duree_min:
+            if controle.duree_estimee(reste) >= duree_min and protection.peut_retirer(
+                    script, i, "question_milieu", "question au milieu de la vidéo", articles, journal):
                 commun.retirer_phrase(script, i); n += 1
                 journal(f"  📏 cohérence : question au public au milieu de la vidéo retirée (« {e[:60]} »)")
             elif articles:                             # trop court sans elle : une phrase d'INFORMATION à la place

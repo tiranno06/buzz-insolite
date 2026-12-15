@@ -2270,3 +2270,43 @@ lieu de la bataille après « à » (Actium, pas Marc Antoine), « un million de
 bornes de `placer` corrigées pour la carte agrandie de 16 %, portrait décalé ; 7) **redessin de 62 s sur UNE machine
 (26 min)** : morceaux voisins réunis en plages de 12 s au plus (`morceaux.PLAGE_MAX_S`) → répartis sur plusieurs machines ;
 8) catégorie « actualite » → le format de la niche. Tests : `tests/test_rome.py`.
+
+## Moins d'erreurs pour tout le système (15/12, propositions A à H acceptées par l'auteur : « tout faire à part I et J »)
+Constat sur les vidéos des Mongols et de Rome : des contrôles qui se trompent RETIRAIENT de bonnes phrases (Actium, Auguste,
+Marc Aurèle) ; la vidéo devenait pire que sans contrôle. Pour TOUTES les vidéos :
+- **A. Phrases du récit protégées** (`robot/protection.py`, `protegee`) : niches = date, chiffre ou nom propre
+  (`controle.porte_le_recit`) ; actualité = fait essentiel (`coherence.phrase_essentielle`).
+- **B. Deux preuves pour retirer** (`protection.peut_retirer` / `retirer`) : TOUT retrait pour une faute passe par là (règles
+  hors sujet, répétition, redite, remplissage, phrase coupée, mot inconnu, citation anglaise ; cohérence ; texte propre ;
+  vérification des faits `ecrire.verifier` ; réparation du rédacteur en chef). Phrase protégée = une grande IA confirme avec
+  les sources (`confirmer`, `CONSIGNE`), sinon elle est GARDÉE et signalée (`script["_protections"]` → fiche `protections`,
+  site « 🛡️ Phrase gardée »). Redite : 2e preuve sans IA si toutes ses dates / chiffres / noms sont dits ailleurs
+  (`n_apporte_rien`). Toujours permis : vie privée, phrase absurde, markdown, bout de phrase, « imagine-toi » (`TOUJOURS`).
+  Un problème refusé par la 2e preuve devient un simple avis (`protection.filtrer`, fin de `regles.verifier`) : il ne bloque
+  plus. Recoller deux morceaux (`fragment`, attributions) n'est pas un retrait. **Tout nouveau retrait de phrase passe par
+  `protection.retirer` ou `peut_retirer`.**
+- **C. Indice donné à Whisper** (`voix.vocabulaire` → `mots_entendus(chemin, attendu)`, champ `prompt` de Groq,
+  `initial_prompt` local) : seulement les noms propres et les dates TELS QU'ÉCRITS (« 31 av. J.-C, Octave, Marc Antoine,
+  Actium »), jamais la phrase entière (Whisper pourrait recopier le texte attendu même si la voix se trompe).
+- **D. Créations après la remise à zéro des IA** (`credits.prochaine_remise` = prochain 9 h 05 à Paris, minuit du Pacifique pour
+  Gemini) : limite du JOUR vue à la vérification (`limite_du_jour`) ou IA épuisées en cours de fabrication
+  (`principal.remettre_apres_remise`, création et refaire) = remise dans garde.json « en_attente » avec `pas_avant` ;
+  `relancer_attente` n'en lance aucune avant l'heure (`credits.pret`) ; 2 reprises au plus (`REPRISES_IA_MAX`, compte dans
+  « origine » : « ia_epuisees N »). Créneau automatique de création 07:15 → 09:15.
+- **E. Squelette des événements marquants** (`robot/squelette.py`) : Wikidata P793 (sur GitHub), batailles datées que les sources
+  nomment, phrases datées de Wikipédia (une par époque, les plus fortes, français d'abord ; « 100 BC » lu -100, jamais coupé
+  après « av. ») → donné à l'IA qui écrit (`recit._entree`, `script["_squelette"]`) ; `squelette.trous` (saut de plus de 40 ans
+  et 12 % de la période qui passe par-dessus un événement non dit) → remarque NON bloquante « trou_chronologique » pour la
+  réécriture (`chronologie.problemes`).
+- **F. Page Wikipédia entière** : `sources.article_wikipedia` garde 60 000 signes (anglais 30 000) ; `ecrire.extrait` réduit un long
+  article section par section (chaque « == Section == » garde son début) dans `_articles_texte` (écriture, récit 30 000 signes,
+  dossier, ajouts de faits) ; `hors_sujet` et les dates voient la page entière.
+- **G. Banc d'essai** `tests/test_banc_histoire.py` : les vrais textes de Rome (version complète, articles dans
+  `tests/donnees/rejeu_rome`) et des Mongols (13/12) passent par tous les nettoyages et toutes les règles sans IA : aucune date
+  ni aucun nom du récit perdu. **Toute modification doit garder ce banc au vert.**
+- **H. Fausses alertes** (`docs/donnees/fausses_alertes.json`) : bouton « ✋ Fausse alerte » sur chaque problème du bulletin
+  (ordre `fausse_alerte`, code du contrôle gardé dans la ligne `code`) + fausses alertes trouvées par la 2e preuve (fiche
+  `fausses_alertes`, rassemblées chaque nuit par `sante.compter_fausses_alertes`) ; 3 en 30 jours = contrôle en simple avis
+  (`protection.desactive`, `en_avis` → onglet Santé « ✋ Contrôles passés en simple avis », bouton « 🔁 Remettre » = ordre
+  `controle_remettre`). Jamais pour les retraits légaux (`TOUJOURS`).
+Tests : `tests/test_banc_histoire.py`.

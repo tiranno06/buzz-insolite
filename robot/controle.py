@@ -129,7 +129,8 @@ def corriger_sans_ia(script, pb):
         elif probleme == "titre d'écran trop long":
             ph[i]["ecran"] = " ".join(ph[i]["ecran"].split()[:3])[:24]
         elif probleme == "phrase en double" and 0 < i < len(ph) - 1:
-            commun.retirer_phrase(script, i)
+            from . import protection
+            protection.retirer(script, i, "doublon_texte", probleme, script.get("_articles"))
 
 
 def couper_en_deux(phrase):
@@ -197,8 +198,8 @@ def controle_texte(script, articles, B, journal=print, tours=3):
         texte = "TEXTE :\n" + "\n".join(f"{k}. {p['ecrit']}" for k, p in enumerate(ph))
         texte += "\n\nÀ CORRIGER :\n" + "\n".join(f"- phrase {i} : {probleme}" if i is not None else
                                                   f"- AJOUTER 2 à 4 phrases de faits : {probleme}" for i, probleme, _ in dur)
-        texte += "\n\nARTICLES :\n" + "\n\n".join(f"[{a['media']}] {a['titre']}\n{a.get('texte') or a.get('resume')}"
-                                                  for a in articles)[:12000]
+        from .ecrire import _articles_texte            # (15/12, F) chaque section des pages a sa place
+        texte += "\n\nARTICLES :\n" + _articles_texte(articles, 12000)
         try:
             d, qui = ia.demander_json(CONSIGNE_REECRIRE, texte, temperature=0.5, journal=journal)
         except ia.AucuneIA:
@@ -504,7 +505,7 @@ def ecrans_noirs(fichier, debuts):
 
 def sous_titres_ecoutes(fichier, phrases, debuts):
     """Écrans où la vidéo finie, réécoutée par Whisper, ne dit pas la phrase prévue (moins de 60 % des mots)."""
-    entendus = V.mots_entendus(fichier)
+    entendus = V.mots_entendus(fichier, " ".join(str(p.get("ecrit") or "") for p in phrases))
     out = {}
     for i, p in enumerate(phrases):
         a, b = debuts[i] - 0.2, debuts[i] + p["duree"] + 0.3
@@ -880,8 +881,8 @@ def controle_texte_ajout(script, articles, journal=print):
     ph = script["phrases"]
     texte = "TEXTE :\n" + "\n".join(f"{k}. {p['ecrit']}" for k, p in enumerate(ph))
     texte += "\n\nÀ CORRIGER :\n- AJOUTER 2 à 4 phrases de faits : la vidéo fait moins d'1 minute"
-    texte += "\n\nARTICLES :\n" + "\n\n".join(f"[{a['media']}] {a['titre']}\n{a.get('texte') or a.get('resume')}"
-                                              for a in articles)[:12000]
+    from .ecrire import _articles_texte                # (15/12, F) chaque section des pages a sa place
+    texte += "\n\nARTICLES :\n" + _articles_texte(articles, 12000)
     d, _ = ia.demander_json(CONSIGNE_REECRIRE, texte, temperature=0.5, journal=journal)
     for a in d.get("ajouts") or []:
         if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \

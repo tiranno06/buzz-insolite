@@ -196,8 +196,38 @@ def avec_ia(fonction, journal, attente_max_min=None):
             time.sleep(300)
 
 
+REPRISES_IA_MAX = 2         # (15/12, D) une création arrêtée faute d'IA repart au plus 2 fois (2 jours de suite)
+
+
+def remettre_apres_remise(base, sujets, refaire=None, etape=None):
+    """(15/12, proposition D) Création arrêtée faute d'IA (limites du jour) : remise dans la file d'attente, elle repartira
+    toute seule après 9 h 05 (heure de Paris), quand les IA ont de nouveau tout leur crédit. Jamais en simulation, ni plus
+    de `REPRISES_IA_MAX` fois pour la même demande (le compte est dans « origine » : « ia_epuisees 1 », « ia_epuisees 2 »)."""
+    if simulation() or not depot.en_ligne():
+        return []
+    from . import credits
+    m = re.search(r"ia_epuisees (\d+)", str(base.get("origine") or os.environ.get("ORIGINE") or ""))
+    n = int(m.group(1)) if m else 0
+    if n >= REPRISES_IA_MAX:
+        noter(f"⏸️ Création arrêtée faute d'IA {n + 1} fois de suite : elle n'est plus relancée toute seule.", "attention")
+        return []
+    if refaire:
+        demandes = [dict(refaire=refaire, etape=etape or "auto")]
+    elif base.get("libre"):
+        demandes = [dict(libre=base["libre"])]
+    else:
+        demandes = [dict(sujet=s) for s in sujets if s]
+    out = []
+    for d in demandes:
+        inputs = {k: v for k, v in dict({k: v for k, v in base.items() if k in ("format",)}, **d, nombre="1",
+                                       origine=f"ia_epuisees {n + 1}").items() if v}
+        credits.mettre_en_attente(inputs, "IA gratuites épuisées pour aujourd'hui", pas_avant=credits.prochaine_remise())
+        out.append(inputs)
+    return out
+
+
 MESSAGE_IA_EPUISEES = ("IA gratuites épuisées pour aujourd'hui (limites du jour atteintes) : création arrêtée, "
-                       "à relancer demain")
+                       "elle repartira toute seule demain après 9 h 05, quand les IA auront de nouveau tout leur crédit")
 
 
 def temoins_resume(v):
@@ -759,7 +789,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                     l.update(corrige=True, solution=f"vidéo finie de {float(E['duree']):.0f} s")
         E["regles"] = [x["message"] for x in pbs]
         for x in pbs:
-            B.ouvrir("regles", x["message"], None if x.get("ecran") is None else controle.uid(script, x["ecran"]), "grave")
+            B.ouvrir("regles", x["message"], None if x.get("ecran") is None else controle.uid(script, x["ecran"]), "grave")["code"] = x["regle"]
         if not pbs:
             journal("  ✅ toutes les règles sont respectées")
         # (29/11) EXAMEN DE L'HISTOIRE : la reconstitution finale raconte-t-elle exactement le texte ? Écart = grave
@@ -931,8 +961,15 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
                 essai=simulation(), cree_le=iso(), ia_quotas={k: dict(v) for k, v in ia.QUOTAS.items()}, fabrication_s=round(time.time() - E["t0"]), controles=bulletin,
                 reprises=E.get("reprises", 0), preuves=preuves_licences(script), couverture_ms=E.get("_couverture_ms") or couverture_ms(script),
                 durees=E.get("durees", {}), refaite=E.get("refaite"), pire=E.get("pire") or [],
+                avis=list(script.get("_avis") or [])[:20], **protection_resume(script),
                 statut="a_verifier" if bulletin["graves_restants"] else
                        "a_publier" if (mode == "auto" and script.get("verifie")) else "nouvelle")
+
+
+def protection_resume(script):
+    """(15/12, A, B, H) Phrases gardées malgré un contrôle, et fausses alertes trouvées par la 2e preuve : dans la fiche."""
+    from . import protection
+    return protection.resume(script)
 
 
 STORYBOARDS = {}                                       # id de vidéo → storyboard (aperçu en direct sur le site)
@@ -1278,6 +1315,7 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         except IAEpuisees:
             avancement.finir(False, MESSAGE_IA_EPUISEES)
             noter(f"⏸️ Refaire « {v['titre']} » : {MESSAGE_IA_EPUISEES} (l'ancienne vidéo est gardée)", "attention")
+            remettre_apres_remise({}, [], refaire=v["id"], etape=etape)
             return GARDEE
         except Exception as e:
             traceback.print_exc()
@@ -1362,13 +1400,13 @@ def main():
         from . import credits
         n = 1 if o.refaire else max(1, min(10, o.nombre))
         en_cours = max(0, credits.en_fabrication() - 1)          # (- 1 : cette tâche-ci)
-        ok, resume, _ = credits.verifier(n, en_cours)
+        ok, resume, detail = credits.verifier(n, en_cours)
         libres = credits.places(en_cours) if ok else 0
         if libres < n:                                         # ce qui ne peut pas partir attend (une vidéo à la fois)
             demande = {k: v for k, v in dict(sujet=o.sujet, libre=o.libre, format=o.format, refaire=o.refaire,
                                              etape=o.etape, remarque=o.remarque, origine=o.origine or "attente").items() if v}
             for _ in range(n - libres):
-                credits.mettre_en_attente(dict(demande, nombre="1"), resume.lstrip("⏸️ "))
+                credits.mettre_en_attente(dict(demande, nombre="1"), resume.lstrip("⏸️ "), detail)
             if not libres:
                 if os.environ.get("GITHUB_OUTPUT"):
                     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
@@ -1405,6 +1443,8 @@ def main():
     limite = max(1, min(5, int(reglages()["creation"].get("paralleles", 5))))
     attendre = None if simulation() else (lambda: avancement.attendre_son_tour(limite))   # file commune, après le texte
     faites = creer(max(1, min(10, o.nombre)), o.sujet, o.libre, format_=o.format, attendre=attendre)
+    if IA_EPUISEES:
+        remettre_apres_remise(dict(format=o.format, libre=o.libre, origine=o.origine), IA_EPUISEES)
     if not faites and not IA_EPUISEES:                      # (14/12) IA épuisées = arrêt voulu, pas une panne à relancer
         raise SystemExit(1)
 

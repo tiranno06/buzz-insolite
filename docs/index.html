@@ -708,9 +708,13 @@ function rendreBuzz() {
 const NIV = { texte: "📝 Texte", voix: "🗣️ Voix", images: "🖼️ Images", video: "🎬 Vidéo finie", publication: "📤 Publication" };
 function bulletin(v) {
   const C = v.controles; if (!C) return "";
-  const L = (C.lignes || []).map(l => `<li>${l.corrige ? "✅" : l.gravite === "grave" ? "❌" : "⚠️"} ${NIV[l.niveau] || l.niveau}${l.ecran != null ? ` (écran ${l.ecran + 1})` : ""} : ${esc(l.probleme)}${l.corrige ? " — corrigé" : ""}</li>`).join("");
-  return `<details style="margin-top:8px"><summary class="petit">🛡️ Contrôle qualité : ${C.note}/100 · ${C.corriges} correction(s)${C.graves_restants ? ` · ❌ ${C.graves_restants} défaut(s) grave(s)` : ""}</summary>
-    <ul class="petit">${L || "<li>✅ Aucun problème trouvé aux 4 contrôles.</li>"}${(C.sautes || []).map(s => `<li>⏭️ Contrôle non fait : ${esc(s)}</li>`).join("")}</ul></details>`;
+  // (15/12, H) « ✋ Fausse alerte » : l'auteur dit qu'un contrôle s'est trompé ; 3 fausses alertes en 30 jours = il ne fait plus que signaler
+  const fa = l => l.corrige ? "" : l.fausse_alerte ? ` <span class="muted">✋ fausse alerte notée</span>`
+    : ` <button class="btn mini discret" data-a="fausse_alerte" data-id="${v.id}" data-c="${esc(l.code || "")}" data-p="${esc(l.probleme)}" title="Ce contrôle s'est trompé">✋ Fausse alerte</button>`;
+  const L = (C.lignes || []).map(l => `<li>${l.corrige ? "✅" : l.gravite === "grave" ? "❌" : "⚠️"} ${NIV[l.niveau] || l.niveau}${l.ecran != null ? ` (écran ${l.ecran + 1})` : ""} : ${esc(l.probleme)}${l.corrige ? " — corrigé" : ""}${fa(l)}</li>`).join("");
+  const G = (v.protections || []).map(p => `<li>🛡️ Phrase gardée : ${esc(p)}</li>`).join("");
+  return `<details style="margin-top:8px"><summary class="petit">🛡️ Contrôle qualité : ${C.note}/100 · ${C.corriges} correction(s)${C.graves_restants ? ` · ❌ ${C.graves_restants} défaut(s) grave(s)` : ""}${(v.protections || []).length ? ` · 🛡️ ${v.protections.length} phrase(s) gardée(s)` : ""}</summary>
+    <ul class="petit">${L || "<li>✅ Aucun problème trouvé aux 4 contrôles.</li>"}${G}${(C.sautes || []).map(s => `<li>⏭️ Contrôle non fait : ${esc(s)}</li>`).join("")}</ul></details>`;
 }
 // ---------------- interrupteurs des vidéos (demande de l'auteur du 25/11 : « comme l'autre projet ») ----------------
 // Un bouton est VIDE (☐) tant qu'il n'est pas activé, et COLORÉ seulement quand il l'est (✅ À publier en vert, 🛑 Écartée
@@ -878,6 +882,7 @@ function rendreSante() {
     ${avecBuzz ? `<div class="card"><h3>👀 Comptes TikTok suivis</h3><p class="petit">${K.lus ?? "?"} lus sur ${K.total ?? "?"}${(K.en_pause || []).length ? " · en pause 7 jours : " + K.en_pause.map(p => "@" + esc(p)).join(", ") : ""}</p></div>` : ""}
     <div class="card"><h3>🎬 Créations des dernières 24 h</h3><p class="petit">✅ ${C.reussies ?? 0} réussie(s) · ❌ ${C.ratees ?? 0} ratée(s) · ⏳ ${C.en_cours ?? 0} en cours</p></div>
     <div class="card"><h3>⏱️ Temps moyen de chaque étape (10 dernières vidéos)</h3>${Object.entries(S.durees || {}).map(([k, v]) => `<div class="creneau"><span>${esc(NOMS_ETAPES[k] || k)}</span><b>${min(v)}</b></div>`).join("") || '<p class="petit muted">Pas encore mesuré.</p>'}</div>
+    <div class="card"><h3>✋ Contrôles passés en simple avis</h3>${Object.entries(S.controles_en_avis || {}).map(([c, n]) => `<div class="creneau"><span>${esc(c)} · ${n} fausse(s) alerte(s) en 30 jours</span><button class="btn mini" data-a="controle_remettre" data-c="${esc(c)}">🔁 Remettre</button></div>`).join("") || '<p class="petit muted">Aucun : tous les contrôles fonctionnent normalement. Un contrôle qui se trompe 3 fois en 30 jours (bouton « ✋ Fausse alerte » d\'une vidéo, ou 2e avis d\'une IA) ne fait plus que signaler.</p>'}</div>
     <div class="card"><h3>🔧 Réparations automatiques</h3>${(S.reparations || []).map(r => `<p class="petit">${quand(r.le)} · « ${esc(r.titre)} » refaite (${esc(r.etape)}) : ${esc(r.raison)}</p>`).join("") || '<p class="petit muted">Aucune pour l\'instant.</p>'}
       ${S.sujets_remis ? `<p class="petit">${S.sujets_remis} sujet(s) bloqué(s) remis en jeu.</p>` : ""}</div>`;
 }
@@ -1230,6 +1235,12 @@ document.addEventListener("click", async e => {
     return envoyerBascule(a, id, "Contrôle puis envoi à TikTok par Buffer (1 à 2 min).");
   }
   if (a === "supprimer") { if (!arme(b, a + id)) return; return commande(a, id); }
+  if (a === "fausse_alerte") {
+    if (await commande("fausse_alerte", id, JSON.stringify({ code: b.dataset.c || "", probleme: b.dataset.p || "" }),
+      "✋ Fausse alerte notée : un contrôle qui se trompe souvent ne fera plus que signaler.")) { b.disabled = true; b.textContent = "✋ notée"; }
+    return;
+  }
+  if (a === "controle_remettre") return commande("controle_remettre", "", b.dataset.c || "", "Contrôle remis en service.");
   if (["a_publier", "retirer", "ecarter"].includes(a))
     return envoyerBascule(a, id, { a_publier: "✅ Ajoutée à la file de publication.", retirer: "↩️ Annulé.", ecarter: "🛑 Vidéo écartée." }[a]);
 });

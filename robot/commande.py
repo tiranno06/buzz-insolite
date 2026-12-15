@@ -136,6 +136,13 @@ def appliquer(action, vid, texte):
         return ecrire("buzz.json", B)
 
     file = publier.mettre_a_jour(lire("file.json") or {"videos": []})
+    if action == "controle_remettre":                   # (15/12, H) contrôle remis en service par l'auteur
+        from . import protection
+        fa = lire("fausses_alertes.json") or {}
+        protection.remettre(fa, texte.strip())
+        ecrire("fausses_alertes.json", fa)
+        noter(f"🔁 Contrôle « {protection.NOMS.get(texte.strip(), texte.strip())} » remis en service.")
+        return
     if action == "menage_releases":                     # (04/12) site remis à zéro : fichiers vidéo qui ne sont plus sur le site
         gardes = {x.get("tag") for x in file["videos"]}
         r = subprocess.run(["gh", "release", "list", "--limit", "200", "--json", "tagName"], cwd=RACINE,
@@ -193,6 +200,20 @@ def appliquer(action, vid, texte):
                 os.remove(mini)
             file["videos"].remove(x)
         noter(f"🧹 Ménage : {len(anciennes)} vidéo(s) de l'ancien style supprimée(s) du site (il ne reste que le nouveau style).")
+    elif action == "fausse_alerte":               # (15/12, H) l'auteur dit qu'un contrôle s'est trompé sur cette vidéo
+        from . import protection
+        d = json.loads(texte or "{}")
+        probleme = str(d.get("probleme") or "")[:200]
+        code = str(d.get("code") or "") or protection.code_de_message(probleme)
+        fa = lire("fausses_alertes.json") or {}
+        protection.ajouter(fa, code, video=v["id"], phrase=probleme, qui="auteur")
+        ecrire("fausses_alertes.json", fa)
+        for l in (v.get("controles") or {}).get("lignes") or []:
+            if l.get("probleme") == probleme:
+                l["fausse_alerte"] = True
+        n = protection.comptes(fa).get(code, 0)
+        noter(f"✋ Fausse alerte notée pour « {protection.NOMS.get(code, code)} » ({n} en 30 jours"
+              + (" : ce contrôle ne fait plus que SIGNALER)" if n >= protection.SEUIL_FAUSSES else ")"))
     elif action == "supprimer":
         depot.supprimer_release(v.get("tag"))
         mini = os.path.join(MINIATURES, f"{v['id']}.jpg")

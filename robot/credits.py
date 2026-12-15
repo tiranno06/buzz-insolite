@@ -119,8 +119,46 @@ def verifier(nombre=1, deja_en_cours=None, journal=print):
     return not raisons, resume, detail
 
 
-def mettre_en_attente(inputs, raison):
-    """Création demandée mais IA insuffisantes : rangée dans garde.json (« en_attente ») pour la garde."""
+HEURE_REMISE = (9, 5)          # (15/12, proposition D) les limites du jour de Gemini repartent à zéro à minuit (heure du
+#                                Pacifique) = 9 h à Paris, été comme hiver ; 5 min de marge
+
+
+def prochaine_remise(maintenant=None):
+    """Prochain 9 h 05 (heure de Paris), au format ISO avec le fuseau : l'heure où les IA ont de nouveau tout leur crédit."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Paris")
+    now = (maintenant or datetime.now(tz)).astimezone(tz)
+    cible = now.replace(hour=HEURE_REMISE[0], minute=HEURE_REMISE[1], second=0, microsecond=0)
+    if now >= cible:
+        cible += timedelta(days=1)
+    return cible.isoformat(timespec="minutes")
+
+
+def limite_du_jour(detail):
+    """Vrai si au moins une IA est bloquée par sa limite DU JOUR (attendre 15 min ne servirait à rien)."""
+    return any("jour" in str((d or {}).get("raison") or "") for d in (detail or {}).values())
+
+
+def pret(x, maintenant=None):
+    """Une création en attente peut-elle partir ? (pas avant l'heure de remise à zéro si elle attend les IA du lendemain)"""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    pa = x.get("pas_avant")
+    if not pa:
+        return True
+    try:
+        return (maintenant or datetime.now(ZoneInfo("Europe/Paris"))) >= datetime.fromisoformat(pa)
+    except Exception:
+        return True
+
+
+def mettre_en_attente(inputs, raison, detail=None, pas_avant=None):
+    """Création demandée mais IA insuffisantes : rangée dans garde.json (« en_attente ») pour la garde. (15/12, D) Limite du
+    JOUR atteinte (`detail`) ou `pas_avant` donné : elle ne repart qu'après 9 h 05 (heure de Paris), quand les IA ont de
+    nouveau tout leur crédit (avant : relancée toutes les 15 min, elle tombait sur des IA à moitié vides)."""
+    if pas_avant is None and limite_du_jour(detail):
+        pas_avant = prochaine_remise()
     from . import depot
     from .commun import ecrire, noter
 
@@ -130,11 +168,16 @@ def mettre_en_attente(inputs, raison):
         ref = inputs.get("refaire")
         if ref and any((x.get("inputs") or {}).get("refaire") == ref for x in attente):
             return                                            # même vidéo déjà en attente : pas deux fois
-        attente.append({"inputs": inputs, "demande_le": iso(), "raison": raison})
+        x = {"inputs": inputs, "demande_le": iso(), "raison": raison}
+        if pas_avant:
+            x["pas_avant"] = pas_avant
+        attente.append(x)
         G["credits"] = {"le": iso(), "resume": raison}
         ecrire("garde.json", G)
-        noter(f"⏸️ Création mise en attente : {raison}. Elle partira toute seule dès que les IA gratuites seront de nouveau "
-              "disponibles (vérifié toutes les 15 min).", "attention")
+        quand = (f"Elle partira toute seule après {pas_avant[11:16]} le {pas_avant[8:10]}/{pas_avant[5:7]}, quand les IA "
+                 "gratuites auront de nouveau tout leur crédit." if pas_avant else
+                 "Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min).")
+        noter(f"⏸️ Création mise en attente : {raison}. {quand}", "attention")
     depot.enregistrer(appliquer, "Création mise en attente (IA gratuites saturées)")
 
 

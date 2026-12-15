@@ -22,7 +22,7 @@ Maintenant, après le dernier contrôle, étape « réparation » (principal.py)
 import re
 import subprocess
 
-from . import commun, controle, ia
+from . import commun, controle, ia, protection
 
 TOURS = 3
 # (11/12, « moins de couches ») UNE seule correction automatique : au-delà, la vidéo attend l'auteur (« à vérifier ») au
@@ -202,7 +202,8 @@ def appliquer(script, reparations, articles, tour, journal=print):
             textes.add(k)
             if motion:                                     # la planche suit le nouveau texte (jamais l'ancienne image)
                 scene |= explication.refaire_planches(script, {k}, journal)
-        elif 0 < k < len(ph) - 1 and (not coherence.phrase_essentielle(ph[k]["ecrit"]) or tour >= 1):
+        elif 0 < k < len(ph) - 1 and (not coherence.phrase_essentielle(ph[k]["ecrit"]) or tour >= 1) \
+                and protection.peut_retirer(script, k, "chef", raison, articles, journal):
             journal(f"  🔧 phrase {k + 1} retirée ({raison[:60]}) : « {ph[k]['ecrit'][:70]} »")
             commun.retirer_phrase(script, k)
             retiree = True

@@ -230,8 +230,8 @@ def completer(script, dossier, articles, journal=print):
     texte = "TEXTE :\n" + "\n".join(f"{k}. {p['ecrit']}" for k, p in enumerate(ph))
     texte += "\n\nÀ CORRIGER :\n" + "\n".join(demandes(m, dossier)[:AJOUTS_MAX + 4])
     texte += "\n\n" + texte_pour_ia(dossier)
-    texte += "\n\nARTICLES :\n" + "\n\n".join(f"[{a['media']}] {a['titre']}\n{a.get('texte') or a.get('resume') or ''}"
-                                              for a in articles)[:12000]
+    from .ecrire import _articles_texte                # (15/12, F) chaque section de chaque page a sa place
+    texte += "\n\nARTICLES :\n" + _articles_texte(articles, 16000)
     try:
         d, qui = ia.demander_json(controle.CONSIGNE_REECRIRE, texte, temperature=0.4, journal=journal, grand=True)
     except Exception as e:
