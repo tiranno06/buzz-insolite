@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261214-100104-1",
-   "tag": "v-20261214-100104-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261214-100104-1/buzz-20261214-100104-1.mp4",
-   "titre": "L'incroyable conquête de l'Empire mongol",
-   "accroche": "LE PLUS GRAND EMPIRE",
+   "id": "20261215-090935-1",
+   "tag": "v-20261215-090935-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261215-090935-1/buzz-20261215-090935-1.mp4",
+   "titre": "La conquête de l'Empire mongol",
+   "accroche": "L'EMPIRE DES STEPPES",
    "sujet_id": "histoire-05707ac084",
    "sujet": "Comment les Mongols ont conquis le plus grand empire de l'histoire",
    "buzz": {
@@ -14,16 +14,15 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Un enfant chassé devient Gengis Khan et bâtit le plus vaste empire de l'histoire. 🐎",
-   "question": "Gengis Khan était-il un barbare sanguinaire ou un bâtisseur de génie ?",
+   "description": "De simples tribus nomades unifiées par Gengis Khan ont bâti le plus grand empire contigu de l'Histoire. 🐎",
+   "question": "Vois-tu les Mongols comme des barbares ou de formidables bâtisseurs ?",
    "hashtags": [
-    "#gengiskhan",
-    "#empiremongol",
+    "#mongols",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 83.9,
+   "duree": 95.3,
    "sources": [
     {
      "media": "Wikipédia",
@@ -44,7 +43,6 @@
    "verification": null,
    "verifie": false,
    "credits": [
-    "Dessins : game-icons.net (CC BY 3.0)",
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
     "Portraits : Wikimedia Commons (domaine public)",
     "Fond : Natural Earth",
@@ -52,31 +50,34 @@
    ],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [],
+   "regles_non_respectees": [
+    "écran 2 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 3 : rien de ce qui est dit n'est montré à l'écran"
+   ],
    "ecrans_illustres": 15,
    "ecrans_total": 15,
    "format": "histoire",
    "voix": "qwen-epique",
    "lieu": "",
-   "humeur": "epique",
+   "humeur": "tension",
    "categorie": "actualite",
    "texte": [
-    "Un chef nomade a conquis le plus grand empire continental.",
-    "Et tout commence par un enfant traqué dans la steppe.",
-    "En 1203, Temüjin écrase ses rivaux et soumet les tribus nomades.",
-    "En 1206, lors d'un grand qurultay, il devient Gengis Khan.",
-    "Il impose aussitôt une discipline militaire de fer à ses cavaliers.",
-    "En 1215, ses guerriers foncent vers le nord et prennent Pékin.",
-    "En 1218, son général Djebé annexe le vaste domaine des Kara-Khitans.",
-    "Puis en 1219, Gengis Khan fond sur l'Empire khwarazmien.",
-    "En 1220, ses cavaliers rasent Samarcande et causent d'importantes pertes humaines.",
-    "En août 1227, le terrible conquérant meurt pendant une campagne militaire.",
-    "Pourtant, ses héritiers galopent sans relâche de la Russie au Proche-Orient.",
-    "En 1271, son petit-fils Kubilaï Khan fonde la dynastie Yuan.",
-    "En 1272, le territoire mongol atteint 23,5 millions de kilomètres carrés.",
-    "Mais l'empire se déchire et éclate vite en quatre royaumes rivaux.",
-    "En 1368, la nouvelle dynastie Ming chasse définitivement les Mongols de Chine.",
-    "Gengis Khan était-il un barbare sanguinaire ou un bâtisseur de génie ? Dis-le en commentaire !"
+    "Des nomades fondent le plus grand empire contigu de l'histoire.",
+    "Et tout commence par un enfant traqué dans les steppes mongoles.",
+    "En 1203, le jeune Temüjin bat ses anciens alliés parmi les tribus mongoles.",
+    "En 1206, lors d'un kurultai, il prend le titre suprême de Gengis Khan.",
+    "Dès 1209, ses cavaliers nomades envahissent avec violence le nord de la Chine.",
+    "En 1215, les armées mongoles assiègent et pillent la puissante cité de Pékin.",
+    "En 1219, Gengis Khan écrase l'Empire perse du Khwarezm en Asie centrale.",
+    "En 1227, le maître de la steppe meurt pendant une ultime campagne militaire.",
+    "Après la régence de Tolui, son fils Ögedei prend le pouvoir en 1229.",
+    "Après avoir soumis la Russie, les Mongols rasent la prestigieuse cité de Bagdad en 1258.",
+    "Mais en 1260, ce territoire immense éclate en quatre grands khanats rivaux.",
+    "En 1271, son petit-fils Kubilaï Khan fonde la prestigieuse dynastie Yuan en Chine.",
+    "En 1272, l'ensemble du monde mongol atteint une superficie record de 23,5 millions de km².",
+    "À la mort de Kubilaï en 1294, ces quatre khanats confirment leur indépendance politique.",
+    "Vers 1300, cette domination appelée Pax Mongolica sécurise les routes entre l'Europe et l'Asie.",
+    "Vois-tu les Mongols comme des barbares ou de formidables bâtisseurs ? Dis-le en commentaire !"
    ],
    "famille": "record",
    "histoire": {
@@ -90,62 +91,93 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-14T11:11:13+01:00",
+   "cree_le": "2026-12-15T10:06:05+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 5,
-     "refus": 1,
-     "erreurs": 7
+     "appels": 8,
+     "refus": 0,
+     "erreurs": 5
     },
     "groq": {
-     "appels": 1,
+     "appels": 2,
      "refus": 0,
-     "erreurs": 4,
-     "restant_demandes": "999",
-     "limite_demandes": "1000",
-     "restant_mots": "8000"
+     "erreurs": 0,
+     "restant_demandes": "40",
+     "limite_demandes": "100",
+     "restant_mots": "2234"
     },
     "mistral": {
      "appels": 2,
-     "refus": 24,
+     "refus": 12,
      "erreurs": 0,
-     "restant_minute": "0"
-    },
-    "openrouter": {
-     "appels": 25,
-     "refus": 0,
-     "erreurs": 3
+     "restant_minute": "1"
     }
    },
-   "fabrication_s": 4209,
+   "fabrication_s": 3391,
    "controles": {
-    "note": 100,
-    "lignes": [],
+    "note": 40,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (gemini:gemini-flash-latest) : 7.0/10",
+      "corrige": false,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 28,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 1,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 17,
+      "gravite": "grave",
+      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     },
+     {
+      "niveau": "regles",
+      "ecran": 18,
+      "gravite": "grave",
+      "probleme": "écran 3 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
     "sautes": [],
-    "corriges": 0,
-    "restants": 0,
-    "graves_restants": 0
+    "corriges": 1,
+    "restants": 3,
+    "graves_restants": 3
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 83633,
+   "couverture_ms": 95133,
    "durees": {
-    "articles": 1,
-    "ecriture": 182,
-    "texte": 2636,
-    "images": 112,
-    "voix": 590,
-    "montage": 443,
-    "controle_final": 152,
-    "regles": 81,
-    "chef": 19,
+    "articles": 0,
+    "ecriture": 261,
+    "texte": 180,
+    "images": 25,
+    "voix": 679,
+    "montage": 475,
+    "controle_final": 1408,
+    "regles": 238,
+    "chef": 50,
     "reparation": 0,
-    "rangement": 86
+    "rangement": 82
    },
    "refaite": null,
    "pire": [],
-   "statut": "nouvelle",
-   "apercu": "donnees/storyboards/20261214-100104-1.json"
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261215-090935-1.json"
   }
  ]
 }
