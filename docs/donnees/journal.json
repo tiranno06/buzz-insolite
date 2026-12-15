@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-15T22:12:49+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-15T14:34:25+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : IA gratuites épuisées pour aujourd'hui. Elle partira toute seule après 09:05 le 16/12, quand les IA gratuites auront de nouveau tout leur crédit."
