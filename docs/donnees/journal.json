@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-15T14:34:25+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : IA gratuites épuisées pour aujourd'hui. Elle partira toute seule après 09:05 le 16/12, quand les IA gratuites auront de nouveau tout leur crédit."
+  },
+  {
+   "date": "2026-12-15T14:34:24+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ « Comment Rome est passée d'une ville à un empire » : IA gratuites épuisées pour aujourd'hui (limites du jour atteintes) : création arrêtée, elle repartira toute seule demain après 9 h 05, quand les IA auront de nouveau tout leur crédit (openrouter ~recursive/flint-latest:free : pas de JSON dans la réponse)"
+  },
+  {
    "date": "2026-12-15T12:47:48+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « De la cité à l'Empire romain » (62 s, 10 écrans illustrés) — à regarder puis cocher « À publier »"

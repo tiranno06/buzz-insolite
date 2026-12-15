@@ -1,8 +1,20 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "format": "histoire",
+    "sujet": "histoire-41185c989a",
+    "nombre": "1",
+    "origine": "ia_epuisees 1"
+   },
+   "demande_le": "2026-12-15T14:34:25+01:00",
+   "raison": "IA gratuites épuisées pour aujourd'hui",
+   "pas_avant": "2026-12-16T09:05+01:00"
+  }
+ ],
  "credits": {
-  "le": "2026-12-12T21:37:48+01:00",
-  "resume": "✅ IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter"
+  "le": "2026-12-15T14:34:25+01:00",
+  "resume": "IA gratuites épuisées pour aujourd'hui"
  },
  "creation": {
   "2026-12-12": [
