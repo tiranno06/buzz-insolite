@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-16T09:14:32+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
+  },
+  {
    "date": "2026-12-16T00:00:06+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : cerebras, cloudflare, zai · 0/2 vidéos publiables du 1er coup (0%, objectif 80%)"
