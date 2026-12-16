@@ -1,6 +1,159 @@
 {
  "videos": [
   {
+   "id": "20261216-132912-1",
+   "tag": "v-20261216-132912-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261216-132912-1/buzz-20261216-132912-1.mp4",
+   "titre": "Comment Rome a conquis le monde",
+   "accroche": "D'UNE VILLE À L'EMPIRE",
+   "sujet_id": "histoire-41185c989a",
+   "sujet": "Comment Rome est passée d'une ville à un empire",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "De simple bourgade menacée à superpuissance régnant sur la Méditerranée, voici l'ascension fulgurante de Rome 🏛️",
+   "question": "Rome devait-elle rester une république plutôt qu'un empire autoritaire ?",
+   "hashtags": [
+    "#romeantique",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 86.7,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Empire romain",
+     "lien": "https://fr.wikipedia.org/wiki/Empire_romain"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "République romaine",
+     "lien": "https://fr.wikipedia.org/wiki/R%C3%A9publique_romaine"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Roman Empire",
+     "lien": "https://en.wikipedia.org/wiki/Roman_Empire"
+    }
+   ],
+   "verification": null,
+   "verifie": false,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Voies romaines : Itiner-e (CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "histoire",
+   "texte": [
+    "Une modeste cité a conquis tout le monde antique.",
+    "Découvre comment cette bourgade a bâti un empire mondial titanesque.",
+    "En 390 av. J.-C., les Gaulois de Brennus pillent et incendient entièrement Rome.",
+    "Mais les légions républicaines se relèvent et attaquent les redoutables Samnites.",
+    "En 272 av. J.-C., Rome prend Tarente et soumet enfin toute l'Italie péninsulaire.",
+    "Puis les Romains rasent leur rivale Carthage et dominent le bassin occidental.",
+    "Pourtant, d'atroces guerres civiles déchirent la République pendant près d'un siècle.",
+    "En 31 av. J.-C., Octave écrase la flotte de Marc Antoine à Actium.",
+    "En 27 av. J.-C., le Sénat couronne Octave du titre suprême d'Auguste.",
+    "En 14, Auguste laisse un empire pacifié allant du Maroc jusqu'à la Syrie.",
+    "En 117, l'empereur Trajan porte les frontières romaines à leur apogée territorial.",
+    "Des brumes de Bretagne au golfe Persique, les légions quadrillent le monde.",
+    "Dès 122, l'empereur Hadrien fait bâtir de puissants remparts pour figer les frontières.",
+    "Mais en 180, l'avènement du tyran Commode brise cette ère de prospérité dorée.",
+    "En 192, son assassinat plonge l'État dans une interminable crise militaire meurtrière.",
+    "Rome devait-elle rester une république plutôt qu'un empire autoritaire ? Dis-le en commentaire !"
+   ],
+   "famille": "histoire",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-16T14:46:54+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 4,
+     "refus": 1,
+     "erreurs": 5
+    },
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "98",
+     "limite_demandes": "100",
+     "restant_mots": "1377"
+    },
+    "mistral": {
+     "appels": 2,
+     "refus": 18,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "openrouter": {
+     "appels": 4,
+     "refus": 12,
+     "erreurs": 2
+    }
+   },
+   "fabrication_s": 4662,
+   "controles": {
+    "note": 100,
+    "lignes": [],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 0,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 86500,
+   "durees": {
+    "articles": 1,
+    "ecriture": 226,
+    "texte": 2399,
+    "images": 21,
+    "voix": 993,
+    "montage": 630,
+    "controle_final": 189,
+    "regles": 77,
+    "chef": 27,
+    "reparation": 0,
+    "rangement": 102
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 45.2 s : « couronne Octave du titre suprême » passe sous les boutons de TikTok (à droite)",
+    "écran 6 : saut de 272 av. J.-C. à 146 av. J.-C. sans rien dire de ce qui s'est passé entre les deux (214 av. J.-C. : guerres de Macédoine ; 211 av. J.-C. : Aidée par des alliés de la Ligue étolienne et de Pergame après 211 av.) : raconte le plus important, ou ajoute une transition",
+    "écran 7 : saut de 146 av. J.-C. à 49 av. J.-C. sans rien dire de ce qui s'est passé entre les deux (121 av. J.-C. : L'ouest méditerranéen est donc sous domination romaine au IIe siècle a) : raconte le plus important, ou ajoute une transition"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261216-132912-1.json"
+  },
+  {
    "id": "20261215-090935-1",
    "tag": "v-20261215-090935-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261215-090935-1/buzz-20261215-090935-1.mp4",
