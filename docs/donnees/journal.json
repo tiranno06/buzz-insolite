@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-16T13:26:54+01:00",
+   "niveau": "info",
+   "texte": "🗑️ « De la cité à l'Empire romain » supprimée."
+  },
+  {
    "date": "2026-12-16T11:51:33+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « De la cité à l'Empire romain » (90 s, 15 écrans illustrés) — à regarder puis cocher « À publier »"
