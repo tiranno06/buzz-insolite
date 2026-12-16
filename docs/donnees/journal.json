@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-16T15:18:51+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : cerebras, cloudflare, zai · 1/2 vidéos publiables du 1er coup (50%, objectif 80%)"
+  },
+  {
    "date": "2026-12-16T14:46:55+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Comment Rome a conquis le monde » (87 s, 15 écrans illustrés) — à regarder puis cocher « À publier »"
