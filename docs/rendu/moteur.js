@@ -582,8 +582,16 @@ TYPES.carte = async (sc, couche) => {
       compteur.querySelector("b").textContent = v >= 1e6 ? `${(Math.round(v / 1e5) / 10).toString().replace(".", ",")} million${v >= 2e6 ? "s" : ""}` : Math.round(v).toLocaleString("fr-FR");
       apparition(compteur, t, sc.compteur.a ?? 0.6);
     }
-    if (portrait) apparition(portrait, t, sc.portrait.a ?? 0.5);
+    if (portrait) {
+      apparition(portrait, t, sc.portrait.a ?? 0.5);
+      // (16/12, Rome) le portrait s'efface à la fin de la phrase de la personne
+      if (sc.portrait.z != null && t >= sc.portrait.z) portrait.style.opacity = String(+portrait.style.opacity * (1 - prog(t, sc.portrait.z, 0.4)));
+    }
     const poses = [];
+    const interdits = [portrait, compteur].filter(Boolean).map(b => {
+      const x0 = b.offsetLeft || 0, y0 = b.offsetTop || 0;
+      return { x0, y0, x1: x0 + (b.offsetWidth || 230), y1: y0 + (b.offsetHeight || 280) };
+    });
     const placer = (e, x, y) => {
       const l = Math.max(120, e.offsetWidth || (e.textContent || "").length * 24), h = 54;
       // (12/12, contrôle des boîtes de texte) jamais hors de l'écran ni sous les boutons de TikTok (à droite, x > 907)
@@ -596,6 +604,14 @@ TYPES.carte = async (sc, couche) => {
         const gene = poses.find(q => Math.abs(q.y - y) < h && x < q.x + q.l && q.x < x + l);
         if (!gene) break;
         y = gene.y + h;
+      }
+      // (16/12, Rome : « Rome » posé sur le nom « TRAJAN » du portrait, « FORTIFICATIONS » sur « HADRIEN ») : jamais sur le
+      // portrait ni sur le compteur ; leurs boîtes (écran) sont ramenées dans le repère de la carte agrandie de k
+      for (const b of interdits) {
+        const bx0 = 540 + (b.x0 - 540) / k, bx1 = 540 + (b.x1 - 540) / k, by0 = 960 + (b.y0 - 960) / k, by1 = 960 + (b.y1 - 960) / k;
+        if (x < bx1 + 10 && bx0 - 10 < x + l && y + h / 2 > by0 - 6 && y - h / 2 < by1 + 6) {
+          if (bx0 - 16 - l >= xMin) x = bx0 - 16 - l; else y = by1 + h / 2 + 8;
+        }
       }
       poses.push({ x, y, l });
       e.style.left = x + "px"; e.style.top = y + "px";
@@ -1181,7 +1197,14 @@ window.rendre = t => {
     let i = -1; CHRONO.forEach((c, k) => { if (t >= c.a - 0.05) i = k; });
     const c = $("#chrono"); c.style.opacity = i < 0 ? 0 : borne(prog(t, CHRONO[i].a - 0.05, 0.3));
     if (i >= 0) {
-      const h = c.querySelector(".heure"); if (h.textContent !== CHRONO[i].heure) h.textContent = CHRONO[i].heure;
+      // (16/12, Rome : « 390 av. J.-C. » s'écrivait en 92 px sur TROIS lignes par-dessus la carte) : le nombre en grand,
+      // « av. J.-C. » en petit dessous, toujours sur une ligne chacun
+      const h = c.querySelector(".heure"), hh = String(CHRONO[i].heure || "");
+      if (h.dataset.v !== hh) {
+        h.dataset.v = hh;
+        const m = hh.match(/^(-?\d[\d\s]*)\s+((?:av|apr)\..*)$/);
+        h.innerHTML = m ? `<span class="pile"><span class="an">${echapper(m[1])}</span><small>${echapper(m[2])}</small></span>` : echapper(hh);
+      }
       const chap = [...new Set(CHRONO.map(x => x.chapitre || x.groupe || x.heure))], n = chap.indexOf(CHRONO[i].chapitre || CHRONO[i].groupe || CHRONO[i].heure);
       const suivant = CHRONO.find((x, k) => k > i && (x.chapitre || x.groupe || x.heure) !== chap[n]), fin = suivant ? suivant.a : DUREE;
       const debutChap = CHRONO.find(x => (x.chapitre || x.groupe || x.heure) === chap[n]).a;
