@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-16T14:18:42+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-16T13:26:54+01:00",
    "niveau": "info",
    "texte": "🗑️ « De la cité à l'Empire romain » supprimée."
