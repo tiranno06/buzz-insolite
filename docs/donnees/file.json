@@ -1,11 +1,11 @@
 {
  "videos": [
   {
-   "id": "20261215-102441-1",
-   "tag": "v-20261215-102441-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261215-102441-1/buzz-20261215-102441-1.mp4",
+   "id": "20261216-091744-1",
+   "tag": "v-20261216-091744-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261216-091744-1/buzz-20261216-091744-1.mp4",
    "titre": "De la cité à l'Empire romain",
-   "accroche": "DE LA CITÉ À",
+   "accroche": "DE ROME À L'EMPIRE",
    "sujet_id": "histoire-41185c989a",
    "sujet": "Comment Rome est passée d'une ville à un empire",
    "buzz": {
@@ -14,14 +14,16 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Comment une simple cité italienne a fini par dominer 80 millions d'habitants autour de la Méditerranée. 🏛️",
-   "question": "Rome aurait-elle pu rester une république sans ses généraux ambitieux ?",
+   "description": "Découvre comment une petite cité italienne a fini par dominer tout le bassin méditerranéen ! 🏛️⚔️",
+   "question": "Rome devait-elle rester une république plutôt qu'un empire autoritaire ?",
    "hashtags": [
+    "#romeantique",
+    "#histoireromaine",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 62.1,
+   "duree": 90.4,
    "sources": [
     {
      "media": "Wikipédia",
@@ -50,28 +52,35 @@
    ],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [],
-   "ecrans_illustres": 10,
-   "ecrans_total": 10,
+   "regles_non_respectees": [
+    "écran 4 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)"
+   ],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
    "format": "histoire",
    "voix": "qwen-epique",
    "lieu": "",
    "humeur": "tension",
-   "categorie": "actualite",
+   "categorie": "histoire",
    "texte": [
-    "Une petite cité d'Italie a soumis tout le monde méditerranéen.",
-    "Et tout commence par une république de paysans obstinés.",
-    "Dès 367 av. J.-C., les plébéiens arrachent l'accès au consulat suprême à Rome.",
-    "Mais des généraux trop puissants déchirent la République par des guerres civiles sanglantes.",
-    "En 44 av. J.-C., Jules César se proclame dictateur à vie avant d'être assassiné.",
-    "Le nouveau maître instaure alors le principat et confisque la totalité du pouvoir réel.",
-    "En 117, sous Trajan, les légions romaines étendent l'Empire jusqu'au golfe Persique.",
-    "Au IIe siècle, la fameuse Pax Romana protège environ 80 millions d'habitants.",
-    "Rome devient une mégapole d'un million de résidents nourrie par tout le bassin méditerranéen.",
-    "L'Empire survivra en Orient pendant plus d'un millénaire avant de tomber en 1453.",
-    "Rome aurait-elle pu rester une république sans ses généraux ambitieux ? Dis-le en commentaire !"
+    "Une simple cité de paysans a conquis le monde antique.",
+    "Pourtant, cette ville a failli disparaître sous les flammes gauloises.",
+    "En -390, le chef gaulois Brennus pille et brûle Rome.",
+    "Mais les légionnaires citoyens se ressaisissent face aux redoutables montagnards samnites.",
+    "En -272, Rome prend Tarente et domine toute l'Italie du Sud.",
+    "Dès -264, les Romains défient Carthage pour contrôler toute la Méditerranée.",
+    "Pourtant, en -32, de violentes guerres civiles déchirent la République agonisante.",
+    "En -31, Octave écrase la flotte de son rival Marc Antoine.",
+    "En -27, Octave reçoit le titre d'Auguste et fonde l'Empire.",
+    "En 14, Auguste laisse un empire pacifié comptant 2 millions d'esclaves.",
+    "Sous l'empereur Trajan, en 117, le territoire romain atteint son apogée.",
+    "L'Empire s'étend désormais de la pluvieuse Bretagne jusqu'aux sables mésopotamiens.",
+    "Dès 122, l'empereur Hadrien stoppe l'expansion et bâtit de puissantes fortifications.",
+    "Mais sous l'empereur Commode, en 180, le pouvoir impérial se fragilise.",
+    "En 192, le meurtre de Commode plonge Rome dans le chaos militaire.",
+    "Rome devait-elle rester une république plutôt qu'un empire autoritaire ? Dis-le en commentaire !"
    ],
-   "famille": "decouverte",
+   "famille": "incendie_explosion",
    "histoire": {
     "faits": 1,
     "montres": 1
@@ -83,112 +92,93 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-15T12:47:48+01:00",
+   "cree_le": "2026-12-16T11:51:33+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 3,
+     "appels": 5,
      "refus": 1,
      "erreurs": 9
     },
     "groq": {
-     "appels": 2,
-     "refus": 2,
+     "appels": 0,
+     "refus": 0,
      "erreurs": 4,
-     "restant_demandes": "41",
+     "restant_demandes": "98",
      "limite_demandes": "100",
-     "restant_mots": "4557"
+     "restant_mots": "8000"
     },
     "mistral": {
-     "appels": 12,
-     "refus": 78,
+     "appels": 2,
+     "refus": 27,
      "erreurs": 0,
      "restant_minute": "1"
     },
     "openrouter": {
-     "appels": 4,
-     "refus": 6,
-     "erreurs": 1
+     "appels": 13,
+     "refus": 24,
+     "erreurs": 4
     }
    },
-   "fabrication_s": 8587,
+   "fabrication_s": 9228,
    "controles": {
-    "note": 80,
+    "note": 49,
     "lignes": [
      {
       "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 5.0/10",
+      "ecran": 3,
+      "gravite": "grave",
+      "probleme": "phrase 3 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 19,
+      "gravite": "grave",
+      "probleme": "écran 4 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
       "corrige": false,
       "essais": 1,
-      "solution": ""
-     },
-     {
-      "niveau": "voix",
-      "ecran": 17,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 3,
-      "prises": 6,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 18,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 21,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 22,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 3,
-      "solution": "phrase retirée"
+      "code": "sans_verbe"
      }
     ],
     "sautes": [],
-    "corriges": 3,
-    "restants": 2,
-    "graves_restants": 2
+    "corriges": 1,
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 61867,
+   "couverture_ms": 90200,
    "durees": {
     "articles": 1,
-    "ecriture": 344,
-    "texte": 926,
-    "images": 121,
-    "voix": 734,
-    "montage": 600,
-    "controle_final": 4503,
-    "regles": 1375,
-    "chef": 16,
+    "ecriture": 116,
+    "texte": 6091,
+    "images": 21,
+    "voix": 620,
+    "montage": 586,
+    "controle_final": 173,
+    "regles": 236,
+    "chef": 30,
     "reparation": 0,
-    "rangement": 66
+    "rangement": 91
    },
    "refaite": null,
    "pire": [],
+   "avis": [
+    "à 57.9 s : « Rome » et « TRAJAN » se chevauchent",
+    "à 69.2 s : « FORTIFICATIONS » et « HADRIEN » se chevauchent",
+    "écran 3 : « -390 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 390 » ?) (contrôle à l'essai)",
+    "écran 5 : « -272 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 272 » ?) (contrôle à l'essai)",
+    "écran 6 : « -264 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 264 » ?) (contrôle à l'essai)",
+    "écran 7 : « -32 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 32 » ?) (contrôle à l'essai)",
+    "écran 8 : « -31 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 31 » ?) (contrôle à l'essai)",
+    "écran 9 : « -27 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 27 » ?) (contrôle à l'essai)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261215-102441-1.json"
+   "apercu": "donnees/storyboards/20261216-091744-1.json"
   },
   {
    "id": "20261215-090935-1",
