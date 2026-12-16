@@ -42,7 +42,10 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
   « Pourtant »), des contrastes, de l'enjeu (qui gagne, qui perd, ce que ça coûte). Jamais de phrase molle ni
   administrative (« laisse un héritage durable de… »). Le spectateur doit sentir la tension monter jusqu'à l'apogée.
 - Ensuite le récit est STRICTEMENT dans l'ordre du temps : chaque phrase (sauf la question) a "annee" = l'année de ce qu'elle
-  raconte (nombre ; négatif avant Jésus-Christ) ; les années ne reculent JAMAIS d'une phrase à la suivante.
+  raconte (nombre ; négatif avant Jésus-Christ) ; les années ne reculent JAMAIS d'une phrase à la suivante. Dans le TEXTE
+  ("ecrit"), une année avant Jésus-Christ s'écrit « 390 av. J.-C. », JAMAIS « -390 ».
+- Aucun GRAND SAUT muet : entre deux phrases qui se suivent, ne saute jamais un tournant majeur de la liste des événements
+  marquants (guerre, conquête, chef célèbre) sans au moins une phrase qui le raconte.
 - Chaque phrase : UN fait, une phrase complète avec un sujet et un verbe conjugué, 6 à 15 mots, au présent de narration.
   Jamais une liste sans verbe, jamais deux phrases collées, jamais de parenthèses.
 - Commence souvent par la date ou un repère (« En 1206, », « Huit ans plus tard, ») et dis OÙ (la carte suit le texte).
@@ -50,6 +53,8 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
 - Ne parle JAMAIS des sources (« Wikipédia rappelle », « selon les historiens » sans nom, « les articles disent ») :
   raconte, comme un narrateur.
 - Rien d'inventé : chaque date, chiffre, nom, lieu vient des sources ; chiffres avec leur unité (« 24 millions de km² »).
+  Un chiffre garde EXACTEMENT sa portée dans la source : même lieu (l'Italie n'est pas tout l'empire), même époque, et une
+  fourchette reste une fourchette (« entre 1 et 2 millions », jamais « 2 millions »).
 - Les noms en français usuel (Gengis Khan, Kubilaï Khan, Pékin, Samarcande, Bagdad) ; explique en 3 mots qui est une
   personne la première fois (« son petit-fils Kubilaï »).
 - Mots simples, phrases qui s'enchaînent (« Mais », « Alors », « Pourtant »), tutoiement quand tu parles au spectateur.
@@ -83,7 +88,9 @@ Réponds en JSON : {"titre", "accroche", "description", "question", "hashtags", 
 
 CONSIGNE_RELIRE = """Tu es VÉRIFICATEUR d'une vidéo d'histoire / de science. On te donne les sources et le texte numéroté.
 Tu ne réécris RIEN : tu SIGNALES chaque faute, phrase par phrase :
-- "faux" : un fait, une date, un chiffre, un nom ou un lieu qui contredit les sources ou n'y est pas ;
+- "faux" : un fait, une date, un chiffre, un nom ou un lieu qui contredit les sources ou n'y est pas ; un chiffre dont la
+  PORTÉE a changé (la source parle de l'Italie, le texte de « tout l'empire » ; la source donne « 1 à 2 millions », le texte
+  « 2 millions » ; une estimation présentée comme sûre) est "faux" ;
 - "ordre" : une phrase racontée avant un événement qui s'est passé avant elle ;
 - "cassee" : phrase sans verbe, incomplète, deux phrases collées, mot qui n'existe pas ;
 - "redite" : un événement déjà raconté ;
@@ -129,7 +136,7 @@ def _entree(sujet, articles, dossier):
     if dossier:
         t += "\n" + D.texte_pour_ia(dossier) + "\n"
     from . import squelette as SQ                     # (15/12, E) événements marquants datés : pas de grand saut muet
-    sq = SQ.texte_pour_ia(SQ.squelette(sujet, articles))
+    sq = SQ.texte_pour_ia(SQ.squelette(sujet, articles, dossier=dossier))
     if sq:
         t += "\n" + sq + "\n"
     return t + f"\nSOURCES :\n{_sources(articles)}"
@@ -146,7 +153,12 @@ def _completer(d, format_):
     ch = [str(x).strip()[:24] for x in (d.get("chapitres") or []) if str(x).strip()]
     d["chapitres"] = (ch + list(plan[len(ch):]))[:5] if len(ch) < 5 else ch[:5]
     dernier = 1
+    from .histoire import annees_negatives_en_clair      # (16/12, Rome) « En -390 » → « En 390 av. J.-C. »
     for p in d.get("phrases") or []:
+        if isinstance(p, dict):
+            for k in ("ecrit", "voix"):
+                if p.get(k):
+                    p[k] = annees_negatives_en_clair(p[k])
         if isinstance(p, dict):     # l'IA donne parfois « ecrit » seul : la voix lit le même texte (nombres convertis ensuite)
             if not str(p.get("voix") or "").strip() and str(p.get("ecrit") or "").strip():
                 p["voix"] = p["ecrit"]
@@ -179,7 +191,10 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
     script = normaliser(_completer(d, format_), sujet, format_, qui, journal)
     script["_recit"] = {"auteur": qui, "tours": [], "lecture": None}
     from . import squelette as SQ
-    script["_squelette"] = SQ.squelette(sujet, articles)
+    script["_squelette"] = SQ.squelette(sujet, articles, dossier=dossier)
+    if script["_squelette"]:
+        journal(f"  🦴 squelette : {len(script['_squelette'])} événement(s) marquant(s), dont "
+                f"{sum(1 for x in script['_squelette'] if x.get('majeur'))} majeur(s)")
     journal(f"  ✍️ récit écrit d'un seul tenant par {qui} (plan : {' · '.join(script['chapitres'])})")
     return script
 
@@ -272,6 +287,18 @@ def _dates(script, sujet, journal):
 
 def ameliorer(script, sujet, articles, format_, journal=print, tours=None, budget_s=None):
     """Vérifier → réécrire en entier → lire, jusqu'à ce que tout soit juste (TOURS au plus). Renvoie le meilleur texte."""
+    from . import ia
+    import time
+    ancienne = ia.ECHEANCE
+    if budget_s:                    # (16/12, Rome) le budget vaut pour CHAQUE question posée aux IA, pas seulement entre deux tours
+        ia.ECHEANCE = time.time() + budget_s + 60
+    try:
+        return _ameliorer(script, sujet, articles, format_, journal, tours, budget_s)
+    finally:
+        ia.ECHEANCE = ancienne
+
+
+def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budget_s=None):
     from . import chronologie as CH
     import time
     meilleur, meilleur_score, debut = script, None, time.time()

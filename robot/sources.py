@@ -271,22 +271,28 @@ def contexte_wikipedia(requete, n=2, journal=print):
 UA_WIKI = "BuzzInsoliteRobot/1.0 (robot de videos educatives ; depot GitHub buzz-insolite)"
 
 
-def article_wikipedia(titre, langue="fr", maxi=60000, journal=print):
+def article_wikipedia(titre, langue="fr", maxi=150000, journal=print):
     """(12/12, niches « Histoire en cartes » et « Et si… ? ») Le texte d'UNE page Wikipédia précise (pas une recherche) :
     c'est la source vérifiable de ces vidéos. Renvoie un article {media, titre, lien, resume, texte} ou None."""
     import json, time
     try:
         q = urllib.parse.urlencode({"action": "query", "prop": "extracts", "explaintext": 1, "redirects": 1,
                                     "titles": titre, "format": "json"})
-        for k in range(3):
+        # (16/12, vidéo de Rome du 15/12 : les deux pages françaises refusées « 429 Too Many Requests » après 3 essais en 9 s,
+        # vidéo partie avec la seule page anglaise) : 5 essais, l'attente demandée par Wikipédia (Retry-After) respectée
+        for k in range(5):
             try:
                 req = urllib.request.Request(f"https://{langue}.wikipedia.org/w/api.php?{q}", headers={"User-Agent": UA_WIKI})
                 d = json.loads(urllib.request.urlopen(req, timeout=30).read())
                 break
             except urllib.error.HTTPError as e:
-                if e.code != 429 or k == 2:
+                if e.code not in (429, 503) or k == 4:
                     raise
-                time.sleep(3 * (k + 1))
+                try:
+                    attente = int((e.headers or {}).get("Retry-After") or 0)
+                except (TypeError, ValueError):
+                    attente = 0
+                time.sleep(min(90, max(attente, (10, 20, 40, 60)[k])))
         page = next(iter(d["query"]["pages"].values()))
         ext = page.get("extract") or ""
         # les listes de fin (références, liens, bibliographie) n'apportent rien

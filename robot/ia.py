@@ -3,6 +3,7 @@
 Chaque fournisseur a un quota gratuit : quand l'un refuse (quota, panne, modèle retiré), on passe au modèle suivant, puis au
 fournisseur suivant. `demander_json(consigne, texte)` renvoie toujours un objet JSON (lu même s'il est entouré de texte).
 """
+import http.client
 import json
 import os
 import re
@@ -67,6 +68,10 @@ def _mort(fourn, modele, code, corps):
         par_jour = True        # Gemini, quota épuisé : « check your plan and billing details » (429), PAR MODÈLE, pas un abonnement
     if code in (401, 402, 403) or (code != 429 and ("billing" in bas or "subscription" in bas)):
         _SAUTES.add(fourn)
+    if par_jour:
+        JOUR_VU.add(fourn)
+    if code in (401, 402, 403) or (code != 429 and ("billing" in bas or "subscription" in bas)):
+        pass
     elif par_jour:
         # Gemini et Groq comptent la limite du jour PAR MODÈLE (25/11 au soir : Gemini entier mis de côté alors que ses
         # autres modèles restaient libres) : seul ce modèle est écarté ; OpenRouter : limite commune à tous ses modèles
@@ -74,6 +79,17 @@ def _mort(fourn, modele, code, corps):
             _MORTS.add((fourn, modele))
         else:
             _SAUTES.add(fourn)
+
+
+# (16/12, Rome) fournisseurs vraiment bloqués par leur limite DU JOUR pendant ce passage (sinon : simple saturation passagère)
+JOUR_VU = set()
+
+
+def epuisees_pour_la_journee():
+    """Vrai si TOUTES les IA qui ont une clé sont bloquées par leur limite du jour (ou hors service) ; faux si l'une d'elles
+    n'était que saturée un moment (limite à la minute, 503 « forte demande », réponse illisible)."""
+    libres = [f for f in ORDRE if a_cle(f) and f not in _SAUTES and f not in JOUR_VU]
+    return not libres
 
 
 class AucuneIA(Exception):
@@ -283,26 +299,40 @@ def ordre_des_essais(exclure=(), grand=False, seulement_grands=False):
 
 
 def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(), journal=print, grand=False,
-                  seulement_grands=False):
+                  seulement_grands=False, delai=None):
     """Pose la question à la première IA gratuite qui répond. Renvoie (objet JSON, « fournisseur:modèle »).
     grand=True : les grands modèles d'abord (texte, dossier, scénario : ce qui fait la qualité de la vidéo)."""
     messages = [{"role": "system", "content": consigne + date_du_jour() + CONTEXTE}, {"role": "user", "content": texte}]
     derniere = "aucune clé d'IA gratuite (secrets MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)"
     essais = ordre_des_essais(exclure, grand, seulement_grands)
+    # (16/12, vidéo de Rome : 1 h 41 dans l'étape « texte », chaque appel raté essayant tous les modèles, 180 s chacun) :
+    # une question n'a droit qu'à DELAI_QUESTION secondes en tout, et jamais au-delà de l'échéance posée par l'appelant
+    fin = time.time() + (delai if delai else DELAI_QUESTION)
+    if ECHEANCE:
+        fin = min(fin, ECHEANCE)
     for fourn in dict.fromkeys(f for f, _ in essais):
         if fourn in _SAUTES:
             continue
-        derniere = "tous ses modèles ont atteint leur limite du jour pendant ce passage"
-        for modele in [m for f, m in essais if f == fourn and (f, m) not in _MORTS]:
+        restants = [m for f, m in essais if f == fourn and (f, m) not in _MORTS]
+        if not restants:
+            continue
+        for modele in restants:
+            msgs = messages
             for essai in range(3):
+                reste = fin - time.time()
+                if reste < 15:
+                    raise AucuneIA(f"temps écoulé ({derniere[:120]})")
                 try:
-                    rep = _appel(fourn, modele, messages, temperature, max_tokens)
+                    rep = _appel(fourn, modele, msgs, temperature, max_tokens, timeout=min(180, max(15, reste)))
                     UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
                     return _objet(lire_json(rep)), f"{fourn}:{modele}"
                 except urllib.error.HTTPError as e:
                     corps = e.read()[:2500].decode("utf-8", "ignore"); bas = corps.lower()
                     derniere = f"{fourn} {modele} {e.code} : {corps[:200]}"
                     _mort(fourn, modele, e.code, corps)
+                    court = texte_trop_long(e.code, bas, msgs)
+                    if court is not None and essai < 2:          # (16/12) Groq : « Request too large… Limit 8000, Requested 11234 »
+                        msgs = court; continue
                     if e.code == 429 and (limite_minute(bas) or not any(m in bas for m in ("quota", "per day", "exhausted", "(tpd)", "(rpd)"))) and essai < 2:
                         time.sleep(10 * (essai + 1)); continue               # trop de demandes à la minute : on patiente
                     if e.code in (500, 502, 503, 504) and essai < 2:
@@ -312,11 +342,39 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                     derniere = f"{fourn} {modele} : {e}"
                     if essai < 1: continue
                     break
+                except http.client.HTTPException as e:             # (16/12) réponse coupée en route (IncompleteRead)
+                    derniere = f"{fourn} {modele} : réponse coupée ({type(e).__name__})"
+                    if essai < 2:
+                        time.sleep(3); continue
+                    break
                 except (urllib.error.URLError, TimeoutError, OSError) as e:
                     derniere = f"{fourn} {modele} injoignable : {e}"
                     break
         journal(f"  IA {fourn} indisponible ({derniere[:160]}) : IA suivante")
     raise AucuneIA(derniere)
+
+
+DELAI_QUESTION = 600        # (16/12) une question à une IA : 10 min au plus, tous modèles confondus
+ECHEANCE = None             # heure limite (time.time()) posée par une étape qui a un budget (récit en mode rapide)
+
+
+def texte_trop_long(code, bas, messages):
+    """(16/12, vidéo de Rome : Groq refusait le récit, 30 000 signes de sources > 8 000 jetons/min de son offre gratuite,
+    et passait pour « indisponible ») : un refus « trop long » (413, ou 429 qui donne la limite et la demande) renvoie les
+    mêmes messages avec le texte de l'utilisateur raccourci à la taille permise ; None si ce n'est pas ce refus."""
+    if not (code == 413 or "too large" in bas or "reduce your message" in bas or "context length" in bas or
+            "maximum context" in bas or ("requested" in bas and "limit" in bas and ("tokens" in bas or "tpm" in bas))):
+        return None
+    m = re.search(r"limit\D{0,12}(\d{3,7})\D{1,20}requested\D{0,12}(\d{3,7})", bas)
+    part = (int(m.group(1)) / int(m.group(2))) * 0.8 if m and int(m.group(2)) else 0.55
+    part = max(0.2, min(0.85, part))
+    sys_, user = messages[0], messages[-1]
+    contenu = str(user.get("content") or "")
+    # la consigne système compte aussi : seul le texte de l'utilisateur est réduit (le début, où sont le sujet et le plan)
+    garde = int(len(contenu) * part) - int(len(str(sys_.get("content") or "")) * (1 - part))
+    if garde < 1500:
+        return None
+    return [sys_] + [{"role": "user", "content": contenu[:garde] + "\n[… sources raccourcies pour tenir dans la limite]"}]
 
 
 # ------------------------------------------------------------------ IA qui voit les images (contrôle qualité)

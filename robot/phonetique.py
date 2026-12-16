@@ -183,6 +183,37 @@ def api_fr(mot):
     return v[0] if v else ""
 
 
+_SANS_ACCENT = None
+
+
+def avec_accents(texte):
+    """(16/12, vidéo de Rome : étiquettes « L'APOGEE DE L'EMPIRE », « UN EMPIRE PACIFIE », « LE DEFI DE CARTHAGE ») remet les
+    accents qu'une IA a oubliés, mot par mot, quand Lexique n'a qu'UNE forme accentuée pour ce mot (« apogee » → « apogée ») ;
+    un mot connu tel quel, un nom propre inconnu ou un cas douteux (« pres » : près / prés) ne change pas. Garde la casse."""
+    global _SANS_ACCENT
+    _, mots = charger()
+    if not mots:
+        return texte
+    if _SANS_ACCENT is None:
+        _SANS_ACCENT = {}
+        for m in mots:
+            p = plat(m)
+            if p != m:
+                _SANS_ACCENT.setdefault(p, set()).add(m)
+
+    def un(mo):
+        w = mo.group(0)
+        b = w.lower()
+        if b in mots or not b.isascii():
+            return w
+        choix = _SANS_ACCENT.get(b)
+        if not choix or len(choix) != 1:
+            return w
+        bon = next(iter(choix))
+        return bon.upper() if w.isupper() else (bon[0].upper() + bon[1:] if w[0].isupper() else bon)
+    return re.sub(r"[A-Za-z]{3,}", un, str(texte or ""))
+
+
 def mot_courant(mot):
     """Mot français ordinaire (Lexique) : la voix le lit bien, on ne le réécrit jamais."""
     _, mots = charger()

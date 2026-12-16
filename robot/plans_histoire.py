@@ -248,7 +248,12 @@ def frise_et_periode(anim, annees):
     ancienne = None
     if fr:
         ancienne = " – ".join(dict.fromkeys(x for x in (fr.get("debut_txt"), fr.get("fin_txt")) if x))
-        d, f = min(d, fr.get("debut", d)), max(f, fr.get("fin", f))
+        # (16/12, Rome : « 390 av. J.-C. – 390 » gardé de l'ancienne frise) une borne des cartes n'est reprise que si elle reste
+        # près des années racontées
+        marge = max(50, (f - d) // 4)
+        fd, ff = fr.get("debut", d), fr.get("fin", f)
+        d = min(d, fd) if isinstance(fd, int) and fd >= d - marge else d
+        f = max(f, ff) if isinstance(ff, int) and ff <= f + marge else f
     marques, vu = [], None
     for k, a in enumerate(annees):
         if isinstance(a, int) and a != vu:
@@ -497,7 +502,7 @@ def pays_dit(texte):
 
 # (13/12, l'auteur : « ce qui est dit doit vraiment être créé ») : qui agit et sur qui, d'après la phrase elle-même
 GROUPE = re.compile(r"\b(empire|dynastie|royaume|khanat|sultanat|chine|asie|europe|perse|terres?|territoire|steppe|"
-                    r"[a-z]+(ien|ienne|ois|aise)s?)\b")
+                    r"[a-z]+(iens|iennes?|ois|aises?))\b")   # (16/12, Rome) « Hadrien », « Dioclétien » : des personnes, pas des peuples
 DESIGNE = re.compile(r"\b(il|elle|le (redoutable |grand |vieux |jeune |terrible )?(conquerant|khan|empereur|chef|roi|souverain|sultan))\b")
 
 
@@ -772,7 +777,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     annees = annees_des_phrases(ph, annees_cartes)
     frise_et_periode(anim, annees)
     if rendu_histoire() == "planches":
-        _corriger_chrono(anim, annees)
+        _corriger_chrono(anim, annees, ph)
         return poser_planches(anim, script, annees, journal)
     plans = choisir_plans(script, anim)
     if sujet or not script.get("_peuple"):           # le peuple du récit est gardé (une 2e mise en scène n'a pas le sujet)
@@ -939,7 +944,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     if 0 in plongees:
         nouvelles = [s for s in nouvelles if s.get("type") != "globe"]
     # B4 : l'année de chaque phrase sur l'horloge (« cinq ans plus tard » → 1215)
-    _corriger_chrono(anim, annees)
+    _corriger_chrono(anim, annees, ph)
     anim["scenes"] = nouvelles
     anim["plans"] = {str(k): plans[k] for k in plongees}
     anim["regles_realisateur"] = len(REGLES)
@@ -1069,6 +1074,29 @@ def sans_mot_qui_pend(t):
     return t
 
 
+def est_personne(nom, texte=""):
+    """Un nom de personne (« Marc Antoine », « son rival Brutus ») plutôt qu'un lieu ou un peuple : précédé d'un mot de
+    parenté ou de fonction, ou fait de prénoms / noms sans article et absent des lieux connus (GeoNames, Pleiades)."""
+    nom = str(nom or "").strip()
+    if not nom or GROUPE.search(_plat(nom)):
+        return False
+    mots_ = [w for w in re.split(r"[\s-]+", nom) if w.lower() not in ("de", "d", "du", "le", "la", "von", "van", "al", "ibn", "ben")]
+    if not mots_ or not all(w[:1].isupper() for w in mots_) or (texte and nom not in str(texte)):
+        return False                                   # (16/12) « Pourtant ville » (mots en vrac) n'est pas une personne
+    if re.search(r"\b(?:rival|fils|fille|frère|père|mère|général|empereur|impératrice|roi|reine|consul|chef|neveu|oncle|"
+                 r"épouse|mari|successeur|lieutenant|allié|ennemi|pharaon|sultan|khan|tsar|calife|pape|dictateur)\s+(?:de\s+)?"
+                 + re.escape(nom), str(texte or ""), re.I):
+        return True
+    try:
+        from .histoire import _ville
+        premier = _plat(nom.split()[0])
+        return (_ville(nom, []) is None and len(nom.split()) >= 2 and premier not in
+                {"grande", "grand", "haute", "haut", "basse", "bas", "nouvelle", "nouveau", "petite", "petit", "saint", "sainte",
+                 "mont", "golfe", "mer", "royaume", "empire", "republique", "cite", "iles", "ile"})
+    except Exception:
+        return False
+
+
 def planche_de(k, texte, code, annee, chef, cible):
     """La planche d'une phrase (forme connue de explication.js / motion.js), tout tiré de la phrase."""
     from . import explication as EX
@@ -1095,6 +1123,20 @@ def planche_de(k, texte, code, annee, chef, cible):
         tete = re.match(r"((?:L['’]|Le |La |Les )?[A-ZÀ-Ý][\w’'-]+)", sans_debut(texte))   # « L'Empire survivra… »
         titre = (lieu[-1] if lieu and code in ("bataille", "siege", "invasion", "apogee", "soumission") else "") \
             or cible or chef or (tete.group(1) if tete and code == "chute" else "") or " ".join(EX.mots_forts(texte, 2))
+        # (16/12, Rome : « En 31 av. J.-C., Octave écrase la flotte de son rival Marc Antoine » → planche « ⚔️ Marc Antoine »,
+        # une PERSONNE écrite comme un lieu) : sans lieu dit, une bataille entre deux personnes = « Octave contre Marc Antoine »
+        if not lieu and chef and cible and titre == cible and code in ("bataille", "invasion", "soumission", "siege") \
+                and est_personne(cible, texte):
+            titre = f"{chef} contre {cible}"
+        elif not lieu and code not in ("bataille", "invasion", "soumission", "siege") and est_personne(titre, texte) \
+                and len(str(titre).split()) <= 3:
+            # (16/12, Rome : « 🗺️ Trajan », « 🧱 Hadrien » : une PERSONNE sur une planche de lieu) → la planche de la personne
+            pl = dict(forme="personne", nom=titre, role=sans_mot_qui_pend(EX._court(_apres(texte, titre) or action, 40)),
+                      points=[an] if an else [], emoji=EMOJI_PLAN[code],
+                      initiales="".join(w[0] for w in str(titre).split()[:2]).upper())
+            pl = {c: v for c, v in pl.items() if v not in (None, "", [])}
+            pl["phrases"] = [k]
+            return pl if EX.montre(pl, texte) else None
         pl = dict(forme="lieu", emoji=EMOJI_PLAN[code], titre=EX._court(titre, 32),
                   cartes=[dict(grand=an, petit=EX._court(action or " ".join(EX.mots_forts(texte, 2)), 30))] if an else [])
     else:                                            # (14/12) rien de sûr à montrer : la carte suffit (jamais de mots en vrac)
@@ -1191,16 +1233,46 @@ def duree_phrase(p):
     return max(1.5, len(str(p.get("ecrit") or "").split()) / 3.2)
 
 
-def _corriger_chrono(anim, annees):
-    from .histoire import nom_annee
+def _corriger_chrono(anim, annees, phrases=None):
+    from .histoire import nom_annee, annees_dites
     chrono = anim.get("chrono") or []
+    # (16/12, vidéo de Rome : l'année DÉFILAIT de 31 à 27 av. J.-C. pendant « en 32 av. J.-C., … », et de 127 à 192 pendant
+    # « en 180, … ») : un défilement qui passe sur une phrase DATÉE sans montrer son année est remplacé par l'année de chaque
+    # phrase (une horloge juste vaut mieux qu'une animation fausse)
+    if phrases:
+        dites = [(annees_dites(p.get("ecrit") if isinstance(p, dict) else p) or [None])[0] for p in phrases]
+        groupes = {}
+        for c in chrono:
+            if isinstance(c.get("fin_phrase"), int) and isinstance(c.get("phrase"), int):
+                groupes.setdefault((c["phrase"], c["fin_phrase"]), []).append(c)
+        faux = set()
+        for (p0, p1), cs in groupes.items():
+            vals = {str(c.get("heure") or "") for c in cs}
+            if any(isinstance(dites[k], int) and nom_annee(dites[k]) not in vals
+                   for k in range(p0, min(p1, len(dites) - 1) + 1) if k < len(dites)):
+                faux.add((p0, p1))
+        if faux:
+            chrono = [c for c in chrono if (c.get("phrase"), c.get("fin_phrase")) not in faux]
+            for (p0, p1) in faux:
+                modele = groupes[(p0, p1)][0]
+                for k in range(p0, p1 + 1):
+                    a = dites[k] if k < len(dites) and isinstance(dites[k], int) else (annees[k] if k < len(annees) else None)
+                    if isinstance(a, int) and not any(c.get("phrase") == k for c in chrono):
+                        chrono.append(dict(phrase=k, heure=nom_annee(a), chapitre=modele.get("chapitre", ""),
+                                           groupe=modele.get("groupe") or nom_annee(a)))
+            chrono.sort(key=lambda c: (c.get("phrase") if isinstance(c.get("phrase"), int) else 10 ** 6, c.get("f") or 0))
     par_phrase = {}
     for c in chrono:
         par_phrase.setdefault(c.get("phrase"), []).append(c)
     affichee = None
     out = []
+    dites_ = [(annees_dites(p.get("ecrit") if isinstance(p, dict) else p) or [None])[0] for p in phrases] if phrases else []
     for k in range(len(annees)):
         for c in par_phrase.get(k, []):
+            # (16/12, Rome) une année fixe qui contredit l'année DITE dans la phrase (« 264 » pendant « en 31 av. J.-C. »)
+            if k < len(dites_) and isinstance(dites_[k], int) and c.get("fin_phrase") is None and c.get("f") is None \
+                    and c.get("heure") != nom_annee(dites_[k]):
+                c = dict(c, heure=nom_annee(dites_[k]))
             out.append(c)
             affichee = c.get("heure")
         a = nom_annee(annees[k]) if isinstance(annees[k], int) else None

@@ -53,7 +53,34 @@ def a_un_verbe(phrase):
                     return True
                 continue                                # « le règne », « une attaque » : un nom
             return True
+    # (16/12, vidéo de Rome : « Mais les légionnaires citoyens se ressaisissent… » jugée « sans verbe » puis bloquée : Lexique
+    # n'a pas toutes les formes conjuguées) une forme inconnue de Lexique compte comme verbe si elle suit un pronom
+    # (« se », « ils », « s' ») ou si une forme voisine du même verbe y est (« ressaisissent » ← « ressaisit »)
+    for i, m in enumerate(ms):
+        if m in V or len(m) < 4:
+            continue
+        avant = ms[i - 1] if i else ""
+        if avant in PRONOMS_VERBE and re.search(r"(ent|e|es|it|is|ait|aient|ons|ez|a|as|ont|ut|urent|irent|èrent|erent)$", m):
+            return True
+        if any(f in V for f in formes_voisines(m)):
+            return True
     return False
+
+
+# pronoms toujours suivis d'un verbe conjugué (« se ressaisissent », « ils fondent », « s'emparent »)
+PRONOMS_VERBE = {"se", "s", "ils", "elles", "il", "elle", "on", "nous", "vous", "je", "j", "tu", "me", "m", "te", "t", "lui", "leur", "y", "en"}
+
+
+def formes_voisines(m):
+    """Autres formes conjuguées probables du même verbe (« ressaisissent » → « ressaisit », « ressaisissait »)."""
+    out = []
+    for fin, autres in (("issent", ("it", "issait", "ira", "is")), ("issaient", ("it", "issent")), ("aient", ("ait", "ent")),
+                        ("èrent", ("a", "ait")), ("erent", ("a", "ait")), ("irent", ("it", "issait")), ("urent", ("ut", "ait")),
+                        ("ent", ("e", "ait", "a")), ("ait", ("e", "ent")), ("ons", ("ent", "e")), ("ez", ("ent", "e"))):
+        if m.endswith(fin) and len(m) - len(fin) >= 3:
+            out += [m[:-len(fin)] + a for a in autres]
+            break
+    return out
 
 
 # mots qui commencent une phrase SANS déterminant (prépositions, locutions, mois…) même si Lexique les connaît aussi comme noms
@@ -161,6 +188,45 @@ def evenement(phrase):
     return {k for k, r in EVENEMENTS.items() if re.search(r, t)}
 
 
+# fautes graves pour la RÉÉCRITURE du récit seulement (signalées à l'auteur, jamais bloquantes pour la vidéo)
+POUR_LA_REECRITURE = {"trou_majeur", "fourchette_reduite"}
+
+_MOTS_NB = {"un": 1, "une": 1, "one": 1, "deux": 2, "two": 2, "trois": 3, "three": 3, "quatre": 4, "four": 4, "cinq": 5,
+            "five": 5, "six": 6, "sept": 7, "seven": 7, "huit": 8, "eight": 8, "neuf": 9, "nine": 9, "dix": 10, "ten": 10}
+
+
+def fourchettes(phrase, articles):
+    """(16/12, vidéo de Rome : « un empire comptant 2 millions d'esclaves » alors que la source dit « one to two millions
+    slaves » en Italie) : un chiffre du texte qui n'est que le HAUT d'une fourchette des sources → message pour la réécriture."""
+    out = []
+    bas = " ".join(str(a.get("texte") or "") for a in articles or []).lower()
+    if not bas:
+        return out
+    for m in re.finditer(r"\b(\d{1,3}(?:[,.]\d+)?)\s*(millions?|milliards?|%)", str(phrase or "")):
+        n = m.group(1).replace(",", ".")
+        try:
+            v = float(n)
+        except ValueError:
+            continue
+        mots = [w for w, x in _MOTS_NB.items() if x == v]
+        haut = "|".join([re.escape(m.group(1)), re.escape(n)] + mots)
+        bas_ = "|".join([r"\d{1,3}(?:[,.]\d+)?"] + list(_MOTS_NB))
+        unite = {"%": r"%|pour ?cent|percent"}.get(m.group(2), r"millions?|milliards?|billions?")
+        f = re.search(rf"\b({bas_})\s*(?:à|a|to|-|–|ou|or|et)\s*(?:{haut})\s*(?:{unite})", bas)
+        if f:
+            x = f.group(1)
+            lo = _MOTS_NB.get(x)
+            if lo is None:
+                try:
+                    lo = float(x.replace(",", "."))
+                except ValueError:
+                    continue
+            if lo < v:
+                out.append(f"« {m.group(0)} » : les sources donnent une fourchette (« {f.group(0)} ») : dis « entre "
+                           f"{int(lo) if lo == int(lo) else lo} et {m.group(0)} » et garde le lieu et l'époque exacts de la source")
+    return out
+
+
 def problemes(script, articles=(), format_="histoire"):
     """Fautes du texte, phrase par phrase : {phrase, code, texte, grave}."""
     ph = script.get("phrases") or []
@@ -182,6 +248,8 @@ def problemes(script, articles=(), format_="histoire"):
             faute(i, "trop_longue", f"phrase trop longue ({len(e.split())} mots, 20 au plus)", grave=False)
         if "(" in e:
             faute(i, "parentheses", "parenthèses : la voix ne sait pas les dire", grave=False)
+        if re.search(r"(?:^|\b(?:en|dès|vers|depuis|l'an)\s+|,\s)[-−–]\d{1,4}\b(?!\s*(?:°|%|km))", e, re.I):
+            faute(i, "annee_negative", "année écrite avec un signe moins (« -390 ») : écris « 390 av. J.-C. »")
     if format_ == "histoire" and n >= 3:
         if ANNEE_TEXTE.search(str(ph[0].get("ecrit") or "")) and any(
                 100 <= int(x) <= 2030 for x in ANNEE_TEXTE.findall(str(ph[0].get("ecrit") or ""))):
@@ -214,9 +282,16 @@ def problemes(script, articles=(), format_="histoire"):
         from . import squelette as SQ
         sq = script.get("_squelette") or (SQ.batailles(articles) + SQ.depuis_sources(articles) if articles else [])
         for i, a, b, sautes in SQ.trous(script, sq):
-            faute(i, "trou_chronologique", f"saut de {SQ.ecrire_annee(a)} à {SQ.ecrire_annee(b)} sans rien dire de ce qui "
+            # (16/12, Rome : 264 → 32 av. J.-C. sans les guerres puniques ni César) un événement MAJEUR sauté = faute grave
+            # pour la réécriture du récit (jamais bloquante pour la publication : elle n'est pas dans regles.RECIT_CODES)
+            majeur = any(x.get("majeur") for x in sautes)
+            faute(i, "trou_majeur" if majeur else "trou_chronologique",
+                  f"saut de {SQ.ecrire_annee(a)} à {SQ.ecrire_annee(b)} sans rien dire de ce qui "
                   "s'est passé entre les deux (" + " ; ".join(f"{SQ.ecrire_annee(x['annee'])} : {x['nom'][:70]}" for x in sautes)
-                  + ") : raconte le plus important, ou ajoute une transition", grave=False)
+                  + ") : raconte le plus important, ou ajoute une transition", grave=majeur)
+    for i, p in enumerate(ph[:-1]):                         # (16/12, Rome) « 2 millions d'esclaves » pour « 1 à 2 millions »
+        for message in fourchettes(p.get("ecrit"), articles):
+            faute(i, "fourchette_reduite", message)
     for f in (script.get("_dates_fausses") or []):           # wikidata.py : date qui contredit Wikidata
         faute(f["phrase"], "date_fausse", f["texte"])
     # une phrase n'a qu'une faute du même code

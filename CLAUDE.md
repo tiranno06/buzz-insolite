@@ -2310,3 +2310,40 @@ Marc Aurèle) ; la vidéo devenait pire que sans contrôle. Pour TOUTES les vid�
   (`protection.desactive`, `en_avis` → onglet Santé « ✋ Contrôles passés en simple avis », bouton « 🔁 Remettre » = ordre
   `controle_remettre`). Jamais pour les retraits légaux (`TOUJOURS`).
 Tests : `tests/test_banc_histoire.py`.
+
+## Vidéo de Rome du 16/12 (90 s, 49/100, « à vérifier », 2 h 34) : défauts vus et règles pour toutes les vidéos d'histoire
+La 1re fabrication du 15/12 s'était arrêtée à l'écriture (IA saturées UN MOMENT, présentées à tort comme « épuisées pour
+aujourd'hui ») ; reprise toute seule le 16/12 (proposition D). Défauts de la vidéo → règles :
+1. **Années « -390 », « -32 », « En 14 »** écrites par l'IA : lues +390, ou pas lues → frise « 390 av. J.-C. – 390 », horloge
+   « 264 » pendant Octave. `histoire.annees_dites` lit le signe moins et les années de moins de 100 après « en / dès / vers /
+   l'an » ; `annees_negatives_en_clair` (écriture et étape texte) → « 390 av. J.-C. » ; consigne du récit ; règle grave
+   `annee_negative`. Horloge « 390 / av. J.-C. » sur deux étages (moteur.js `.pile`, plus jamais sur 3 lignes).
+2. **Frise et horloge contrôlées** (`regles.frise_et_horloge`) : `frise_fausse` (bornes ≠ 1re et dernière année racontées),
+   `annee_affichee` (l'horloge d'une phrase datée doit montrer son année) ; `plans_histoire._corriger_chrono(phrases=)`
+   remplace un défilement qui passe sur une année dite sans la montrer.
+3. **« se ressaisissent » jugé « sans verbe »** (absent de Lexique : cause des 49/100) → `chronologie.a_un_verbe` accepte un
+   pronom (se, nous…) + une terminaison de verbe, ou une forme voisine connue.
+4. **Famille « incendie »** pour une vidéo d'histoire (« flammes », « brûle ») → `familles.NICHES_FAMILLES` : une niche garde
+   sa famille.
+5. **Accroche sur la carte de -264** (au lieu de l'apogée) → `remplir_vides` choisit l'empire le plus GRAND en km²
+   (`frontieres.aire_km2`, `histoire._aire_du_sujet`).
+6. **IA** : Groq refusait le récit trop long (413) → `ia.texte_trop_long` raccourcit les sources et réessaie ; réponse coupée
+   (`IncompleteRead`) réessayée ; une question a une limite de temps (`DELAI_QUESTION` 10 min, `ia.ECHEANCE` pour tout le récit) ;
+   « épuisées pour aujourd'hui » seulement si chaque IA a vraiment montré sa limite DU JOUR (`ia.JOUR_VU`,
+   `epuisees_pour_la_journee`), sinon nouvel essai dans 1 h (`credits.dans_minutes`, `principal.message_ia`).
+   Wikipédia et Wikidata : 5 et 4 essais sur 429 / 503 (`sources.article_wikipedia`, `wikidata.lire_api`) ; page anglaise 60 000 signes.
+7. **Trou de 264 à 32 av. J.-C.** (guerres puniques, César jamais dits) → squelette nourri par la chronologie du DOSSIER
+   (`squelette.depuis_dossier`, événements majeurs, rangés par `importance`) ; sauter un événement majeur = `trou_majeur`,
+   envoyé à la réécriture (`CH.POUR_LA_REECRITURE`, `script["_avis_texte"]`).
+8. **« 2 millions d'esclaves » dans tout l'empire** (source : « un à deux millions » en Italie) → `chronologie.fourchettes`
+   (`fourchette_reduite`, pour la réécriture) ; consignes d'écriture et de relecture : portée et fourchette exactes.
+9. **Étiquettes sans accents** (« L'APOGEE ») → `phonetique.avec_accents` dans `histoire._court`.
+10. **Planches « 🗺️ Trajan », « 🧱 Hadrien »** (personnes prises pour des lieux, « Hadrien » pris pour un peuple en « -ien »)
+   → `plans_histoire.est_personne`, GROUPE seulement au pluriel ; deux personnes sans lieu = « Octave contre Marc Antoine ».
+11. **Portrait de Marc Antoine resté sous Octave** → un portrait ne reste que pendant SA phrase (`phrase`, `z`).
+12. **Étiquettes l'une sur l'autre** (« Rome » / « TRAJAN », « FORTIFICATIONS » / « HADRIEN ») → `placer` (moteur.js) évite
+   le portrait et le compteur ; **« Rome » écrit deux fois** (ville + territoire) → `histoire.sans_doublon_de_nom`.
+13. **« LA FONDATION DE L'EMPIRE » pendant les guerres civiles** → `histoire.phrase_de_l_etiquette` (phrase de la carte qui
+   partage le plus de mots, sinon rien) ; **carte de -27 pendant « en -32 »** → `histoire.pas_d_avenir` (une carte ne montre
+   jamais un état plus tardif que l'année dite : les phrases d'avant ont leur carte).
+Tests : `tests/test_rome_r2.py`.

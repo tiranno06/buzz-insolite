@@ -139,7 +139,36 @@ from .liste_controle import CODES as LC_CODES
 
 RECIT_CODES = {"sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
                "evenement_double", "date_fausse", "nom_anglais", "periode_a_l_envers",
-               "accroche_sans_article"}
+               "accroche_sans_article", "annee_negative", "frise_fausse", "annee_affichee"}
+
+
+def frise_et_horloge(script):
+    """(16/12, vidéo de Rome : frise « 390 av. J.-C. – 390 », horloge « 31 av. J.-C. » pendant « en -32 », « 264 » pendant
+    la fondation de l'Empire) : la frise va de la 1re à la dernière année RACONTÉE, et pendant chaque phrase datée l'horloge
+    montre l'année DITE."""
+    from .histoire import annees_dites, nom_annee
+    anim = script.get("animation") or {}
+    ph = script.get("phrases") or []
+    dites = [(annees_dites(p.get("ecrit")) or [None])[0] for p in ph]
+    vues = [a for a in dites if isinstance(a, int)]
+    out = []
+    fr = anim.get("frise") if isinstance(anim.get("frise"), dict) else None
+    if fr and len(vues) >= 2 and isinstance(fr.get("debut"), int) and isinstance(fr.get("fin"), int):
+        marge = max(50, (max(vues) - min(vues)) // 4)
+        if fr["debut"] > min(vues) or fr["fin"] < max(vues) or fr["debut"] < min(vues) - marge or fr["fin"] > max(vues) + marge:
+            out.append(dict(regle="frise_fausse", ecran=None, message=f"frise du bas « {fr.get('debut_txt')} – {fr.get('fin_txt')} » "
+                            f"alors que le récit va de {nom_annee(min(vues))} à {nom_annee(max(vues))}"))
+    chrono = [c for c in anim.get("chrono") or [] if isinstance(c, dict)]
+    for k, a in enumerate(dites):
+        if a is None or k == 0 or k == len(ph) - 1:
+            continue
+        vals = [str(c.get("heure") or "") for c in chrono
+                if c.get("phrase") == k or (isinstance(c.get("fin_phrase"), int) and isinstance(c.get("phrase"), int)
+                                            and c["phrase"] <= k <= c["fin_phrase"])]
+        if vals and nom_annee(a) not in vals:
+            out.append(dict(regle="annee_affichee", ecran=k, message=f"écran {k + 1} : l'horloge montre « {vals[-1]} » "
+                            f"alors que la phrase dit {nom_annee(a)}"))
+    return out
 
 
 def regles_du_recit(script, articles=()):
@@ -163,6 +192,7 @@ def regles_du_recit(script, articles=()):
                 if e and e not in vus and noms_fr.anglais(e):
                     vus.add(e)
                     out.append(dict(regle="nom_anglais", ecran=None, message=f"territoire écrit en anglais : « {e} »"))
+        out += frise_et_horloge(script)
         per = anim.get("periode") or []
         if isinstance(per, (list, tuple)) and len(per) == 2 and all(isinstance(x, int) for x in per) and per[0] > per[1]:
             out.append(dict(regle="periode_a_l_envers", ecran=None, message=f"période affichée à l'envers : {per[0]} – {per[1]}"))
@@ -316,7 +346,7 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
     from . import protection                    # (15/12, B + H) problèmes refusés par la 2e preuve = simples avis
     pb, muets_ = protection.filtrer(script, pb)
     avis += muets_
-    script["_avis"] = sorted(set(avis))           # avis des contrôles « à l'essai » : gardés dans la fiche, jamais bloquants
+    script["_avis"] = sorted(set(avis) | set(script.get("_avis_texte") or []))   # avis des contrôles « à l'essai » et trous du récit : jamais bloquants
     if hashtags and LC.est_grave(script) and any(LC.hashtag_leger(h) for h in hashtags) \
             and not any(x["regle"] == "hashtag_leger" for x in pb):
         pb.append(dict(regle="hashtag_leger", ecran=None,

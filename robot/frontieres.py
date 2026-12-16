@@ -222,3 +222,25 @@ def boite(geometries, marge=0.12):
     o, e, s, n = min(xs), max(xs), min(ys), max(ys)
     dx, dy = (e - o) * marge + 1, (n - s) * marge + 1
     return [round(max(-180, o - dx), 2), round(max(-80, s - dy), 2), round(min(180, e + dx), 2), round(min(82, n + dy), 2)]
+
+
+def aire_km2(g):
+    """(16/12, vidéo de Rome : l'accroche montrait Rome en 264 av. J.-C. au lieu de son apogée en 117, car l'« empire à son
+    plus grand » était la carte qui avait le plus de TERRITOIRES) : superficie approximative d'une géométrie, en km²."""
+    import math
+    polys = (g or {}).get("coordinates") or []
+    if (g or {}).get("type") == "Polygon":
+        polys = [polys]
+    total = 0.0
+    for poly in polys:
+        for k, anneau in enumerate(poly or []):
+            if len(anneau) < 3:
+                continue
+            lat0 = sum(p[1] for p in anneau) / len(anneau)
+            kx, ky = 111.32 * math.cos(math.radians(lat0)), 110.57
+            a = 0.0
+            for (x1, y1), (x2, y2) in zip(anneau, anneau[1:] + anneau[:1]):
+                a += (x1 * kx) * (y2 * ky) - (x2 * kx) * (y1 * ky)
+            total += abs(a) / 2 * (1 if k == 0 else -1)
+    return max(0.0, total)
+

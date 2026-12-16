@@ -51,15 +51,44 @@ def nom_annee(a):
 AV_JC = r"(?:av(?:ant|\.)?\s*J\.?-?\s*C\.?|avant\s+notre\s+ère|av\.?\s*n\.?\s*è\.?)"
 
 
-def annees_dites(t):
-    """Les années citées dans une phrase, dans l'ordre (« 1206 », « 323 avant J.-C. », « en 1914 »)."""
-    out = []
-    for m in re.finditer(rf"\b(\d{{1,4}})\s*({AV_JC})?", str(t or "")):
-        v, av = int(m.group(1)), m.group(2)
+# (16/12, vidéo de Rome) mots qui annoncent une ANNÉE juste après eux : « en 14 », « dès -264 », « vers l'an 9 »
+INTRO_ANNEE = r"(?:\b(?:en|dès|des|vers|depuis|jusqu'en|jusqu’en|année|l'an|l’an|an|in|by|since)\s+)"
+PAS_UNE_ANNEE = r"\s*(000|km|kilom|m\b|mètres|habitants|soldats|hommes|morts|ans\b|%|millions?|milliers?|°|h\b|heures?|jours?|mois|minutes?)"
+
+
+def annees_negatives_en_clair(t):
+    """(16/12, vidéo de Rome : l'IA avait écrit « En -390, … », « Dès -264, … ») une année avant Jésus-Christ s'écrit
+    « 390 av. J.-C. » à l'écran comme à la voix ; jamais un signe moins (lu « 390 » après J.-C. par le reste du robot :
+    frise « 390 av. J.-C. – 390 », horloge et planches fausses). Seulement après un mot qui annonce une année ou en tête de
+    phrase, jamais devant une unité (« -20 °C », « -5 % »)."""
+    def rempl(m):
         suite = str(t)[m.end():m.end() + 14].lower()
+        if re.match(PAS_UNE_ANNEE, suite):
+            return m.group(0)
+        return f"{m.group(1)}{int(m.group(2))} av. J.-C."
+    return re.sub(rf"((?:^|{INTRO_ANNEE}|\(|,\s))[-−–](\d{{1,4}})\b(?!\s*(?:av|avant)\b)", rempl, str(t or ""), flags=re.I)
+
+
+def annees_dites(t):
+    """Les années citées dans une phrase, dans l'ordre (« 1206 », « 323 avant J.-C. », « en 1914 »).
+    (16/12, Rome) « En -390 » = 390 av. J.-C. ; « En 14, Auguste… » = l'an 14 (une année de moins de 100 n'est lue qu'après
+    un mot qui annonce une année : « en », « dès », « vers », « l'an »…)."""
+    out = []
+    t = str(t or "")
+    for m in re.finditer(rf"(?<![\w,.])([-−–])?(\d{{1,4}})\b\s*({AV_JC})?", t):
+        signe, v, av = m.group(1), int(m.group(2)), m.group(3)
+        suite = t[m.end():m.end() + 14].lower()
+        avant = t[max(0, m.start() - 14):m.start()]
+        annonce = bool(re.search(rf"{INTRO_ANNEE}$", avant, re.I)) or not avant.strip()
         if av:
             out.append(-v)
-        elif 100 <= v <= 2030 and not re.match(r"\s*(000|km|kilom|m\b|mètres|habitants|soldats|hommes|morts|ans\b|%|millions?|milliers?)", suite):
+        elif re.match(PAS_UNE_ANNEE, suite):
+            continue
+        elif signe and annonce and 1 <= v <= 9999:
+            out.append(-v)
+        elif signe:
+            continue
+        elif 100 <= v <= 2030 or (1 <= v < 100 and re.search(rf"{INTRO_ANNEE}$", avant, re.I) and re.match(r"\s*[,.:;]|\s+(apr|ap\.|après)", suite)):
             out.append(v)
     return out
 
@@ -121,7 +150,8 @@ def _ville(v, textes):
 
 def _court(t, n=26):
     from .affichage import couper_au_mot
-    return couper_au_mot(re.sub(r"\s+", " ", str(t or "")).strip().upper(), n)
+    from .phonetique import avec_accents                  # (16/12, Rome) « L'APOGEE » → « L'APOGÉE »
+    return couper_au_mot(avec_accents(re.sub(r"\s+", " ", str(t or "")).strip()).upper(), n)
 
 
 def valider(brut, script, sujet=None, articles=(), journal=print):
@@ -232,8 +262,58 @@ def couvrir(cartes, script, sujet=None):
     return sorted(out, key=lambda c: c["phrases"][0])
 
 
+def pas_d_avenir(cartes, script, journal=print):
+    """(16/12, vidéo de Rome : la carte de -27 montrée pendant « en -32, guerres civiles ») une carte ne montre jamais un
+    état PLUS TARDIF que l'année dite dans sa phrase : les phrases d'avant l'année de la carte reçoivent leur propre carte,
+    à l'année qu'elles disent (territoires gardés s'ils existent à cette date, sinon remplis d'après le sujet)."""
+    ph = script["phrases"]
+    out = []
+    for c in cartes:
+        an = c.get("annee") if isinstance(c.get("annee"), int) else c.get("carte")
+        if not isinstance(an, int):
+            out.append(c); continue
+        avant = []
+        for k in c["phrases"]:
+            dites = annees_dites(ph[k].get("ecrit") or "") if 0 <= k < len(ph) else []
+            if dites and max(dites) < an:
+                avant.append((k, max(dites)))
+            else:
+                break
+        if not avant or len(avant) == len(c["phrases"]):
+            if avant:                                # toute la carte est « dans le futur » : on la ramène à son année
+                a0 = avant[0][1]
+                c = dict(c, annee=a0, carte=F.annee_proche(a0))
+                journal(f"  🗺️ carte ramenée à {nom_annee(a0)} (l'année dite dans sa phrase)")
+            out.append(c); continue
+        a0 = avant[0][1]
+        try:
+            existants = set(F.noms(F.annee_proche(a0)))
+        except Exception:
+            existants = set()
+        terr = [dict(t) for t in c.get("territoires", []) if t.get("nom") in existants]
+        out.append(dict(c, phrases=[k for k, _ in avant], annee=a0, carte=F.annee_proche(a0), territoires=terr,
+                        fleches=[], etiquette=""))
+        out.append(dict(c, phrases=[k for k in c["phrases"] if k not in {k for k, _ in avant}]))
+        journal(f"  🗺️ carte de {nom_annee(an)} coupée : {len(avant)} phrase(s) d'avant ({nom_annee(a0)}) ont leur carte")
+    return out
+
+
 def _vide(c):
     return not (c.get("territoires") or c.get("villes") or c.get("fleches"))
+
+
+def _aire_du_sujet(c, sujet):
+    """Superficie (km²) des territoires du SUJET sur une carte (mots-clés du sujet ; sinon le 1er territoire de la carte) :
+    l'apogée est la carte où l'empire est le plus GRAND, pas celle qui a le plus de territoires."""
+    noms = [t.get("nom") for t in c.get("territoires") or [] if t.get("nom")]
+    cles = [str(k).lower() for k in (sujet or {}).get("cles") or []]
+    du_sujet = [n for n in noms if any(k in n.lower() for k in cles)] or noms[:1]
+    if not du_sujet or c.get("annee") is None:
+        return 0.0
+    try:
+        return sum(F.aire_km2(g) for g in F.formes(c["annee"], du_sujet).values())
+    except Exception:
+        return 0.0
 
 
 def remplir_vides(cartes, script, sujet=None, journal=print):
@@ -253,7 +333,7 @@ def remplir_vides(cartes, script, sujet=None, journal=print):
     if len(ph) >= 3 and cartes and not annees_dites(ph[0].get("ecrit") or ""):
         plein = [c for c in cartes if not _vide(c) and 0 not in c["phrases"]]
         if plein:
-            apogee = max(plein, key=lambda c: (len(c.get("territoires") or []), c.get("annee") or 0))
+            apogee = max(plein, key=lambda c: (_aire_du_sujet(c, sujet), len(c.get("territoires") or []), c.get("annee") or 0))
             premiere = next((c for c in cartes if 0 in c["phrases"]), None)
             if premiere is not None and (_vide(premiere) or premiere is not apogee):
                 premiere["phrases"] = [k for k in premiere["phrases"] if k != 0]
@@ -366,6 +446,35 @@ def _globe_voulu():
         return True
 
 
+def _racines(t, n=4):
+    return {m[:n] for m in re.findall(r"[a-z]{4,}", _plat(t))} - {"dans", "pour", "avec", "sous", "plus", "tout", "toute"}
+
+
+def phrase_de_l_etiquette(etiq, ks, ph):
+    """(16/12, vidéo de Rome : « LA FONDATION DE L'EMPIRE » affichée pendant « en -32, guerres civiles ») l'étiquette d'une
+    carte va sur la phrase de la carte qui partage le plus de mots avec elle ; aucune = l'étiquette n'est pas affichée."""
+    r = _racines(etiq)
+    if not r:
+        return None
+    best, score = None, 0
+    for k in ks:
+        if 0 <= k < len(ph):
+            sc = len(r & _racines(ph[k].get("ecrit") or ""))
+            if sc > score:
+                best, score = k, sc
+    return best
+
+
+def sans_doublon_de_nom(formes, points):
+    """(16/12, vidéo de Rome : « Rome » (la ville) et « ROME » (le territoire) l'un sous l'autre) un territoire qui porte
+    le nom d'une ville affichée perd son étiquette."""
+    villes = {_plat(v.get("nom")) for v in points}
+    for f in formes:
+        if _plat(f.get("etiquette")) in villes:
+            f["etiquette"] = ""
+    return formes
+
+
 def storyboard(cartes, script, titre="", zone="", source=""):
     """La réalisation (même forme que les autres : realisateur.pour_rendu la met en secondes)."""
     ph = script["phrases"]
@@ -424,7 +533,11 @@ def storyboard(cartes, script, titre="", zone="", source=""):
                   parchemin=style == "parchemin", nuit=False, inclinaison=16,
                   fond_carte="relief" if style == "relief" else "satellite",
                   depart_zoom=1.7 if premiere else 1.0, zoom_duree=2.4 if premiere else 1.6, marge=1.12,
-                  etiquettes=[dict(texte=c["etiquette"], phrase=c["phrases"][0])] if c.get("etiquette") else [])
+                  etiquettes=[])
+        k_et = phrase_de_l_etiquette(c.get("etiquette") or "", c["phrases"], ph)
+        if k_et is not None:
+            sc["etiquettes"] = [dict(texte=c["etiquette"], phrase=k_et)]
+        sans_doublon_de_nom(sc["formes"], sc["points"])
         if cadre:
             sc["cadre"] = cadre
         if cadre_avant and cadre and cadre_avant != cadre:
@@ -454,7 +567,7 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         for k in c["phrases"]:
             pt = (script.get("_portraits") or {}).get(str(k))
             if pt:
-                sc["portrait"] = dict(pt, a=0.5)
+                sc["portrait"] = dict(pt, a=0.5, phrase=k)
                 sc.setdefault("credits", []).append(pt.get("credit") or "Portraits : Wikimedia Commons (domaine public)")
                 break
         scenes.append(sc)
@@ -564,6 +677,7 @@ def realiser(script, articles=(), journal=print, sujet=None):
     except Exception as e:
         journal(f"  🗺️ cartographe indisponible ({str(e)[:80]}) : cartes d'après les années du texte")
     cartes = couvrir(cartes, script, sujet)
+    cartes = pas_d_avenir(cartes, script, journal)
     cartes = remplir_vides(cartes, script, sujet, journal)
     try:
         franciser(cartes, journal)

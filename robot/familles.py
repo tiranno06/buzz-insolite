@@ -142,10 +142,17 @@ def motif(famille):
     return r"\b(?:" + m + ")" if m else r"(?!x)x"
 
 
+NICHES_FAMILLES = {"histoire": "histoire", "et_si": "science"}
+
+
 def famille_verifiee(famille_ia, script_ou_sujet):
     """La famille donnée par l'IA n'est gardée que si les mots du texte la soutiennent (ou si le texte ne dit rien de plus
     précis) ; sinon la famille d'après les mots (06/12, Fort Hood : exécution d'un tireur classée « animal » par l'IA)."""
     d = script_ou_sujet or {}
+    # (16/12, vidéo de Rome classée « incendie_explosion » à cause de « flammes gauloises » et « brûle Rome ») : une vidéo
+    # des niches garde la famille de sa niche, jamais une famille de l'actualité devinée d'après les mots
+    if d.get("format") in NICHES_FAMILLES:
+        return NICHES_FAMILLES[d["format"]]
     texte = " ".join([str(d.get("titre") or ""), str(d.get("resume") or "")] +
                      [str(p.get("ecrit") or "") for p in d.get("phrases") or [] if isinstance(p, dict)]).lower()
     par_mots = famille_du_texte(texte)

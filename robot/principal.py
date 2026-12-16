@@ -221,13 +221,24 @@ def remettre_apres_remise(base, sujets, refaire=None, etape=None):
     for d in demandes:
         inputs = {k: v for k, v in dict({k: v for k, v in base.items() if k in ("format",)}, **d, nombre="1",
                                        origine=f"ia_epuisees {n + 1}").items() if v}
-        credits.mettre_en_attente(inputs, "IA gratuites épuisées pour aujourd'hui", pas_avant=credits.prochaine_remise())
+        if ia.epuisees_pour_la_journee():
+            credits.mettre_en_attente(inputs, "IA gratuites épuisées pour aujourd'hui", pas_avant=credits.prochaine_remise())
+        else:
+            # (16/12, Rome du 15/12 : arrêtée « pour aujourd'hui » alors qu'aucune limite du JOUR n'avait été vue — Gemini
+            # 503 « forte demande », Mistral limite à la minute, une réponse sans JSON) : nouvel essai dans 1 heure
+            credits.mettre_en_attente(inputs, "IA gratuites saturées un moment", pas_avant=credits.dans_minutes(60))
         out.append(inputs)
     return out
 
 
 MESSAGE_IA_EPUISEES = ("IA gratuites épuisées pour aujourd'hui (limites du jour atteintes) : création arrêtée, "
                        "elle repartira toute seule demain après 9 h 05, quand les IA auront de nouveau tout leur crédit")
+MESSAGE_IA_SATUREES = ("IA gratuites saturées un moment (aucune limite du jour atteinte) : création arrêtée, "
+                       "elle repartira toute seule dans 1 heure")
+
+
+def message_ia():
+    return MESSAGE_IA_EPUISEES if ia.epuisees_pour_la_journee() else MESSAGE_IA_SATUREES
 
 
 def temoins_resume(v):
@@ -271,6 +282,11 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     CH.ajouter_article(script, journal)
     coherence.sans_markdown(script, journal)
     coherence.decouper(script, journal)
+    from .histoire import annees_negatives_en_clair     # (16/12, Rome) « En -390 » → « En 390 av. J.-C. » (écran et voix)
+    for p in script.get("phrases") or []:
+        for k in ("ecrit", "voix"):
+            if p.get(k):
+                p[k] = annees_negatives_en_clair(p[k])
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
     liste_controle.nettoyer(script, articles_, journal)
@@ -279,8 +295,10 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
         B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True, solution="LanguageTool + IA")
     script["question"] = coherence.question_finale(script) if hasattr(coherence, "question_finale") else script.get("question")
     for f in CH.problemes(script, articles_, format_):
-        if f["grave"]:
+        if f["grave"] and f["code"] not in CH.POUR_LA_REECRITURE:
             B.ouvrir("texte", f"phrase {f['phrase']} : {f['texte']}", f["phrase"], "grave")
+        elif f["grave"]:                                # (16/12) trou majeur : signalé à l'auteur, jamais bloquant
+            script.setdefault("_avis_texte", []).append(f"écran {f['phrase'] + 1} : {f['texte']}")
     lec = (script.get("_recit") or {}).get("lecture") or {}
     if lec.get("note") is not None:
         B.ajouter("texte", f"lecteur ({lec.get('par')}) : {lec['note']}/10", corrige=lec["note"] >= recit.NOTE_MIN,
@@ -1195,8 +1213,8 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
                 break
             except IAEpuisees as e:
                 IA_EPUISEES.append(s.get("id"))
-                avancement.finir(False, MESSAGE_IA_EPUISEES)
-                noter(f"⏸️ « {s['titre']} » : {MESSAGE_IA_EPUISEES} ({str(e)[:100]})", "attention")
+                avancement.finir(False, message_ia())
+                noter(f"⏸️ « {s['titre']} » : {message_ia()} ({str(e)[:100]})", "attention")
                 return faites
             except Exception as e:
                 traceback.print_exc()
@@ -1313,8 +1331,8 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
             nv = fabriquer(sujet, R, 1, 1, journal, v.get("format") or "buzz", secours=tentative == 3, etat=etat)
             break
         except IAEpuisees:
-            avancement.finir(False, MESSAGE_IA_EPUISEES)
-            noter(f"⏸️ Refaire « {v['titre']} » : {MESSAGE_IA_EPUISEES} (l'ancienne vidéo est gardée)", "attention")
+            avancement.finir(False, message_ia())
+            noter(f"⏸️ Refaire « {v['titre']} » : {message_ia()} (l'ancienne vidéo est gardée)", "attention")
             remettre_apres_remise({}, [], refaire=v["id"], etape=etape)
             return GARDEE
         except Exception as e:

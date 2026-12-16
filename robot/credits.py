@@ -135,6 +135,14 @@ def prochaine_remise(maintenant=None):
     return cible.isoformat(timespec="minutes")
 
 
+def dans_minutes(n, maintenant=None):
+    """L'heure (ISO, heure de Paris) dans n minutes."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    now = (maintenant or datetime.now(ZoneInfo("Europe/Paris")))
+    return (now + timedelta(minutes=n)).isoformat(timespec="minutes")
+
+
 def limite_du_jour(detail):
     """Vrai si au moins une IA est bloquée par sa limite DU JOUR (attendre 15 min ne servirait à rien)."""
     return any("jour" in str((d or {}).get("raison") or "") for d in (detail or {}).values())

@@ -106,12 +106,7 @@ def depuis_wikidata(titres, lire=None):
             return []
         q = urllib.parse.urlencode(dict(action="wbgetentities", ids="|".join(dict.fromkeys(ids[:40])), props="claims|labels",
                                         languages="fr|en", format="json"))
-        if lire:
-            d = lire(f"{W.API}?{q}")
-        else:
-            req = urllib.request.Request(f"{W.API}?{q}", headers={"User-Agent": W.UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                d = json.loads(r.read().decode("utf-8"))
+        d = lire(f"{W.API}?{q}") if lire else W.lire_api(f"{W.API}?{q}")
         out = []
         for e in (d.get("entities") or {}).values():
             lab = ((e.get("labels") or {}).get("fr") or (e.get("labels") or {}).get("en") or {}).get("value")
@@ -128,27 +123,62 @@ def depuis_wikidata(titres, lire=None):
         return []
 
 
-def squelette(sujet, articles, lire=None):
-    """Liste datée (15 au plus) des événements marquants du sujet, triée par année, sans doublon d'année proche."""
-    cle = (str((sujet or {}).get("titre")), len(articles or []), sum(len(str(a.get("texte") or "")) for a in articles or []))
+def depuis_dossier(dossier, debut=None, fin=None):
+    """(16/12, vidéo de Rome : le récit sautait de 264 à 32 av. J.-C. sans un mot des guerres puniques ni de César, que le
+    squelette ne connaissait pas) : la CHRONOLOGIE du dossier du sujet (une grande IA a lu toutes les sources et noté les
+    étapes datées) = les événements MAJEURS du sujet."""
+    from .histoire import annees_dites
+    out = []
+    for c in (dossier or {}).get("chronologie") or []:
+        ans = annees_dites(str(c.get("quand") or "")) or annees_dites(str(c.get("fait") or ""))
+        if not ans or not str(c.get("fait") or "").strip():
+            continue
+        an = ans[0]
+        if (debut is not None and an < debut - 50) or (fin is not None and an > fin + 50):
+            continue
+        out.append(dict(annee=an, nom=_court(str(c["fait"])), source="dossier", majeur=True))
+    return out
+
+
+def importance(x, bas):
+    """Combien de fois les noms propres de l'événement reviennent dans les sources (un grand tournant est cité partout)."""
+    noms = [m.lower() for m in re.findall(r"[A-ZÀ-Ý][\w'’-]{4,}", str(x.get("nom") or "")) if m.lower() not in COMMUNS]
+    return max([bas.count(n) for n in noms] or [0])
+
+
+def squelette(sujet, articles, lire=None, dossier=None):
+    """Liste datée (15 au plus) des événements marquants du sujet, triée par année, sans doublon d'année proche.
+    (16/12) les plus IMPORTANTS sont gardés (chronologie du dossier, puis noms les plus cités dans les sources), pas les plus
+    répartis dans le temps (Rome : « bataille de Bovianum » gardée, guerres puniques et César oubliés)."""
+    cle = (str((sujet or {}).get("titre")), len(articles or []), sum(len(str(a.get("texte") or "")) for a in articles or []),
+           len((dossier or {}).get("chronologie") or []))
     if cle in CACHE and lire is None:
         return CACHE[cle]
     debut, fin = (sujet or {}).get("debut"), (sujet or {}).get("fin")
-    tous = (depuis_wikidata((sujet or {}).get("wiki_fr") or [], lire) + batailles(articles, debut, fin) +
-            depuis_sources(articles, debut, fin))
-    tous.sort(key=lambda x: (x["annee"], x["source"] != "Wikidata"))
+    tous = (depuis_dossier(dossier, debut, fin) + depuis_wikidata((sujet or {}).get("wiki_fr") or [], lire) +
+            batailles(articles, debut, fin) + depuis_sources(articles, debut, fin))
+    rang = {"dossier": 0, "Wikidata": 1}
+    tous.sort(key=lambda x: (x["annee"], rang.get(x["source"], 2)))
     out = []
-    for x in tous:                                         # deux dates à 2 ans près = le même événement (Wikidata gardé)
+    for x in tous:                                         # deux dates à 2 ans près = le même événement (dossier, Wikidata gardés)
         k = next((k for k, y in enumerate(out) if abs(x["annee"] - y["annee"]) <= 2), None)
         if k is None:
             out.append(x)
-        elif x["source"] == "Wikidata" and out[k]["source"] != "Wikidata":
+        elif rang.get(x["source"], 2) < rang.get(out[k]["source"], 2):
             out[k] = x
-    if len(out) > MAXI:                                    # garder les plus répartis dans le temps (Wikidata d'abord)
-        pas = len(out) / MAXI
-        out = [out[int(k * pas)] for k in range(MAXI)]
+    bas = " ".join(str(a.get("texte") or "") for a in articles or []).lower()
+    for x in out:
+        x["poids"] = importance(x, bas)
+        if x["source"] != "dossier" and x["poids"] >= MAJEUR_CITATIONS:
+            x["majeur"] = True
+    if len(out) > MAXI:
+        garder = sorted(out, key=lambda x: (not x.get("majeur"), -x["poids"]))[:MAXI]
+        out = [x for x in out if x in garder]
     CACHE[cle] = out
     return out
+
+
+MAJEUR_CITATIONS = 6        # un nom cité 6 fois au moins dans les sources = un événement majeur
 
 
 def ecrire_annee(a):
@@ -182,6 +212,7 @@ def trous(script, sq):
             continue
         sautes = [x for x in sq if a + 2 < x["annee"] < b - 2 and not _dit(x["nom"], texte)]
         if sautes:
+            sautes.sort(key=lambda x: (not x.get("majeur"), -(x.get("poids") or 0)))
             out.append((i1, a, b, sautes[:3]))
     return out
 

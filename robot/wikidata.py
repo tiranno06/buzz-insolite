@@ -13,6 +13,7 @@ import os
 import re
 import unicodedata
 import urllib.parse
+import urllib.error
 import urllib.request
 
 API = "https://www.wikidata.org/w/api.php"
@@ -41,6 +42,25 @@ def _annee(snak):
         return None
 
 
+def lire_api(url):
+    """(16/12, Rome du 15/12 : « Wikidata illisible (429 Too Many Requests) », squelette et dates non vérifiés) : 4 essais,
+    l'attente demandée par Wikidata (Retry-After) respectée."""
+    import time
+    for k in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or k == 3:
+                raise
+            try:
+                attente = int((e.headers or {}).get("Retry-After") or 0)
+            except (TypeError, ValueError):
+                attente = 0
+            time.sleep(min(60, max(attente, (8, 20, 40)[k])))
+
+
 def _lire(titres, lire=None):
     """Entités Wikidata des pages Wikipédia FR (50 au plus par appel)."""
     titres = [t for t in dict.fromkeys(str(x).strip() for x in titres) if t][:50]
@@ -48,12 +68,7 @@ def _lire(titres, lire=None):
         return {}
     q = urllib.parse.urlencode(dict(action="wbgetentities", sites="frwiki", titles="|".join(titres), props="claims|labels|aliases",
                                     languages="fr|en", format="json"))   # (12/12) « normalize » : 1 seul titre permis
-    if lire:
-        d = lire(f"{API}?{q}")
-    else:
-        req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            d = json.loads(r.read().decode("utf-8"))
+    d = lire(f"{API}?{q}") if lire else lire_api(f"{API}?{q}")
     if d.get("error"):              # (12/12, Mongols r2 : erreur muette → « 0 entité datée » sans explication)
         raise RuntimeError(f"Wikidata : {d['error'].get('info') or d['error']}")
     return d.get("entities") or {}

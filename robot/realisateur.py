@@ -849,6 +849,15 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                 k = e0.get("phrase") if isinstance(e0, dict) else None   # une étiquette de carte s'efface à la fin de SA phrase
                 if str(k).isdigit() and int(k) + 1 < len(debuts) and debuts[int(k) + 1] < b - 0.3:
                     e["z"] = round(max(e["a"] + 1.0, debuts[int(k) + 1] - a), 2)
+        pt = s.get("portrait")
+        if anim.get("style") == "histoire" and isinstance(pt, dict) and str(pt.get("phrase")).isdigit():
+            # (16/12, Rome : le portrait de Marc Antoine restait pendant « Octave reçoit le titre d'Auguste ») : le portrait
+            # apparaît sur SA phrase et s'efface à la fin de celle-ci
+            k = int(pt["phrase"])
+            pt = dict(pt, a=quand(k) + 0.2)
+            if k + 1 < len(debuts) and debuts[k + 1] < b - 0.3:
+                pt["z"] = round(max(pt["a"] + 1.5, debuts[k + 1] - a), 2)
+            s["portrait"] = pt
         if sc["type"] in ("explication", "calque"):     # (05/12) planches du motion design plein écran : phrases → secondes
             pls = []
             for pl in sc.get("planches") or []:
