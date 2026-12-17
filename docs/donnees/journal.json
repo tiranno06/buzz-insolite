@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-17T19:58:58+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Et si la Lune disparaissait d'un coup ? » (88 s, 13 écrans illustrés) — à regarder puis cocher « À publier »"
+  },
+  {
    "date": "2026-12-17T10:47:25+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : cerebras, cloudflare, zai · 1/2 vidéos publiables du 1er coup (50%, objectif 80%)"
