@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-17T09:15:31+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-16T15:18:51+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : cerebras, cloudflare, zai · 1/2 vidéos publiables du 1er coup (50%, objectif 80%)"
