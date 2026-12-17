@@ -1,6 +1,153 @@
 {
  "videos": [
   {
+   "id": "20261217-205029-1",
+   "tag": "v-20261217-205029-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-205029-1/buzz-20261217-205029-1.mp4",
+   "titre": "Alexandre le Grand : l'empire éclair",
+   "accroche": "ADO CONQUIERT EMPIRE",
+   "sujet_id": "histoire-41093c5e8a",
+   "sujet": "Alexandre le Grand : le plus grand empire en 11 ans",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "⚔️ En onze ans, Alexandre transforme le monde antique. Découvre son ascension fulgurante.",
+   "question": "Quel héritage cet empire fugace a-t-il laissé sur le monde ?",
+   "hashtags": [
+    "#alexandre",
+    "#empire",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 87.1,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Alexandre le Grand",
+     "lien": "https://fr.wikipedia.org/wiki/Alexandre_le_Grand"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Bilan du règne d'Alexandre le Grand",
+     "lien": "https://fr.wikipedia.org/wiki/Bilan_du_r%C3%A8gne_d%27Alexandre_le_Grand"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Wars of Alexander the Great",
+     "lien": "https://en.wikipedia.org/wiki/Wars_of_Alexander_the_Great"
+    }
+   ],
+   "verification": null,
+   "verifie": false,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "epique",
+   "categorie": "histoire",
+   "texte": [
+    "Un adolescent macédonien conquiert l’Empire perse en onze ans.",
+    "Et tout commence quand il hérite du trône de son père.",
+    "En 356 av. J.-C., Alexandre naît à Pella, fils de Philippe.",
+    "En été 336 av. J.-C., il succède à Philippe et devient roi.",
+    "En 334 av. J.-C., il franchit l’Hellespont et bat les satrapes au Granique.",
+    "En 333 av. J.-C., il défait Darius à Issos, ouvrant la Perse.",
+    "En 332 av. J.-C., il siège Tyr, se rend en Égypte et devient pharaon.",
+    "En 331 av. J.-C., il fonde Alexandrie, porte-feuille de la culture hellénistique.",
+    "En 331 av. J.-C., il écrase Darius à Gaugamèles, conquérant tout l’empire perse.",
+    "En 330 av. J.-C., il entre triomphalement à Babylone, puis brûle Persépolis.",
+    "En 326 av. J.-C., il bat Porus à l’Hydaspe, mais ses troupes refusent d’avancer.",
+    "En 324 av. J.-C., il célèbre les noces de Suse, mariant Grecs et Asiatiques.",
+    "En 323 av. J.-C., il meurt à Babylone, laissant un empire sans successeur.",
+    "En 322 av. J.-C., les diadoques s’affrontent, déchirant l’empire.",
+    "Quel héritage cet empire fugace a-t-il laissé sur le monde ? Dis-le en commentaire !"
+   ],
+   "famille": "histoire",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-17T22:08:31+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 4,
+     "refus": 1,
+     "erreurs": 2
+    },
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "75",
+     "limite_demandes": "100",
+     "restant_mots": "913"
+    },
+    "mistral": {
+     "appels": 1,
+     "refus": 15,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "openrouter": {
+     "appels": 12,
+     "refus": 4,
+     "erreurs": 2
+    }
+   },
+   "fabrication_s": 4682,
+   "controles": {
+    "note": 100,
+    "lignes": [],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 0,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 86900,
+   "durees": {
+    "articles": 2,
+    "ecriture": 25,
+    "texte": 1186,
+    "images": 21,
+    "voix": 1043,
+    "montage": 2061,
+    "controle_final": 161,
+    "regles": 76,
+    "chef": 24,
+    "reparation": 0,
+    "rangement": 82
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261217-205029-1.json"
+  },
+  {
    "id": "20261217-204820-1",
    "tag": "v-20261217-204820-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-204820-1/buzz-20261217-204820-1.mp4",
