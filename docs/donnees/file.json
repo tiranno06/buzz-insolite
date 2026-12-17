@@ -1,6 +1,217 @@
 {
  "videos": [
   {
+   "id": "20261217-191043-1",
+   "tag": "v-20261217-191043-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-191043-1/buzz-20261217-191043-1.mp4",
+   "titre": "Et si le supervolcan de Yellowstone se réveillait ?",
+   "accroche": "Un réveil qui bouleverserait le monde",
+   "sujet_id": "et_si-e97d927603",
+   "sujet": "Et si le supervolcan de Yellowstone se réveillait ?",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "Imaginez le supervolcan de Yellowstone qui passe de l'état endormi à une superéruption. En suivant le déroulement du phénomène, de la première pression magmatique jusqu'aux conséquences climatiques planétaires, cette vidéo explore les scénarios scientifiques basés sur les données du parc et les recherches récentes. Le tout en motion-design, en 70-85 secondes, pour comprendre les risques et la surveillance actuelle.",
+   "question": "Pensez-vous que le monde pourrait survivre à une telle superéruption ?",
+   "hashtags": [
+    "#yellowstone",
+    "#supervolcan",
+    "#etsi",
+    "#science",
+    "#apprendresurtiktok"
+   ],
+   "duree": 108.4,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Caldeira de Yellowstone",
+     "lien": "https://fr.wikipedia.org/wiki/Caldeira_de_Yellowstone"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Supervolcan",
+     "lien": "https://fr.wikipedia.org/wiki/Supervolcan"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Yellowstone Caldera",
+     "lien": "https://en.wikipedia.org/wiki/Yellowstone_Caldera"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Supervolcano",
+     "lien": "https://en.wikipedia.org/wiki/Supervolcano"
+    }
+   ],
+   "verification": null,
+   "verifie": false,
+   "credits": [],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "écran 16 : « vous » au lieu de « tu »",
+    "question : « vous » au lieu de « tu »",
+    "description : « vous » au lieu de « tu »",
+    "2 questions dans la vidéo (une seule, à la fin)",
+    "une seule question, à la fin (phrase 15)"
+   ],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
+   "format": "et_si",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "et_si",
+   "texte": [
+    "Et si le supervolcan de Yellowstone se réveillait ?",
+    "Une seconde plus tard, la pression magmatique augmenterait légèrement, selon les expériences de l'ESRF.",
+    "En une minute, de petites secousses seraient détectées par les 1 000 à 2 000 sismographes du parc.",
+    "Après une heure, les geysers augmenteraient leur activité, signe d’un réchauffement de la chambre magmatique.",
+    "Dans un jour, le sol gonflerait d’environ un mètre, comme observé entre 1923 et 1985.",
+    "Après une semaine, les capteurs thermiques enregistreraient une hausse de température de plusieurs degrés.",
+    "Un mois plus tard, la chambre magmatique pourrait rompre la croûte par poussée d’Archimède, selon les scientifiques.",
+    "Après trois mois, une éruption VEI-8 libérerait plus de 1 000 km³ de cendres, comme les précédentes superéruptions.",
+    "En six mois, les cendres couvriraient les États-Unis d’un centimètre, détruisant végétation et faune locales.",
+    "Après un an, les vents transporteraient la poussière à l’échelle du continent, perturbant l’agriculture.",
+    "Cinq ans plus tard, les gaz volcaniques réduiraient la température globale d’environ dix degrés, d’après les modèles climatiques.",
+    "Dans une décennie, les étés seraient plus courts, les récoltes mondiales chuteraient, selon les scientifiques.",
+    "Après cent ans, la biosphère terrestre subirait une perte de biodiversité comparable à une extinction massive.",
+    "Aujourd’hui, les scientifiques surveillent constamment le volcan avec des réseaux sismiques et des analyses de gaz.",
+    "Si les signes augmentaient, les autorités prépareraient des plans d’évacuation, mais aucune alerte n’est prévue.",
+    "Pensez-vous que le monde pourrait survivre à une telle superéruption ? Dis-le en commentaire !"
+   ],
+   "famille": "science",
+   "histoire": {
+    "faits": 1,
+    "montres": 0
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-17T20:43:19+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 7,
+     "refus": 1,
+     "erreurs": 3
+    },
+    "groq": {
+     "appels": 3,
+     "refus": 3,
+     "erreurs": 4,
+     "restant_demandes": "76",
+     "limite_demandes": "100",
+     "restant_mots": "42"
+    },
+    "mistral": {
+     "appels": 12,
+     "refus": 78,
+     "erreurs": 0,
+     "restant_minute": "1"
+    },
+    "openrouter": {
+     "appels": 7,
+     "refus": 10,
+     "erreurs": 2
+    }
+   },
+   "fabrication_s": 5556,
+   "controles": {
+    "note": 15,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte un peu court (environ 9 s)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "vidéo finie de 108 s"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 16,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 31,
+      "gravite": "grave",
+      "probleme": "écran 16 : « vous » au lieu de « tu »",
+      "corrige": false,
+      "essais": 1,
+      "code": "tutoiement"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "description : « vous » au lieu de « tu »",
+      "corrige": false,
+      "essais": 2,
+      "code": "tutoiement"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 15)",
+      "corrige": false,
+      "essais": 1
+     }
+    ],
+    "sautes": [],
+    "corriges": 1,
+    "restants": 4,
+    "graves_restants": 4
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 108200,
+   "durees": {
+    "articles": 0,
+    "ecriture": 119,
+    "texte": 1675,
+    "images": 8,
+    "voix": 714,
+    "montage": 700,
+    "controle_final": 1588,
+    "regles": 659,
+    "chef": 15,
+    "reparation": 0,
+    "rangement": 64
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 26.8 s : « ENVIRON » passe sous les boutons de TikTok (à droite)",
+    "à 40.4 s : « CHAMBRE » passe sous les boutons de TikTok (à droite)",
+    "à 40.4 s : « MAGMATIQUE » passe sous les boutons de TikTok (à droite)",
+    "à 6.6 s : « PRESSION » passe sous les boutons de TikTok (à droite)",
+    "à 6.6 s : « SECONDE » passe sous les boutons de TikTok (à droite)",
+    "à 61.5 s : « POUSSIÈRE » passe sous les boutons de TikTok (à droite)",
+    "à 68.6 s : « réduction de la température globale » passe sous les boutons de TikTok (à droite)",
+    "à 75.9 s : « COURTS » passe sous les boutons de TikTok (à droite)",
+    "à 75.9 s : « DÉCENNIE » passe sous les boutons de TikTok (à droite)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261217-191043-1.json"
+  },
+  {
    "id": "20261217-190955-1",
    "tag": "v-20261217-190955-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-190955-1/buzz-20261217-190955-1.mp4",
