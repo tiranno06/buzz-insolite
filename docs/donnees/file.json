@@ -1,6 +1,165 @@
 {
  "videos": [
   {
+   "id": "20261217-204820-1",
+   "tag": "v-20261217-204820-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-204820-1/buzz-20261217-204820-1.mp4",
+   "titre": "La chute de l'Empire romain d'Occident",
+   "accroche": "ROME EN RUINES",
+   "sujet_id": "histoire-8d33f3f492",
+   "sujet": "La chute de l'Empire romain d'Occident",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "⚔️ De la splendeur à la désintégration, découvre les étapes de la chute de Rome.",
+   "question": "La chute fut-elle brutale ou transformation lente ?",
+   "hashtags": [
+    "#rome",
+    "#chute",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 78.8,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Déclin de l'Empire romain d'Occident",
+     "lien": "https://fr.wikipedia.org/wiki/D%C3%A9clin_de_l%27Empire_romain_d%27Occident"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Fall of the Western Roman Empire",
+     "lien": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire"
+    }
+   ],
+   "verification": null,
+   "verifie": false,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Voies romaines : Itiner-e (CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [
+    "écran 2 : rien de ce qui est dit n'est montré à l'écran"
+   ],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "histoire",
+   "texte": [
+    "Un empire s’étend sur trois continents avant de s’effondrer.",
+    "Et tout commence avec un jeune empereur chassé.",
+    "En 250, l’Empire endure de multiples guerres civiles sanglantes.",
+    "En 306, Constantin le Grand réunit brièvement l’Empire romain.",
+    "En 313, il proclame la tolérance officielle du christianisme.",
+    "En 337, les impôts s’effondrent, les provinces se rebellent.",
+    "En 350, les pirates désertent, les villas d’Armorique sont vides.",
+    "En 376, les Goths franchissent le Danube, fuyant les Huns.",
+    "En 395, Théodose meurt, l’Empire se divise en deux.",
+    "En 405, des milliers de barbares traversent le Rhin, envahissent la Gaule.",
+    "En 410, Alaric pille Rome, la ville pleure son sang.",
+    "En 450, le petit âge glaciaire refroidit les récoltes, affaiblissant Rome.",
+    "En 468, la bataille du cap Bon échoue, les Romains reculent.",
+    "En 4 septembre 476, Odoacre dépose Romulus Augustule, renvoie les insignes.",
+    "En 535, Justinien lance la reconquête, rêvant de restaurer l’Occident.",
+    "La chute fut-elle brutale ou transformation lente ? Dis-le en commentaire !"
+   ],
+   "famille": "histoire",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-17T21:48:37+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 4,
+     "refus": 1,
+     "erreurs": 3
+    },
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "76",
+     "limite_demandes": "100",
+     "restant_mots": "1239"
+    },
+    "mistral": {
+     "appels": 1,
+     "refus": 22,
+     "erreurs": 0,
+     "restant_minute": "0"
+    },
+    "openrouter": {
+     "appels": 13,
+     "refus": 2,
+     "erreurs": 2
+    }
+   },
+   "fabrication_s": 3617,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "regles",
+      "ecran": 17,
+      "gravite": "grave",
+      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1,
+      "code": "non_montre"
+     }
+    ],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 78600,
+   "durees": {
+    "articles": 0,
+    "ecriture": 71,
+    "texte": 1260,
+    "images": 12,
+    "voix": 953,
+    "montage": 719,
+    "controle_final": 178,
+    "regles": 220,
+    "chef": 94,
+    "reparation": 0,
+    "rangement": 104
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 37.5 s : « EMPIRE DIVISÉ » et « THÉODOSE » se chevauchent"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261217-204820-1.json"
+  },
+  {
    "id": "20261217-191043-1",
    "tag": "v-20261217-191043-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-191043-1/buzz-20261217-191043-1.mp4",
