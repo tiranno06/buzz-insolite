@@ -352,7 +352,10 @@ VIDES = set(("avec dans pour plus cette leur leurs sont etait etaient avoir etre
              "depuis apres avant entre sous selon comme mais dont encore alors ainsi tres bien meme quand deja chez vers "
              "contre pendant aujourd hier demain toujours jamais plusieurs autre autres question cela celui celle ceux "
              "avait avaient seront serait sera peut peuvent doit doivent devait pourrait pourraient semble nombreux "
-             "nombreuses certains certaines quelque quelques notamment egalement desormais encore").split())
+             "nombreuses certains certaines quelque quelques notamment egalement desormais encore "
+             # (18/12, essais du studio : « POURTANT QUERELLES », « ET » en très grand) : mots de liaison jamais à l'écran
+             "pourtant cependant toutefois neanmoins donc ensuite puis enfin aussitot soudain alors").split())
+LIAISONS = set("et ou mais donc or ni car si puis alors enfin ensuite pourtant cependant toutefois neanmoins aussitot".split())
 
 
 def elements(phrase):
@@ -514,6 +517,10 @@ def raison_refus(pl, script):
             return "contraste qui ne vient pas du texte"
         if pl.get("conclusion") and not _vient_du(pl["conclusion"], tout, 0.6):
             pl["conclusion"] = ""
+        # (18/12, Lune : « POUR LE VIVANT » en très grand) : une conclusion porte un vrai mot fort, jamais un bout de phrase
+        if pl.get("conclusion") and (not any(_mot_fort(w) for w in re.findall(r"[A-Za-zÀ-ÿ’'-]+", pl["conclusion"]))
+                                     or re.match(r"(?i)(?:pour|de|du|des|le|la|les|à|au|aux|en|et|sur|par)\b", pl["conclusion"])):
+            pl["conclusion"] = ""
     if forme == "duel" and len(pl.get("gens") or []) != 2:
         return "duel sans deux personnes"
     if forme == "duel":
@@ -574,13 +581,17 @@ def raison_refus(pl, script):
         if len(pl["etapes"]) < 2:
             return "chronologie de moins de 2 étapes"
     if forme == "mot":
-        pl["mots"] = [m for m in pl.get("mots") or [] if _vient_du(m, ici, 1.0) and _plat(m) not in CREUX_MOT]
+        pl["mots"] = [m for m in pl.get("mots") or [] if _vient_du(m, ici, 1.0) and _plat(m) not in CREUX_MOT
+                      and _plat(m) not in LIAISONS and _plat(m) not in VIDES and len(_plat(m)) >= 3]
         if len(pl["mots"]) == 2 and not _cote_a_cote(pl["mots"], ici):
             pl["mots"] = pl["mots"][:1]               # (17/12) deux mots pris à deux endroits = un seul (le 1er)
         if not pl["mots"]:
             return "mots absents de la phrase"
         if pl.get("sous") and not _vient_du(pl["sous"], ici, 0.7):
             pl["sous"] = ""
+        if pl.get("sous"):                            # (18/12, Lune : « SI LA LUNE DISPARAISSAIT D ») : jamais un bout de mot
+            from .plans_histoire import sans_mot_qui_pend
+            pl["sous"] = sans_mot_qui_pend(pl["sous"])
     if forme == "flux" and not ((pl.get("depuis") or {}).get("nom") and (pl.get("vers") or {}).get("nom")):
         return "flux sans départ ni arrivée"
     if forme == "flux" and pl.get("tampon") and not _vient_du(pl["tampon"], tout, 0.6):
@@ -1234,6 +1245,14 @@ def caler(pl, mots, duree):
                 x["quand"] = q
     # (17/12, Lune et Yellowstone : écran vide 1,5 à 3 s au début des planches, en attendant le 1er mot fort) : le 1er
     # élément d'une planche apparaît toujours dans la première demi-seconde
+    # (18/12, Lune : « Après plusieurs millions d'années », 3,7 s d'écran vide) : une planche de chiffres ou une liste ne
+    # dessine QUE sa liste : son 1er élément apparaît dans la première demi-seconde, même si un titre est daté plus tôt
+    if pl.get("forme") in ("chiffres", "liste"):
+        c0 = "infos" if pl.get("forme") == "chiffres" else "points"
+        if f"{c0}.0" in a and a[f"{c0}.0"] > PREMIER_MAX:
+            a[f"{c0}.0"] = PREMIER_MAX
+            if isinstance((pl.get(c0) or [None])[0], dict):
+                pl[c0][0]["quand"] = PREMIER_MAX
     if a:
         k0 = min(a, key=a.get)
         if a[k0] > PREMIER_MAX:

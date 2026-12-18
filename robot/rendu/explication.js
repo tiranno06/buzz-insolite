@@ -255,7 +255,7 @@ const PLANCHES = {
       cx.font = "800 44px Poppins"; lignesDe(cx, l.quoi, W - 460).slice(0, 2).forEach((x, k) => texte(cx, x, 300, y + 145 + k * 52, 44, 800, "#fff", "left"));
       cx.restore();
     });
-    if (pl.conclusion) apparait(cx, t, At(pl, "conclusion", 2.3), W / 2, Y + 400, () => texte(cx, auMot(String(pl.conclusion).toUpperCase(), 18), 0, 0, 92, 900, JAUNE));
+    if (pl.conclusion) apparait(cx, t, At(pl, "conclusion", 2.3), W / 2, Y + 345, () => texte(cx, auMot(String(pl.conclusion).toUpperCase(), 18), 0, 0, 64, 900, JAUNE));   // (18/12, Lune : jamais sur les sous-titres)
   },
   duel(cx, pl, t) {                                   // deux personnes face à face (vert = soutient, rouge = s'oppose)
     (pl.gens || []).slice(0, 2).forEach((g, i) => {
@@ -418,7 +418,7 @@ const PLANCHES = {
     mots.forEach((m, i) => {
       const a0 = At(pl, `mots.${i}`, 0.2 + i * 0.7); if (t < a0) return;
       const p = ease.ressort(prog(t, a0, 0.4)), y = (i - (n - 1) / 2) * 170 + (pl.emoji ? 60 : 0);
-      cx.font = "900 150px Poppins"; const taille = Math.min(150, Math.floor(150 * (W - 320) / Math.max(1, cx.measureText(m).width)));   // (17/12) marge pour le zoom
+      cx.font = "900 150px Poppins"; const taille = Math.min(150, Math.floor(150 * (W - 400) / Math.max(1, cx.measureText(m).width)));   // (17/12) marge pour le zoom ; (18/12, Lune : « GRAVITATIONNELLE » sous les boutons de TikTok) 200 px de chaque côté
       cx.save(); cx.translate(0, y); cx.rotate((i % 2 ? 1 : -1) * 0.03 * (1 - p)); cx.scale(mix(1.6, 1, p), mix(1.6, 1, p)); cx.globalAlpha = borne(prog(t, a0, 0.15));
       texte(cx, m, 0, taille * 0.12, taille, 900, "#fff");
       if (i === n - 1) {                               // le dernier mot : un surligneur jaune passe dessous, le mot devient noir

@@ -107,3 +107,80 @@ class TestJamaisPublieeSeulePendantLesEssais(unittest.TestCase):
         """(18/12) « publication.auto » faux : une vidéo n'est jamais mise « à publier » toute seule (mode « auto » ignoré)."""
         source = open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8").read()
         self.assertIn('if not R["publication"].get("auto", False):\n        mode = "cocher"', source)
+
+
+ICI = os.path.dirname(__file__)
+RACINE = os.path.join(ICI, "..")
+LUNE = ["Et si la Lune disparaissait d'un coup ?",
+        "Aussitôt, la Terre perdrait son principal réflecteur nocturne et plongerait dans des nuits particulièrement sombres.",
+        "L'attraction gravitationnelle exercée sur la croûte terrestre et sur les océans s'arrêterait en une seconde.",
+        "Après plusieurs millions d'années, l'inclinaison de l'axe terrestre fixée à 23,44° pourrait vaciller chaotiquement.",
+        "Privée de son bouclier stabilisateur, notre planète deviendrait un monde beaucoup plus rude pour le vivant.",
+        "Penses-tu que l'humanité réussirait à survivre sans marées ? Dis-le en commentaire !"]
+
+
+def _lune():
+    return dict(titre="Et si la Lune disparaissait d'un coup ?", format="et_si",
+                phrases=[dict(ecrit=e, voix=e, uid=k) for k, e in enumerate(LUNE)])
+
+
+class TestEssais18_12(unittest.TestCase):
+    """Défauts vus image par image sur les 2 vidéos d'essai du studio documentaire (Mongols, Lune, 18/12)."""
+
+    def test_jamais_un_mot_de_liaison_en_grand(self):
+        from robot import explication as EX
+        pl = dict(forme="mot", mots=["ET"], sous="si la Lune disparaissait d'un", phrases=[0])
+        self.assertIsNotNone(EX.raison_refus(pl, _lune()))             # « ET » seul : refusée
+        pl = dict(forme="mot", mots=["Lune", "ET"], sous="si la Lune disparaissait d'un", phrases=[0])
+        EX.raison_refus(pl, _lune())
+        self.assertNotIn("ET", pl["mots"])
+        self.assertEqual(pl["sous"], "si la Lune disparaissait")       # jamais « … DISPARAISSAIT D »
+
+    def test_s_arreter_n_est_pas_la_police(self):
+        from robot import realisateur
+        pictos = dict((e, cles) for cles, e in realisateur.PICTOS)
+        import re
+        t = LUNE[2].lower()
+        self.assertFalse(any(re.search(r"(?<![a-zà-ÿ])" + re.escape(c.strip()), t) for c in pictos["🚔"]))
+        self.assertTrue(any(re.search(r"(?<![a-zà-ÿ])" + re.escape(c.strip()), "il a été arrêté par la police")
+                            for c in pictos["🚔"]))
+
+    def test_conclusion_qui_est_un_bout_de_phrase(self):
+        from robot import explication as EX
+        pl = dict(forme="contraste", phrases=[4], conclusion="Pour le vivant",
+                  lignes=[dict(quand="Avant", quoi="bouclier stabilisateur", ok=True),
+                          dict(quand="Après", quoi="monde beaucoup plus rude", ok=False)])
+        EX.raison_refus(pl, _lune())
+        self.assertFalse(pl.get("conclusion"))
+
+    def test_planche_de_chiffres_jamais_vide_au_debut(self):
+        from robot import explication as EX
+        pl = dict(forme="chiffres", titre="PLUSIEURS MILLIONS D'ANNÉES", infos=[dict(valeur="23,44°", texte="axe")])
+        mots = [dict(m="Après", d=0.0), dict(m="plusieurs", d=0.3), dict(m="millions", d=0.7), dict(m="23,44°", d=3.8)]
+        EX.caler(pl, mots, 8.0)
+        self.assertLessEqual(pl["a"]["infos.0"], EX.PREMIER_MAX)
+
+    def test_pas_de_planche_sans_nom(self):
+        from robot import plans_histoire as P
+        t = "Pourtant, les querelles familiales font éclater une sanglante guerre civile."
+        pl = P.planche_de(9, t, "revolte", None, "", "", "steppe")
+        self.assertTrue(pl is None or "ourtant" not in str(pl.get("titre", "")))
+
+    def test_couverture_jamais_sur_une_planche(self):
+        import json
+        from robot import couverture as C
+        sb = json.load(open(os.path.join(ICI, "donnees", "storyboard_mongols_18_12.json"), encoding="utf-8"))
+        t = C.instant_fort(sb)
+        for s in sb["scenes"]:
+            if s.get("type") in ("calque", "question", "globe"):
+                self.assertFalse(s["debut"] - 0.2 <= t <= s["fin"] + 0.2, s.get("type"))
+
+    def test_dessin(self):
+        lire = lambda f: open(os.path.join(RACINE, "robot", "rendu", f), encoding="utf-8").read()
+        self.assertIn('"💔"', lire("emoji3d.js"))                       # 💔 animé se recollait en ❤️
+        cin = lire("cinema.js")
+        self.assertNotIn("roundRect(x - 62", cin)                       # l'enveloppe (symbole OTAN) a disparu
+        self.assertIn("W - 190 - w", cin)                               # noms dans la zone sûre de TikTok
+        self.assertIn("0.45 * (1 - t / 0.3)", cin)                      # flash adouci
+        self.assertIn("evNom", lire("moteur.js"))                       # un nom jamais écrit deux fois
+        self.assertIn("W - 400", lire("explication.js"))                # mot géant hors des boutons de TikTok

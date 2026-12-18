@@ -122,6 +122,19 @@ def instant_fort(sb):
     # (12/12, niche « L'Histoire en cartes ») : la carte qui montre le plus de territoires, en son milieu (frontières posées)
     cartes = [s for s in scenes if s.get("type") == "carte" and s.get("formes") and s.get("fin", 0) > s.get("debut", 0)]
     if cartes:
+        # (18/12, vidéo d'essai des Mongols : la couverture tombait sur la planche « 4 ÉTATS », « LE PLUS GRAND EMPIRE » écrit
+        # par-dessus) : jamais pendant une planche de motion design posée sur la carte (scène « calque »), ni la question
+        caches = [(s.get("debut", 0), s.get("fin", 0)) for s in scenes if s.get("type") in ("calque", "question", "globe")]
+
+        def libre(t):
+            return not any(a - 0.2 <= t <= b + 0.2 for a, b in caches)
+
+        for c in sorted(cartes, key=lambda s: (-len(s.get("formes") or []), s.get("debut", 0))):
+            a, b = c["debut"] + 0.8, c["fin"] - 0.2
+            essais = [min(b, (c["debut"] + c["fin"]) / 2)] + [a + k * (b - a) / 8 for k in range(9)] if b > a else []
+            t = next((x for x in essais if libre(x)), None)
+            if t is not None:
+                return t
         c = max(cartes, key=lambda s: (len(s.get("formes") or []), -s.get("debut", 0)))
         return min(c["fin"] - 0.2, (c["debut"] + c["fin"]) / 2)
     # (12/12, « Et si… ? » en motion design) : la 2e planche bien posée (la 1re = l'accroche, souvent un seul mot)

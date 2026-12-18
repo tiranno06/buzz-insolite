@@ -712,7 +712,12 @@ TYPES.carte = async (sc, couche) => {
       poses.push({ x, y, l });
       e.style.left = x + "px"; e.style.top = y + "px";
     };
-    points.forEach((p, i) => { const [x, y] = proj(p.xy); const e = reperes[i]; placer(e, x, y); e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, p.a ?? 1 + i * 0.35); });
+    // (18/12, vidéo d'essai des Mongols : « PÉKIN » de la scène historique ET « Pékin » du repère) : pendant la scène, le
+    // repère du même nom se tait (un nom n'est jamais écrit deux fois)
+    const nomPlat = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const ev = sc.evenement, evNom = ev && nomPlat(ev.ville), evActif = ev && t >= (ev.a ?? 0.4) - 0.2 && t <= (ev.a ?? 0.4) + (ev.duree ?? 3.5) + 0.7;
+    points.forEach((p, i) => { const [x, y] = proj(p.xy); const e = reperes[i]; placer(e, x, y); e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, p.a ?? 1 + i * 0.35);
+      if (evActif && evNom && nomPlat(p.nom) === evNom) e.style.opacity = "0"; });
     etiqs.forEach(e => { const [x, y] = proj(e._xy); placer(e, x, y); e.dataset.base = "translate(-14px,-50%)"; apparition(e, t, (e._a ?? 0.3) + 0.4); });
   };
   if (!plan) return dessinCarte;

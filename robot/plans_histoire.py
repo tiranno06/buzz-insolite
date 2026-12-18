@@ -1067,7 +1067,7 @@ def sans_mot_qui_pend(t):
     t = str(t or "").strip(" ,;:")
     for _ in range(4):
         u = re.sub(r"\s+(?:avant|apr[eè]s|pour|sans|de|du|des|d['’](?:[eê]tre|avoir)|à|au|aux|et|ou|puis|par|en|le|la|les|"
-                   r"un|une|son|sa|ses|qui|que|dont|cet|cette|ce)$", "", t, flags=re.I).strip(" ,;:")
+                   r"un|une|son|sa|ses|qui|que|dont|cet|cette|ce|d['’]une?|l['’]une?)$", "", t, flags=re.I).strip(" ,;:")
         if u == t:
             break
         t = u
@@ -1142,7 +1142,9 @@ def planche_de(k, texte, code, annee, chef, cible, peuple=None):
                           texte)
         tete = re.match(r"((?:L['’]|Le |La |Les )?[A-ZÀ-Ý][\w’'-]+)", sans_debut(texte))   # « L'Empire survivra… »
         titre = (lieu[-1] if lieu and code in ("bataille", "siege", "invasion", "apogee", "soumission") else "") \
-            or cible or chef or (tete.group(1) if tete and code == "chute" else "") or " ".join(EX.mots_forts(texte, 2))
+            or cible or chef or (tete.group(1) if tete and code == "chute" else "")
+        if not titre:                                # (18/12, Mongols : « 💔 POURTANT QUERELLES ») : sans nom, pas de planche
+            return None
         # (16/12, Rome : « En 31 av. J.-C., Octave écrase la flotte de son rival Marc Antoine » → planche « ⚔️ Marc Antoine »,
         # une PERSONNE écrite comme un lieu) : sans lieu dit, une bataille entre deux personnes = « Octave contre Marc Antoine »
         if not lieu and chef and cible and titre == cible and code in ("bataille", "invasion", "soumission", "siege") \

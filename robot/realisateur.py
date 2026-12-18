@@ -163,7 +163,7 @@ def _secours(script, i, j):
     return dict(type="icone", emoji=emoji, valeur=(mots[0] if mots else "").upper(), texte="")
 
 
-PICTOS = [(("police", "gendarm", "arrêt", "interpell"), "🚔"), (("hôpital", "médec", "santé", "malade", "soin"), "🏥"),
+PICTOS = [(("police", "gendarm", "arrestation", "arrêté par", "arrêtée par", "arrêtés par", "interpell"), "🚔"), (("hôpital", "médec", "santé", "malade", "soin"), "🏥"),
           (("tribunal", "juge", "procès", "condamn", "justice"), "⚖️"), (("pluie", "orage", "inond"), "🌧️"), (("vent", "tempête", "rafale"), "💨"), (("défilé", "parade", "fête", "ballon"), "🎈"), (("neige", "froid", "gel"), "❄️"),
           (("feu", "incendie", "brûl", "flamme"), "🔥"), (("voiture", "route", "accident", "camion"), "🚗"), (("avion", "vol ", "aéroport"), "✈️"),
           (("bateau", "navire", "mer ", "cargo"), "🚢"), (("argent", "euro", "prix", "dollar", "coût"), "💶"), (("école", "élève", "université", "étud"), "🎓"),

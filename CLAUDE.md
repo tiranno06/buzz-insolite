@@ -2518,3 +2518,20 @@ Tests : `tests/test_cinema.py` (`TestStudioSuite`).
   Une année ou un chiffre introuvable = remarque « fait_non_source » pour la réécriture du récit (`chronologie.problemes`,
   jamais bloquante : pas dans `regles.RECIT_CODES`) ; journal « 🗂️ fiche des faits : 25/26 retrouvés ». Vraie vidéo de Rome :
   rien de signalé. Tests : `tests/test_studio_fin.py`.
+- **Vidéos d'essai du 18/12** (Mongols 76 s, 1 h 12 de fabrication ; Lune 83 s, 1 h 35 ; 100/100 toutes les deux) : carte,
+  années, campagnes, portraits, palette « science », musique par chapitre réussis. Défauts → règles pour toutes les vidéos :
+  1) les deux vidéos marquées « à publier » TOUTES SEULES (mode « auto » alors que `publication.auto` est coupé) →
+  `principal` : auto coupé = mode « cocher », jamais dans la file sans l'auteur ; 2) mot de liaison en très grand (« ET »,
+  « POURTANT QUERELLES ») → `explication.LIAISONS` / `VIDES` (planche « mot », mots forts), planche de lieu sans nom = pas de
+  planche (`plans_histoire.planche_de`) ; 3) « SI LA LUNE DISPARAISSAIT D » → `sans_mot_qui_pend` (aussi « d'un », « l'une »)
+  sur le « sous » des planches « mot » ; 4) 🚔 pour « s'arrêterait » → PICTOS : « arrestation », « arrêté par » seulement ;
+  5) 3,7 s d'écran vide (planche de chiffres) → le 1er chiffre / point d'une liste apparaît dans la 1re demi-seconde ;
+  6) conclusion « POUR LE VIVANT » géante sur les sous-titres → plus petite, plus haut, et jamais un bout de phrase sans mot
+  fort ; 7) « GRAVITATIONNELLE » sous les boutons de TikTok → mot géant ≤ 680 px ; 8) armées dessinées en rectangle barré
+  (symbole OTAN) qui ressemblait à une ENVELOPPE → écu aux épées croisées (`cinema.js` `bloc`) ; 9) « PÉKIN » + « Pékin » →
+  le repère du même nom se tait pendant la scène historique ; 10) « HONGRIE », « CHINOIS » coupés au bord → noms de la carte
+  dans la zone sûre (60 px à gauche, 190 px à droite) ; 11) 💔 animé qui se recollait en ❤️ → `emoji3d.ANIMATION_TROMPEUSE`
+  (image fixe) ; 12) couverture sur la planche « 4 ÉTATS » → `couverture.instant_fort` évite les planches, la question et
+  le globe ; 13) flash d'entrée trop blanc (0,75 → 0,45). Tests : `TestEssais18_12` (`tests/test_studio_fin.py`, storyboard
+  réel `tests/donnees/storyboard_mongols_18_12.json`). Vitesse : l'étape texte (relecture du récit, ~27 min) et le montage
+  (~28 min pour la Lune) restent les plus longues.

@@ -56,7 +56,7 @@ export function transitionEntree(sc, v) {
 // flash blanc d'entrée et voile dramatique (après la carte, avant l'habillage)
 export function finitionCinema(cx, sc, t, M) {
   if (sc.transition === "flash" && t < 0.3) {
-    cx.save(); cx.globalAlpha = 0.75 * (1 - t / 0.3); cx.fillStyle = "#fff8e8"; cx.fillRect(0, 0, W, H); cx.restore();
+    cx.save(); cx.globalAlpha = 0.45 * (1 - t / 0.3); cx.fillStyle = "#fff8e8"; cx.fillRect(0, 0, W, H); cx.restore();
   }
   if (M.voile > 0.005) {
     const v = cx.createRadialGradient(W / 2, H * 0.44, H * 0.12, W / 2, H * 0.44, H * 0.62);
@@ -68,6 +68,13 @@ export function finitionCinema(cx, sc, t, M) {
 function texteContour(cx, txt, x, y, taille, couleur, police = "Cinzel, Poppins, serif") {
   cx.font = `900 ${taille}px ${police}`; cx.textAlign = "center"; cx.textBaseline = "middle";
   cx.lineJoin = "round"; cx.lineWidth = Math.max(4, taille * 0.12); cx.strokeStyle = "rgba(0,0,0,.85)";
+  // (18/12, vidéo d'essai des Mongols : « HONGRIE », « CHINOIS » coupés au bord, sous les boutons de TikTok) : un nom posé
+  // sur la carte reste dans la zone sûre (60 px à gauche, 190 px à droite)
+  const m = cx.getTransform();
+  if (m.a === 1 && m.b === 0 && m.c === 0 && m.d === 1) {
+    const w = cx.measureText(txt).width / 2 + cx.lineWidth;
+    x = Math.min(Math.max(x + m.e, 60 + w), W - 190 - w) - m.e;
+  }
   cx.strokeText(txt, x, y); cx.fillStyle = couleur; cx.fillText(txt, x, y);
 }
 
@@ -80,10 +87,19 @@ function ajuster(cx, txt, taille, largeur, police = "Cinzel, Poppins, serif") {
 function bloc(cx, x, y, couleur, nom, alpha, lueur, dessus = false) {   // bloc d'armée SYMBOLIQUE (jamais une vraie disposition des troupes)
   cx.save(); cx.globalAlpha = alpha;
   if (lueur > 0) { cx.shadowColor = couleur; cx.shadowBlur = 40 * lueur; }
+  // (18/12, vidéo d'essai des Mongols : le rectangle barré du symbole OTAN ressemblait à une ENVELOPPE) : un ÉCU d'armée
+  // (bouclier) aux couleurs du camp, deux épées croisées dessus
   cx.fillStyle = couleur; cx.strokeStyle = "#111"; cx.lineWidth = 5;
-  cx.beginPath(); cx.roundRect(x - 62, y - 38, 124, 76, 10); cx.fill(); cx.stroke();
-  cx.shadowBlur = 0; cx.strokeStyle = "rgba(0,0,0,.55)"; cx.lineWidth = 4;      // croix de cavalerie (symbole militaire)
-  cx.beginPath(); cx.moveTo(x - 62, y - 38); cx.lineTo(x + 62, y + 38); cx.moveTo(x + 62, y - 38); cx.lineTo(x - 62, y + 38); cx.stroke();
+  cx.beginPath();
+  cx.moveTo(x - 52, y - 50); cx.lineTo(x + 52, y - 50); cx.lineTo(x + 52, y + 2);
+  cx.quadraticCurveTo(x + 50, y + 40, x, y + 58); cx.quadraticCurveTo(x - 50, y + 40, x - 52, y + 2); cx.closePath();
+  cx.fill(); cx.stroke();
+  cx.shadowBlur = 0; cx.strokeStyle = "rgba(255,255,255,.92)"; cx.lineWidth = 6; cx.lineCap = "round";
+  for (const sgn of [-1, 1]) {                                                    // épées croisées
+    cx.beginPath(); cx.moveTo(x - 26 * sgn, y - 30); cx.lineTo(x + 24 * sgn, y + 28); cx.stroke();
+    cx.beginPath(); cx.moveTo(x + 10 * sgn, y + 6); cx.lineTo(x + 24 * sgn, y - 6); cx.stroke();   // garde
+  }
+  cx.lineCap = "butt";
   if (nom) texteContour(cx, nom, x, y + (dessus ? -72 : 72), ajuster(cx, nom, 34, 300, "Poppins, sans-serif"), "#fff", "Poppins, sans-serif");   // un nom dessous, l'autre dessus : jamais l'un sur l'autre
   cx.restore();
 }
