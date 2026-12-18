@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-18T23:51:12+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Et si la Lune disparaissait d'un coup ? » (83 s, 12 écrans illustrés) — à publier automatiquement"
+  },
+  {
+   "date": "2026-12-18T23:51:12+01:00",
+   "niveau": "info",
+   "texte": "🧹 « Et si la Lune disparaissait d'un coup ? » remplace 1 ancienne(s) vidéo(s) du même sujet : 20261217-190955-1"
+  },
+  {
    "date": "2026-12-18T23:29:34+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « La conquête de l'Empire mongol » (77 s, 14 écrans illustrés) — à publier automatiquement"

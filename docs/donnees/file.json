@@ -1,6 +1,159 @@
 {
  "videos": [
   {
+   "id": "20261218-221627-1",
+   "tag": "v-20261218-221627-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261218-221627-1/buzz-20261218-221627-1.mp4",
+   "titre": "Et si la Lune disparaissait d'un coup ?",
+   "accroche": "Imagine un ciel nocturne totalement vide et des océans soudainement privés de leur attraction principale.",
+   "sujet_id": "et_si-a86955c0d5",
+   "sujet": "Et si la Lune disparaissait ?",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "Découvre les conséquences astronomiques et climatiques si la Terre perdait subitement son unique satellite naturel.",
+   "question": "Penses-tu que l'humanité réussirait à survivre sans marées ?",
+   "hashtags": [
+    "#etsi",
+    "#science",
+    "#apprendresurtiktok"
+   ],
+   "duree": 83.3,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Lune",
+     "lien": "https://fr.wikipedia.org/wiki/Lune"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Marée",
+     "lien": "https://fr.wikipedia.org/wiki/Mar%C3%A9e"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Moon",
+     "lien": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Tide",
+     "lien": "https://en.wikipedia.org/wiki/Tide"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 12,
+   "ecrans_total": 12,
+   "format": "et_si",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "et_si",
+   "texte": [
+    "Et si la Lune disparaissait d'un coup ?",
+    "Aussitôt, la Terre perdrait son principal réflecteur nocturne et plongerait dans des nuits particulièrement sombres.",
+    "L'attraction gravitationnelle exercée sur la croûte terrestre et sur les océans s'arrêterait en une seconde.",
+    "Dès les premières heures, les marées océaniques perdraient l'essentiel de leur force motrice à travers le globe.",
+    "Seules subsisteraient les marées causées par le Soleil, avec une amplitude nettement plus faible.",
+    "Les marnages spectaculaires de la baie de Fundy diminueraient considérablement sans l'effet combiné de notre satellite.",
+    "Au fil des mois, les cycles traditionnels de vives-eaux et de mortes-eaux disparaîtraient complètement du littoral.",
+    "La dissipation habituelle de 3,75 térawatts d'énergie cinétique cesserait de freiner la Terre.",
+    "L'allongement progressif de la durée de nos journées terrestres serait donc pratiquement stoppé pour toujours.",
+    "Après plusieurs millions d'années, l'inclinaison de l'axe terrestre fixée à 23,44° pourrait vaciller chaotiquement.",
+    "Ce dérèglement majeur de l'axe planétaire provoquerait alors des variations climatiques extrêmes sur les continents.",
+    "Privée de son bouclier stabilisateur, notre planète deviendrait un monde beaucoup plus rude pour le vivant.",
+    "Penses-tu que l'humanité réussirait à survivre sans marées ? Dis-le en commentaire !"
+   ],
+   "famille": "science",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-18T23:51:10+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 15,
+     "refus": 4,
+     "erreurs": 10
+    },
+    "groq": {
+     "appels": 1,
+     "refus": 0,
+     "erreurs": 1,
+     "restant_demandes": "97",
+     "limite_demandes": "100",
+     "restant_mots": "1396"
+    },
+    "openrouter": {
+     "appels": 8,
+     "refus": 18,
+     "erreurs": 6
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 3,
+     "erreurs": 0,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 5682,
+   "controles": {
+    "note": 100,
+    "lignes": [],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 0,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 83133,
+   "durees": {
+    "articles": 1,
+    "ecriture": 215,
+    "texte": 1630,
+    "images": 262,
+    "voix": 867,
+    "montage": 1686,
+    "controle_final": 1038,
+    "regles": 126,
+    "chef": 21,
+    "reparation": 0,
+    "rangement": 73
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 12.2 s : « GRAVITATIONNELLE » passe sous les boutons de TikTok (à droite)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_publier",
+   "apercu": "donnees/storyboards/20261218-221627-1.json"
+  },
+  {
    "id": "20261218-221703-1",
    "tag": "v-20261218-221703-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261218-221703-1/buzz-20261218-221703-1.mp4",
@@ -699,187 +852,6 @@
    "fausses_alertes": [],
    "statut": "a_verifier",
    "apercu": "donnees/storyboards/20261217-191043-1.json"
-  },
-  {
-   "id": "20261217-190955-1",
-   "tag": "v-20261217-190955-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-190955-1/buzz-20261217-190955-1.mp4",
-   "titre": "Et si la Lune disparaissait d'un coup ?",
-   "accroche": "Imaginez une Terre sans marées, sans axe stabilisé…",
-   "sujet_id": "et_si-a86955c0d5",
-   "sujet": "Et si la Lune disparaissait ?",
-   "buzz": {
-    "vues": null,
-    "jaime": null,
-    "commentaires": null,
-    "score": null
-   },
-   "description": "Scénario hypothétique qui explore les conséquences immédiates et à long terme de la disparition soudaine de la Lune sur les marées, l'axe de rotation et le climat terrestre.",
-   "question": "Alors, comment imaginer un futur sans nos marées et notre gardien céleste ?",
-   "hashtags": [
-    "#lune",
-    "#etsi",
-    "#science",
-    "#apprendresurtiktok"
-   ],
-   "duree": 88.5,
-   "sources": [
-    {
-     "media": "Wikipédia",
-     "titre": "Lune",
-     "lien": "https://fr.wikipedia.org/wiki/Lune"
-    },
-    {
-     "media": "Wikipédia",
-     "titre": "Marée",
-     "lien": "https://fr.wikipedia.org/wiki/Mar%C3%A9e"
-    },
-    {
-     "media": "Wikipedia (en)",
-     "titre": "Moon",
-     "lien": "https://en.wikipedia.org/wiki/Moon"
-    },
-    {
-     "media": "Wikipedia (en)",
-     "titre": "Tide",
-     "lien": "https://en.wikipedia.org/wiki/Tide"
-    }
-   ],
-   "verification": null,
-   "verifie": false,
-   "credits": [],
-   "style": "anime",
-   "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "2 questions dans la vidéo (une seule, à la fin)",
-    "une seule question, à la fin (phrase 13)"
-   ],
-   "ecrans_illustres": 13,
-   "ecrans_total": 13,
-   "format": "et_si",
-   "voix": "qwen-epique",
-   "lieu": "",
-   "humeur": "joie",
-   "categorie": "et_si",
-   "texte": [
-    "Et si la Lune disparaissait d'un coup ?",
-    "Une seconde plus tard, les marées océaniques s'effondrent presque instantanément.",
-    "Quelques minutes après, les stations côtières enregistrent un marnage nul, selon les scientifiques.",
-    "Après un jour, l'absence de force de marée modifie légèrement l'équilibre des plaques terrestres.",
-    "Dans les semaines suivantes, l'axe d'inclinaison terrestre commence à dériver, probablement de quelques dixièmes de degré.",
-    "Au bout d'un mois, la durée du jour se raccourcit de quelques secondes, d'après les modèles de Newton.",
-    "Après un an, l'absence de frottement des marées ralentit le ralentissement de la rotation, stabilisant légèrement la longueur du jour.",
-    "Dans dix ans, les climats côtiers subissent des changements, car les courants marins se réorganisent sans marée.",
-    "Après cinquante ans, la stabilisation de l'axe diminue, entraînant des variations saisonnières plus extrêmes, probablement.",
-    "Dans un siècle, les océans se retirent partiellement des zones autrefois influencées par les marées, modifiant les écosystèmes.",
-    "Après plusieurs millénaires, la Terre perd progressivement la stabilisation de son axe, menant à des climats plus variables.",
-    "Dans un million d'années, les jours pourraient durer vingt-quatre heures, car le ralentissement de rotation s'accélère sans marée.",
-    "Finalement, l'absence de la Lune rendrait la Terre plus vulnérable aux variations orbitales du Soleil.",
-    "Alors, comment imaginer un futur sans nos marées et notre gardien céleste ? Dis-le en commentaire !"
-   ],
-   "famille": "science",
-   "histoire": {
-    "faits": 1,
-    "montres": 0
-   },
-   "temoins": {
-    "images": 0,
-    "vu": ""
-   },
-   "conflits": [],
-   "gabarit": "",
-   "essai": false,
-   "cree_le": "2026-12-17T19:58:57+01:00",
-   "ia_quotas": {
-    "gemini": {
-     "appels": 9,
-     "refus": 1,
-     "erreurs": 2
-    },
-    "groq": {
-     "appels": 1,
-     "refus": 0,
-     "erreurs": 1,
-     "restant_demandes": "80",
-     "limite_demandes": "100",
-     "restant_mots": "609"
-    },
-    "mistral": {
-     "appels": 1,
-     "refus": 12,
-     "erreurs": 0,
-     "restant_minute": "1"
-    },
-    "openrouter": {
-     "appels": 9,
-     "refus": 8,
-     "erreurs": 2
-    }
-   },
-   "fabrication_s": 2942,
-   "controles": {
-    "note": 49,
-    "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "texte un peu court (environ 8 s)",
-      "corrige": true,
-      "essais": 1,
-      "solution": "vidéo finie de 88 s"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 13)",
-      "corrige": false,
-      "essais": 1
-     }
-    ],
-    "sautes": [],
-    "corriges": 1,
-    "restants": 1,
-    "graves_restants": 1
-   },
-   "reprises": 0,
-   "preuves": [],
-   "couverture_ms": 88300,
-   "durees": {
-    "articles": 2,
-    "ecriture": 17,
-    "texte": 1269,
-    "images": 24,
-    "voix": 713,
-    "montage": 349,
-    "controle_final": 452,
-    "regles": 56,
-    "chef": 14,
-    "reparation": 0,
-    "rangement": 46
-   },
-   "refaite": null,
-   "pire": [],
-   "avis": [
-    "à 1.0 s : « DISPARAISSAIT » passe sous les boutons de TikTok (à droite)",
-    "à 15.2 s : « MODIFIE » passe sous les boutons de TikTok (à droite)",
-    "à 27.5 s : « RACCOURCIT » passe sous les boutons de TikTok (à droite)",
-    "à 27.5 s : « RACCOURCIT » sort de l'écran",
-    "à 4.4 s : « OCÉANIQUES » passe sous les boutons de TikTok (à droite)",
-    "à 4.4 s : « SECONDE » passe sous les boutons de TikTok (à droite)",
-    "à 41.6 s : « CHANGEMENTS CLIMATIQUES » passe sous les boutons de TikTok (à droite)",
-    "à 64.9 s : « MILLÉNAIRES » passe sous les boutons de TikTok (à droite)",
-    "à 71.6 s : « MILLION » passe sous les boutons de TikTok (à droite)",
-    "à 71.6 s : « POURRAIENT DURER VINGT-QUATRE » passe sous les boutons de TikTok (à droite)",
-    "à 9.6 s : « CÔTIÈRES ENREGISTRENT UN MARNAGE » passe sous les boutons de TikTok (à droite)",
-    "à 9.6 s : « MINUTES » passe sous les boutons de TikTok (à droite)",
-    "à 9.6 s : « STATIONS » passe sous les boutons de TikTok (à droite)"
-   ],
-   "protections": [],
-   "fausses_alertes": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261217-190955-1.json"
   },
   {
    "id": "20261216-132912-1",
