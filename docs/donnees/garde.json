@@ -2,26 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "format": "buzz",
-    "refaire": "20261217-204820-1",
-    "etape": "tout",
-    "origine": "refaire",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-19T00:10:15+01:00",
-   "raison": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
-  },
-  {
-   "inputs": {
-    "refaire": "20261217-191043-1",
-    "etape": "tout",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-19T00:14:58+01:00",
-   "raison": "reprise après une machine arrêtée"
-  },
-  {
-   "inputs": {
     "refaire": "20261216-132912-1",
     "etape": "tout",
     "origine": "reprise"
@@ -31,8 +11,8 @@
   }
  ],
  "credits": {
-  "le": "2026-12-19T00:10:15+01:00",
-  "resume": "déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  "le": "2026-12-19T00:15:22+01:00",
+  "resume": "✅ IA disponibles : groq, gemini, openrouter, mistral ; voient : gemini, mistral"
  },
  "creation": {
   "2026-12-12": [
