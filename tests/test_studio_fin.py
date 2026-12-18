@@ -100,3 +100,10 @@ class TestFicheDesFaits(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestJamaisPublieeSeulePendantLesEssais(unittest.TestCase):
+    def test_auto_coupe_garde_les_videos_a_regarder(self):
+        """(18/12) « publication.auto » faux : une vidéo n'est jamais mise « à publier » toute seule (mode « auto » ignoré)."""
+        source = open(os.path.join(os.path.dirname(__file__), "..", "robot", "principal.py"), encoding="utf-8").read()
+        self.assertIn('if not R["publication"].get("auto", False):\n        mode = "cocher"', source)

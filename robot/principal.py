@@ -991,6 +991,10 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     etape("rangement", 95, rangement)
 
     mode = R["publication"]["mode"]
+    # (18/12) « auto » coupé (essais, pause) = JAMAIS mis dans la file tout seul, même si le mode est « auto » : les vidéos
+    # d'essai du studio documentaire étaient marquées « à publier » et seraient parties au créneau suivant
+    if not R["publication"].get("auto", False):
+        mode = "cocher"
     articles_ = E["articles"]
     if script.get("_storyboard"):
         STORYBOARDS[vid] = script["_storyboard"]
