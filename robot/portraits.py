@@ -88,6 +88,9 @@ def chercher(script, sujet=None, journal=print, lire=None, telecharger=None):
         nom = str(p.get("personne") or "").strip()
         if not nom or nom.lower() in vus or len(out) >= MAXI:
             continue
+        from .histoire import nomme_dans               # (18/12) personne du plan mais pas NOMMÉE dans la phrase : pas de portrait
+        if not nomme_dans(nom, p.get("ecrit")):
+            continue
         vus.add(nom.lower())
         titre = p.get("entite") if str(p.get("entite") or "").lower() == nom.lower() else nom
         try:

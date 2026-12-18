@@ -2435,3 +2435,22 @@ temps) ; portraits introuvables (Wikipédia saturée) ; vidéos très lourdes (8
   toutes les 15 min et viderait SambaNova), ni comptés comme « IA encore libres » par `epuisees_pour_la_journee`. Placés
   avant Mistral dans `ORDRE`, OVH dans `VISION_ORDRE`, leurs gpt-oss-120b / Qwen3.5-397B dans `GRANDS`. `PETIT_TEXTE` ne prend
   plus « -A17B » (paramètres actifs) pour la taille d'un modèle. Tests : `tests/test_ovh_sambanova.py`.
+
+## Vidéo des Mongols du 15/12 (95 s, 40/100) analysée le 18/12 : règles pour toutes les vidéos d'histoire
+Déjà réglés par le code d'aujourd'hui : hashtag mal écrit (#gengkiskhan), planche « 4 KHANATS » qui arrivait après 4,6 s de
+carte sombre (`PREMIER_MAX`). Rejouée avec le code du 18/12, il restait :
+1. **Carte vide** (phrases 1-2, 1203 : Cliopatria n'a aucun État mongol) → `histoire.region_dite` / `REGIONS` : une carte encore
+   vide après `remplir_vides` allume la RÉGION du peuple ou du pays NOMMÉ dans sa phrase (pays d'aujourd'hui de Natural Earth,
+   `sc["pays"]`, voile léger, « STEPPES MONGOLES ») ; rien de nommé = rien d'allumé ; `_vide` et `tout_montre.non_montrees`
+   comptent `pays`.
+2. **« ⚔️ Temüjin » écrit comme un LIEU** → sans lieu dit, une planche dont le titre est le SUJET de la phrase (un nom qui n'est
+   ni un lieu ni un peuple, `_chef_seul`) devient la planche de cette PERSONNE.
+3. **Légende « bat ses anciens alliés parmi »** → `sans_mot_qui_pend` sur la légende des planches de lieu.
+4. **🏰 (château de conte) sur Pékin** → `emoji_du_plan` : siège = ⚔️, ou 🔥 si pillage / incendie / rasé est dit.
+5. **👑 sur Ögedei** → couronne seulement pour les peuples qui en portaient (`SANS_COURONNE` : steppe, islam, amérique, sahel,
+   viking ; peuple d'après `script["_peuple"]` ou le titre du sujet).
+6. **« 4 KHANATS » deux fois** → jamais deux planches identiques (`_signature_planche`).
+7. **Portrait de Hülegü sur « les Mongols rasent Bagdad »** → un portrait seulement si sa personne est NOMMÉE dans la phrase
+   (`histoire.nomme_dans`, aussi dans `portraits.chercher`).
+Tests : `tests/test_mongols_15_12.py` (vraies données dans `tests/donnees/rejeu_mongols_15_12`).
+Descriptif complet du projet pour une autre IA (demande de l'auteur du 18/12) : donné à l'auteur, hors du dépôt.

@@ -54,7 +54,7 @@ def non_montrees(script):
     out = []
     if anim.get("style") == "histoire":                 # (12/12) carte de l'Histoire : chaque phrase a sa carte animée
         vues = {k for sc in anim.get("scenes") or [] if (sc.get("type") == "carte"
-                and (sc.get("formes") or sc.get("points") or sc.get("fleches")))
+                and (sc.get("formes") or sc.get("points") or sc.get("fleches") or sc.get("pays")))
                 or (sc.get("type") == "plongee" and sc.get("plan")) for k in sc.get("phrases") or []}
         # (13/12, Mongols : 7 phrases jugées « rien de montré » alors qu'elles avaient leur plongée 3D → 1 h 40 de réparation)
         return [k for k in range(n - 1) if k not in vues]

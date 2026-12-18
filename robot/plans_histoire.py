@@ -1097,7 +1097,21 @@ def est_personne(nom, texte=""):
         return False
 
 
-def planche_de(k, texte, code, annee, chef, cible):
+# (18/12, vidéo des Mongols du 15/12 : 👑 sur Ögedei, 🏰 château de conte de fées sur Pékin) : la couronne seulement pour
+# les peuples qui en portaient ; plus jamais le château de conte (🏰) — un siège = ⚔️, ou 🔥 s'il y a pillage / incendie
+SANS_COURONNE = {"steppe", "islam", "amerique", "sahel", "viking"}
+PILLAGE = re.compile(r"\b(pill|incendi|br[uû]l|ras[ea]|rasent|d[ée]vast|saccag|ravag)", re.I)
+
+
+def emoji_du_plan(code, texte, peuple=None):
+    if code == "siege":
+        return "🔥" if PILLAGE.search(texte) else "⚔️"
+    if code == "couronnement" and peuple in SANS_COURONNE:
+        return ""
+    return PERSONNE_PLAN.get(code) if code in PERSONNE_PLAN else EMOJI_PLAN.get(code, "")
+
+
+def planche_de(k, texte, code, annee, chef, cible, peuple=None):
     """La planche d'une phrase (forme connue de explication.js / motion.js), tout tiré de la phrase."""
     from . import explication as EX
     from .histoire import nom_annee
@@ -1118,7 +1132,7 @@ def planche_de(k, texte, code, annee, chef, cible):
         pl = dict(forme="chiffres", infos=[dict(valeur=nb, texte="")])
     elif code in PERSONNE_PLAN and chef and not GROUPE.search(_plat(chef)):
         pl = dict(forme="personne", nom=chef, role=sans_mot_qui_pend(EX._court(action, 40)), points=[an] if an else [],
-                  couleur="#9aa3b5" if code == "mort" else None, emoji=PERSONNE_PLAN[code] or None,
+                  couleur="#9aa3b5" if code == "mort" else None, emoji=emoji_du_plan(code, texte, peuple) or None,
                   initiales="".join(w[0] for w in chef.split()[:2]).upper())
     elif code in EMOJI_PLAN:
         # (15/12, Rome : « Octave écrase Marc Antoine et Cléopâtre à Actium » titrée « Marc Antoine ») : pour une bataille,
@@ -1134,17 +1148,20 @@ def planche_de(k, texte, code, annee, chef, cible):
         if not lieu and chef and cible and titre == cible and code in ("bataille", "invasion", "soumission", "siege") \
                 and est_personne(cible, texte):
             titre = f"{chef} contre {cible}"
-        elif not lieu and code not in ("bataille", "invasion", "soumission", "siege") and est_personne(titre, texte) \
-                and len(str(titre).split()) <= 3:
+        elif not lieu and (est_personne(titre, texte) or _chef_seul(titre, chef)) and len(str(titre).split()) <= 3:
+            # (18/12, Mongols du 15/12 : « ⚔️ Temüjin » écrit comme un LIEU pour « Temüjin bat ses anciens alliés ») : une
+            # bataille sans lieu dit, menée par une personne, = la planche de cette personne
             # (16/12, Rome : « 🗺️ Trajan », « 🧱 Hadrien » : une PERSONNE sur une planche de lieu) → la planche de la personne
             pl = dict(forme="personne", nom=titre, role=sans_mot_qui_pend(EX._court(_apres(texte, titre) or action, 40)),
-                      points=[an] if an else [], emoji=EMOJI_PLAN[code],
+                      points=[an] if an else [], emoji=emoji_du_plan(code, texte, peuple),
                       initiales="".join(w[0] for w in str(titre).split()[:2]).upper())
             pl = {c: v for c, v in pl.items() if v not in (None, "", [])}
             pl["phrases"] = [k]
             return pl if EX.montre(pl, texte) else None
-        pl = dict(forme="lieu", emoji=EMOJI_PLAN[code], titre=EX._court(titre, 32),
-                  cartes=[dict(grand=an, petit=EX._court(action or " ".join(EX.mots_forts(texte, 2)), 30))] if an else [])
+        # (18/12, Mongols du 15/12 : « bat ses anciens alliés PARMI ») : jamais de petit mot qui pend à la fin
+        pl = dict(forme="lieu", emoji=emoji_du_plan(code, texte, peuple), titre=EX._court(titre, 32),
+                  cartes=[dict(grand=an, petit=sans_mot_qui_pend(EX._court(action or " ".join(EX.mots_forts(texte, 2)), 30)))]
+                  if an else [])
     else:                                            # (14/12) rien de sûr à montrer : la carte suffit (jamais de mots en vrac)
         return None
     pl = {c: v for c, v in pl.items() if v not in (None, "", [])}
@@ -1154,6 +1171,22 @@ def planche_de(k, texte, code, annee, chef, cible):
     if not EX.montre(pl, texte):                     # règle principale : la planche montre CE QUI EST DIT
         return None
     return pl
+
+
+def _chef_seul(titre, chef):
+    """Le titre de la planche est le SUJET de la phrase (« Temüjin bat… »), un seul nom qui n'est ni un lieu ni un peuple."""
+    if not titre or titre != chef or GROUPE.search(_plat(chef)) or not str(chef)[:1].isupper():
+        return False
+    try:
+        from .histoire import _ville
+        return _ville(chef, []) is None
+    except Exception:
+        return False
+
+
+def _signature_planche(pl):
+    return json.dumps({c: v for c, v in pl.items() if c not in ("phrases", "portrait", "a", "duree", "debut", "fin")},
+                      sort_keys=True, ensure_ascii=False).upper()
 
 
 def _portrait_de(nom, portraits):
@@ -1179,6 +1212,7 @@ def poser_planches(anim, script, annees, journal=print):
     from .histoire import compteur_de
     auteur = {int(k): v for k, v in (script.get("_plans_auteur") or {}).items() if str(k).isdigit()}
     trajets = {int((s.get(c) or {}).get("phrase", -1)) for s in scenes for c in ("campagne", "voyage") if isinstance(s.get(c), dict)}
+    peuple = script.get("_peuple") or peuple_du_sujet(script.get("sujet_titre") or script.get("titre") or "") or None
     cand, dernier_chef, faits = [], "", {}
     for k in range(1, n - 1):
         texte = ph[k]["ecrit"]
@@ -1204,7 +1238,7 @@ def poser_planches(anim, script, annees, journal=print):
             dernier_chef = chef
         if auteur.get(k) == "carte" or compteur_de(texte) or k in trajets:
             continue                                 # (18/12) le trajet d'une campagne se lit sur la carte : rien par-dessus
-        pl = planche_de(k, texte, code, annees[k] if k < len(annees) else None, chef, cible)
+        pl = planche_de(k, texte, code, annees[k] if k < len(annees) else None, chef, cible, peuple)
         if not pl:
             continue
         if pl["forme"] == "personne":                # le vrai portrait dans le médaillon ; il quitte alors le coin de la carte
@@ -1221,6 +1255,9 @@ def poser_planches(anim, script, annees, journal=print):
         if len(pris) >= maxi:
             break
         if k - 1 in pris or k + 1 in pris:
+            continue
+        # (18/12, Mongols du 15/12 : « 4 KHANATS » deux fois, phrases 10 et 13) : jamais deux fois la même planche
+        if any(_signature_planche(faits[k]) == _signature_planche(faits[j]) for j in pris):
             continue
         pris.add(k)
     calques = [dict(type="calque", phrases=[k], planches=[faits[k]], sans_voile=True) for k in sorted(pris)]

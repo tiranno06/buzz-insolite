@@ -363,7 +363,44 @@ def pas_de_passe(cartes, script, sujet=None, journal=print):
 
 
 def _vide(c):
-    return not (c.get("territoires") or c.get("villes") or c.get("fleches"))
+    return not (c.get("territoires") or c.get("villes") or c.get("fleches") or c.get("pays"))
+
+
+# (18/12, Mongols du 15/12 : carte sombre et VIDE pendant les phrases 1 et 2 — en 1203, Cliopatria n'a aucun État mongol) :
+# une carte encore vide allume la RÉGION du peuple ou du pays nommé dans sa phrase (pays d'aujourd'hui de Natural Earth,
+# en voile léger, avec le nom dit) ; rien de nommé = rien d'allumé (jamais inventé)
+REGIONS = (
+    (r"steppes? mongol|\bmongol", "MNG", "STEPPES MONGOLES"), (r"\bchin(?:e|ois)", "CHN", "CHINE"),
+    (r"\bjapon", "JPN", "JAPON"), (r"\bcor[ée]e", "KOR", "CORÉE"), (r"\binde\b|\bindien", "IND", "INDE"),
+    (r"\bperse|\biran", "IRN", "PERSE"), (r"\begypt|\b[ée]gypt", "EGY", "ÉGYPTE"), (r"\bgr[eè]c[ei]?|\bgrecs?\b", "GRC", "GRÈCE"),
+    (r"\bmac[ée]doin", "GRC", "MACÉDOINE"), (r"\brom(?:e|ain)", "ITA", "ITALIE"), (r"\bgaul", "FRA", "GAULE"),
+    (r"\bfranc(?:e|s)\b", "FRA", "FRANCE"), (r"\bespagn|\bib[ée]ri", "ESP", "ESPAGNE"), (r"\banglet|\banglais", "GBR", "ANGLETERRE"),
+    (r"\bturc|\bottoman|\banatoli", "TUR", "ANATOLIE"), (r"\brusse|\brus['’]|\brussie", "RUS", "RUSSIE"),
+    (r"\barabi|\barabe", "SAU", "ARABIE"), (r"\bscandinav|\bnorv[eè]g|\bviking", "NOR", "SCANDINAVIE"),
+    (r"\bmexi|\baztèque|\bazt[eè]que", "MEX", "MEXIQUE"), (r"\bp[ée]rou|\binca", "PER", "PÉROU"),
+)
+
+
+def _sans_accents(x):
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFD", str(x or "").lower()) if unicodedata.category(ch) != "Mn")
+
+
+def nomme_dans(nom, texte):
+    """Le nom (ou un de ses mots de 4 lettres et plus) est écrit dans le texte."""
+    n, t = _sans_accents(nom), _sans_accents(texte)
+    if not n:
+        return False
+    return n in t or any(len(w) >= 4 and re.search(rf"\b{re.escape(w)}\b", t) for w in re.findall(r"[\w-]+", n)
+                         if w not in ("khan", "roi", "empereur", "grand", "saint"))
+
+
+def region_dite(texte):
+    t = str(texte or "").lower()
+    for motif, iso, nom in REGIONS:
+        if re.search(motif, t):
+            return dict(iso=iso, couleur="rouge", etiquette=nom)
+    return None
 
 
 def _aire_du_sujet(c, sujet):
@@ -394,6 +431,12 @@ def remplir_vides(cartes, script, sujet=None, journal=print):
                 c["territoires"] = [dict(nom=x, couleur=SECOURS_COULEURS[i % len(SECOURS_COULEURS)], etiquette=_court(x, 22))
                                     for i, x in enumerate(terr)]
                 journal(f"  🗺️ carte de {c['annee']} sans territoire : {', '.join(terr[:3])} (mots-clés du sujet)")
+        if _vide(c):
+            r = next((region_dite(ph[k].get("ecrit")) for k in c.get("phrases") or [] if k < len(ph)
+                      and region_dite(ph[k].get("ecrit"))), None)
+            if r:
+                c["pays"] = [r]
+                journal(f"  🗺️ carte de {c.get('annee')} sans territoire : région {r['etiquette']} allumée (nommée dans la phrase)")
     if len(ph) >= 3 and cartes and not annees_dites(ph[0].get("ecrit") or ""):
         plein = [c for c in cartes if not _vide(c) and 0 not in c["phrases"]]
         if plein:
@@ -598,6 +641,8 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
                   fond_carte="relief" if style == "relief" else "satellite",
                   depart_zoom=1.7 if premiere else 1.0, zoom_duree=2.4 if premiere else 1.6, marge=1.12,
                   etiquettes=[])
+        if c.get("pays") and not formes:
+            sc["pays"] = [dict(x) for x in c["pays"]]
         k_et = phrase_de_l_etiquette(c.get("etiquette") or "", c["phrases"], ph)
         if k_et is not None:
             sc["etiquettes"] = [dict(texte=c["etiquette"], phrase=k_et)]
@@ -671,6 +716,10 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
         # (12/12, proposition n° 12) portrait d'époque (domaine public) de la personne citée pour la 1re fois
         for k in c["phrases"]:
             pt = (script.get("_portraits") or {}).get(str(k))
+            # (18/12, Mongols du 15/12 : portrait de Hülegü sur « les Mongols prennent Bagdad ») : un portrait seulement si
+            # sa personne est NOMMÉE dans la phrase
+            if pt and not nomme_dans(pt.get("nom"), ph[k].get("ecrit")):
+                continue
             if pt:
                 sc["portrait"] = dict(pt, a=0.5, phrase=k)
                 sc.setdefault("credits", []).append(pt.get("credit") or "Portraits : Wikimedia Commons (domaine public)")
