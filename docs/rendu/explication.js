@@ -11,18 +11,36 @@ const Y = 860;                                   // centre de la zone libre (sou
 const ENTREE = 0.45, SORTIE = 0.35;
 
 // ---------------------------------------------------------------- fond qui vit toute la vidéo
-function fond(cx, t, points) {
+// (18/12, P4 du prompt de ChatGPT) direction artistique propre à chaque niche : « science » pour les « Et si… ? »
+// (bleu nuit, cyan, papier millimétré de laboratoire, orbites), le rouge et jaune de la chaîne sinon
+const PALETTES = {
+  chaine: { fond: ["#070d1d", "#0f1d3d"], halos: [["232,50,63", 0, 620], ["255,214,0", 2.1, 520], ["59,140,255", 4.2, 700]], trame: "143,182,255" },
+  science: { fond: ["#030b16", "#06253a"], halos: [["0,200,255", 0, 680], ["120,255,214", 2.1, 520], ["90,110,255", 4.2, 700]], trame: "110,220,255" },
+};
+function fond(cx, t, points, palette = "chaine") {
+  const P = PALETTES[palette] || PALETTES.chaine;
   const g = cx.createLinearGradient(0, 0, W * (0.7 + 0.2 * Math.sin(t * 0.15)), H);
-  g.addColorStop(0, "#070d1d"); g.addColorStop(0.5 + 0.08 * Math.sin(t * 0.22), "#0f1d3d"); g.addColorStop(1, "#070d1d");
+  g.addColorStop(0, P.fond[0]); g.addColorStop(0.5 + 0.08 * Math.sin(t * 0.22), P.fond[1]); g.addColorStop(1, P.fond[0]);
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-  // halos rouge et jaune qui dérivent (couleurs de la chaîne)
-  for (const [c, ph, r] of [["232,50,63", 0, 620], ["255,214,0", 2.1, 520], ["59,140,255", 4.2, 700]]) {
+  if (palette === "science") {                        // papier millimétré + orbites qui tournent lentement
+    cx.strokeStyle = "rgba(110,220,255,.035)"; cx.lineWidth = 1;
+    for (let x = 0; x < W; x += 20) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
+    for (let y = 0; y < H; y += 20) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+    cx.save(); cx.translate(W / 2, H * 0.46); cx.strokeStyle = "rgba(110,220,255,.09)"; cx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      cx.save(); cx.rotate(t * (0.05 + i * 0.03) + i); cx.beginPath(); cx.ellipse(0, 0, 300 + i * 140, 110 + i * 60, 0, 0, 7); cx.stroke();
+      cx.fillStyle = "rgba(120,255,214,.5)"; cx.beginPath(); cx.arc(300 + i * 140, 0, 6, 0, 7); cx.fill(); cx.restore();
+    }
+    cx.restore();
+  }
+  // halos qui dérivent (couleurs de la chaîne, ou de la niche)
+  for (const [c, ph, r] of P.halos) {
     const x = W / 2 + Math.sin(t * 0.24 + ph) * 420, y = H * 0.45 + Math.cos(t * 0.19 + ph) * 520;   // (12/12, « je m'endors ») plus vif
     const h = cx.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${c},.16)`); h.addColorStop(1, `rgba(${c},0)`);
     cx.fillStyle = h; cx.fillRect(0, 0, W, H);
   }
   // trame « dossier d'enquête » qui glisse lentement
-  cx.strokeStyle = "rgba(143,182,255,.07)"; cx.lineWidth = 2;
+  cx.strokeStyle = `rgba(${P.trame},.07)`; cx.lineWidth = 2;
   const d = (t * 14) % 60;
   for (let x = -60 + d; x < W; x += 60) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
   for (let y = -60 + d; y < H; y += 60) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
@@ -451,7 +469,7 @@ export const explication = async (sc, couche) => {
   const calque = !!sc.calque;                         // (14/12) Histoire : la planche se pose SUR la carte qui continue derrière
   return t => {
     cx.clearRect(0, 0, W, H);
-    if (calque) voileCalque(cx, t, planches[0]); else fond(cx, t, points);
+    if (calque) voileCalque(cx, t, planches[0]); else fond(cx, t, points, sc.palette);
     planches.forEach((pl, i) => {
       const fin = pl.fin, visible = t >= pl.debut - 0.01 && t < fin + SORTIE;
       if (!visible) return;
