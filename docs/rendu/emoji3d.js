@@ -38,6 +38,10 @@ let INDEX_ANIMS = null, TEMPS = 0;
 export const tempsEmojis = t => { TEMPS = t; };
 const cpAnime = s => [...s.trim()].map(c => c.codePointAt(0).toString(16)).join("_");
 
+// (18/12, vidéo d'essai des Mongols : le 💔 de « querelles » se recollait en ❤️ pendant son animation) : emojis dont
+// l'animation DIT AUTRE CHOSE que l'emoji (un cœur brisé qui guérit…) : toujours l'image fixe
+export const ANIMATION_TROMPEUSE = new Set(["💔", "❤️‍🩹"]);
+
 export async function prechargerAnimes(textes) {
   if (typeof lottie === "undefined") return;
   if (!INDEX_ANIMS) {
@@ -46,6 +50,7 @@ export async function prechargerAnimes(textes) {
   const tous = new Set();
   for (const t of textes) for (const m of String(t).matchAll(/(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*/gu)) tous.add(m[0]);
   await Promise.all([...tous].map(async e => {
+    if (ANIMATION_TROMPEUSE.has(e)) return;
     const cp = cpAnime(e), n = [cp, cp.replace(/_fe0f/g, ""), cp + "_fe0f"].find(x => INDEX_ANIMS.has(x));
     if (!n || ANIMS.has(e)) return;
     try {
