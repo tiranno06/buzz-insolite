@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T00:14:58+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261216-132912-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
+   "date": "2026-12-19T00:14:58+01:00",
+   "niveau": "attention",
+   "texte": "🔁 « 20261217-191043-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 1/2)."
+  },
+  {
    "date": "2026-12-19T00:10:15+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : déjà 3 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule dès que les IA gratuites seront de nouveau disponibles (vérifié toutes les 15 min)."
