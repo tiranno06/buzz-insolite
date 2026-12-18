@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-18T10:31:01+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : cerebras, cloudflare, zai · 2/6 vidéos publiables du 1er coup (33%, objectif 80%)"
+  },
+  {
    "date": "2026-12-18T08:33:35+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
