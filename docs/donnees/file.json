@@ -1,6 +1,189 @@
 {
  "videos": [
   {
+   "id": "20261218-221703-1",
+   "tag": "v-20261218-221703-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261218-221703-1/buzz-20261218-221703-1.mp4",
+   "titre": "La conquête de l'Empire mongol",
+   "accroche": "LE PLUS GRAND EMPIRE",
+   "sujet_id": "histoire-05707ac084",
+   "sujet": "Comment les Mongols ont conquis le plus grand empire de l'histoire",
+   "buzz": {
+    "vues": null,
+    "jaime": null,
+    "commentaires": null,
+    "score": null
+   },
+   "description": "Découvre comment Gengis Khan et ses descendants ont bâti le plus grand empire de l'histoire en un siècle ! 🏹 🇲🇳",
+   "question": "Cet empire a-t-il succombé à ses querelles ou aux révoltes ?",
+   "hashtags": [
+    "#mongols",
+    "#gengiskhan",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 76.6,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Empire mongol",
+     "lien": "https://fr.wikipedia.org/wiki/Empire_mongol"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Gengis Khan",
+     "lien": "https://fr.wikipedia.org/wiki/Gengis_Khan"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Mongol Empire",
+     "lien": "https://en.wikipedia.org/wiki/Mongol_Empire"
+    }
+   ],
+   "verification": {
+    "par": "gemini:gemini-flash-lite-latest",
+    "corrigees": 4,
+    "retirees": 0,
+    "problemes": [
+     "Le terme « vengeance » et l'expression « redessiner la carte du monde entier » sont des interprétations narratives non présentes dans les sources ; les articles",
+     "En 1219 Gengis Khan envahit l'empire khwarezmien (Asie centrale, Perse orientale), mais la conquête de la Perse proprement dite est achevée plus tard par Hulagu",
+     "L'empire s'est déjà fragmenté en quatre khanats de facto indépendants bien avant 1294 (guerre civile 1260-1264) ; la mort de Kubilaï n'est pas le moment de la f",
+     "Kubilaï est le frère de Möngke et non son petit-fils selon l'article Wikipédia français (« Kubilaï, un frère de Möngke, lui succède le 16 mai 1260 »)."
+    ]
+   },
+   "verifie": true,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)",
+    "Batailles et campagnes : Wikidata (CC0)",
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+   ],
+   "style": "anime",
+   "extraits_perdus": 0,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 14,
+   "ecrans_total": 14,
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "lieu": "",
+   "humeur": "tension",
+   "categorie": "histoire",
+   "texte": [
+    "Un orphelin de la steppe a bâti le plus grand empire.",
+    "Ses conquêtes successives vont redessiner la carte de l'Eurasie.",
+    "En 1206, Temüjin unifie les clans nomades et devient Gengis Khan.",
+    "Ses cavaliers nomades s'élancent et s'emparent rapidement de Pékin.",
+    "Mais l'exécution de ses ambassadeurs déclenche une colère dévastatrice.",
+    "En 1219, Gengis Khan envahit l'empire khwarezmien et détruit plusieurs de ses grandes villes.",
+    "Le redoutable empereur meurt en pleine campagne.",
+    "Son fils Ögödei reprend le flambeau et achève le nord chinois.",
+    "En 1241, les armées mongoles déferlent en Europe et balayent la Hongrie.",
+    "Pourtant, les querelles familiales font éclater une sanglante guerre civile.",
+    "Le 16 mai 1260, son frère Kubilaï s'empare de la couronne impériale.",
+    "En 1271, Kubilaï fonde la dynastie Yuan et soumet bientôt toute la Chine.",
+    "À sa mort en 1294, les quatre khanats rivaux sont déjà autonomes depuis plusieurs décennies.",
+    "En 1368, les Chinois chassent les Mongols et mettent fin aux Yuan.",
+    "Cet empire a-t-il succombé à ses querelles ou aux révoltes ? Dis-le en commentaire !"
+   ],
+   "famille": "histoire",
+   "histoire": {
+    "faits": 1,
+    "montres": 1
+   },
+   "temoins": {
+    "images": 0,
+    "vu": ""
+   },
+   "conflits": [],
+   "gabarit": "",
+   "essai": false,
+   "cree_le": "2026-12-18T23:29:34+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 12,
+     "refus": 4,
+     "erreurs": 17
+    },
+    "groq": {
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 1,
+     "restant_demandes": "97",
+     "limite_demandes": "100",
+     "restant_mots": "2108"
+    },
+    "openrouter": {
+     "appels": 8,
+     "refus": 15,
+     "erreurs": 4
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 0,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 4351,
+   "controles": {
+    "note": 100,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (gemini:gemini-3.6-flash) : 9.0/10",
+      "corrige": true,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     }
+    ],
+    "sautes": [],
+    "corriges": 1,
+    "restants": 0,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "preuves": [],
+   "couverture_ms": 76367,
+   "durees": {
+    "articles": 1,
+    "ecriture": 190,
+    "texte": 1649,
+    "images": 218,
+    "voix": 676,
+    "montage": 624,
+    "controle_final": 134,
+    "regles": 967,
+    "chef": 20,
+    "reparation": 0,
+    "rangement": 72
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 35.9 s : « HONGRIE » passe sous les boutons de TikTok (à droite)",
+    "à 35.9 s : « HONGRIE » sort de l'écran",
+    "à 60.3 s : « ILKHANAT » et « ÉTATS » se chevauchent",
+    "à 64.6 s : « CHINOIS » passe sous les boutons de TikTok (à droite)",
+    "à 64.6 s : « CHINOIS » sort de l'écran",
+    "écran 14 : saut de 1294 à 1368 sans rien dire de ce qui s'est passé entre les deux (1297 : In spite of his conflicts with Kaidu and Duwa, Yuan emperor Temür esta) : raconte le plus important, ou ajoute une transition",
+    "écran 14 : « Yuan » — Accord de nombre erroné : « Yuan » devrait être au pluriel. (« Yuans » ?) (contrôle à l'essai)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_publier",
+   "apercu": "donnees/storyboards/20261218-221703-1.json"
+  },
+  {
    "id": "20261217-205029-1",
    "tag": "v-20261217-205029-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-205029-1/buzz-20261217-205029-1.mp4",
@@ -850,185 +1033,6 @@
    "fausses_alertes": [],
    "statut": "nouvelle",
    "apercu": "donnees/storyboards/20261216-132912-1.json"
-  },
-  {
-   "id": "20261215-090935-1",
-   "tag": "v-20261215-090935-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261215-090935-1/buzz-20261215-090935-1.mp4",
-   "titre": "La conquête de l'Empire mongol",
-   "accroche": "L'EMPIRE DES STEPPES",
-   "sujet_id": "histoire-05707ac084",
-   "sujet": "Comment les Mongols ont conquis le plus grand empire de l'histoire",
-   "buzz": {
-    "vues": null,
-    "jaime": null,
-    "commentaires": null,
-    "score": null
-   },
-   "description": "De simples tribus nomades unifiées par Gengis Khan ont bâti le plus grand empire contigu de l'Histoire. 🐎",
-   "question": "Vois-tu les Mongols comme des barbares ou de formidables bâtisseurs ?",
-   "hashtags": [
-    "#mongols",
-    "#histoire",
-    "#carte",
-    "#apprendresurtiktok"
-   ],
-   "duree": 95.3,
-   "sources": [
-    {
-     "media": "Wikipédia",
-     "titre": "Empire mongol",
-     "lien": "https://fr.wikipedia.org/wiki/Empire_mongol"
-    },
-    {
-     "media": "Wikipédia",
-     "titre": "Gengis Khan",
-     "lien": "https://fr.wikipedia.org/wiki/Gengis_Khan"
-    },
-    {
-     "media": "Wikipedia (en)",
-     "titre": "Mongol Empire",
-     "lien": "https://en.wikipedia.org/wiki/Mongol_Empire"
-    }
-   ],
-   "verification": null,
-   "verifie": false,
-   "credits": [
-    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
-    "Portraits : Wikimedia Commons (domaine public)",
-    "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles"
-   ],
-   "style": "anime",
-   "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 3 : rien de ce qui est dit n'est montré à l'écran"
-   ],
-   "ecrans_illustres": 15,
-   "ecrans_total": 15,
-   "format": "histoire",
-   "voix": "qwen-epique",
-   "lieu": "",
-   "humeur": "tension",
-   "categorie": "actualite",
-   "texte": [
-    "Des nomades fondent le plus grand empire contigu de l'histoire.",
-    "Et tout commence par un enfant traqué dans les steppes mongoles.",
-    "En 1203, le jeune Temüjin bat ses anciens alliés parmi les tribus mongoles.",
-    "En 1206, lors d'un kurultai, il prend le titre suprême de Gengis Khan.",
-    "Dès 1209, ses cavaliers nomades envahissent avec violence le nord de la Chine.",
-    "En 1215, les armées mongoles assiègent et pillent la puissante cité de Pékin.",
-    "En 1219, Gengis Khan écrase l'Empire perse du Khwarezm en Asie centrale.",
-    "En 1227, le maître de la steppe meurt pendant une ultime campagne militaire.",
-    "Après la régence de Tolui, son fils Ögedei prend le pouvoir en 1229.",
-    "Après avoir soumis la Russie, les Mongols rasent la prestigieuse cité de Bagdad en 1258.",
-    "Mais en 1260, ce territoire immense éclate en quatre grands khanats rivaux.",
-    "En 1271, son petit-fils Kubilaï Khan fonde la prestigieuse dynastie Yuan en Chine.",
-    "En 1272, l'ensemble du monde mongol atteint une superficie record de 23,5 millions de km².",
-    "À la mort de Kubilaï en 1294, ces quatre khanats confirment leur indépendance politique.",
-    "Vers 1300, cette domination appelée Pax Mongolica sécurise les routes entre l'Europe et l'Asie.",
-    "Vois-tu les Mongols comme des barbares ou de formidables bâtisseurs ? Dis-le en commentaire !"
-   ],
-   "famille": "record",
-   "histoire": {
-    "faits": 1,
-    "montres": 1
-   },
-   "temoins": {
-    "images": 0,
-    "vu": ""
-   },
-   "conflits": [],
-   "gabarit": "",
-   "essai": false,
-   "cree_le": "2026-12-15T10:06:05+01:00",
-   "ia_quotas": {
-    "gemini": {
-     "appels": 8,
-     "refus": 0,
-     "erreurs": 5
-    },
-    "groq": {
-     "appels": 2,
-     "refus": 0,
-     "erreurs": 0,
-     "restant_demandes": "40",
-     "limite_demandes": "100",
-     "restant_mots": "2234"
-    },
-    "mistral": {
-     "appels": 2,
-     "refus": 12,
-     "erreurs": 0,
-     "restant_minute": "1"
-    }
-   },
-   "fabrication_s": 3391,
-   "controles": {
-    "note": 40,
-    "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "lecteur (gemini:gemini-flash-latest) : 7.0/10",
-      "corrige": false,
-      "essais": 1,
-      "solution": "texte entier réécrit par la grande IA"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 28,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 2,
-      "prises": 1,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     },
-     {
-      "niveau": "regles",
-      "ecran": 18,
-      "gravite": "grave",
-      "probleme": "écran 3 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1
-     }
-    ],
-    "sautes": [],
-    "corriges": 1,
-    "restants": 3,
-    "graves_restants": 3
-   },
-   "reprises": 0,
-   "preuves": [],
-   "couverture_ms": 95133,
-   "durees": {
-    "articles": 0,
-    "ecriture": 261,
-    "texte": 180,
-    "images": 25,
-    "voix": 679,
-    "montage": 475,
-    "controle_final": 1408,
-    "regles": 238,
-    "chef": 50,
-    "reparation": 0,
-    "rangement": 82
-   },
-   "refaite": null,
-   "pire": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261215-090935-1.json"
   }
  ]
 }

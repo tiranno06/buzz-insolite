@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-18T23:29:34+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « La conquête de l'Empire mongol » (77 s, 14 écrans illustrés) — à publier automatiquement"
+  },
+  {
+   "date": "2026-12-18T23:29:34+01:00",
+   "niveau": "info",
+   "texte": "🧹 « La conquête de l'Empire mongol » remplace 1 ancienne(s) vidéo(s) du même sujet : 20261215-090935-1"
+  },
+  {
    "date": "2026-12-18T16:42:55+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : zai, cloudflare, cerebras, sambanova · 2/6 vidéos publiables du 1er coup (33%, objectif 80%)"
