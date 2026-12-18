@@ -9,7 +9,7 @@ import { creerTableau, EMOJIS_TABLEAU } from "./tableau.js";
 import { creerPlan } from "./plan.js";
 import { motion } from "./motion.js";
 import { explication } from "./explication.js";
-import { prechargerEmojis, emojisDeLaPage } from "./emoji3d.js";
+import { prechargerEmojis, emojisDeLaPage, prechargerAnimes, tempsEmojis, animerEmojisDeLaPage } from "./emoji3d.js";
 
 const W = 1080, H = 1920, FONDU = 0.35;
 // zone où l'on dessine les cartes et les objets : sous le titre, au-dessus des sous-titres
@@ -440,14 +440,88 @@ TYPES.carte = async (sc, couche) => {
       if (q > 0) {
         cx.save(); cx.lineCap = "round";
         for (const l of lignes) {
-          cx.strokeStyle = l.p === 1 ? `rgba(255,214,90,${0.85 * q})` : `rgba(255,214,90,${0.45 * q})`;
+          cx.strokeStyle = l.p === 3 ? `rgba(170,220,255,${0.5 * q})` : l.p === 1 ? `rgba(255,214,90,${0.85 * q})` : `rgba(255,214,90,${0.45 * q})`;
           cx.lineWidth = (l.p === 1 ? 2.6 : 1.4) / s;
+          cx.setLineDash(l.p === 3 ? [6 / s, 6 / s] : []);   // (18/12) lignes de navigation romaines (ORBIS) en pointillés bleus
           cx.beginPath(); l.pts.forEach((pt, i) => i ? cx.lineTo(pt[0], pt[1]) : cx.moveTo(pt[0], pt[1])); cx.stroke();
         }
         cx.restore();
       }
     }
     // flèche (perturbation, trajet…) dessinée petit à petit
+    // (18/12, demande de l'auteur) VRAI TRAJET d'une campagne : les batailles réelles (Wikidata) reliées dans l'ordre
+    // des dates ; la ligne avance de bataille en bataille, chaque arrêt s'allume (⚔️ + année) quand l'armée l'atteint
+    if (sc.campagne?.pts?.length >= 2) {
+      const cp = sc.campagne, p = ease.douce(prog(t, cp.a ?? 0.6, cp.duree ?? 4));
+      if (p > 0) {
+        cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0);
+        const P = cp.pts.map(q => proj(merc(q.lon, q.lat)));
+        const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+        const tot = L[L.length - 1] || 1, cible = p * tot;
+        const surLigne = d => { let i = 1; while (i < L.length - 1 && L[i] < d) i++;
+          const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u, i]; };
+        const [hx, hy, iTete] = surLigne(cible);
+        cx.lineCap = "round"; cx.lineJoin = "round";
+        cx.strokeStyle = "rgba(0,0,0,.6)"; cx.lineWidth = 20; cx.beginPath(); cx.moveTo(P[0][0], P[0][1]);
+        for (let i = 1; i < iTete; i++) cx.lineTo(P[i][0], P[i][1]); cx.lineTo(hx, hy); cx.stroke();
+        cx.strokeStyle = "#ff4a3a"; cx.lineWidth = 12; cx.setLineDash([26, 14]); cx.lineDashOffset = -t * 90; cx.stroke(); cx.setLineDash([]);
+        const an = a => a < 0 ? `${-a} av. J.-C.` : String(a);
+        cx.textAlign = "center"; cx.textBaseline = "middle";
+        const ecrits = [];                     // années écrites : jamais deux fois la même, jamais l'une sur l'autre
+        cp.pts.forEach((q, i) => {
+          if (L[i] > cible + 0.5) return;
+          const age = (cible - L[i]) / tot * (cp.duree ?? 4), k = ease.sortie(borne(age * 3)), [x, y] = P[i];
+          if (age < 0.5) { const g = cx.createRadialGradient(x, y, 0, x, y, 140);
+            g.addColorStop(0, `rgba(255,235,190,${0.7 * (1 - age * 2)})`); g.addColorStop(1, "rgba(255,90,40,0)"); cx.fillStyle = g; cx.fillRect(x - 140, y - 140, 280, 280); }
+          cx.globalAlpha = k; cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 10;
+          cx.font = "58px 'Noto Color Emoji'"; cx.fillText("⚔️", x, y - 6);
+          const lx = Math.min(870, Math.max(150, x)), ly = y + 46, txt = an(q.annee);
+          if (!ecrits.some(e => e.txt === txt || (Math.abs(e.x - lx) < 150 && Math.abs(e.y - ly) < 40))) {
+            ecrits.push({ x: lx, y: ly, txt }); cx.font = "800 30px Poppins, sans-serif"; cx.fillText(txt, lx, ly);
+          }
+          cx.globalAlpha = 1; cx.shadowBlur = 0;
+        });
+        if (p < 0.999) {                       // l'armée en marche au bout de la ligne
+          const [qx] = surLigne(Math.max(0, cible - 8)), vers = hx >= qx;
+          cx.save(); cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 8; cx.font = "56px 'Noto Color Emoji'";
+          cx.translate(hx, hy - 30 + 4 * Math.sin(t * 14)); if (vers && !cp.moderne) cx.scale(-1, 1); cx.fillText(cp.moderne ? "🪖" : "🐎", 0, 0); cx.restore();
+        }
+        cx.restore();
+      }
+    }
+    // (18/12, ORBIS) un VOYAGE romain : le chemin le plus rapide (route, mer, fleuve), ⛵ sur l'eau, 🐎 sur la route,
+    // et sa vraie durée à l'arrivée (« ≈ 21 JOURS »)
+    if (sc.voyage?.pts?.length >= 2) {
+      const vg = sc.voyage, p = ease.douce(prog(t, vg.a ?? 0.6, vg.duree ?? 4));
+      if (p > 0) {
+        cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0);
+        const P = vg.pts.map(([lo, la]) => proj(merc(lo, la)));
+        const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+        const tot = L[L.length - 1] || 1, cible = p * tot;
+        let i = 1; while (i < L.length - 1 && L[i] < cible) i++;
+        const u = (cible - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]);
+        const hx = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * u, hy = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * u;
+        cx.lineCap = "round"; cx.lineJoin = "round";
+        cx.beginPath(); cx.moveTo(P[0][0], P[0][1]); for (let j = 1; j < i; j++) cx.lineTo(P[j][0], P[j][1]); cx.lineTo(hx, hy);
+        cx.strokeStyle = "rgba(0,0,0,.55)"; cx.lineWidth = 18; cx.stroke();
+        cx.strokeStyle = "#ffd84a"; cx.lineWidth = 10; cx.setLineDash([24, 12]); cx.lineDashOffset = -t * 80; cx.stroke(); cx.setLineDash([]);
+        cx.fillStyle = "#fff"; cx.shadowColor = "#000"; cx.shadowBlur = 10; cx.textAlign = "center"; cx.textBaseline = "middle";
+        for (const q of [P[0], ...(p > 0.999 ? [P[P.length - 1]] : [])]) { cx.beginPath(); cx.arc(q[0], q[1], 12, 0, 7); cx.fill(); }
+        if (p < 0.999) {
+          const typ = (vg.types || [])[i - 1] || "route", ic = typ === "route" ? "🐎" : "⛵";
+          cx.save(); cx.font = "58px 'Noto Color Emoji'"; cx.translate(hx, hy - 30 + 3 * Math.sin(t * 9));
+          if (ic === "🐎" && P[i][0] > P[i - 1][0]) cx.scale(-1, 1); cx.fillText(ic, 0, 0); cx.restore();
+        } else if (vg.jours) {
+          const [ex, ey] = P[P.length - 1], k = ease.sortie(borne((t - (vg.a ?? 0.6) - (vg.duree ?? 4)) * 3));
+          const j = vg.jours >= 2 ? Math.round(vg.jours) : vg.jours, txt = `≈ ${String(j).replace(".", ",")} JOUR${j >= 2 ? "S" : ""}`;
+          cx.globalAlpha = k; cx.font = "900 44px Poppins, sans-serif";
+          const lx = Math.min(870 - cx.measureText(txt).width / 2, Math.max(150 + cx.measureText(txt).width / 2, ex)), ly = ey - 60;
+          cx.fillStyle = "rgba(0,0,0,.6)"; const w = cx.measureText(txt).width + 36; cx.fillRect(lx - w / 2, ly - 32, w, 64);
+          cx.fillStyle = "#ffd84a"; cx.fillText(txt, lx, ly); cx.globalAlpha = 1;
+        }
+        cx.restore();
+      }
+    }
     for (const f of sc.fleches || []) {
       const p = ease.douce(prog(t, f.a ?? 0.8, f.duree ?? 1.6)); if (p <= 0) continue;
       const A = merc(f.de[1], f.de[0]), B = merc(f.vers[1], f.vers[0]);
@@ -1090,6 +1164,7 @@ window.charger = async sb => {
   globalThis.ECHELLE_3D = sb.echelle_3d ?? 2 / 3;          // 3D aux 2/3 de la résolution (vitesse, 28/11)
   SB = sb;
   if (sb.emoji3d !== false) await prechargerEmojis([JSON.stringify(sb), EMOJIS_DU_CODE, EMOJIS_TABLEAU]);   // (12/12) emojis en 3D
+  if (sb.emojis_animes !== false) await prechargerAnimes([JSON.stringify(sb), EMOJIS_DU_CODE]);   // (18/12) emojis animés (Noto)
   $(".lieu").textContent = sb.lieu_date || "";
   $("#titre").innerHTML = marques(sb.titre || "");
   motsEnBlocs($("#titre"));                   // (12/12) titre animé MOT PAR MOT (typographie animée)
@@ -1143,6 +1218,7 @@ window.charger = async sb => {
 let TITRE_MAX = 78, CHRONO = [];
 
 window.rendre = t => {
+  tempsEmojis(t);                              // (18/12) les emojis animés prennent l'image de l'instant t
   const attentes = [];
   // encadré (chiffre, pictogramme, document…) affiché : le décor derrière s'assombrit un peu, sans jamais disparaître
   const aPlacer = [];
@@ -1249,6 +1325,7 @@ window.rendre = t => {
     aPlacer.forEach(([e, n]) => { e.style.top = Math.max(ZONE.haut - 20, basTitre + 22) + n * 66 + "px"; });
   }
   soustitres(t);
+  animerEmojisDeLaPage();                      // (18/12) emojis animés de la page (pictogramme géant, pastilles…)
   return attentes.length ? Promise.all(attentes).then(() => true) : true;
 };
 

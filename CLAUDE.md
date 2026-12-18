@@ -2387,3 +2387,35 @@ Défauts vus image par image et dans les textes → corrigés à la source, test
     contrôle final : « motion design : … » au lieu de « 3D : … » pour une planche.
 Non corrigé (hors du code) : Alexandre dessiné sur UNE machine en 34 min (« machines GitHub libres : 0 », deux vidéos en même
 temps) ; portraits introuvables (Wikipédia saturée) ; vidéos très lourdes (80 à 246 Mo).
+
+## Vrais trajets des campagnes, ORBIS, OpenHistoricalMap, emojis animés, IA de fin 2026 (18/12, demande de l'auteur)
+- **Trajets des campagnes** (`outils/campagnes.py` → `robot/donnees/campagnes.json`, Wikidata CC0 : 7 523 batailles, la guerre
+  dont elles font partie P361 et leurs participants P710 ; années avant J.-C. corrigées : Wikidata compte l'an 0) :
+  `histoire_donnees.campagne(phrase, annee, annee_fin, sujet, cadre)` — une phrase qui RACONTE une campagne (envahit, conquiert,
+  franchit, déferle…) prend les batailles du groupe du SUJET (« guerres d'Alexandre le Grand », « Empire mongol »), sinon d'un
+  nom de la phrase, entre l'année dite et la prochaine année dite (25 ans au plus), dans le cadre, rangées par date, 8 arrêts
+  au plus ; moins de 2 batailles réelles ou moins de 60 km = rien. Dessin (moteur.js, `sc.campagne`) : ligne rouge qui avance
+  de bataille en bataille, ⚔️ + année à chaque arrêt (jamais deux fois la même année), 🐎 (🪖 après 1870) au bout ; la caméra
+  voyage jusqu'au trajet (`cadre_campagne`) ; jamais sur l'accroche ; aucune planche par-dessus (`poser_planches`, `trajets`) ;
+  temps calé sur SA phrase (`realisateur.pour_rendu`). Données pauvres pour certains sujets (Mongols en Asie centrale) : rien.
+- **ORBIS** (Stanford, CC BY 3.0, `outils/orbis.py` → `robot/donnees/orbis.json` : 623 lieux, 1 033 liaisons route / côte /
+  haute mer / fleuve avec leur DURÉE en jours ; attention, dans ORBIS « x » = latitude) : `routes_maritimes` (lignes de
+  navigation en pointillés bleus, `p: 3`, sous les voies d'Itiner-e, Rome de -300 à 600) ; `voyage(phrase)` : « de Brindes à
+  Alexandrie » + un verbe de déplacement → chemin le plus RAPIDE (Dijkstra sur les jours, noms français → latins `LATIN`) →
+  `sc.voyage` : ligne jaune, ⛵ sur l'eau, 🐎 sur la route, « ≈ 14 JOURS » à l'arrivée.
+- **OpenHistoricalMap** (CC0, `robot/ohm.py`) : ville du passé introuvable dans GeoNames et Pleiades → API Overpass d'OHM,
+  le lieu qui EXISTAIT à l'année dite d'abord (start_date / end_date) ; GitHub seulement (ou `OHM=1`), cache
+  `~/.cache/buzz-ohm` (creer.yml) ; le site renvoie une page de protection Cloudflare à la session Claude (18/12) : réponse non
+  JSON = on s'en passe (2 refus = coupé pour le passage), jamais de contournement.
+- **Emojis animés** (Noto Emoji Animation de Google, Lottie, CC BY 4.0) : `robot/rendu/emoji_animes/` (88 emojis du code ; la
+  collection entière, 882, est ajoutée sur GitHub par `outils/emojis_animes.sh` depuis la Release « dessins », dans creer.yml
+  ET rendu.yml pour que toutes les machines dessinent pareil) ; lecteur lottie-web 5.12.2 (MIT, `vendor/lottie_canvas.min.js`) ;
+  `emoji3d.prechargerAnimes`, `imageAnimee` (goToAndStop à l'image exacte de t : rendu en morceaux identique, vérifié),
+  `animerEmojisDeLaPage` ; ordre : animé > Fluent 3D > police ; `sb.emojis_animes = false` pour couper. Crédit ajouté à la
+  description seulement si un emoji animé est dans la vidéo (`principal.emojis_animes_dans`). `credits_donnees` lit aussi
+  `credits` de chaque scène (les voies romaines n'étaient jamais créditées). Aperçu du site : `kit.js` ajouté à la copie.
+- **IA gratuites de fin 2026** (recherche du 18/12, rapport « IA gratuites décembre 2026 ») : Groq a retiré Llama 3.x / 4,
+  Kimi K2, Qwen3-32B → gpt-oss-120b, qwen3.8-27b (voit les images), minimax-m2.7 ; Gemini 2.5 déprécié → modèles 3.x / 4 gratuits
+  (gemini-4-hydrogen en tête pour REGARDER la vidéo) ; Mistral n'a plus d'offre gratuite (402) → dernier de `ORDRE` ; Pixtral
+  retiré ; grands modèles gratuits d'OpenRouter dans `GRANDS`. Le robot lit toujours la liste officielle de chaque fournisseur :
+  un nom qui n'existe pas est sauté. Tests : `tests/test_campagnes_orbis.py`.

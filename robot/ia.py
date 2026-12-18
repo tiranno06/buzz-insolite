@@ -18,27 +18,31 @@ FOURNISSEURS = {
                     modeles=("mistral-small-latest", "mistral-medium-latest", "ministral-14b-2512", "ministral-8b-latest",
                              "open-mistral-nemo")),
     "groq": dict(cle="GROQ_API_KEY", url="https://api.groq.com/openai/v1/chat/completions",
-                 modeles=("llama-3.3-70b-versatile", "openai/gpt-oss-120b", "moonshotai/kimi-k2-instruct-0905", "qwen/qwen3-32b",
-                          "openai/gpt-oss-20b", "llama-3.1-8b-instant")),
+                 # (18/12, recherche) Llama 3.x / 4, Kimi K2 et Qwen3-32B RETIRÉS par Groq (mars à septembre 2026)
+                 modeles=("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "minimaxai/minimax-m2.7", "openai/gpt-oss-20b")),
     "gemini": dict(cle="GEMINI_API_KEY", url="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                   modeles=("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite")),
+                   # (18/12, recherche) 2.5 Pro / 2.5 Flash dépréciés ; modèles gratuits de fin 2026 d'abord, alias « latest » en tête
+                   modeles=("gemini-flash-latest", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash",
+                            "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemma-4-31b-it", "gemini-2.5-flash")),
     # IA de secours (demande de l'auteur du 26/11) : gratuites, sans carte bancaire, usage commercial non interdit.
     # GitHub Models : le jeton de la tâche GitHub suffit (permission « models: read »), AUCUNE clé à créer.
     "github": dict(cle="GITHUB_MODELS_TOKEN", url="https://models.github.ai/inference/chat/completions",
                    modeles=("openai/gpt-4.1-mini", "openai/gpt-4o-mini", "meta/llama-3.3-70b-instruct", "openai/gpt-4.1-nano")),
     # Les 3 suivantes servent dès que l'auteur ajoute leur clé gratuite dans les secrets GitHub (sinon ignorées)
     "cerebras": dict(cle="CEREBRAS_API_KEY", url="https://api.cerebras.ai/v1/chat/completions",
-                     modeles=("gpt-oss-120b", "qwen-3-235b-a22b-instruct-2507", "llama-3.3-70b")),
+                     modeles=("gpt-oss-120b", "qwen-3.8-27b", "qwen-3-235b-a22b-instruct-2507")),
     "cloudflare": dict(cle="CLOUDFLARE_API_TOKEN", besoin="CLOUDFLARE_ACCOUNT_ID",
                        url="https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
-                       modeles=("@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-                                "@cf/mistralai/mistral-small-3.1-24b-instruct")),
-    "zai": dict(cle="ZAI_API_KEY", url="https://api.z.ai/api/paas/v4/chat/completions", modeles=("glm-4.5-flash", "glm-4.6v-flash")),
+                       modeles=("@cf/openai/gpt-oss-120b", "@cf/qwen/qwen3.8-27b", "@cf/google/gemma-4-26b-a4b-it",
+                                "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct")),
+    "zai": dict(cle="ZAI_API_KEY", url="https://api.z.ai/api/paas/v4/chat/completions", modeles=("glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash")),
     "openrouter": dict(cle="OPENROUTER_API_KEY", url="https://openrouter.ai/api/v1/chat/completions", modeles=()),
 }
 # (12/12) GitHub Models a FERMÉ le 30/07/2026 : retiré des listes (sa fiche reste, jamais appelée)
-ORDRE = ("mistral", "groq", "gemini", "cerebras", "cloudflare", "zai", "openrouter")
-VISION_ORDRE = ("gemini", "mistral", "cloudflare", "zai", "groq", "openrouter")   # IA qui voient les images
+# (18/12, recherche) Mistral n'a PLUS d'offre gratuite d'API (compte gratuit = 402 « You need a subscription ») : passé en
+# DERNIER (un seul appel perdu par passage, puis mis de côté) ; il revient tout seul si l'auteur prend un jour un plan
+ORDRE = ("groq", "gemini", "openrouter", "zai", "cloudflare", "cerebras", "mistral")
+VISION_ORDRE = ("gemini", "groq", "openrouter", "zai", "cloudflare", "mistral")   # IA qui voient les images
 UTILISES = {}                          # fournisseur → nombre d'appels réussis (affiché dans le journal)
 _SAUTES = set()                        # fournisseurs à quota épuisé pendant ce passage du robot
 _MORTS = set()                         # (fournisseur, modèle) retirés par le fournisseur : plus jamais essayés pendant ce passage
@@ -169,7 +173,7 @@ def _secours_ok(fourn, mid, info, vision):
         return not vision
     if fourn == "groq":
         if vision:
-            return "llama-4" in bas or "vision" in bas or "-vl" in bas
+            return "llama-4" in bas or "vision" in bas or "-vl" in bas or "qwen3.8" in bas
         return (info.get("context_window") or 0) >= 8000
     return False
 
@@ -274,10 +278,13 @@ def date_du_jour():
 # (04/12, vidéo Nvidia jugée « nulle » par l'auteur : texte écrit par un PETIT modèle, ministral-14b, parce que Mistral passe
 # en premier) : pour les tâches qui font la QUALITÉ de la vidéo (dossier du sujet, écriture, extraction des faits, scénario),
 # les grands modèles gratuits passent d'abord, quel que soit le fournisseur ; les autres restent en secours.
-GRANDS = (("gemini", "gemini-2.5-pro"), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-2.5-flash"), ("gemini", "gemini-flash-latest"),
-          ("groq", "moonshotai/kimi-k2-instruct-0905"), ("cerebras", "qwen-3-235b-a22b-instruct-2507"),
-          ("cerebras", "gpt-oss-120b"), ("mistral", "mistral-medium-latest"),
-          ("mistral", "mistral-small-latest"), ("groq", "llama-3.3-70b-versatile"))
+# (18/12, recherche sur les IA gratuites) Gemini 2.5 Pro n'est plus gratuit, Kimi K2 et Llama 3.3 retirés de Groq,
+# Mistral sans offre gratuite : grands modèles GRATUITS de fin 2026 (vérifiés par la liste officielle de chaque fournisseur)
+GRANDS = (("gemini", "gemini-3.8-flash"), ("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-4-hydrogen"),
+          ("gemini", "gemini-flash-latest"), ("openrouter", "z-ai/glm-5.3:free"),
+          ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"), ("gemini", "gemini-3.6-flash"),
+          ("cerebras", "gpt-oss-120b"), ("cloudflare", "@cf/openai/gpt-oss-120b"), ("openrouter", "openai/gpt-oss-120b:free"),
+          ("mistral", "mistral-medium-latest"))
 
 
 # (12/12, vidéo des Mongols : 21 phrases « corrigées » par ministral-14b, le récit cassé) écrire, vérifier et relire une
@@ -378,9 +385,10 @@ def texte_trop_long(code, bas, messages):
 
 
 # ------------------------------------------------------------------ IA qui voit les images (contrôle qualité)
-VISION = {"gemini": ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"),
-          "mistral": ("mistral-small-latest", "mistral-medium-latest", "pixtral-12b-latest", "ministral-14b-2512"),
-          "groq": ("meta-llama/llama-4-scout-17b-16e-instruct",),
+VISION = {"gemini": ("gemini-flash-latest", "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash",
+                     "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemma-4-31b-it"),
+          "mistral": ("mistral-small-latest", "mistral-medium-latest", "ministral-14b-2512"),   # Pixtral retiré (2025-2026)
+          "groq": ("qwen/qwen3.8-27b",),     # (18/12) Groq voit de nouveau les images (3 par demande au plus)
           "github": ("openai/gpt-4.1-mini", "openai/gpt-4o-mini", "openai/gpt-4.1"),
           "cloudflare": ("@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct",
                          "@cf/google/gemma-4-26b-a4b-it"),
@@ -446,7 +454,9 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
 # Gemini (gratuit, modèles « Flash ») comprend une vidéo avec son SON : ~100 jetons par seconde en basse résolution. On lui
 # envoie une copie allégée de la vidéo finie (360 px, 1 image/s comptée par Gemini) ; `debut` / `fin` (secondes) = ne juger
 # qu'un passage (après une correction : seul le morceau refait est revu). Seul Gemini le sait faire gratuitement.
-VIDEO_MODELES = ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-pro", "gemini-flash-lite-latest")
+# (18/12, recherche) vidéo confirmée officiellement pour les Gemini 4 (gemini-4-hydrogen, gratuit) ; 2.5 déprécié
+VIDEO_MODELES = ("gemini-4-hydrogen", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-lite-latest",
+                 "gemini-2.5-flash")
 VIDEO_URL = "https://generativelanguage.googleapis.com/v1beta/models/{modele}:generateContent"
 VIDEO_MAX_OCTETS = 18_000_000          # envoi direct (« inline ») : la requête entière doit rester sous 20 Mo
 

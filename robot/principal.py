@@ -9,6 +9,7 @@ Pour chaque vidéo : sujet → articles de presse → texte (IA gratuite) → v�
 SIMULATION=1 : essai sans réseau ni IA (écrans de texte, bip à la place de la voix).
 """
 import argparse
+import json
 import os
 import re
 import shutil
@@ -256,9 +257,32 @@ def credits_donnees(sb):
             if m and (":" in m or "©" in m):
                 if m not in vus and not m.lower().startswith(("reconstitution", "motion design", "plan simplifié", "positions")):
                     vus.append(m)
-        if s.get("credit") and s["credit"] not in vus:
-            vus.append(s["credit"])
-    return vus[:8]
+        for c in [s.get("credit")] + list(s.get("credits") or []):   # (18/12) crédits des données de la carte (voies, campagnes…)
+            if c and c not in vus:
+                vus.append(c)
+    if emojis_animes_dans(sb):                       # (18/12) emojis animés de Google : CC BY 4.0, crédit obligatoire
+        vus.append(CREDIT_EMOJIS_ANIMES)
+    return vus[:10]
+
+
+CREDIT_EMOJIS_ANIMES = "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+
+
+def emojis_animes_dans(sb):
+    """Vrai si le storyboard contient un emoji qui a son animation (robot/rendu/emoji_animes/index.json)."""
+    if not sb or (sb or {}).get("emojis_animes") is False:
+        return False
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "rendu", "emoji_animes", "index.json"), encoding="utf-8") as fh:
+            index = set(json.load(fh))
+    except (OSError, ValueError):
+        return False
+    texte = json.dumps(sb, ensure_ascii=False)
+    for m in re.finditer(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B50\u23F0-\u23FA][\ufe0f\u200d\U0001F000-\U0001FAFF]*", texte):
+        cp = "_".join(f"{ord(c):x}" for c in m.group(0))
+        if cp in index or cp.replace("_fe0f", "") in index or cp + "_fe0f" in index:
+            return True
+    return False
 
 
 def mode_rapide():

@@ -117,7 +117,9 @@ class TestHistoire(FrontieresDEssai):
         self.assertEqual(anim["scenes"][-1]["type"], "question")
         self.assertTrue(all(sc["formes"] for sc in cartes))
         self.assertTrue(all(sc["frontieres_actuelles"] is False and sc["plan"] is False for sc in cartes))
-        self.assertEqual(len({json.dumps(sc["cadre"]) for sc in cartes}), 1)        # un seul cadre : la caméra ne saute pas
+        # un seul cadre : la caméra ne saute pas (18/12 : sauf une carte qui montre le VRAI trajet d'une campagne ou d'un voyage,
+        # où la caméra voyage exprès jusqu'au trajet)
+        self.assertEqual(len({json.dumps(sc["cadre"]) for sc in cartes if not (sc.get("campagne") or sc.get("voyage"))}), 1)
         self.assertTrue(cartes[1]["formes_avant"])                                  # l'époque d'avant s'efface
         self.assertEqual([c["heure"] for c in anim["chrono"]], ["1206", "1279"])
         script = dict(self.script(), animation=anim)

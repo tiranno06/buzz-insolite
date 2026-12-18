@@ -133,19 +133,26 @@ def _ville(v, textes):
         lat, lon = float(v.get("lat")), float(v.get("lon"))
     except (TypeError, ValueError):
         lat = lon = None
+    g = None
     try:
         from .carte import _geonames
         g = _geonames(str(v["nom"]))
         if not g:                                    # (12/12) ville antique (Alésia, Carthage…) : Pleiades
             from .histoire_donnees import lieu_antique
             g = lieu_antique(v["nom"])
+        if not g:                                    # (18/12) ville du passé datée : OpenHistoricalMap (CC0, GitHub seulement)
+            from . import ohm
+            g = ohm.lieu(v["nom"], v.get("annee"))
         if g:
             lat, lon = float(g["lat"]), float(g["lon"])
     except Exception:
         pass
     if lat is None or not (-80 <= lat <= 84 and -180 <= lon <= 180):
         return None
-    return dict(nom=str(v["nom"]).strip()[:24], lat=round(lat, 3), lon=round(lon, 3))
+    out = dict(nom=str(v["nom"]).strip()[:24], lat=round(lat, 3), lon=round(lon, 3))
+    if g and g.get("source") == "ohm":
+        out["source"] = "ohm"                        # crédit « OpenHistoricalMap » dans la description
+    return out
 
 
 def _court(t, n=26):
@@ -190,7 +197,8 @@ def valider(brut, script, sujet=None, articles=(), journal=print):
         if not terr:
             terr = [dict(nom=x, couleur=SECOURS_COULEURS[i % len(SECOURS_COULEURS)], etiquette=_court(x, 22))
                     for i, x in enumerate(territoires_par_cles(annee, sujet.get("cles")))]
-        villes = [v for v in (_ville(v, textes) for v in (c.get("villes") or [])[:3]) if v]
+        villes = [v for v in (_ville(dict(v, annee=annee) if isinstance(v, dict) else v, textes)
+                              for v in (c.get("villes") or [])[:3]) if v]
         fleches = []
         connues = {_plat(v["nom"]): v for cc in cartes for v in cc["villes"]} | {_plat(v["nom"]): v for v in villes}
         for f in (c.get("fleches") or [])[:2]:
@@ -531,7 +539,7 @@ def sans_doublon_de_nom(formes, points):
     return formes
 
 
-def storyboard(cartes, script, titre="", zone="", source=""):
+def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     """La réalisation (même forme que les autres : realisateur.pour_rendu la met en secondes)."""
     ph = script["phrases"]
     n = len(ph)
@@ -594,6 +602,9 @@ def storyboard(cartes, script, titre="", zone="", source=""):
         if k_et is not None:
             sc["etiquettes"] = [dict(texte=c["etiquette"], phrase=k_et)]
         sans_doublon_de_nom(sc["formes"], sc["points"])
+        if any(v.get("source") == "ohm" for v in sc["points"]):
+            from .ohm import CREDIT as CREDIT_OHM
+            sc.setdefault("credits", []).append(CREDIT_OHM)
         if cadre:
             sc["cadre"] = cadre
         if cadre_avant and cadre and cadre_avant != cadre:
@@ -607,12 +618,50 @@ def storyboard(cartes, script, titre="", zone="", source=""):
                 if _plat(b["nom"]) not in deja and len(sc["points"]) < 5:
                     deja.add(_plat(b["nom"]))
                     sc["points"].append(dict(nom="⚔️ " + b["nom"][:28], lat=b["lat"], lon=b["lon"], bataille=True))
+        # (18/12, demande de l'auteur) VRAI TRAJET de la campagne racontée : les batailles réelles (Wikidata) du même
+        # conflit, dans l'ordre des dates, reliées par une ligne qui avance de bataille en bataille
+        if isinstance(c["annee"], int) and not sc.get("campagne"):
+            mots_sujet = [str(x) for x in ((sujet or {}).get("fr") or []) + ((sujet or {}).get("en") or [])]
+            mots_sujet += [str((sujet or {}).get("titre") or script.get("sujet_titre") or "")]
+            for k in c["phrases"]:
+                if k == 0:
+                    continue                         # jamais sur l'accroche
+                a_k = (annees_dites(ph[k]["ecrit"]) or [c["annee"]])[0]
+                suiv = [x for j in range(k + 1, len(ph)) for x in annees_dites(ph[j]["ecrit"]) if x > a_k]
+                trajet = HD.campagne(ph[k]["ecrit"], a_k, suiv[0] if suiv else a_k + 10, mots_sujet, cadre)
+                if trajet:
+                    sc["campagne"] = dict(pts=trajet, phrase=k, moderne=a_k >= 1870)
+                    sc.setdefault("credits", []).append(HD.CREDIT_CAMPAGNES)
+                    # la caméra VOYAGE jusqu'au trajet (vu de loin, il ne mesurait que quelques centimètres)
+                    boite = HD.cadre_campagne(trajet)
+                    if cadre and boite != cadre:
+                        sc["cadre_avant"] = sc.get("cadre_avant") or cadre
+                        sc["cadre"] = cadre_avant = boite
+                    break
         if cadre:
             texte_tout = " ".join(p["ecrit"] for p in ph) + " " + str(titre or script.get("titre") or "")
             voies = HD.voies_romaines(cadre, c["annee"], texte_tout)
             if voies:
                 sc["lignes"] = voies
-                sc["credits"] = [HD.CREDIT_VOIES]
+                sc.setdefault("credits", []).append(HD.CREDIT_VOIES)
+            mer = HD.routes_maritimes(cadre, c["annee"], texte_tout)   # (18/12) lignes de navigation romaines (ORBIS)
+            if mer:
+                sc["lignes"] = mer + (sc.get("lignes") or [])
+                sc.setdefault("credits", []).append(HD.CREDIT_ORBIS)
+            for k in c["phrases"]:                   # (18/12) un VOYAGE raconté : chemin le plus rapide et sa durée (ORBIS)
+                if k == 0 or sc.get("campagne", {}).get("phrase") == k:
+                    continue
+                v = HD.voyage(ph[k]["ecrit"], (annees_dites(ph[k]["ecrit"]) or [c["annee"]])[0], texte_tout)
+                if v:
+                    sc["voyage"] = dict(v, phrase=k)
+                    if not sc.get("campagne"):           # la caméra va jusqu'au voyage
+                        boite = HD.cadre_campagne([dict(lon=x, lat=y) for x, y in v["pts"]])
+                        if boite != cadre:
+                            sc["cadre_avant"] = sc.get("cadre_avant") or cadre
+                            sc["cadre"] = cadre_avant = boite
+                    if HD.CREDIT_ORBIS not in sc.setdefault("credits", []):
+                        sc["credits"].append(HD.CREDIT_ORBIS)
+                    break
         # chiffre fort de la carte : compteur + comparaison calculée
         for k in c["phrases"]:
             cp = compteur_de(ph[k]["ecrit"])
@@ -748,7 +797,7 @@ def realiser(script, articles=(), journal=print, sujet=None):
     noms = [a.get("media") for a in articles or [] if a.get("media")]
     source = "Sources : " + ", ".join(dict.fromkeys(noms)) if noms else ""
     anim = storyboard(cartes, script, (brut or {}).get("titre") if isinstance(brut, dict) else "",
-                      (brut or {}).get("zone") if isinstance(brut, dict) else "", source)
+                      (brut or {}).get("zone") if isinstance(brut, dict) else "", source, sujet=sujet)
     try:                                             # (13/12) le RÉALISATEUR : plongées sur l'action entre les cartes
         from . import plans_histoire
         anim = plans_histoire.mettre_en_scene(anim, script, journal, sujet)

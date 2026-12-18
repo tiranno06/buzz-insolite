@@ -60,6 +60,13 @@ jobs:
           for i in 1 2 3; do npx --prefix robot/rendu playwright install --with-deps chromium && break; sleep 20; done
           npx --prefix robot/rendu playwright install chromium
           sudo apt-get install -y -qq fonts-noto-color-emoji >/dev/null
+      - name: Retrouver les emojis animés (Noto, CC BY 4.0)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/buzz-emojis-animes
+          key: emojis-animes-v1
+      - name: Emojis animés complets (les mêmes sur toutes les machines)
+        run: bash outils/emojis_animes.sh
       - name: Dessiner le morceau
         run: |
           set -e

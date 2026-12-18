@@ -858,6 +858,14 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             if k + 1 < len(debuts) and debuts[k + 1] < b - 0.3:
                 pt["z"] = round(max(pt["a"] + 1.5, debuts[k + 1] - a), 2)
             s["portrait"] = pt
+        for cle_t in ("campagne", "voyage"):
+            cp = s.get(cle_t)
+            if isinstance(cp, dict) and str(cp.get("phrase")).isdigit():
+                # (18/12) trajet d'une campagne / d'un voyage : il part au début de SA phrase et avance jusqu'à sa fin
+                k = int(cp["phrase"])
+                fin_k = debuts[k + 1] if k + 1 < len(debuts) else b
+                a_cp = quand(k) + 0.25
+                s[cle_t] = dict(cp, a=a_cp, duree=round(max(1.6, min(7.0, fin_k - a - a_cp - 0.3)), 2))
         if sc["type"] in ("explication", "calque"):     # (05/12) planches du motion design plein écran : phrases → secondes
             pls = []
             for pl in sc.get("planches") or []:

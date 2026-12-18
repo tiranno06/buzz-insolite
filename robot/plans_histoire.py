@@ -1178,6 +1178,7 @@ def poser_planches(anim, script, annees, journal=print):
             s.pop(cle, None)
     from .histoire import compteur_de
     auteur = {int(k): v for k, v in (script.get("_plans_auteur") or {}).items() if str(k).isdigit()}
+    trajets = {int((s.get(c) or {}).get("phrase", -1)) for s in scenes for c in ("campagne", "voyage") if isinstance(s.get(c), dict)}
     cand, dernier_chef, faits = [], "", {}
     for k in range(1, n - 1):
         texte = ph[k]["ecrit"]
@@ -1201,8 +1202,8 @@ def poser_planches(anim, script, annees, journal=print):
                 or (dernier_chef if pronom else "")
         if chef:
             dernier_chef = chef
-        if auteur.get(k) == "carte" or compteur_de(texte):
-            continue
+        if auteur.get(k) == "carte" or compteur_de(texte) or k in trajets:
+            continue                                 # (18/12) le trajet d'une campagne se lit sur la carte : rien par-dessus
         pl = planche_de(k, texte, code, annees[k] if k < len(annees) else None, chef, cible)
         if not pl:
             continue

@@ -1286,7 +1286,7 @@ class TestModelesDeSecours(unittest.TestCase):
         from robot import ia
         ancien = dict(ia._EN_LIGNE)
         ia._EN_LIGNE.update({
-            "groq": {"llama-3.3-70b-versatile": {"context_window": 131072}, "meta-llama/llama-4-scout-17b-16e-instruct": {},
+            "groq": {"openai/gpt-oss-120b": {"context_window": 131072}, "qwen/qwen3.8-27b": {},
                      "meta-llama/llama-4-nouveau": {"context_window": 131072}, "whisper-large-v3": {},
                      "playai-tts": {}, "nouveau-modele": {"context_window": 32000}},
             "mistral": {"mistral-small-latest": {"capabilities": {"vision": True}},
@@ -1297,12 +1297,12 @@ class TestModelesDeSecours(unittest.TestCase):
                        "text-embedding-004": {}}})
         try:
             g = ia.modeles("groq")
-            self.assertEqual(g[0], "llama-3.3-70b-versatile")              # préféré encore publié, en tête
-            self.assertNotIn("openai/gpt-oss-120b", g)                     # préféré retiré : sauté
+            self.assertEqual(g[0], "openai/gpt-oss-120b")                  # préféré encore publié, en tête
+            self.assertNotIn("openai/gpt-oss-20b", g)                      # préféré retiré : sauté
             self.assertIn("nouveau-modele", g)                             # secours ajouté
             self.assertFalse({"whisper-large-v3", "playai-tts"} & set(g))
             gv = ia.modeles("groq", vision=True)
-            self.assertEqual(gv[0], "meta-llama/llama-4-scout-17b-16e-instruct")
+            self.assertEqual(gv[0], "qwen/qwen3.8-27b")
             self.assertIn("meta-llama/llama-4-nouveau", gv)
             self.assertNotIn("nouveau-modele", gv)
             mv = ia.modeles("mistral", vision=True)
