@@ -43,7 +43,7 @@ def verifier_ia():
     out = []
     for f in ia.ORDRE:
         if not ia.a_cle(f):
-            out.append({"nom": f, "ok": False, "detail": "pas de clé (facultatif)" if f in ("cerebras", "cloudflare", "zai") else "pas de clé"}); continue
+            out.append({"nom": f, "ok": False, "detail": "pas de clé (facultatif)" if f in ("cerebras", "cloudflare", "zai", "sambanova") else "pas de clé"}); continue
         out.append(_ok(f, lambda f=f: ia.demander_json('Réponds uniquement en JSON : {"ok": true}', "Petit test, réponds en json.",
                                                        max_tokens=300,
                                                        exclure=[x for x in ia.ORDRE if x != f], journal=lambda *a: None)[1]))
