@@ -257,7 +257,7 @@ def credits_donnees(sb):
             if m and (":" in m or "©" in m):
                 if m not in vus and not m.lower().startswith(("reconstitution", "motion design", "plan simplifié", "positions")):
                     vus.append(m)
-        for c in [s.get("credit")] + list(s.get("credits") or []):   # (18/12) crédits des données de la carte (voies, campagnes…)
+        for c in [s.get("credit"), (s.get("tableau") or {}).get("credit")] + list(s.get("credits") or []):   # (18/12) crédits des données de la carte (voies, campagnes…)
             if c and c not in vus:
                 vus.append(c)
     if emojis_animes_dans(sb):                       # (18/12) emojis animés de Google : CC BY 4.0, crédit obligatoire

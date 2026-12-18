@@ -399,6 +399,17 @@ def preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, memoire=None
     return nom_voix
 
 
+def _debit(p, i, n):
+    """(18/12, P6 du prompt de ChatGPT) débit de chaque phrase selon son intention (robot/cinema.py) ; VOIX_DEBIT=0 le coupe."""
+    if os.environ.get("VOIX_DEBIT") == "0":
+        return 1.0
+    try:
+        from . import cinema
+        return cinema.debit(p.get("ecrit") or p.get("voix") or "", premiere=p.get("_premiere", i == 0), derniere=i == n - 1 and n > 1)
+    except Exception:
+        return 1.0
+
+
 def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=()):
     """Voix de toutes les phrases : p["son"] doit être donné ; remplit p["duree"] et p["mots"].
     Chatterbox (un peu au hasard d'un essai à l'autre) : une phrase mal comprise par Whisper (< 75 % des mots) est refaite
@@ -429,7 +440,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
             refaire = []
             for i, b in zip(a_faire, bruts):
                 p = phrases[i]
-                p["duree"] = dire(p["voix"], p["son"], nom_voix, vitesse, brut=b)
+                p["duree"] = dire(p["voix"], p["son"], nom_voix, vitesse * _debit(p, i, len(phrases)), brut=b)
                 p["mots"] = mots_entendus(p["son"], p.get("ecrit") or p.get("voix"))
                 # Whisper écrit « 31 » quand la voix dit « trente et un » : on compare aux deux versions du texte
                 compris = compris_de(p)
@@ -454,7 +465,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
         refaire = []
         for k in a_faire:
             p = phrases[k]
-            p["duree"] = dire(PR.pour_voix(p["voix"]), p["son"], nom_voix, vitesse)
+            p["duree"] = dire(PR.pour_voix(p["voix"]), p["son"], nom_voix, vitesse * _debit(p, k, len(phrases)))
             p["mots"] = mots_entendus(p["son"], p.get("ecrit") or p.get("voix"))
             compris = compris_de(p)
             if compris < SEUIL_COMPRIS and PR.candidats(p.get("ecrit") or p["voix"], p["mots"]):

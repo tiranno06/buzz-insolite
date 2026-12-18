@@ -661,7 +661,8 @@ EFFETS = {"choc": ("choc.mp3", 0.85), "explosion": ("explosion.mp3", 1.0), "debr
           "foule": ("foule.mp3", 0.16), "applaudissements": ("applaudissements.mp3", 0.2), "oiseaux": ("oiseaux.mp3", 0.12),
           "riviere": ("riviere.mp3", 0.14), "vent": ("vent.mp3", 0.12), "marteau": ("marteau.mp3", 0.6), "fusee": ("fusee.mp3", 0.6),
           "chien": ("chien.mp3", 0.45), "chat": ("chat.mp3", 0.45), "mouton": ("mouton.mp3", 0.4), "vache": ("vache.mp3", 0.4),
-          "cheval": ("cheval.mp3", 0.3), "tambours": ("tambours.mp3", 0.28)}
+          "cheval": ("cheval.mp3", 0.3), "tambours": ("tambours.mp3", 0.28),
+          "impact": ("impact.mp3", 0.55)}   # (18/12) impact grave fabriqué par le robot (scènes historiques, flash)
 # ambiance continue de chaque décor (très basse, sous la voix) et cri de chaque animal (une fois, quand il entre en scène)
 AMBIANCES = {"stade": "foule", "place": "foule", "campagne": "oiseaux", "ferme": "oiseaux", "foret": "oiseaux",
              "riviere": "riviere", "montagne": "vent", "desert": "vent", "plage": "vent"}
@@ -702,6 +703,23 @@ def sons_histoire(sb):
         elif sc.get("fleches"):
             t = d + float(sc["fleches"][0].get("a") or 1.0)
             out.append(dict(son="cheval", t=round(t, 2), duree=round(min(4.0, f - t), 2)))
+    # (18/12, P7 du prompt de ChatGPT) chaque scène historique a son son, et une entrée « flash » un impact grave
+    SONS_EVT = {"bataille": [("tambours", 0.0, 5.0), ("choc", 1.4, 0)], "siege": [("tambours", 0.0, 5.0), ("impact", 2.8, 0)],
+                "conquete": [("cheval", 0.0, 3.5)], "couronnement": [("impact", 0.0, 0), ("foule", 0.2, 3.5)],
+                "chute": [("impact", 0.0, 0), ("vent", 0.3, 4.0)]}
+    for sc in scenes:
+        if sc.get("type") != "carte":
+            continue
+        d, f = float(sc.get("debut") or 0), float(sc.get("fin") or 0)
+        if sc.get("transition") == "flash" and d > 0.5:
+            out.append(dict(son="impact", t=round(d, 2)))
+        ev = sc.get("evenement") or {}
+        for son, dt, du in SONS_EVT.get(ev.get("type"), []):
+            if son == "impact" and ev.get("type") == "siege" and not ev.get("pris"):
+                continue
+            t = d + float(ev.get("a") or 0.4) + dt
+            if t < f - 0.2:
+                out.append(dict(son=son, t=round(t, 2), **({"duree": round(min(du, f - t), 2)} if du else {})))
     garde = []
     for e in sorted(out, key=lambda e: e["t"]):
         if not any(g["son"] == e["son"] and e["t"] - g["t"] < 6 for g in garde) and e.get("duree", 1) > 0.5:
@@ -858,7 +876,7 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             if k + 1 < len(debuts) and debuts[k + 1] < b - 0.3:
                 pt["z"] = round(max(pt["a"] + 1.5, debuts[k + 1] - a), 2)
             s["portrait"] = pt
-        for cle_t in ("campagne", "voyage"):
+        for cle_t in ("campagne", "voyage", "evenement", "tableau"):   # (18/12) + scène historique et typographie du réalisateur
             cp = s.get(cle_t)
             if isinstance(cp, dict) and str(cp.get("phrase")).isdigit():
                 # (18/12) trajet d'une campagne / d'un voyage : il part au début de SA phrase et avance jusqu'à sa fin
@@ -866,6 +884,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
                 fin_k = debuts[k + 1] if k + 1 < len(debuts) else b
                 a_cp = quand(k) + 0.25
                 s[cle_t] = dict(cp, a=a_cp, duree=round(max(1.6, min(7.0, fin_k - a - a_cp - 0.3)), 2))
+                if cle_t in ("evenement", "tableau") and a_cp > max(0.5, (b - a) - 0.8):     # phrase hors de la scène (découpée) : rien plutôt qu'un effet coupé
+                    s.pop(cle_t)
         if sc["type"] in ("explication", "calque"):     # (05/12) planches du motion design plein écran : phrases → secondes
             pls = []
             for pl in sc.get("planches") or []:

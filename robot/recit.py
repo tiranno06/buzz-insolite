@@ -14,6 +14,7 @@ Seuls les GRANDS modèles écrivent, vérifient et lisent (`ia.demander_json(seu
 qui « corrige » 21 phrases (vidéo des Mongols : ministral-14b).
 """
 import json
+import re
 
 from . import ia
 
@@ -37,6 +38,13 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
   Elle doit CHOQUER ou intriguer dès la 1re seconde : un contraste fou, un chiffre énorme, un destin incroyable.
 - Phrase 1 = LA PROMESSE, sans date (« Et tout commence par un enfant chassé de sa propre tribu. ») : elle donne envie de
   rester jusqu'au bout ; "temps": 1, "annee": null.
+  (18/12) Cette promesse DOIT être TENUE par la suite du récit (si elle annonce un enfant chassé, on voit cet enfant
+  devenir le héros) : une promesse oubliée = faute.
+- BOUCLES DE CURIOSITÉ : toutes les 4 à 5 phrases, une phrase AFFIRMATIVE ouvre une attente (« Mais personne ne voit venir
+  le coup suivant. », « Sauf qu'un ennemi attend dans l'ombre. ») et la phrase d'après y répond. Jamais un point
+  d'interrogation au milieu du récit (une seule question : la dernière).
+- Donne aussi "accroches_possibles" : 3 AUTRES accroches pour la phrase 0 (même règles : 10 mots au plus, sans date,
+  phrase complète), chacune avec un angle différent : un CONTRASTE fou, un CHIFFRE énorme, un MYSTÈRE.
 - RYTHME TIKTOK (l'auteur trouvait les vidéos « trop mornes, on s'endort ») : phrases COURTES et percutantes, verbes
   d'action forts (écrase, rase, fonce, trahit, s'effondre), un rebondissement toutes les 3 phrases (« Mais », « Sauf que »,
   « Pourtant »), des contrastes, de l'enjeu (qui gagne, qui perd, ce que ça coûte). Jamais de phrase molle ni
@@ -72,7 +80,7 @@ Pour chaque phrase : "ecrit" (sous-titres, nombres en chiffres), "voix" (la mêm
 "ecran" (3 mots au plus pour un chiffre fort, sinon ""), "entite" (titre de la page Wikipédia de ce dont parle la phrase).
 Réponds en JSON : {"titre": "6 mots au plus", "accroche": "4 mots au plus, en majuscules", "description": "1 à 2 phrases
 avec un émoji", "question": "...", "hashtags": ["4 hashtags du sujet sans #"], "humeur": "epique / tension / emotion",
-"zone": "la région du monde", "chapitres": [5 titres], "phrases": [...]}"""
+"zone": "la région du monde", "chapitres": [5 titres], "accroches_possibles": ["...", "...", "..."], "phrases": [...]}"""
 
 CONSIGNE_ET_SI = """Tu es le MEILLEUR vulgarisateur scientifique en français. Tu écris, D'UN SEUL TENANT, la voix d'une vidéo
 TikTok « Et si… ? » de 60 à 70 secondes en motion design. On te donne les sources et un dossier du sujet.
@@ -124,8 +132,10 @@ l'accroche donne-t-elle envie de rester DÈS LA 1re SECONDE ? y a-t-il de la ten
 est-ce mou, scolaire, ennuyeux (une phrase molle ou administrative = une remarque) ? l'histoire est-elle dans l'ordre, claire, facile à suivre, captivante jusqu'au
 bout ? chaque phrase est-elle juste, complète, utile ? un nom arrive-t-il sans qu'on sache qui c'est ? y a-t-il une redite,
 une phrase cassée, une phrase qui parle des sources ?
+(18/12) La PROMESSE de la phrase 1 est-elle TENUE par la suite ? S'il y a des « accroches possibles », laquelle te ferait
+le plus rester (0 = celle du texte) ?
 Réponds en JSON : {"note": nombre de 0 à 10, "points_forts": ["..."], "a_ameliorer": [{"phrase": numéro ou null,
-"remarque": "ce qui ne va pas et comment le dire mieux"}]}"""
+"remarque": "ce qui ne va pas et comment le dire mieux"}], "promesse_tenue": true ou false, "accroche_choisie": numéro}"""
 
 CONSIGNE_REECRIRE = """
 TEXTE À RÉÉCRIRE : voici ta version précédente et TOUTES les remarques des vérificateurs et du lecteur. Réécris le texte
@@ -248,10 +258,43 @@ def relire(script, articles, journal=print):
     return qui, out
 
 
+def accroches_possibles(script):
+    """(18/12, P5 du prompt de ChatGPT) les autres accroches proposées par l'écrivain, gardées si elles suivent les règles
+    de l'accroche (10 mots au plus, sans date ni chiffre d'année, phrase complète, pas de question)."""
+    from . import chronologie as CH
+    out = []
+    for a in script.get("accroches_possibles") or []:
+        a = re.sub(r"\s+", " ", str(a or "")).strip()
+        if not a or a.endswith("?") or len(a.split()) > 10 or re.search(r"\b\d{3,4}\b", a):
+            continue
+        if not a.endswith((".", "!")):
+            a += "."
+        try:
+            if not CH.a_un_verbe(a):
+                continue
+        except Exception:
+            pass
+        if a not in out:
+            out.append(a)
+    return out[:3]
+
+
+def changer_accroche(script, nouvelle, journal=print):
+    """L'accroche choisie par le lecteur remplace la phrase 0 (sous-titres et voix)."""
+    p0 = script["phrases"][0]
+    ancienne = p0.get("ecrit")
+    p0["ecrit"] = p0["voix"] = nouvelle
+    script.setdefault("_recit", {})["accroche_avant"] = ancienne
+    journal(f"  🎣 accroche choisie par le lecteur : « {nouvelle} » (avant : « {ancienne} »)")
+
+
 def lire(script, journal=print):
     """Le LECTEUR : lit tout le texte et le note sur 10."""
+    alts = accroches_possibles(script)
+    entree = _texte_numerote(script) + ("\n\nAccroches possibles :\n" + "\n".join(
+        f"{i}. {a}" for i, a in enumerate([script["phrases"][0]["ecrit"]] + alts)) if alts else "")
     try:
-        d, qui = ia.demander_json(CONSIGNE_LECTEUR, _texte_numerote(script), temperature=0.2, max_tokens=2000,
+        d, qui = ia.demander_json(CONSIGNE_LECTEUR, entree, temperature=0.2, max_tokens=2000,
                                   journal=lambda *a: None, grand=True, seulement_grands=True)
     except ia.AucuneIA:
         journal("  📖 lecteur indisponible (aucune grande IA libre)")
@@ -262,7 +305,17 @@ def lire(script, journal=print):
         note = None
     rem = [dict(phrase=x.get("phrase"), remarque=str(x.get("remarque") or "")[:240])
            for x in d.get("a_ameliorer") or [] if isinstance(x, dict) and str(x.get("remarque") or "").strip()]
-    lecture = dict(par=qui, note=note, remarques=rem[:12], forts=[str(x)[:160] for x in d.get("points_forts") or []][:4])
+    if d.get("promesse_tenue") is False:                 # (18/12, P5) promesse de la phrase 1 oubliée = à réécrire
+        rem.insert(0, dict(phrase=1, remarque="la promesse de la phrase 1 n'est pas tenue par la suite du récit : "
+                                              "raconte ce qu'elle annonce, ou change la promesse"))
+    lecture = dict(par=qui, note=note, remarques=rem[:12], forts=[str(x)[:160] for x in d.get("points_forts") or []][:4],
+                   promesse_tenue=d.get("promesse_tenue"))
+    try:
+        choix = int(d.get("accroche_choisie") or 0)
+    except (TypeError, ValueError):
+        choix = 0
+    if alts and 1 <= choix <= len(alts):
+        lecture["accroche_nouvelle"] = alts[choix - 1]      # posée après la relecture (les deux tournent en même temps)
     journal(f"  📖 lecteur ({qui}) : {note if note is not None else '?'}/10, {len(rem)} remarque(s)")
     return lecture
 
@@ -343,9 +396,16 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
             break
         _dates(script, sujet, journal)
         regles = CH.problemes(script, articles, format_)
-        qui_verif, faits = relire(script, articles, journal)
+        # (18/12, P8 du prompt : « −50 % de temps ») le vérificateur et le lecteur lisent EN MÊME TEMPS (deux IA différentes)
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f_verif = pool.submit(relire, script, articles, journal)
+            f_lecture = pool.submit(lire, script, journal)
+            qui_verif, faits = f_verif.result()
+            lecture = f_lecture.result()
         script.setdefault("_recit", {})["verifie_par"] = qui_verif
-        lecture = lire(script, journal)
+        if lecture and lecture.get("accroche_nouvelle"):
+            changer_accroche(script, lecture.pop("accroche_nouvelle"), journal)
         script.setdefault("_recit", {})["lecture"] = lecture
         note = (lecture or {}).get("note")
         graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in ("faux", "ordre", "cassee", "redite", "source",

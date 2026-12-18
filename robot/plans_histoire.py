@@ -778,7 +778,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     frise_et_periode(anim, annees)
     if rendu_histoire() == "planches":
         _corriger_chrono(anim, annees, ph)
-        return poser_planches(anim, script, annees, journal)
+        return _cinema(poser_planches(anim, script, annees, journal), script, journal)
     plans = choisir_plans(script, anim)
     if sujet or not script.get("_peuple"):           # le peuple du récit est gardé (une 2e mise en scène n'a pas le sujet)
         script["_peuple"] = peuple_du_sujet(script.get("sujet_titre") or (sujet or {}).get("titre") or script.get("titre") or "",
@@ -951,7 +951,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
     journal("  🎬 réalisateur : " + " · ".join(f"{k}:{PLANS[plongees[k]['plan']]['nom']}"
                                               + (f" ({plongees[k]['lieu']['nom']})" if plongees[k]['lieu']['nom'] else "")
                                               for k in sorted(plongees)))
-    return anim
+    return _cinema(anim, script, journal)
 
 
 # ------------------------------------------------------------------ 3 bis. CARTE + PLANCHES (14/12, choix de l'auteur)
@@ -1197,6 +1197,16 @@ def _portrait_de(nom, portraits):
         if pt.get("data") and q and (q == pn or (len(pn) > 4 and (pn in q or q in pn))):
             return cle, pt
     return None, None
+
+
+def _cinema(anim, script, journal=print):
+    """(18/12) Réalisateur cinématographique : intention, composition, transition et scène historique de chaque carte."""
+    try:
+        from . import cinema
+        return cinema.appliquer(anim, script, journal)
+    except Exception as e:                           # jamais une vidéo perdue pour un effet de caméra
+        journal(f"  ⚠️ réalisation cinéma impossible : {e}")
+        return anim
 
 
 def poser_planches(anim, script, annees, journal=print):

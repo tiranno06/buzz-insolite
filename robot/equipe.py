@@ -75,6 +75,24 @@ GRILLE :
 """ + "\n".join(f"- {c} : {q}" for c, q in GRILLE)
 
 
+# (18/12, P10 du prompt de ChatGPT) questions en plus selon la niche : la qualité ne se juge pas pareil pour une carte
+# d'histoire et pour un « Et si… ? »
+GRILLE_NICHES = {
+    "histoire": (("annee_visible", "L'année de ce que dit la voix est-elle visible et juste à chaque moment ?"),
+                 ("carte_lisible", "Comprend-on sur la carte OÙ se passe chaque étape (territoire, ville, flèche) ?"),
+                 ("plans_varies", "Les mouvements de caméra et les entrées des cartes changent-ils d'un plan à l'autre ?"),
+                 ("oeuvre_datee", "Un tableau ancien, s'il y en a un, est-il présenté comme une vision d'artiste datée ?")),
+    "et_si": (("prudent", "Chaque conséquence est-elle présentée comme possible (pas comme une certitude) ?"),
+              ("explique", "Chaque animation aide-t-elle à comprendre le mécanisme dont parle la voix ?")),
+}
+
+
+def consigne_video(format_=None):
+    """Consigne du juge de la vidéo finie, avec la grille de la niche."""
+    extra = GRILLE_NICHES.get(format_ or "")
+    return CONSIGNE_CHEF_VIDEO + ("\n" + "\n".join(f"- {c} : {q}" for c, q in extra) if extra else "")
+
+
 def juge_ecarte():
     """Le dernier essai de la nuit a montré que le juge des vidéos laisse passer la vidéo piège."""
     try:
@@ -96,7 +114,7 @@ def regarder_video_finie(fichier, script, dossier, texte, debuts, exclure=(), de
     if not leger:
         raise ia.AucuneIA("copie allégée impossible")
     quand = "\n".join(f"phrase {i} : à {_mmss(a)}" for i, a in enumerate(debuts))
-    d, qui = ia.regarder_video(CONSIGNE_CHEF_VIDEO, "TEXTE DIT :\n" + texte + "\n\nMOMENTS :\n" + quand, leger,
+    d, qui = ia.regarder_video(consigne_video(script.get("format")), "TEXTE DIT :\n" + texte + "\n\nMOMENTS :\n" + quand, leger,
                                journal=journal, debut=debut, fin=fin)
     d.setdefault("defauts", [])
     return d, qui

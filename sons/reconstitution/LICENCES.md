@@ -21,3 +21,6 @@ Ajoutés le 28/11 (pages vérifiées CC0 le 28/11/2026) :
 Mélangés par `robot/sons.py` (`effets`) aux instants des événements calculés par `realisateur.evenements_sonores`.
 - `tambours.mp3` : tambours de guerre FABRIQUÉS par le robot (synthèse ffmpeg, 12/12/2026), aucun enregistrement repris :
   appartient à la chaîne. Joué sous les phrases de bataille des vidéos d'histoire (`realisateur.evenements_sonores`).
+
+- `impact.mp3` : impact grave (« boum » de cinéma) FABRIQUÉ par le robot (synthèse ffmpeg, 18/12/2026), aucun enregistrement
+  repris, aucune licence à respecter. Posé sur les scènes historiques et les transitions « flash » (robot/realisateur.py).

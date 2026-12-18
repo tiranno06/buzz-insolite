@@ -90,6 +90,17 @@ def caler_pauses(phrases, temps, pause=0.12, mini=0.06, maxi=0.3):   # (12/12, �
         if suivante and p.get("temps") and suivante.get("temps") and p["temps"] != suivante["temps"]:
             lo, hi, voulu = PAUSE_CHAPITRE - 0.15, PAUSE_CHAPITRE + 0.25, PAUSE_CHAPITRE
             p["_pause"] = voulu
+        # (18/12, P6) respiration dramatique après une révélation, une destruction, une trahison (robot/cinema.py)
+        if suivante and p.get("ecrit"):
+            try:
+                from . import cinema
+                plus = cinema.silence_apres(p["ecrit"])
+            except Exception:
+                plus = 0.0
+            if plus:
+                voulu = max(voulu, pause + plus)
+                lo, hi = voulu - 0.1, voulu + 0.15
+                p["_pause"] = voulu
         if temps:
             bons = [b - fin for b in temps if lo <= b - fin <= hi]
             if bons:

@@ -12,6 +12,8 @@ Chaque sujet a ses SOURCES fixes : des pages Wikipédia précises (français, pu
 `cles` (histoire) : morceaux des noms de territoires d'historical-basemaps (« Mongol », « Khanate »…), secours quand l'IA
 ne répond pas ; `debut` / `fin` : les années racontées.
 """
+import json
+import os
 import re
 
 from . import buzz
@@ -182,12 +184,43 @@ def trouver(format_, ident):
     return next((s for s in tous(format_) if s["id"] == ident), None)
 
 
+_BATAILLES = None
+
+
+def faisabilite(s):
+    """(18/12, P11 du prompt de ChatGPT) note de 0 à 100 : un sujet bien documenté donne une meilleure vidéo, plus vite.
+    Histoire : batailles datées de la période (Wikidata), territoires suivis sur la carte, pages sources, période ni trop
+    courte ni trop longue. « Et si » : pages sources et mots-clés. Rien n'est téléchargé : données déjà dans le dépôt."""
+    global _BATAILLES
+    pages = len(s.get("wiki_fr") or s.get("fr") or []) + len(s.get("wiki_en") or s.get("en") or [])
+    note = min(30, 10 * pages)
+    if s.get("format") == "histoire" or s.get("debut") is not None:
+        if _BATAILLES is None:
+            try:
+                with open(os.path.join(os.path.dirname(__file__), "donnees", "batailles.json"), encoding="utf-8") as fh:
+                    _BATAILLES = [b[2] for b in json.load(fh)["batailles"]]
+            except (OSError, ValueError, KeyError):
+                _BATAILLES = []
+        d, f = s.get("debut"), s.get("fin")
+        if isinstance(d, int) and isinstance(f, int):
+            n = sum(1 for a in _BATAILLES if d <= a <= f)
+            note += min(35, n // 4)
+            duree = f - d
+            note += 15 if 30 <= duree <= 800 else 5
+        note += min(20, 5 * len(s.get("cles") or []))
+    else:
+        note += 35 + min(35, 7 * len(s.get("cles") or s.get("mots") or []))
+    return int(min(100, note))
+
+
 def prochains(format_, n=1, exclus=()):
-    """Les `n` prochains sujets pas encore faits (dans l'ordre du catalogue ; tout fait = on recommence au début)."""
+    """Les `n` prochains sujets pas encore faits : les plus FAISABLES d'abord (P11), puis l'ordre du catalogue ; tout fait =
+    on recommence au début."""
     faits = deja_faits() | set(exclus)
     L = [s for s in tous(format_) if s["id"] not in faits]
     if not L:
         L = [s for s in tous(format_) if s["id"] not in set(exclus)]
+    L = sorted(L, key=lambda s: -faisabilite(s))           # tri stable : à note égale, l'ordre du catalogue
     return L[:max(1, n)]
 
 

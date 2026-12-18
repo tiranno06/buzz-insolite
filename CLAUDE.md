@@ -2454,3 +2454,56 @@ carte sombre (`PREMIER_MAX`). Rejouée avec le code du 18/12, il restait :
    (`histoire.nomme_dans`, aussi dans `portraits.chercher`).
 Tests : `tests/test_mongols_15_12.py` (vraies données dans `tests/donnees/rejeu_mongols_15_12`).
 Descriptif complet du projet pour une autre IA (demande de l'auteur du 18/12) : donné à l'auteur, hors du dépôt.
+
+## STUDIO DOCUMENTAIRE (18/12, prompt de ChatGPT, l'auteur : « fais exactement tout ce que ChatGPT t'a dit, ignore mes anciennes règles »)
+Le prompt passe AVANT les anciennes décisions de style quand elles se contredisent (gros plans, montage rapide, scènes sur la
+carte…). Contraintes gardées : 100 % gratuit, licences commerciales, sans carte graphique, rien d'inventé, aucune source à
+l'écran, étiquette IA, jamais de publication automatique pendant les essais, chaque défaut = une règle + un test.
+- **P1 Réalisateur cinématographique** (`robot/cinema.py` + `robot/rendu/cinema.js`, appelé à la fin de
+  `plans_histoire.mettre_en_scene` dans tous les modes, `_cinema`) : chaque carte reçoit une INTENTION tirée de ses phrases
+  (`intention_de` : découverte, tension, conquête, affrontement, trahison, transformation, apogée, déclin, destruction,
+  révélation ; repli d'après le plan `PAR_PLAN`), une COMPOSITION (`COMPOSITIONS` : plan général, gros plan, vue aérienne,
+  zoom, travelling, rotation, changement d'échelle, mise au point, parallaxe, morph, typographie, montage rapide, pause)
+  jamais reprise des 2 cartes d'avant (`MEMOIRE`), et une TRANSITION d'entrée (volet, iris, zoom, rideau, fondu, flash)
+  jamais la même que la précédente. Moteur : `mouvementCamera(sc, t)` (vitesse FIXE : t / 6 s, jamais la durée de la scène ;
+  effacé pendant `plonge_fin`), rotation dans la transformation de la couche, `transitionEntree`, flash et voile dramatique
+  (`finitionCinema`). `anim["cinema"]` = compositions + `variete` (part des plans différents du précédent).
+- **P2 Scènes historiques SYMBOLIQUES sur la carte** (`cinema.evenement` → `sc["evenement"]`, calé sur SA phrase par
+  `realisateur.pour_rendu`, dessiné par `dessinerEvenement`) : bataille (deux blocs aux couleurs des camps, symbole de
+  cavalerie, choc + poussière ; vainqueur mis en valeur SEULEMENT si la phrase le dit ; un lieu n'est jamais un camp :
+  « Empire perse du Khwarezm » → KHWAREZM), siège (anneau pointillé qui se resserre, la ville tombe si « prend / pille /
+  rase » ; un PEUPLE n'est jamais une ville), conquête (la ville prise passe à la couleur du conquérant), couronnement
+  (typographie monumentale Cinzel : « il prend le titre de Gengis Khan » → GENGIS KHAN, « TEMÜJIN DEVIENT »), chute (le
+  territoire se fissure). Rien sans lieu connu (sauf le couronnement) ; jamais sur une phrase qui a déjà sa planche de
+  motion design. Tests : `tests/test_cinema.py` (vrai texte des Mongols du 15/12, chaque composition dessinée par node,
+  même instant = même image).
+- **P3 Œuvres d'art anciennes** (`robot/illustrations.py`, appelé par `cinema.appliquer`) : pour chaque scène historique
+  (3 au plus), un tableau / une gravure / une miniature de Wikimedia Commons, gardé seulement si : domaine public ou CC0,
+  vraie ŒUVRE (`OEUVRE`, jamais une photo `PHOTO`), son titre ou sa description nomme un nom DIT dans la phrase (`squelette` :
+  « Bagdad » ↔ « Baghdad », « Mongols » ↔ « Mongol »), date de création connue (`annee_oeuvre`). Rangé dans
+  `script["_illustrations"]` (une seule recherche), posé en `sc["tableau"]` → cadre doré qui flotte à gauche, lent zoom
+  (Ken Burns), « Vision d'artiste · 1850 » (jamais présenté comme une image de l'époque) ; auteur, date et licence dans la
+  description TikTok (`principal.credits_donnees`). Réseau seulement sur GitHub (ou `ILLUSTRATIONS=1`).
+- **P4 Direction artistique par niche** : les « Et si… ? » ont la palette « science » (`explication.js` `PALETTES` : bleu
+  nuit, cyan, papier millimétré de laboratoire, orbites qui tournent ; `sc.palette`, posé par `explication.realiser` pour le
+  format et_si) ; l'Histoire garde l'or, le parchemin et Cinzel.
+- **P5 Accroches** (`recit.py`) : l'écrivain donne 3 autres accroches (contraste, chiffre, mystère : `accroches_possibles`,
+  mêmes règles que l'accroche) ; le lecteur choisit la meilleure (`accroche_choisie` → `changer_accroche`) et dit si la
+  PROMESSE de la phrase 1 est tenue (sinon remarque pour la réécriture) ; consigne : boucles de curiosité (une phrase
+  affirmative ouvre une attente, la suivante y répond, jamais de « ? » au milieu).
+- **P6 Voix qui suit l'intention** (`cinema.debit` dans `voix._debit`, `VOIX_DEBIT=0` pour couper) : accroche et action plus
+  vives (×0,93 à 0,96 du réglage vitesse), révélation / déclin / trahison plus posés (×1,04-1,05) ; respiration dramatique
+  après une révélation, une destruction, une trahison (`cinema.silence_apres` dans `sons.caler_pauses`, +0,2 à 0,35 s).
+- **P7 Son des grands moments** (`realisateur.sons_histoire`) : chaque scène historique a ses sons (bataille : tambours +
+  choc ; siège : tambours + impact si la ville tombe ; conquête : galop ; couronnement : impact + foule ; chute : impact +
+  vent) et chaque entrée « flash » un impact grave (`sons/reconstitution/impact.mp3`, FABRIQUÉ par le robot, sans licence).
+- **P8 Vitesse** : le vérificateur et le lecteur du récit lisent EN MÊME TEMPS (`recit._ameliorer`, deux fils) ; l'accroche
+  choisie est posée après les deux.
+- **P9 Fiche des faits** : déjà faite par le squelette (`squelette.py` : événements datés de Wikidata, du dossier, des
+  sources), le dossier du sujet et la vérification des dates par Wikidata (`recit._dates`).
+- **P10 Grille par niche** (`equipe.GRILLE_NICHES`, `consigne_video(format)`) : le juge de la vidéo finie répond aussi à
+  des questions propres à la niche (Histoire : année visible et juste, carte lisible, plans variés, œuvre datée ; Et si :
+  conséquences prudentes, animations qui expliquent).
+- **P11 Faisabilité des sujets** (`niches.faisabilite`, 0 à 100 : batailles datées de la période, territoires suivis, pages
+  sources, durée de la période) : `niches.prochains` prend les sujets les mieux documentés d'abord.
+Tests : `tests/test_cinema.py` (`TestStudioSuite`).

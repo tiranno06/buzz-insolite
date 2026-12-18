@@ -1306,7 +1306,9 @@ def realiser(script, articles=None, journal=print):
         source = "Source : " + source
     return dict(style="explication", famille=script.get("famille", ""), titre=titre, cles=cles, lieu=None, nuit=False,
                 lieu_date=_lieu_date(r.get("lieu_date")), source=source[:110],
-                scenes=[dict(type="explication", phrases=list(range(n - 1)), planches=planches, etiquettes=[]),
+                scenes=[dict(type="explication", phrases=list(range(n - 1)), planches=planches, etiquettes=[],
+                             # (18/12, P4) direction artistique « science » pour les « Et si… ? »
+                             **({"palette": "science"} if script.get("format") == "et_si" else {})),
                         dict(type="question", phrases=[n - 1], etiquettes=[],
                               texte=question_finale(script) or script.get("question") or ph[-1]["ecrit"])])
 

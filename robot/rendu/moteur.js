@@ -9,6 +9,7 @@ import { creerTableau, EMOJIS_TABLEAU } from "./tableau.js";
 import { creerPlan } from "./plan.js";
 import { motion } from "./motion.js";
 import { explication } from "./explication.js";
+import { mouvementCamera, transitionEntree, dessinerEvenement, finitionCinema } from "./cinema.js";
 import { prechargerEmojis, emojisDeLaPage, prechargerAnimes, tempsEmojis, animerEmojisDeLaPage } from "./emoji3d.js";
 
 const W = 1080, H = 1920, FONDU = 0.35;
@@ -299,6 +300,12 @@ TYPES.carte = async (sc, couche) => {
     try { await portrait.querySelector("img").decode(); } catch (e) { portrait.remove(); portrait = null; }
     if (portrait && compteur) portrait.style.top = (ZONE.haut + 230) + "px";
   }
+  let tableau = null;
+  if (sc.tableau?.data) {                     // (18/12, P3) œuvre d'art ANCIENNE (domaine public), jamais présentée comme de l'époque
+    tableau = el("div", "tableau", couche, `<div class="cadre"><img src="${sc.tableau.data}"></div><i>Vision d'artiste` +
+      (sc.tableau.date ? ` · ${echapper(String(sc.tableau.date))}` : "") + "</i>");
+    try { await tableau.querySelector("img").decode(); } catch (e) { tableau.remove(); tableau = null; }
+  }
   const GRAIN = sc.histoire ? grain() : null;
   const dessinCarte = (t, duree) => {
     const k = ease.douce(prog(t, 0, Math.min(duree, sc.zoom_duree ?? 2.6)));
@@ -316,6 +323,11 @@ TYPES.carte = async (sc, couche) => {
       const kp = Math.pow(prog(t, duree - 0.8, 0.8), 2), [px, py] = merc(sc.plonge_fin.lon, sc.plonge_fin.lat);
       camx = mix(camx, px, Math.min(1, kp * 1.6)); camy = mix(camy, py, Math.min(1, kp * 1.6)); s *= Math.exp(Math.log(16) * kp);
     }
+    // (18/12, réalisateur cinématographique) composition choisie par robot/cinema.py, calculée d'après t seulement ;
+    // elle s'efface quand la carte plonge sur le lieu suivant (raccord identique avec la scène d'après)
+    const M0 = mouvementCamera(sc, t), wM = sc.plonge_fin ? 1 - Math.pow(prog(t, duree - 0.8, 0.8), 2) : 1;
+    const M = { ds: Math.pow(M0.ds, wM), dx: M0.dx * wM, dy: M0.dy * wM, rot: M0.rot, voile: M0.voile };
+    s *= M.ds; camx -= M.dx / s; camy -= M.dy / s;
     if (sc.histoire) {                       // la caméra flotte (comme un drone), et TREMBLE quand une bataille apparaît
       let sx = Math.sin(t * 0.9) * 7 + Math.sin(t * 2.3) * 2, sy = Math.cos(t * 0.7) * 6;
       for (const p of points) if (p.bataille) {
@@ -325,7 +337,7 @@ TYPES.carte = async (sc, couche) => {
     }
     // (13/12, Mongols) caméra très près (reprise zoomée après une maquette, plongée vers le lieu) : le territoire remplissait
     // tout l'écran d'un voile rouge → plus on est près, plus son aplat s'efface (la frontière et la carte restent)
-    const pres = sc.histoire ? borne(Math.log(Math.max(1, s / (fin.s * derive))) / Math.log(5)) : 0, aplat = 1 - 0.82 * pres;
+    const pres = sc.histoire ? borne(Math.log(Math.max(1, s / (fin.s * derive * M.ds))) / Math.log(5)) : 0, aplat = 1 - 0.82 * pres;
     const ox = (ZONE.gauche + ZONE.droite) / 2 - camx * s, oy = (ZONE.haut + ZONE.bas) / 2 - camy * s;
     const proj = ([x, y]) => [ox + x * s, oy + y * s];
     cx.setTransform(1, 0, 0, 1, 0, 0);
@@ -645,6 +657,10 @@ TYPES.carte = async (sc, couche) => {
         cx.save(); cx.translate(x, H / 2); cx.rotate(0.3); cx.translate(-x, -H / 2); cx.fillStyle = g; cx.fillRect(x - 160, -400, 320, H + 800); cx.restore();
       }
     }
+    if (sc.histoire) {                       // (18/12) scène historique symbolique + flash / voile dramatique du réalisateur
+      dessinerEvenement(cx, sc.evenement, t, proj, merc, ZONE);
+      finitionCinema(cx, sc, t, M);
+    }
     if (sc.histoire) {                       // (12/12, n° 17) finition : vignettage doux + grain de pellicule très léger
       const v = cx.createRadialGradient(W / 2, H * 0.45, H * 0.28, W / 2, H * 0.45, H * 0.72);
       v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.42)");
@@ -656,13 +672,19 @@ TYPES.carte = async (sc, couche) => {
       compteur.querySelector("b").textContent = v >= 1e6 ? `${(Math.round(v / 1e5) / 10).toString().replace(".", ",")} million${v >= 2e6 ? "s" : ""}` : Math.round(v).toLocaleString("fr-FR");
       apparition(compteur, t, sc.compteur.a ?? 0.6);
     }
+    if (tableau) {                           // Ken Burns : lent zoom et glissement, à vitesse fixe
+      const tb = sc.tableau, a0 = tb.a ?? 0.5, d0 = tb.duree ?? 4, u = Math.max(0, t - a0);
+      tableau.style.opacity = String(Math.min(prog(t, a0, 0.4), 1 - prog(t, a0 + d0 + 0.3, 0.4)));
+      tableau.style.transform = `translateY(${mix(30, 0, ease.sortie(prog(t, a0, 0.5)))}px) rotate(-1.5deg)`;
+      tableau.querySelector("img").style.transform = `scale(${1.04 + 0.12 * Math.min(1, u / 6)}) translateX(${-12 * Math.min(1, u / 6)}px)`;
+    }
     if (portrait) {
       apparition(portrait, t, sc.portrait.a ?? 0.5);
       // (16/12, Rome) le portrait s'efface à la fin de la phrase de la personne
       if (sc.portrait.z != null && t >= sc.portrait.z) portrait.style.opacity = String(+portrait.style.opacity * (1 - prog(t, sc.portrait.z, 0.4)));
     }
     const poses = [];
-    const interdits = [portrait, compteur].filter(Boolean).map(b => {
+    const interdits = [portrait, compteur, tableau].filter(Boolean).map(b => {
       const x0 = b.offsetLeft || 0, y0 = b.offsetTop || 0;
       return { x0, y0, x1: x0 + (b.offsetWidth || 230), y1: y0 + (b.offsetHeight || 280) };
     });
@@ -1232,12 +1254,15 @@ window.rendre = t => {
           sortie = fin >= DUREE - 0.01 ? 1 : 1 - prog(t, fin, FONDU);
     couche.style.opacity = Math.min(entree, sortie);
     // (12/12, transitions) carte de l'Histoire : la nouvelle carte entre par un VOLET en diagonale (bord lumineux)
+    // (18/12) le réalisateur varie l'entrée : volet, iris, zoom, rideau, fondu ou flash (robot/cinema.py, jamais 2 fois de suite)
+    let echT = 1;
     if (sc.type === "carte" && sc.inclinaison && i > 0 && entree < 1) {
-      const v = ease.douce(prog(t, sc.debut, FONDU * 1.6)), x = mix(-40, 140, v);
-      couche.style.opacity = 1;
-      couche.style.clipPath = `polygon(0 0, ${x + 30}% 0, ${x - 30}% 100%, 0 100%)`;
+      const T = transitionEntree(sc, ease.douce(prog(t, sc.debut, FONDU * 1.6)));
+      couche.style.opacity = Math.min(T.opacite, sortie);
+      couche.style.clipPath = T.clip; echT = T.echelle;
     } else couche.style.clipPath = "";
-    couche.style.transform = sc.inclinaison ? `perspective(1900px) rotateX(${sc.inclinaison}deg) scale(${1.16 * mix(1.04, 1, entree)})`
+    const rotC = sc.type === "carte" && sc.mouvement ? mouvementCamera(sc, t - sc.debut).rot : 0;
+    couche.style.transform = sc.inclinaison ? `perspective(1900px) rotateX(${sc.inclinaison}deg) rotateZ(${rotC}deg) scale(${1.16 * mix(1.04, 1, entree) * echT})`
       : `scale(${mix(1.04, 1, entree)})`;    // petite poussée à chaque nouvelle scène ; (12/12, n° 11) carte d'histoire inclinée
     if (sc.inclinaison) couche.style.transformOrigin = "50% 62%";
     // (pas de filtre CSS : sans carte graphique il doublait le temps de chaque image ; le voile est dessiné par l'encadré)
