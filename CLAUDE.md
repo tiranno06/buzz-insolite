@@ -2347,3 +2347,43 @@ aujourd'hui ») ; reprise toute seule le 16/12 (proposition D). Défauts de la v
    partage le plus de mots, sinon rien) ; **carte de -27 pendant « en -32 »** → `histoire.pas_d_avenir` (une carte ne montre
    jamais un état plus tardif que l'année dite : les phrases d'avant ont leur carte).
 Tests : `tests/test_rome_r2.py`.
+
+## Les 5 vidéos du 16-17/12 analysées une à une (Rome, Lune, Yellowstone, Chute de Rome, Alexandre) : règles pour toutes les vidéos
+Défauts vus image par image et dans les textes → corrigés à la source, tests `tests/test_videos_17_12.py` :
+1. **Carte périmée** (Chute de Rome : la carte de 380 restée de 395 à 535, l'empire ne rétrécissait jamais ; carte de
+   323 av. J.-C. dans un récit de 250 à 535) → `histoire.pas_de_passe` (après `pas_d_avenir`) : une phrase qui dit une année
+   plus tardive que sa carte (plus de 4 ans, `ECART_PASSE`) a sa carte à cette année, territoires suivis (mêmes noms s'ils
+   existent, sinon mots-clés du sujet : Wisigoths, Vandales…) ; carte hors de la période racontée (100 ans de marge) = année
+   de la phrase datée la plus proche.
+2. **Mauvaise personne** (Alexandre : « il succède à Philippe » faisait de PHILIPPE le chef, puis « il siège Tyr », « il meurt
+   à Babylone » sur un médaillon Philippe ; Rome : « AUGUSTE — couronne Octave du titre suprême ») → `sans_debut` lit
+   « En été 336 av. J.-C., », « Le 4 septembre 476, » ; couronnement sans sujet : seulement après un verbe qui DONNE (offre,
+   confère…) ou « couronne / proclame / sacre X », jamais le prédécesseur (« succède à », « hérite ») ; « titre suprême d'Auguste ».
+3. **Planches d'histoire** : une planche n'écrit que l'année DITE dans sa phrase (« 272 AV. » sur Carthage) ; légende qui
+   commence par « de / du » retirée (« DE BRENNUS PILLENT ») ; année jamais coupée avant « J.-C. » (explication.js).
+4. **« Et si » : minutages affichés** (« 2.46 », « 1.34 ») → `explication.caler` n'écrase plus le champ « quand » des listes
+   `lignes` / `etapes` (`TEXTE_QUAND`, c'est un texte) ; le dessin n'écrit qu'un « quand » texte. **« 1 / 000 KM³ »** → motion.js
+   garde « 1 000 » entier et réduit la police si besoin.
+5. **Mots en vrac en très grand** (« SECONDE OCÉANIQUES », « MINUTES STATIONS », « ENVIRON MÈTRE », « RACCOURCIT SECONDES ») →
+   `explication.CREUX_MOT` (temps, mesures, adverbes, « scientifiques ») jamais en grand ; `expression_forte` : deux mots qui se
+   SUIVENT (« chambre magmatique ») ; deux mots de l'IA pris à deux endroits = un seul (`_cote_a_cote`) ; mots plus petits
+   (marge pour le coup de zoom : plus de mots coupés au bord) ; le 1er élément d'une planche apparaît dans la 1re demi-seconde
+   (`PREMIER_MAX`, plus d'écran vide 1,5 à 3 s).
+6. **« 2 questions »** (Lune 49/100, Yellowstone 15/100) : la 1re phrase « Et si… ? » n'est plus comptée (`coherence`).
+7. **Retouches sûres du texte des niches** (`robot/texte_niche.py`, étape texte) : tutoiement partout, citations exceptées
+   (« Pensez-vous » → « Penses-tu », « Imaginez » → « Imagine », couverture et description comprises) ; attributions vagues
+   retirées (« selon les scientifiques », « d'après les modèles de Newton ») ; « En 4 septembre 476 » → « Le 4 septembre 476 » ;
+   description sans la fabrication (« Le tout en motion-design, en 70-85 secondes ») ; avis si plus de la moitié des phrases
+   commencent par « En <année> ».
+8. **Faits jamais vérifiés** (Lune, Alexandre, Chute : « vérification impossible » puis « récit juste ») → `recit.relire` :
+   dernier essai avec tous les modèles ; sinon `verifie = False` (règle `texte_non_verifie`, « à vérifier ») ; la réécriture
+   demandée a toujours 8 min à elle (`REECRITURE_S` ; Rome et Yellowstone : « réécriture impossible (temps écoulé) », texte noté
+   4/10 gardé). Vérificateur : nouveaux types « invente » et « absurde » (graves).
+9. **Consignes** : « Et si » 60-70 s, 12 à 14 phrases, 4 à 6 repères de temps au plus et seulement ceux des sources (Lune : échelle
+   seconde → million d'années avec des conséquences inventées : « les jours pourraient durer vingt-quatre heures »), jamais
+   « selon les scientifiques », tutoiement ; Histoire 13 à 15 phrases, pas plus de la moitié en « En <année>, », question en
+   français correct, jamais de phrase imagée vide (« la ville pleure son sang »).
+10. Couverture « Et si » : une planche qui DESSINE, jamais une planche de mots, sans le chapitre (`window.SANS_HABILLAGE`) ;
+    contrôle final : « motion design : … » au lieu de « 3D : … » pour une planche.
+Non corrigé (hors du code) : Alexandre dessiné sur UNE machine en 34 min (« machines GitHub libres : 0 », deux vidéos en même
+temps) ; portraits introuvables (Wikipédia saturée) ; vidéos très lourdes (80 à 246 Mo).

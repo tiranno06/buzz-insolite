@@ -298,6 +298,62 @@ def pas_d_avenir(cartes, script, journal=print):
     return out
 
 
+ECART_PASSE = 4             # (17/12) une carte plus ANCIENNE de plus de 4 ans que l'année dite = carte périmée (476 ≠ 468)
+
+
+def _territoires_a(annee, anciens, sujet):
+    """Territoires d'une carte avancée à `annee` : les mêmes s'ils existent encore, sinon ceux des mots-clés du sujet."""
+    terr = []
+    for t in anciens or []:
+        vrai = nom_de_carte(t.get("nom"), annee)
+        if vrai and not any(x["nom"] == vrai for x in terr):
+            terr.append(dict(t, nom=vrai))
+    for i, x in enumerate(territoires_par_cles(annee, (sujet or {}).get("cles"))):
+        if not any(t["nom"] == x for t in terr):
+            terr.append(dict(nom=x, couleur=SECOURS_COULEURS[(len(terr)) % len(SECOURS_COULEURS)], etiquette=_court(x, 22)))
+    return terr[:4]
+
+
+def pas_de_passe(cartes, script, sujet=None, journal=print):
+    """(17/12, vidéo de la Chute de Rome : la carte de 380 restée à l'écran pendant 395, 405, 410, 450, 476 et 535 — l'empire
+    ne rétrécissait jamais, la chute n'était jamais montrée ; et une carte de 323 av. J.-C. dans un récit de 250 à 535) :
+    1) une phrase qui dit une année PLUS TARDIVE que sa carte (plus de 4 ans) a sa propre carte à cette année (les
+    territoires suivent : mêmes noms s'ils existent encore, sinon ceux des mots-clés du sujet à cette date) ;
+    2) une carte dont l'année sort de la période racontée (100 ans de marge) prend l'année de la phrase datée la plus proche.
+    Rien n'est inventé : seulement les frontières de l'époque dite."""
+    ph = script.get("phrases") or []
+    dites = {k: annees_dites(ph[k].get("ecrit") or "") for k in range(len(ph))}
+    toutes = [a for v in dites.values() for a in v]
+    out = []
+    for c in cartes:
+        an = c.get("annee")
+        if not isinstance(an, int) or not c.get("phrases"):
+            out.append(c); continue
+        if toutes and not c.get("accroche") and not (min(toutes) - 100 <= an <= max(toutes) + 100):
+            k0 = c["phrases"][0]
+            proches = sorted((abs(j - k0), v[0]) for j, v in dites.items() if v)
+            a0 = proches[0][1]
+            journal(f"  🗺️ carte de {nom_annee(an)} hors de la période racontée : {nom_annee(a0)}")
+            c = dict(c, annee=a0, carte=F.annee_proche(a0), territoires=_territoires_a(a0, c.get("territoires"), sujet),
+                     fleches=[], etiquette="")
+            an = a0
+        bloc, cur = [], dict(c, phrases=[])
+        for k in c["phrases"]:
+            d = max(dites.get(k) or [an]) if dites.get(k) else None
+            if d is not None and d > cur["annee"] + ECART_PASSE and cur["phrases"]:
+                bloc.append(cur)
+                cur = dict(c, phrases=[], annee=d, carte=F.annee_proche(d), villes=[], fleches=[], etiquette="",
+                           territoires=_territoires_a(d, cur.get("territoires"), sujet), accroche=False)
+                journal(f"  🗺️ carte avancée à {nom_annee(d)} (année dite, la carte de {nom_annee(an)} était périmée)")
+            elif d is not None and d > cur["annee"] + ECART_PASSE:
+                cur = dict(cur, annee=d, carte=F.annee_proche(d), territoires=_territoires_a(d, cur.get("territoires"), sujet))
+                journal(f"  🗺️ carte avancée à {nom_annee(d)} (année dite, la carte de {nom_annee(an)} était périmée)")
+            cur["phrases"].append(k)
+        bloc.append(cur)
+        out.extend(bloc)
+    return sorted(out, key=lambda c: c["phrases"][0])
+
+
 def _vide(c):
     return not (c.get("territoires") or c.get("villes") or c.get("fleches"))
 
@@ -678,6 +734,7 @@ def realiser(script, articles=(), journal=print, sujet=None):
         journal(f"  🗺️ cartographe indisponible ({str(e)[:80]}) : cartes d'après les années du texte")
     cartes = couvrir(cartes, script, sujet)
     cartes = pas_d_avenir(cartes, script, journal)
+    cartes = pas_de_passe(cartes, script, sujet, journal)
     cartes = remplir_vides(cartes, script, sujet, journal)
     try:
         franciser(cartes, journal)

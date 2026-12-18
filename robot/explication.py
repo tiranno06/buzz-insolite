@@ -99,9 +99,11 @@ Couvre TOUTES les phrases sauf la dernière (la question). Choisis la forme qui 
   "points" (1 action courte du texte, facultatif)}
 - "document" (rapport, loi, plainte, assignation, accord, dispositif) : {"titre" (le document, mots du texte), "nom" (qui
   l'écrit ou le dépose), "vers" (à qui, facultatif), "lignes" (1 à 3 bouts du texte), "tampon" (mot du texte, facultatif)}
-- "chronologie" (plusieurs dates ou étapes dites) : {"etapes": [{"quand", "quoi"}] (2 à 4)}
-- "mot" (phrase sans objet à montrer : ses mots forts en très grand, un par un) : {"mots": ["MÉFIANCE"] (1 à 3 mots de la
-  phrase), "emoji", "sous" (5 mots de la phrase)}
+- "chronologie" (plusieurs dates ou étapes dites) : {"etapes": [{"quand" (le repère ÉCRIT : « 1206 », « Après un an »),
+  "quoi"}] (2 à 4)}
+- "mot" (phrase sans objet à montrer : ses mots forts en très grand, un par un) : {"mots": ["CHAMBRE", "MAGMATIQUE"] (1 ou 2
+  mots qui se SUIVENT dans la phrase : une vraie expression, jamais un mot de temps ou de mesure — seconde, minute, jour,
+  environ, mètre, millénaire —, jamais un verbe), "emoji", "sous" (5 mots de la phrase)}
 - "personne" : {"nom", "role" (qui c'est, 8 mots au plus), "camp": "pour"|"contre"|"neutre", "citation" (SA vraie phrase,
   recopiée du texte, 8 mots au plus, facultatif), "points" (1 ou 2 actions courtes tirées du texte : « Accuse de mensonge »)}
 - "duree" : une durée dite (« 11 heures ») : {"nom" (qui), "role", "valeur": "11 heures", "texte": "d'interrogatoire",
@@ -572,7 +574,9 @@ def raison_refus(pl, script):
         if len(pl["etapes"]) < 2:
             return "chronologie de moins de 2 étapes"
     if forme == "mot":
-        pl["mots"] = [m for m in pl.get("mots") or [] if _vient_du(m, ici, 1.0)]
+        pl["mots"] = [m for m in pl.get("mots") or [] if _vient_du(m, ici, 1.0) and _plat(m) not in CREUX_MOT]
+        if len(pl["mots"]) == 2 and not _cote_a_cote(pl["mots"], ici):
+            pl["mots"] = pl["mots"][:1]               # (17/12) deux mots pris à deux endroits = un seul (le 1er)
         if not pl["mots"]:
             return "mots absents de la phrase"
         if pl.get("sous") and not _vient_du(pl["sous"], ici, 0.7):
@@ -741,9 +745,43 @@ def mots_forts(t, n=2):
     return mots_forts_communs(t)[:n]
 
 
+# (17/12, Lune et Yellowstone : « SECONDE OCÉANIQUES », « MINUTES STATIONS », « ENVIRON MÈTRE », « MILLÉNAIRES TERRE »,
+# « RACCOURCIT SECONDES » : des mots de temps, de mesure ou des verbes collés au hasard) : jamais ces mots en très grand
+CREUX_MOT = set(("seconde secondes minute minutes heure heures jour jours journee semaine semaines mois annee annees "
+                 "decennie decennies siecle siecles millenaire millenaires million millions milliard milliards environ "
+                 "presque legerement probablement progressivement partiellement constamment rapidement lentement "
+                 "instantanement soudain soudainement finalement scientifiques modeles experiences chercheurs "
+                 "specialistes metre metres kilometre kilometres degre degres premier premiere suivants suivantes "
+                 "debut longtemps bientot ensuite plutot vraiment totalement completement entierement").split())
+VERBE_MOT = re.compile(r"(?:ent|ait|aient|ira|iront|isse|issent|ifie|ifient|it|ont|ant|er|ir|ment)$")
+
+
+def _mot_fort(w):
+    p = _plat(w)
+    return len(p) >= 5 and p not in VIDES and p not in CREUX_MOT and "'" not in w and "’" not in w \
+        and not (not w[:1].isupper() and VERBE_MOT.search(p))
+
+
+def _cote_a_cote(mots, texte):
+    ws = [_plat(w) for w in re.findall(r"[A-Za-zÀ-ÿ’'-]+", texte or "")]
+    a, b = _plat(mots[0]), _plat(mots[1])
+    return any(x == a and y == b for x, y in zip(ws, ws[1:]))
+
+
+def expression_forte(t):
+    """Les 2 mots forts qui se SUIVENT dans la phrase (« marées océaniques », « chambre magmatique », « stations côtières ») ;
+    sinon le mot fort le plus long. Jamais deux mots pris à deux endroits de la phrase."""
+    ws = re.findall(r"[A-Za-zÀ-ÿ’'-]+", t or "")
+    for a, b in zip(ws, ws[1:]):
+        if _mot_fort(a) and _mot_fort(b) and not a[:1].isupper() and not b[:1].isupper():
+            return [a, b]
+    seuls = [w for w in ws if _mot_fort(w)]
+    return [max(seuls, key=len)] if seuls else []
+
+
 def mots_forts_communs(t):
     ws = [w for w in re.findall(r"[A-Za-zÀ-ÿ'-]{5,}", t) if _plat(w) not in VIDES and not VERBES_FIN.search(w.lower())
-          and "'" not in w]
+          and "'" not in w and _plat(w) not in CREUX_MOT]
     vus, out = set(), []
     for w in sorted(ws, key=lambda w: -len(w)):
         if _plat(w)[:5] not in vus:
@@ -955,7 +993,9 @@ def secours(script):
 
 def planche_mot(t):
     """Planche sûre : les mots forts de la phrase en très grand, un par un, et un bout de la phrase dessous."""
-    mots = mots_forts(t, 2) or [w for w in re.findall(r"[A-Za-zÀ-ÿ-]{4,}", t)][:2] or [t.split()[0] if t.split() else "…"]
+    noms = personnes_de(t)
+    mots = ([noms[0].split()[-1]] if noms else []) or expression_forte(t) \
+        or [w for w in mots_forts(t, 2) if _mot_fort(w)][:1] or [t.split()[0] if t.split() else "…"]
     sous = ""
     if mots:
         i = t.find(mots[-1])
@@ -1151,6 +1191,10 @@ def _texte_de(x):
     return str(x or "")
 
 
+TEXTE_QUAND = ("lignes", "etapes")
+PREMIER_MAX = 0.4     # listes dont le champ « quand » est écrit à l'écran (« Avant », « 1206 »)
+
+
 def caler(pl, mots, duree):
     """Pose pl["a"] = {champ: seconde depuis le début de la planche} (et item["quand"] dans les listes) : l'instant où la voix
     dit le premier mot fort de chaque élément. `mots` = [{m, d}] en secondes depuis le début de la planche."""
@@ -1184,8 +1228,20 @@ def caler(pl, mots, duree):
             if q is None:
                 continue
             a[f"{c}.{i}"] = q
-            if isinstance(x, dict):
-                x["quand"] = q                      # (jamais « a » : un lien du réseau y garde le n° du nœud visé)
+            # (jamais « a » : un lien du réseau y garde le n° du nœud visé ; 17/12, Lune et Yellowstone : « 1.34 », « 2.46 »
+            # affichés — dans « contraste » et « chronologie », « quand » est un TEXTE dit à l'écran, jamais écrasé)
+            if isinstance(x, dict) and c not in TEXTE_QUAND:
+                x["quand"] = q
+    # (17/12, Lune et Yellowstone : écran vide 1,5 à 3 s au début des planches, en attendant le 1er mot fort) : le 1er
+    # élément d'une planche apparaît toujours dans la première demi-seconde
+    if a:
+        k0 = min(a, key=a.get)
+        if a[k0] > PREMIER_MAX:
+            a[k0] = PREMIER_MAX
+            c0, _, i0 = k0.partition(".")
+            if i0.isdigit() and c0 not in TEXTE_QUAND and isinstance(pl.get(c0), list) and int(i0) < len(pl[c0]) \
+                    and isinstance(pl[c0][int(i0)], dict):
+                pl[c0][int(i0)]["quand"] = PREMIER_MAX
     pl["a"] = a
     pl["duree"] = round(duree, 2)
     return pl

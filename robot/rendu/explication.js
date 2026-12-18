@@ -218,7 +218,9 @@ const PLANCHES = {
     cartes.forEach((c, i) => apparait(cx, t, At(pl, `cartes.${i}`, 0.6 + i * 0.4), n === 1 ? W / 2 : 300 + i * 480, Y + 220, () => {
       cx.fillStyle = "rgba(255,255,255,.08)"; cx.beginPath(); cx.roundRect(-210, -90, 420, 190, 26); cx.fill();
       cx.fillStyle = [BLEU, ROUGE][i]; cx.fillRect(-210, -90, 420, 14);
-      texte(cx, auMot(String(c.grand || "").toUpperCase(), 10), 0, 25, 72);
+      // (17/12, Rome et Alexandre : « 390 AV. », « 331 AV. » — l'année coupée avant « J.-C. ») : une année reste entière
+      const g = String(c.grand || "").toUpperCase(), an = /J\.-C/.test(g);
+      texte(cx, an ? g : auMot(g, 10), 0, 25, an || g.length > 9 ? 52 : 72);
       texte(cx, auMot(String(c.petit || "").toUpperCase(), 22), 0, 75, 28, 700, "rgba(255,255,255,.85)");
     }));
   },
@@ -230,7 +232,8 @@ const PLANCHES = {
       cx.fillStyle = "rgba(255,255,255,.07)"; cx.beginPath(); cx.roundRect(110, y, W - 220, 230, 28); cx.fill();
       cx.fillStyle = ok ? VERT : ROUGE; cx.beginPath(); cx.arc(210, y + 115, 58, 0, 7); cx.fill();
       texte(cx, ok ? "✓" : "✗", 210, y + 140, 72, 900, "#fff");
-      texte(cx, auMot(String(l.quand || "").toUpperCase(), 22), 300, y + 85, 40, 900, ok ? VERT : ROUGE, "left");
+      // (17/12, Yellowstone : « 2.46 », « 4.66 » écrits au-dessus des lignes — l'instant de la voix pris pour le « quand »)
+      texte(cx, auMot(typeof l.quand === "string" ? l.quand.toUpperCase() : "", 22), 300, y + 85, 40, 900, ok ? VERT : ROUGE, "left");
       cx.font = "800 44px Poppins"; lignesDe(cx, l.quoi, W - 460).slice(0, 2).forEach((x, k) => texte(cx, x, 300, y + 145 + k * 52, 44, 800, "#fff", "left"));
       cx.restore();
     });
@@ -385,7 +388,7 @@ const PLANCHES = {
     cx.strokeStyle = JAUNE; cx.beginPath(); cx.moveTo(190, y0); cx.lineTo(190, yc); cx.stroke();
     et.forEach((e, i) => apparait(cx, t, ai[i], 0, y0 + i * pas, () => {
       cx.fillStyle = i === cur ? JAUNE : "#fff"; cx.beginPath(); cx.arc(190, 0, i === cur ? 30 + 4 * Math.sin(t * 5) : 22, 0, 7); cx.fill();
-      texte(cx, String(e.quand || "").toUpperCase(), 250, -10, 46, 900, JAUNE, "left");
+      texte(cx, typeof e.quand === "string" ? e.quand.toUpperCase() : "", 250, -10, 46, 900, JAUNE, "left");
       cx.font = "700 36px Poppins"; lignesDe(cx, e.quoi, W - 320).slice(0, 2).forEach((l, k) => texte(cx, l, 250, 40 + k * 42, 36, 700, "#fff", "left"));
     }, 0));
   },
@@ -397,7 +400,7 @@ const PLANCHES = {
     mots.forEach((m, i) => {
       const a0 = At(pl, `mots.${i}`, 0.2 + i * 0.7); if (t < a0) return;
       const p = ease.ressort(prog(t, a0, 0.4)), y = (i - (n - 1) / 2) * 170 + (pl.emoji ? 60 : 0);
-      cx.font = "900 150px Poppins"; const taille = Math.min(160, Math.floor(150 * (W - 140) / Math.max(1, cx.measureText(m).width)));
+      cx.font = "900 150px Poppins"; const taille = Math.min(150, Math.floor(150 * (W - 320) / Math.max(1, cx.measureText(m).width)));   // (17/12) marge pour le zoom
       cx.save(); cx.translate(0, y); cx.rotate((i % 2 ? 1 : -1) * 0.03 * (1 - p)); cx.scale(mix(1.6, 1, p), mix(1.6, 1, p)); cx.globalAlpha = borne(prog(t, a0, 0.15));
       texte(cx, m, 0, taille * 0.12, taille, 900, "#fff");
       if (i === n - 1) {                               // le dernier mot : un surligneur jaune passe dessous, le mot devient noir
@@ -456,7 +459,7 @@ export const explication = async (sc, couche) => {
       const ent = ease.sortie(prog(tl, 0, ENTREE)), sor = i === planches.length - 1 ? 0 : ease.douce(prog(t, fin, SORTIE));
       cx.save();
       // chapitre (fixe)
-      if (pl.chapitre && !calque) {
+      if (pl.chapitre && !calque && !window.SANS_HABILLAGE) {
         cx.globalAlpha = Math.min(ent, 1 - sor);
         cx.font = "900 32px Poppins"; const s = pl.chapitre.toUpperCase(), lw = cx.measureText(s).width + 50;
         cx.fillStyle = ROUGE; cx.beginPath(); cx.roundRect(70, 400, lw, 54, 14); cx.fill();

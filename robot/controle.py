@@ -665,7 +665,8 @@ def _regarder_anime(lots, script, fautifs, B, journal, sans_ia):
                     except (TypeError, ValueError, IndexError):
                         continue
                     if str(r.get("defaut") or "aucun").lower() not in ("aucun", "none", "ok", ""):
-                        fautifs[n] = (f"3D : {r.get('defaut')} — {str(r.get('explication') or '')[:120]}", "anime")
+                        nature = "motion design" if est_motion(script) else "3D"      # (17/12) jamais « 3D » pour une planche
+                        fautifs[n] = (f"{nature} : {r.get('defaut')} — {str(r.get('explication') or '')[:120]}", "anime")
             return fautifs
         except ia.AucuneIA as e:
             if essai == 2:

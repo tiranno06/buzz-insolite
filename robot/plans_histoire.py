@@ -974,8 +974,8 @@ PAS_UNE_CHOSE = re.compile(r"^(ans?|années?|plus|fois|jours?|mois|siecles?|siè
 # (15/12, Rome : « En 44 av. J.-C., Jules César… » et « Au IIe siècle, … » : la date n'était pas retirée → aucun sujet
 # trouvé, plus aucune planche sur César, Octave, Marc Aurèle)
 DEBUT_PHRASE = re.compile(r"^(?:(?:av|apr)\.?\s*J\.?-?C\.?[\s,]*|(?:avant|apr[eè]s)\s+J[ée]sus-Christ[\s,]*|"
-                          r"[IVXLC]+(?:e|er|[eè]me)\s+si[eè]cle(?:\s+(?:av|apr)\.?\s*J\.?-?C\.?)?[\s,]*|(?:en|vers|d[eè]s|au|puis|mais|pourtant|alors|enfin|ensuite|et|or|cinq|dix|deux|trois|quelques|"
-                          r"ans|ann[ée]es|plus|tard|ao[uû]t|[a-zéû]+bre|janvier|f[ée]vrier|mars|avril|mai|juin|juillet|\d+)\b[\s,]*|"
+                          r"[IVXLC]+(?:e|er|[eè]me)\s+si[eè]cle(?:\s+(?:av|apr)\.?\s*J\.?-?C\.?)?[\s,]*|(?:en|vers|d[eè]s|au|aux|le(?=\s+\d)|puis|mais|pourtant|alors|enfin|ensuite|et|or|cinq|dix|deux|trois|quelques|"
+                          r"[ée]t[ée]|hiver|printemps|automne|d[ée]but|fin|ans|ann[ée]es|plus|tard|ao[uû]t|[a-zéû]+bre|janvier|f[ée]vrier|mars|avril|mai|juin|juillet|\d+)\b[\s,]*|"
                           r"(?:lors|apr[eè]s|avec|dans|sous|face|pendant|durant|selon|malgr[eé]|[aà] la mort)\b[^,]{0,40},\s*)", re.I)
 TITRES_PROCHES = (r"(?:son|sa|ses|leur) (?:fid[eè]le |jeune |vieux |grand )?(?:g[ée]n[ée]ral|petit-fils|fils|fille|fr[eè]re|"
                   r"[ée]pouse|h[ée]ritier|successeur|alli[ée]|neveu|oncle|p[eè]re|m[eè]re)")
@@ -1101,10 +1101,16 @@ def planche_de(k, texte, code, annee, chef, cible):
     """La planche d'une phrase (forme connue de explication.js / motion.js), tout tiré de la phrase."""
     from . import explication as EX
     from .histoire import nom_annee
-    an = nom_annee(annee) if isinstance(annee, int) else ""
+    from .histoire import annees_dites
+    # (17/12, Rome : « 272 AV. » sur la planche de Carthage, phrase sans date — l'année de la carte d'avant) : une planche
+    # n'écrit que l'année DITE dans sa phrase
+    an = nom_annee(annee) if isinstance(annee, int) and annee in annees_dites(texte) else ""
     nb = nombre_dit(texte)
     action = _apres(texte, chef)
-    titre_recu = re.search(r"\btitre d(?:e |['’])([A-ZÀ-Ý][\w’'-]+)", texte)
+    if re.match(r"(?:de|du|des|d['’]|à|au|aux|et|ou|par|en)\b", action or "", re.I):
+        action = ""                                  # (17/12) « DE BRENNUS PILLENT », « DU CAP BON ÉCHOUE » : morceau coupé
+    titre_recu = re.search(r"\btitre(?:\s+(?:supr[eê]me|imp[ée]rial|honorifique|de prince|d[ée]finitif))?\s+d(?:e |['’])"
+                           r"([A-ZÀ-Ý][\w’'-]+)", texte)        # (17/12) « du titre suprême d'Auguste »
     if code == "couronnement" and titre_recu and chef and titre_recu.group(1) not in chef:
         x = titre_recu.group(1)                      # (15/12) « reçoit le titre d'Auguste » (pas « offre à Octave… »)
         action = f"reçoit le titre {'d’' if x[0] in 'AEIOUÉÈÂÎYH' else 'de '}{x}"
@@ -1183,8 +1189,16 @@ def poser_planches(anim, script, annees, journal=print):
                       and _plat(x).split()[0] not in ("en", "puis", "mais", "pourtant", "alors", "et")]
             cible = autres[-1] if autres else ""
         if code == "couronnement" and not chef:     # (15/12) « le Sénat offre à Octave le titre d'Auguste » → Octave
-            m = re.search(r"\bà ([A-ZÀ-Ý][\w’'-]+(?:\s+[A-ZÀ-Ý][\w’'-]+)*)", texte)
-            chef = (m.group(1) if m else "") or cible
+            # (17/12, Alexandre : « il succède À Philippe » faisait de PHILIPPE le chef, puis « il siège Tyr », « il meurt à
+            # Babylone » = Philippe) : seulement après un verbe qui DONNE (offre, confère…) ; « couronne / proclame / sacre X »
+            # → X ; jamais le prédécesseur (« succède à », « hérite de »)
+            m = re.search(r"\b(?:offre|offrent|conf[eè]re|conf[eè]rent|accorde|accordent|d[ée]cerne|d[ée]cernent|donne|donnent|"
+                          r"remet|remettent)\b[^.]{0,30}?\bà ([A-ZÀ-Ý][\w’'-]+(?:\s+[A-ZÀ-Ý][\w’'-]+)*)", texte) \
+                or re.search(r"\b(?:couronne|couronnent|proclame|proclament|sacre|sacrent|nomme|nomment|[ée]lit|[ée]lisent)\s+"
+                             r"([A-ZÀ-Ý][\w’'-]+(?:\s+[A-ZÀ-Ý][\w’'-]+)*)", texte)
+            pronom = re.match(r"(?:il|elle)\b", sans_debut(texte), re.I)
+            chef = (m.group(1) if m else "") or ("" if pronom or re.search(r"\bsucc[eè]d|\bh[ée]rit", texte) else cible) \
+                or (dernier_chef if pronom else "")
         if chef:
             dernier_chef = chef
         if auteur.get(k) == "carte" or compteur_de(texte):

@@ -1113,6 +1113,7 @@ window.charger = async sb => {
   }
   $("#viseur .rec span").textContent = sb.viseur || "";
   if (sb.sans_habillage) {                                  // (05/12) image propre pour la couverture dessinée
+    window.SANS_HABILLAGE = true;                           // (17/12) ni chapitre des planches (couverture de la Lune)
     $("#calque").style.display = "none";
     const st = document.createElement("style"); st.textContent = "#scenes .repere, #scenes .etiquette, #scenes .credit { display: none !important; }";
     document.head.appendChild(st);

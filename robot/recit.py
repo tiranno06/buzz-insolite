@@ -58,8 +58,14 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
 - Les noms en français usuel (Gengis Khan, Kubilaï Khan, Pékin, Samarcande, Bagdad) ; explique en 3 mots qui est une
   personne la première fois (« son petit-fils Kubilaï »).
 - Mots simples, phrases qui s'enchaînent (« Mais », « Alors », « Pourtant »), tutoiement quand tu parles au spectateur.
-- 14 à 17 phrases en tout, la dernière = la question qui fait débattre + « Dis-le en commentaire ! » ("temps": 5,
-  "annee": null).
+- 13 à 15 phrases en tout, la dernière = la question qui fait débattre + « Dis-le en commentaire ! » ("temps": 5,
+  "annee": null). La question est une phrase FRANÇAISE complète (« La chute fut-elle brutale ou lente ? », jamais « brutale
+  ou transformation lente ») ; tutoiement partout (accroche, question, description).
+- Pas plus de la MOITIÉ des phrases qui commencent par « En <année>, » : varie (« Huit ans plus tard, », « Cette année-là, »,
+  « Au printemps 336 av. J.-C., », le nom du héros en tête). Une date complète prend « le » : « Le 4 septembre 476, »
+  (jamais « En 4 septembre 476 »).
+- Une phrase = un fait PRÉCIS des sources ; jamais une phrase imagée vide (« la ville pleure son sang ») ni un fait douteux
+  (si deux sources ne s'accordent pas sur une date, prends celle de l'article principal).
 
 Pour chaque phrase : "ecrit" (sous-titres, nombres en chiffres), "voix" (la même, nombres ÉCRITS EN LETTRES), "temps",
 "annee", "lieu" (région, ville ou pays où ça se passe, ou ""), "personne" (la personne centrale de la phrase, ou ""),
@@ -69,7 +75,7 @@ avec un émoji", "question": "...", "hashtags": ["4 hashtags du sujet sans #"], 
 "zone": "la région du monde", "chapitres": [5 titres], "phrases": [...]}"""
 
 CONSIGNE_ET_SI = """Tu es le MEILLEUR vulgarisateur scientifique en français. Tu écris, D'UN SEUL TENANT, la voix d'une vidéo
-TikTok « Et si… ? » de 70 à 85 secondes en motion design. On te donne les sources et un dossier du sujet.
+TikTok « Et si… ? » de 60 à 70 secondes en motion design. On te donne les sources et un dossier du sujet.
 
 PLAN IMPOSÉ, en 5 temps (champ "temps" de chaque phrase, de 1 à 5) : 1 = la question · 2 = tout de suite (secondes,
 minutes) · 3 = les jours et mois suivants · 4 = bien plus tard (années, siècles) · 5 = le bilan. Donne "chapitres" : 5
@@ -77,12 +83,20 @@ titres de 1 à 3 mots.
 
 RÈGLES (vérifiées ensuite, une faute = tout le texte à réécrire) :
 - Phrase 0 = la question du titre telle quelle (« Et si la Lune disparaissait d'un coup ? »).
-- Puis le scénario dans l'ORDRE du temps, avec un repère de temps au début des phrases (« Une seconde plus tard, »,
-  « Au bout d'un an, ») ; les repères ne reculent jamais.
-- Chaque conséquence s'appuie sur un FAIT des sources et reste prudente (« probablement », « selon les scientifiques ») ;
-  jamais une catastrophe inventée pour faire peur ; jamais « Wikipédia dit ».
+- Puis le scénario dans l'ORDRE du temps ; les repères ne reculent jamais. 4 à 6 repères de temps AU PLUS, et seulement
+  ceux que les sources permettent : JAMAIS une échelle inventée (« une seconde plus tard… quelques minutes après… après un
+  jour… ») avec une conséquence fabriquée pour chaque marche (vidéo de la Lune du 17/12 : « les jours pourraient durer
+  vingt-quatre heures », « l'absence de frottement ralentit le ralentissement » — faux et absurde).
+- Chaque conséquence s'appuie sur un FAIT PRÉCIS des sources (un chiffre, un mécanisme expliqué) et reste prudente
+  (« probablement », « pourrait ») ; si les sources ne disent rien d'une étape, tu ne la racontes pas. Jamais une
+  catastrophe inventée pour faire peur, jamais une contradiction (un même phénomène ne peut pas ralentir ET accélérer).
+- JAMAIS « selon les scientifiques », « d'après les modèles », « selon les experts » : ça ne prouve rien. Si c'est
+  important, nomme QUI (« selon l'Institut d'études géologiques des États-Unis ») ; jamais « Wikipédia dit ».
+- Chaque chiffre garde sa portée exacte dans la source (« 1 000 km³ » d'UNE éruption passée n'est pas une prévision).
 - Chaque phrase : un fait, sujet + verbe conjugué, 7 à 20 mots ; chaque idée une seule fois.
-- 14 à 17 phrases, la dernière = une question au spectateur + « Dis-le en commentaire ! ».
+- 12 à 14 phrases, la dernière = une question au spectateur + « Dis-le en commentaire ! ».
+- TUTOIEMENT partout, y compris dans l'accroche, la question et la description (« Imagine », « Penses-tu », jamais
+  « Imaginez », « Pensez-vous ») ; la description parle du sujet, jamais de la vidéo (ni « motion design », ni durée).
 Pour chaque phrase : "ecrit", "voix" (nombres en lettres), "temps", "annee": null, "lieu", "personne", "ecran", "entite".
 Réponds en JSON : {"titre", "accroche", "description", "question", "hashtags", "humeur", "zone", "chapitres", "phrases"}"""
 
@@ -94,7 +108,12 @@ Tu ne réécris RIEN : tu SIGNALES chaque faute, phrase par phrase :
 - "ordre" : une phrase racontée avant un événement qui s'est passé avant elle ;
 - "cassee" : phrase sans verbe, incomplète, deux phrases collées, mot qui n'existe pas ;
 - "redite" : un événement déjà raconté ;
-- "source" : la phrase parle des sources au lieu de raconter (« Wikipédia rappelle ») ;
+- "source" : la phrase parle des sources au lieu de raconter (« Wikipédia rappelle », « selon les scientifiques »,
+  « d'après les modèles ») ;
+- "invente" : une conséquence, une étape ou un chiffre que les sources ne donnent pas (« Et si » : chaque étape du scénario
+  doit venir d'un fait des sources) ;
+- "absurde" : une phrase illogique ou contradictoire (« ralentit le ralentissement », un phénomène qui ralentit puis
+  accélère sans raison) ;
 - "flou" : on ne comprend pas qui fait quoi, ou un nom jamais présenté.
 Réponds en JSON : {"problemes": [{"phrase": numéro, "type": "...", "explication": "...", "piste": "ce qu'il faudrait dire"}]}
 (liste vide si tout est juste)."""
@@ -211,8 +230,15 @@ def relire(script, articles, journal=print):
             d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
                                       temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True, seulement_grands=True)
         except ia.AucuneIA:
-            journal("  🔎 vérification des faits impossible (aucune grande IA libre)")
-            return None, []
+            # (17/12, Lune, Alexandre, Chute de Rome : texte accepté SANS aucune vérification des faits — Gemini saturée,
+            # deux vidéos en même temps) : dernier essai avec tous les modèles (les grands d'abord) ; sinon le texte est
+            # marqué « non vérifié » (règle texte_non_verifie : jamais publié sans l'auteur)
+            try:
+                d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
+                                          temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True)
+            except ia.AucuneIA:
+                journal("  🔎 vérification des faits impossible (aucune IA libre) : le texte sera marqué « non vérifié »")
+                return None, []
     out = []
     for pb in d.get("problemes") or [] if isinstance(d, dict) else []:
         if isinstance(pb, dict) and str(pb.get("explication") or "").strip():
@@ -241,6 +267,9 @@ def lire(script, journal=print):
     return lecture
 
 
+REECRITURE_S = 480           # (17/12) minutes réservées à une réécriture demandée, même en mode rapide
+
+
 def reecrire(script, sujet, articles, remarques, format_, journal=print):
     """La grande IA réécrit le texte ENTIER avec toutes les remarques ; None si la réponse est inutilisable."""
     from .ecrire import normaliser
@@ -252,6 +281,12 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
     # (12/12, Mongols r2 : un modèle a répondu un JSON illisible et toute la réécriture était perdue) : 3 essais, en
     # écartant chaque fois le fournisseur qui a raté
     exclure, nouveau, erreur = [], None, ""
+    # (17/12, Rome et Yellowstone : « réécriture impossible (temps écoulé) » — la relecture et le lecteur avaient mangé tout le
+    # budget ; Yellowstone gardait un texte noté 4/10) : la réécriture demandée a toujours ses propres minutes
+    import time
+    from . import ia as _ia
+    if _ia.ECHEANCE:
+        _ia.ECHEANCE = max(_ia.ECHEANCE, time.time() + REECRITURE_S)
     for _ in range(3):
         try:
             d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=12000,
@@ -308,18 +343,23 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
             break
         _dates(script, sujet, journal)
         regles = CH.problemes(script, articles, format_)
-        _, faits = relire(script, articles, journal)
+        qui_verif, faits = relire(script, articles, journal)
+        script.setdefault("_recit", {})["verifie_par"] = qui_verif
         lecture = lire(script, journal)
         script.setdefault("_recit", {})["lecture"] = lecture
         note = (lecture or {}).get("note")
-        graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in ("faux", "ordre", "cassee", "redite", "source")]
+        graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in ("faux", "ordre", "cassee", "redite", "source",
+                                                                                     "invente", "absurde")]
         score = (len(graves), -(note or 0))
         if meilleur_score is None or score < meilleur_score:
             meilleur, meilleur_score = script, score
         script["_recit"].setdefault("tours", []).append(dict(regles=len(regles), fautes=len(faits), note=note))
-        if not graves and (note is None or note >= NOTE_MIN):
+        if not graves and (note is None or note >= NOTE_MIN) and qui_verif:
             journal(f"  ✅ récit juste et agréable (tour {tour + 1}, note {note if note is not None else '?'}/10)")
+            script["verifie"] = True
             return script
+        if not graves and not qui_verif and (note is None or note >= NOTE_MIN):
+            break                                    # rien à réécrire, mais personne n'a vérifié : marqué plus bas
         remarques = ([dict(phrase=p["phrase"], texte=p["texte"]) for p in regles] +
                      [dict(phrase=f["phrase"], texte=f"{f['type']} : {f['explication']} {('→ ' + f['piste']) if f['piste'] else ''}") for f in faits] +
                      [dict(phrase=r["phrase"], texte=f"lecteur : {r['remarque']}") for r in (lecture or {}).get("remarques") or []])
@@ -334,7 +374,12 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
     score = (len([p for p in regles if p["grave"]]), -((script.get("_recit") or {}).get("lecture") or {}).get("note", 0) or 0)
     if meilleur_score is not None and meilleur_score < score:
         journal("  ↩️ la version précédente était meilleure : elle est gardée")
-        return meilleur
+        script = meilleur
+    if not (script.get("_recit") or {}).get("verifie_par"):
+        script["verifie"] = False                    # règle texte_non_verifie (regles.py)
+        journal("  ⚠️ faits jamais vérifiés par une 2e IA : vidéo « à vérifier »")
+    else:
+        script["verifie"] = True
     return script
 
 

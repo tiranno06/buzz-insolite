@@ -287,9 +287,10 @@ function chiffres(cx, sc, t, Y) {
     cx.lineWidth = 22; cx.strokeStyle = "rgba(255,255,255,.10)"; cx.beginPath(); cx.arc(W / 2, Y, r, 0, 7); cx.stroke();
     cx.strokeStyle = JAUNE; cx.lineCap = "round"; cx.beginPath();
     cx.arc(W / 2, Y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * ease.douce(prog(t, a1 + 0.1, 1.2))); cx.stroke();
-    const v = compte(inf.valeur, ease.sortie(prog(t, a1 + 0.1, 1.0))), m = String(v).match(/^(\S+)\s*(.*)$/) || [0, v, ""];
+    const v = compte(inf.valeur, ease.sortie(prog(t, a1 + 0.1, 1.0))), m = String(v).match(/^(\d+(?:[\s\u00a0\u202f]\d{3})*(?:[.,]\d+)?|\S+)\s*(.*)$/) || [0, v, ""];   // (17/12) « 1 000 km³ » entier
     cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#fff";
-    cx.font = "900 150px Poppins"; cx.fillText(m[1], W / 2, Y + 30);
+    cx.font = "900 150px Poppins"; const tg = Math.min(150, Math.floor(150 * 380 / Math.max(1, cx.measureText(m[1]).width)));
+    cx.font = `900 ${tg}px Poppins`; cx.fillText(m[1], W / 2, Y + 30);
     cx.font = "800 52px Poppins"; cx.fillStyle = JAUNE; cx.fillText(auMot(String(m[2]).toUpperCase(), 16), W / 2, Y + 100);
     cx.font = "700 38px Poppins"; cx.fillStyle = "rgba(255,255,255,.9)"; texteCoupe(cx, inf.texte, W / 2, Y + r + 90, W - 260, 44);
     cx.restore();

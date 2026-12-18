@@ -901,7 +901,10 @@ def _num(x, defaut=99):
 def questions_au_public(textes):
     """Numéros des phrases qui posent une question. (11/12) « Vrai ou faux ? … » est la question VOULUE du format vrai / faux
     (1re phrase) : jamais comptée (Netanyahou : refaite 4 fois puis refusée à la publication pour « 2 questions »)."""
-    return [i for i, t in enumerate(textes) if "?" in str(t or "") and not re.match(r"\s*vrai ou faux\b", str(t), re.I)]
+    # (17/12, Lune 49/100 et Yellowstone 15/100 : « Et si la Lune disparaissait ? », la question VOULUE du format « Et si »,
+    # comptée comme une 2e question) : la 1re phrase « Et si… ? » n'est jamais comptée non plus
+    return [i for i, t in enumerate(textes) if "?" in str(t or "") and not re.match(r"\s*vrai ou faux\b", str(t), re.I)
+            and not (i == 0 and re.match(r"\s*et si\b", str(t), re.I))]
 
 
 def questions_ok(textes):

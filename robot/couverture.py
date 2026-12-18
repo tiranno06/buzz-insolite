@@ -128,7 +128,11 @@ def instant_fort(sb):
     for s in scenes:
         pl = [p for p in (s.get("planches") or []) if p.get("fin", 0) > p.get("debut", 0)]
         if s.get("type") == "explication" and pl:
-            p = pl[1] if len(pl) > 1 else pl[0]             # les planches sont datées depuis le début de leur scène
+            # (17/12, Lune : la couverture montrait « SECONDE OCÉANIQUES » en très grand sous l'accroche) : une planche qui
+            # DESSINE (pictogramme, objet, lieu, chiffre) plutôt qu'une planche de mots
+            dessin = [p for p in pl[1:] + pl[:1] if p.get("forme") not in ("mot", "liste", "contraste", "document")
+                      and (p.get("emoji") or p.get("forme") in ("objet", "lieu", "chiffres", "puce", "serveurs", "trajet"))]
+            p = dessin[0] if dessin else (pl[1] if len(pl) > 1 else pl[0])   # datées depuis le début de leur scène
             return s.get("debut", 0) + min(p["fin"] - 0.2, p["debut"] + 1.6)
     return INSTANT_FORT_S
 
