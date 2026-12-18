@@ -1,15 +1,5 @@
 {
- "en_attente": [
-  {
-   "inputs": {
-    "refaire": "20261216-132912-1",
-    "etape": "tout",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-19T00:14:58+01:00",
-   "raison": "reprise après une machine arrêtée"
-  }
- ],
+ "en_attente": [],
  "credits": {
   "le": "2026-12-19T00:15:22+01:00",
   "resume": "✅ IA disponibles : groq, gemini, openrouter, mistral ; voient : gemini, mistral"
@@ -26,14 +16,76 @@
  },
  "reprises": {
   "50407666264/creer (1)": {
-   "le": "2026-12-19T00:14:58+01:00",
+   "le": "2026-12-18T23:16:19+00:00",
    "quoi": "20261217-191043-1",
-   "relance": true
+   "relance": false,
+   "annulee_par_auteur": true
   },
   "50407636259/creer": {
-   "le": "2026-12-19T00:14:58+01:00",
+   "le": "2026-12-18T23:16:19+00:00",
    "quoi": "20261216-132912-1",
-   "relance": true
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50407666264/plan": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-191043-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50407666264/creer": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-191043-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50407636259/plan": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261216-132912-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50407636259/creer (1)": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261216-132912-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50408702864/plan": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-191043-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50408702864/creer (1)": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-191043-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50408702864/creer": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-191043-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50408698828/plan": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-204820-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50408698828/creer (1)": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-204820-1",
+   "relance": false,
+   "annulee_par_auteur": true
+  },
+  "50408698828/creer": {
+   "le": "2026-12-18T23:16:19+00:00",
+   "quoi": "20261217-204820-1",
+   "relance": false,
+   "annulee_par_auteur": true
   }
  }
 }
