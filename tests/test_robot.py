@@ -1188,7 +1188,8 @@ class TestCreditsIA(unittest.TestCase):
         ancien, env = ia._appel, dict(os.environ)
         ia._appel = appel
         for f in ia.ORDRE:
-            os.environ[ia.FOURNISSEURS[f]["cle"]] = "x"
+            if ia.FOURNISSEURS[f]["cle"]:            # OVH : appelé sans clé
+                os.environ[ia.FOURNISSEURS[f]["cle"]] = "x"
         avant_or = ia._modeles_openrouter
         ia._modeles_openrouter = lambda vision=False: ("m:free",)
         try:

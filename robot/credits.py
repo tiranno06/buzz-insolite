@@ -91,10 +91,14 @@ def verifier(nombre=1, deja_en_cours=None, journal=print):
     """(ok, résumé, détail par IA). ok = assez d'IA disponibles et au moins une place libre (voir `places`)."""
     texte, vision = {}, {}
     for f in ia.ORDRE:
+        if ia.secours_seulement(f):          # (18/12) OVH, SambaNova : petits secours, jamais comptés ni essayés ici
+            continue
         if not ia.a_cle(f):
             texte[f] = (False, "pas de clé"); continue
         texte[f] = _essai_texte(f)
     for f in ia.VISION_ORDRE:
+        if ia.secours_seulement(f):
+            continue
         if not ia.a_cle(f) or not texte.get(f, (False,))[0]:
             vision[f] = (False, texte.get(f, (False, "pas de clé"))[1]); continue
         vision[f] = _essai_image(f)

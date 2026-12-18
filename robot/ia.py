@@ -37,12 +37,24 @@ FOURNISSEURS = {
                                 "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct")),
     "zai": dict(cle="ZAI_API_KEY", url="https://api.z.ai/api/paas/v4/chat/completions", modeles=("glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash")),
     "openrouter": dict(cle="OPENROUTER_API_KEY", url="https://openrouter.ai/api/v1/chat/completions", modeles=()),
+    # (18/12, demande de l'auteur) OVHcloud AI Endpoints (entreprise française, données « ni stockées ni partagées ») :
+    # appelé SANS CLÉ, c'est gratuit (2 demandes par minute et par modèle, par adresse de machine). AVEC une clé, chaque mot
+    # est FACTURÉ au projet Public Cloud (prix lus dans sa liste de modèles) : le robot n'envoie donc JAMAIS de clé à OVH.
+    # Petit secours seulement : il ne compte pas pour « au moins 2 IA » ni pour « IA épuisées » (`secours_seulement`).
+    "ovh": dict(cle=None, sans_cle=True, secours_seulement=True,
+                url="https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+                modeles=("gpt-oss-120b", "Qwen3.5-397B-A17B", "DeepSeek-V4.1-Flash-1017", "Qwen3.8-27B",
+                         "Meta-Llama-3_3-70B-Instruct", "Mistral-Small-3.2-24B-Instruct-2506", "gemma-4-26b-a4b")),
+    # (18/12, demande de l'auteur) SambaNova Cloud : gratuit tant qu'AUCUNE carte n'est liée au compte (sinon offre payante) ;
+    # gpt-oss-120b et gemma-4-31B-it, 20 demandes par JOUR et par modèle : petit secours pour vérifier, jamais pour écrire seul.
+    "sambanova": dict(cle="SAMBANOVA_API_KEY", secours_seulement=True, url="https://api.sambanova.ai/v1/chat/completions",
+                      modeles=("gpt-oss-120b", "gemma-4-31B-it")),
 }
 # (12/12) GitHub Models a FERMÉ le 30/07/2026 : retiré des listes (sa fiche reste, jamais appelée)
 # (18/12, recherche) Mistral n'a PLUS d'offre gratuite d'API (compte gratuit = 402 « You need a subscription ») : passé en
 # DERNIER (un seul appel perdu par passage, puis mis de côté) ; il revient tout seul si l'auteur prend un jour un plan
-ORDRE = ("groq", "gemini", "openrouter", "zai", "cloudflare", "cerebras", "mistral")
-VISION_ORDRE = ("gemini", "groq", "openrouter", "zai", "cloudflare", "mistral")   # IA qui voient les images
+ORDRE = ("groq", "gemini", "openrouter", "zai", "cloudflare", "cerebras", "sambanova", "ovh", "mistral")
+VISION_ORDRE = ("gemini", "groq", "openrouter", "zai", "cloudflare", "ovh", "mistral")   # IA qui voient les images
 UTILISES = {}                          # fournisseur → nombre d'appels réussis (affiché dans le journal)
 _SAUTES = set()                        # fournisseurs à quota épuisé pendant ce passage du robot
 _MORTS = set()                         # (fournisseur, modèle) retirés par le fournisseur : plus jamais essayés pendant ce passage
@@ -79,7 +91,7 @@ def _mort(fourn, modele, code, corps):
     elif par_jour:
         # Gemini et Groq comptent la limite du jour PAR MODÈLE (25/11 au soir : Gemini entier mis de côté alors que ses
         # autres modèles restaient libres) : seul ce modèle est écarté ; OpenRouter : limite commune à tous ses modèles
-        if fourn in ("gemini", "groq", "github", "cerebras"):     # limite du jour comptée PAR MODÈLE
+        if fourn in ("gemini", "groq", "github", "cerebras", "sambanova"):     # limite du jour comptée PAR MODÈLE
             _MORTS.add((fourn, modele))
         else:
             _SAUTES.add(fourn)
@@ -92,7 +104,7 @@ JOUR_VU = set()
 def epuisees_pour_la_journee():
     """Vrai si TOUTES les IA qui ont une clé sont bloquées par leur limite du jour (ou hors service) ; faux si l'une d'elles
     n'était que saturée un moment (limite à la minute, 503 « forte demande », réponse illisible)."""
-    libres = [f for f in ORDRE if a_cle(f) and f not in _SAUTES and f not in JOUR_VU]
+    libres = [f for f in ORDRE if a_cle(f) and f not in _SAUTES and f not in JOUR_VU and not secours_seulement(f)]
     return not libres
 
 
@@ -101,8 +113,28 @@ class AucuneIA(Exception):
 
 
 def a_cle(f):
+    """Vrai si le fournisseur peut être appelé (clé présente). OVH, sans clé : seulement sur les machines GitHub (ou OVH_IA=1),
+    jamais pendant les tests ni l'essai SIMULATION ; OVH_IA=0 le coupe."""
     F = FOURNISSEURS[f]
+    if F.get("sans_cle"):
+        reglage = os.environ.get(f"{f.upper()}_IA", "")
+        return reglage != "0" and not os.environ.get("SIMULATION") and (reglage == "1" or bool(os.environ.get("GITHUB_ACTIONS")))
     return bool(os.environ.get(F["cle"])) and (not F.get("besoin") or bool(os.environ.get(F["besoin"])))
+
+
+def secours_seulement(f):
+    """Petit secours (OVH sans clé : 2 demandes par minute ; SambaNova : 20 par jour) : jamais compté comme une vraie IA
+    disponible, et jamais essayé par la vérification des crédits (elle passe toutes les 15 min : SambaNova serait vidé)."""
+    return bool(FOURNISSEURS[f].get("secours_seulement"))
+
+
+def entetes(fourn):
+    """En-têtes d'un appel : la clé du fournisseur, JAMAIS de clé pour un fournisseur appelé sans clé (OVH : facturé avec)."""
+    F = FOURNISSEURS[fourn]
+    h = {"Content-Type": "application/json", "User-Agent": ROBOT_UA, "X-Title": "buzz-insolite-robot"}
+    if not F.get("sans_cle"):
+        h["Authorization"] = f"Bearer {os.environ[F['cle']]}"
+    return h
 
 
 def disponibles():
@@ -130,7 +162,8 @@ def _modeles_openrouter(vision=False):
 _EN_LIGNE = {}
 LISTES = {"mistral": "https://api.mistral.ai/v1/models", "groq": "https://api.groq.com/openai/v1/models",
           "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/models",
-          "github": "https://models.github.ai/catalog/models", "cerebras": "https://api.cerebras.ai/v1/models"}
+          "github": "https://models.github.ai/catalog/models", "cerebras": "https://api.cerebras.ai/v1/models",
+          "ovh": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models", "sambanova": "https://api.sambanova.ai/v1/models"}
 EXCLUS = ("embed", "tts", "whisper", "audio", "guard", "moderation", "ocr", "image-generation", "live", "native",
           "transcri", "realtime", "-image", "image-preview", "codestral", "devstral", "compound", "prompt-guard", "safeguard", "orpheus", "veo",
           "imagen", "learnlm", "gemma-3n", "robotics", "computer-use", "nano")
@@ -141,10 +174,12 @@ def _liste_en_ligne(fourn):
     """{modèle: infos} publiés par le fournisseur, ou None (inconnu : alors on essaie la liste préférée telle quelle)."""
     if fourn not in _EN_LIGNE:
         _EN_LIGNE[fourn] = None
-        cle = os.environ.get(FOURNISSEURS[fourn]["cle"], "")
-        if fourn in LISTES and len(cle) >= 16 and not os.environ.get("SIMULATION"):
+        F = FOURNISSEURS[fourn]
+        cle = "" if F.get("sans_cle") else os.environ.get(F["cle"], "")
+        if fourn in LISTES and (len(cle) >= 16 or F.get("sans_cle")) and not os.environ.get("SIMULATION"):
             try:
-                req = urllib.request.Request(LISTES[fourn], headers={"Authorization": f"Bearer {cle}", "User-Agent": ROBOT_UA})
+                h = {"User-Agent": ROBOT_UA} | ({"Authorization": f"Bearer {cle}"} if cle else {})
+                req = urllib.request.Request(LISTES[fourn], headers=h)
                 d = json.loads(urllib.request.urlopen(req, timeout=20).read())
                 out = {}
                 for m in (d if isinstance(d, list) else d.get("data") or []):   # GitHub : une simple liste
@@ -227,8 +262,7 @@ def _appel(fourn, modele, messages, temperature, max_tokens, timeout=180):
     if fourn in ("mistral", "groq", "gemini"):
         corps["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(F["url"].format(**os.environ), data=json.dumps(corps).encode(), method="POST",
-                                 headers={"Authorization": f"Bearer {os.environ[F['cle']]}", "Content-Type": "application/json",
-                                          "User-Agent": ROBOT_UA, "X-Title": "buzz-insolite-robot"})
+                                 headers=entetes(fourn))
     st = QUOTAS.setdefault(fourn, {"appels": 0, "refus": 0, "erreurs": 0})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -284,12 +318,14 @@ GRANDS = (("gemini", "gemini-3.8-flash"), ("groq", "openai/gpt-oss-120b"), ("gem
           ("gemini", "gemini-flash-latest"), ("openrouter", "z-ai/glm-5.3:free"),
           ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"), ("gemini", "gemini-3.6-flash"),
           ("cerebras", "gpt-oss-120b"), ("cloudflare", "@cf/openai/gpt-oss-120b"), ("openrouter", "openai/gpt-oss-120b:free"),
+          ("sambanova", "gpt-oss-120b"), ("ovh", "Qwen3.5-397B-A17B"), ("ovh", "gpt-oss-120b"),
           ("mistral", "mistral-medium-latest"))
 
 
 # (12/12, vidéo des Mongols : 21 phrases « corrigées » par ministral-14b, le récit cassé) écrire, vérifier et relire une
 # vidéo des niches = GRANDS modèles SEULEMENT (`seulement_grands`) : jamais un petit modèle en secours
-PETIT_TEXTE = re.compile(r"(?<![\d.])(1|2|3|4|7|8|9|12|14|17|20|24|27)b\b|lite|[-_/]mini|small|instant|nemo|gemma|tiny|nano|-flash-8b", re.I)
+# (18/12) « Qwen3.5-397B-A17B » = 397 milliards de paramètres (17 actifs) : un GRAND modèle, « -a17b » n'est pas sa taille
+PETIT_TEXTE = re.compile(r"(?<![\d.])(?<!-a)(1|2|3|4|7|8|9|12|14|17|20|24|27)b\b|-a3b\b|lite|[-_/]mini|small|instant|nemo|gemma|tiny|nano|-flash-8b", re.I)
 
 
 def ordre_des_essais(exclure=(), grand=False, seulement_grands=False):
@@ -392,7 +428,8 @@ VISION = {"gemini": ("gemini-flash-latest", "gemini-3.8-flash", "gemini-4-hydrog
           "github": ("openai/gpt-4.1-mini", "openai/gpt-4o-mini", "openai/gpt-4.1"),
           "cloudflare": ("@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct",
                          "@cf/google/gemma-4-26b-a4b-it"),
-          "zai": ("glm-4.6v-flash",)}      # maverick retiré par Groq le 25/11
+          "zai": ("glm-4.6v-flash",),      # maverick retiré par Groq le 25/11
+          "ovh": ("Qwen2.5-VL-72B-Instruct", "qwen3-vl-30b-a3b")}   # (18/12) OVH sans clé : images de 10 Mo au plus
 
 
 def _image_b64(chemin):

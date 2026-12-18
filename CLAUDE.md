@@ -556,7 +556,7 @@ récentes les plus vues juste en dessous (« sous_seuils », score divisé par 2
 - Site `docs/index.html` (GitHub Pages, main /docs) : onglets Buzz, Vidéos, Créer, Publication, Journal, Réglages ; clé
   GitHub fine-grained du navigateur (`bi_jeton`, droits Actions + Contents) ; mode démo sans données.
 - **Réglages GitHub interdits depuis une session Claude** (proxy) : activer Pages et écrire les secrets se font à la main par
-  l'auteur. Secrets : `BUFFER_API_KEY`, `CEREBRAS_API_KEY` / `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` / `ZAI_API_KEY` (facultatifs), `PEXELS_API_KEY` (facultatif), `PIXABAY_API_KEY`, `MISTRAL_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `VIMEO_TOKEN` (facultatif).
+  l'auteur. Secrets : `BUFFER_API_KEY`, `CEREBRAS_API_KEY` / `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` / `ZAI_API_KEY` (facultatifs), `PEXELS_API_KEY` (facultatif), `PIXABAY_API_KEY`, `MISTRAL_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `VIMEO_TOKEN` (facultatif), `SAMBANOVA_API_KEY` (facultatif, compte SANS carte bancaire).
 
 ## Vidéos invisibles sur le site (25/11 au soir)
 3 vidéos fabriquées en même temps (Arche, Trump, GTA) avaient leur Release restée en BROUILLON sur GitHub : fichier
@@ -2419,3 +2419,19 @@ temps) ; portraits introuvables (Wikipédia saturée) ; vidéos très lourdes (8
   (gemini-4-hydrogen en tête pour REGARDER la vidéo) ; Mistral n'a plus d'offre gratuite (402) → dernier de `ORDRE` ; Pixtral
   retiré ; grands modèles gratuits d'OpenRouter dans `GRANDS`. Le robot lit toujours la liste officielle de chaque fournisseur :
   un nom qui n'existe pas est sauté. Tests : `tests/test_campagnes_orbis.py`.
+
+## OVHcloud et SambaNova, petits secours gratuits (18/12, l'auteur : « ajoute OVH et SambaNova »)
+- **OVHcloud AI Endpoints** (`ia.FOURNISSEURS["ovh"]`, entreprise française, données « ni stockées ni partagées ») : appelé
+  **SANS CLÉ** = gratuit (2 demandes par minute et par modèle, par adresse de machine). AVEC une clé, chaque mot est FACTURÉ
+  (prix dans sa liste de modèles) : `ia.entetes` n'envoie JAMAIS de clé à OVH. Actif seulement sur les machines GitHub
+  (`GITHUB_ACTIONS`, ou `OVH_IA=1`), jamais pendant les tests ; `OVH_IA=0` le coupe. Texte : gpt-oss-120b, Qwen3.5-397B-A17B
+  (grand), DeepSeek V4.1 Flash, Qwen3.8-27B, Llama 3.3 70B, Mistral Small 3.2, Gemma 4 ; images : Qwen2.5-VL-72B, Qwen3-VL-30B.
+  Le 18/12, la session Claude recevait « API rate limit exceeded » (429) à chaque appel (adresse partagée) : pas encore vu
+  répondre ; sur GitHub, chaque machine a sa propre adresse.
+- **SambaNova** (`SAMBANOVA_API_KEY`, secret facultatif, dans les 6 tâches qui appellent les IA) : gratuit tant qu'AUCUNE
+  carte n'est liée au compte ; gpt-oss-120b et gemma-4-31B-it, 20 demandes par JOUR et par modèle (limite du jour comptée
+  par modèle). Conditions d'usage commercial non lues dans le détail.
+- Les deux sont des **petits secours** (`ia.secours_seulement`) : ni comptés ni essayés par `credits.verifier` (elle passe
+  toutes les 15 min et viderait SambaNova), ni comptés comme « IA encore libres » par `epuisees_pour_la_journee`. Placés
+  avant Mistral dans `ORDRE`, OVH dans `VISION_ORDRE`, leurs gpt-oss-120b / Qwen3.5-397B dans `GRANDS`. `PETIT_TEXTE` ne prend
+  plus « -A17B » (paramètres actifs) pour la taille d'un modèle. Tests : `tests/test_ovh_sambanova.py`.
