@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-18T08:33:35+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-17T22:08:31+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Alexandre le Grand : l'empire éclair » (87 s, 14 écrans illustrés) — à regarder puis cocher « À publier »"
