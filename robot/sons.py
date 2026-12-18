@@ -122,6 +122,99 @@ def bruitages(phrases, debuts, format_="", transitions=False):
     return out
 
 
+# (18/12, P7 du studio documentaire) musique qui ÉVOLUE avec le récit : une ambiance par grand chapitre (« temps » du récit),
+# choisie d'après l'intention dominante de ses phrases (robot/cinema.py), fondus enchaînés de 1,5 s au changement.
+HUMEUR_INTENTION = {"affrontement": "epique", "conquete": "epique", "destruction": "epique", "apogee": "epique",
+                    "tension": "tension", "trahison": "tension", "declin": "emotion", "revelation": "emotion"}
+SEGMENT_MIN_S = 14.0      # un morceau de musique dure au moins 14 s (sinon il se fond dans le précédent)
+SEGMENTS_MAX = 3          # 3 ambiances au plus par vidéo
+FONDU_MUSIQUE = 1.5
+
+
+def plan_musical(phrases, debuts, total, humeur="neutre", format_=""):
+    """[(humeur, debut, fin)] : un segment par grand chapitre des vidéos des niches (histoire, et_si) ; sinon un seul."""
+    if format_ not in ("histoire", "et_si") or not phrases or len(debuts) != len(phrases):
+        return [(humeur, 0.0, total)]
+    try:
+        from . import cinema
+    except Exception:
+        return [(humeur, 0.0, total)]
+    groupes = []
+    for i, p in enumerate(phrases):
+        cle = p.get("temps") or ""
+        if groupes and groupes[-1][0] == cle:
+            groupes[-1][1].append(i)
+        else:
+            groupes.append((cle, [i]))
+    segs = []
+    for _, idx in groupes:
+        votes = {}
+        for i in idx:
+            it = cinema.intention_de(phrases[i].get("ecrit") or phrases[i].get("texte") or "")
+            h = HUMEUR_INTENTION.get(it)
+            if h:
+                votes[h] = votes.get(h, 0) + 1
+        h = max(votes, key=lambda k: (votes[k], k)) if votes and max(votes.values()) * 2 >= len(idx) else humeur
+        d = 0.0 if not segs else debuts[idx[0]]
+        if segs and segs[-1][0] == h:
+            continue
+        segs.append([h, d])
+    # segments trop courts fondus dans le précédent, puis 3 au plus
+    bornes = [s[1] for s in segs[1:]] + [total]
+    segs = [[h, d, f] for (h, d), f in zip(segs, bornes)]
+    propre = []
+    for s in segs:
+        if propre and (s[2] - s[1] < SEGMENT_MIN_S or propre[-1][0] == s[0]):
+            propre[-1][2] = s[2]
+        else:
+            propre.append(s)
+    if len(propre) > 1 and propre[0][2] - propre[0][1] < SEGMENT_MIN_S:
+        propre[1][1] = 0.0
+        propre.pop(0)
+    while len(propre) > SEGMENTS_MAX:
+        k = min(range(1, len(propre)), key=lambda j: propre[j][2] - propre[j][1])
+        propre[k - 1][2] = propre[k][2]
+        propre.pop(k)
+    return [(h, round(d, 3), round(f, 3)) for h, d, f in propre]
+
+
+def musiques_du_recit(phrases, debuts, total, humeur="neutre", format_="", deja=None):
+    """[{fichier, debut, fin, humeur}] ; `deja` = choix d'une fabrication précédente (même ambiance = même fichier : une
+    correction ne change pas la musique)."""
+    anciens = {m.get("humeur"): m.get("fichier") for m in (deja or []) if m.get("fichier")}
+    choisis, out = {}, []
+    for h, d, f in plan_musical(phrases, debuts, total, humeur, format_):
+        if h not in choisis:                       # même ambiance = même morceau (la musique « revient »)
+            ancien = anciens.get(h)
+            choisis[h] = ancien if ancien and os.path.exists(ancien) else musique(h, classique=format_ == "histoire")
+        if choisis[h]:
+            out.append({"fichier": choisis[h], "debut": d, "fin": f, "humeur": h})
+    return out
+
+
+def _filtres_musique(segments, n0, total):
+    """Entrées et filtres ffmpeg d'une musique en plusieurs segments (fondus enchaînés). Renvoie (entrees, filtres, sortie)."""
+    entrees, filtres, noms = [], [], []
+    for j, sg in enumerate(segments):
+        d, f = float(sg["debut"]), float(sg["fin"])
+        debut = max(0.0, d - (FONDU_MUSIQUE / 2 if j else 0))
+        fin = min(total, f + (FONDU_MUSIQUE / 2 if j < len(segments) - 1 else 0))
+        long_ = max(0.5, fin - debut)
+        f_in = FONDU_MUSIQUE if j else 1.0
+        f_out = FONDU_MUSIQUE if j < len(segments) - 1 else 2.0
+        ms = int(debut * 1000)
+        entrees += ["-stream_loop", "-1", "-i", sg["fichier"]]
+        filtres.append(f"[{n0 + j}:a]atrim=0:{long_:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=44100,"
+                       f"volume=0.10,afade=t=in:d={f_in:.2f},afade=t=out:st={max(0, long_ - f_out):.3f}:d={f_out:.2f},"
+                       f"adelay={ms}|{ms}[ms{j}]")
+        noms.append(f"[ms{j}]")
+    if len(noms) == 1:
+        filtres.append(f"{noms[0]}apad[mus0]")
+    else:
+        filtres.append(f"{''.join(noms)}amix=inputs={len(noms)}:duration=longest:normalize=0,apad[mus0]")
+    return entrees, filtres
+
+
 def mixer(voix, phrases, debuts, total, humeur, sortie, avec_musique=True, format_="", avec_bruitages=True, transitions=False,
           effets=()):
     """Fabrique la bande son complète (wav stéréo 44,1 kHz). `effets` = bruitages des reconstitutions 3D
@@ -130,14 +223,20 @@ def mixer(voix, phrases, debuts, total, humeur, sortie, avec_musique=True, forma
     filtres = ["[0:a]aformat=channel_layouts=stereo,aresample=44100,apad,volume=1.5,asplit=2[vx][cle]"]
     melange = ["[vx]"]
     n = 1
-    m = (avec_musique if isinstance(avec_musique, str) else musique(humeur)) if avec_musique else None
-    if m:
+    segments = avec_musique if isinstance(avec_musique, list) and avec_musique else None
+    m = None if segments else ((avec_musique if isinstance(avec_musique, str) else musique(humeur)) if avec_musique else None)
+    if segments:                                   # (18/12, P7) plusieurs ambiances, fondus enchaînés
+        e, f = _filtres_musique(segments, n, total)
+        entrees += e; filtres += f
+        filtres.append("[mus0][cle]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[mus]")
+        melange.append("[mus]"); n += len(segments)
+    elif m:
         entrees += ["-stream_loop", "-1", "-i", m]
         filtres.append(f"[{n}:a]aformat=channel_layouts=stereo,aresample=44100,volume=0.10,"
                        f"afade=t=in:d=1.0,afade=t=out:st={max(0, total - 2.0):.2f}:d=2.0[mus0]")
         filtres.append("[mus0][cle]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[mus]")
         melange.append("[mus]"); n += 1
-    else:
+    if not segments and not m:
         filtres[0] = filtres[0].replace(",asplit=2[vx][cle]", "[vx]")
     for fichier, t, vol in (bruitages(phrases, debuts, format_, transitions) if avec_bruitages else []):
         chemin = os.path.join(SONS, fichier)

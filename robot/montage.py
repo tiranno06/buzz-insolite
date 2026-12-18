@@ -454,8 +454,20 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
         script["_ecrans_refaits"] = 0
     if suivi:
         suivi(len(ph), len(ph))
+    musique_ = (script.get("_musique") or False) if script.get("musique", True) else False
+    if musique_ and script.get("format") in ("histoire", "et_si") and script.get("musique_chapitres", True):
+        try:                                       # (18/12, P7) une ambiance par grand chapitre
+            segs = sons.musiques_du_recit(ph, debuts, total, script.get("humeur", "neutre"), script.get("format", ""),
+                                          script.get("_musiques"))
+            if len(segs) > 1:
+                segs[0]["fichier"] = script["_musique"] if segs[0]["humeur"] == script.get("humeur") else segs[0]["fichier"]
+                script["_musiques"] = segs
+                musique_ = segs
+                print("  🎼 musique : " + " → ".join(f"{m['humeur']} ({m['debut']:.0f} s)" for m in segs))
+        except Exception as e:
+            print(f"  (musique par chapitre impossible : {str(e)[:80]})")
     bande = sons.mixer(voix, ph, debuts, total, script.get("humeur", "neutre"), os.path.join(dossier, "bande.wav"),
-                       (script.get("_musique") or False) if script.get("musique", True) else False, script.get("format", ""),
+                       musique_, script.get("format", ""),
                        script.get("bruitages", True), script.get("transitions", False),
                        effets=realisateur.evenements_sonores(sb) if script.get("sons_reconstitution", True) else ())
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", images, "-i", bande, "-map", "0:v", "-map", "1:a", "-t", f"{total:.3f}",

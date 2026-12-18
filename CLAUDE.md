@@ -2507,3 +2507,14 @@ l'écran, étiquette IA, jamais de publication automatique pendant les essais, c
 - **P11 Faisabilité des sujets** (`niches.faisabilite`, 0 à 100 : batailles datées de la période, territoires suivis, pages
   sources, durée de la période) : `niches.prochains` prend les sujets les mieux documentés d'abord.
 Tests : `tests/test_cinema.py` (`TestStudioSuite`).
+- **P7 Musique qui évolue** (`sons.plan_musical`, `musiques_du_recit`, `_filtres_musique`, branché dans `montage.monter_anime`,
+  réglage de script `musique_chapitres` vrai) : histoire et « Et si » ont une ambiance par grand chapitre (« temps » du récit),
+  choisie d'après l'intention dominante de ses phrases (`HUMEUR_INTENTION` : affrontement / conquête / destruction / apogée =
+  épique, tension / trahison = tension, déclin / révélation = émotion, sinon l'humeur de la vidéo), 14 s au moins par morceau,
+  3 ambiances au plus, jamais deux fois la même de suite, fondus enchaînés de 1,5 s, même ambiance = même morceau ; les choix
+  sont gardés (`script["_musiques"]`) : une correction ne change pas la musique. Toujours sous la voix (sidechain).
+- **P9 Fiche des faits** (`robot/fiche.py`, étape texte des niches → `script["_fiche"]`) : par phrase, années, chiffres et
+  personnes, et ce qui se retrouve dans les sources (pages Wikipédia, dossier, squelette ; « 6 000 » = « 6,000 » = « 6000 »).
+  Une année ou un chiffre introuvable = remarque « fait_non_source » pour la réécriture du récit (`chronologie.problemes`,
+  jamais bloquante : pas dans `regles.RECIT_CODES`) ; journal « 🗂️ fiche des faits : 25/26 retrouvés ». Vraie vidéo de Rome :
+  rien de signalé. Tests : `tests/test_studio_fin.py`.

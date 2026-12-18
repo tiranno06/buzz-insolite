@@ -320,6 +320,11 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     if n:
         B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True, solution="LanguageTool + IA")
     script["question"] = coherence.question_finale(script) if hasattr(coherence, "question_finale") else script.get("question")
+    try:                                                # (18/12, P9) fiche des faits rangée avec la vidéo
+        from . import fiche as FI
+        FI.ranger(script, articles_, journal)
+    except Exception as e:
+        journal(f"  (fiche des faits impossible : {str(e)[:80]})")
     for f in CH.problemes(script, articles_, format_):
         if f["grave"] and f["code"] not in CH.POUR_LA_REECRITURE:
             B.ouvrir("texte", f"phrase {f['phrase']} : {f['texte']}", f["phrase"], "grave")

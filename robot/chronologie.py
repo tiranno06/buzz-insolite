@@ -292,6 +292,15 @@ def problemes(script, articles=(), format_="histoire"):
     for i, p in enumerate(ph[:-1]):                         # (16/12, Rome) « 2 millions d'esclaves » pour « 1 à 2 millions »
         for message in fourchettes(p.get("ecrit"), articles):
             faute(i, "fourchette_reduite", message)
+    if articles and format_ in ("histoire", "et_si"):         # (18/12, P9) fiche des faits : chiffre / année introuvable
+        from . import fiche as FI
+        for lg in FI.construire(script, articles):
+            # seuls les chiffres et les années comptent : un nom peut s'écrire autrement (« golfe Persique » / « Persian Gulf »)
+            if lg["phrase"] in (n - 1,) or not lg["non_sources"]:
+                continue
+            quoi = ", ".join(lg["non_sources"])
+            faute(lg["phrase"], "fait_non_source", f"introuvable dans les sources : {quoi} (garde seulement ce que les "
+                                                   "sources disent, ou écris-le comme elles)", grave=False)
     for f in (script.get("_dates_fausses") or []):           # wikidata.py : date qui contredit Wikidata
         faute(f["phrase"], "date_fausse", f["texte"])
     # une phrase n'a qu'une faute du même code
