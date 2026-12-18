@@ -1,11 +1,6 @@
 {
- "maj": "2026-12-18T10:31:00+01:00",
+ "maj": "2026-12-18T16:42:54+01:00",
  "ia": [
-  {
-   "nom": "mistral",
-   "ok": true,
-   "detail": "mistral:ministral-14b-2512"
-  },
   {
    "nom": "groq",
    "ok": true,
@@ -17,7 +12,12 @@
    "detail": "gemini:gemini-flash-latest"
   },
   {
-   "nom": "cerebras",
+   "nom": "openrouter",
+   "ok": true,
+   "detail": "openrouter:~z-ai/glm-latest:free"
+  },
+  {
+   "nom": "zai",
    "ok": false,
    "detail": "pas de clé (facultatif)"
   },
@@ -27,14 +27,24 @@
    "detail": "pas de clé (facultatif)"
   },
   {
-   "nom": "zai",
+   "nom": "cerebras",
    "ok": false,
    "detail": "pas de clé (facultatif)"
   },
   {
-   "nom": "openrouter",
+   "nom": "sambanova",
+   "ok": false,
+   "detail": "sambanova gemma-4-31B-it 402 : {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"mes"
+  },
+  {
+   "nom": "ovh",
    "ok": true,
-   "detail": "openrouter:~z-ai/glm-latest:free"
+   "detail": "ovh:DeepSeek-V4.1-Flash-1017"
+  },
+  {
+   "nom": "mistral",
+   "ok": true,
+   "detail": "mistral:ministral-14b-2512"
   }
  ],
  "sources": [
@@ -66,17 +76,17 @@
  },
  "comptes_muets": {},
  "durees": {
-  "regles": 221,
-  "montage": 822,
-  "texte": 1328,
-  "chef": 37,
-  "images": 18,
-  "controle_final": 663,
-  "ecriture": 120,
   "reparation": 0,
+  "regles": 221,
+  "texte": 1328,
   "articles": 1,
-  "rangement": 80,
+  "ecriture": 120,
+  "montage": 822,
   "voix": 849,
+  "rangement": 80,
+  "images": 18,
+  "chef": 37,
+  "controle_final": 663,
   "total": 4142
  },
  "creations_24h": {
@@ -85,18 +95,11 @@
   "en_cours": 0
  },
  "quotas": {
-  "mistral": {
-   "appels": 15,
-   "refus": 127,
-   "erreurs": 0,
-   "restant_minute": "1",
-   "sature": true
-  },
   "groq": {
    "appels": 6,
    "refus": 3,
    "erreurs": 7,
-   "restant_demandes": "57",
+   "restant_demandes": "81",
    "limite_demandes": "100",
    "restant_mots": "7540",
    "sature": true
@@ -107,7 +110,13 @@
    "erreurs": 10,
    "sature": false
   },
-  "cerebras": {
+  "openrouter": {
+   "appels": 41,
+   "refus": 24,
+   "erreurs": 8,
+   "sature": true
+  },
+  "zai": {
    "appels": 0,
    "refus": 0,
    "erreurs": 0,
@@ -119,16 +128,29 @@
    "erreurs": 0,
    "sature": false
   },
-  "zai": {
+  "cerebras": {
    "appels": 0,
    "refus": 0,
    "erreurs": 0,
    "sature": false
   },
-  "openrouter": {
-   "appels": 41,
-   "refus": 24,
-   "erreurs": 8,
+  "sambanova": {
+   "appels": 0,
+   "refus": 0,
+   "erreurs": 0,
+   "sature": false
+  },
+  "ovh": {
+   "appels": 0,
+   "refus": 0,
+   "erreurs": 0,
+   "sature": false
+  },
+  "mistral": {
+   "appels": 15,
+   "refus": 127,
+   "erreurs": 0,
+   "restant_minute": "1",
    "sature": true
   }
  },
@@ -282,6 +304,6 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : cerebras, cloudflare, zai · 2/6 vidéos publiables du 1er coup (33%, objectif 80%)",
+ "resume": "⚠️ En panne : zai, cloudflare, cerebras, sambanova · 2/6 vidéos publiables du 1er coup (33%, objectif 80%)",
  "controles_en_avis": {}
 }
