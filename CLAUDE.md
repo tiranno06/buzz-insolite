@@ -2535,3 +2535,11 @@ Tests : `tests/test_cinema.py` (`TestStudioSuite`).
   le globe ; 13) flash d'entrée trop blanc (0,75 → 0,45). Tests : `TestEssais18_12` (`tests/test_studio_fin.py`, storyboard
   réel `tests/donnees/storyboard_mongols_18_12.json`). Vitesse : l'étape texte (relecture du récit, ~27 min) et le montage
   (~28 min pour la Lune) restent les plus longues.
+
+## Barre « préparation » sur le site (18/12, l'auteur : « j'ai relancé des vidéos, aucune barre, je ne sais pas si c'est pris en compte »)
+Entre l'appui sur « Refaire » / « Créer » et le début de la fabrication, la machine vérifie les IA (job « plan », jusqu'à
+5-10 min) puis installe ses outils : aucune barre n'existait encore (le message « Commande envoyée » disparaissait au bout de
+5 min ou au rechargement de la page). Maintenant `suivre` montre chaque tâche creer.yml en cours ou en attente SANS barre
+d'avancement (`tachesActives` garde `details` : titre, état, heure) : « 🛠️ Préparation de la machine » / « Demande reçue, en
+attente d'une machine GitHub », avec le titre (« Refaire … (tout) ») et depuis combien de minutes ; relu toutes les 5 s ; le
+compteur dit aussi « N en préparation » et compte la file d'attente de garde.json.
