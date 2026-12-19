@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T11:39:34+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule après 09:05 le 20/12, quand les IA gratuites auront de nouveau tout leur crédit."
+  },
+  {
    "date": "2026-12-19T11:39:18+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites). Elle partira toute seule après 09:05 le 20/12, quand les IA gratuites auront de nouveau tout leur crédit."
