@@ -12,6 +12,7 @@ concurrency:
 jobs:
   copier:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Copier le moteur et l'enregistrer s'il a changé

@@ -10,7 +10,19 @@ id = "cle-du-robot"
 description = "Clé d'un service du robot écrite en clair"
 regex = '''(?i)(MISTRAL|GROQ|GEMINI|OPENROUTER|BUFFER|PEXELS|PIXABAY|VIMEO)_(API_KEY|TOKEN)\s*[=:]\s*["']?[A-Za-z0-9_\-]{16,}'''
 
-[allowlist]
+[[allowlists]]
 description = "Sons et miniatures (fichiers binaires)"
 paths = ['''sons/.*''', '''docs/miniatures/.*''']
-regexes = ['''api16-normal-c-useast1a\.tiktokv\.com''']   # adresse de serveur TikTok (pas une clé)
+
+[[allowlists]]
+description = "Adresse de serveur TikTok (pas une clé)"
+regexes = ['''api16-normal-c-useast1a\.tiktokv\.com''']
+
+[[allowlists]]
+# (audit du 19/12) les NOMS de cache des tâches (« key: frontieres-v2-cliopatria », « key: grammalecte-2.3.0 ») étaient pris
+# pour des clés secrètes ; un vrai secret des tâches s'écrit toujours ${{ secrets.NOM }}
+description = "Noms de cache des tâches GitHub"
+condition = "AND"
+paths = ['''\.github/workflows/.*\.ya?ml''']
+regexTarget = "line"
+regexes = ['''^\s*key:\s*[a-z0-9][a-z0-9.\-]*\s*$''']

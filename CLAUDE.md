@@ -2597,3 +2597,26 @@ Faits vérifiés un à un dans les sources, images regardées phrase par phrase.
     les vieilles fautes) et reçoivent le pictogramme du sujet (PICTOS : volcan, capteurs, vapeur, récoltes, température…) ;
     `texte_niche.bien_bornee` + règle grave `phrase_mal_bornee` ; « Et si » : 6 repères de temps au plus
     (`chronologie.trop_de_reperes`, envoyé à la réécriture du récit).
+
+## Audit complet du 19/12 (l'auteur : « check-up et audit complet du site, du code et du projet »)
+4 passes : 1) code (ruff erreurs réelles, `node --check` + ESLint du moteur et du site, actionlint + shellcheck des 17
+tâches, 821 tests) : aucune erreur réelle ; 2) en ligne (tâches GitHub des 3 derniers jours, 6 vidéos du site = 6 Releases
++ miniatures + story-boards, site ouvert à 400 et 1300 px dans chaque onglet sans erreur) ; 3) logique et réglages
+(reglages.json comparé à `commun.REGLAGES_DEFAUT`, secrets, limites de temps) ; 4) données (130 JSON valides, licences,
+gitleaks sur tout l'historique : 1 375 commits, aucune vraie clé). Trouvé et corrigé :
+- **3 « Refaire » envoyés ensemble se bloquaient l'un l'autre** (chacun voyait les 2 autres « en fabrication ») et étaient
+  repoussés au LENDEMAIN 9 h 05 → `credits.en_fabrication(avant=GITHUB_RUN_ID)` (seules les tâches lancées avant comptent) ;
+  attente jusqu'à la remise à zéro seulement si ce sont les IA qui manquent (« IA qui » dans la raison), jamais faute de place.
+- **Voix ralentie depuis le 12/12** : reglages.json avait `video.vitesse` 1,1 (le 0,75 décidé le 12/12 n'y avait jamais été
+  écrit) → voix à ×0,9 au lieu de ×1,2. Remis à 0,75.
+- **Essai de la nuit** : ses tests écrivaient de fausses miniatures / story-boards dans docs/ et il les envoyait sur le site
+  (8 miniatures orphelines) → docs/ remis comme avant après les tests ; `sante.retirer_orphelins` (chaque nuit) retire toute
+  miniature ou story-board sans vidéo.
+- Statistiques : le site montrait encore « @buzz.insolite, relevé le 12/12 » (aucune vidéo publiée sur le nouveau compte) →
+  remises à zéro quand le compte change. Santé : une IA facultative sans clé n'est plus « en panne ».
+- gitleaks (tout l'historique) prenait 2 NOMS de cache de creer.yml pour des clés → `.gitleaks.toml` en `[[allowlists]]`,
+  ligne « key: nom-en-minuscules » des tâches ignorée (une vraie clé y reste trouvée).
+- apercu.yml sans limite de temps (6 h par défaut) → 20 min. `robot/rendu/fonds/LICENCE.md` (Natural Earth, domaine public).
+Non corrigé (à décider par l'auteur) : 9 mises à jour Dependabot ouvertes depuis le 25/11 (tests verts) ; SambaNova répond
+« PAYMENT_METHOD_REQUIRED » (402) : inutilisable sans carte, ne jamais en ajouter ; vidéos lourdes (70 à 220 Mo, CRF 16).
+Tests : `tests/test_audit_19_12.py`.
