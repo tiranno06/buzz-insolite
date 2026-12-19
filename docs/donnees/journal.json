@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T10:08:16+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : openrouter, zai, cloudflare, cerebras, sambanova · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)"
+  },
+  {
    "date": "2026-12-19T08:18:41+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"

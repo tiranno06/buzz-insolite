@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18T16:42:54+01:00",
+ "maj": "2026-12-19T10:08:15+01:00",
  "ia": [
   {
    "nom": "groq",
@@ -13,8 +13,8 @@
   },
   {
    "nom": "openrouter",
-   "ok": true,
-   "detail": "openrouter:~z-ai/glm-latest:free"
+   "ok": false,
+   "detail": "openrouter ~recursive/flint-latest:free 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests p"
   },
   {
    "nom": "zai",
@@ -39,7 +39,7 @@
   {
    "nom": "ovh",
    "ok": true,
-   "detail": "ovh:DeepSeek-V4.1-Flash-1017"
+   "detail": "ovh:gpt-oss-120b"
   },
   {
    "nom": "mistral",
@@ -77,43 +77,43 @@
  "comptes_muets": {},
  "durees": {
   "reparation": 0,
-  "regles": 221,
-  "texte": 1328,
+  "voix": 812,
+  "rangement": 75,
+  "chef": 19,
+  "ecriture": 72,
+  "images": 90,
+  "texte": 1231,
   "articles": 1,
-  "ecriture": 120,
-  "montage": 822,
-  "voix": 849,
-  "rangement": 80,
-  "images": 18,
-  "chef": 37,
-  "controle_final": 663,
-  "total": 4142
+  "controle_final": 371,
+  "montage": 1008,
+  "regles": 248,
+  "total": 3860
  },
  "creations_24h": {
-  "reussies": 4,
-  "ratees": 0,
+  "reussies": 8,
+  "ratees": 2,
   "en_cours": 0
  },
  "quotas": {
   "groq": {
-   "appels": 6,
-   "refus": 3,
-   "erreurs": 7,
-   "restant_demandes": "81",
+   "appels": 9,
+   "refus": 11,
+   "erreurs": 4,
+   "restant_demandes": "1",
    "limite_demandes": "100",
    "restant_mots": "7540",
    "sature": true
   },
   "gemini": {
-   "appels": 24,
-   "refus": 4,
-   "erreurs": 10,
+   "appels": 50,
+   "refus": 20,
+   "erreurs": 32,
    "sature": false
   },
   "openrouter": {
-   "appels": 41,
-   "refus": 24,
-   "erreurs": 8,
+   "appels": 22,
+   "refus": 60,
+   "erreurs": 20,
    "sature": true
   },
   "zai": {
@@ -137,7 +137,7 @@
   "sambanova": {
    "appels": 0,
    "refus": 0,
-   "erreurs": 0,
+   "erreurs": 4,
    "sature": false
   },
   "ovh": {
@@ -147,8 +147,8 @@
    "sature": false
   },
   "mistral": {
-   "appels": 15,
-   "refus": 127,
+   "appels": 0,
+   "refus": 14,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
@@ -156,10 +156,10 @@
  },
  "premier_coup": {
   "videos": 6,
-  "bonnes": 2,
-  "part": 0.33,
+  "bonnes": 3,
+  "part": 0.5,
   "objectif": 0.8,
-  "texte": "2/6 vidéos publiables du 1er coup (33%, objectif 80%)"
+  "texte": "3/6 vidéos publiables du 1er coup (50%, objectif 80%)"
  },
  "reparations": [
   {
@@ -304,73 +304,6 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : zai, cloudflare, cerebras, sambanova · 2/6 vidéos publiables du 1er coup (33%, objectif 80%)",
- "controles_en_avis": {},
- "essai_nuit": {
-  "le": "2026-12-19T08:18:40+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 795 tests in 761.906s  OK (skipped=2)",
-    "duree_s": 767.8
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.6 s de voix",
-    "duree_s": 35.4
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.1 s de voix",
-    "duree_s": 51.0
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "8 mots entendus",
-    "duree_s": 13.9
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 1.2
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : None, photo agrandie",
-    "duree_s": 0.4
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.6
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:qwen/qwen3.8-27b",
-    "duree_s": 2.1
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-3.6-flash",
-    "duree_s": 177.1
-   },
-   {
-    "nom": "Juge des vidéos (vidéo piège)",
-    "ok": true,
-    "detail": "défaut vu",
-    "duree_s": 3.1
-   }
-  ],
-  "ok": true,
-  "juge_video_fiable": true
- }
+ "resume": "⚠️ En panne : openrouter, zai, cloudflare, cerebras, sambanova · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
+ "controles_en_avis": {}
 }
