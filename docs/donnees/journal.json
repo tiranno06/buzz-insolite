@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T22:07:42+01:00",
+   "niveau": "info",
+   "texte": "🔁 « Et si Yellowstone explosait ? » refaite (tout) : note 30/100, corrige : « Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte) » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-19T21:27:21+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, mistral ; voient : gemini, mistral)."
