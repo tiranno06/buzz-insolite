@@ -1,8 +1,22 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261217-204820-1-r1",
+    "etape": "tout",
+    "remarque": "Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte)",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-19T11:39:18+01:00",
+   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)",
+   "pas_avant": "2026-12-20T09:05+01:00"
+  }
+ ],
  "credits": {
-  "le": "2026-12-19T02:53:38+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, mistral ; voient : gemini, mistral"
+  "le": "2026-12-19T11:39:18+01:00",
+  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
   "2026-12-12": [
