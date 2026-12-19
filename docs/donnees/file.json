@@ -1034,11 +1034,11 @@
    "apercu": "donnees/storyboards/20261217-191043-1-r2.json"
   },
   {
-   "id": "20261216-132912-1-r1",
-   "tag": "v-20261216-132912-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261216-132912-1-r1/buzz-20261216-132912-1-r1.mp4",
+   "id": "20261216-132912-1-r2",
+   "tag": "v-20261216-132912-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261216-132912-1-r2/buzz-20261216-132912-1-r2.mp4",
    "titre": "Comment Rome est devenue un empire",
-   "accroche": "DE VILLE À EMPIRE MONDIAL",
+   "accroche": "DE SIMPLE CITÉ À EMPIRE GÉANT",
    "sujet_id": "histoire-41185c989a",
    "sujet": "Comment Rome est passée d'une ville à un empire",
    "buzz": {
@@ -1047,14 +1047,14 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Découvre comment la modeste cité de Rome a conquis tout le bassin méditerranéen pour bâtir un empire gigantesque. 🏛️",
+   "description": "Découvre comment Rome a conquis le monde antique pour devenir un empire immense ! 🏛️",
    "question": "Selon toi, quel empereur romain a marqué l'Histoire ?",
    "hashtags": [
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 82.1,
+   "duree": 62.1,
    "sources": [
     {
      "media": "Wikipédia",
@@ -1076,41 +1076,40 @@
    "verifie": true,
    "credits": [
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
     "Voies romaines : Itiner-e (CC BY 4.0)",
     "Routes et durées : ORBIS, Stanford (CC BY 3.0)",
-    "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles"
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
    ],
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
-    "écran 1 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
-    "écran 2 : chute de République romaine : Wikidata donne -27, la phrase dit -509",
-    "le nouveau texte a perdu l'incendie"
+    "écran 1 : l'accroche contient une date : elle doit donner le fait le plus fou SANS date",
+    "écran 1 : accroche de 17 mots (10 au plus)"
    ],
-   "ecrans_illustres": 14,
-   "ecrans_total": 14,
+   "ecrans_illustres": 13,
+   "ecrans_total": 13,
    "format": "histoire",
    "voix": "qwen-epique",
    "lieu": "Rome, Italie",
    "humeur": "epique",
    "categorie": "histoire",
    "texte": [
-    "Du simple village au maître absolu de la Méditerranée.",
-    "En 509 av. J.-C., la République romaine naît après la chute de la royauté à Rome.",
+    "En 509 av. J.-C., la République romaine naît après l'expulsion du roi Tarquin le Superbe à Rome.",
     "Le 18 juillet 390 av. J.-C., une horde gauloise menée par Brennus écrase l'armée romaine.",
-    "Mais les légions se relèvent et conquièrent toute l'Italie péninsulaire.",
-    "Après des guerres acharnées, Rome rase Carthage et domine le bassin occidental.",
+    "Mais les légions se relèvent et conquièrent toute la péninsule italienne.",
+    "Ensuite, Rome étend sa domination sur l'ensemble du bassin méditerranéen.",
     "Puis, un siècle de guerres civiles déchire profondément la République.",
     "Le 2 septembre 31 av. J.-C., Octave écrase la flotte de Marc Antoine à la bataille d'Actium.",
+    "En 30 av. J.-C., l'Égypte est annexée par Rome.",
     "En 27 av. J.-C., le Sénat accorde à Octave le titre d'Auguste.",
-    "Cette transition instaure le principat et met fin à la République.",
-    "Sous Auguste, l'Égypte est annexée et l'Empire sécurise tout le pourtour méditerranéen.",
+    "Cette transition instaure le principat et marque le début officiel de l'Empire romain.",
+    "Sous Auguste, la population d'Italie compte entre 1 et 2 millions d'esclaves.",
     "Les deux premiers siècles connaissent une stabilité inédite appelée la Pax Romana.",
-    "Sous le règne de Trajan, l'Empire atteint sa plus grande extension territoriale.",
+    "Sous le règne de Trajan entre 98 et 117, l'Empire atteint sa plus grande extension territoriale.",
     "L'empereur Hadrien fait ensuite bâtir de puissants limes pour fortifier les frontières.",
-    "L'assassinat de Commode en 192 plonge l'État dans une interminable crise.",
-    "Selon toi, quel empereur romain a marqué l'Histoire ? Dis-le en commentaire !"
+    "L'Empire romain d'Occident s'effondre en 476 à la suite de crises internes ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
    "histoire": {
@@ -1124,83 +1123,98 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-19T01:33:13+01:00",
+   "cree_le": "2026-12-19T23:49:43+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 7,
+     "appels": 18,
      "refus": 4,
-     "erreurs": 1
+     "erreurs": 3
     },
     "groq": {
-     "appels": 2,
-     "refus": 1,
+     "appels": 1,
+     "refus": 2,
      "erreurs": 1,
-     "restant_demandes": "67",
+     "restant_demandes": "0",
      "limite_demandes": "100",
-     "restant_mots": "6536"
+     "restant_mots": "6711"
     },
     "openrouter": {
-     "appels": 4,
-     "refus": 11,
-     "erreurs": 4
+     "appels": 0,
+     "refus": 4,
+     "erreurs": 2
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 9,
+     "erreurs": 0,
+     "restant_minute": "0"
     }
    },
-   "fabrication_s": 3657,
+   "fabrication_s": 8207,
    "controles": {
-    "note": 15,
+    "note": 45,
     "lignes": [
      {
       "niveau": "texte",
       "ecran": 0,
       "gravite": "grave",
-      "probleme": "phrase 0 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
+      "probleme": "phrase 0 : accroche de 17 mots (10 au plus)",
       "corrige": true,
-      "essais": 1,
-      "solution": "phrase retirée"
-     },
-     {
-      "niveau": "texte",
-      "ecran": 1,
-      "gravite": "grave",
-      "probleme": "phrase 1 : chute de République romaine : Wikidata donne -27, la phrase dit -509",
-      "corrige": true,
-      "essais": 1,
+      "essais": 2,
       "solution": "phrase retirée"
      },
      {
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 6.0/10",
+      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 7.0/10",
       "corrige": false,
       "essais": 1,
       "solution": ""
      },
      {
-      "niveau": "regles",
-      "ecran": 15,
-      "gravite": "grave",
-      "probleme": "écran 1 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
+      "niveau": "voix",
+      "ecran": 17,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
       "corrige": false,
-      "essais": 1,
-      "code": "sans_verbe"
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 19,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 2,
+      "prises": 2,
+      "solution": "voix refaite"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 21,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": false,
+      "essais": 3,
+      "prises": 6,
+      "solution": "voix refaite"
      },
      {
       "niveau": "regles",
-      "ecran": 16,
+      "ecran": 14,
       "gravite": "grave",
-      "probleme": "écran 2 : chute de République romaine : Wikidata donne -27, la phrase dit -509",
+      "probleme": "écran 1 : accroche de 17 mots (10 au plus)",
       "corrige": false,
-      "essais": 1,
-      "code": "date_fausse"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : le nouveau texte a perdu l'incendie",
-      "corrige": false,
-      "essais": 1
+      "essais": 2,
+      "code": "accroche_longue"
      }
     ],
     "sautes": [],
@@ -1210,34 +1224,34 @@
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 81867,
+   "couverture_ms": 61900,
    "durees": {
-    "texte": 1593,
+    "texte": 111,
     "images": 22,
-    "voix": 823,
-    "montage": 734,
-    "controle_final": 157,
-    "regles": 191,
-    "chef": 19,
+    "voix": 1120,
+    "montage": 500,
+    "controle_final": 5340,
+    "regles": 1025,
+    "chef": 17,
     "reparation": 0,
-    "rangement": 90
+    "rangement": 80
    },
    "refaite": {
-    "de": "20261216-132912-1",
+    "de": "20261216-132912-1-r1",
     "etape": "tout",
-    "remarque": ""
+    "remarque": "Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte)"
    },
    "pire": [],
    "avis": [
-    "à 23.9 s : « ROME » passe sous les boutons de TikTok (à droite)",
-    "à 31.5 s : « EMPIRE ROMAIN » et « SEPTEMBRE » se chevauchent",
-    "à 34.9 s : « ⚔️ bataille d'Actium » et « SEPTEMBRE » se chevauchent"
+    "à 24.3 s : « Actium » et « OCTAVE ÉCRASE » se chevauchent",
+    "à 27.4 s : « ÉGYPTE » passe sous les boutons de TikTok (à droite)",
+    "écran 10 : « 2 millions » : les sources donnent une fourchette (« one to two millions ») : dis « entre 1 et 2 millions » et garde le lieu et l'époque exacts de la source"
    ],
    "protections": [],
    "fausses_alertes": [],
    "statut": "a_verifier",
-   "refaite_de": "20261216-132912-1",
-   "apercu": "donnees/storyboards/20261216-132912-1-r1.json"
+   "refaite_de": "20261216-132912-1-r1",
+   "apercu": "donnees/storyboards/20261216-132912-1-r2.json"
   }
  ]
 }
