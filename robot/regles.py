@@ -137,7 +137,7 @@ def hors_sujet(ph, articles, script=None):
 from .liste_controle import CODES as LC_CODES
 
 
-RECIT_CODES = {"sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
+RECIT_CODES = {"fait_contredit", "phrase_mal_bornee", "sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
                "evenement_double", "date_fausse", "nom_anglais", "periode_a_l_envers",
                "accroche_sans_article", "annee_negative", "frise_fausse", "annee_affichee"}
 
@@ -171,6 +171,18 @@ def frise_et_horloge(script):
     return out
 
 
+def lisibilite_texte(script):
+    """(19/12, Yellowstone : « aucune éruption de ce type n'est prévue pour l'instant » sans majuscule ni point) une phrase
+    commence par une majuscule et finit par une ponctuation."""
+    out = []
+    ph = script.get("phrases") or []
+    for k, p in enumerate(ph[:-1]):
+        e = str(p.get("ecrit") or "").strip()
+        if e and (re.match(r"[«\"'(]?[a-zà-ÿ]", e) or not re.search(r"[.!?…»\")]$", e)):
+            out.append(dict(regle="phrase_mal_bornee", ecran=k, message=f"écran {k + 1} : phrase sans majuscule au début ou sans point à la fin"))
+    return out
+
+
 def regles_du_recit(script, articles=()):
     """Règles des vidéos d'histoire / « Et si » (chronologie.py + étiquettes de la carte)."""
     from . import recit
@@ -182,6 +194,11 @@ def regles_du_recit(script, articles=()):
     for f in CH.problemes(script, articles, fmt):
         if f["grave"] and f["code"] in RECIT_CODES:
             out.append(dict(regle=f["code"], ecran=f["phrase"], message=f"écran {f['phrase'] + 1} : {f['texte']}"))
+    for f in script.get("_preuves") or []:            # (19/12) phrase contredite par le passage de ses sources
+        k = f.get("phrase")
+        if isinstance(k, int) and k < len(script.get("phrases") or []) and script["phrases"][k].get("ecrit") == f.get("texte"):
+            out.append(dict(regle="fait_contredit", ecran=k, message=f"écran {k + 1} : fait contredit par les sources ({f.get('raison', '')})"))
+    out += lisibilite_texte(script)
     anim = script.get("animation") or {}
     if anim.get("style") == "histoire":
         from . import noms_fr

@@ -207,11 +207,11 @@ NOMBRES = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "si
 def annees_des_phrases(phrases, annees_cartes=None):
     """L'année racontée dans chaque phrase : dite (« en 1215 »), relative (« cinq ans plus tard », « l'année suivante »),
     sinon celle d'avant (ou celle de la carte). None tant qu'aucune année n'est connue."""
-    from .histoire import annees_dites
+    from .histoire import annees_effectives
     out, courante, source, src = [], None, [], None
     for i, p in enumerate(phrases):
         t = _plat(p.get("ecrit") if isinstance(p, dict) else p)
-        dites = annees_dites(p.get("ecrit") if isinstance(p, dict) else p)
+        dites = annees_effectives(p.get("ecrit") if isinstance(p, dict) else p)
         rel = re.search(r"\b(\d+|" + "|".join(NOMBRES) + r")\s+ans?\s+plus\s+tard", t)
         if dites:
             courante, src = dites[0], "dite"
@@ -495,7 +495,7 @@ PAYS = {"chine": (35.5, 112.0), "perse": (32.5, 53.5), "iran": (32.5, 53.5), "ru
 def pays_dit(texte):
     t = _plat(texte)
     for nom, (lat, lon) in sorted(PAYS.items(), key=lambda x: -len(x[0])):
-        if re.search(rf"\b(en|au|aux|du|de la|de l'|d') ?{re.escape(nom)}\b", t):
+        if re.search(rf"\b(en|au|aux|du|de la|de l'|d'|l'|la) ?{re.escape(nom)}\b", t):
             return dict(nom=nom.title(), lat=lat, lon=lon, source="pays cité")
     return None
 
@@ -587,12 +587,14 @@ def clones(anim):
 
 
 def _chercher_lieu(nom):
+    """(19/12, Rome refaite : « Carthage » posée aux États-Unis par GeoNames, l'arc partait de Rome vers l'Atlantique) le
+    lieu ANTIQUE (Pleiades) d'abord, la ville d'aujourd'hui (GeoNames) ensuite."""
     try:
-        from .carte import _geonames
-        g = _geonames(nom)
+        from .histoire_donnees import lieu_antique
+        g = lieu_antique(nom)
         if not g:
-            from .histoire_donnees import lieu_antique
-            g = lieu_antique(nom)
+            from .carte import _geonames
+            g = _geonames(nom)
         if g:
             return dict(nom=nom, lat=round(float(g["lat"]), 3), lon=round(float(g["lon"]), 3))
     except Exception:
@@ -638,8 +640,57 @@ def lieu_par_territoire(cible, annee):
     return None
 
 
+VERBE_CIBLE = re.compile(r"\b(?:rase|rasent|prend|prennent|assi[eè]ge|assi[eè]gent|conqui[eè]r(?:t|ent)|pille|pillent|d[ée]truit|"
+                         r"d[ée]truisent|annexe|annexent|envahit|envahissent|soumet|soumettent|s'empare de|s'emparent de|"
+                         r"arrache|arrachent|occupe|occupent|attaque|attaquent|menace|menacent|r[ée]sistent|saccage|saccagent)\b"
+                         r"[^.;]{0,40}?\b(?:de |d'|du |la |le |les |l')?([A-ZÀ-Ý][\w\-]+(?: [A-ZÀ-Ý][\w\-]+)?)")
+PASSIF_CIBLE = re.compile(r"\b(?:l'|la |le |les )?([A-ZÀ-Ý][\w\-]+)(?: \w+)? (?:est|sont|tombe|tombent) (?:\w+ )?(?:annex[ée]e?s?|"
+                          r"conquise?s?|pris(?:e|es)?|ras[ée]e?s?|pill[ée]e?s?|soumise?s?|d[ée]truite?s?|envahie?s?|occup[ée]e?s?|"
+                          r"assi[ée]g[ée]e?s?)\b")
+
+
+def cible_du_verbe(texte):
+    """(19/12, vidéos de Rome refaites : siège marqué « ROME » sur « Rome rase Carthage », conquête « ROME » sur « arrache le
+    contrôle de la Gaule à Rome », « ÉGYPTE » posée en Calabre) ce que l'action VISE : le nom qui suit le verbe (« rase
+    Carthage », « arrache le contrôle de la Gaule ») ou le sujet d'une tournure passive (« l'Égypte est annexée »)."""
+    t = str(texte or "").replace("’", "'")
+    m = PASSIF_CIBLE.search(t)
+    if m and m.group(1) not in MOTS_CREUX:
+        return m.group(1)
+    m = VERBE_CIBLE.search(t)
+    if m and m.group(1).split()[0] not in MOTS_CREUX:
+        return m.group(1)
+    return ""
+
+
+def _proche(g, sc_carte, maxi_km=2500):
+    """Un lieu trouvé loin de la carte de la phrase (homonyme d'un autre continent) est refusé."""
+    cadre = (sc_carte or {}).get("cadre")
+    if not g or not cadre or len(cadre) != 4:
+        return bool(g)
+    lon_c, lat_c = (cadre[0] + cadre[2]) / 2, (cadre[1] + cadre[3]) / 2
+    demi = max(abs(cadre[2] - cadre[0]), abs(cadre[3] - cadre[1])) * 111 / 2
+    d = math.hypot((g["lon"] - lon_c) * 111 * math.cos(math.radians(lat_c)), (g["lat"] - lat_c) * 111)
+    return d <= max(maxi_km, demi * 1.5)
+
+
 def lieu_de_phrase(k, texte, sc_carte, annee, chercher=_chercher_lieu):
     """B1 : le vrai lieu de l'action de la phrase k. Renvoie dict(nom, lat, lon, source)."""
+    vise = cible_du_verbe(texte)
+    if vise:                                         # (19/12) ce que l'action vise passe avant tout autre nom de la phrase
+        villes = [p for p in (sc_carte or {}).get("points") or [] if p.get("lat") is not None]
+        for v in _villes_du_texte(vise, villes):
+            return dict(nom=v["nom"].lstrip("⚔️ ").strip(), lat=v["lat"], lon=v["lon"], source="ville de la carte")
+        g = chercher(vise) if chercher else None
+        if g and _proche(g, sc_carte):
+            return dict(g, source="GeoNames / Pleiades")
+        P_ = PAYS.get(_plat(vise))
+        if P_:
+            return dict(nom=vise, lat=P_[0], lon=P_[1], source="pays cité")
+        for a_ in ((annee, annee + 5, annee - 5) if isinstance(annee, int) else (annee,)):
+            L = lieu_par_territoire(vise, a_)
+            if L:
+                return L
     villes = [p for p in (sc_carte or {}).get("points") or [] if p.get("lat") is not None]
     for v in _villes_du_texte(texte, villes):
         return dict(nom=v["nom"].lstrip("⚔️ ").strip(), lat=v["lat"], lon=v["lon"], source="ville de la carte")
@@ -651,7 +702,7 @@ def lieu_de_phrase(k, texte, sc_carte, annee, chercher=_chercher_lieu):
         pass
     for nom in lieux_nommes(texte):
         g = chercher(nom) if chercher else None
-        if g:
+        if g and _proche(g, sc_carte):
             return dict(g, source="GeoNames / Pleiades")
     noms = noms_propres(texte)
     for nom in reversed(noms):                       # la cible nommée parmi les territoires de l'époque (± 5 ans : un
@@ -968,7 +1019,8 @@ NOMBRE_NOM = re.compile(r"\b(\d[\d\s.]*|deux|trois|quatre|cinq|six|sept|huit|neu
                         r"((?:[a-zà-ÿ]+ ){0,1}[a-zà-ÿ]{4,})", re.I)
 ADJECTIFS = {"grands", "grandes", "petits", "petites", "nouveaux", "nouvelles", "vastes", "puissants", "puissantes", "anciens",
              "anciennes", "premiers", "premieres", "derniers", "dernieres", "autres"}
-PAS_UNE_CHOSE = re.compile(r"^(ans?|années?|plus|fois|jours?|mois|siecles?|siècles?)\b", re.I)
+PAS_UNE_CHOSE = re.compile(r"^(ans?|années?|plus|fois|jours?|mois|siecles?|siècles?|décennies?|janvier|février|fevrier|mars|avril|mai|"
+                           r"juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\b", re.I)
 
 
 # (15/12, Rome : « En 44 av. J.-C., Jules César… » et « Au IIe siècle, … » : la date n'était pas retirée → aucun sujet
@@ -1037,6 +1089,16 @@ def _apres(texte, chef):
     return x.strip()
 
 
+ROMAINS = re.compile(r"^(?:ier|ire|i{1,3}|iv|vi{0,3}|ix|xi{0,3}|xiv|xv|xvi{0,3}|er|e|le|la|de|du|d|l|von|van|al|ibn|ben)$", re.I)
+
+
+def initiales(nom):
+    """(19/12, « Théodose Ier » gravé « TI ») les initiales d'un nom, sans numéro de règne (Ier, II, XIV) ni petit mot
+    (« le Grand » → « AG » pour Alexandre le Grand)."""
+    mots = [w for w in re.split(r"[\s\-]+", str(nom or "").strip()) if w and not ROMAINS.match(w)]
+    return "".join(w[0] for w in mots[:2]).upper()
+
+
 def nombre_dit(texte):
     """« quatre royaumes rivaux » → « 4 ROYAUMES » ; jamais une année, une durée ni le chiffre du compteur de la carte."""
     from .histoire import compteur_de
@@ -1049,15 +1111,23 @@ def nombre_dit(texte):
         v = NOMBRES.get(n) or n
         unite = m.group(2).lower().rstrip("s") + ("s" if str(v) not in ("1",) else "")
         return f"{v} {unite} de {m.group(3)}".upper().replace("DE A", "D'A").replace("DE H", "D'H")
+    # (19/12, Rome refaites : « 4 SEPTEMBRE », « 18 JUILLET », « 192 PLONGE », « 2 SIÈCLES » en gros compteur) une date, une
+    # année dite ou une durée n'est jamais une quantité de choses
+    from .histoire import annees_dites
+    annees = {abs(a) for a in annees_dites(texte)}
     for m in NOMBRE_NOM.finditer(texte):
         n, nom = m.group(1).strip(), m.group(2)
         if PAS_UNE_CHOSE.search(nom):
+            continue
+        if n[0].isdigit() and int(re.sub(r"\D", "", n) or 0) in annees:
             continue
         v = NOMBRES.get(n.lower()) if not n[0].isdigit() else int(re.sub(r"\D", "", n) or 0)
         if not v or (n[0].isdigit() and 1000 <= v <= 2100 and len(re.sub(r"\D", "", n)) == 4):
             continue
         mots = nom.split()
         tete = mots[1] if len(mots) > 1 and _plat(mots[0]) in ADJECTIFS else mots[0]
+        if PAS_UNE_CHOSE.search(tete):
+            continue
         return f"{v} {tete}".upper()
     return ""
 
@@ -1133,7 +1203,7 @@ def planche_de(k, texte, code, annee, chef, cible, peuple=None):
     elif code in PERSONNE_PLAN and chef and not GROUPE.search(_plat(chef)):
         pl = dict(forme="personne", nom=chef, role=sans_mot_qui_pend(EX._court(action, 40)), points=[an] if an else [],
                   couleur="#9aa3b5" if code == "mort" else None, emoji=emoji_du_plan(code, texte, peuple) or None,
-                  initiales="".join(w[0] for w in chef.split()[:2]).upper())
+                  initiales=initiales(chef))
     elif code in EMOJI_PLAN:
         # (15/12, Rome : « Octave écrase Marc Antoine et Cléopâtre à Actium » titrée « Marc Antoine ») : pour une bataille,
         # un siège ou une conquête, le LIEU dit après « à / près de / jusqu'au » passe avant l'adversaire
@@ -1156,7 +1226,7 @@ def planche_de(k, texte, code, annee, chef, cible, peuple=None):
             # (16/12, Rome : « 🗺️ Trajan », « 🧱 Hadrien » : une PERSONNE sur une planche de lieu) → la planche de la personne
             pl = dict(forme="personne", nom=titre, role=sans_mot_qui_pend(EX._court(_apres(texte, titre) or action, 40)),
                       points=[an] if an else [], emoji=emoji_du_plan(code, texte, peuple),
-                      initiales="".join(w[0] for w in str(titre).split()[:2]).upper())
+                      initiales=initiales(titre))
             pl = {c: v for c, v in pl.items() if v not in (None, "", [])}
             pl["phrases"] = [k]
             return pl if EX.montre(pl, texte) else None

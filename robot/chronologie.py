@@ -183,13 +183,28 @@ def personnes(t):
     return out
 
 
+def accroche_nominale(e):
+    """(19/12, Rome refaite bloquée à 15/100 : « Du simple village au maître absolu de la Méditerranée. ») une ACCROCHE sans
+    verbe est une vraie formule quand elle oppose deux états (« Du … au … », « De … à … ») ou finit par « ! » / « ? » ;
+    jamais un bout de phrase (moins de 5 mots, ou qui finit sur un mot qui annonce une suite)."""
+    e = str(e or "").strip()
+    if len(e.split()) < 5 or re.search(r"\b(de|du|des|à|au|aux|le|la|les|et|ou|un|une)[.!?]?$", e, re.I):
+        return False
+    return bool(re.match(r"(?i)(du|de la|de l['’]|des|de)\s.+\s(au|à la|à l['’]|aux|à)\s", e) or e.endswith(("!", "?")))
+
+
 def evenement(phrase):
     t = str(phrase or "").lower()
     return {k for k, r in EVENEMENTS.items() if re.search(r, t)}
 
 
 # fautes graves pour la RÉÉCRITURE du récit seulement (signalées à l'auteur, jamais bloquantes pour la vidéo)
-POUR_LA_REECRITURE = {"trou_majeur", "fourchette_reduite"}
+POUR_LA_REECRITURE = {"trou_majeur", "fourchette_reduite", "trop_de_reperes"}
+# (19/12, Yellowstone : « Une seconde plus tard… Au bout d'une heure… Après un jour… Dans une semaine… » — 10 repères de temps
+# inventés pour une chronologie que les sources ne donnent pas) un « Et si » a 6 repères de temps au plus
+REPERES_TEMPS = re.compile(r"\b(une seconde|une minute|une heure|un jour|une semaine|un mois|un an|une d[ée]cennie|un si[èe]cle|"
+                           r"(?:\d+|deux|trois|quatre|cinq|six|dix|cent|mille) (?:secondes|minutes|heures|jours|semaines|mois|ans|"
+                           r"si[èe]cles|ann[ée]es))\b(?:\s+plus tard)?", re.I)
 
 _MOTS_NB = {"un": 1, "une": 1, "one": 1, "deux": 2, "two": 2, "trois": 3, "three": 3, "quatre": 4, "four": 4, "cinq": 5,
             "five": 5, "six": 6, "sept": 7, "seven": 7, "huit": 8, "eight": 8, "neuf": 9, "nine": 9, "dix": 10, "ten": 10}
@@ -238,7 +253,7 @@ def problemes(script, articles=(), format_="histoire"):
 
     for i, p in enumerate(ph):
         e = str(p.get("ecrit") or "")
-        if i < n - 1 and not a_un_verbe(e):
+        if i < n - 1 and not a_un_verbe(e) and not (i == 0 and accroche_nominale(e)):
             faute(i, "sans_verbe", "phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)")
         if collee(e):
             faute(i, "phrase_collee", "deux phrases collées sans point (majuscule au milieu)")
@@ -250,6 +265,11 @@ def problemes(script, articles=(), format_="histoire"):
             faute(i, "parentheses", "parenthèses : la voix ne sait pas les dire", grave=False)
         if re.search(r"(?:^|\b(?:en|dès|vers|depuis|l'an)\s+|,\s)[-−–]\d{1,4}\b(?!\s*(?:°|%|km))", e, re.I):
             faute(i, "annee_negative", "année écrite avec un signe moins (« -390 ») : écris « 390 av. J.-C. »")
+    if format_ == "et_si" and n >= 3:
+        nb = sum(1 for p in ph[1:-1] if REPERES_TEMPS.search(str(p.get("ecrit") or "")))
+        if nb > 6:
+            faute(1, "trop_de_reperes", f"{nb} repères de temps (une seconde, une heure, un jour…) : 6 au plus, et seulement "
+                  "ceux que les sources donnent ; regroupe les étapes (« dans les jours qui suivent », « des années plus tard »)")
     if format_ == "histoire" and n >= 3:
         if ANNEE_TEXTE.search(str(ph[0].get("ecrit") or "")) and any(
                 100 <= int(x) <= 2030 for x in ANNEE_TEXTE.findall(str(ph[0].get("ecrit") or ""))):

@@ -109,6 +109,26 @@ def _cite(nom, phrase):
     return bool(re.search(r"(?<![a-z])" + re.escape(n) + r"(?![a-z])", p))
 
 
+def _lie(ev, nom, phrase):
+    """(19/12, Rome refaite : « la République romaine naît après la chute de la royauté » jugée fausse : « chute de la
+    République : Wikidata donne -27 ») l'événement doit porter sur CETTE entité : « chute / mort / fondation de X » →
+    X seulement ; un verbe (« naît », « meurt », « s'effondre ») → l'entité dite juste avant lui."""
+    from .chronologie import EVENEMENTS
+    t = str(phrase or "")
+    n = _plat(nom)
+    lies = False
+    for m in re.finditer(EVENEMENTS[ev], t.lower()):
+        apres = t[m.end():m.end() + 45]
+        de = re.match(r"\s+(?:de|du|des|d['’])\s*(?:la |l['’]|le |les )?(.{0,35})", apres, re.I)
+        if de and re.match(r"(chute|mort|fondation|naissance|effondrement|d[ée]c[èe]s)", m.group(0)):
+            if n and n[:6] in _plat(de.group(1)):
+                lies = True
+            continue
+        if n and n in _plat(t[max(0, m.start() - 70):m.start()]):
+            lies = True
+    return lies
+
+
 def dates_fausses(script, base):
     """Fautes de date : [{phrase, texte, juste, dite}]."""
     from .chronologie import evenement
@@ -130,6 +150,8 @@ def dates_fausses(script, base):
             if not any(_cite(n, e) for n in f["noms"]):
                 continue
             for ev in evs:
+                if not any(_lie(ev, n, e) for n in f["noms"] if _cite(n, e)):
+                    continue
                 v = f.get(ev)
                 if not v or v[1] < 9:                          # date connue à l'année près seulement
                     continue

@@ -121,6 +121,8 @@ def _nom_de_ville(texte, lieu, cible):
     """La ville VISÉE : le lieu trouvé (pas le simple centre du territoire), sinon le nom qui suit « cité / ville de »."""
     if lieu and lieu.get("nom") and lieu.get("source") != "territoire de la carte" and not _peuple(lieu["nom"]):
         return lieu["nom"]
+    if lieu and lieu.get("source") == "territoire de la carte":
+        return ""                                    # (19/12, « ÉGYPTE » posée en Calabre) un nom n'est jamais posé sur un endroit au hasard
     m = re.search(r"\b(?:cite|ville|capitale|forteresse) (?:de |d')([A-ZÀ-Ý][\w\-]+)", texte.replace("’", "'"))
     if m:
         return m.group(1)

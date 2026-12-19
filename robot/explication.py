@@ -503,6 +503,8 @@ def raison_refus(pl, script):
     if forme == "personne":
         if not pl.get("nom") or not re.search(r"\b" + re.escape(_plat(pl["nom"])) + r"\b", _plat(tout)):
             return "personne absente du texte"
+        if _plat(str(pl["nom"]).split()[0]) in PAS_UN_NOM:   # (19/12, Yellowstone : « Cinq » (ans plus tard) en personne)
+            return f"« {pl['nom']} » n'est pas une personne"
         if pl.get("citation") and not _vient_du(pl["citation"], ici, 0.8):
             return "citation qui n'est pas dans la phrase"
         if pl.get("role") and not _vient_du(pl["role"], tout + " " + qui, 0.7):
@@ -515,6 +517,17 @@ def raison_refus(pl, script):
     if forme == "contraste":
         if len(pl.get("lignes") or []) != 2 or any(not _vient_du(l["quoi"], ici, 0.6) for l in pl["lignes"]):
             return "contraste qui ne vient pas du texte"
+        # (19/12, Yellowstone : « ACTUELLEMENT ✗ Éruption prévue / RÉALITÉ ✓ Aucune éruption prévue » pour « aucune éruption
+        # n'est prévue ») : un moment (« quand ») est DIT dans la phrase ; « aujourd'hui / avant » n'est permis qu'en face d'un
+        # moment dit ; une ligne qui affirme ce que la phrase NIE est inventée
+        for l in pl["lignes"]:
+            q = str(l.get("quand") or "")
+            if q and not _vient_du(q, ici, 0.6) and not re.match(r"(?i)\s*(aujourd|avant|apr[eè]s|maintenant|actuellement|hier)\b", q):
+                return f"contraste : moment « {q} » jamais dit"
+        neg = re.search(r"\b(aucune?|jamais|ni|pas|plus|sans)\b", _plat(ici))
+        for l in pl["lignes"]:
+            if neg and not re.search(r"\b(aucune?|jamais|pas|plus|sans|ne|n)\b", _plat(l["quoi"])) and l.get("ok") is False:
+                return "contraste qui affirme ce que la phrase nie"
         if pl.get("conclusion") and not _vient_du(pl["conclusion"], tout, 0.6):
             pl["conclusion"] = ""
         # (18/12, Lune : « POUR LE VIVANT » en très grand) : une conclusion porte un vrai mot fort, jamais un bout de phrase
@@ -664,7 +677,8 @@ PAS_UN_NOM = set(("le la les l un une des du de au aux si et mais ou donc or ni 
                   "sur chez entre vers depuis apres avant pendant quand lorsque alors ainsi aussi meme cette ce ces cet son sa "
                   "ses leur leurs il elle ils elles on nous vous tu je qui que quoi dont ou oui non tout tous toute toutes plus "
                   "moins tres bien deja encore puis enfin ensuite aujourd hier demain lundi mardi mercredi jeudi vendredi "
-                  "samedi dimanche a").split())
+                  "samedi dimanche a un deux trois quatre cinq six sept huit neuf dix onze douze quinze vingt trente "
+                  "quarante cinquante cent mille").split())
 
 
 def _premier_mot(t):
@@ -1033,6 +1047,35 @@ def fusionner_identiques(planches):
         else:
             out.append(pl)
     return out
+
+
+def revalider(anim, script, journal=print):
+    """(19/12, Yellowstone « refaite en corrigeant » : les planches de la 1re version — « Cinq » en personne, « ACTUELLEMENT ✗
+    Éruption prévue », « RASSURE-TOI. » — étaient gardées telles quelles, jamais recontrôlées) : avant chaque rendu, toute
+    planche est rejugée avec les règles du jour ; une planche refusée est remplacée par la planche sûre de sa phrase."""
+    import copy as _copy
+    for sc in anim.get("scenes") or []:
+        if sc.get("type") != "explication" or not sc.get("planches"):
+            continue
+        gardees = []
+        for pl in sc["planches"]:
+            essai = _copy.deepcopy(pl)
+            r = raison_refus(essai, script) if essai.get("phrases") else None
+            if r:
+                journal(f"  🎞️ planche revue : {essai.get('forme')} {essai.get('phrases')} écartée ({r})")
+                continue
+            for c in ("conclusion", "nom", "points", "citation", "role", "tampon", "quoi"):
+                if c in pl and essai.get(c) != pl.get(c):
+                    pl[c] = essai.get(c)
+            if pl.get("forme") == "mot" and not pl.get("emoji"):      # mots seuls : le pictogramme de la phrase s'il existe
+                e = _picto(" ".join(script["phrases"][k]["ecrit"] for k in pl.get("phrases") or [] if k < len(script["phrases"])))
+                pl["emoji"] = "" if e == "📰" else e
+            if re.match(r"(?i)\s*(?:au |à la |a la )?(?:bout|fin|d[ée]but|dans|apr[èe]s)\b", str(pl.get("titre") or "")):
+                pl["titre"] = ""                         # (« BOUT D'UN MOIS ») un repère de temps coupé n'est pas un titre
+            gardees.append(pl)
+        if len(gardees) != len(sc["planches"]):
+            sc["planches"] = numeroter(appliquer_recette(couvrir(gardees, script), script))
+    return anim
 
 
 def couvrir(planches, script):

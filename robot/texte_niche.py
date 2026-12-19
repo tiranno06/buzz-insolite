@@ -127,12 +127,26 @@ def debut_monotone(phrases):
     return n if corps and n > len(corps) / 2 else 0
 
 
+def bien_bornee(e):
+    """(19/12, Yellowstone : « aucune éruption de ce type n'est prévue pour l'instant ») majuscule au début, point à la fin."""
+    e = str(e or "").strip()
+    if not e:
+        return e
+    m = re.match(r"([«\"'(\s]*)([a-zà-ÿ])", e)
+    if m:
+        e = m.group(1) + m.group(2).upper() + e[m.end():]
+    if not re.search(r"[.!?…»\")]$", e):
+        e += "."
+    return e
+
+
 def nettoyer(script, journal=print):
     """Applique toutes les retouches sûres ; renvoie le nombre de corrections."""
     n = 0
     for i, p in enumerate(script.get("phrases") or []):
         e = p.get("ecrit") or ""
-        u = date_avec_le(sans_attribution_vague(tutoyer(e)))
+        u = bien_bornee(date_avec_le(sans_attribution_vague(tutoyer(e)))) if i < len(script.get("phrases") or []) - 1 \
+            else date_avec_le(sans_attribution_vague(tutoyer(e)))
         if u and u != e:
             journal(f"  ✏️ écran {i + 1} : « {e[:60]} » → « {u[:60]} »")
             p["ecrit"] = u

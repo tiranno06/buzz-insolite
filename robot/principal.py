@@ -316,6 +316,11 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     liste_controle.nettoyer(script, articles_, journal)
     from . import texte_niche                           # (17/12) tutoiement, attributions vagues, dates, description
     texte_niche.nettoyer(script, journal)
+    try:                                                # (19/12) chaque phrase confrontée au passage exact de ses sources
+        from . import preuves
+        preuves.verifier(script, articles_, journal)
+    except Exception as e:
+        journal(f"  (preuves impossibles : {str(e)[:80]})")
     n = langue.corriger(script, journal, articles_)
     if n:
         B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True, solution="LanguageTool + IA")

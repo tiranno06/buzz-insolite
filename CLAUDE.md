@@ -2552,3 +2552,48 @@ quelqu'un = jamais reprise (annotations illisibles = reprise comme avant). Plus 
 Aussi : `KeyError 'voix'` à l'étape texte des niches (phrase ajoutée par la réécriture du récit, pas encore de version dite ;
 Yellowstone refaite 2 fois pour rien le 19/12) → `controle._dit` (voix, sinon texte écrit) dans `duree_estimee` et les
 contrôles de phrases. Tests : `tests/test_annulation_main.py`.
+
+## Les 3 vidéos refaites du 18-19/12 analysées image par image (Rome tombée, Yellowstone, Rome empire) : règles pour toutes les vidéos
+Faits vérifiés un à un dans les sources, images regardées phrase par phrase. Défauts → règles (tests `tests/test_refaites_19_12.py`) :
+1. **Faits faux passés malgré la relecture** (« insignes envoyés au Sénat de l'Orient » : c'était à l'empereur Zénon ;
+   « 36 000 atmosphères » sous Yellowstone : chiffre d'une expérience EN LABORATOIRE) → `robot/preuves.py` : chaque phrase est
+   confrontée aux 2 PASSAGES des sources qui partagent le plus de mots et de chiffres avec elle (choisis sans IA), une grande
+   IA juge soutenue / contredite (aussi : chiffre sorti de son contexte, exagération) / absente ; correction sûre appliquée
+   (une phrase, aucun nombre ni nom absent des sources), sinon règle grave `fait_contredit`. Étape texte des niches ET
+   « refaire en corrigeant ». Sans IA : rien de jugé.
+2. **« 210 théories » pris pour l'an 210** (frise « 210 – 535 », horloge) → `histoire.annees_dites` : un nombre suivi d'un nom,
+   sans « en / dès / le 4 septembre / entre » devant, n'est pas une année.
+3. **« 4 SEPTEMBRE », « 18 JUILLET », « 192 PLONGE », « 2 SIÈCLES » en gros compteur** → `plans_histoire.nombre_dit` : jamais
+   une date, une année dite ni une durée.
+4. **Éventail de lignes vers le golfe de Guinée** : ORBIS avait 49 lieux à (0, 0) et 28 îles grecques à latitude / longitude
+   inversées → `outils/orbis.py` `reparer` (lieux à 0,0 retirés ; inversion confirmée par Pleiades ou îles de l'Égée tombées
+   dans le désert d'Arabie), `robot/donnees/orbis.json` refait (574 lieux).
+5. **Carthage posée aux États-Unis** (GeoNames) → Pleiades d'abord pour l'Antiquité (`plans_histoire._chercher_lieu`,
+   `histoire._ville` avant 1500), lieu à plus de 2 500 km de la carte refusé (`_proche`).
+6. **Action posée sur le mauvais lieu** (siège « ROME » pour « Rome rase Carthage », « ROME » pour la Gaule, « ÉGYPTE » en
+   Calabre) → `plans_histoire.cible_du_verbe` (nom après « rase / prend / arrache le contrôle de… », sujet d'un passif
+   « l'Égypte est annexée ») passe avant tout autre nom ; jamais un nom posé sur le simple centre d'un territoire
+   (`cinema._nom_de_ville`).
+7. **Noms faux sur la carte** (« EMPIRE D'OCCIDENT » sur l'empire d'Orient en 476, « EMPIRE ROMAIN » en 50 av. J.-C.) →
+   `histoire.etiquette_juste` : nom de l'IA sans mot commun avec le vrai nom = traduction ; Rome avant 27 av. J.-C. =
+   « RÉPUBLIQUE ROMAINE » ; « OCCIDENT » à l'est de la Grèce inversé.
+8. **Carte et horloge bloquées à 27 av. J.-C. pendant Trajan et Hadrien** → `histoire.annee_implicite` / `annees_effectives`
+   (`REGNES` : souverain nommé sans année = début du règne, fin pour l'apogée ou la mort), utilisées par `pas_de_passe`,
+   `pas_d_avenir` et `annees_des_phrases`.
+9. **Accroche « À son apogée » sur l'empire déjà coupé en deux (395)** → `histoire.apogee_dite` (`APOGEES` : Empire romain 117,
+   Mongols 1279…) : la carte de l'apogée réelle.
+10. **« Hun » prenait « Tuyuhun »** (carte de 535 élargie jusqu'au Tibet) → mots-clés en début de mot.
+11. **Médaillon « TI » pour Théodose Ier** → `plans_histoire.initiales` sans numéro de règne ni petit mot.
+12. **Sous-titres coupés dans « av. | J.-C. »** → `moteur.js groupes` : jamais de coupe après une abréviation ni avant « J.-C. ».
+13. **Trois fausses alertes ont bloqué « Rome empire » (15/100)** : « chute de la royauté » prise pour la chute de la
+    République (`wikidata._lie` : l'événement doit porter sur CETTE entité) ; accroche nominale « Du simple village au maître
+    absolu… » jugée sans verbe (`chronologie.accroche_nominale`) ; « le nouveau texte a perdu l'incendie » (`coherence.
+    faits_du_texte` : faits de reconstitution, vides pour l'histoire et les « Et si »).
+14. **Yellowstone** : 5 planches de mots seuls, « Cinq » (ans plus tard) en PERSONNE, « ACTUELLEMENT ✗ Éruption prévue /
+    RÉALITÉ ✓ » + « RASSURE-TOI. » inventés, titre « BOUT D'UN MOIS », phrase « aucune éruption… » sans majuscule ni point,
+    10 repères de temps inventés (« Une seconde plus tard… Dans une décennie… ») → `explication.raison_refus` (nombre jamais
+    une personne ; contraste : moment jamais dit = refusé), `explication.revalider` : **les planches d'une vidéo refaite sont
+    rejugées avec les règles du jour à chaque rendu** (`realisateur.pour_rendu` ; avant, « refaire en corrigeant » gardait
+    les vieilles fautes) et reçoivent le pictogramme du sujet (PICTOS : volcan, capteurs, vapeur, récoltes, température…) ;
+    `texte_niche.bien_bornee` + règle grave `phrase_mal_bornee` ; « Et si » : 6 repères de temps au plus
+    (`chronologie.trop_de_reperes`, envoyé à la réécriture du récit).

@@ -53,6 +53,7 @@ AV_JC = r"(?:av(?:ant|\.)?\s*J\.?-?\s*C\.?|avant\s+notre\s+ère|av\.?\s*n\.?\s*�
 
 # (16/12, vidéo de Rome) mots qui annoncent une ANNÉE juste après eux : « en 14 », « dès -264 », « vers l'an 9 »
 INTRO_ANNEE = r"(?:\b(?:en|dès|des|vers|depuis|jusqu'en|jusqu’en|année|l'an|l’an|an|in|by|since)\s+)"
+MOIS_ANNEE = r"(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)"
 PAS_UNE_ANNEE = r"\s*(000|km|kilom|m\b|mètres|habitants|soldats|hommes|morts|ans\b|%|millions?|milliers?|°|h\b|heures?|jours?|mois|minutes?)"
 
 
@@ -88,9 +89,77 @@ def annees_dites(t):
             out.append(-v)
         elif signe:
             continue
+        elif (not annonce and not re.search(rf"(?:{MOIS_ANNEE}|\b(?:entre|et|à|ou|puis|jusqu'à|jusqu’à))\s+$", avant, re.I)
+              and re.match(r"\s*[a-zà-ÿ]", suite) and not re.match(r"\s*(?:et|à|au|ou|av|apr|avant|après|ap)\b", suite)):
+            continue                                 # (19/12, Rome : « plus de 210 théories » = l'an 210) un nombre suivi d'un nom
         elif 100 <= v <= 2030 or (1 <= v < 100 and re.search(rf"{INTRO_ANNEE}$", avant, re.I) and re.match(r"\s*[,.:;]|\s+(apr|ap\.|après)", suite)):
             out.append(v)
     return out
+
+
+# (19/12, « Comment Rome est devenue un empire » refaite : la carte et l'horloge restaient sur « 27 av. J.-C. » pendant
+# « Sous le règne de Trajan, l'Empire atteint sa plus grande extension » et « L'empereur Hadrien fait bâtir… ») : une phrase
+# qui nomme un souverain sans dire d'année prend la vraie date de son règne (début ; fin pour l'apogée ou sa mort)
+REGNES = {"auguste": (-27, 14), "octave auguste": (-27, 14), "tibere": (14, 37), "caligula": (37, 41), "claude": (41, 54),
+          "neron": (54, 68), "vespasien": (69, 79), "titus": (79, 81), "domitien": (81, 96), "nerva": (96, 98), "trajan": (98, 117),
+          "hadrien": (117, 138), "antonin le pieux": (138, 161), "marc aurele": (161, 180), "commode": (180, 192),
+          "septime severe": (193, 211), "caracalla": (211, 217), "aurelien": (270, 275), "diocletien": (284, 305),
+          "constantin": (306, 337), "julien": (361, 363), "theodose": (379, 395), "justinien": (527, 565), "clovis": (481, 511),
+          "charlemagne": (768, 814), "attila": (434, 453), "gengis khan": (1206, 1227), "ogedei": (1229, 1241),
+          "kubilai khan": (1260, 1294), "kubilai": (1260, 1294), "tamerlan": (1370, 1405), "soliman le magnifique": (1520, 1566),
+          "louis xiv": (1643, 1715), "pierre le grand": (1682, 1725), "napoleon": (1804, 1815), "napoleon ier": (1804, 1815),
+          "alexandre le grand": (-336, -323), "darius ier": (-522, -486), "xerxes": (-486, -465), "cyrus": (-559, -530),
+          "ramses ii": (-1279, -1213), "qin shi huang": (-221, -210)}
+TITRE_REGNE = r"(?:sous|regne de|regne d'|l'empereur|empereur|l'imperatrice|le roi|la reine|le khan|le grand khan|le sultan|le calife|le pharaon)"
+
+
+def annee_implicite(t):
+    """L'année d'une phrase SANS date qui nomme un souverain (« Sous le règne de Trajan » → 117 pour l'apogée, sinon le
+    début du règne), ou None."""
+    if annees_dites(t):
+        return None
+    p = _plat(t)
+    for nom, (debut, fin) in sorted(REGNES.items(), key=lambda x: -len(x[0])):
+        if re.search(rf"\b{TITRE_REGNE}\s+(?:(?:le|la) )?(?:\w+ )?{re.escape(nom)}\b", p) or re.search(
+                rf"^(?:\w+ ){{0,2}}{re.escape(nom)}\b", p):
+            if re.search(r"plus grande|apogee|extension maximale|atteint son|a sa mort|meurt|mort de", p):
+                return fin
+            return debut
+    return None
+
+
+APOGEES = {"roman empire": 117, "empire romain": 117, "mongol empire": 1279, "empire mongol": 1279, "ottoman": 1683,
+           "alexander": -323, "achaemenid": -500, "empire perse": -500, "aztec": 1519, "inca": 1527, "carolingian": 814,
+           "napoleon": 1812, "british empire": 1920, "empire britannique": 1920, "han": 100, "tang": 742, "umayyad": 740,
+           "abbasid": 850, "macedon": -323}
+
+
+def apogee_dite(t, sujet=None):
+    """Année de l'apogée réelle quand l'accroche parle de l'apogée (« À son apogée… », « à son plus grand »), d'après les
+    mots-clés du sujet ou le nom de l'empire dit dans la phrase ; sinon None."""
+    p = _plat(t)
+    if not re.search(r"apogee|plus grande (etendue|extension)|a son (plus grand|sommet)|au sommet de sa puissance", p):
+        return None
+    cands = [str(k).lower() for k in (sujet or {}).get("cles") or []] + [p]
+    for nom, a in APOGEES.items():
+        if any(re.search(rf"(?<![a-z]){re.escape(nom)}", c) for c in cands):
+            return a
+    return None
+
+
+def _cle_apogee(t, sujet=None):
+    p = _plat(t)
+    cands = [str(k).lower() for k in (sujet or {}).get("cles") or []] + [p]
+    return next((nom for nom in APOGEES if any(re.search(rf"(?<![a-z]){re.escape(nom)}", c) for c in cands)), "")
+
+
+def annees_effectives(t):
+    """Années dites, sinon l'année du règne du souverain nommé."""
+    d = annees_dites(t)
+    if d:
+        return d
+    a = annee_implicite(t)
+    return [a] if a is not None else []
 
 
 def _plat(x):
@@ -114,8 +183,8 @@ def territoires_par_cles(annee, cles, maxi=4):
     """Secours sans IA : les territoires de la carte dont le nom contient un mot-clé du sujet."""
     out = []
     for c in cles or []:
-        for n in F.noms(annee):
-            if c.lower() in n.lower() and n not in out:
+        for n in F.noms(annee):                      # (19/12, chute de Rome : « Hun » prenait « Tuyuhun », au Tibet) début de mot
+            if re.search(rf"(?<![a-z]){re.escape(c.lower())}", n.lower()) and n not in out:
                 out.append(n)
     return out[:maxi]
 
@@ -136,9 +205,16 @@ def _ville(v, textes):
     g = None
     try:
         from .carte import _geonames
-        g = _geonames(str(v["nom"]))
+        from .histoire_donnees import lieu_antique
+        an = v.get("annee")
+        # (19/12, Rome refaite : « Carthage » de GeoNames = une ville des États-Unis) avant l'an 1500, le lieu ANTIQUE
+        # (Pleiades) d'abord ; une ville d'aujourd'hui loin de la place donnée par l'IA (homonyme) est refusée
+        g = lieu_antique(v["nom"]) if not isinstance(an, int) or an < 1500 else None
+        if not g:
+            g = _geonames(str(v["nom"]))
+            if g and lat is not None and abs(g["lat"] - lat) + abs(g["lon"] - lon) > 25:
+                g = None
         if not g:                                    # (12/12) ville antique (Alésia, Carthage…) : Pleiades
-            from .histoire_donnees import lieu_antique
             g = lieu_antique(v["nom"])
         if not g:                                    # (18/12) ville du passé datée : OpenHistoricalMap (CC0, GitHub seulement)
             from . import ohm
@@ -282,7 +358,7 @@ def pas_d_avenir(cartes, script, journal=print):
             out.append(c); continue
         avant = []
         for k in c["phrases"]:
-            dites = annees_dites(ph[k].get("ecrit") or "") if 0 <= k < len(ph) else []
+            dites = annees_effectives(ph[k].get("ecrit") or "") if 0 <= k < len(ph) else []
             if dites and max(dites) < an:
                 avant.append((k, max(dites)))
             else:
@@ -330,7 +406,7 @@ def pas_de_passe(cartes, script, sujet=None, journal=print):
     2) une carte dont l'année sort de la période racontée (100 ans de marge) prend l'année de la phrase datée la plus proche.
     Rien n'est inventé : seulement les frontières de l'époque dite."""
     ph = script.get("phrases") or []
-    dites = {k: annees_dites(ph[k].get("ecrit") or "") for k in range(len(ph))}
+    dites = {k: annees_effectives(ph[k].get("ecrit") or "") for k in range(len(ph))}
     toutes = [a for v in dites.values() for a in v]
     out = []
     for c in cartes:
@@ -408,7 +484,7 @@ def _aire_du_sujet(c, sujet):
     l'apogée est la carte où l'empire est le plus GRAND, pas celle qui a le plus de territoires."""
     noms = [t.get("nom") for t in c.get("territoires") or [] if t.get("nom")]
     cles = [str(k).lower() for k in (sujet or {}).get("cles") or []]
-    du_sujet = [n for n in noms if any(k in n.lower() for k in cles)] or noms[:1]
+    du_sujet = [n for n in noms if any(re.search(rf"(?<![a-z]){re.escape(k)}", n.lower()) for k in cles)] or noms[:1]
     if not du_sujet or c.get("annee") is None:
         return 0.0
     try:
@@ -437,6 +513,23 @@ def remplir_vides(cartes, script, sujet=None, journal=print):
             if r:
                 c["pays"] = [r]
                 journal(f"  🗺️ carte de {c.get('annee')} sans territoire : région {r['etiquette']} allumée (nommée dans la phrase)")
+    a_apo = apogee_dite(ph[0].get("ecrit") if ph else "", sujet)
+    if len(ph) >= 3 and cartes and a_apo is not None:
+        # (19/12, « Pourquoi Rome est tombée » : « À son apogée, l'Empire romain allait de l'Arménie à l'Atlantique » montrait
+        # l'empire DÉJÀ coupé en deux, en 395) l'accroche qui parle de l'apogée montre la carte de l'apogée réelle
+        terr = _territoires_a(a_apo, [], sujet) or [
+            dict(nom=x, couleur="rouge", etiquette=_court(x, 22)) for x in territoires_par_cles(
+                a_apo, [{"empire romain": "roman empire", "empire mongol": "mongol empire"}.get(k, k)
+                        for k in [_cle_apogee(ph[0].get("ecrit"), sujet)] if k])]
+        if terr:
+            premiere = next((c for c in cartes if 0 in c["phrases"]), None)
+            if premiere is not None:
+                premiere["phrases"] = [k for k in premiere["phrases"] if k != 0]
+                cartes = [c for c in cartes if c["phrases"]]
+            cartes.insert(0, dict(phrases=[0], annee=a_apo, carte=F.annee_proche(a_apo), villes=[], fleches=[], etiquette="",
+                                  territoires=terr[:1], _suite=False, accroche=True))
+            journal(f"  🗺️ accroche : l'apogée réelle ({nom_annee(a_apo)})")
+            return sorted(cartes, key=lambda c: c["phrases"][0])
     if len(ph) >= 3 and cartes and not annees_dites(ph[0].get("ecrit") or ""):
         plein = [c for c in cartes if not _vide(c) and 0 not in c["phrases"]]
         if plein:
@@ -539,10 +632,43 @@ def franciser(cartes, journal=print):
     for c in cartes:
         for t in c["territoires"]:
             e = t.get("etiquette") or ""
+            t["fr"] = fr.get(t["nom"], t["nom"])
             if not e or noms_fr.anglais(e) or e.strip().upper() == t["nom"].strip().upper():
                 t["etiquette"] = _court(fr.get(t["nom"], t["nom"]), 22)
     journal("  🇫🇷 noms des territoires : " + ", ".join(f"{n} → {fr[n]}" for n in noms[:6]))
     return fr
+
+
+GENERIQUES = {"empire", "royaume", "republique", "cite", "cites", "etat", "etats", "de", "du", "des", "la", "le", "les", "l", "d",
+              "grand", "grande", "occident", "orient", "romain", "romaine", "sultanat", "khanat", "califat", "dynastie"}
+
+
+def etiquette_juste(t, geometry, annee):
+    """(19/12, « Pourquoi Rome est tombée » refaite : en 476, l'empire d'ORIENT étiqueté « EMPIRE D'OCCIDENT » ; en 50 av. J.-C.
+    la République étiquetée « EMPIRE ROMAIN ») le nom écrit sur un territoire doit être le sien :
+    1. un nom donné par l'IA qui ne partage aucun mot propre avec le vrai nom du territoire est remplacé par la traduction ;
+    2. Rome avant 27 av. J.-C. = « RÉPUBLIQUE ROMAINE » ;
+    3. « OCCIDENT » sur une forme centrée à l'est de la Grèce (ou « ORIENT » à l'ouest de l'Italie) est inversé."""
+    from .plans_histoire import centre
+    e = str(t.get("etiquette") or "")
+    vrai = str(t.get("fr") or t.get("nom") or "")
+    propres = lambda x: {w for w in re.split(r"[^a-z]+", _plat(x)) if len(w) >= 3 and w not in GENERIQUES}
+    ref = {w[:3] for w in propres(vrai) | propres(t.get("nom") or "")}
+    if e and vrai and propres(vrai) and not ({w[:3] for w in propres(e)} & ref):
+        e = _court(vrai, 22)
+    p = _plat(e or vrai)
+    if isinstance(annee, int) and annee < -27 and re.search(r"\bempire romain\b|\broman empire\b", p):
+        e = "RÉPUBLIQUE ROMAINE"
+    c = centre(geometry) if geometry else None
+    if c and e:
+        lon = c[1]
+        if "OCCIDENT" in e.upper() and lon > 20:
+            e = e.upper().replace("OCCIDENT", "ORIENT")
+        elif "ORIENT" in e.upper() and "ORIENTAL" not in e.upper() and lon < 12:
+            e = e.upper().replace("ORIENT", "OCCIDENT")
+        elif isinstance(annee, int) and annee >= 395 and _plat(e) in ("empire romain", "roman empire") and lon > 20:
+            e = "EMPIRE D'ORIENT"
+    return e or _court(vrai, 22)
 
 
 def _globe_voulu():
@@ -624,7 +750,8 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     scenes, avant, cadre_avant = [], [], None
     for i, c in enumerate(cartes):
         premiere = i == 0
-        formes = [dict(geometry=gg, couleur=t["couleur"], etiquette=t["etiquette"], a=(0.6 if premiere else 0.15) + 0.2 * j)
+        formes = [dict(geometry=gg, couleur=t["couleur"], etiquette=etiquette_juste(t, gg, c.get("annee")),
+                       a=(0.6 if premiere else 0.15) + 0.2 * j)
                   for j, (t, gg) in enumerate(c["_geo"])]
         for f, (t, _) in zip(formes, c["_geo"]):
             et = c["_etapes"].get(t["nom"])

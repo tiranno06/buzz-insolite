@@ -163,7 +163,9 @@ def _secours(script, i, j):
     return dict(type="icone", emoji=emoji, valeur=(mots[0] if mots else "").upper(), texte="")
 
 
-PICTOS = [(("police", "gendarm", "arrestation", "arrêté par", "arrêtée par", "arrêtés par", "interpell"), "🚔"), (("hôpital", "médec", "santé", "malade", "soin"), "🏥"),
+PICTOS = [(("volcan", "supervolcan", "éruption", "magma", "caldeira", "lave"), "🌋"), (("capteur", "surveill", "sismograph"), "📡"),
+          (("geyser", "fumerolle", "vapeur"), "♨️"), (("récolte", "agricol", "famine", "culture"), "🌾"),
+          (("température", "refroid", "réchauff", "climat"), "🌡️"), (("séisme", "tremblement"), "📳"), (("police", "gendarm", "arrestation", "arrêté par", "arrêtée par", "arrêtés par", "interpell"), "🚔"), (("hôpital", "médec", "santé", "malade", "soin"), "🏥"),
           (("tribunal", "juge", "procès", "condamn", "justice"), "⚖️"), (("pluie", "orage", "inond"), "🌧️"), (("vent", "tempête", "rafale"), "💨"), (("défilé", "parade", "fête", "ballon"), "🎈"), (("neige", "froid", "gel"), "❄️"),
           (("feu", "incendie", "brûl", "flamme"), "🔥"), (("voiture", "route", "accident", "camion"), "🚗"), (("avion", "vol ", "aéroport"), "✈️"),
           (("bateau", "navire", "mer ", "cargo"), "🚢"), (("argent", "euro", "prix", "dollar", "coût"), "💶"), (("école", "élève", "université", "étud"), "🎓"),
@@ -839,6 +841,11 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
     else:
         liste_controle.nettoyer(dict(script, animation=anim), None, lambda *_: None)
     affichage.nettoyer(anim, lambda *_: None)
+    try:                                               # (19/12) planches d'une vidéo refaite : rejugées avec les règles du jour
+        from . import explication as EX
+        EX.revalider(anim, script, print)
+    except Exception as e:
+        print(f"  ⚠️ planches non revues : {e}")
     scenes = []
     # la VRAIE lumière du moment (soleil.py, 28/11) : calculée d'après la date, l'heure et le lieu de l'événement
     if anim.get("lieu") and "soleil" not in anim:

@@ -168,6 +168,14 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         photo = defauts.photo(script)
         journal(f"  🎯 vidéo gardée : {len(avant)} défaut(s) connu(s) à corriger, rien d'autre ne change")
         defauts.corriger(script, articles, R, journal, sujet, tags)
+        from . import recit as _recit
+        if _recit.est_niche(script.get("format")):      # (19/12) le texte gardé repasse quand même par les preuves et les
+            from . import preuves, texte_niche as _tn  # retouches sûres du jour (les refaites gardaient leurs fautes)
+            _tn.nettoyer(script, journal)
+            try:
+                preuves.verifier(script, articles, journal)
+            except Exception as e:
+                journal(f"  (preuves impossibles : {str(e)[:80]})")
         script.pop("_sig_anime", None)                    # redessinée avec le moteur du jour (défauts de dessin corrigés)
         etat = dict(vid=v["_nouvel_id"], dossier=dossier, t0=time.time(), B=controle.Bulletin(), faites=faites,
                     articles=articles, script=script, deja=deja, refaite=dict(de=v["id"], etape=etape, remarque=remarque),

@@ -1049,7 +1049,12 @@ def phrase_essentielle(t):
 
 
 def faits_du_texte(script):
-    """Les faits ESSENTIELS d'un texte, pour voir ce qu'un texte refait aurait perdu : chiffres du bilan et événements."""
+    """Les faits ESSENTIELS d'un texte, pour voir ce qu'un texte refait aurait perdu : chiffres du bilan et événements.
+    (19/12, « Comment Rome est devenue un empire » refaite, bloquée « le nouveau texte a perdu l'incendie ») ces faits sont
+    ceux d'une RECONSTITUTION d'accident ; une vidéo d'histoire ou un « Et si » n'en a pas (son récit est gardé par les
+    règles du récit et la fiche des faits)."""
+    if str(script.get("format") or "") in ("histoire", "et_si"):
+        return set()
     t = " ".join(_phrases(script)[:-1])
     derniers = {}
     for phrase in _phrases(script)[:-1]:
