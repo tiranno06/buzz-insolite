@@ -392,6 +392,19 @@ def supprimer_doublons(journal=print):
     return tags
 
 
+def retirer_orphelins(videos):
+    """(audit du 19/12) Miniatures et story-boards d'aperçu dont la vidéo n'est plus sur le site (restes d'essais, vidéos
+    supprimées) : retirés. Renvoie les fichiers retirés."""
+    from .commun import DOCS, MINIATURES
+    ids = {v.get("id") for v in videos}
+    retires = []
+    for dossier, ext in ((MINIATURES, ".jpg"), (os.path.join(DOCS, "donnees", "storyboards"), ".json")):
+        for nom in (os.listdir(dossier) if os.path.isdir(dossier) else []):
+            if nom.endswith(ext) and nom[: -len(ext)] not in ids:
+                os.remove(os.path.join(dossier, nom)); retires.append(nom)
+    return retires
+
+
 def menage_automatique(journal=print):
     """Ménage de l'espace GitHub : Releases orphelines (vidéos supprimées du site, rendus répartis abandonnés) et
     archives de travail (`travail-<id>.tar.gz`) des vidéos publiées ou écartées depuis 30 jours. Le fichier vidéo
@@ -458,7 +471,8 @@ def main():
     reparations = [] if "--sans-reparation" in sys.argv or en_pause else reparer(journal)
     B, remis = debloquer_sujets()
     B_comptes = (lire("buzz.json") or {}).get("comptes") or {}
-    pannes = [x["nom"] for x in ias + sources_ + [buffer_] if not x["ok"]]
+    # (audit du 19/12) une IA facultative SANS clé n'est pas « en panne » (zai, cloudflare, cerebras s'affichaient en panne)
+    pannes = [x["nom"] for x in ias + sources_ + [buffer_] if not x["ok"] and "pas de clé" not in str(x.get("detail") or "")]
     S = {"maj": iso(), "ia": ias, "sources": sources_, "buffer": buffer_,
          "comptes": {"lus": sum(1 for e in B_comptes.values() if e.get("ok")), "total": len(B_comptes),
                      "en_pause": sorted(pauses)},
@@ -484,6 +498,9 @@ def main():
             if v["id"] in archives_effacees:
                 v["archive_effacee_le"] = iso()
         ecrire("file.json", F)
+        orphelins = retirer_orphelins(F["videos"])
+        if orphelins:
+            journal(f"  🧹 {len(orphelins)} miniature(s) / story-board(s) sans vidéo retiré(s) du site")
         noter(f"🩺 Santé du robot : {S['resume']}" + (f" ; {len(reparations)} vidéo(s) en réparation" if reparations else "")
               + (f" ; {remis} sujet(s) débloqué(s)" if remis else ""), "info" if not pannes else "attention")
     depot.enregistrer(appliquer, "Santé du robot")

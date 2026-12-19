@@ -31,8 +31,14 @@ def main():
 
     def tests():
         env = {k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"}   # les tests n'envoient jamais rien sur GitHub
-        r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=RACINE, capture_output=True,
-                           text=True, timeout=1200, env=env)
+        try:
+            r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=RACINE, capture_output=True,
+                               text=True, timeout=1200, env=env)
+        finally:
+            # (audit du 19/12) les tests écrivent dans docs/ (fausses miniatures et story-boards) : l'essai de la nuit les
+            # envoyait ensuite sur le site avec son résultat (8 miniatures orphelines en 8 nuits) → docs/ remis comme avant
+            subprocess.run(["git", "checkout", "--", "docs"], cwd=RACINE, capture_output=True)
+            subprocess.run(["git", "clean", "-fdq", "docs"], cwd=RACINE, capture_output=True)
         fin = (r.stderr or "").strip().splitlines()[-3:]
         if r.returncode:
             raise RuntimeError(" ".join(fin))

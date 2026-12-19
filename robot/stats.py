@@ -95,6 +95,12 @@ def main():
     tiktok = buzz.videos_du_compte(pseudo, n=60)
     if not tiktok:
         print(f"@{pseudo} : aucune vidéo lue (compte vide ou TikTok refuse) : on réessaiera.")
+        # (audit du 19/12) chaîne renommée (buzz.insolite → curieuseterre) : sans vidéo lue, le site montrait encore les
+        # statistiques de l'ANCIEN compte (« @buzz.insolite, relevé le 12/12 ») → remises à zéro pour le nouveau compte
+        if (lire("stats.json") or {}).get("chaine") != pseudo:
+            depot.enregistrer(lambda: ecrire("stats.json", {"maj": iso(), "chaine": pseudo, "lues": 0, "retrouvees": 0,
+                                                            "videos_mesurees": 0, "vues_total": 0, "vues_mediane": 0}),
+                              f"Statistiques remises à zéro pour @{pseudo}")
         return
 
     def appliquer():

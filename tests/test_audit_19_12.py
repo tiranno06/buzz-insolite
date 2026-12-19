@@ -39,3 +39,28 @@ class TestDemandesEnsemble(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestOrphelins(unittest.TestCase):
+    def test_miniatures_et_storyboards_sans_video_retires(self):
+        import os
+        import tempfile
+        from robot import sante
+        d = tempfile.mkdtemp()
+        mini, sb = os.path.join(d, "miniatures"), os.path.join(d, "donnees", "storyboards")
+        os.makedirs(mini); os.makedirs(sb)
+        for n in ("a.jpg", "essai.jpg", ".gitkeep"):
+            open(os.path.join(mini, n), "w").close()
+        for n in ("a.json", "essai.json"):
+            open(os.path.join(sb, n), "w").close()
+        with mock.patch("robot.commun.DOCS", d), mock.patch("robot.commun.MINIATURES", mini):
+            r = sante.retirer_orphelins([{"id": "a"}])
+        self.assertEqual(sorted(r), ["essai.jpg", "essai.json"])
+        self.assertEqual(sorted(os.listdir(mini)), [".gitkeep", "a.jpg"])
+
+
+class TestEssaiDeLaNuitPropre(unittest.TestCase):
+    def test_docs_remis_apres_les_tests(self):
+        src = open("robot/essai_nuit.py", encoding="utf-8").read()
+        self.assertIn('"git", "checkout", "--", "docs"', src)
+        self.assertIn('"git", "clean", "-fdq", "docs"', src)
