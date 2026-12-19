@@ -2624,7 +2624,7 @@ Tests : `tests/test_audit_19_12.py`.
 ## Les 9 mises à jour de Dependabot acceptées (19/12, demande de l'auteur)
 Faites à la main sur le code du jour (les branches de Dependabot dataient du 25/11 au 07/12 et ne fusionnaient plus) :
 actions `checkout` v7, `setup-python` v7, `setup-node` v7, `cache` v6, `astral-sh/setup-uv` v7 (Node 24, corrections de
-sécurité) dans les 16 tâches qui les utilisent ; Pillow ≥ 13, cryptography ≥ 51.0.1, piper-tts 1.9.0, rasterio 1.5.2
+sécurité) dans les 16 tâches qui les utilisent ; Pillow ≥ 13, cryptography ≥ 51.0.1, piper-tts 1.9.2, rasterio 1.5.2
 (requirements.txt). Piper a changé de nom : `python -m piper_tts` (voix.dire ; l'ancien `-m piper` est déprécié).
 Vérifié ici avec les nouvelles versions : 825 tests, photo CMYK → JPEG standard, texte Poppins, chiffrement / déchiffrement
 de la voix de l'auteur, vraie image Sentinel-2 lue en ligne, voix Piper dite, aucun avertissement de dépréciation ;
