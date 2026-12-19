@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T01:35:30+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, openrouter, mistral ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-19T01:33:20+01:00",
    "niveau": "info",
    "texte": "🔁 « Comment Rome est devenue un empire » refaite (tout) : note 15/100 — l'ancienne version est remplacée"
