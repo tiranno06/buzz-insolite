@@ -1457,7 +1457,9 @@ def main():
         # disponibles = la création est mise en attente (la garde la lancera d'elle-même), aucune machine ne démarre
         from . import credits
         n = 1 if o.refaire else max(1, min(10, o.nombre))
-        en_cours = max(0, credits.en_fabrication() - 1)          # (- 1 : cette tâche-ci)
+        moi = int(os.environ.get("GITHUB_RUN_ID") or 0)
+        # (19/12) seulement les tâches lancées AVANT celle-ci (3 demandes ensemble se bloquaient l'une l'autre)
+        en_cours = credits.en_fabrication(avant=moi) if moi else max(0, credits.en_fabrication() - 1)
         ok, resume, detail = credits.verifier(n, en_cours)
         libres = credits.places(en_cours) if ok else 0
         if libres < n:                                         # ce qui ne peut pas partir attend (une vidéo à la fois)

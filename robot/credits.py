@@ -73,16 +73,18 @@ def _raison(e):
     return f"erreur {code or ''} {corps[:60]}".strip()
 
 
-def en_fabrication():
-    """Vidéos en fabrication en ce moment (tâches « Créer » qui tournent sur GitHub)."""
+def en_fabrication(avant=None):
+    """Vidéos en fabrication en ce moment (tâches « Créer » qui tournent sur GitHub). (19/12) `avant` = numéro de la tâche
+    qui pose la question : seules les tâches lancées AVANT elle comptent (elle-même exclue). Avant, 3 demandes envoyées
+    ensemble se voyaient l'une l'autre (« déjà 2 vidéos en fabrication ») et les 3 étaient mises en attente."""
     try:
         import subprocess
-        n = 0
+        ids = set()
         for st in ("in_progress", "queued"):
             r = subprocess.run(["gh", "run", "list", "--workflow", "creer.yml", "--status", st, "--json", "databaseId"],
                                capture_output=True, text=True, timeout=60)
-            n += len(json.loads(r.stdout or "[]"))
-        return n
+            ids |= {int(x["databaseId"]) for x in json.loads(r.stdout or "[]")}
+        return len([i for i in ids if avant is None or i < avant])
     except Exception:
         return 0
 
@@ -169,7 +171,9 @@ def mettre_en_attente(inputs, raison, detail=None, pas_avant=None):
     """Création demandée mais IA insuffisantes : rangée dans garde.json (« en_attente ») pour la garde. (15/12, D) Limite du
     JOUR atteinte (`detail`) ou `pas_avant` donné : elle ne repart qu'après 9 h 05 (heure de Paris), quand les IA ont de
     nouveau tout leur crédit (avant : relancée toutes les 15 min, elle tombait sur des IA à moitié vides)."""
-    if pas_avant is None and limite_du_jour(detail):
+    # (19/12) seulement si ce sont les IA qui manquent : faute de PLACE (2 vidéos en fabrication), elle repart dès qu'une
+    # place se libère (avant : une IA à sa limite du jour suffisait à tout repousser au lendemain 9 h 05)
+    if pas_avant is None and limite_du_jour(detail) and "IA qui" in raison:
         pas_avant = prochaine_remise()
     from . import depot
     from .commun import ecrire, noter
