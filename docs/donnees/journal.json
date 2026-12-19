@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T08:18:41+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-19T03:33:39+01:00",
    "niveau": "info",
    "texte": "🔁 « Et si le supervolcan de Yellowstone se réveillait ? » refaite (tout) : note 100/100 — l'ancienne version est remplacée"
