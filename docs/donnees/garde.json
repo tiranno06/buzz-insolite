@@ -1,17 +1,7 @@
 {
- "en_attente": [
-  {
-   "inputs": {
-    "refaire": "20261217-191043-1",
-    "etape": "tout",
-    "origine": "reprise"
-   },
-   "demande_le": "2026-12-19T02:53:28+01:00",
-   "raison": "reprise après une machine arrêtée"
-  }
- ],
+ "en_attente": [],
  "credits": {
-  "le": "2026-12-19T02:26:36+01:00",
+  "le": "2026-12-19T02:53:38+01:00",
   "resume": "✅ IA disponibles : groq, gemini, mistral ; voient : gemini, mistral"
  },
  "creation": {
