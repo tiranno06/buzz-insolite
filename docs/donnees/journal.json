@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T21:26:46+01:00",
+   "niveau": "info",
+   "texte": "🔁 « La chute de Rome » refaite (tout) : note 0/100, corrige : « Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte) » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-19T20:22:24+01:00",
    "niveau": "info",
    "texte": "▶️ 2 création(s) en attente lancée(s) (IA disponibles : groq, gemini, mistral ; voient : gemini, mistral)."

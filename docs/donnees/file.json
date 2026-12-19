@@ -484,10 +484,10 @@
    "apercu": "donnees/storyboards/20261217-205029-1.json"
   },
   {
-   "id": "20261217-204820-1-r1",
-   "tag": "v-20261217-204820-1-r1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-204820-1-r1/buzz-20261217-204820-1-r1.mp4",
-   "titre": "Pourquoi Rome est tombée",
+   "id": "20261217-204820-1-r2",
+   "tag": "v-20261217-204820-1-r2",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-204820-1-r2/buzz-20261217-204820-1-r2.mp4",
+   "titre": "La chute de Rome",
    "accroche": "LA FIN DE ROME",
    "sujet_id": "histoire-8d33f3f492",
    "sujet": "La chute de l'Empire romain d'Occident",
@@ -497,14 +497,15 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Retour sur les événements qui ont provoqué la chute de l'Empire romain d'Occident. 🏛️",
+   "description": "Retour sur les moments clés de la chute de l'Empire romain d'Occident. 🏛️",
    "question": "Selon toi, quel événement a causé la perte de Rome ?",
    "hashtags": [
+    "#rome",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 65.6,
+   "duree": 62.2,
    "sources": [
     {
      "media": "Wikipédia",
@@ -520,41 +521,62 @@
    "verification": null,
    "verifie": true,
    "credits": [
+    "Wikipédia, article « Bataille d'Andrinople (378) »",
+    "Wikipédia, article « Dioclétien »",
+    "Wikipédia, article « Empire romain d'Occident »",
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
     "Voies romaines : Itiner-e (CC BY 4.0)",
     "Routes et durées : ORBIS, Stanford (CC BY 3.0)",
     "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles"
+    "Relief : AWS Terrain Tiles",
+    "Lieux historiques : Open Historical Map (CC0)",
+    "Batailles et campagnes : Wikidata (CC0)",
+    "Lieux historiques : OpenHistoricalMap (CC0)"
    ],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [],
-   "ecrans_illustres": 12,
-   "ecrans_total": 12,
+   "regles_non_respectees": [
+    "écran 14 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 3 : raconté en 284 APRÈS une phrase de 376 (phrase 1) : l'histoire doit avancer dans le temps",
+    "frise du bas « 117 – 535 » alors que le récit va de 284 à 535",
+    "écran 3 : l'horloge montre « 395 » alors que la phrase dit 284",
+    "écran 4 : l'horloge montre « 405 » alors que la phrase dit 376",
+    "écran 5 : l'horloge montre « 405 » alors que la phrase dit 395",
+    "écran 6 : l'horloge montre « 410 » alors que la phrase dit 405",
+    "écran 12 : l'horloge montre « 535 » alors que la phrase dit 476",
+    "animation « 100000 PERSONNES » : chiffre 100000 jamais dit dans sa phrase",
+    "fait introuvable dans les articles : « 100000 personnes » affiché"
+   ],
+   "ecrans_illustres": 15,
+   "ecrans_total": 15,
    "format": "histoire",
    "voix": "qwen-epique",
    "lieu": "Rome, Italie",
    "humeur": "tension",
    "categorie": "histoire",
    "texte": [
-    "À son apogée, l'Empire romain allait de l'Arménie à l'océan Atlantique.",
-    "L'historien Alexander Demandt a recensé plus de 210 théories sur cette chute.",
-    "En 376, des Goths fuyant les Huns entrent massivement dans l'Empire.",
-    "En 395, la mort de Théodose Ier divise définitivement l'État romain.",
-    "Entre 405 et 406, près de 100 000 barbares traversent le Rhin.",
-    "Cette invasion arrache définitivement le contrôle de la Gaule à Rome.",
-    "En 410, le chef Alaric mène le sac de la ville de Rome.",
-    "Cet événement traumatise beaucoup plus les contemporains que la fin officielle.",
-    "Le 4 septembre 476, le roi Odoacre dépose Romulus Augustule.",
-    "Le dernier empereur d'Occident perd ainsi tout pouvoir politique.",
-    "Les insignes impériaux sont alors envoyés au Sénat de l'Orient.",
-    "En 535, Justinien lance des campagnes pour reconquérir l'Occident.",
+    "À son apogée, cet empire s'étendait de l'Atlantique à l'Arménie.",
+    "En 376, une immense foule de Goths fuyant les Huns traverse le Danube.",
+    "En 284, Dioclétien divise l'empire en deux pour mieux le gouverner.",
+    "En 376, les Goths demandent asile et provoquent la bataille d'Andrinople.",
+    "En 395, la mort de l'empereur Théodose Ier brise l'unité de l'État.",
+    "Entre 405 et 406, près de 100 000 personnes franchissent le Rhin.",
+    "En Gaule, cette arrivée massive détruit le contrôle territorial romain.",
+    "En 410, le chef goth Alaric mène le terrible sac de la ville de Rome.",
+    "Au Ve siècle, la crise financière ruine les mines et les forêts de l'empire.",
+    "Cet événement traumatise durablement tous les esprits de l'époque.",
+    "Au Ve siècle, l'explosion des dépenses militaires ruine les contribuables.",
+    "Le 4 septembre 476, le roi barbare Odoacre dépose le dernier souverain.",
+    "Romulus Augustule rend sa couronne et perd tout son autorité politique.",
+    "Le Sénat romain renvoie alors les insignes impériaux en Orient.",
+    "En 535, l'empereur Justinien tente une reconquête militaire de l'Occident.",
     "Selon toi, quel événement a causé la perte de Rome ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
    "histoire": {
-    "faits": 1,
-    "montres": 1
+    "faits": 2,
+    "montres": 2
    },
    "temoins": {
     "images": 0,
@@ -563,75 +585,212 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-19T02:25:45+01:00",
+   "cree_le": "2026-12-19T21:26:42+01:00",
    "ia_quotas": {
     "gemini": {
      "appels": 6,
      "refus": 4,
-     "erreurs": 3
+     "erreurs": 8
     },
     "groq": {
-     "appels": 2,
-     "refus": 4,
+     "appels": 4,
+     "refus": 5,
      "erreurs": 1,
-     "restant_demandes": "17",
+     "restant_demandes": "9",
      "limite_demandes": "100",
-     "restant_mots": "2227"
+     "restant_mots": "3988"
     },
     "openrouter": {
-     "appels": 2,
-     "refus": 12,
+     "appels": 0,
+     "refus": 8,
      "erreurs": 4
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 2
+    },
+    "mistral": {
+     "appels": 1,
+     "refus": 17,
+     "erreurs": 0,
+     "restant_minute": "0"
     }
    },
-   "fabrication_s": 2572,
+   "fabrication_s": 2939,
    "controles": {
-    "note": 100,
+    "note": 0,
     "lignes": [
      {
       "niveau": "texte",
       "ecran": null,
+      "gravite": "grave",
+      "probleme": "texte un peu court (environ 49 s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "vidéo finie de 62 s"
+     },
+     {
+      "niveau": "voix",
+      "ecran": 22,
       "gravite": "moyen",
-      "probleme": "texte un peu court (environ 48 s)",
+      "probleme": "mots mal prononcés",
       "corrige": true,
       "essais": 2,
-      "solution": "vidéo finie de 65 s"
+      "prises": 1,
+      "solution": "phrase simplifiée puis refaite"
+     },
+     {
+      "niveau": "video",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "vidéo de 50 s : pas plus d'1 minute (pas payée par TikTok)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "3 phrase(s) de faits ajoutée(s)"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 23,
+      "gravite": "grave",
+      "probleme": "écran 14 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1,
+      "code": "non_montre"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 24,
+      "gravite": "grave",
+      "probleme": "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+      "corrige": false,
+      "essais": 1,
+      "code": "non_montre"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 26,
+      "gravite": "grave",
+      "probleme": "écran 3 : l'horloge montre « 395 » alors que la phrase dit 284",
+      "corrige": false,
+      "essais": 2,
+      "code": "annee_affichee"
+     },
+     {
+      "niveau": "regles",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "frise du bas « 117 – 535 » alors que le récit va de 284 à 535",
+      "corrige": false,
+      "essais": 1,
+      "code": "frise_fausse"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 27,
+      "gravite": "grave",
+      "probleme": "animation « 100000 PERSONNES » : chiffre 100000 jamais dit dans sa phrase",
+      "corrige": false,
+      "essais": 2,
+      "code": "chiffre_absent"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 15,
+      "gravite": "grave",
+      "probleme": "écran 5 : l'horloge montre « 405 » alors que la phrase dit 395",
+      "corrige": false,
+      "essais": 1,
+      "code": "annee_affichee"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 16,
+      "gravite": "grave",
+      "probleme": "écran 6 : l'horloge montre « 410 » alors que la phrase dit 405",
+      "corrige": false,
+      "essais": 1,
+      "code": "annee_affichee"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "écran 12 : l'horloge montre « 535 » alors que la phrase dit 476",
+      "corrige": false,
+      "essais": 1,
+      "code": "annee_affichee"
+     },
+     {
+      "niveau": "histoire",
+      "ecran": null,
+      "gravite": "grave",
+      "probleme": "reconstitution ≠ texte : fait introuvable dans les articles : « 100000 personnes » affiché",
+      "corrige": false,
+      "essais": 1
      }
     ],
     "sautes": [],
-    "corriges": 1,
-    "restants": 0,
-    "graves_restants": 0
+    "corriges": 3,
+    "restants": 9,
+    "graves_restants": 9
    },
    "reprises": 0,
-   "preuves": [],
-   "couverture_ms": 65367,
+   "preuves": [
+    {
+     "ecran": 3,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3ATesta_di_diocleziano%2C_284-305_dc.%2C_da_nicomedia_%28izmit%29.jpg",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Dioclétien »",
+     "releve_le": "2026-12-19T21:26:42+01:00"
+    },
+    {
+     "ecran": 4,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3ASolidus_Valens_-_transparent_background.png",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Bataille d'Andrinople (378) »",
+     "releve_le": "2026-12-19T21:26:42+01:00"
+    },
+    {
+     "ecran": 9,
+     "page": "https://commons.wikimedia.org/wiki/Fichier%3AWestern_Roman_Empire.png",
+     "licence": "",
+     "auteur": "",
+     "titre": "",
+     "credit": "Wikipédia, article « Empire romain d'Occident »",
+     "releve_le": "2026-12-19T21:26:42+01:00"
+    }
+   ],
+   "couverture_ms": 62033,
    "durees": {
-    "texte": 1262,
-    "images": 10,
-    "voix": 511,
-    "montage": 626,
-    "controle_final": 17,
-    "regles": 61,
-    "chef": 15,
+    "texte": 69,
+    "images": 22,
+    "voix": 775,
+    "montage": 656,
+    "controle_final": 1110,
+    "regles": 154,
+    "chef": 89,
     "reparation": 0,
-    "rangement": 69
+    "rangement": 75
    },
    "refaite": {
-    "de": "20261217-204820-1",
+    "de": "20261217-204820-1-r1",
     "etape": "tout",
-    "remarque": ""
+    "remarque": "Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte)"
    },
    "pire": [],
    "avis": [
-    "à 27.3 s : « ROME » passe sous les boutons de TikTok (à droite)",
-    "écran 5 : « 100 000 » — Grands nombres : utilisez des espaces insécables. (« 100 000 » ?) (contrôle à l'essai)"
+    "écran 6 : « 100 000 » — Grands nombres : utilisez des espaces insécables. (« 100 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "nouvelle",
-   "refaite_de": "20261217-204820-1",
-   "apercu": "donnees/storyboards/20261217-204820-1-r1.json"
+   "statut": "a_verifier",
+   "refaite_de": "20261217-204820-1-r1",
+   "apercu": "donnees/storyboards/20261217-204820-1-r2.json"
   },
   {
    "id": "20261217-191043-1-r1",
