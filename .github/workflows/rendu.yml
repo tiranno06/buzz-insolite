@@ -34,7 +34,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Retrouver ffmpeg et les tuiles de carte déjà téléchargés
         uses: actions/cache/restore@v4
         with:
@@ -45,7 +45,7 @@ jobs:
       - name: Installer ffmpeg
         timeout-minutes: 25
         run: bash outils/installer_ffmpeg.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Retrouver le navigateur du rendu animé
@@ -61,7 +61,7 @@ jobs:
           npx --prefix robot/rendu playwright install chromium
           sudo apt-get install -y -qq fonts-noto-color-emoji >/dev/null
       - name: Retrouver les emojis animés (Noto, CC BY 4.0)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/buzz-emojis-animes
           key: emojis-animes-v1

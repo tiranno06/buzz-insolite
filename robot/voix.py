@@ -146,7 +146,7 @@ def dire(texte, chemin, nom_voix, vitesse=0.80, brut=None):
     elif nom_voix in KOKORO:
         _dire_kokoro(texte, brut, vitesse, nom_voix)
     else:
-        subprocess.run([sys.executable, "-m", "piper", "-m", modele(nom_voix), "--length-scale", str(vitesse),
+        subprocess.run([sys.executable, "-m", "piper_tts", "-m", modele(nom_voix), "--length-scale", str(vitesse),
                         "--noise-scale", "0.75", "--noise-w", "0.9", "-f", brut], input=texte, text=True, check=True,
                        capture_output=True)
     coupe = "silenceremove=start_periods=1:start_threshold=-45dB"

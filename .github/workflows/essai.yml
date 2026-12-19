@@ -27,14 +27,14 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
-      - uses: astral-sh/setup-uv@v6   # installation des outils bien plus rapide (amélioration 12 du 25/11)
+      - uses: astral-sh/setup-uv@v7   # installation des outils bien plus rapide (amélioration 12 du 25/11)
       - name: Retrouver ffmpeg, voix et Whisper déjà téléchargés
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/paquets-ffmpeg
@@ -44,11 +44,11 @@ jobs:
       - name: Installer ffmpeg
         timeout-minutes: 25
         run: bash outils/installer_ffmpeg.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Retrouver le navigateur du rendu animé
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('robot/rendu/package.json') }}
@@ -73,7 +73,7 @@ jobs:
           deno-version: v2.x
       - name: Retrouver la voix d'homme Qwen3 déjà installée (voix par défaut depuis le 28/11)
         id: cache-qwen
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/venv-qwen
@@ -89,7 +89,7 @@ jobs:
           HF_HOME="$HOME/.cache/hf-qwen" ~/venv-qwen/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen3-TTS-12Hz-0.6B-Base')"
       - name: Retrouver la voix d'homme déjà installée (Chatterbox et son modèle)
         id: cache-chatterbox
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/venv-chatterbox

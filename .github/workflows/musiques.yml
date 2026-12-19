@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: astral-sh/setup-uv@v6   # installation des outils bien plus rapide (amélioration 12 du 25/11)
+      - uses: astral-sh/setup-uv@v7   # installation des outils bien plus rapide (amélioration 12 du 25/11)
       - name: Installer ffmpeg et numpy
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
