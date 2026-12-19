@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-19T22:35:27+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-19T22:07:42+01:00",
    "niveau": "info",
    "texte": "🔁 « Et si Yellowstone explosait ? » refaite (tout) : note 30/100, corrige : « Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte) » — l'ancienne version est remplacée"
