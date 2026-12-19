@@ -484,11 +484,11 @@
    "apercu": "donnees/storyboards/20261217-205029-1.json"
   },
   {
-   "id": "20261217-204820-1",
-   "tag": "v-20261217-204820-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-204820-1/buzz-20261217-204820-1.mp4",
-   "titre": "La chute de l'Empire romain d'Occident",
-   "accroche": "ROME EN RUINES",
+   "id": "20261217-204820-1-r1",
+   "tag": "v-20261217-204820-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-204820-1-r1/buzz-20261217-204820-1-r1.mp4",
+   "titre": "Pourquoi Rome est tombée",
+   "accroche": "LA FIN DE ROME",
    "sujet_id": "histoire-8d33f3f492",
    "sujet": "La chute de l'Empire romain d'Occident",
    "buzz": {
@@ -497,16 +497,14 @@
     "commentaires": null,
     "score": null
    },
-   "description": "⚔️ De la splendeur à la désintégration, découvre les étapes de la chute de Rome.",
-   "question": "La chute fut-elle brutale ou transformation lente ?",
+   "description": "Retour sur les événements qui ont provoqué la chute de l'Empire romain d'Occident. 🏛️",
+   "question": "Selon toi, quel événement a causé la perte de Rome ?",
    "hashtags": [
-    "#rome",
-    "#chute",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 78.8,
+   "duree": 65.6,
    "sources": [
     {
      "media": "Wikipédia",
@@ -520,43 +518,38 @@
     }
    ],
    "verification": null,
-   "verifie": false,
+   "verifie": true,
    "credits": [
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
     "Voies romaines : Itiner-e (CC BY 4.0)",
+    "Routes et durées : ORBIS, Stanford (CC BY 3.0)",
     "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles",
-    "Portraits : Wikimedia Commons (domaine public)"
+    "Relief : AWS Terrain Tiles"
    ],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "écran 2 : rien de ce qui est dit n'est montré à l'écran"
-   ],
-   "ecrans_illustres": 15,
-   "ecrans_total": 15,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 12,
+   "ecrans_total": 12,
    "format": "histoire",
    "voix": "qwen-epique",
-   "lieu": "",
+   "lieu": "Rome, Italie",
    "humeur": "tension",
    "categorie": "histoire",
    "texte": [
-    "Un empire s’étend sur trois continents avant de s’effondrer.",
-    "Et tout commence avec un jeune empereur chassé.",
-    "En 250, l’Empire endure de multiples guerres civiles sanglantes.",
-    "En 306, Constantin le Grand réunit brièvement l’Empire romain.",
-    "En 313, il proclame la tolérance officielle du christianisme.",
-    "En 337, les impôts s’effondrent, les provinces se rebellent.",
-    "En 350, les pirates désertent, les villas d’Armorique sont vides.",
-    "En 376, les Goths franchissent le Danube, fuyant les Huns.",
-    "En 395, Théodose meurt, l’Empire se divise en deux.",
-    "En 405, des milliers de barbares traversent le Rhin, envahissent la Gaule.",
-    "En 410, Alaric pille Rome, la ville pleure son sang.",
-    "En 450, le petit âge glaciaire refroidit les récoltes, affaiblissant Rome.",
-    "En 468, la bataille du cap Bon échoue, les Romains reculent.",
-    "En 4 septembre 476, Odoacre dépose Romulus Augustule, renvoie les insignes.",
-    "En 535, Justinien lance la reconquête, rêvant de restaurer l’Occident.",
-    "La chute fut-elle brutale ou transformation lente ? Dis-le en commentaire !"
+    "À son apogée, l'Empire romain allait de l'Arménie à l'océan Atlantique.",
+    "L'historien Alexander Demandt a recensé plus de 210 théories sur cette chute.",
+    "En 376, des Goths fuyant les Huns entrent massivement dans l'Empire.",
+    "En 395, la mort de Théodose Ier divise définitivement l'État romain.",
+    "Entre 405 et 406, près de 100 000 barbares traversent le Rhin.",
+    "Cette invasion arrache définitivement le contrôle de la Gaule à Rome.",
+    "En 410, le chef Alaric mène le sac de la ville de Rome.",
+    "Cet événement traumatise beaucoup plus les contemporains que la fin officielle.",
+    "Le 4 septembre 476, le roi Odoacre dépose Romulus Augustule.",
+    "Le dernier empereur d'Occident perd ainsi tout pouvoir politique.",
+    "Les insignes impériaux sont alors envoyés au Sénat de l'Orient.",
+    "En 535, Justinien lance des campagnes pour reconquérir l'Occident.",
+    "Selon toi, quel événement a causé la perte de Rome ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
    "histoire": {
@@ -570,77 +563,75 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-17T21:48:37+01:00",
+   "cree_le": "2026-12-19T02:25:45+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 4,
-     "refus": 1,
+     "appels": 6,
+     "refus": 4,
      "erreurs": 3
     },
     "groq": {
-     "appels": 1,
-     "refus": 0,
+     "appels": 2,
+     "refus": 4,
      "erreurs": 1,
-     "restant_demandes": "76",
+     "restant_demandes": "17",
      "limite_demandes": "100",
-     "restant_mots": "1239"
-    },
-    "mistral": {
-     "appels": 1,
-     "refus": 22,
-     "erreurs": 0,
-     "restant_minute": "0"
+     "restant_mots": "2227"
     },
     "openrouter": {
-     "appels": 13,
-     "refus": 2,
-     "erreurs": 2
+     "appels": 2,
+     "refus": 12,
+     "erreurs": 4
     }
    },
-   "fabrication_s": 3617,
+   "fabrication_s": 2572,
    "controles": {
-    "note": 49,
+    "note": 100,
     "lignes": [
      {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "écran 2 : rien de ce qui est dit n'est montré à l'écran",
-      "corrige": false,
-      "essais": 1,
-      "code": "non_montre"
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte un peu court (environ 48 s)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "vidéo finie de 65 s"
      }
     ],
     "sautes": [],
-    "corriges": 0,
-    "restants": 1,
-    "graves_restants": 1
+    "corriges": 1,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 78600,
+   "couverture_ms": 65367,
    "durees": {
-    "articles": 0,
-    "ecriture": 71,
-    "texte": 1260,
-    "images": 12,
-    "voix": 953,
-    "montage": 719,
-    "controle_final": 178,
-    "regles": 220,
-    "chef": 94,
+    "texte": 1262,
+    "images": 10,
+    "voix": 511,
+    "montage": 626,
+    "controle_final": 17,
+    "regles": 61,
+    "chef": 15,
     "reparation": 0,
-    "rangement": 104
+    "rangement": 69
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261217-204820-1",
+    "etape": "tout",
+    "remarque": ""
+   },
    "pire": [],
    "avis": [
-    "à 37.5 s : « EMPIRE DIVISÉ » et « THÉODOSE » se chevauchent"
+    "à 27.3 s : « ROME » passe sous les boutons de TikTok (à droite)",
+    "écran 5 : « 100 000 » — Grands nombres : utilisez des espaces insécables. (« 100 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261217-204820-1.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261217-204820-1",
+   "apercu": "donnees/storyboards/20261217-204820-1-r1.json"
   },
   {
    "id": "20261217-191043-1",
