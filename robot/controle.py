@@ -91,8 +91,14 @@ def _mots(t):
     return len(re.findall(r"\w+", t))
 
 
+def _dit(p):
+    """(19/12) Texte DIT d'une phrase ; une phrase ajoutée par la réécriture du récit n'a pas encore sa version « voix »
+    (KeyError 'voix' : Yellowstone refaite 2 fois pour rien le 19/12) : le texte écrit sert alors d'estimation."""
+    return p.get("voix") or p.get("ecrit") or p.get("texte") or ""
+
+
 def duree_estimee(phrases, mots_par_seconde=3.5):      # mesuré sur la vidéo GTA VI du 24/11 (voix Chatterbox)
-    return sum(_mots(p["voix"]) for p in phrases) / mots_par_seconde + 0.18 * len(phrases) + 1.6
+    return sum(_mots(_dit(p)) for p in phrases) / mots_par_seconde + 0.18 * len(phrases) + 1.6
 
 
 def regles_texte(script):
@@ -100,7 +106,7 @@ def regles_texte(script):
     ph = script["phrases"]; pb = []
     vus = set()
     for i, p in enumerate(ph):
-        if re.search(r"\d", p["voix"]):
+        if re.search(r"\d", _dit(p)):
             pb.append((i, "chiffres dans la phrase dite (la voix les lit mal)", True))
         cle = re.sub(r"\W", "", p["ecrit"].lower())
         if cle in vus:
@@ -108,7 +114,7 @@ def regles_texte(script):
         vus.add(cle)
         if len(p.get("ecran") or "") > 24 or len((p.get("ecran") or "").split()) > 4:
             pb.append((i, "titre d'écran trop long", True))
-        if _mots(p["voix"]) > 32:
+        if _mots(_dit(p)) > 32:
             pb.append((i, "phrase trop longue (plus de 32 mots)", False))
     if ph and _mots(ph[0]["voix"]) > 15:
         pb.append((0, "accroche trop longue (plus de 15 mots) : on perd le spectateur", False))

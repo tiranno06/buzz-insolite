@@ -2543,3 +2543,12 @@ Entre l'appui sur « Refaire » / « Créer » et le début de la fabrication, l
 d'avancement (`tachesActives` garde `details` : titre, état, heure) : « 🛠️ Préparation de la machine » / « Demande reçue, en
 attente d'une machine GitHub », avec le titre (« Refaire … (tout) ») et depuis combien de minutes ; relu toutes les 5 s ; le
 compteur dit aussi « N en préparation » et compte la file d'attente de garde.json.
+
+## Annulée à la main = jamais relancée (19/12, l'auteur : « oui », après 2 relances par la garde de vidéos qu'il avait annulées)
+`publication_auto.creations_coupees` prenait TOUTE tâche creer.yml annulée pour une machine coupée par GitHub et la remettait
+dans la file. Quand une personne annule, GitHub écrit « The run was canceled by @<nom> » dans les annotations du job ; une
+coupure (mémoire pleine, « shutdown signal ») ne l'écrit pas → `annulee_par_quelqu_un` / `annulation_humaine` : annulée par
+quelqu'un = jamais reprise (annotations illisibles = reprise comme avant). Plus besoin de marquer `annulee_par_auteur` à la main.
+Aussi : `KeyError 'voix'` à l'étape texte des niches (phrase ajoutée par la réécriture du récit, pas encore de version dite ;
+Yellowstone refaite 2 fois pour rien le 19/12) → `controle._dit` (voix, sinon texte écrit) dans `duree_estimee` et les
+contrôles de phrases. Tests : `tests/test_annulation_main.py`.

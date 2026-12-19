@@ -162,6 +162,26 @@ def deja_relancee(run, runs):
                and (r.get("created_at") or "") > debut for r in runs)
 
 
+def annulee_par_quelqu_un(job_id):
+    """(19/12, l'auteur : « ne plus jamais relancer une vidéo annulée à la main ») : quand une PERSONNE annule une tâche,
+    GitHub écrit « The run was canceled by @<nom> » dans ses annotations ; une machine coupée par GitHub (mémoire pleine,
+    « shutdown signal ») ne l'écrit pas. Annulée par quelqu'un = jamais reprise. Annotations illisibles = on reprend
+    comme avant (une vraie coupure ne doit pas être perdue)."""
+    import json
+    try:
+        r = subprocess.run(["gh", "api", f"repos/{{owner}}/{{repo}}/check-runs/{job_id}/annotations"],
+                           capture_output=True, text=True, timeout=60)
+        notes = json.loads(r.stdout or "[]")
+    except Exception:
+        return False
+    return annulation_humaine(notes)
+
+
+def annulation_humaine(notes):
+    import re
+    return any(re.search(r"canceled by @", str(n.get("message") or ""), re.I) for n in (notes if isinstance(notes, list) else []))
+
+
 def creations_coupees(depuis):
     """Machines de création arrêtées avant la fin (04/12 : 4 créations sur 5 coupées par GitHub pendant la voix, « The
     runner has received a shutdown signal ») : [(n° de tâche, nom de la machine, demande)]. Une machine qui a fini
@@ -188,6 +208,8 @@ def creations_coupees(depuis):
             continue
         for j in jobs:
             if j.get("name", "").startswith("creer") and j.get("conclusion") in ("failure", "cancelled"):
+                if j.get("conclusion") == "cancelled" and j.get("id") and annulee_par_quelqu_un(j["id"]):
+                    continue                             # (19/12) annulée à la main : jamais relancée
                 d = demande_de(run.get("display_title") or run.get("name"), j["name"])
                 if d:
                     out.append((str(run["id"]), j["name"], d))
