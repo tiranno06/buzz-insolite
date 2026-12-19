@@ -1,17 +1,9 @@
 {
- "maj": "2026-12-12T09:54:37+01:00",
+ "maj": "2026-12-19T23:09:56+01:00",
+ "chaine": "curieuseterre",
+ "lues": 0,
+ "retrouvees": 0,
  "videos_mesurees": 0,
  "vues_total": 0,
- "vues_mediane": 0,
- "heures": [],
- "meilleures_heures": [],
- "formats": [],
- "categories": [],
- "familles": [],
- "humeurs": [],
- "hashtags": [],
- "top": [],
- "chaine": "buzz.insolite",
- "lues": 8,
- "retrouvees": 0
+ "vues_mediane": 0
 }
