@@ -634,11 +634,11 @@
    "apercu": "donnees/storyboards/20261217-204820-1-r1.json"
   },
   {
-   "id": "20261217-191043-1",
-   "tag": "v-20261217-191043-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-191043-1/buzz-20261217-191043-1.mp4",
+   "id": "20261217-191043-1-r1",
+   "tag": "v-20261217-191043-1-r1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-191043-1-r1/buzz-20261217-191043-1-r1.mp4",
    "titre": "Et si le supervolcan de Yellowstone se réveillait ?",
-   "accroche": "Un réveil qui bouleverserait le monde",
+   "accroche": "LE MONDE EN CENDRES",
    "sujet_id": "et_si-e97d927603",
    "sujet": "Et si le supervolcan de Yellowstone se réveillait ?",
    "buzz": {
@@ -647,16 +647,14 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Imaginez le supervolcan de Yellowstone qui passe de l'état endormi à une superéruption. En suivant le déroulement du phénomène, de la première pression magmatique jusqu'aux conséquences climatiques planétaires, cette vidéo explore les scénarios scientifiques basés sur les données du parc et les recherches récentes. Le tout en motion-design, en 70-85 secondes, pour comprendre les risques et la surveillance actuelle.",
-   "question": "Pensez-vous que le monde pourrait survivre à une telle superéruption ?",
+   "description": "Et si le supervolcan de Yellowstone se réveillait ? 🌋 Découvre ce qui se passerait selon la science !",
+   "question": "Et toi, tu ferais quoi la première heure ?",
    "hashtags": [
-    "#yellowstone",
-    "#supervolcan",
     "#etsi",
     "#science",
     "#apprendresurtiktok"
    ],
-   "duree": 108.4,
+   "duree": 73.1,
    "sources": [
     {
      "media": "Wikipédia",
@@ -680,46 +678,38 @@
     }
    ],
    "verification": null,
-   "verifie": false,
+   "verifie": true,
    "credits": [],
    "style": "anime",
    "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "écran 16 : « vous » au lieu de « tu »",
-    "question : « vous » au lieu de « tu »",
-    "description : « vous » au lieu de « tu »",
-    "2 questions dans la vidéo (une seule, à la fin)",
-    "une seule question, à la fin (phrase 15)"
-   ],
-   "ecrans_illustres": 15,
-   "ecrans_total": 15,
+   "regles_non_respectees": [],
+   "ecrans_illustres": 13,
+   "ecrans_total": 13,
    "format": "et_si",
    "voix": "qwen-epique",
-   "lieu": "",
+   "lieu": "Parc national de Yellowstone, États-Unis",
    "humeur": "tension",
    "categorie": "et_si",
    "texte": [
     "Et si le supervolcan de Yellowstone se réveillait ?",
-    "Une seconde plus tard, la pression magmatique augmenterait légèrement, selon les expériences de l'ESRF.",
-    "En une minute, de petites secousses seraient détectées par les 1 000 à 2 000 sismographes du parc.",
-    "Après une heure, les geysers augmenteraient leur activité, signe d’un réchauffement de la chambre magmatique.",
-    "Dans un jour, le sol gonflerait d’environ un mètre, comme observé entre 1923 et 1985.",
-    "Après une semaine, les capteurs thermiques enregistreraient une hausse de température de plusieurs degrés.",
-    "Un mois plus tard, la chambre magmatique pourrait rompre la croûte par poussée d’Archimède, selon les scientifiques.",
-    "Après trois mois, une éruption VEI-8 libérerait plus de 1 000 km³ de cendres, comme les précédentes superéruptions.",
-    "En six mois, les cendres couvriraient les États-Unis d’un centimètre, détruisant végétation et faune locales.",
-    "Après un an, les vents transporteraient la poussière à l’échelle du continent, perturbant l’agriculture.",
-    "Cinq ans plus tard, les gaz volcaniques réduiraient la température globale d’environ dix degrés, d’après les modèles climatiques.",
-    "Dans une décennie, les étés seraient plus courts, les récoltes mondiales chuteraient, selon les scientifiques.",
-    "Après cent ans, la biosphère terrestre subirait une perte de biodiversité comparable à une extinction massive.",
-    "Aujourd’hui, les scientifiques surveillent constamment le volcan avec des réseaux sismiques et des analyses de gaz.",
-    "Si les signes augmentaient, les autorités prépareraient des plans d’évacuation, mais aucune alerte n’est prévue.",
-    "Pensez-vous que le monde pourrait survivre à une telle superéruption ? Dis-le en commentaire !"
+    "Une seconde plus tard, la pression magmatique augmenterait dans la chambre sous le parc.",
+    "Au bout d'une heure, les geysers et les fumerolles cracheraient de la vapeur bouillante.",
+    "Après un jour, les capteurs de l'USGS enregistreraient des milliers de séismes.",
+    "Dans une semaine, le sol de la caldeira se déformerait sous la poussée de la roche en fusion.",
+    "Au bout d'un mois, la croûte terrestre céderait face à 36 000 atmosphères de pression.",
+    "Trois mois plus tard, une éruption de niveau 8 sur l'indice d'explosivité volcanique se déclencherait.",
+    "En six mois, plus de 1 000 km³ de cendres et de ponce seraient rejetés dans l'atmosphère.",
+    "Après un an, les vents transporteraient les poussières à travers tout le continent américain.",
+    "Cinq ans plus tard, les gaz volcaniques réduiraient durablement la température globale de la planète.",
+    "Dans une décennie, les récoltes agricoles mondiales chuteraient à cause de l'hiver volcanique.",
+    "Aujourd'hui, les scientifiques surveillent constamment le site avec des réseaux de capteurs et des prélèvements.",
+    "aucune éruption de ce type n'est prévue pour l'instant",
+    "Et toi, tu ferais quoi la première heure ? Dis-le en commentaire !"
    ],
    "famille": "science",
    "histoire": {
     "faits": 1,
-    "montres": 0
+    "montres": 1
    },
    "temoins": {
     "images": 0,
@@ -728,121 +718,92 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-17T20:43:19+01:00",
+   "cree_le": "2026-12-19T03:33:37+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 7,
-     "refus": 1,
-     "erreurs": 3
+     "appels": 10,
+     "refus": 4,
+     "erreurs": 1
     },
     "groq": {
-     "appels": 3,
-     "refus": 3,
-     "erreurs": 4,
-     "restant_demandes": "76",
-     "limite_demandes": "100",
-     "restant_mots": "42"
-    },
-    "mistral": {
-     "appels": 12,
-     "refus": 78,
+     "appels": 4,
+     "refus": 4,
      "erreurs": 0,
-     "restant_minute": "1"
+     "restant_demandes": "56",
+     "limite_demandes": "100",
+     "restant_mots": "7577"
     },
     "openrouter": {
-     "appels": 7,
-     "refus": 10,
+     "appels": 0,
+     "refus": 4,
      "erreurs": 2
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 2
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 9,
+     "erreurs": 0,
+     "restant_minute": "0"
     }
    },
-   "fabrication_s": 5556,
+   "fabrication_s": 2217,
    "controles": {
-    "note": 15,
+    "note": 100,
     "lignes": [
      {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "texte un peu court (environ 9 s)",
-      "corrige": true,
-      "essais": 2,
-      "solution": "vidéo finie de 108 s"
-     },
-     {
       "niveau": "voix",
-      "ecran": 16,
+      "ecran": 26,
       "gravite": "moyen",
       "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 3,
-      "prises": 6,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 31,
-      "gravite": "grave",
-      "probleme": "écran 16 : « vous » au lieu de « tu »",
-      "corrige": false,
-      "essais": 1,
-      "code": "tutoiement"
-     },
-     {
-      "niveau": "regles",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "description : « vous » au lieu de « tu »",
-      "corrige": false,
+      "corrige": true,
       "essais": 2,
-      "code": "tutoiement"
-     },
-     {
-      "niveau": "histoire",
-      "ecran": null,
-      "gravite": "grave",
-      "probleme": "reconstitution ≠ texte : 2 questions dans la vidéo (une seule, à la fin) ; une seule question, à la fin (phrase 15)",
-      "corrige": false,
-      "essais": 1
+      "prises": 2,
+      "solution": "phrase simplifiée puis refaite"
      }
     ],
     "sautes": [],
     "corriges": 1,
-    "restants": 4,
-    "graves_restants": 4
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
    "preuves": [],
-   "couverture_ms": 108200,
+   "couverture_ms": 72867,
    "durees": {
-    "articles": 0,
-    "ecriture": 119,
-    "texte": 1675,
-    "images": 8,
-    "voix": 714,
-    "montage": 700,
-    "controle_final": 1588,
-    "regles": 659,
-    "chef": 15,
+    "texte": 66,
+    "images": 7,
+    "voix": 949,
+    "montage": 320,
+    "controle_final": 721,
+    "regles": 69,
+    "chef": 16,
     "reparation": 0,
-    "rangement": 64
+    "rangement": 62
    },
-   "refaite": null,
+   "refaite": {
+    "de": "20261217-191043-1",
+    "etape": "tout",
+    "remarque": ""
+   },
    "pire": [],
    "avis": [
-    "à 26.8 s : « ENVIRON » passe sous les boutons de TikTok (à droite)",
-    "à 40.4 s : « CHAMBRE » passe sous les boutons de TikTok (à droite)",
-    "à 40.4 s : « MAGMATIQUE » passe sous les boutons de TikTok (à droite)",
-    "à 6.6 s : « PRESSION » passe sous les boutons de TikTok (à droite)",
-    "à 6.6 s : « SECONDE » passe sous les boutons de TikTok (à droite)",
-    "à 61.5 s : « POUSSIÈRE » passe sous les boutons de TikTok (à droite)",
-    "à 68.6 s : « réduction de la température globale » passe sous les boutons de TikTok (à droite)",
-    "à 75.9 s : « COURTS » passe sous les boutons de TikTok (à droite)",
-    "à 75.9 s : « DÉCENNIE » passe sous les boutons de TikTok (à droite)"
+    "à 1.5 s : « SUPERVOLCAN » passe sous les boutons de TikTok (à droite)",
+    "à 14.6 s : « CAPTEURS » passe sous les boutons de TikTok (à droite)",
+    "à 20.4 s : « POUSSÉE » passe sous les boutons de TikTok (à droite)",
+    "à 5.3 s : « MAGMATIQUE » passe sous les boutons de TikTok (à droite)",
+    "à 5.3 s : « PRESSION » passe sous les boutons de TikTok (à droite)",
+    "écran 6 : « 36 000 » — Grands nombres : utilisez des espaces insécables. (« 36 000 » ?) (contrôle à l'essai)",
+    "écran 8 : « 1 000 » — Grands nombres : utilisez des espaces insécables. (« 1 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261217-191043-1.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261217-191043-1",
+   "apercu": "donnees/storyboards/20261217-191043-1-r1.json"
   },
   {
    "id": "20261216-132912-1-r1",
