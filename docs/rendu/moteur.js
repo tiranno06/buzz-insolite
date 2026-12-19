@@ -1147,6 +1147,10 @@ function groupes(mots) {                  // sous-titres : 2 lignes de ~18 signe
   mots.forEach((m, i) => {
     const suivant = mots[i + 1], pause = suivant ? suivant.d - m.f : 9;
     g.push(m); n += m.m.length + 1;
+    // (19/12, Rome refaite : un écran commençait par « J.-C., la République… ») jamais de coupe après une abréviation
+    // (« av. », « apr. », « M. ») ni juste avant « J.-C. »
+    const colle = suivant && (/^(av|apr|env|st|ste|m|mme|dr|gal|n°)\.$/i.test(m.m) || /^J\.?-?C/.test(suivant.m));
+    if (colle) return;
     if (!suivant || n > 30 || /[.!?…:;]$/.test(m.m) || (pause > 0.32 && n > 8) || (/,$/.test(m.m) && n > 14)) { out.push(g); g = []; n = 0; }
   });
   return out;
