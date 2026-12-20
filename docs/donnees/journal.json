@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-20T20:33:47+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, mistral ; voient : mistral)."
+  },
+  {
    "date": "2026-12-20T20:16:06+01:00",
    "niveau": "attention",
    "texte": "⏸️ Refaire « Comment Rome est devenue un empire » : IA gratuites saturées un moment (aucune limite du jour atteinte) : création arrêtée, elle repartira toute seule dans 1 heure (l'ancienne vidéo est gardée)"
