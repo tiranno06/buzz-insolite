@@ -2694,3 +2694,8 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   fournisseur (`_appel(json_libre=True)`, le JSON est retrouvé dans le texte par `lire_json`) ; un refaire dont la
   réécriture du texte n'a aucune IA (`refaire.preparer`) passe par `avec_ia` puis la file d'attente (avant : tâche plantée).
   Tests : `TestSimulationZero`, `TestJsonMalFormeGroq`, `TestRefaireSansIA`.
+- **6e arrêt (20/12, Groq et OVH enfin appelés : récit écrit par OVH Llama 3.3 70B, lu par Groq)** : la réécriture disait
+  « aucun modèle libre » sans essayer aucun modèle : chaque essai raté écartait TOUT le fournisseur (`recit.reecrire`) et au
+  3e essai il ne restait rien → seul le MODÈLE raté est écarté (`exclure` accepte « fournisseur:modèle »,
+  `ia.ordre_des_essais`), chaque essai raté est écrit au journal ; `ia.etat()` sur une seule ligne (les erreurs de Gemini, sur
+  plusieurs lignes, coupaient le journal). Test : `TestReecritureEcarteUnModele`.

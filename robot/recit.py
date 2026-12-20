@@ -351,9 +351,14 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
             break
         except Exception as e:
             erreur = str(e)
-            qui_rate = next((f for f in ia.FOURNISSEURS if erreur.lower().startswith(f)), None)
-            if qui_rate and qui_rate not in exclure:
-                exclure.append(qui_rate)
+            # (20/12, Rome empire) seul le MODÈLE qui a raté est écarté (avant : tout son fournisseur, et au 3e essai plus
+            # aucune IA) ; chaque essai raté est écrit au journal
+            mots = erreur.split()
+            if len(mots) >= 2 and mots[0] in ia.FOURNISSEURS:
+                qui_rate = f"{mots[0]}:{mots[1]}"
+                if qui_rate not in exclure:
+                    exclure.append(qui_rate)
+            journal(f"  ✍️ essai de réécriture raté : {re.sub(r'\s+', ' ', erreur)[:220]}")
     if nouveau is None:
         journal(f"  ✍️ réécriture impossible ({erreur[:400]}) : version précédente gardée")
         return None

@@ -131,3 +131,40 @@ class TestRefaireSansIA(unittest.TestCase):
         from robot import principal
         src = inspect.getsource(principal.refaire_video)
         self.assertIn("avec_ia(lambda: refaire.preparer", src)
+
+
+class TestReecritureEcarteUnModele(unittest.TestCase):
+    """(20/12, Rome empire) un modèle raté à la réécriture n'écarte que CE modèle, pas tout son fournisseur."""
+
+    def test_exclure_un_modele(self):
+        from robot import ia
+        from unittest import mock
+        with mock.patch.object(ia, "disponibles", return_value=["ovh"]), \
+                mock.patch.object(ia, "modeles", return_value=["Meta-Llama-3_3-70B-Instruct", "gpt-oss-120b"]):
+            essais = ia.ordre_des_essais(("ovh:Meta-Llama-3_3-70B-Instruct",), True, True)
+            self.assertIn(("ovh", "gpt-oss-120b"), essais)
+            self.assertNotIn(("ovh", "Meta-Llama-3_3-70B-Instruct"), essais)
+            self.assertEqual(ia.ordre_des_essais(("ovh",), True, True), [])
+
+    def test_reecrire(self):
+        from robot import ia, recit
+        from unittest import mock
+        vus, lignes = [], []
+
+        def faux(*a, exclure=(), **k):
+            vus.append(tuple(exclure))
+            raise ia.AucuneIA("ovh Meta-Llama-3_3-70B-Instruct : réponse sans JSON")
+        script = {"titre": "t", "phrases": [{"ecrit": "Une phrase."}]}
+        with mock.patch.object(ia, "demander_json", side_effect=faux):
+            self.assertIsNone(recit.reecrire(script, {"titre": "t"}, [], [], "histoire", lignes.append))
+        self.assertEqual(vus[1], ("ovh:Meta-Llama-3_3-70B-Instruct",))
+        self.assertTrue(any("essai de réécriture raté" in l for l in lignes))
+
+    def test_etat_sur_une_ligne(self):
+        from robot import ia
+        ia.RAISONS["gemini:x"] = '404 [{\n  "error": {\n    "code": 404'
+        ia._MORTS.add(("gemini", "x"))
+        try:
+            self.assertNotIn("\n", ia.etat())
+        finally:
+            ia._MORTS.discard(("gemini", "x")); ia.RAISONS.pop("gemini:x", None)

@@ -78,8 +78,10 @@ RAISONS = {}                           # (20/12) fournisseur ou « fournisseur:m
 
 def etat():
     """(20/12) Pourquoi aucun modèle n'a été essayé : fournisseurs et modèles mis de côté, avec la raison (pour le journal)."""
-    out = [f"{f} mis de côté ({RAISONS.get(f, '?')[:90]})" for f in sorted(_SAUTES)]
-    out += [f"{f}:{m} écarté ({RAISONS.get(f + ':' + m, '?')[:70]})" for f, m in sorted(_MORTS)]
+    def r(cle, n):                       # (20/12) les erreurs de Gemini sont sur plusieurs lignes : le journal était coupé
+        return re.sub(r"[\s{}\[\]\"]+", " ", RAISONS.get(cle, "?")).strip()[:n]
+    out = [f"{f} mis de côté ({r(f, 70)})" for f in sorted(_SAUTES)]
+    out += [f"{f}:{m} écarté ({r(f + ':' + m, 50)})" for f, m in sorted(_MORTS)]
     return " ; ".join(out)[:900] or "aucun fournisseur ni modèle mis de côté"
 
 
@@ -363,13 +365,16 @@ PETIT_TEXTE = re.compile(r"(?<![\d.])(?<!-a)(1|2|3|4|7|8|9|12|14|17|20|24|27)b\b
 def ordre_des_essais(exclure=(), grand=False, seulement_grands=False):
     """(fournisseur, modèle) à essayer, dans l'ordre. grand=True : les grands modèles d'abord (GRANDS).
     seulement_grands=True : aucun petit modèle (`PETIT_TEXTE`)."""
-    tous = [(f, m) for f in disponibles() if f not in exclure for m in modeles(f)]
+    # (20/12, Rome empire) « exclure » accepte un fournisseur entier (« ovh ») ou un SEUL modèle (« ovh:Meta-Llama-3_3-70B ») :
+    # la réécriture écartait tout OVH après UN modèle raté, et au 3e essai il ne restait plus aucune IA
+    tous = [(f, m) for f in disponibles() if f not in exclure for m in modeles(f) if f"{f}:{m}" not in exclure]
     if seulement_grands:
         tous = [(f, m) for f, m in tous if not PETIT_TEXTE.search(m)]
     if not grand and not seulement_grands:
         return tous
     dispo = set(disponibles()) - set(exclure)
-    avant = [(f, m) for f, m in GRANDS if f in dispo and not (seulement_grands and PETIT_TEXTE.search(m))]
+    avant = [(f, m) for f, m in GRANDS if f in dispo and f"{f}:{m}" not in exclure
+             and not (seulement_grands and PETIT_TEXTE.search(m))]
     return avant + [x for x in tous if x not in avant]
 
 
