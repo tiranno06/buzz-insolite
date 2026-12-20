@@ -1,8 +1,20 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "refaire": "20261216-132912-1-r2",
+    "etape": "tout",
+    "nombre": "1",
+    "origine": "ia_epuisees 1"
+   },
+   "demande_le": "2026-12-20T17:36:42+01:00",
+   "raison": "IA gratuites saturées un moment",
+   "pas_avant": "2026-12-20T18:36+01:00"
+  }
+ ],
  "credits": {
-  "le": "2026-12-20T15:52:21+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, mistral ; voient : gemini, mistral"
+  "le": "2026-12-20T17:36:42+01:00",
+  "resume": "IA gratuites saturées un moment"
  },
  "creation": {
   "2026-12-12": [
