@@ -2687,3 +2687,9 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   met plus rien de côté (`ia._trop_long`) ; la réponse demandée est plafonnée à la limite donnée (réécriture : 12 000 jetons
   > 8 000 par minute chez Groq). Chaque mise de côté garde sa raison (`ia.RAISONS`, `ia.etat()`), écrite dans le message
   « aucun modèle libre » et dans le journal (lecteur, réécriture). Tests : `TestGroqTropLong`.
+- **5e arrêt (20/12) : OVH n'avait JAMAIS été appelé sur GitHub** : creer.yml pose `SIMULATION: 0` et ia.py testait
+  `not os.environ.get("SIMULATION")` (« 0 » = texte non vide = vrai) → OVH coupé ET la liste officielle des modèles jamais lue
+  (modèles préférés retirés essayés tels quels, ex. gemini-2.5-flash 404). `ia.simulation()` : seul SIMULATION=1 compte (comme
+  `commun.simulation`). Groq « Failed to validate JSON » (400, JSON mal formé au hasard) = un 2e essai ; un refaire dont la
+  réécriture du texte n'a aucune IA (`refaire.preparer`) passe par `avec_ia` puis la file d'attente (avant : tâche plantée).
+  Tests : `TestSimulationZero`, `TestJsonMalFormeGroq`, `TestRefaireSansIA`.

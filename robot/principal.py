@@ -1421,7 +1421,13 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
     dossier = os.path.join(SORTIE, v["_nouvel_id"])
     avancement.demarrer(v["_nouvel_id"], "video", f"On refait : {v['titre']}")
     try:
-        etat, etape = refaire.preparer(v, sujet, etape, remarque, dossier, depot.depot(), R, journal)
+        # (20/12, Rome empire : AucuneIA pendant la réécriture du texte = tâche plantée « en échec », jamais remise en file)
+        etat, etape = avec_ia(lambda: refaire.preparer(v, sujet, etape, remarque, dossier, depot.depot(), R, journal), journal)
+    except IAEpuisees:
+        avancement.finir(False, message_ia())
+        noter(f"⏸️ Refaire « {v['titre']} » : {message_ia()} (l'ancienne vidéo est gardée)", "attention")
+        remettre_apres_remise({}, [], refaire=v["id"], etape=etape)
+        return GARDEE
     except urllib.error.HTTPError as e:                       # vidéo de l'ancien code : pas d'archive de travail
         if e.code != 404:
             raise

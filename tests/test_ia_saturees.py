@@ -89,3 +89,45 @@ class TestGroqTropLong(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSimulationZero(unittest.TestCase):
+    """(20/12, 5e arrêt de Rome empire) creer.yml pose SIMULATION=0 : ce n'est PAS une simulation (OVH jamais appelé avant)."""
+
+    def test_ovh_actif_sur_github_avec_simulation_0(self):
+        with mock.patch.dict(ia.os.environ, {"SIMULATION": "0", "GITHUB_ACTIONS": "true"}, clear=False):
+            ia.os.environ.pop("OVH_IA", None)
+            self.assertFalse(ia.simulation())
+            self.assertTrue(ia.a_cle("ovh"))
+        with mock.patch.dict(ia.os.environ, {"SIMULATION": "1", "GITHUB_ACTIONS": "true"}, clear=False):
+            self.assertTrue(ia.simulation())
+            self.assertFalse(ia.a_cle("ovh"))
+
+
+class TestJsonMalFormeGroq(unittest.TestCase):
+    def setUp(self):
+        ia._SAUTES.clear(); ia._MORTS.clear(); ia.JOUR_VU.clear()
+
+    def test_deuxieme_essai_apres_failed_generation(self):
+        n = []
+
+        def appel(fourn, modele, *a, **k):
+            n.append(1)
+            if len(n) == 1:
+                raise _refus(400, '{"error":{"message":"Failed to validate JSON. Please adjust your prompt. See '
+                                  "'failed_generation' for more details.\"}}")
+            return '{"ok": true}'
+
+        with mock.patch.object(ia, "ordre_des_essais", return_value=[("groq", "openai/gpt-oss-120b")]), \
+                mock.patch.object(ia, "_appel", side_effect=appel):
+            d, qui = ia.demander_json("c", "t", journal=lambda *a: None)
+        self.assertEqual(len(n), 2)
+        self.assertEqual(d, {"ok": True})
+
+
+class TestRefaireSansIA(unittest.TestCase):
+    def test_refaire_remis_en_file_au_lieu_de_planter(self):
+        import inspect
+        from robot import principal
+        src = inspect.getsource(principal.refaire_video)
+        self.assertIn("avec_ia(lambda: refaire.preparer", src)

@@ -135,13 +135,20 @@ class AucuneIA(Exception):
     pass
 
 
+def simulation():
+    """(20/12, Rome empire arrêtée 5 fois « faute d'IA ») creer.yml pose SIMULATION=0 sur les machines GitHub : « "0" » est un
+    texte non vide, lu comme VRAI → OVH (gratuit) n'était JAMAIS appelé et la liste officielle des modèles jamais lue. Seul
+    SIMULATION=1 est une simulation (comme `commun.simulation`)."""
+    return os.environ.get("SIMULATION", "0") == "1"
+
+
 def a_cle(f):
     """Vrai si le fournisseur peut être appelé (clé présente). OVH, sans clé : seulement sur les machines GitHub (ou OVH_IA=1),
     jamais pendant les tests ni l'essai SIMULATION ; OVH_IA=0 le coupe."""
     F = FOURNISSEURS[f]
     if F.get("sans_cle"):
         reglage = os.environ.get(f"{f.upper()}_IA", "")
-        return reglage != "0" and not os.environ.get("SIMULATION") and (reglage == "1" or bool(os.environ.get("GITHUB_ACTIONS")))
+        return reglage != "0" and not simulation() and (reglage == "1" or bool(os.environ.get("GITHUB_ACTIONS")))
     return bool(os.environ.get(F["cle"])) and (not F.get("besoin") or bool(os.environ.get(F["besoin"])))
 
 
@@ -199,7 +206,7 @@ def _liste_en_ligne(fourn):
         _EN_LIGNE[fourn] = None
         F = FOURNISSEURS[fourn]
         cle = "" if F.get("sans_cle") else os.environ.get(F["cle"], "")
-        if fourn in LISTES and (len(cle) >= 16 or F.get("sans_cle")) and not os.environ.get("SIMULATION"):
+        if fourn in LISTES and (len(cle) >= 16 or F.get("sans_cle")) and not simulation():
             try:
                 h = {"User-Agent": ROBOT_UA} | ({"Authorization": f"Bearer {cle}"} if cle else {})
                 req = urllib.request.Request(LISTES[fourn], headers=h)
@@ -415,6 +422,8 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                         lim = re.search(r"limit\D{0,12}(\d{3,7})\D{1,20}requested", bas)
                         if _trop_long(e.code, bas) and lim and max_tokens > int(lim.group(1)) * 0.5 and essai < 2:
                             max_tokens = max(1500, int(int(lim.group(1)) * 0.45))   # (20/12) réponse plafonnée à la limite
+                        if e.code == 400 and ("failed to validate json" in bas or "failed_generation" in bas) and essai < 1:
+                            continue                     # (20/12) Groq : JSON mal formé par le modèle, au hasard : un 2e essai
                         court = texte_trop_long(e.code, bas, msgs)
                         if court is not None and essai < 2:          # (16/12) Groq : « Request too large… Limit 8000, Requested 11234 »
                             msgs = court; continue
