@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-20T14:04:16+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, mistral ; voient : gemini, mistral)."
+  },
+  {
    "date": "2026-12-20T13:04:01+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : IA gratuites saturées un moment. Elle partira toute seule après 14:03 le 20/12, quand les IA gratuites auront de nouveau tout leur crédit."
