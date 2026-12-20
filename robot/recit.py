@@ -426,6 +426,7 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         journal(f"  ✍️ tour {tour + 1} : {len(regles)} règle(s), {len(faits)} faute(s), note {note if note is not None else '?'}/10 → réécriture")
         nouveau = reecrire(script, sujet, articles, remarques, format_, journal)
         if nouveau is None:
+            script.setdefault("_recit", {})["reecriture_manquee"] = True    # (20/12, porte 1) jamais un texte non corrigé
             break
         script = nouveau
     # dernier tour : la dernière version est jugée elle aussi, la meilleure est gardée
@@ -456,6 +457,14 @@ def annee_de(p):
     from .histoire import annees_dites
     a = annees_dites(p.get("ecrit"))
     return a[0] if a else None
+
+
+def complet(script):
+    """(20/12, porte 1 : Chute de Rome, Yellowstone, Rome empire — « lecteur indisponible », « réécriture impossible » : un
+    texte écrit par un petit modèle partait tel quel) le récit a été VÉRIFIÉ par une 2e IA, LU par le lecteur, et chaque
+    réécriture demandée a bien été faite."""
+    r = script.get("_recit") or {}
+    return bool(r.get("verifie_par")) and (r.get("lecture") or {}).get("note") is not None and not r.get("reecriture_manquee")
 
 
 def est_niche(format_):

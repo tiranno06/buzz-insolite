@@ -346,7 +346,8 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
     """Pose la question à la première IA gratuite qui répond. Renvoie (objet JSON, « fournisseur:modèle »).
     grand=True : les grands modèles d'abord (texte, dossier, scénario : ce qui fait la qualité de la vidéo)."""
     messages = [{"role": "system", "content": consigne + date_du_jour() + CONTEXTE}, {"role": "user", "content": texte}]
-    derniere = "aucune clé d'IA gratuite (secrets MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)"
+    derniere = ("aucun modèle libre en ce moment (limites atteintes, modèles écartés pour ce passage, ou clés absentes : "
+                "MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)")
     essais = ordre_des_essais(exclure, grand, seulement_grands)
     # (16/12, vidéo de Rome : 1 h 41 dans l'étape « texte », chaque appel raté essayant tous les modèles, 180 s chacun) :
     # une question n'a droit qu'à DELAI_QUESTION secondes en tout, et jamais au-delà de l'échéance posée par l'appelant

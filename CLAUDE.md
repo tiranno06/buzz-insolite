@@ -2629,3 +2629,29 @@ sécurité) dans les 16 tâches qui les utilisent ; Pillow ≥ 13, cryptography 
 Vérifié ici avec les nouvelles versions : 825 tests, photo CMYK → JPEG standard, texte Poppins, chiffrement / déchiffrement
 de la voix de l'auteur, vraie image Sentinel-2 lue en ligne, voix Piper dite, aucun avertissement de dépréciation ;
 puis sur GitHub : tests, gitleaks, essai de la nuit.
+
+## Les « 3 portes » contre les erreurs (20/12, l'auteur après les 3 vidéos refaites du 19/12 : « plus jamais ce genre d'erreur »)
+Chute de Rome 0/100, Yellowstone 30/100, Rome empire 45/100. Causes : 1) « Refaire » réécrivait le texte des niches par
+l'ANCIEN chemin de l'actualité (`ecrire.refaire_texte`), avec un petit modèle (gemini-flash-lite) ; le lecteur et la
+réécriture « indisponibles » laissaient passer ce texte tel quel ; 2) vidéo trop courte (50 et 56 s) → phrases ajoutées au
+contrôle final APRÈS la réalisation, sans décaler le story-board → toutes les images décalées d'une phrase sur la voix (la
+carte de la question au milieu) ; 3) la question n'était qu'une carte posée sur le dernier FAIT, puis la règle collait
+« ? Dis-le en commentaire ! » au bout du fait ; 4) images du contrôle final prises au milieu des compteurs → faux défauts et
+écrans redessinés ; phrases datées redites 6 fois (60 min, 13 morceaux sur 14 redessinés). Pour TOUTES les vidéos :
+- **Porte 1, texte verrouillé** : `recit.complet` (vérifié par une 2e IA, lu par le lecteur, réécriture faite) sinon nouvel
+  essai, puis `IAEpuisees` (repart après 9 h 05) — jamais un texte non relu ; « Refaire » d'une niche = `recit.reecrire` /
+  `recit.ecrire` ; `principal.verrouiller_texte` (fin de l'étape texte) : question = phrase à elle, la dernière
+  (`commun.question_a_la_fin`, `VRAIE_QUESTION` distingue une vraie question d'un fait collé), faits ajoutés AVANT les images
+  si l'estimation < 60 s (`DUREE_TEXTE_MIN`), histoire remise dans l'ordre, repères de temps inventés allégés
+  (`chronologie.alleger_reperes`, 4 au plus hors sources), `_texte_gele`. Toute insertion après coup passe par
+  `commun.inserer_phrase` (storyboard décalé, la phrase nouvelle garde l'image d'avant) ; la règle « question_finale » ajoute la
+  question, elle ne colle plus rien. Message sans IA : « aucun modèle libre en ce moment… » (plus « aucune clé »).
+- **Porte 2, story-board vérifié sans IA** (`robot/verif_storyboard.py`, au début de `realisateur.pour_rendu`) : scènes qui
+  visent des phrases disparues retirées, chaque phrase a un décor (sinon celui d'avant), la carte de la question ne couvre que
+  la question, planches qui ne débordent pas sur la question ; ce qui reste = règle grave « storyboard ».
+- **Porte 3, contrôle final** : vidéo dessinée regardée à la FIN de chaque phrase (animations finies) ; voix des niches :
+  2 prises au plus, puis signalée « moyen » (souvent Whisper qui écrit mal une date ou un nom ancien).
+- **Planches « Et si »** : petit texte jamais coupé (`explication.sous_complet` : jusqu'à la fin de l'idée, sinon rien) ;
+  chiffre toujours avec ce qu'il compte (`infos_propres` : « 8 expulserait » → retiré, « 2 000 » → « 2 000 tremblements ») ;
+  compteurs finis 0,5 s avant la fin de leur planche (`finCompte` d'explication.js, `finC` de motion.js).
+Banc d'essai : `tests/test_portes_20_12.py` (vrais textes dans `tests/donnees/rejeu_refaites_20_12`). **À garder au vert.**

@@ -846,6 +846,11 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         EX.revalider(anim, script, print)
     except Exception as e:
         print(f"  ⚠️ planches non revues : {e}")
+    try:                                               # (20/12, porte 2) story-board contrôlé et réparé sans IA avant le dessin
+        from . import verif_storyboard as VS
+        script["_storyboard_restant"] = VS.reparer(anim, script, print)
+    except Exception as e:
+        print(f"  ⚠️ story-board non contrôlé : {e}")
     scenes = []
     # la VRAIE lumière du moment (soleil.py, 28/11) : calculée d'après la date, l'heure et le lieu de l'événement
     if anim.get("lieu") and "soleil" not in anim:

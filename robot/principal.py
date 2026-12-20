@@ -20,7 +20,7 @@ import urllib.request
 import time
 import traceback
 
-from . import citations, langue, refaire, regles, avancement, buzz, carte, controle, depot, ecrire, ia, images, montage, sources
+from . import citations, commun, langue, refaire, regles, avancement, buzz, carte, controle, depot, ecrire, ia, images, montage, sources
 from . import voix as V
 from .commun import MINIATURES, ROBOT_UA, SORTIE, ecrire as ecrire_donnees, iso, lire, maintenant, noter, reglages, simulation
 
@@ -294,6 +294,35 @@ def mode_rapide():
         return True
 
 
+def verrouiller_texte(script, articles_, format_, journal=print):
+    """(20/12, porte 1) dernière étape du texte, sans IA : après elle, le texte est GELÉ (la réalisation des images part de
+    lui ; plus aucune étape ne doit ajouter de phrase sans décaler le storyboard, `commun.inserer_phrase`).
+    - l'histoire est remise dans l'ordre des années (Chute de Rome : 376 puis 284, une retouche venue APRÈS le tri) ;
+    - la question est une phrase à elle, la dernière (Rome empire : la question n'était qu'une carte posée sur un fait) ;
+    - la vidéo dure 61 s au moins à l'estimation : sinon des faits des sources sont ajoutés MAINTENANT (avant, ils étaient
+      ajoutés après le dessin et décalaient toutes les images d'une phrase)."""
+    from . import chronologie as CH
+    if commun.question_a_la_fin(script):
+        journal(f"  🔒 question finale ajoutée comme phrase à elle : « {script['question'][:60]} »")
+    for _ in range(2):
+        if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation():
+            break
+        try:
+            avant = len(script["phrases"])
+            controle.controle_texte_ajout(script, articles_, journal)
+            journal(f"  🔒 texte trop court : {len(script['phrases']) - avant} phrase(s) de faits ajoutée(s) avant les images")
+        except ia.AucuneIA:
+            break
+    if format_ == "histoire":
+        CH.remettre_dans_l_ordre(script, journal)
+    CH.alleger_reperes(script, articles_, journal)
+    commun.question_a_la_fin(script)
+    script["_texte_gele"] = True
+
+
+DUREE_TEXTE_MIN = 60          # (20/12) estimation à 3,5 mots/s (±3 s mesuré) ; le montage allonge l'écran final de 3,5 s au plus
+
+
 def texte_niche(script, sujet, articles_, format_, B, journal=print):
     """(12/12, « comme une discussion avec une grande IA ») texte des niches : vérifié, réécrit EN ENTIER par la grande IA
     qui l'a écrit, lu par un lecteur ; puis seulement des retouches sûres sans IA ; une faute qui reste = grave."""
@@ -301,6 +330,16 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     rapide = mode_rapide()
     script = recit.ameliorer(script, sujet, articles_, format_, journal,
                              tours=recit.TOURS_RAPIDE if rapide else None, budget_s=recit.BUDGET_RAPIDE_S if rapide else None)
+    if not simulation() and not recit.complet(script):
+        # (20/12, porte 1) jamais un récit que personne n'a lu ni corrigé : on attend une grande IA (15 min au plus), sinon la
+        # création repart après la remise à zéro des IA (IAEpuisees → 9 h 05), au lieu d'un texte bancal fabriqué quand même
+        journal("  🔒 récit pas encore vérifié, lu et corrigé par les grandes IA : nouvel essai")
+        def encore():
+            s = recit.ameliorer(script, sujet, articles_, format_, journal, tours=1, budget_s=recit.BUDGET_RAPIDE_S)
+            if not recit.complet(s):
+                raise ia.AucuneIA("aucune grande IA libre pour vérifier, lire et corriger le récit")
+            return s
+        script = avec_ia(encore, journal)
     wikidata.corriger(script, journal)
     CH.retirer_meta(script, journal)
     CH.ajouter_article(script, journal)
@@ -325,6 +364,7 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     if n:
         B.ajouter("texte", f"{n} faute(s) d'orthographe ou de grammaire corrigée(s)", corrige=True, solution="LanguageTool + IA")
     script["question"] = coherence.question_finale(script) if hasattr(coherence, "question_finale") else script.get("question")
+    verrouiller_texte(script, articles_, format_, journal)
     try:                                                # (18/12, P9) fiche des faits rangée avec la vidéo
         from . import fiche as FI
         FI.ranger(script, articles_, journal)

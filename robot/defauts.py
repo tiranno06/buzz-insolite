@@ -67,6 +67,7 @@ CATALOGUE = [
     ("remplissage", "phrase sans fait (« Un délai suspect. »)", "Nvidia r5, 06/12"),
     ("affichage", "« voix_off », mot coupé « de p » à l'écran", "Nvidia r5, 06/12"),
     ("question_finale", "pas de question à la fin", "24/11"),
+    ("storyboard", "story-board faux : images décalées de la voix, question posée sur un fait, phrase sans image", "Chute de Rome, Yellowstone, Rome empire, 19/12"),
     ("description", "description vide", "arche, 25/11"),
     # ---- ajoutés le 06/12 après la r6
     ("titre_accusateur", "titre / hashtag qui présente une accusation grave comme un fait, ou l'attribue à la mauvaise "

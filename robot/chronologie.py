@@ -206,6 +206,48 @@ REPERES_TEMPS = re.compile(r"\b(une seconde|une minute|une heure|un jour|une sem
                            r"(?:\d+|deux|trois|quatre|cinq|six|dix|cent|mille) (?:secondes|minutes|heures|jours|semaines|mois|ans|"
                            r"si[èe]cles|ann[ée]es))\b(?:\s+plus tard)?", re.I)
 
+REPERES_GARDES = 4           # (20/12, porte « Et si ») repères de temps gardés au plus quand les sources n'en donnent pas
+DEBUT_REPERE = re.compile(r"^\s*(?:(?:et|puis|mais|alors)\s+)?(?:(?:au bout|apr[èe]s|dans|en|pendant|d'ici)\s+(?:d'|de\s+)?)?"
+                          r"(?:quelques|une|un|les|des|\d+|deux|trois|quatre|cinq|six|dix|cent|mille)?\s*"
+                          r"(?:secondes?|minutes?|heures?|jours?|semaines?|mois|ans|ann[ée]es?|d[ée]cennies?|si[èe]cles?)"
+                          r"(?:\s+(?:plus tard|apr[èe]s|suivant(?:e)?s?|qui suivent))?\s*,\s*", re.I)
+
+
+def alleger_reperes(script, articles=(), journal=print, garde=REPERES_GARDES):
+    """(20/12, Yellowstone refaite : « Une seconde plus tard… Au bout d'une heure… Dans une semaine… » — une chronologie
+    minute par minute INVENTÉE, les sources n'en donnent aucune) : au-delà de `garde` phrases qui commencent par un repère
+    de temps absent des sources, le repère est retiré du début de la phrase (le fait reste). Renvoie le nombre retiré."""
+    if script.get("format") != "et_si":
+        return 0
+    ph = script.get("phrases") or []
+    corpus = " ".join(str(a.get("texte") or "") for a in articles or []).lower()
+    vus, n = 0, 0
+    for p in ph[1:-1]:
+        e = str(p.get("ecrit") or "")
+        m = DEBUT_REPERE.match(e)
+        if not m:
+            continue
+        rep = m.group(0).strip(" ,").lower()
+        coeur = REPERES_TEMPS.search(rep)
+        if coeur and coeur.group(0).lower() in corpus:
+            continue                                   # repère donné par les sources : gardé
+        vus += 1
+        if vus <= garde:
+            continue
+        reste = e[m.end():].strip()
+        if len(reste.split()) < 4:
+            continue
+        nouveau = reste[0].upper() + reste[1:]
+        from . import nombres
+        p["ecrit"] = nouveau
+        p["voix"] = nombres.dire_les_nombres(nouveau)
+        p.pop("_sig", None)
+        n += 1
+    if n:
+        journal(f"  ⏱️ « Et si » : {n} repère(s) de temps inventé(s) retiré(s) du début des phrases ({garde} gardés au plus)")
+    return n
+
+
 _MOTS_NB = {"un": 1, "une": 1, "one": 1, "deux": 2, "two": 2, "trois": 3, "three": 3, "quatre": 4, "four": 4, "cinq": 5,
             "five": 5, "six": 6, "sept": 7, "seven": 7, "huit": 8, "eight": 8, "neuf": 9, "nine": 9, "dix": 10, "ten": 10}
 
@@ -267,8 +309,8 @@ def problemes(script, articles=(), format_="histoire"):
             faute(i, "annee_negative", "année écrite avec un signe moins (« -390 ») : écris « 390 av. J.-C. »")
     if format_ == "et_si" and n >= 3:
         nb = sum(1 for p in ph[1:-1] if REPERES_TEMPS.search(str(p.get("ecrit") or "")))
-        if nb > 6:
-            faute(1, "trop_de_reperes", f"{nb} repères de temps (une seconde, une heure, un jour…) : 6 au plus, et seulement "
+        if nb > REPERES_GARDES:
+            faute(1, "trop_de_reperes", f"{nb} repères de temps (une seconde, une heure, un jour…) : {REPERES_GARDES} au plus, et seulement "
                   "ceux que les sources donnent ; regroupe les étapes (« dans les jours qui suivent », « des années plus tard »)")
     if format_ == "histoire" and n >= 3:
         if ANNEE_TEXTE.search(str(ph[0].get("ecrit") or "")) and any(

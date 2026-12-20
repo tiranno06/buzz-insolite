@@ -368,6 +368,8 @@ def verifier(script, articles, hashtags=None, duree=None, description=None, ques
             and not any(x["regle"] == "hashtag_leger" for x in pb):
         pb.append(dict(regle="hashtag_leger", ecran=None,
                        message=f"hashtag(s) léger(s) sur un sujet grave : {' '.join(h for h in hashtags if LC.hashtag_leger(h))}"))
+    for x in script.get("_storyboard_restant") or []:      # (20/12, porte 2) story-board que le contrôle n'a pas su réparer
+        pb.append(dict(regle="storyboard", ecran=None, message=f"story-board : {x}"))
     fin = (ph[-1].get("ecrit") or "") if ph else ""
     if "?" not in fin and "commentaire" not in fin.lower():
         pb.append(dict(regle="question_finale", ecran=len(ph) - 1, message="la dernière phrase ne pose pas de question"))
@@ -537,8 +539,11 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
                 if ph[i].get(k):
                     ph[i][k] = affichable(ph[i][k])
             ph[i].pop("_sig", None); images_.add(i)
-        elif r == "question_finale" and i is not None:
-            _changer(ph[i], ph[i]["ecrit"].rstrip(" .!") + " ? Dis-le en commentaire !"); textes.add(i)
+        elif r == "question_finale":
+            # (20/12, Rome empire) jamais « fait ? Dis-le en commentaire ! » : la question est une phrase à elle, à la fin
+            commun.question_a_la_fin(script)
+            journal(f"  règle « question finale » : question ajoutée en dernière phrase (« {ph[-1]['ecrit'][:50]} »)")
+            return textes | {len(ph) - 1}, images_ | {-1}, champs
         elif r == "description":
             script["description"] = f"{script.get('titre', '')} 👀".strip(); champs.add("description")
         elif r == "citation_anglaise" and i is not None:

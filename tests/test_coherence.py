@@ -737,7 +737,8 @@ class TestCorrectionsR15(unittest.TestCase):
     def test_voix_refaite_sans_redessiner_a_chaque_essai(self):
         with open(os.path.join(os.path.dirname(__file__), "..", "robot", "controle.py"), encoding="utf-8") as fh:
             src = fh.read()
-        self.assertIn('l.get("prises", 0) >= 6', src)
+        self.assertIn('plafond = 2 if niche else 6', src)          # (20/12) 6 prises, 2 pour les niches
+        self.assertIn('l.get("prises", 0) >= plafond', src)
 
     def test_date_du_jour_donnee_aux_ia(self):
         from robot import ia

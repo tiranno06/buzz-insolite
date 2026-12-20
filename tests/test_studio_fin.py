@@ -134,7 +134,7 @@ class TestEssais18_12(unittest.TestCase):
         pl = dict(forme="mot", mots=["Lune", "ET"], sous="si la Lune disparaissait d'un", phrases=[0])
         EX.raison_refus(pl, _lune())
         self.assertNotIn("ET", pl["mots"])
-        self.assertEqual(pl["sous"], "si la Lune disparaissait")       # jamais « … DISPARAISSAIT D »
+        self.assertIn(pl["sous"], ("si la Lune disparaissait", "si la Lune disparaissait d'un coup"))   # jamais « … D » ; (20/12) idée complète
 
     def test_s_arreter_n_est_pas_la_police(self):
         from robot import realisateur

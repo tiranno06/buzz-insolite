@@ -562,7 +562,9 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
         if i in fautifs or (seulement is not None and i not in seulement):
             continue                                       # (tours suivants) seuls les écrans refaits sont regardés de nouveau
         img = os.path.join(dossier, f"final{i:02d}.jpg")
-        t = debuts[i] + min(1.2, ph[i]["duree"] / 2)
+        # (20/12, porte 3 : Yellowstone, compteurs jugés « faux » à 12 592 ou 0 alors qu'ils défilaient vers le bon chiffre →
+        # écrans redessinés pour rien) : une vidéo DESSINÉE est regardée à la FIN de chaque phrase, animations terminées
+        t = debuts[i] + (max(0.5, float(ph[i]["duree"]) - 0.35) if anime else min(1.2, ph[i]["duree"] / 2))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", fichier, "-frames:v", "1", "-vf", "scale=540:-2",
                         "-q:v", "4", img], check=False)
         if os.path.exists(img) and os.path.getsize(img) > 0:
@@ -636,6 +638,8 @@ seulement les VRAIS défauts visibles :
 - "texte" : un texte coupé, qui déborde de l'écran, qui en chevauche un autre ou illisible ;
 - "incoherent" : la planche contredit la phrase (autre personne, autre chiffre, autre pays) ;
 - "vide" : l'image ne montre presque rien.
+L'image est prise à la FIN de la phrase : un chiffre peut être écrit sans unité ni phrase autour, c'est voulu ; un chiffre
+DIFFÉRENT de celui de la phrase est un défaut.
 Réponds uniquement en JSON : {"images": [{"n": 1, "defaut": "aucun" | "texte" | "incoherent" | "vide", "explication": "…"}]}"""
 
 
@@ -825,10 +829,16 @@ def corriger_ecrans(script, fautifs, dossier, B, journal=print, nom_voix="", vit
             # — 30 min perdues — et jamais réussie) : toute l'échelle est montée ICI, sans rien redessiner (une prise de
             # voix se contrôle seule par Whisper) : nouvelle prise → mots simplifiés → phrase retirée ; la vidéo n'est
             # redessinée qu'UNE fois après
-            if l.get("prises", 0) >= 6:                  # 6 prises déjà : on ne redessine plus la vidéo pour rien
-                journal(f"  écran {i + 1} : voix toujours imparfaite après 6 prises, laissée au bulletin")
+            # (20/12, porte 3 : Rome empire, les phrases datées « av. J.-C. » redites 6 fois chacune, 60 min, et chaque
+            # prise changeait la durée → 13 morceaux sur 14 redessinés) : vidéo des niches = 2 prises au plus, une par tour
+            niche = script.get("format") in ("histoire", "et_si")
+            plafond = 2 if niche else 6
+            if l.get("prises", 0) >= plafond:            # prises épuisées : on ne redessine plus la vidéo pour rien
+                journal(f"  écran {i + 1} : voix toujours imparfaite après {plafond} prises, laissée au bulletin")
+                if niche:                                # souvent une date ancienne ou un nom propre mal transcrit par Whisper :
+                    l["gravite"] = "moyen"               # signalé (à écouter), pas bloquant
                 continue
-            for k in range(3):
+            for k in range(1 if niche else 3):
                 n = l["prises"] = l.get("prises", 0) + 1
                 from . import coherence
                 if n >= 3 and 0 < i < len(ph) - 1 and _duree_sans(ph, i) >= 62 and not coherence.phrase_essentielle(p.get("ecrit")) \
@@ -894,7 +904,7 @@ def controle_texte_ajout(script, articles, journal=print):
     for a in d.get("ajouts") or []:
         if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \
                 and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a["voix"]))) >= 5:
-            ph.insert(place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
+            commun.inserer_phrase(script, place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
                                                ecran=str(a.get("ecran") or "")[:24], image=str(a.get("image") or script.get("theme_image", "")),
                                                entite=str(a.get("entite") or "")[:80]))
 

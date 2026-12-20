@@ -217,8 +217,21 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         journal(f"  {len(cibles) or len(ph)} phrase(s) redite(s)")
     else:                                                   # texte ou tout : l'IA corrige le texte
         reserve = reserve_extraits(ph) if etape == "texte" else []
-        nouveau = ecrire.refaire_texte(sujet, articles, script, problemes, remarque, tout=etape == "tout",
-                                       journal=journal, format_=v.get("format") or "buzz")
+        from . import recit
+        fmt = v.get("format") or script.get("format") or "buzz"
+        if recit.est_niche(fmt):
+            # (20/12, porte 1 : les 3 vidéos refaites du 19/12 avaient leur texte écrit par l'ANCIEN chemin de l'actualité,
+            # avec un petit modèle, gemini-flash-lite) : une vidéo des niches est réécrite par la grande IA du récit
+            nouveau = None
+            if etape == "texte":
+                nouveau = recit.reecrire(script, sujet, articles, [dict(phrase="(texte)", texte=str(x)) for x in problemes] +
+                                         ([dict(phrase="(texte)", texte=f"remarque de l'auteur : {remarque}")] if remarque else []),
+                                         fmt, journal)
+            if nouveau is None:
+                nouveau = recit.ecrire(sujet, articles, fmt, script.get("_dossier"), journal)
+        else:
+            nouveau = ecrire.refaire_texte(sujet, articles, script, problemes, remarque, tout=etape == "tout",
+                                           journal=journal, format_=fmt)
         anciens = {p["ecrit"]: p for p in ph}
         for p in nouveau["phrases"]:
             vieux = anciens.get(p["ecrit"])

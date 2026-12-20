@@ -52,6 +52,8 @@ function panneau(cx, y0, y1, t, titre) {
 // valeur qui défile (« 208 milliards » → 0… 208), le reste du texte tel quel
 // (06/12, Nvidia r8 : « Novembre 2023 » défilait en « Novembre 1 380 ») : une DATE ou une ANNÉE ne défile jamais
 const DATE = /janv|f[ée]vr|mars|avril|mai\b|juin|juil|ao[ûu]t|sept|octo|nove|d[ée]ce|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|^\D*(1[89]|20)\d\d\D*$|\d{1,2}\/\d{1,2}/i;
+// (20/12) un compteur a fini 0,5 s avant la fin de sa planche (Yellowstone : « 0 », « 1 » vus au départ de la planche)
+const finC = (sc, a0, d) => Math.max(0.3, Math.min(d, (Number(sc && sc.duree) || 99) - a0 - 0.5));
 function compte(valeur, p) {
   if (DATE.test(String(valeur ?? ""))) return String(valeur).replace(/[\u202f\u00a0]/g, " ");
   const s = String(valeur ?? ""), m = s.match(/^([^\d]*)(\d+(?:[\s ]\d{3})*(?:[.,]\d+)?)(.*)$/);
@@ -266,7 +268,7 @@ function bourse(cx, sc, t, Y) {
   cx.beginPath(); cx.moveTo(0, -110); cx.lineTo(95, 10); cx.lineTo(36, 10); cx.lineTo(36, 100); cx.lineTo(-36, 100); cx.lineTo(-36, 10); cx.lineTo(-95, 10); cx.closePath(); cx.fill();
   cx.restore();
   cx.font = "900 150px Poppins"; cx.fillStyle = C; cx.shadowColor = "#000"; cx.shadowBlur = 16;
-  cx.fillText(compte(v.replace(/^-/, "−"), ease.sortie(prog(t, 0.4, 1.0))), W / 2, Y + 230); cx.shadowBlur = 0;
+  cx.fillText(compte(v.replace(/^-/, "−"), ease.sortie(prog(t, 0.4, finC(sc, 0.4, 1.0)))), W / 2, Y + 230); cx.shadowBlur = 0;
   if (COMPACT) { cx.restore(); return; }              // en carte : ni phrase ni bandeau, la forme seule
   if (sc.texte) { cx.font = "700 36px Poppins"; cx.fillStyle = "rgba(255,255,255,.85)"; texteCoupe(cx, sc.texte, W / 2, Y + 300, 820, 44); }
   // bandeau qui défile
@@ -287,7 +289,7 @@ function chiffres(cx, sc, t, Y) {
     cx.lineWidth = 22; cx.strokeStyle = "rgba(255,255,255,.10)"; cx.beginPath(); cx.arc(W / 2, Y, r, 0, 7); cx.stroke();
     cx.strokeStyle = JAUNE; cx.lineCap = "round"; cx.beginPath();
     cx.arc(W / 2, Y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * ease.douce(prog(t, a1 + 0.1, 1.2))); cx.stroke();
-    const v = compte(inf.valeur, ease.sortie(prog(t, a1 + 0.1, 1.0))), m = String(v).match(/^(\d+(?:[\s\u00a0\u202f]\d{3})*(?:[.,]\d+)?|\S+)\s*(.*)$/) || [0, v, ""];   // (17/12) « 1 000 km³ » entier
+    const v = compte(inf.valeur, ease.sortie(prog(t, a1 + 0.1, finC(sc, a1 + 0.1, 1.0)))), m = String(v).match(/^(\d+(?:[\s\u00a0\u202f]\d{3})*(?:[.,]\d+)?|\S+)\s*(.*)$/) || [0, v, ""];   // (17/12) « 1 000 km³ » entier
     cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#fff";
     cx.font = "900 150px Poppins"; const tg = Math.min(150, Math.floor(150 * 380 / Math.max(1, cx.measureText(m[1]).width)));
     cx.font = `900 ${tg}px Poppins`; cx.fillText(m[1], W / 2, Y + 30);
@@ -302,7 +304,7 @@ function chiffres(cx, sc, t, Y) {
     cx.fillStyle = "rgba(255,255,255,.07)"; cx.beginPath(); cx.roundRect(110, y, W - 220, h - 30, 24); cx.fill();
     cx.fillStyle = [JAUNE, BLEU, ROUGE][i]; cx.fillRect(110, y, 12, h - 30);
     cx.font = "900 72px Poppins"; cx.fillStyle = "#fff"; cx.textAlign = "left"; cx.textBaseline = "alphabetic";
-    cx.fillText(compte(inf.valeur, ease.sortie(prog(t, a0 + 0.1, 1.0))), 150, y + 82);
+    cx.fillText(compte(inf.valeur, ease.sortie(prog(t, a0 + 0.1, finC(sc, a0 + 0.1, 1.0)))), 150, y + 82);
     cx.font = "700 32px Poppins"; cx.fillStyle = "rgba(255,255,255,.85)"; texteCoupe(cx, inf.texte, 150, y + 126, W - 340, 36);
     cx.restore();
   });

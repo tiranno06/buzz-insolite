@@ -129,6 +129,9 @@ function horloge(cx, x, y, r, t, heures) {
   cx.restore();
 }
 const compteur = (v, p) => String(Math.round(v * p));
+// (20/12, Yellowstone : compteurs arrêtés à « 12 592 » ou « 0 » quand la planche partait) : un compteur a FINI de compter
+// 0,5 s avant la fin de sa planche, même si le chiffre est dit tard
+const finCompte = (pl, a0, d) => Math.max(0.35, Math.min(d, (Number(pl.duree) || 99) - a0 - 0.5));
 
 // (06/12) instant où la voix dit un élément (posé par robot/explication.caler), sinon l'instant prévu
 const At = (pl, k, d) => (pl.a && pl.a[k] != null ? pl.a[k] : d);
@@ -223,7 +226,7 @@ const PLANCHES = {
     }
     const x = pl.nom ? 790 : W / 2;
     horloge(cx, x, Y - 150, 170, t - av + 0.3, /heure/i.test(pl.valeur) ? h : 12);
-    const p = ease.sortie(prog(t, av, 2.6)), num = String(pl.valeur).match(/[\d,.]+/);
+    const p = ease.sortie(prog(t, av, finCompte(pl, av, 2.6))), num = String(pl.valeur).match(/[\d,.]+/);
     if (t >= av) texte(cx, (num ? String(Math.round(parseFloat(num[0].replace(",", ".")) * p)) : "") + String(pl.valeur).replace(/^[\d,.\s]+/, " ").toUpperCase().slice(0, 14), x, Y + 100, 74, 900, JAUNE);
     if (pl.texte) texte(cx, auMot(String(pl.texte), 24), x, Y + 150, 36, 700);
     if (pl.mention) apparait(cx, t, At(pl, "mention", av + 1.2), W / 2, Y + 320, () => pastille(cx, "🔒 " + String(pl.mention).toUpperCase(), 0, 0, ROUGE, 52));
@@ -344,14 +347,14 @@ const PLANCHES = {
     if (pl.valeur) {                                  // la durée : une petite horloge à côté du témoin
       const av = At(pl, "valeur", 0.6), h = parseFloat(String(pl.valeur).replace(",", ".")) || 1;
       if (t >= av) { horloge(cx, 885, yt - 20, 72, t - av + 0.3, /heure/i.test(pl.valeur) ? Math.min(48, h) : 12);
-        const num = String(pl.valeur).match(/[\d,.]+/), p = ease.sortie(prog(t, av, 2.2));
+        const num = String(pl.valeur).match(/[\d,.]+/), p = ease.sortie(prog(t, av, finCompte(pl, av, 2.2)));
         texte(cx, (num ? String(Math.round(parseFloat(num[0].replace(",", ".")) * p)) : "") + String(pl.valeur).replace(/^[\d,.\s]+/, " ").toUpperCase(), 885, yt + 110, 44, 900, JAUNE); }
     }
     if (pl.date) apparait(cx, t, At(pl, "date", 0.2), 195, yt - 50, () => pastille(cx, String(pl.date).toUpperCase(), 0, 0, BLEU, 28));
     if (pl.mention) apparait(cx, t, At(pl, "mention", 1.4), 195, yt + 40, () => pastille(cx, "🔒 " + String(pl.mention).toUpperCase(), 0, 0, ROUGE, 28));
   },
   argent(cx, pl, t) {                                 // une somme : la pile de billets monte avec le compteur
-    const av = At(pl, "valeur", 0.4), sym = SYMBOLE(pl.valeur), p = ease.sortie(prog(t, av, 2.4)), xp = pl.nom ? 690 : W / 2;
+    const av = At(pl, "valeur", 0.4), sym = SYMBOLE(pl.valeur), p = ease.sortie(prog(t, av, finCompte(pl, av, 2.4))), xp = pl.nom ? 690 : W / 2;
     if (pl.nom) { avatar(cx, 260, Y - 40, 110, JAUNE, t, At(pl, "nom", 0)); apparait(cx, t, At(pl, "nom", 0.1), 260, Y + 140, () => {
       texte(cx, auMot(String(pl.nom).toUpperCase(), 18), 0, 0, 46); if (pl.role) texte(cx, auMot(String(pl.role), 26), 0, 44, 28, 700, "rgba(255,255,255,.85)"); }, 10); }
     const nb = Math.round(16 * p);

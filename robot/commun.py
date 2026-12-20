@@ -1,4 +1,5 @@
 """Outils partagés : chemins, lecture/écriture des fichiers de données, heure de Paris, journal."""
+import re
 import datetime
 import json
 import os
@@ -137,6 +138,77 @@ def _decaler(x, i):
         else:
             out[k] = _decaler(v, i)
     return out
+
+
+def _inserer(x, i):
+    """Numéros de phrases d'un storyboard après l'INSERTION d'une phrase à la place i : tout ce qui suit avance d'un cran, et
+    la nouvelle phrase rejoint la scène de la phrase d'avant (la même image continue pendant qu'elle est dite)."""
+    nv = lambda v: v if v < i else v + 1
+    if isinstance(x, list):
+        return [_inserer(v, i) for v in x]
+    if not isinstance(x, dict):
+        return x
+    if x and all(str(k).isdigit() for k in x):
+        return {type(k)(nv(int(k))): _inserer(v, i) for k, v in x.items()}
+    out = {}
+    for k, v in x.items():
+        if k in ("phrase", "rouvert") and isinstance(v, int) and not isinstance(v, bool):
+            out[k] = nv(v)
+        elif k in ("phrase", "rouvert") and isinstance(v, str) and v.isdigit():
+            out[k] = str(nv(int(v)))
+        elif k == "phrases" and isinstance(v, list) and all(isinstance(n, int) for n in v):
+            nouv = [nv(n) for n in v]
+            if i - 1 in v:
+                nouv.append(i)
+            out[k] = sorted(set(nouv))
+        else:
+            out[k] = _inserer(v, i)
+    return out
+
+
+def inserer_phrase(script, i, phrase):
+    """(20/12, porte 1 : Chute de Rome et Yellowstone, images décalées d'une phrase sur la voix pendant toute la fin) : insère
+    une phrase ET décale le storyboard animé. Avant, une phrase ajoutée après la réalisation (vidéo trop courte) poussait
+    toutes les suivantes d'un cran sans que les scènes suivent : la carte de la question apparaissait au milieu."""
+    ph = script["phrases"]
+    i = max(0, min(len(ph), int(i)))
+    ph.insert(i, phrase)
+    anim = script.get("animation")
+    if isinstance(anim, dict) and anim.get("scenes"):
+        script["animation"] = _inserer(anim, i)
+        script.pop("_sig_anime", None)
+    return i
+
+
+GLUE = re.compile(r"\s*\?\s*Dis-le en commentaire\s*!?\s*$")
+VRAIE_QUESTION = re.compile(r"\b(?:tu|toi|ton|ta|tes|vous|quel(?:le)?s?|qui|que|quoi|comment|pourquoi|combien|o[ùu]|est-ce|lequel|"
+                            r"laquelle)\b|-tu\b|-t-il\b|-t-elle\b|^(?:et si|si tu)\b", re.I)
+
+
+def question_a_la_fin(script, defaut="Et toi, tu en penses quoi ? Dis-le en commentaire !"):
+    """(20/12, porte 1 : Rome empire, la question « Selon toi, quel empereur… » n'était QU'UNE carte posée sur la dernière
+    phrase du récit — la voix disait « L'Empire d'Occident s'effondre en 476 » sous la question, puis la règle a collé
+    « ? Dis-le en commentaire ! » au bout du fait) : la question est TOUJOURS une phrase à elle, la dernière. Renvoie vrai
+    si elle a été ajoutée."""
+    ph = script.get("phrases") or []
+    fin = str(ph[-1].get("ecrit") or "").strip() if ph else ""
+    colle = bool(GLUE.search(fin)) and not VRAIE_QUESTION.search(GLUE.sub("", fin))
+    if fin and "?" in fin and not colle:
+        return False
+    if colle:                                          # ancienne réparation : « fait ? Dis-le en commentaire ! » → fait.
+        ph[-1]["ecrit"] = GLUE.sub(".", fin)
+        ph[-1]["voix"] = GLUE.sub(".", str(ph[-1].get("voix") or fin))
+    q = str(script.get("question") or "").strip()
+    if not q.endswith("?") or any(q == str(p.get("ecrit") or "").strip() for p in ph):
+        q = defaut if not q.endswith("?") else q
+    from . import nombres
+    inserer_phrase(script, len(ph), dict(voix=nombres.dire_les_nombres(q), ecrit=q, ecran="",
+                                         image=(ph[-1].get("image", "") if ph else "")))
+    script["question"] = q
+    for sc in (script.get("animation") or {}).get("scenes") or []:
+        if sc.get("type") == "question" and isinstance(sc.get("phrases"), list):
+            sc["phrases"] = [len(ph) - 1]                # la carte de la question ne couvre QUE la question
+    return True
 
 
 def retirer_phrase(script, i):

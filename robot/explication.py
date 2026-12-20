@@ -447,7 +447,7 @@ def _nettoyer(pl, forme):
                            if isinstance(e, dict) and e.get("quand") and e.get("quoi")][:4], titre=_court(pl.get("titre"), 26))
     elif forme == "mot":
         out.update(mots=[_court(x, 16).upper() for x in pl.get("mots") or [] if isinstance(x, str) and x.strip()][:3],
-                   emoji=_court(pl.get("emoji"), 8), sous=_court(pl.get("sous"), 46))
+                   emoji=_court(pl.get("emoji"), 8), sous=_court(pl.get("sous"), 74))
     elif forme == "duel":
         out.update(titre=_court(pl.get("titre"), 26),
                    gens=[dict(nom=_court(g.get("nom"), 16), role=_court(g.get("role"), 24), plus=bool(g.get("plus")))
@@ -604,11 +604,13 @@ def raison_refus(pl, script):
             pl["sous"] = ""
         if pl.get("sous"):                            # (18/12, Lune : « SI LA LUNE DISPARAISSAIT D ») : jamais un bout de mot
             from .plans_histoire import sans_mot_qui_pend
-            pl["sous"] = sans_mot_qui_pend(pl["sous"])
+            pl["sous"] = sous_complet(sans_mot_qui_pend(pl["sous"]), ici)
     if forme == "flux" and not ((pl.get("depuis") or {}).get("nom") and (pl.get("vers") or {}).get("nom")):
         return "flux sans départ ni arrivée"
     if forme == "flux" and pl.get("tampon") and not _vient_du(pl["tampon"], tout, 0.6):
         pl["tampon"] = ""
+    if forme in ("chiffres", "serveurs", "puce") and pl.get("infos"):
+        pl["infos"] = infos_propres(pl["infos"], ici)
     if forme == "chiffres" and not [i for i in pl.get("infos") or [] if isinstance(i, dict) and i.get("valeur")]:
         return "chiffres sans chiffre"
     if forme == "liste" and len(pl.get("points") or []) < 2:
@@ -1013,6 +1015,57 @@ def secours(script):
             pl["emoji"] = emoji_role(pl.get("role"))
         out.append(pl)
         avant = (qui_ if qui_ and len(qui_.split()) >= 2 else avant) or avant
+    return out
+
+
+VERBE_FIN = re.compile(r"(?:rait|raient|ait|aient|ent|era|eront|erait|ir|er)$", re.I)
+NOMS_EN_ER = {"hiver", "cancer", "mer", "fer", "hier", "laser", "millier", "milliers", "quartier", "quartiers", "kilomètre",
+              "dollars", "habitants"}
+
+
+def sous_complet(sous, phrase, max_mots=11, max_signes=74):
+    """(20/12, Yellowstone : « sous la caldeira ferait monter », « majeure remonte à 640 000 » — le texte sous les mots
+    s'arrêtait au milieu d'une idée) : le petit texte va jusqu'à la fin de son idée (virgule ou fin de phrase) ; trop long
+    pour cela = pas de petit texte du tout, jamais un bout de phrase."""
+    sous, phrase = str(sous or "").strip(), str(phrase or "")
+    if not sous:
+        return ""
+    i = phrase.lower().find(sous.lower())
+    if i < 0:
+        return sous
+    reste = phrase[i + len(sous):]
+    if not reste.strip(" .!?…»\"'") or re.match(r"\s*[,;:]", reste):
+        return sous
+    suite = re.match(r"[^,;:.!?]*", reste).group(0)
+    tout_ = (sous + suite).strip()
+    return tout_ if len(tout_.split()) <= max_mots and len(tout_) <= max_signes else ""
+
+
+def infos_propres(infos, phrase):
+    """(20/12, Yellowstone : « 8 expulserait », « 2 000 » et « 1 » tout seuls sous « LES CHIFFRES ») : un chiffre affiché
+    a toujours ce qu'il compte (« 2 000 km ») ; un verbe collé au nombre est retiré ; un nombre nu dont la phrase ne dit
+    pas ce qu'il compte n'est pas affiché."""
+    out = []
+    for x in infos or []:
+        if not isinstance(x, dict) or not str(x.get("valeur") or "").strip():
+            continue
+        v = str(x["valeur"]).strip()
+        m = re.match(r"^([+−-]?\d[\d\s  .,]*)\s*(.*)$", v)
+        if m:
+            nombre, mot = m.group(1).strip(), m.group(2).strip()
+            if mot and " " not in mot and VERBE_FIN.search(mot) and mot.lower() not in NOMS_EN_ER and not mot.endswith("ent%"):
+                mot = ""                               # « 8 expulserait » → « 8 »
+            if not mot and not str(x.get("texte") or "").strip():
+                apres = re.search(re.escape(nombre).replace("\\ ", "[\\s  ]") + r"\s+((?:de\s+|d'|d’)?[a-zà-ÿœ]{3,}(?:\s+[a-zà-ÿœ]{3,})?)",
+                                  str(phrase), re.I)
+                unite = apres.group(1) if apres else ""
+                if unite and VERBE_FIN.search(unite.split()[0]) and unite.split()[0].lower() not in NOMS_EN_ER:
+                    unite = ""
+                if not unite or len(re.sub(r"\D", "", nombre)) < 1 or nombre in ("1", "0"):
+                    continue                           # nombre nu : rien à montrer
+                mot = unite.split()[0] if not unite.startswith(("de ", "d'", "d’")) else unite
+            x = dict(x, valeur=(nombre + (" " + mot if mot else "")).strip())
+        out.append(x)
     return out
 
 
