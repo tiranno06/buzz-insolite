@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19T10:08:15+01:00",
+ "maj": "2026-12-20T10:23:06+01:00",
  "ia": [
   {
    "nom": "groq",
@@ -13,8 +13,8 @@
   },
   {
    "nom": "openrouter",
-   "ok": false,
-   "detail": "openrouter ~recursive/flint-latest:free 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests p"
+   "ok": true,
+   "detail": "openrouter:nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "nom": "zai",
@@ -39,7 +39,7 @@
   {
    "nom": "ovh",
    "ok": true,
-   "detail": "ovh:gpt-oss-120b"
+   "detail": "ovh:Qwen3.8-27B"
   },
   {
    "nom": "mistral",
@@ -76,44 +76,44 @@
  },
  "comptes_muets": {},
  "durees": {
+  "controle_final": 1920,
   "reparation": 0,
-  "voix": 812,
-  "rangement": 75,
-  "chef": 19,
-  "ecriture": 72,
-  "images": 90,
-  "texte": 1231,
+  "montage": 963,
   "articles": 1,
-  "controle_final": 371,
-  "montage": 1008,
-  "regles": 248,
-  "total": 3860
+  "regles": 418,
+  "ecriture": 72,
+  "voix": 905,
+  "rangement": 70,
+  "texte": 791,
+  "images": 92,
+  "chef": 30,
+  "total": 5187
  },
  "creations_24h": {
-  "reussies": 8,
-  "ratees": 2,
+  "reussies": 6,
+  "ratees": 0,
   "en_cours": 0
  },
  "quotas": {
   "groq": {
-   "appels": 9,
-   "refus": 11,
-   "erreurs": 4,
-   "restant_demandes": "1",
+   "appels": 20,
+   "refus": 13,
+   "erreurs": 3,
+   "restant_demandes": "23",
    "limite_demandes": "100",
    "restant_mots": "7540",
    "sature": true
   },
   "gemini": {
-   "appels": 50,
-   "refus": 20,
-   "erreurs": 32,
+   "appels": 34,
+   "refus": 12,
+   "erreurs": 18,
    "sature": false
   },
   "openrouter": {
-   "appels": 22,
-   "refus": 60,
-   "erreurs": 20,
+   "appels": 0,
+   "refus": 20,
+   "erreurs": 10,
    "sature": true
   },
   "zai": {
@@ -137,7 +137,7 @@
   "sambanova": {
    "appels": 0,
    "refus": 0,
-   "erreurs": 4,
+   "erreurs": 5,
    "sature": false
   },
   "ovh": {
@@ -147,8 +147,8 @@
    "sature": false
   },
   "mistral": {
-   "appels": 0,
-   "refus": 14,
+   "appels": 1,
+   "refus": 38,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
@@ -304,73 +304,6 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : openrouter, zai, cloudflare, cerebras, sambanova · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
- "controles_en_avis": {},
- "essai_nuit": {
-  "le": "2026-12-20T08:29:10+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 825 tests in 1079.045s  OK (skipped=2)",
-    "duree_s": 1082.6
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.1 s de voix",
-    "duree_s": 40.5
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.4 s de voix",
-    "duree_s": 64.5
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.4
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 1.8
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : None, photo agrandie",
-    "duree_s": 0.8
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.6
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:openai/gpt-oss-120b",
-    "duree_s": 2.2
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 2.4
-   },
-   {
-    "nom": "Juge des vidéos (vidéo piège)",
-    "ok": true,
-    "detail": "défaut vu",
-    "duree_s": 3.5
-   }
-  ],
-  "ok": true,
-  "juge_video_fiable": true
- }
+ "resume": "⚠️ En panne : sambanova · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
+ "controles_en_avis": {}
 }

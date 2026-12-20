@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-20T10:23:07+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)"
+  },
+  {
    "date": "2026-12-20T08:29:10+01:00",
    "niveau": "info",
    "texte": "🧪 Essai de la nuit : tout fonctionne"
