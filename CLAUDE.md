@@ -2655,3 +2655,14 @@ carte de la question au milieu) ; 3) la question n'était qu'une carte posée su
   chiffre toujours avec ce qu'il compte (`infos_propres` : « 8 expulserait » → retiré, « 2 000 » → « 2 000 tremblements ») ;
   compteurs finis 0,5 s avant la fin de leur planche (`finCompte` d'explication.js, `finC` de motion.js).
 Banc d'essai : `tests/test_portes_20_12.py` (vrais textes dans `tests/donnees/rejeu_refaites_20_12`). **À garder au vert.**
+- **Yellowstone refaite avec les 3 portes (20/12, 54 s, 49/100)** : texte lu et corrigé par une grande IA (8,5/10), images
+  calées sur la voix, question à la fin — mais encore : 1) la règle « répétition » a retiré une redite APRÈS la voix (62 → 54 s)
+  et l'ajout de faits avait rendu 0 phrase → `verrouiller_texte` traite les redites AVANT la durée (`regles.repetitions` /
+  `reparer`), 3 essais d'ajout, `controle_texte_ajout` accepte un ajout sans « voix » et écrit au journal une réponse sans
+  « ajouts » ; 2) 5 planches sur 11 de mots seuls, dont des VERBES (« PROJETTE », « DÉTECTE AUCUN ») et « 1 000 km³ » en petit →
+  `explication.verbe_conjugue` (jamais un verbe en mot géant), planche « mot » refusée si la phrase a un chiffre à montrer
+  (`chiffre_a_montrer`), secours `planche_chiffre` (« 1 000 km³ de cendres », « chuter de 10 °C » → −10 °C) ; 3) petit texte
+  encore en train de s'écrire à la fin de la planche (« SE RÉVEILLAI ») → il finit 0,5 s avant la fin (explication.js) ;
+  4) sous-titres « 1 | 000 km³ » → jamais de coupe au milieu d'un nombre (`groupes`, moteur.js) ; 5) musique « joie » sur une
+  superéruption → `sons.CATASTROPHE` : jamais joyeux dans les niches quand le texte parle d'éruption, destruction, morts…
+  (ecrire, `plan_musical`, `monter_anime`). Tests : `TestYellowstoneR3` (`tests/test_portes_20_12.py`).

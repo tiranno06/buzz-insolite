@@ -349,6 +349,9 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
     musique et le même réglage du son que le montage classique. Le rendu (le plus long) n'est refait que si l'image change
     (texte, scènes ou calage des mots). Renvoie la durée de la vidéo."""
     from . import realisateur
+    if script.get("format") in ("histoire", "et_si") and script.get("humeur") == "joie" \
+            and sons.CATASTROPHE.search(" ".join(str(p.get("ecrit") or "") for p in script["phrases"])):
+        script["humeur"] = "tension"; script.pop("_musique", None); script.pop("_musiques", None)   # (20/12, Yellowstone)
     ph = script["phrases"]
     if script.get("musique", True) and not script.get("_musique"):
         script["_musique"] = sons.musique(script.get("humeur", "neutre"), classique=script.get("format") == "histoire") or ""

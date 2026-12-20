@@ -901,7 +901,16 @@ def controle_texte_ajout(script, articles, journal=print):
     from .ecrire import _articles_texte                # (15/12, F) chaque section des pages a sa place
     texte += "\n\nARTICLES :\n" + _articles_texte(articles, 12000)
     d, _ = ia.demander_json(CONSIGNE_REECRIRE, texte, temperature=0.5, journal=journal)
-    for a in d.get("ajouts") or []:
+    ajouts = d.get("ajouts") or []
+    if not ajouts:
+        journal(f"  ajout de faits : réponse sans « ajouts » (clés : {', '.join(list(d)[:6]) or 'aucune'})")
+    if isinstance(ajouts, dict):
+        ajouts = list(ajouts.values())
+    for a in ajouts:
+        if isinstance(a, str):
+            a = dict(ecrit=a)
+        if isinstance(a, dict) and not str(a.get("voix") or "").strip():
+            a["voix"] = str(a.get("ecrit") or a.get("texte") or "")   # (20/12, Yellowstone : ajouts sans « voix » = 0 ajouté)
         if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \
                 and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a["voix"]))) >= 5:
             commun.inserer_phrase(script, place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),

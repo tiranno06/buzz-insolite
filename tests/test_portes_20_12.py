@@ -197,3 +197,43 @@ class TestControleFinal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestYellowstoneR3(unittest.TestCase):
+    """(20/12) Yellowstone refaite avec les 3 portes : 49/100, 54 s, 5 planches de mots seuls, musique joyeuse."""
+    PH = ["Et si le supervolcan de Yellowstone se réveillait ?",
+          "Dès les premières secondes, la pression magmatique accumulée fracture violemment la croûte terrestre du Wyoming.",
+          "En quelques jours, l'explosion projette plus de 1 000 km³ de cendres et de roches.",
+          "Selon le Synchrotron européen de Grenoble, la température mondiale pourrait alors chuter de 10 °C.",
+          "Heureusement, l'Institut d'études géologiques des États-Unis ne détecte aucun signe d'une éruption imminente.",
+          "Penses-tu que l'humanité pourrait surmonter un tel hiver volcanique ?"]
+
+    def test_chiffres_en_compteur(self):
+        from robot import explication as EX
+        p = EX.planche_chiffre(self.PH[2])
+        self.assertEqual(p["forme"], "chiffres"); self.assertEqual(p["infos"][0]["valeur"], "1 000 km³")
+        self.assertEqual(EX.planche_chiffre(self.PH[3])["infos"][0]["valeur"], "-10 °C")
+        self.assertIsNone(EX.planche_chiffre("En 1815, Napoléon perd à Waterloo."))
+        sc = dict(phrases=[dict(ecrit=p) for p in self.PH], titre=self.PH[0], format="et_si")
+        formes = {tuple(pl["phrases"]): pl["forme"] for pl in EX.secours(sc)}
+        self.assertEqual(formes[(2,)], "chiffres"); self.assertEqual(formes[(3,)], "chiffres")
+
+    def test_jamais_un_verbe_en_mot_geant(self):
+        from robot import explication as EX, phonetique
+        if not phonetique.verbes():
+            self.skipTest("Lexique absent")
+        sc = dict(phrases=[dict(ecrit=p) for p in self.PH], titre=self.PH[0], format="et_si")
+        pl = EX._nettoyer(dict(forme="mot", mots=["DÉTECTE", "AUCUN"], sous=""), "mot"); pl["phrases"] = [4]
+        self.assertIsNotNone(EX.raison_refus(pl, sc))
+        pl = EX._nettoyer(dict(forme="mot", mots=["PROJETTE"], sous=""), "mot"); pl["phrases"] = [2]
+        self.assertIsNotNone(EX.raison_refus(pl, sc))
+
+    def test_pas_de_musique_joyeuse_sur_une_catastrophe(self):
+        from robot import sons
+        ph = [dict(ecrit=p) for p in self.PH]
+        segs = sons.plan_musical(ph, [i * 5.0 for i in range(len(ph))], 30.0, "joie", "et_si")
+        self.assertNotIn("joie", [s[0] for s in segs])
+
+    def test_sous_titres_jamais_au_milieu_d_un_nombre(self):
+        js = open(os.path.join(commun.RACINE, "robot", "rendu", "moteur.js"), encoding="utf-8").read()
+        self.assertIn("\\d{1,3}$/.test(m.m) && /^\\d{3}", js)

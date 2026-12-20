@@ -304,15 +304,33 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     from . import chronologie as CH
     if commun.question_a_la_fin(script):
         journal(f"  🔒 question finale ajoutée comme phrase à elle : « {script['question'][:60]} »")
-    for _ in range(2):
-        if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation():
+    # (20/12, Yellowstone r3 : la règle « répétition » a retiré une redite APRÈS la voix → vidéo de 54 s) les redites sont
+    # traitées ICI, avant la durée : la phrase redite est réécrite (ou retirée), puis la durée est complétée
+    from . import regles
+    for _ in range(3):
+        reps = regles.repetitions(script["phrases"])
+        if not reps or simulation():
             break
+        i, j = reps[0]
+        n0 = len(script["phrases"])
         try:
-            avant = len(script["phrases"])
-            controle.controle_texte_ajout(script, articles_, journal)
-            journal(f"  🔒 texte trop court : {len(script['phrases']) - avant} phrase(s) de faits ajoutée(s) avant les images")
+            regles.reparer(script, [dict(regle="repetition", ecran=i, avant=j, message=f"écran {i + 1} : redit l'écran {j + 1}")],
+                           articles_, {}, journal)
         except ia.AucuneIA:
             break
+        if len(script["phrases"]) == n0 and regles.repetitions(script["phrases"]) == reps:
+            break                                        # redite gardée (phrase protégée) : on n'insiste pas
+    for _ in range(3):
+        if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation():
+            break
+        avant = len(script["phrases"])
+        try:
+            controle.controle_texte_ajout(script, articles_, journal)
+        except ia.AucuneIA:
+            break
+        except Exception as e:                           # réponse illisible : nouvel essai au tour suivant
+            journal(f"  🔒 ajout de faits impossible ({str(e)[:80]})")
+        journal(f"  🔒 texte trop court : {len(script['phrases']) - avant} phrase(s) de faits ajoutée(s) avant les images")
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
     CH.alleger_reperes(script, articles_, journal)

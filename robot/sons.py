@@ -131,10 +131,18 @@ SEGMENTS_MAX = 3          # 3 ambiances au plus par vidéo
 FONDU_MUSIQUE = 1.5
 
 
+CATASTROPHE = re.compile(r"\b(?:éruption|explos\w*|catastroph\w*|détrui\w*|destruct\w*|mort[se]?\b|meurent|tu[ée]s?\b|famine|"
+                         r"effondr\w*|ravag\w*|extinction|apocalyp\w*|hiver volcanique|tsunami|séisme|guerre|massacre|pandémie|"
+                         r"épidémie|incendie|anéanti\w*|pulvéris\w*)", re.I)
+
+
 def plan_musical(phrases, debuts, total, humeur="neutre", format_=""):
     """[(humeur, debut, fin)] : un segment par grand chapitre des vidéos des niches (histoire, et_si) ; sinon un seul."""
     if format_ not in ("histoire", "et_si") or not phrases or len(debuts) != len(phrases):
         return [(humeur, 0.0, total)]
+    texte = " ".join(str(p.get("ecrit") or p.get("texte") or "") for p in phrases)
+    if humeur == "joie" and CATASTROPHE.search(texte):
+        humeur = "tension"           # (20/12, Yellowstone : musique joyeuse sur une superéruption et un hiver volcanique)
     try:
         from . import cinema
     except Exception:

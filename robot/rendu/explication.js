@@ -433,7 +433,10 @@ const PLANCHES = {
       cx.restore();
     });
     cx.restore();
-    if (pl.sous) { const a0 = At(pl, "sous", 0.8), s = String(pl.sous), nn = Math.floor(s.length * borne(prog(t, a0, Math.max(0.6, s.length * 0.04))));
+    // (20/12, Yellowstone : « SE RÉVEILLAI », « DE CEND » encore coupés à la fin de la planche) le texte finit de s'écrire
+    // 0,5 s avant la fin de sa planche, même s'il est long ou qu'il arrive tard
+    if (pl.sous) { const a0 = Math.min(At(pl, "sous", 0.8), Math.max(0, (Number(pl.duree) || 99) - 1.4)), s = String(pl.sous),
+      nn = Math.floor(s.length * borne(prog(t, a0, finCompte(pl, a0, Math.max(0.6, s.length * 0.04)))));
       if (t >= a0) { cx.font = "800 42px Poppins"; lignesDe(cx, s.slice(0, nn).toUpperCase(), W - 200).slice(0, 2).forEach((l, i) => texte(cx, l, W / 2, Y + 300 + i * 50, 42, 800, "rgba(255,255,255,.9)")); } }
   },
   question(cx, pl, t) {},

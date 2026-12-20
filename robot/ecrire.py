@@ -315,6 +315,10 @@ def normaliser(d, sujet, format_, qui, journal=print):
     d["humeur"] = familles.humeur(d["famille"], texte_dit, d.get("humeur"))   # jamais de musique joyeuse sur un drame
     if format_ in ("histoire", "et_si") and d["humeur"] == "neutre":   # (12/12) niches : épopée historique, suspense du « Et si »
         d["humeur"] = "epique" if format_ == "histoire" else "tension"
+    if format_ in ("histoire", "et_si") and d["humeur"] == "joie":
+        from .sons import CATASTROPHE                  # (20/12, Yellowstone : musique joyeuse sur une superéruption)
+        if CATASTROPHE.search(texte_dit):
+            d["humeur"] = "tension"
     d["auteur_ia"] = qui
     d["hashtags"] = liste_hashtags(d.get("hashtags"))
     journal(f"  texte écrit par {qui} : {len(phrases)} phrases")

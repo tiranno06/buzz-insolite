@@ -455,6 +455,22 @@ def _nettoyer(pl, forme):
     return out
 
 
+def verbe_conjugue(m):
+    """(20/12) « PROJETTE », « DÉTECTE » : forme conjuguée d'un verbe (Lexique) qui n'est pas aussi un nom ou un adjectif."""
+    from .phonetique import verbes
+    from .chronologie import _nature
+    w = str(m).lower()
+    return w in verbes() and _nature(w) in ("", "VER", "AUX")
+
+
+def chiffre_a_montrer(texte):
+    """(20/12) un chiffre qui compte quelque chose (« 1 000 km³ », « 10 °C », « 3 millions ») — ni une année, ni une date."""
+    t = re.sub(r"\b(?:en|dès|vers|depuis|l'an|année)\s+-?\d{3,4}\b|\b\d{1,2}(?:er)?\s+(?:janvier|février|mars|avril|mai|juin|juillet|"
+               r"août|septembre|octobre|novembre|décembre)\b|\b(?:1[0-9]|20)\d{2}\b", " ", str(texte), flags=re.I)
+    return bool(re.search(r"\d[\d\s\u202f\u00a0]*(?:[.,]\d+)?\s*(?:%|°|km|m\b|kg|t\b|millions?|milliards?|mille|tonnes?|"
+                          r"degrés?|ans?\b|jours?|heures?|mètres?|kilomètres?|morts?|personnes?|habitants?|fois)", t, flags=re.I))
+
+
 def raison_refus(pl, script):
     """None si la planche est sûre, sinon pourquoi elle est refusée."""
     ph = [p["ecrit"] for p in script["phrases"]]
@@ -596,10 +612,14 @@ def raison_refus(pl, script):
     if forme == "mot":
         pl["mots"] = [m for m in pl.get("mots") or [] if _vient_du(m, ici, 1.0) and _plat(m) not in CREUX_MOT
                       and _plat(m) not in LIAISONS and _plat(m) not in VIDES and len(_plat(m)) >= 3]
+        # (20/12, Yellowstone : « PROJETTE », « DÉTECTE AUCUN » en très grand) jamais un verbe conjugué comme mot géant
+        pl["mots"] = [m for m in pl["mots"] if not verbe_conjugue(m)]
         if len(pl["mots"]) == 2 and not _cote_a_cote(pl["mots"], ici):
             pl["mots"] = pl["mots"][:1]               # (17/12) deux mots pris à deux endroits = un seul (le 1er)
         if not pl["mots"]:
             return "mots absents de la phrase"
+        if chiffre_a_montrer(ici):                    # (20/12, Yellowstone : « 1 000 km³ » en petit sous « PROJETTE »)
+            return "mots alors que la phrase a un chiffre à montrer"
         if pl.get("sous") and not _vient_du(pl["sous"], ici, 0.7):
             pl["sous"] = ""
         if pl.get("sous"):                            # (18/12, Lune : « SI LA LUNE DISPARAISSAIT D ») : jamais un bout de mot
@@ -774,7 +794,7 @@ def mots_forts(t, n=2):
 
 # (17/12, Lune et Yellowstone : « SECONDE OCÉANIQUES », « MINUTES STATIONS », « ENVIRON MÈTRE », « MILLÉNAIRES TERRE »,
 # « RACCOURCIT SECONDES » : des mots de temps, de mesure ou des verbes collés au hasard) : jamais ces mots en très grand
-CREUX_MOT = set(("seconde secondes minute minutes heure heures jour jours journee semaine semaines mois annee annees "
+CREUX_MOT = set(("aucun aucune seconde secondes minute minutes heure heures jour jours journee semaine semaines mois annee annees "
                  "decennie decennies siecle siecles millenaire millenaires million millions milliard milliards environ "
                  "presque legerement probablement progressivement partiellement constamment rapidement lentement "
                  "instantanement soudain soudainement finalement scientifiques modeles experiences chercheurs "
@@ -988,6 +1008,8 @@ def secours(script):
             if pl.get("nom") and not re.search(r"\b" + re.escape(_plat(pl["nom"])) + r"\b", _plat(t)):
                 sujet = [w for w in MO._propres(str(script.get("titre") or "")) if re.search(r"\b" + re.escape(_plat(w)) + r"\b", _plat(t))]
                 pl["nom"] = (sujet or [""])[0]          # (« Scandale », mot du titre, pris pour le nom de la puce)
+        if pl is None and chiffre_a_montrer(t):         # (20/12, Yellowstone : « 1 000 km³ », « 10 °C » sous des mots seuls)
+            pl = planche_chiffre(t)
         if pl is None and du:
             pl = dict(forme="duree", nom=qui_, role=role_, valeur=du.group(0), texte="")
         if pl is None and qui_ and (action or role_):
@@ -1069,11 +1091,38 @@ def infos_propres(infos, phrase):
     return out
 
 
+NOMBRE_UNITE = re.compile(r"(?<![\d,])-?(?:\d{1,3}(?:[\s\u202f\u00a0]\d{3})+|\d+)(?:[.,]\d+)?\s*(?:%|°\s?C|°|km[²³]?|m[²³]?\b|kg|t\b|"
+                          r"millions?|milliards?)?", re.I)
+
+
+def planche_chiffre(t):
+    """(20/12) le chiffre de la phrase en grand compteur, avec ce qu'il compte (« 1 000 km³ » + « de cendres et de roches ») ;
+    None si rien de sûr."""
+    from .coherence import en_chiffres
+    te = en_chiffres(t)
+    for m in NOMBRE_UNITE.finditer(te):
+        v = m.group(0).strip()
+        if not re.search(r"\d", v) or (re.fullmatch(r"(?:1[0-9]|20)\d{2}", v) and not m.group(0).strip().endswith(("%", "C"))):
+            continue                                    # jamais une année
+        suite = _morceau(te, m.end(), 4)
+        info = infos_propres([dict(valeur=v, texte=suite)], te)
+        if info:
+            if re.search(r"\b(?:chut\w*|baiss\w*|diminu\w*|perd\w*|recul\w*|plong\w*)\s+(?:\w+\s+)?(?:de\s+)?$", te[:m.start()], re.I) \
+                    and not info[0]["valeur"].startswith("-"):
+                info[0]["valeur"] = "-" + info[0]["valeur"]          # « chuter de 10 °C » → −10 °C
+            info[0]["valeur"] = re.sub(r"(?<![\d,.])(\d)(?=(?:\d{3})+(?!\d))", r"\1 ", info[0]["valeur"])   # 1000 → 1 000
+            titre = " ".join(w for w in (expression_forte(te) or []) if not verbe_conjugue(w)).upper()
+            if titre and all(_plat(w) in _plat(info[0].get("texte") or "") for w in titre.split()):
+                titre = ""                                          # (« PERSONNES » au-dessus de « 3 millions de personnes »)
+            return dict(forme="chiffres", titre=titre[:26], infos=info[:1])
+    return None
+
+
 def planche_mot(t):
     """Planche sûre : les mots forts de la phrase en très grand, un par un, et un bout de la phrase dessous."""
     noms = personnes_de(t)
     mots = ([noms[0].split()[-1]] if noms else []) or expression_forte(t) \
-        or [w for w in mots_forts(t, 2) if _mot_fort(w)][:1] or [t.split()[0] if t.split() else "…"]
+        or [w for w in mots_forts(t, 2) if _mot_fort(w) and not verbe_conjugue(w)][:1] or [t.split()[0] if t.split() else "…"]
     sous = ""
     if mots:
         i = t.find(mots[-1])
