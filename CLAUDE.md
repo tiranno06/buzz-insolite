@@ -2681,3 +2681,9 @@ le MÊME modèle, modèle après modèle (4 modèles Gemini, Groq, OpenRouter), 
 jamais été appelé (0 appel). `ia.demander_json` : 1er tour, un fournisseur saturé est laissé pour la fin et on passe AUSSITÔT au
 suivant ; 2e tour, seulement les saturés, après une pause de 20 s, avec les attentes habituelles. Une limite du JOUR ou un
 modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.py`.
+- **Suite (20/12, 4e arrêt de Rome empire, toujours « aucun modèle libre » sans qu'aucun modèle soit essayé)** : le refus
+  « requête trop longue » de Groq (413) finit par « Upgrade to Dev Tier… /settings/billing » → `_mort` le prenait pour un
+  abonnement manquant et mettait Groq de côté pour TOUTE la fabrication (juste après qu'il avait écrit le récit). Un 413 ne
+  met plus rien de côté (`ia._trop_long`) ; la réponse demandée est plafonnée à la limite donnée (réécriture : 12 000 jetons
+  > 8 000 par minute chez Groq). Chaque mise de côté garde sa raison (`ia.RAISONS`, `ia.etat()`), écrite dans le message
+  « aucun modèle libre » et dans le journal (lecteur, réécriture). Tests : `TestGroqTropLong`.

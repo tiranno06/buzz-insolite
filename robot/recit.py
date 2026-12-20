@@ -297,7 +297,7 @@ def lire(script, journal=print):
         d, qui = ia.demander_json(CONSIGNE_LECTEUR, entree, temperature=0.2, max_tokens=2000,
                                   journal=lambda *a: None, grand=True, seulement_grands=True)
     except ia.AucuneIA:
-        journal("  📖 lecteur indisponible (aucune grande IA libre)")
+        journal(f"  📖 lecteur indisponible (aucune grande IA libre : {ia.etat()[:400]})")
         return None
     try:
         note = float(d.get("note"))
@@ -355,7 +355,7 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
             if qui_rate and qui_rate not in exclure:
                 exclure.append(qui_rate)
     if nouveau is None:
-        journal(f"  ✍️ réécriture impossible ({erreur[:100]}) : version précédente gardée")
+        journal(f"  ✍️ réécriture impossible ({erreur[:400]}) : version précédente gardée")
         return None
     nouveau["_recit"] = script.get("_recit") or {}
     if script.get("_squelette"):

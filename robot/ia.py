@@ -73,7 +73,28 @@ def limite_minute(bas):
     return bool(m) and (float(m.group(1)) / (1000 if m.group(2) == "ms" else 1)) < 180
 
 
+RAISONS = {}                           # (20/12) fournisseur ou « fournisseur:modèle » → pourquoi il est mis de côté
+
+
+def etat():
+    """(20/12) Pourquoi aucun modèle n'a été essayé : fournisseurs et modèles mis de côté, avec la raison (pour le journal)."""
+    out = [f"{f} mis de côté ({RAISONS.get(f, '?')[:90]})" for f in sorted(_SAUTES)]
+    out += [f"{f}:{m} écarté ({RAISONS.get(f + ':' + m, '?')[:70]})" for f, m in sorted(_MORTS)]
+    return " ; ".join(out)[:900] or "aucun fournisseur ni modèle mis de côté"
+
+
+def _trop_long(code, bas):
+    """(20/12, Rome empire arrêtée 4 fois) le refus « requête trop longue » de Groq (413) finit par « Upgrade to Dev Tier…
+    /settings/billing » : ce n'est PAS un abonnement manquant, juste une demande trop grosse pour la minute."""
+    return code == 413 or "too large" in bas or "reduce your message" in bas
+
+
 def _mort(fourn, modele, code, corps):
+    bas0 = corps.lower()
+    if code in (401, 402, 403) or code == 429 or (code in (400, 404) and any(m in bas0 for m in RETIRE)):
+        RAISONS[fourn if code in (401, 402, 403) else f"{fourn}:{modele}"] = f"{code} {corps[:160]}"
+    if _trop_long(code, bas0):
+        return
     if code in (400, 404) and any(m in corps.lower() for m in RETIRE):
         _MORTS.add((fourn, modele))
     bas = corps.lower()
@@ -83,6 +104,7 @@ def _mort(fourn, modele, code, corps):
     if code == 429 and fourn in ("gemini", "groq") and ("quota" in bas or "billing" in bas) and not limite_minute(bas):
         par_jour = True        # Gemini, quota épuisé : « check your plan and billing details » (429), PAR MODÈLE, pas un abonnement
     if code in (401, 402, 403) or (code != 429 and ("billing" in bas or "subscription" in bas)):
+        RAISONS[fourn] = f"{code} {corps[:160]}"
         _SAUTES.add(fourn)
     if par_jour:
         JOUR_VU.add(fourn)
@@ -94,6 +116,7 @@ def _mort(fourn, modele, code, corps):
         if fourn in ("gemini", "groq", "github", "cerebras", "sambanova"):     # limite du jour comptée PAR MODÈLE
             _MORTS.add((fourn, modele))
         else:
+            RAISONS[fourn] = f"{code} {corps[:160]}"
             _SAUTES.add(fourn)
 
 
@@ -389,6 +412,9 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                         corps = e.read()[:2500].decode("utf-8", "ignore"); bas = corps.lower()
                         derniere = f"{fourn} {modele} {e.code} : {corps[:200]}"
                         _mort(fourn, modele, e.code, corps)
+                        lim = re.search(r"limit\D{0,12}(\d{3,7})\D{1,20}requested", bas)
+                        if _trop_long(e.code, bas) and lim and max_tokens > int(lim.group(1)) * 0.5 and essai < 2:
+                            max_tokens = max(1500, int(int(lim.group(1)) * 0.45))   # (20/12) réponse plafonnée à la limite
                         court = texte_trop_long(e.code, bas, msgs)
                         if court is not None and essai < 2:          # (16/12) Groq : « Request too large… Limit 8000, Requested 11234 »
                             msgs = court; continue
@@ -421,6 +447,8 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                 journal(f"  IA {fourn} saturée un moment ({derniere[:120]}) : les autres d'abord")
             else:
                 journal(f"  IA {fourn} indisponible ({derniere[:160]}) : IA suivante")
+    if derniere.startswith("aucun modèle libre"):
+        derniere = f"aucun modèle libre en ce moment (limites atteintes ou modèles écartés pour ce passage : {etat()})"
     raise AucuneIA(derniere)
 
 
