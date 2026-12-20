@@ -112,7 +112,7 @@ class TestJsonMalFormeGroq(unittest.TestCase):
         n = []
 
         def appel(fourn, modele, *a, **k):
-            n.append(1)
+            n.append(k.get("json_libre"))
             if len(n) == 1:
                 raise _refus(400, '{"error":{"message":"Failed to validate JSON. Please adjust your prompt. See '
                                   "'failed_generation' for more details.\"}}")
@@ -121,7 +121,7 @@ class TestJsonMalFormeGroq(unittest.TestCase):
         with mock.patch.object(ia, "ordre_des_essais", return_value=[("groq", "openai/gpt-oss-120b")]), \
                 mock.patch.object(ia, "_appel", side_effect=appel):
             d, qui = ia.demander_json("c", "t", journal=lambda *a: None)
-        self.assertEqual(len(n), 2)
+        self.assertEqual(n, [False, True])                 # 2e essai sans le mode JSON du fournisseur
         self.assertEqual(d, {"ok": True})
 
 

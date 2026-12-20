@@ -2690,6 +2690,7 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
 - **5e arrêt (20/12) : OVH n'avait JAMAIS été appelé sur GitHub** : creer.yml pose `SIMULATION: 0` et ia.py testait
   `not os.environ.get("SIMULATION")` (« 0 » = texte non vide = vrai) → OVH coupé ET la liste officielle des modèles jamais lue
   (modèles préférés retirés essayés tels quels, ex. gemini-2.5-flash 404). `ia.simulation()` : seul SIMULATION=1 compte (comme
-  `commun.simulation`). Groq « Failed to validate JSON » (400, JSON mal formé au hasard) = un 2e essai ; un refaire dont la
+  `commun.simulation`). Groq « Failed to validate JSON » (400 : il refuse SA PROPRE réponse, à chaque essai) = nouvel essai SANS le mode JSON du
+  fournisseur (`_appel(json_libre=True)`, le JSON est retrouvé dans le texte par `lire_json`) ; un refaire dont la
   réécriture du texte n'a aucune IA (`refaire.preparer`) passe par `avec_ia` puis la file d'attente (avant : tâche plantée).
   Tests : `TestSimulationZero`, `TestJsonMalFormeGroq`, `TestRefaireSansIA`.

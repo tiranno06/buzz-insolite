@@ -286,10 +286,12 @@ def lire_json(texte):
     raise ValueError("pas de JSON dans la réponse")
 
 
-def _appel(fourn, modele, messages, temperature, max_tokens, timeout=180):
+def _appel(fourn, modele, messages, temperature, max_tokens, timeout=180, json_libre=False):
     F = FOURNISSEURS[fourn]
     corps = {"model": modele, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
-    if fourn in ("mistral", "groq", "gemini"):
+    # (20/12) json_libre : sans le « mode JSON » du fournisseur (Groq refusait SA PROPRE réponse, « Failed to validate JSON »,
+    # à chaque essai) ; le JSON est alors retrouvé dans le texte par `lire_json`
+    if fourn in ("mistral", "groq", "gemini") and not json_libre:
         corps["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(F["url"].format(**os.environ), data=json.dumps(corps).encode(), method="POST",
                                  headers=entetes(fourn))
@@ -407,12 +409,14 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
             sature = False
             for modele in restants:
                 msgs = messages
+                json_libre = False
                 for essai in range(3):
                     reste = fin - time.time()
                     if reste < 15:
                         raise AucuneIA(f"temps écoulé ({derniere[:120]})")
                     try:
-                        rep = _appel(fourn, modele, msgs, temperature, max_tokens, timeout=min(180, max(15, reste)))
+                        rep = _appel(fourn, modele, msgs, temperature, max_tokens, timeout=min(180, max(15, reste)),
+                                     json_libre=json_libre)
                         UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
                         return _objet(lire_json(rep)), f"{fourn}:{modele}"
                     except urllib.error.HTTPError as e:
@@ -422,8 +426,9 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                         lim = re.search(r"limit\D{0,12}(\d{3,7})\D{1,20}requested", bas)
                         if _trop_long(e.code, bas) and lim and max_tokens > int(lim.group(1)) * 0.5 and essai < 2:
                             max_tokens = max(1500, int(int(lim.group(1)) * 0.45))   # (20/12) réponse plafonnée à la limite
-                        if e.code == 400 and ("failed to validate json" in bas or "failed_generation" in bas) and essai < 1:
-                            continue                     # (20/12) Groq : JSON mal formé par le modèle, au hasard : un 2e essai
+                        if e.code == 400 and ("failed to validate json" in bas or "failed_generation" in bas) and essai < 2:
+                            json_libre = True            # (20/12) Groq refuse sa propre réponse : 2e essai SANS le mode JSON
+                            continue
                         court = texte_trop_long(e.code, bas, msgs)
                         if court is not None and essai < 2:          # (16/12) Groq : « Request too large… Limit 8000, Requested 11234 »
                             msgs = court; continue
