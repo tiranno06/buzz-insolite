@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-20T12:51:46+01:00",
+   "niveau": "info",
+   "texte": "🔁 « La chute de l'Empire romain » refaite (tout) : note 49/100, corrige : « Refaite avec les 3 portes du 20/12 (texte verrouillé, story-board vérifié, contrôle final juste) » — l'ancienne version est remplacée"
+  },
+  {
    "date": "2026-12-20T12:09:17+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, openrouter, mistral ; voient : gemini, openrouter, mistral)."
