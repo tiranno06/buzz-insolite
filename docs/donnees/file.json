@@ -793,11 +793,11 @@
    "apercu": "donnees/storyboards/20261217-204820-1-r2.json"
   },
   {
-   "id": "20261217-191043-1-r2",
-   "tag": "v-20261217-191043-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-191043-1-r2/buzz-20261217-191043-1-r2.mp4",
-   "titre": "Et si Yellowstone explosait ?",
-   "accroche": "ET SI YELLOWSTONE EXPLOSAIT ?",
+   "id": "20261217-191043-1-r3",
+   "tag": "v-20261217-191043-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261217-191043-1-r3/buzz-20261217-191043-1-r3.mp4",
+   "titre": "Et si le supervolcan de Yellowstone se réveillait ?",
+   "accroche": "Imagine le réveil brutal du supervolcan le plus surveillé au monde !",
    "sujet_id": "et_si-e97d927603",
    "sujet": "Et si le supervolcan de Yellowstone se réveillait ?",
    "buzz": {
@@ -806,14 +806,15 @@
     "commentaires": null,
     "score": null
    },
-   "description": "Et si le supervolcan de Yellowstone se réveillait soudainement ? Voici le scénario choc ! 🌋",
-   "question": "Et toi, tu ferais quoi si le ciel devenait noir ?",
+   "description": "Découvre les conséquences d'une superéruption à Yellowstone, de l'effondrement de la caldeira jusqu'au redoutable hiver volcanique planétaire.",
+   "question": "Penses-tu que l'humanité pourrait surmonter un tel hiver volcanique ?",
    "hashtags": [
+    "#yellowstone",
     "#etsi",
     "#science",
     "#apprendresurtiktok"
    ],
-   "duree": 63.0,
+   "duree": 54.8,
    "sources": [
     {
      "media": "Wikipédia",
@@ -839,39 +840,34 @@
    "verification": null,
    "verifie": true,
    "credits": [
-    "Rhododendrites / Wikimedia Commons, CC BY-SA 4.0",
-    "Wikipédia, article « Séisme »",
     "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
    ],
    "style": "anime",
    "extraits_perdus": 0,
    "regles_non_respectees": [
+    "vidéo de 54 s : il faut PLUS d'1 minute",
     "pictogramme 🌋 4 fois"
    ],
-   "ecrans_illustres": 15,
-   "ecrans_total": 15,
+   "ecrans_illustres": 11,
+   "ecrans_total": 11,
    "format": "et_si",
    "voix": "qwen-epique",
-   "lieu": "Parc national de Yellowstone, États-Unis",
-   "humeur": "tension",
+   "lieu": "",
+   "humeur": "joie",
    "categorie": "et_si",
    "texte": [
     "Et si le supervolcan de Yellowstone se réveillait ?",
-    "Le volcan est dans le Wyoming, aux États-Unis.",
-    "Une seconde plus tard, la roche fondue sous la caldeira ferait monter la pression magmatique.",
-    "Au bout de 10 minutes, l'Institut d'études géologiques des États-Unis détecterait des secousses anormales.",
-    "Après 1 heure, les capteurs enregistreraient plus de 2 000 tremblements de terre.",
-    "Au bout de 6 heures, la température atteindrait 1 700 °C en profondeur.",
-    "Après 12 heures, la pression franchirait le seuil extrême de 36 000 atmosphères.",
-    "Au bout d'un jour, la croûte terrestre céderait spontanément sous ce choc colossal.",
-    "En 2 jours, une superéruption de niveau 8 expulserait du matériel dans le ciel.",
-    "Au bout de 3 jours, 1 000 km³ de cendres recouvriraient entièrement la zone.",
-    "Après 1 semaine, une couche de 1 cm d'épaisseur s'étendrait sur l'ensemble des États-Unis.",
-    "Au bout d'un mois, les gaz et les poussières bloqueraient la lumière du Soleil.",
-    "Après 1 an, ces particules provoqueraient des effets climatiques majeurs sur toute la planète.",
-    "Le dernier séisme fort sur le site a eu lieu en 2014.",
-    "Rassure-toi, la dernière éruption majeure remonte à 640 000 ans.",
-    "Et toi, tu ferais quoi si le ciel devenait noir ? Dis-le en commentaire !"
+    "Dès les premières secondes, la pression magmatique accumulée fracture violemment la croûte terrestre du Wyoming.",
+    "Le toit de la gigantesque chambre magmatique s'effondre alors d'un coup dans le gouffre.",
+    "Des coulées de débris incandescents pulvérisent instantanément le parc national sur des dizaines de kilomètres.",
+    "En quelques jours, l'explosion projette plus de 1 000 km³ de cendres et de roches.",
+    "Ce gigantesque nuage volcanique s'étend rapidement et recouvre une grande partie du continent américain.",
+    "L'épaisse couche de poussière détruit immédiatement la faune, la végétation et les réseaux électriques.",
+    "Au bout de quelques mois, les particules en suspension obscurcissent durablement le rayonnement solaire planétaire.",
+    "Selon le Synchrotron européen de Grenoble, la température mondiale pourrait alors chuter de 10 °C.",
+    "Cet hiver volcanique persisterait durant une décennie entière à travers toute la Terre.",
+    "Heureusement, l'Institut d'études géologiques des États-Unis ne détecte aucun signe d'une éruption imminente.",
+    "Penses-tu que l'humanité pourrait surmonter un tel hiver volcanique ? Dis-le en commentaire !"
    ],
    "famille": "science",
    "histoire": {
@@ -885,80 +881,34 @@
    "conflits": [],
    "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-19T22:07:42+01:00",
+   "cree_le": "2026-12-20T12:08:31+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 10,
-     "refus": 4,
-     "erreurs": 7
+     "appels": 9,
+     "refus": 3,
+     "erreurs": 17
     },
     "groq": {
-     "appels": 15,
-     "refus": 6,
-     "erreurs": 1,
-     "restant_demandes": "97",
-     "limite_demandes": "100",
-     "restant_mots": "7435"
-    },
-    "openrouter": {
-     "appels": 0,
-     "refus": 8,
-     "erreurs": 4
-    },
-    "sambanova": {
-     "appels": 0,
-     "refus": 0,
-     "erreurs": 2
-    },
-    "mistral": {
-     "appels": 0,
-     "refus": 12,
+     "appels": 5,
+     "refus": 3,
      "erreurs": 0,
-     "restant_minute": "0"
+     "restant_demandes": "17",
+     "limite_demandes": "100",
+     "restant_mots": "5501"
     }
    },
-   "fabrication_s": 5260,
+   "fabrication_s": 2297,
    "controles": {
-    "note": 30,
+    "note": 49,
     "lignes": [
      {
-      "niveau": "voix",
-      "ecran": 16,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 4,
-      "prises": 6,
-      "solution": "phrase simplifiée puis refaite"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 23,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 4,
-      "prises": 6,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "video",
+      "niveau": "texte",
       "ecran": null,
-      "gravite": "grave",
-      "probleme": "vidéo de 56 s : pas plus d'1 minute (pas payée par TikTok)",
+      "gravite": "moyen",
+      "probleme": "lecteur (gemini:gemini-3.8-flash) : 8.5/10",
       "corrige": true,
       "essais": 1,
-      "solution": "2 phrase(s) de faits ajoutée(s)"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 28,
-      "gravite": "grave",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 2,
-      "prises": 6,
-      "solution": "phrase simplifiée puis refaite"
+      "solution": ""
      },
      {
       "niveau": "regles",
@@ -966,72 +916,46 @@
       "gravite": "grave",
       "probleme": "pictogramme 🌋 4 fois",
       "corrige": false,
-      "essais": 1,
+      "essais": 2,
       "code": "emoji_repete"
      }
     ],
     "sautes": [],
     "corriges": 1,
-    "restants": 4,
-    "graves_restants": 4
+    "restants": 1,
+    "graves_restants": 1
    },
    "reprises": 0,
-   "preuves": [
-    {
-     "ecran": 2,
-     "page": "https://commons.wikimedia.org/?curid=196711190",
-     "licence": "CC BY-SA 4.0",
-     "auteur": "Rhododendrites",
-     "titre": "",
-     "credit": "Rhododendrites / Wikimedia Commons, CC BY-SA 4.0",
-     "releve_le": "2026-12-19T22:07:42+01:00"
-    },
-    {
-     "ecran": 14,
-     "page": "https://commons.wikimedia.org/wiki/Fichier%3ASeisme_mexico.jpg",
-     "licence": "",
-     "auteur": "",
-     "titre": "",
-     "credit": "Wikipédia, article « Séisme »",
-     "releve_le": "2026-12-19T22:07:42+01:00"
-    }
-   ],
-   "couverture_ms": 62733,
+   "preuves": [],
+   "couverture_ms": 54567,
    "durees": {
-    "texte": 100,
-    "images": 5,
-    "voix": 948,
-    "montage": 250,
-    "controle_final": 3736,
-    "regles": 161,
-    "chef": 11,
+    "texte": 146,
+    "images": 257,
+    "voix": 419,
+    "montage": 244,
+    "controle_final": 961,
+    "regles": 453,
+    "chef": 23,
     "reparation": 0,
-    "rangement": 38
+    "rangement": 37
    },
    "refaite": {
-    "de": "20261217-191043-1-r1",
+    "de": "20261217-191043-1-r2",
     "etape": "tout",
-    "remarque": "Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte)"
+    "remarque": "Refaite avec les 3 portes du 20/12 (texte verrouillé, story-board vérifié, contrôle final juste)"
    },
    "pire": [],
    "avis": [
-    "à 27.6 s : « TERRESTRE » passe sous les boutons de TikTok (à droite)",
-    "à 3.7 s : « ÉTATS-UNIS » passe sous les boutons de TikTok (à droite)",
-    "à 44.7 s : « POUSSIÈRES » passe sous les boutons de TikTok (à droite)",
-    "à 51.3 s : « Dis-le en commentaire 👇 » et « SÉISME » se chevauchent",
-    "à 51.3 s : « Tu ferais quoi si le ciel deve » et « SÉISME » se chevauchent",
-    "écran 10 : « 1 000 » — Grands nombres : utilisez des espaces insécables. (« 1 000 » ?) (contrôle à l'essai)",
-    "écran 15 : « 640 000 » — Grands nombres : utilisez des espaces insécables. (« 640 000 » ?) (contrôle à l'essai)",
-    "écran 2 : 9 repères de temps (une seconde, une heure, un jour…) : 6 au plus, et seulement ceux que les sources donnent ; regroupe les étapes (« dans les jours qui suivent », « des années plus tard »)",
-    "écran 5 : « 2 000 » — Grands nombres : utilisez des espaces insécables. (« 2 000 » ?) (contrôle à l'essai)",
-    "écran 6 : « 1 700 » — Grands nombres : utilisez des espaces insécables. (« 1 700 » ?) (contrôle à l'essai)",
-    "écran 7 : « 36 000 » — Grands nombres : utilisez des espaces insécables. (« 36 000 » ?) (contrôle à l'essai)"
+    "à 1.2 s : « SUPERVOLCAN » passe sous les boutons de TikTok (à droite)",
+    "à 18.3 s : « PROJETTE » passe sous les boutons de TikTok (à droite)",
+    "à 32.2 s : « SOLAIRE » passe sous les boutons de TikTok (à droite)",
+    "écran 5 : « 1 000 » — Grands nombres : utilisez des espaces insécables. (« 1 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
    "statut": "a_verifier",
-   "refaite_de": "20261217-191043-1-r1",
-   "apercu": "donnees/storyboards/20261217-191043-1-r2.json"
+   "refaite_de": "20261217-191043-1-r2",
+   "apercu": "donnees/storyboards/20261217-191043-1-r3.json"
   },
   {
    "id": "20261216-132912-1-r2",
