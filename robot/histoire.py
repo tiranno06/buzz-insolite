@@ -438,6 +438,29 @@ def pas_de_passe(cartes, script, sujet=None, journal=print):
     return sorted(out, key=lambda c: c["phrases"][0])
 
 
+def sans_retour(cartes, script, sujet=None, journal=print):
+    """(20/12, Chute de Rome r3 : « 476 » puis « L'autorité centrale s'effondre… » sur une carte de 460) le récit avance dans
+    le temps : une carte dont aucune phrase ne dit d'année ne revient jamais avant la carte précédente (l'accroche et la
+    question, qui montrent l'ensemble, ne comptent pas)."""
+    ph = script.get("phrases") or []
+    n = len(ph)
+    plus_tard = None
+    out = []
+    for c in sorted(cartes, key=lambda c: (c.get("phrases") or [0])[0]):
+        an, ks = c.get("annee"), c.get("phrases") or []
+        if not isinstance(an, int) or c.get("accroche") or not ks or ks[0] == 0 or ks[-1] >= n - 1:
+            out.append(c); continue
+        datee = any(annees_effectives(ph[k].get("ecrit") or "") for k in ks if k < n)
+        if not datee and plus_tard is not None and an < plus_tard - ECART_PASSE:
+            journal(f"  🗺️ carte de {nom_annee(an)} après celle de {nom_annee(plus_tard)} : avancée à {nom_annee(plus_tard)}")
+            c = dict(c, annee=plus_tard, carte=F.annee_proche(plus_tard), fleches=[], etiquette="",
+                     territoires=_territoires_a(plus_tard, c.get("territoires"), sujet))
+            an = plus_tard
+        plus_tard = an if plus_tard is None else max(plus_tard, an)
+        out.append(c)
+    return out
+
+
 def _vide(c):
     return not (c.get("territoires") or c.get("villes") or c.get("fleches") or c.get("pays"))
 
@@ -960,6 +983,7 @@ def realiser(script, articles=(), journal=print, sujet=None):
     cartes = couvrir(cartes, script, sujet)
     cartes = pas_d_avenir(cartes, script, journal)
     cartes = pas_de_passe(cartes, script, sujet, journal)
+    cartes = sans_retour(cartes, script, sujet, journal)
     cartes = remplir_vides(cartes, script, sujet, journal)
     try:
         franciser(cartes, journal)

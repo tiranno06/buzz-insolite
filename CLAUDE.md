@@ -2666,3 +2666,11 @@ Banc d'essai : `tests/test_portes_20_12.py` (vrais textes dans `tests/donnees/re
   4) sous-titres « 1 | 000 km³ » → jamais de coupe au milieu d'un nombre (`groupes`, moteur.js) ; 5) musique « joie » sur une
   superéruption → `sons.CATASTROPHE` : jamais joyeux dans les niches quand le texte parle d'éruption, destruction, morts…
   (ecrire, `plan_musical`, `monter_anime`). Tests : `TestYellowstoneR3` (`tests/test_portes_20_12.py`).
+- **Chute de Rome refaite avec les 3 portes (20/12, 66 s, 49/100)** : texte réécrit 2 fois par une grande IA (6,5 → 8,5/10), 2 faits
+  ajoutés AVANT les images, cartes et années justes, empire qui se divise puis tombe. Défauts : 1) « frise 100 – 535 alors que le
+  récit va de 376 à 535 » — FAUX défaut, Trajan (vers 117) est raconté → `regles.frise_et_horloge` compte les années des règnes
+  nommés (`annees_effectives`) ; 2) accroche « EMPIRE GEANT » → `verrouiller_texte` remet les accents de l'accroche et du titre
+  (`phonetique.avec_accents`), la règle « accroche » essaie d'abord les accents ; 3) horloge 476 puis 460 → `histoire.sans_retour`
+  (une carte sans année dite ne revient jamais avant la précédente) ; 4) médaillon « L » pour « L'autorité centrale »
+  → `plans_histoire.nom_commun_elide` ; 5) titre coupé « La chute de l' / Empire » → `marques` (moteur.js) colle le mot élidé au
+  mot surligné. Tests : `TestChuteDeRomeR3`.

@@ -237,3 +237,37 @@ class TestYellowstoneR3(unittest.TestCase):
     def test_sous_titres_jamais_au_milieu_d_un_nombre(self):
         js = open(os.path.join(commun.RACINE, "robot", "rendu", "moteur.js"), encoding="utf-8").read()
         self.assertIn("\\d{1,3}$/.test(m.m) && /^\\d{3}", js)
+
+
+class TestChuteDeRomeR3(unittest.TestCase):
+    """(20/12) Chute de Rome refaite : 49/100 pour une frise juste (Trajan), « GEANT » sans accent, horloge 476 → 460,
+    médaillon « L » pour « L'autorité »."""
+
+    def test_frise_compte_les_regnes(self):
+        ph = ["Un empire colossal.", "Sous le règne de Trajan au IIe siècle, l'empire atteint sa plus grande extension.",
+              "En 376, des Goths franchissent le Danube.", "En 535, Justinien tente une reconquête.", "Et toi ?"]
+        sc = dict(phrases=[dict(ecrit=p) for p in ph],
+                  animation=dict(frise=dict(debut=100, fin=535, debut_txt="100", fin_txt="535")))
+        self.assertEqual(regles.frise_et_horloge(sc), [])
+
+    def test_accroche_accents(self):
+        from robot.phonetique import avec_accents, charger
+        if not charger()[1]:
+            self.skipTest("Lexique absent")
+        self.assertEqual(avec_accents("EFFONDREMENT D'UN EMPIRE GEANT"), "EFFONDREMENT D'UN EMPIRE GÉANT")
+
+    def test_la_carte_ne_recule_pas(self):
+        from robot import histoire as H
+        ph = ["Accroche.", "En 476, Odoacre dépose Romulus Augustule.", "L'autorité centrale s'effondre.", "En 535, Justinien.", "Et toi ?"]
+        cartes = [dict(phrases=[1], annee=476, territoires=[]), dict(phrases=[2], annee=460, territoires=[]),
+                  dict(phrases=[3], annee=535, territoires=[])]
+        with mock.patch.object(H, "_territoires_a", lambda a, t, s: t), mock.patch.object(H.F, "annee_proche", lambda a: a):
+            out = H.sans_retour(cartes, dict(phrases=[dict(ecrit=p) for p in ph]), journal=lambda *a: None)
+        self.assertEqual([c["annee"] for c in out], [476, 476, 535])
+
+    def test_l_autorite_n_est_pas_une_personne(self):
+        from robot import plans_histoire as P
+        if not P.nom_commun_elide("L'autorité") and not __import__("robot.chronologie").chronologie._nature("autorité"):
+            self.skipTest("Lexique absent")
+        self.assertEqual(P.sujet("L'autorité centrale s'effondre face aux royaumes germaniques."), "")
+        self.assertEqual(P.sujet("Odoacre dépose le jeune empereur."), "Odoacre")

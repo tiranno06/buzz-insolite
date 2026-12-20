@@ -302,6 +302,10 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     - la vidéo dure 61 s au moins à l'estimation : sinon des faits des sources sont ajoutés MAINTENANT (avant, ils étaient
       ajoutés après le dessin et décalaient toutes les images d'une phrase)."""
     from . import chronologie as CH
+    from .phonetique import avec_accents
+    for champ in ("accroche", "titre"):                 # (20/12, Chute de Rome : « EFFONDREMENT D'UN EMPIRE GEANT »)
+        if script.get(champ):
+            script[champ] = avec_accents(script[champ])
     if commun.question_a_la_fin(script):
         journal(f"  🔒 question finale ajoutée comme phrase à elle : « {script['question'][:60]} »")
     # (20/12, Yellowstone r3 : la règle « répétition » a retiré une redite APRÈS la voix → vidéo de 54 s) les redites sont

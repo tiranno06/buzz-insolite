@@ -146,11 +146,13 @@ def frise_et_horloge(script):
     """(16/12, vidéo de Rome : frise « 390 av. J.-C. – 390 », horloge « 31 av. J.-C. » pendant « en -32 », « 264 » pendant
     la fondation de l'Empire) : la frise va de la 1re à la dernière année RACONTÉE, et pendant chaque phrase datée l'horloge
     montre l'année DITE."""
-    from .histoire import annees_dites, nom_annee
+    from .histoire import annees_dites, annees_effectives, nom_annee
     anim = script.get("animation") or {}
     ph = script.get("phrases") or []
     dites = [(annees_dites(p.get("ecrit")) or [None])[0] for p in ph]
-    vues = [a for a in dites if isinstance(a, int)]
+    # (20/12, Chute de Rome : « Sous le règne de Trajan au IIe siècle » fait partie du récit : la frise qui part de 100 était
+    # juste et la règle la disait fausse → 49/100) les années des règnes nommés comptent aussi
+    vues = [a for p in ph for a in (annees_effectives(p.get("ecrit"))[:1]) if isinstance(a, int)]
     out = []
     fr = anim.get("frise") if isinstance(anim.get("frise"), dict) else None
     if fr and len(vues) >= 2 and isinstance(fr.get("debut"), int) and isinstance(fr.get("fin"), int):
@@ -524,7 +526,11 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             journal(f"  règle « titre », écran {i + 1} : « {ph[i]['ecran']} » retiré")
             ph[i]["ecran"] = ""; ph[i].pop("_sig", None); images_.add(i)
         elif r == "accroche":
-            script["accroche"] = accroche_de_secours(script.get("titre")); champs.add("accroche")
+            from .phonetique import avec_accents       # (20/12, Chute de Rome : « EMPIRE GEANT » : seul l'accent manquait)
+            corrigee = avec_accents(script["accroche"])
+            script["accroche"] = corrigee if corrigee != script["accroche"] and not _accroche_fautive(corrigee, script.get("titre", "")) \
+                else accroche_de_secours(script.get("titre"))
+            champs.add("accroche")
         elif r == "texte_non_verifie":                       # nouvel essai de vérification des faits
             avant = [p.get("ecrit") for p in ph]
             ecrire.verifier(script, articles, journal)

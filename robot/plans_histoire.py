@@ -1047,6 +1047,16 @@ def sans_debut(texte):
     return t
 
 
+def nom_commun_elide(nom):
+    """(20/12, Chute de Rome : « L'autorité centrale s'effondre » → médaillon « L » de la personne « L'autorité ») un mot
+    élidé (« L'autorité », « L'armée », « D'immenses ») suivi d'un nom commun connu n'est pas un nom de personne."""
+    m = re.match(r"^[LlDd]['’](\w+)", str(nom or ""))
+    if not m:
+        return False
+    from .chronologie import _nature
+    return _nature(m.group(1).lower()) in ("NOM", "ADJ", "VER")
+
+
 def sujet(texte, dernier=""):
     """(14/12, vidéo des Mongols : « ses cavaliers rasent Samarcande » faisait de Samarcande le « chef » qui meurt ensuite)
     La PERSONNE sujet de la phrase : un nom propre en tête (après « En 1206, », « Puis »…), « son général Djébé »,
@@ -1061,7 +1071,8 @@ def sujet(texte, dernier=""):
         return m.group(1)
     m = re.match(nom + r"(?:,\s+(?:son|sa|leur|le|la|l'|un|une)\b[^,]{2,40},)?\s+(?=[a-zà-ÿ])", t)
     if m and not GROUPE.search(_plat(m.group(1))) and _plat(m.group(1)).split()[0] not in (
-            "le", "la", "les", "l'", "un", "une", "des", "ses", "son", "sa", "il", "elle", "ils", "ce", "cette", "mais", "et"):
+            "le", "la", "les", "l'", "un", "une", "des", "ses", "son", "sa", "il", "elle", "ils", "ce", "cette", "mais", "et") \
+            and not nom_commun_elide(m.group(1)):
         return m.group(1)
     if re.match(r"(?:il|elle)\b|(?:le|la) (?:redoutable |grand |vieux |jeune |terrible |nouveau )?(?:conqu[ée]rant|khan|empereur|"
                 r"chef|roi|souverain|sultan|reine|imp[ée]ratrice|ma[iî]tre|dictateur)\b", t, re.I):
