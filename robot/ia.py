@@ -354,47 +354,73 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
     fin = time.time() + (delai if delai else DELAI_QUESTION)
     if ECHEANCE:
         fin = min(fin, ECHEANCE)
-    for fourn in dict.fromkeys(f for f, _ in essais):
-        if fourn in _SAUTES:
-            continue
-        restants = [m for f, m in essais if f == fourn and (f, m) not in _MORTS]
-        if not restants:
-            continue
-        for modele in restants:
-            msgs = messages
-            for essai in range(3):
-                reste = fin - time.time()
-                if reste < 15:
-                    raise AucuneIA(f"temps écoulé ({derniere[:120]})")
-                try:
-                    rep = _appel(fourn, modele, msgs, temperature, max_tokens, timeout=min(180, max(15, reste)))
-                    UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
-                    return _objet(lire_json(rep)), f"{fourn}:{modele}"
-                except urllib.error.HTTPError as e:
-                    corps = e.read()[:2500].decode("utf-8", "ignore"); bas = corps.lower()
-                    derniere = f"{fourn} {modele} {e.code} : {corps[:200]}"
-                    _mort(fourn, modele, e.code, corps)
-                    court = texte_trop_long(e.code, bas, msgs)
-                    if court is not None and essai < 2:          # (16/12) Groq : « Request too large… Limit 8000, Requested 11234 »
-                        msgs = court; continue
-                    if e.code == 429 and (limite_minute(bas) or not any(m in bas for m in ("quota", "per day", "exhausted", "(tpd)", "(rpd)"))) and essai < 2:
-                        time.sleep(10 * (essai + 1)); continue               # trop de demandes à la minute : on patiente
-                    if e.code in (500, 502, 503, 504) and essai < 2:
-                        time.sleep(5 * (essai + 1)); continue                # serveur saturé un instant
-                    break                                                    # quota du jour, modèle retiré… : modèle suivant
-                except ValueError as e:                                      # réponse sans JSON : un 2e essai, puis modèle suivant
-                    derniere = f"{fourn} {modele} : {e}"
-                    if essai < 1: continue
+    # (20/12, Rome empire arrêtée 3 fois « faute d'IA » : chaque refus « trop de demandes à la minute » faisait attendre puis
+    # réessayer LE MÊME modèle, modèle après modèle, jusqu'à la fin du temps permis ; OVH, libre, n'a jamais été appelé (0 appel)) :
+    # 1er tour = un fournisseur saturé à la minute (429 passager, 503) est laissé pour la fin et on passe AUSSITÔT au suivant ;
+    # 2e tour = seulement les fournisseurs saturés, après une courte pause, avec les attentes habituelles
+    satures = []
+    for tour in range(2):
+        if tour == 1:
+            if not satures:
+                break
+            pause = min(20, fin - time.time() - 30)
+            if pause < 1:
+                break
+            time.sleep(pause)
+        ordre = list(dict.fromkeys(f for f, _ in essais)) if tour == 0 else satures
+        for fourn in ordre:
+            if fourn in _SAUTES:
+                continue
+            restants = [m for f, m in essais if f == fourn and (f, m) not in _MORTS]
+            if not restants:
+                continue
+            sature = False
+            for modele in restants:
+                msgs = messages
+                for essai in range(3):
+                    reste = fin - time.time()
+                    if reste < 15:
+                        raise AucuneIA(f"temps écoulé ({derniere[:120]})")
+                    try:
+                        rep = _appel(fourn, modele, msgs, temperature, max_tokens, timeout=min(180, max(15, reste)))
+                        UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
+                        return _objet(lire_json(rep)), f"{fourn}:{modele}"
+                    except urllib.error.HTTPError as e:
+                        corps = e.read()[:2500].decode("utf-8", "ignore"); bas = corps.lower()
+                        derniere = f"{fourn} {modele} {e.code} : {corps[:200]}"
+                        _mort(fourn, modele, e.code, corps)
+                        court = texte_trop_long(e.code, bas, msgs)
+                        if court is not None and essai < 2:          # (16/12) Groq : « Request too large… Limit 8000, Requested 11234 »
+                            msgs = court; continue
+                        passager = (e.code == 429 and (limite_minute(bas) or not any(
+                            m in bas for m in ("quota", "per day", "exhausted", "(tpd)", "(rpd)")))) or e.code in (500, 502, 503, 504)
+                        if passager and tour == 0:
+                            sature = True; break                         # saturé un moment : les autres fournisseurs d'abord
+                        if e.code == 429 and passager and essai < 2:
+                            time.sleep(10 * (essai + 1)); continue               # trop de demandes à la minute : on patiente
+                        if e.code in (500, 502, 503, 504) and essai < 2:
+                            time.sleep(5 * (essai + 1)); continue                # serveur saturé un instant
+                        break                                                    # quota du jour, modèle retiré… : modèle suivant
+                    except ValueError as e:                                      # réponse sans JSON : un 2e essai, puis modèle suivant
+                        derniere = f"{fourn} {modele} : {e}"
+                        if essai < 1: continue
+                        break
+                    except http.client.HTTPException as e:             # (16/12) réponse coupée en route (IncompleteRead)
+                        derniere = f"{fourn} {modele} : réponse coupée ({type(e).__name__})"
+                        if essai < 2:
+                            time.sleep(3); continue
+                        break
+                    except (urllib.error.URLError, TimeoutError, OSError) as e:
+                        derniere = f"{fourn} {modele} injoignable : {e}"
+                        break
+                if sature:
                     break
-                except http.client.HTTPException as e:             # (16/12) réponse coupée en route (IncompleteRead)
-                    derniere = f"{fourn} {modele} : réponse coupée ({type(e).__name__})"
-                    if essai < 2:
-                        time.sleep(3); continue
-                    break
-                except (urllib.error.URLError, TimeoutError, OSError) as e:
-                    derniere = f"{fourn} {modele} injoignable : {e}"
-                    break
-        journal(f"  IA {fourn} indisponible ({derniere[:160]}) : IA suivante")
+            if sature:
+                if fourn not in satures:
+                    satures.append(fourn)
+                journal(f"  IA {fourn} saturée un moment ({derniere[:120]}) : les autres d'abord")
+            else:
+                journal(f"  IA {fourn} indisponible ({derniere[:160]}) : IA suivante")
     raise AucuneIA(derniere)
 
 

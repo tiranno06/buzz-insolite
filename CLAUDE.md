@@ -2674,3 +2674,10 @@ Banc d'essai : `tests/test_portes_20_12.py` (vrais textes dans `tests/donnees/re
   (une carte sans année dite ne revient jamais avant la précédente) ; 4) médaillon « L » pour « L'autorité centrale »
   → `plans_histoire.nom_commun_elide` ; 5) titre coupé « La chute de l' / Empire » → `marques` (moteur.js) colle le mot élidé au
   mot surligné. Tests : `TestChuteDeRomeR3`.
+
+## IA saturées à la minute : les autres d'abord (20/12, Rome empire arrêtée 3 fois « faute d'IA »)
+Les IA n'étaient PAS épuisées : chaque refus « trop de demandes à la minute » (429 passager, 503) faisait attendre puis réessayer
+le MÊME modèle, modèle après modèle (4 modèles Gemini, Groq, OpenRouter), jusqu'à la fin des 10 min permises ; OVH, libre, n'a
+jamais été appelé (0 appel). `ia.demander_json` : 1er tour, un fournisseur saturé est laissé pour la fin et on passe AUSSITÔT au
+suivant ; 2e tour, seulement les saturés, après une pause de 20 s, avec les attentes habituelles. Une limite du JOUR ou un
+modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.py`.
