@@ -56,7 +56,10 @@ export const el = (tag, cls, parent, html) => {
 };
 export const echapper = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // « **mot** » = mot important (en jaune)
-export const marques = s => echapper(s).replace(/\*\*(.+?)\*\*/g, '<span class="cle">$1</span>');
+// (20/12, Chute de Rome : titre « La chute de l' / Empire romain ») un mot élidé reste collé au mot surligné qui le suit
+export const marques = s => echapper(s)
+  .replace(/(\S*['’])\*\*([^\s*]+)([^*]*?)\*\*/g, '<span style="white-space:nowrap">$1<span class="cle">$2</span></span><span class="cle">$3</span>')
+  .replace(/\*\*(.+?)\*\*/g, '<span class="cle">$1</span>');
 const COULEURS = { orange: "#ff8a1f", rouge: "#e8323f", jaune: "#ffd600", bleu: "#3b8cff", vert: "#2ecc71", violet: "#9b59ff", gris: "#7d8aa5" };
 export const couleur = c => COULEURS[c] || c || COULEURS.orange;
 
