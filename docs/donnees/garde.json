@@ -1,8 +1,21 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "format": "buzz",
+    "refaire": "20261216-132912-1-r2",
+    "etape": "tout",
+    "remarque": "Refaite avec les 3 portes du 20/12 (texte verrouillé, story-board vérifié, contrôle final juste)",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-20T11:26:16+01:00",
+   "raison": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
+  }
+ ],
  "credits": {
-  "le": "2026-12-19T21:27:21+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, mistral ; voient : gemini, mistral"
+  "le": "2026-12-20T11:26:16+01:00",
+  "resume": "déjà 2 vidéo(s) en fabrication (au plus 2 à la fois avec les IA gratuites)"
  },
  "creation": {
   "2026-12-12": [
