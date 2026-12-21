@@ -2710,3 +2710,7 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   (alias « ~ »), très lent et sans JSON, qui mangeait les 8 min ; le message « temps écoulé (openrouter …) » empêchait de l'écarter
   (`mots[0]` = « temps ») → aiguilleurs « ~ » jamais pris (`ia._modeles_openrouter`), modèle raté retrouvé n'importe où dans
   l'erreur (`recit.modele_rate`), chaque essai de réécriture a 5 min au moins (`ESSAI_REECRITURE_S`). Test : `TestReecritureModeleEnveloppe`.
+- **3e arrêt du 21/12 (Rome empire, 15 h 11)** : un AUTRE aiguilleur d'OpenRouter, « recursive/flint-v1.1:free » (sans « ~ »),
+  a encore mangé les 10 min de la question → `ia.aiguilleur` (`AIGUILLEURS` : « ~ », « recursive/ », « openrouter/ », et tout nom
+  avec « flint ») : jamais pris. Ce jour-là, les IA étaient aussi vraiment pleines (Groq : 100 demandes du jour atteintes pour
+  gpt-oss-120b, Gemini : quota) : la garde relance plus tard. Test : `TestReecritureModeleEnveloppe`.

@@ -196,6 +196,15 @@ def disponibles():
     return [f for f in ORDRE if a_cle(f) and f not in _SAUTES]
 
 
+# Aiguilleurs d'OpenRouter : des noms qui renvoient la demande vers d'autres modèles (« ~… », « recursive/flint… »,
+# « openrouter/auto ») ; très lents et sans JSON (21/12, Rome empire arrêtée 2 fois) → jamais pris
+AIGUILLEURS = ("~", "recursive/", "openrouter/")
+
+
+def aiguilleur(nom):
+    return str(nom).lower().startswith(AIGUILLEURS) or "flint" in str(nom).lower()
+
+
 def _modeles_openrouter(vision=False):
     """Modèles gratuits du moment (ils changent souvent) : les plus grands d'abord. vision=True : seulement ceux qui voient
     les images (4e fournisseur pour le contrôle des images, 25/11)."""
@@ -205,7 +214,7 @@ def _modeles_openrouter(vision=False):
         # (21/12, Rome empire) « ~recursive/flint-latest:free » = un AIGUILLEUR (alias « ~… »), pas un modèle : très lent et
         # sans JSON, il mangeait tout le temps de la réécriture → jamais pris
         libres = [m for m in d.get("data", []) if str(m.get("id", "")).endswith(":free")
-                  and not str(m.get("id", "")).startswith("~")
+                  and not aiguilleur(str(m.get("id", "")))
                   and (not vision or "image" in ((m.get("architecture") or {}).get("input_modalities") or []))]
         libres.sort(key=lambda m: -(m.get("context_length") or 0))
         return tuple(m["id"] for m in libres[:8])
