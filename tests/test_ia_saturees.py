@@ -222,3 +222,24 @@ class TestRecitVide(unittest.TestCase):
             s = recit.ecrire({"titre": "Rome"}, [], "histoire", journal=lambda *a: None)
         self.assertEqual(vus[1], ("groq:vide",))
         self.assertGreaterEqual(len(s["phrases"]), 5)
+
+
+class TestReecritureModeleEnveloppe(unittest.TestCase):
+    """21/12 (Rome empire) : « temps écoulé (openrouter ~x:free : …) » → ce modèle est bien écarté ; aiguilleurs « ~ » jamais pris."""
+
+    def test_modele_dans_message_enveloppe(self):
+        from robot import recit
+        self.assertEqual(recit.modele_rate("temps écoulé (openrouter ~recursive/flint-latest:free : pas de JSON)"),
+                         "openrouter:~recursive/flint-latest:free")
+        self.assertEqual(recit.modele_rate("groq openai/gpt-oss-120b 400 : x"), "groq:openai/gpt-oss-120b")
+        self.assertIsNone(recit.modele_rate("temps écoulé (aucun modèle libre en ce moment)"))
+
+    def test_aiguilleur_openrouter_ecarte(self):
+        import json
+        from unittest import mock
+        from robot import ia
+        donnees = {"data": [{"id": "~recursive/flint-latest:free", "context_length": 10**7},
+                            {"id": "z-ai/glm-5.3:free", "context_length": 1000}]}
+        rep = mock.Mock(); rep.read.return_value = json.dumps(donnees).encode()
+        with mock.patch("urllib.request.urlopen", return_value=rep):
+            self.assertEqual(ia._modeles_openrouter(), ("z-ai/glm-5.3:free",))

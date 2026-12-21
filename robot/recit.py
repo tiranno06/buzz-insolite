@@ -328,6 +328,15 @@ def lire(script, journal=print):
     return lecture
 
 
+ESSAI_REECRITURE_S = 300     # (21/12) temps minimal de CHAQUE essai de réécriture
+
+
+def modele_rate(erreur):
+    """« fournisseur:modèle » cité dans un message d'erreur, même enveloppé (« temps écoulé (openrouter ~x:free : …) »)."""
+    m = re.search(r"(?<![\w-])(" + "|".join(map(re.escape, ia.FOURNISSEURS)) + r")\s+([^\s:()]+(?::free)?)", str(erreur))
+    return f"{m.group(1)}:{m.group(2)}" if m else None
+
+
 REECRITURE_S = 480           # (17/12) minutes réservées à une réécriture demandée, même en mode rapide
 
 
@@ -349,6 +358,10 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
     if _ia.ECHEANCE:
         _ia.ECHEANCE = max(_ia.ECHEANCE, time.time() + REECRITURE_S)
     for _ in range(3):
+        # (21/12, Rome empire : un 1er essai très lent mangeait les 8 min, les 2 suivants partaient « temps écoulé ») :
+        # chaque essai a au moins 5 minutes à lui
+        if _ia.ECHEANCE:
+            _ia.ECHEANCE = max(_ia.ECHEANCE, time.time() + ESSAI_REECRITURE_S)
         try:
             d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=12000,
                                       journal=lambda *a: None, grand=True, seulement_grands=True, exclure=tuple(exclure))
@@ -361,11 +374,9 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
             erreur = str(e)
             # (20/12, Rome empire) seul le MODÈLE qui a raté est écarté (avant : tout son fournisseur, et au 3e essai plus
             # aucune IA) ; chaque essai raté est écrit au journal
-            mots = erreur.split()
-            if len(mots) >= 2 and mots[0] in ia.FOURNISSEURS:
-                qui_rate = f"{mots[0]}:{mots[1]}"
-                if qui_rate not in exclure:
-                    exclure.append(qui_rate)
+            qui_rate = modele_rate(erreur)
+            if qui_rate and qui_rate not in exclure:
+                exclure.append(qui_rate)
             journal(f"  ✍️ essai de réécriture raté : {re.sub(r'\s+', ' ', erreur)[:220]}")
     if nouveau is None:
         journal(f"  ✍️ réécriture impossible ({erreur[:400]}) : version précédente gardée")

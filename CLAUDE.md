@@ -2706,3 +2706,7 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   `TestAttenteConseillee`.
 - **Récit vide (21/12, Rome empire plantée à 11 h 30 : « texte trop court (0 phrases) »)** : une IA saturée a rendu un récit
   vide → `recit.ecrire` refait l'essai en écartant CE modèle (3 essais au plus) au lieu de planter. Test : `TestRecitVide`.
+- **Réécriture sans temps (21/12, 2e arrêt de Rome empire)** : OpenRouter donnait « ~recursive/flint-latest:free », un AIGUILLEUR
+  (alias « ~ »), très lent et sans JSON, qui mangeait les 8 min ; le message « temps écoulé (openrouter …) » empêchait de l'écarter
+  (`mots[0]` = « temps ») → aiguilleurs « ~ » jamais pris (`ia._modeles_openrouter`), modèle raté retrouvé n'importe où dans
+  l'erreur (`recit.modele_rate`), chaque essai de réécriture a 5 min au moins (`ESSAI_REECRITURE_S`). Test : `TestReecritureModeleEnveloppe`.

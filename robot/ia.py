@@ -202,7 +202,10 @@ def _modeles_openrouter(vision=False):
     try:
         req = urllib.request.Request("https://openrouter.ai/api/v1/models", headers={"User-Agent": ROBOT_UA})
         d = json.loads(urllib.request.urlopen(req, timeout=20).read())
+        # (21/12, Rome empire) « ~recursive/flint-latest:free » = un AIGUILLEUR (alias « ~… »), pas un modèle : très lent et
+        # sans JSON, il mangeait tout le temps de la réécriture → jamais pris
         libres = [m for m in d.get("data", []) if str(m.get("id", "")).endswith(":free")
+                  and not str(m.get("id", "")).startswith("~")
                   and (not vision or "image" in ((m.get("architecture") or {}).get("input_modalities") or []))]
         libres.sort(key=lambda m: -(m.get("context_length") or 0))
         return tuple(m["id"] for m in libres[:8])
