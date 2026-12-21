@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20T10:23:06+01:00",
+ "maj": "2026-12-21T11:38:18+01:00",
  "ia": [
   {
    "nom": "groq",
@@ -34,12 +34,12 @@
   {
    "nom": "sambanova",
    "ok": false,
-   "detail": "sambanova gemma-4-31B-it 402 : {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"mes"
+   "detail": "sambanova gemma-4-31B-it 402 : error : balance_units :0, billing_portal_url : https://cloud.sambanova.ai/plans/billing , code : PAYMENT_METHOD_REQUIRED , messag"
   },
   {
    "nom": "ovh",
-   "ok": true,
-   "detail": "ovh:Qwen3.8-27B"
+   "ok": false,
+   "detail": "ovh gemma-4-26b-a4b 429 : message : API rate limit exceeded , request_id : 993a823cc3f57a6ca27181251fe7de26"
   },
   {
    "nom": "mistral",
@@ -76,44 +76,44 @@
  },
  "comptes_muets": {},
  "durees": {
-  "controle_final": 1920,
-  "reparation": 0,
-  "montage": 963,
+  "montage": 943,
+  "chef": 20,
   "articles": 1,
-  "regles": 418,
+  "voix": 847,
+  "texte": 1037,
+  "reparation": 0,
   "ecriture": 72,
-  "voix": 905,
-  "rangement": 70,
-  "texte": 791,
-  "images": 92,
-  "chef": 30,
-  "total": 5187
+  "images": 163,
+  "rangement": 68,
+  "regles": 464,
+  "controle_final": 1551,
+  "total": 5020
  },
  "creations_24h": {
-  "reussies": 6,
-  "ratees": 0,
+  "reussies": 10,
+  "ratees": 1,
   "en_cours": 0
  },
  "quotas": {
   "groq": {
-   "appels": 20,
-   "refus": 13,
-   "erreurs": 3,
-   "restant_demandes": "23",
+   "appels": 6,
+   "refus": 3,
+   "erreurs": 1,
+   "restant_demandes": "30",
    "limite_demandes": "100",
    "restant_mots": "7540",
    "sature": true
   },
   "gemini": {
-   "appels": 34,
-   "refus": 12,
-   "erreurs": 18,
+   "appels": 25,
+   "refus": 7,
+   "erreurs": 33,
    "sature": false
   },
   "openrouter": {
-   "appels": 0,
-   "refus": 20,
-   "erreurs": 10,
+   "appels": 2,
+   "refus": 9,
+   "erreurs": 2,
    "sature": true
   },
   "zai": {
@@ -137,7 +137,7 @@
   "sambanova": {
    "appels": 0,
    "refus": 0,
-   "erreurs": 5,
+   "erreurs": 1,
    "sature": false
   },
   "ovh": {
@@ -147,8 +147,8 @@
    "sature": false
   },
   "mistral": {
-   "appels": 1,
-   "refus": 38,
+   "appels": 0,
+   "refus": 3,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
@@ -304,73 +304,6 @@
   }
  ],
  "sujets_remis": 0,
- "resume": "⚠️ En panne : sambanova · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
- "controles_en_avis": {},
- "essai_nuit": {
-  "le": "2026-12-21T09:19:38+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "Ran 863 tests in 840.045s  OK (skipped=2)",
-    "duree_s": 846.8
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.6 s de voix",
-    "duree_s": 29.1
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.7 s de voix",
-    "duree_s": 58.5
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.4
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 1.6
-   },
-   {
-    "nom": "Recadrage et agrandissement (OpenCV)",
-    "ok": true,
-    "detail": "visage : None, photo agrandie",
-    "duree_s": 0.8
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.6
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:openai/gpt-oss-120b",
-    "duree_s": 2.3
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-lite-latest",
-    "duree_s": 246.2
-   },
-   {
-    "nom": "Juge des vidéos (vidéo piège)",
-    "ok": true,
-    "detail": "défaut vu",
-    "duree_s": 129.4
-   }
-  ],
-  "ok": true,
-  "juge_video_fiable": true
- }
+ "resume": "⚠️ En panne : sambanova, ovh · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
+ "controles_en_avis": {}
 }
