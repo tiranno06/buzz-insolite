@@ -168,3 +168,37 @@ class TestReecritureEcarteUnModele(unittest.TestCase):
             self.assertNotIn("\n", ia.etat())
         finally:
             ia._MORTS.discard(("gemini", "x")); ia.RAISONS.pop("gemini:x", None)
+
+
+class TestAttenteConseillee(unittest.TestCase):
+    """(21/12, Rome empire) Groq demande d'attendre ~47 s : le robot attend ce temps-là au lieu de 10 puis 20 s."""
+
+    def test_lecture(self):
+        from robot import ia
+        bas = ("rate limit reached for model `openai/gpt-oss-120b` on tokens per minute (tpm): limit 8000, used 6379, "
+               "requested 7928. please try again in 47.3025s.")
+        self.assertAlmostEqual(ia.attente_conseillee(bas), 47.3025)
+        self.assertEqual(ia.attente_conseillee("try again in 1m5.5s"), 65.5)
+        self.assertEqual(ia.attente_conseillee("x", {"retry-after": "30"}), 30.0)
+        self.assertIsNone(ia.attente_conseillee("rate limit exceeded"))
+
+    def test_attend_le_temps_demande(self):
+        import io, urllib.error
+        from unittest import mock
+        from robot import ia
+        corps = (b'{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` on tokens per minute (TPM): '
+                 b'Limit 8000, Used 6379, Requested 7928. Please try again in 47.3s."}}')
+        appels, pauses = [], []
+
+        def faux(f, m, *a, **k):
+            appels.append(f)
+            if len(appels) <= 2:
+                raise urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(corps))
+            return '{"ok": 1}'
+        with mock.patch.object(ia, "ordre_des_essais", return_value=[("groq", "openai/gpt-oss-120b")]), \
+                mock.patch.object(ia, "_appel", side_effect=faux), \
+                mock.patch.object(ia.time, "sleep", side_effect=pauses.append), \
+                mock.patch.object(ia, "_SAUTES", set()), mock.patch.object(ia, "_MORTS", set()):
+            d, qui = ia.demander_json("c", "t", journal=lambda *a: None)
+        self.assertEqual(d.get("ok"), 1)
+        self.assertGreaterEqual(max(pauses), 47)

@@ -73,6 +73,23 @@ def limite_minute(bas):
     return bool(m) and (float(m.group(1)) / (1000 if m.group(2) == "ms" else 1)) < 180
 
 
+def attente_conseillee(bas, entetes=None):
+    """(21/12, Rome empire arrêtée 4 fois ce matin) secondes d'attente que le fournisseur DEMANDE (« Please try again in
+    47.3s », en-tête Retry-After) ; None s'il ne dit rien. Groq (8 000 jetons par minute, une réécriture en demande ~7 900)
+    demandait 40 à 50 s, le robot ne patientait que 10 puis 20 s et abandonnait."""
+    try:
+        ra = (entetes or {}).get("retry-after") or (entetes or {}).get("Retry-After")
+        if ra and float(ra) > 0:
+            return float(ra)
+    except (TypeError, ValueError):
+        pass
+    m = re.search(r"(?:retry|try again) in (?:(\d+)m)?(\d+(?:\.\d+)?)\s*(ms|s)\b", bas or "")
+    if not m:
+        return None
+    v = float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    return v + 60 * int(m.group(1) or 0)
+
+
 RAISONS = {}                           # (20/12) fournisseur ou « fournisseur:modèle » → pourquoi il est mis de côté
 
 
@@ -402,11 +419,12 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
     # 1er tour = un fournisseur saturé à la minute (429 passager, 503) est laissé pour la fin et on passe AUSSITÔT au suivant ;
     # 2e tour = seulement les fournisseurs saturés, après une courte pause, avec les attentes habituelles
     satures = []
+    conseil = 0                # plus longue attente demandée par un fournisseur saturé (1er tour)
     for tour in range(2):
         if tour == 1:
             if not satures:
                 break
-            pause = min(20, fin - time.time() - 30)
+            pause = min(max(20, min(conseil, 75)), fin - time.time() - 30)
             if pause < 1:
                 break
             time.sleep(pause)
@@ -445,10 +463,16 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                             msgs = court; continue
                         passager = (e.code == 429 and (limite_minute(bas) or not any(
                             m in bas for m in ("quota", "per day", "exhausted", "(tpd)", "(rpd)")))) or e.code in (500, 502, 503, 504)
+                        demande = attente_conseillee(bas, e.headers) if e.code == 429 else None
                         if passager and tour == 0:
+                            conseil = max(conseil, demande or 0)
                             sature = True; break                         # saturé un moment : les autres fournisseurs d'abord
                         if e.code == 429 and passager and essai < 2:
-                            time.sleep(10 * (essai + 1)); continue               # trop de demandes à la minute : on patiente
+                            # (21/12) l'attente DEMANDÉE par le fournisseur (Groq : 40-50 s), 75 s au plus, dans le temps permis
+                            pause = min(max(10 * (essai + 1), (demande or 0) + 2), 75, fin - time.time() - 20)
+                            if pause < 1:
+                                break
+                            time.sleep(pause); continue                  # trop de demandes à la minute : on patiente
                         if e.code in (500, 502, 503, 504) and essai < 2:
                             time.sleep(5 * (essai + 1)); continue                # serveur saturé un instant
                         break                                                    # quota du jour, modèle retiré… : modèle suivant

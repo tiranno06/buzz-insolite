@@ -2699,3 +2699,9 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   3e essai il ne restait rien → seul le MODÈLE raté est écarté (`exclure` accepte « fournisseur:modèle »,
   `ia.ordre_des_essais`), chaque essai raté est écrit au journal ; `ia.etat()` sur une seule ligne (les erreurs de Gemini, sur
   plusieurs lignes, coupaient le journal). Test : `TestReecritureEcarteUnModele`.
+- **Arrêts du 21/12 au matin (journal enfin complet)** : Groq refusait « tokens per minute : Limit 8000, Used 6379, Requested
+  7928, try again in 47 s » (une réécriture prend presque toute sa minute) ; le robot ne patientait que 10 puis 20 s →
+  `ia.attente_conseillee` (« try again in … », en-tête Retry-After) : le robot attend le temps DEMANDÉ (75 s au plus, dans le
+  temps permis), aussi pour la pause avant le 2e tour. Refus écrits en entier sur une ligne (`ia._court`). Test :
+  `TestAttenteConseillee`.
+
