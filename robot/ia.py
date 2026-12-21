@@ -85,6 +85,12 @@ def etat():
     return " ; ".join(out)[:900] or "aucun fournisseur ni modèle mis de côté"
 
 
+def _court(texte, n):
+    """(21/12) message d'erreur sur UNE ligne, sans accolades ni guillemets : le journal coupait les refus de Groq et Gemini
+    avant le mot qui dit si la limite est à la minute (TPM) ou au jour (TPD)."""
+    return re.sub(r"[\s{}\[\]\"]+", " ", str(texte)).strip()[:n]
+
+
 def _trop_long(code, bas):
     """(20/12, Rome empire arrêtée 4 fois) le refus « requête trop longue » de Groq (413) finit par « Upgrade to Dev Tier…
     /settings/billing » : ce n'est PAS un abonnement manquant, juste une demande trop grosse pour la minute."""
@@ -426,7 +432,7 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
                         return _objet(lire_json(rep)), f"{fourn}:{modele}"
                     except urllib.error.HTTPError as e:
                         corps = e.read()[:2500].decode("utf-8", "ignore"); bas = corps.lower()
-                        derniere = f"{fourn} {modele} {e.code} : {corps[:200]}"
+                        derniere = f"{fourn} {modele} {e.code} : {_court(corps, 400)}"
                         _mort(fourn, modele, e.code, corps)
                         lim = re.search(r"limit\D{0,12}(\d{3,7})\D{1,20}requested", bas)
                         if _trop_long(e.code, bas) and lim and max_tokens > int(lim.group(1)) * 0.5 and essai < 2:
@@ -463,9 +469,9 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
             if sature:
                 if fourn not in satures:
                     satures.append(fourn)
-                journal(f"  IA {fourn} saturée un moment ({derniere[:120]}) : les autres d'abord")
+                journal(f"  IA {fourn} saturée un moment ({_court(derniere, 300)}) : les autres d'abord")
             else:
-                journal(f"  IA {fourn} indisponible ({derniere[:160]}) : IA suivante")
+                journal(f"  IA {fourn} indisponible ({_court(derniere, 300)}) : IA suivante")
     if derniere.startswith("aucun modèle libre"):
         derniere = f"aucun modèle libre en ce moment (limites atteintes ou modèles écartés pour ce passage : {etat()})"
     raise AucuneIA(derniere)
