@@ -202,3 +202,23 @@ class TestAttenteConseillee(unittest.TestCase):
             d, qui = ia.demander_json("c", "t", journal=lambda *a: None)
         self.assertEqual(d.get("ok"), 1)
         self.assertGreaterEqual(max(pauses), 47)
+
+
+class TestRecitVide(unittest.TestCase):
+    """21/12 (Rome empire) : une IA rend un récit vide → nouvel essai avec un autre modèle, plus de plantage."""
+
+    def test_recit_vide_autre_modele(self):
+        from unittest import mock
+        from robot import recit
+        bon = {"phrases": [{"ecrit": f"En {1000 + i}, il se passe la chose numéro {i} dans l'empire."} for i in range(14)],
+               "titre": "Essai", "accroche": "Essai", "question": "Et toi ?"}
+        vus = []
+
+        def faux(*a, **k):
+            vus.append(tuple(k.get("exclure") or ()))
+            return ({"phrases": []}, "groq:vide") if len(vus) == 1 else (dict(bon), "ovh:bon")
+        with mock.patch.object(recit.ia, "demander_json", side_effect=faux), \
+                mock.patch("robot.squelette.squelette", return_value=[]):
+            s = recit.ecrire({"titre": "Rome"}, [], "histoire", journal=lambda *a: None)
+        self.assertEqual(vus[1], ("groq:vide",))
+        self.assertGreaterEqual(len(s["phrases"]), 5)

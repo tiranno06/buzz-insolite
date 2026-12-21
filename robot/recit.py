@@ -212,8 +212,16 @@ def _completer(d, format_):
 def ecrire(sujet, articles, format_, dossier=None, journal=print):
     """1er jet : UNE grande IA écrit toute l'histoire, plan en 5 temps."""
     from .ecrire import normaliser
-    d, qui = ia.demander_json(consigne(format_), _entree(sujet, articles, dossier), temperature=0.6, max_tokens=9000,
-                              journal=journal, grand=True, seulement_grands=True)
+    # (21/12, Rome empire : une IA a rendu un récit VIDE → « texte trop court (0 phrases) », tâche plantée) : réponse
+    # vide ou trop courte = nouvel essai en écartant ce modèle seulement (3 essais au plus)
+    exclure = []
+    for essai in range(3):
+        d, qui = ia.demander_json(consigne(format_), _entree(sujet, articles, dossier), temperature=0.6, max_tokens=9000,
+                                  journal=journal, grand=True, seulement_grands=True, exclure=tuple(exclure))
+        if len([p for p in (d.get("phrases") or []) if isinstance(p, dict) and str(p.get("texte") or p.get("ecrit") or p.get("voix") or "").strip()]) >= 5:
+            break
+        journal(f"  ✍️ récit vide ou trop court de {qui} : autre modèle")
+        exclure.append(str(qui))
     d["famille"] = "histoire" if format_ == "histoire" else "science"
     if dossier:
         d["_dossier"] = dossier

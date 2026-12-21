@@ -2704,4 +2704,5 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   `ia.attente_conseillee` (« try again in … », en-tête Retry-After) : le robot attend le temps DEMANDÉ (75 s au plus, dans le
   temps permis), aussi pour la pause avant le 2e tour. Refus écrits en entier sur une ligne (`ia._court`). Test :
   `TestAttenteConseillee`.
-
+- **Récit vide (21/12, Rome empire plantée à 11 h 30 : « texte trop court (0 phrases) »)** : une IA saturée a rendu un récit
+  vide → `recit.ecrire` refait l'essai en écartant CE modèle (3 essais au plus) au lieu de planter. Test : `TestRecitVide`.
