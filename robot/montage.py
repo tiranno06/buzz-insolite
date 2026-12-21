@@ -344,10 +344,11 @@ def monter(script, dossier, sortie, suivi=None):
 
 
 # ------------------------------------------------------------------ nouveau style « 100 % fabriqué » (demande de l'auteur du 26/11)
-def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
+def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None, dessiner=True):
     """Vidéo entièrement dessinée (robot/rendu : cartes, chiffres, 3D, sous-titres sans fond noir) + la même voix, la même
     musique et le même réglage du son que le montage classique. Le rendu (le plus long) n'est refait que si l'image change
-    (texte, scènes ou calage des mots). Renvoie la durée de la vidéo."""
+    (texte, scènes ou calage des mots). Renvoie la durée de la vidéo.
+    `dessiner=False` (22/12) : calcule seulement le story-board et la durée (vérification avant le dessin)."""
     from . import realisateur
     if script.get("format") in ("histoire", "et_si") and script.get("humeur") == "joie" \
             and sons.CATASTROPHE.search(" ".join(str(p.get("ecrit") or "") for p in script["phrases"])):
@@ -391,6 +392,9 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None):
     # (28/11) VITESSE : la 3D est contrôlée par l'IA sur des IMAGES FIXES avant le rendu (2 tours de corrections au plus),
     # puis la vidéo n'est dessinée qu'UNE fois. Avant : vidéo entière, IA, correction, vidéo entière redessinée (Gizeh r7 :
     # 42 min de rendu + 44 min de contrôle final)
+    if not dessiner:
+        script["_storyboard"] = sb
+        return total
     if avant_rendu:
         for tour in range(2):
             if not avant_rendu(sb, debuts, tour):

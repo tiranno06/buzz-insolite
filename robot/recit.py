@@ -257,13 +257,17 @@ def relire(script, articles, journal=print):
             except ia.AucuneIA:
                 journal("  🔎 vérification des faits impossible (aucune IA libre) : le texte sera marqué « non vérifié »")
                 return None, []
+    return qui, _fautes_de(d, qui, journal)
+
+
+def _fautes_de(d, qui, journal):
     out = []
     for pb in d.get("problemes") or [] if isinstance(d, dict) else []:
         if isinstance(pb, dict) and str(pb.get("explication") or "").strip():
             out.append(dict(phrase=pb.get("phrase"), type=str(pb.get("type") or "")[:12],
                             explication=str(pb.get("explication"))[:240], piste=str(pb.get("piste") or "")[:240]))
     journal(f"  🔎 vérifié par {qui} : {len(out)} faute(s) signalée(s)")
-    return qui, out
+    return out
 
 
 def accroches_possibles(script):
@@ -296,17 +300,25 @@ def changer_accroche(script, nouvelle, journal=print):
     journal(f"  🎣 accroche choisie par le lecteur : « {nouvelle} » (avant : « {ancienne} »)")
 
 
+def _texte_accroches(script, alts):
+    return ("\n\nAccroches possibles :\n" + "\n".join(f"{i}. {a}" for i, a in enumerate([script["phrases"][0]["ecrit"]] + alts))
+            if alts else "")
+
+
 def lire(script, journal=print):
     """Le LECTEUR : lit tout le texte et le note sur 10."""
     alts = accroches_possibles(script)
-    entree = _texte_numerote(script) + ("\n\nAccroches possibles :\n" + "\n".join(
-        f"{i}. {a}" for i, a in enumerate([script["phrases"][0]["ecrit"]] + alts)) if alts else "")
+    entree = _texte_numerote(script) + _texte_accroches(script, alts)
     try:
         d, qui = ia.demander_json(CONSIGNE_LECTEUR, entree, temperature=0.2, max_tokens=2000,
                                   journal=lambda *a: None, grand=True, seulement_grands=True)
     except ia.AucuneIA:
         journal(f"  📖 lecteur indisponible (aucune grande IA libre : {ia.etat()[:400]})")
         return None
+    return _lecture_de(d, qui, alts, journal)
+
+
+def _lecture_de(d, qui, alts, journal):
     try:
         note = float(d.get("note"))
     except (TypeError, ValueError):
@@ -338,6 +350,39 @@ def modele_rate(erreur):
 
 
 REECRITURE_S = 480           # (17/12) minutes réservées à une réécriture demandée, même en mode rapide
+
+
+CONSIGNE_EXAMEN = """Tu fais DEUX lectures du même texte et tu réponds dans UN SEUL JSON.
+
+=== LECTURE 1 ===
+""" + CONSIGNE_RELIRE + """
+
+=== LECTURE 2 (oublie les sources, tu es maintenant un spectateur) ===
+""" + CONSIGNE_LECTEUR + """
+
+RÉPONSE : un seul objet JSON avec TOUTES les clés des deux lectures : {"problemes": [...], "note": ..., "points_forts": [...],
+"a_ameliorer": [...], "promesse_tenue": ..., "accroche_choisie": ...}"""
+
+
+def examiner(script, articles, journal=print):
+    """(22/12, n° 8 : moins d'appels aux IA) Le vérificateur ET le lecteur en UNE seule question (avant : deux, qui renvoyaient
+    deux fois le même texte). Une grande IA d'un autre fournisseur que l'auteur d'abord. Renvoie (qui, fautes, lecture) ;
+    réponse sans note ou aucune IA = les deux questions séparées, comme avant."""
+    fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
+    alts = accroches_possibles(script)
+    demande = f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _texte_accroches(script, alts)
+    for exclure in ((fourn,), ()):
+        try:
+            d, qui = ia.demander_json(CONSIGNE_EXAMEN, demande, temperature=0.1, max_tokens=4000, exclure=exclure,
+                                      journal=lambda *a: None, grand=True, seulement_grands=True)
+        except ia.AucuneIA:
+            continue
+        lecture = _lecture_de(d, qui, alts, journal) if isinstance(d, dict) else None
+        if lecture and lecture.get("note") is not None and isinstance(d.get("problemes"), list):
+            return qui, _fautes_de(d, qui, journal), lecture
+        break                                        # réponse incomplète : les deux questions séparées
+    qui, faits = relire(script, articles, journal)
+    return qui, faits, lire(script, journal)
 
 
 def reecrire(script, sujet, articles, remarques, format_, journal=print):
@@ -414,19 +459,16 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
     from . import chronologie as CH
     import time
     meilleur, meilleur_score, debut = script, None, time.time()
+    # (22/12) la marque n'était JAMAIS effacée : après UNE réécriture manquée, le « nouvel essai » de principal.texte_niche ne
+    # pouvait plus réussir, même avec un texte parfaitement réécrit → création arrêtée « faute d'IA » (Rome empire, 20-21/12)
+    (script.get("_recit") or {}).pop("reecriture_manquee", None)
     for tour in range(tours or TOURS):
         if budget_s and tour and time.time() - debut > budget_s:
             journal(f"  ⏱️ mode rapide : {budget_s // 60} min de relecture atteintes, la meilleure version est gardée")
             break
         _dates(script, sujet, journal)
         regles = CH.problemes(script, articles, format_)
-        # (18/12, P8 du prompt : « −50 % de temps ») le vérificateur et le lecteur lisent EN MÊME TEMPS (deux IA différentes)
-        from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            f_verif = pool.submit(relire, script, articles, journal)
-            f_lecture = pool.submit(lire, script, journal)
-            qui_verif, faits = f_verif.result()
-            lecture = f_lecture.result()
+        qui_verif, faits, lecture = examiner(script, articles, journal)
         script.setdefault("_recit", {})["verifie_par"] = qui_verif
         if lecture and lecture.get("accroche_nouvelle"):
             changer_accroche(script, lecture.pop("accroche_nouvelle"), journal)
@@ -447,6 +489,12 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         remarques = ([dict(phrase=p["phrase"], texte=p["texte"]) for p in regles] +
                      [dict(phrase=f["phrase"], texte=f"{f['type']} : {f['explication']} {('→ ' + f['piste']) if f['piste'] else ''}") for f in faits] +
                      [dict(phrase=r["phrase"], texte=f"lecteur : {r['remarque']}") for r in (lecture or {}).get("remarques") or []])
+        if tour and tour == (tours or TOURS) - 1 and not graves and qui_verif and lecture:
+            # (22/12, n° 8) dernier tour, plus aucune faute, seulement une note un peu basse : une réécriture de plus partirait
+            # sans être relue par personne (et peut casser un texte juste) → on garde le texte vérifié
+            journal(f"  ✅ récit juste (tour {tour + 1}, note {note if note is not None else '?'}/10) : gardé, plus de réécriture")
+            script["verifie"] = True
+            return script
         journal(f"  ✍️ tour {tour + 1} : {len(regles)} règle(s), {len(faits)} faute(s), note {note if note is not None else '?'}/10 → réécriture")
         nouveau = reecrire(script, sujet, articles, remarques, format_, journal)
         if nouveau is None:
@@ -456,7 +504,7 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
     # dernier tour : la dernière version est jugée elle aussi, la meilleure est gardée
     _dates(script, sujet, journal)
     regles = CH.problemes(script, articles, format_)
-    score = (len([p for p in regles if p["grave"]]), -((script.get("_recit") or {}).get("lecture") or {}).get("note", 0) or 0)
+    score = (len([p for p in regles if p["grave"]]), -(((script.get("_recit") or {}).get("lecture") or {}).get("note") or 0))
     if meilleur_score is not None and meilleur_score < score:
         journal("  ↩️ la version précédente était meilleure : elle est gardée")
         script = meilleur

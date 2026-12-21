@@ -394,7 +394,7 @@ GRANDS = (("gemini", "gemini-3.8-flash"), ("groq", "openai/gpt-oss-120b"), ("gem
 # (12/12, vidéo des Mongols : 21 phrases « corrigées » par ministral-14b, le récit cassé) écrire, vérifier et relire une
 # vidéo des niches = GRANDS modèles SEULEMENT (`seulement_grands`) : jamais un petit modèle en secours
 # (18/12) « Qwen3.5-397B-A17B » = 397 milliards de paramètres (17 actifs) : un GRAND modèle, « -a17b » n'est pas sa taille
-PETIT_TEXTE = re.compile(r"(?<![\d.])(?<!-a)(1|2|3|4|7|8|9|12|14|17|20|24|27)b\b|-a3b\b|lite|[-_/]mini|small|instant|nemo|gemma|tiny|nano|-flash-8b", re.I)
+PETIT_TEXTE = re.compile(r"(?<![\d.])(?<!-a)(1|2|3|4|7|8|9|12|14|17|20|24|27)b\b|-a3b\b|lite|[-_/]mini|small|instant|nemo|gemma|tiny|nano|-flash-8b|(?<![\d.])\d\.\d+b\b", re.I)
 
 
 def ordre_des_essais(exclure=(), grand=False, seulement_grands=False):
@@ -406,7 +406,10 @@ def ordre_des_essais(exclure=(), grand=False, seulement_grands=False):
     if seulement_grands:
         tous = [(f, m) for f, m in tous if not PETIT_TEXTE.search(m)]
     if not grand and not seulement_grands:
-        return tous
+        # (22/12, n° 8 : Groq = 100 demandes par JOUR pour gpt-oss-120b) les petites questions (prononciation, traduction,
+        # orthographe) prennent d'abord les autres modèles : les grands sont gardés pour écrire et vérifier le récit
+        gardes = set(GRANDS)
+        return [x for x in tous if x not in gardes] + [x for x in tous if x in gardes]
     dispo = set(disponibles()) - set(exclure)
     avant = [(f, m) for f, m in GRANDS if f in dispo and f"{f}:{m}" not in exclure
              and not (seulement_grands and PETIT_TEXTE.search(m))]

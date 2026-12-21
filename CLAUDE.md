@@ -2714,3 +2714,15 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   a encore mangé les 10 min de la question → `ia.aiguilleur` (`AIGUILLEURS` : « ~ », « recursive/ », « openrouter/ », et tout nom
   avec « flint ») : jamais pris. Ce jour-là, les IA étaient aussi vraiment pleines (Groq : 100 demandes du jour atteintes pour
   gpt-oss-120b, Gemini : quota) : la garde relance plus tard. Test : `TestReecritureModeleEnveloppe`.
+
+## Moins d'appels aux IA, fabrication plus courte, vidéos plus légères (22/12, choix n° 8, 10, 11 de l'auteur)
+- **8. IA** : vérificateur et lecteur du récit en UNE question (`recit.examiner`, les deux séparées en secours) ; les grands modèles
+  gardés pour les grandes questions (`ia.ordre_des_essais`) ; la vérification des crédits s'arrête dès qu'elle a 3 IA qui écrivent
+  et 1 qui voit ; pas de création sans GRANDE IA libre ; récit mis de côté 7 jours quand les IA s'arrêtent
+  (`robot/brouillon.py`, `docs/donnees/brouillons/`) : la reprise repart de lui. Cause des arrêts de Rome empire trouvée :
+  `reecriture_manquee` n'était jamais effacée, donc le nouvel essai ne pouvait pas réussir.
+- **10. Vitesse** : étape `avant_dessin` (règles vérifiées avec les vraies durées de voix, AVANT de dessiner ; faits ajoutés si
+  moins de 61 s) ; images regardées avant le dessin, plus revues ensuite ; dans les niches, une voix n'est jamais refaite après
+  le dessin (3 prises avant, la meilleure gardée). Tests : `python outils/tests_rapides.py 4` (4 processus, copies à part).
+- **11. Poids** : fin de fabrication en H.264 medium CRF 22, 9 Mbit/s au plus (`couverture.ENCODAGE`) : 2 à 3 fois plus léger, sans
+  différence visible. Tests : `tests/test_moins_d_appels.py`.

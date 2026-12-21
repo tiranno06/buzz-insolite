@@ -96,6 +96,22 @@ def duree(video):
     return float(r.stdout.strip())
 
 
+# (22/12, n° 11 : vidéos de 70 à 220 Mo) réglage du fichier FINAL mesuré sur la Lune et les Mongols : 2 à 3 fois plus léger que
+# « veryfast, CRF 17 », sans différence visible (ressemblance 0,983 contre 0,988) ; 9 Mbit/s au plus. Le dessin de
+# travail (rendre.mjs, CRF 16) ne change pas : c'est la copie finale qui est allégée, une seule fois.
+ENCODAGE = ["-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p"]
+
+
+def alleger(video):
+    """Même vidéo, plus légère (quand la couverture n'a pas pu être collée, qui le fait déjà)."""
+    tmp = video + ".leger.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, *ENCODAGE, "-c:a", "copy", "-movflags", "+faststart", tmp], check=True)
+    if os.path.getsize(tmp) < os.path.getsize(video):
+        os.replace(tmp, video)
+    else:
+        os.remove(tmp)
+
+
 def ajouter(video, png, duree_s=DUREE_S):
     """Colle la couverture `duree_s` secondes à la fin de la vidéo (son prolongé par du silence). Renvoie l'instant (ms) de
     la couverture dans la nouvelle vidéo."""
@@ -104,8 +120,7 @@ def ajouter(video, png, duree_s=DUREE_S):
     filtre = (f"[1:v]scale={W}:{H},setsar=1,fps=30,format=yuv420p,trim=duration={duree_s}[c];"
               f"[0:v]fps=30,format=yuv420p,setsar=1[v];[v][c]concat=n=2:v=1:a=0[vv];[0:a]apad=pad_dur={duree_s}[aa]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-loop", "1", "-t", str(duree_s + 0.2), "-i", png,
-                    "-filter_complex", filtre, "-map", "[vv]", "-map", "[aa]", "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp], check=True)
+                    "-filter_complex", filtre, "-map", "[vv]", "-map", "[aa]", *ENCODAGE, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp], check=True)
     os.replace(tmp, video)
     return int((d0 + duree_s / 2) * 1000)
 

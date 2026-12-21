@@ -207,8 +207,7 @@ def remettre_apres_remise(base, sujets, refaire=None, etape=None):
     if simulation() or not depot.en_ligne():
         return []
     from . import credits
-    m = re.search(r"ia_epuisees (\d+)", str(base.get("origine") or os.environ.get("ORIGINE") or ""))
-    n = int(m.group(1)) if m else 0
+    n = reprises_ia(base.get("origine"))
     if n >= REPRISES_IA_MAX:
         noter(f"⏸️ Création arrêtée faute d'IA {n + 1} fois de suite : elle n'est plus relancée toute seule.", "attention")
         return []
@@ -238,7 +237,20 @@ MESSAGE_IA_SATUREES = ("IA gratuites saturées un moment (aucune limite du jour 
                        "elle repartira toute seule dans 1 heure")
 
 
+MESSAGE_IA_ARRET = ("IA gratuites épuisées ou saturées : création arrêtée pour la 3e fois de suite, elle ne repart PLUS toute "
+                    "seule (à relancer depuis le site, de préférence après 9 h 05)")
+
+
+def reprises_ia(origine=None):
+    """Combien de fois cette création est déjà repartie faute d'IA (« ia_epuisees 2 » → 2)."""
+    m = re.search(r"ia_epuisees (\d+)", str(origine or os.environ.get("ORIGINE") or ""))
+    return int(m.group(1)) if m else 0
+
+
 def message_ia():
+    # (22/12) « elle repartira toute seule dans 1 heure » était écrit même quand elle ne repartait plus (Rome empire, 21/12)
+    if reprises_ia() >= REPRISES_IA_MAX:
+        return MESSAGE_IA_ARRET
     return MESSAGE_IA_EPUISEES if ia.epuisees_pour_la_journee() else MESSAGE_IA_SATUREES
 
 
@@ -361,7 +373,11 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
             if not recit.complet(s):
                 raise ia.AucuneIA("aucune grande IA libre pour vérifier, lire et corriger le récit")
             return s
-        script = avec_ia(encore, journal)
+        try:
+            script = avec_ia(encore, journal)
+        except IAEpuisees as e:
+            e.script = script                               # (22/12) la meilleure version, gardée en brouillon
+            raise
     wikidata.corriger(script, journal)
     CH.retirer_meta(script, journal)
     CH.ajouter_article(script, journal)
@@ -471,6 +487,11 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         if simulation():
             E["script"] = script_simulation(sujet)
             return
+        from . import brouillon                               # (22/12) récit déjà écrit avant un arrêt faute d'IA : repris
+        ancien = brouillon.reprendre(sujet, format_, journal)
+        if ancien:
+            E["script"], E["dossier_sujet"] = ancien["script"], ancien.get("dossier")
+            return
         from . import dossier as DS                           # (04/12, vidéo Nvidia) dossier du sujet AVANT l'écriture
         if "dossier_sujet" not in E and format_ not in MULTI:
             E["dossier_sujet"] = DS.preparer(sujet, E["articles"], journal)
@@ -487,7 +508,13 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
         script, articles_ = E["script"], E["articles"]
         from . import recit
         if recit.est_niche(format_) or recit.est_niche(script.get("format")):
-            E["script"] = texte_niche(script, sujet, articles_, script.get("format") or format_, B, journal)
+            try:
+                E["script"] = texte_niche(script, sujet, articles_, script.get("format") or format_, B, journal)
+            except IAEpuisees as e:
+                from . import brouillon
+                brouillon.garder(sujet, script.get("format") or format_, getattr(e, "script", None) or script,
+                                 E.get("dossier_sujet"), journal)
+                raise
             return
         if not script.get("verifie"):
             E["script"] = script = ecrire.verifier(script, articles_, journal)
@@ -774,6 +801,52 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     if erreurs:
         raise erreurs[0]
 
+    def etat_regles(video=None):
+        tags = ([f"#{script['serie_hashtag']}"] if script.get("serie_hashtag") else []) + ecrire.hashtags(script, sujet, R)
+        return regles.verifier(script, E["articles"], tags, E.get("duree"), script.get("description") or "", script.get("question"),
+                               video=video)
+
+    def reparer_regles(pbs):
+        """Corrige les passages fautifs et redit les phrases changées ; renvoie (textes changés, images changées)."""
+        textes, images_, _ = regles.reparer(script, pbs, E["articles"], R, journal, sujet)
+        # (11/12) aussi toute phrase SANS voix : une phrase ajoutée par une règle (faits des articles à la place d'une
+        # redite) ou des numéros décalés par une phrase retirée faisaient planter le montage (« KeyError 'duree' » :
+        # Cannabis et MrBeast abandonnés les 09 et 10/12)
+        textes = set(textes or []) | {i for i, q in enumerate(script["phrases"]) if not q.get("duree") or not q.get("mots")}
+        textes = {i for i in textes if 0 <= i < len(script["phrases"])}
+        if textes:                                       # voix refaite pour ces phrases SEULEMENT (mémoire des voix)
+            a_dire = [script["phrases"][i] for i in sorted(textes)]
+            for i in textes:                             # phrase nouvelle : son fichier son à elle
+                script["phrases"][i].setdefault("son", os.path.join(dossier, f"voix_n{controle.uid(script, i):03d}.wav"))
+            if simulation():
+                for q in a_dire:
+                    q["duree"], q["mots"] = voix_simulation(q, q["son"])
+            else:
+                V.preparer(a_dire, E.get("nom_voix", R["video"]["voix"]), E.get("vitesse", 0.8), journal,
+                           memoire=os.path.join(dossier, "memoire_voix"))
+        return textes, images_
+
+    # ---------- 4 bis. (22/12, n° 10 : ~26 min de contrôle final) TOUT ce qui se vérifie sans la vidéo est vérifié et corrigé
+    # AVANT le dessin (règles du texte, planches, frise, durée réelle des voix) : avant, chaque correction après coup
+    # redessinait la vidéo (Mongols : 16 min de « règles », Rome empire : 1 h 45 de contrôle final et de règles)
+    def avant_dessin():
+        for tour in range(3):
+            E["duree"] = monter(script, dossier, "", dessiner=False)
+            pbs = etat_regles()
+            if not pbs or tour == 2:
+                break
+            journal(f"  règles avant le dessin (tour {tour + 1}) : " + " ; ".join(x["message"] for x in pbs))
+            if any(x["regle"] == "duree" for x in pbs) and not simulation():
+                try:                                      # durée RÉELLE des voix : des faits des sources complètent maintenant
+                    controle.controle_texte_ajout(script, E["articles"], journal)
+                except Exception as e:
+                    journal(f"  ajout de faits impossible ({str(e)[:80]})")
+            reparer_regles(pbs)
+        journal("  ✅ rien à corriger avant le dessin" if not pbs else
+                "  reste avant le dessin : " + " ; ".join(x["message"] for x in pbs))
+    if anime:
+        etape("avant_dessin", 66, avant_dessin)
+
     # ---------- 5. montage (les écrans déjà fabriqués sont gardés)
     E["fichier"] = fichier = os.path.join(dossier, f"buzz-{vid}.mp4")
     def montage_():
@@ -864,33 +937,17 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
     # sont corrigés (voix refaite pour les seules phrases changées, seuls les écrans changés remontés), puis TOUT est
     # revérifié pour qu'une correction ne casse rien ailleurs ; il reste une règle cassée = « à vérifier », jamais publiée
     def regles_():
-        def etat_regles():
-            tags = ([f"#{script['serie_hashtag']}"] if script.get("serie_hashtag") else []) + ecrire.hashtags(script, sujet, R)
-            return regles.verifier(script, E["articles"], tags, E.get("duree"), script.get("description") or "", script.get("question"),
-                                   video=fichier if (anime and not simulation()) else None)
-        pbs = etat_regles()
+        finie = fichier if (anime and not simulation()) else None
+        pbs = etat_regles(finie)
         for tour in range(2):
             if not pbs:
                 break
             journal(f"  règles (tour {tour + 1}) : " + " ; ".join(x["message"] for x in pbs))
-            textes, images_, champs = regles.reparer(script, pbs, E["articles"], R, journal, sujet)
-            # (11/12) aussi toute phrase SANS voix : une phrase ajoutée par une règle (faits des articles à la place d'une
-            # redite) ou des numéros décalés par une phrase retirée faisaient planter le montage (« KeyError 'duree' » :
-            # Cannabis et MrBeast abandonnés les 09 et 10/12)
-            textes = set(textes or []) | {i for i, q in enumerate(script["phrases"]) if not q.get("duree") or not q.get("mots")}
-            textes = {i for i in textes if 0 <= i < len(script["phrases"])}
-            if textes:                                       # voix refaite pour ces phrases SEULEMENT (mémoire des voix)
-                a_dire = [script["phrases"][i] for i in sorted(textes)]
-                if simulation():
-                    for q in a_dire:
-                        q["duree"], q["mots"] = voix_simulation(q, q["son"])
-                else:
-                    V.preparer(a_dire, E.get("nom_voix", R["video"]["voix"]), E.get("vitesse", 0.8), journal,
-                               memoire=os.path.join(dossier, "memoire_voix"))
+            textes, images_ = reparer_regles(pbs)
             if textes or images_:
                 E["duree"] = monter(script, dossier, fichier)
                 journal(f"  {script.get('_ecrans_refaits', 0)} écran(s) refait(s) seulement")
-            pbs = etat_regles()
+            pbs = etat_regles(finie)
         # problème ouvert sur une phrase qui n'existe plus (retirée par une règle) : clos (vidéo CAN r14 du 25/11 : phrase
         # absurde retirée, mais son problème de voix restait ouvert et bloquait la vidéo)
         uids = {q.get("uid") for q in script["phrases"]}
@@ -1044,6 +1101,11 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="buzz", secours=Fal
             if ms:
                 E["_couverture_ms"] = ms
                 E["duree"] = couverture.duree(fichier)
+            else:
+                try:
+                    couverture.alleger(fichier)           # (22/12) sans couverture collée : allégée quand même
+                except Exception as e:
+                    journal(f"  vidéo non allégée ({str(e)[:80]})")
         if png:
             from . import couverture
             couverture.miniature(png, os.path.join(MINIATURES, f"{vid}.jpg"))
@@ -1265,7 +1327,7 @@ def preuves_licences(script):
 
 ETAPES = {"articles": "Lecture des articles de presse", "ecriture": "Écriture du texte",
           "texte": "Contrôle 1/4 : vérification des faits et du texte", "voix": "Voix et calage des mots (contrôle 2/4)",
-          "images": "Recherche des vraies images", "controle_images": "Contrôle 3/4 : les images", "montage": "Montage",
+          "images": "Recherche des vraies images", "controle_images": "Contrôle 3/4 : les images", "avant_dessin": "Vérification avant le dessin", "montage": "Montage",
           "controle_final": "Contrôle 4/4 : la vidéo finie", "extraits": "Contrôle : aucun extrait de l'événement perdu",
           "regles": "Contrôle : toutes les règles de la vidéo", "chef": "Contrôle : avis du rédacteur en chef (IA)",
           "reparation": "Réparation automatique des défauts graves",
@@ -1349,6 +1411,8 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="buzz", attend
                       + ", ".join(str(x.get("id")) for x in vieilles))
             file["videos"].insert(0, v)
             ranger_apercu(v, file)
+            from . import brouillon
+            brouillon.oublier(s)
             ecrire_donnees("file.json", file)
             _marquer_sujet(s["id"], "utilise", v["id"], ecrire_seul=True)
             noter(f"🎬 Nouvelle vidéo « {v['titre']} » ({v['duree']:.0f} s, {v['ecrans_illustres']} écrans illustrés)"
@@ -1472,6 +1536,8 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         F["videos"] = [x for x in F["videos"] if x not in vieilles]
         F["videos"].insert(min(k, len(F["videos"])), nv)
         ranger_apercu(nv, F)
+        from . import brouillon
+        brouillon.oublier(sujet)
         ecrire_donnees("file.json", F)
         a_supprimer[:] = [x.get("tag") for x in vieilles if x.get("tag") and x.get("tag") != nv.get("tag")]
         for x in vieilles:

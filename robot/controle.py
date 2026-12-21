@@ -547,13 +547,22 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
     for i in ([] if anime else ecrans_noirs(fichier, debuts)):   # nouveau style : fonds sombres voulus, rien à remplacer
         if ph[i].get("media"):
             fautifs[i] = ("écran noir dans la vidéo finie", "image")
+    # (22/12, n° 10) niches dessinées : chaque voix a déjà eu ses 3 prises AVANT le dessin (la meilleure est gardée) ; une prise
+    # de plus ici changeait la durée et faisait redessiner presque toute la vidéo (Rome empire : 89 min) → signalée, c'est tout
+    figee = anime and script.get("format") in ("histoire", "et_si")
     for i, p in enumerate(ph):
-        if p.get("_voix_defaut"):
+        if p.get("_voix_defaut") and not figee:
             fautifs[i] = (p["_voix_defaut"], "voix")
     if leger:                                             # essai sans réseau : contrôles techniques seulement
         return fautifs
     try:
         for i, r in sous_titres_ecoutes(fichier, ph, debuts).items():
+            if figee:
+                # la phrase seule (sans musique) est bien comprise : c'est Whisper que la musique gêne, pas la voix
+                seule = V.compris(ph[i])
+                if seule < V.SEUIL_COMPRIS:
+                    B.ouvrir("voix", f"voix à écouter : phrase comprise à {seule:.0%}", uid(script, i), "moyen")
+                continue
             fautifs[i] = (f"voix et sous-titres ne correspondent pas ({r:.0%})", "voix")
     except Exception as e:
         B.saute(f"réécoute des sous-titres ({str(e)[:60]})")
@@ -572,6 +581,8 @@ def controle_video(fichier, script, dossier, B, journal=print, leger=False, sans
     if anime and (script.get("animation") or {}).get("style") == "histoire":
         # (12/12) cartes de l'Histoire : frontières tirées des données (historical-basemaps), rien à juger comme une 3D
         return fautifs
+    if figee and script.get("_3d_regarde"):
+        return fautifs                                    # (22/12) planches déjà regardées par l'IA avant le dessin (mêmes images)
     if anime:                                             # reconstitution 3D : une IA regarde chaque plan (27/11)
         # (28/11) déjà regardée sur images fixes AVANT le rendu, et regardée de NOUVEAU ici sur la vidéo finie (idée de
         # l'auteur) : une correction ne redessine que les passages changés (realisateur.rendre_partiel)
@@ -700,6 +711,8 @@ def regarder_3d_avant_rendu(script, sb, debuts, dossier, B, journal=print, sans_
         decor = next((s_ for s_ in reversed(bases) if s_.get("debut", 0) <= t), None)
         if decor and decor.get("type") == "3d":
             temps.append(t); numeros.append(i)
+        elif est_motion(script) and i < len(ph) - 1:      # (22/12) motion design : l'image de la FIN de la phrase
+            temps.append(debuts[i] + max(0.5, float(p.get("duree") or 2) - 0.35)); numeros.append(i)
     if not temps:
         return {}
     try:
@@ -900,7 +913,7 @@ def controle_texte_ajout(script, articles, journal=print):
     texte += "\n\nÀ CORRIGER :\n- AJOUTER 2 à 4 phrases de faits : la vidéo fait moins d'1 minute"
     from .ecrire import _articles_texte                # (15/12, F) chaque section des pages a sa place
     texte += "\n\nARTICLES :\n" + _articles_texte(articles, 12000)
-    d, _ = ia.demander_json(CONSIGNE_REECRIRE, texte, temperature=0.5, journal=journal)
+    d, _ = ia.demander_json(CONSIGNE_REECRIRE, texte, temperature=0.5, journal=journal, grand=True)
     ajouts = d.get("ajouts") or []
     if not ajouts:
         journal(f"  ajout de faits : réponse sans « ajouts » (clés : {', '.join(list(d)[:6]) or 'aucune'})")

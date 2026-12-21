@@ -61,12 +61,12 @@ _BATTEMENT = {"fil": None}
 # ce qu'elle annonce (phrase 3/18, écran 5/12) ou, à défaut, d'après le temps déjà passé dedans (95 % de sa durée au plus).
 # Voix et images se font EN MÊME TEMPS : elles comptent ensemble pour la plus longue des deux branches. Une étape déjà
 # faite (reprise, vidéo corrigée) ou sautée ne pèse rien.
-ORDRE = ["articles", "ecriture", "texte", "voix", "images", "controle_images", "montage", "controle_final", "extraits",
+ORDRE = ["articles", "ecriture", "texte", "voix", "images", "controle_images", "avant_dessin", "montage", "controle_final", "extraits",
          "regles", "chef", "reparation", "comparaison", "rangement"]
-POIDS_DEFAUT = {"articles": 30, "ecriture": 60, "texte": 300, "voix": 850, "images": 550, "controle_images": 120,
+POIDS_DEFAUT = {"articles": 30, "ecriture": 60, "texte": 300, "voix": 850, "images": 550, "controle_images": 120, "avant_dessin": 60,
                 "montage": 400, "controle_final": 3000, "extraits": 60, "regles": 370, "chef": 100, "reparation": 60,
                 "comparaison": 30, "rangement": 30}
-OPTIONNELLES = ("extraits", "chef", "reparation", "comparaison", "controle_images")   # pas faites à chaque vidéo
+OPTIONNELLES = ("avant_dessin", "extraits", "chef", "reparation", "comparaison", "controle_images")   # pas faites à chaque vidéo
 BRANCHE_VOIX, BRANCHE_IMAGES = ("voix",), ("images", "controle_images")
 FRACTION_MAX = 0.95
 

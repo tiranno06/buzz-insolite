@@ -6,6 +6,7 @@ savoir quand chaque mot est dit : c'est ce qui permet le surlignage jaune « kar
 import difflib
 import os
 import re
+import shutil
 import subprocess
 import sys
 import unicodedata
@@ -399,6 +400,21 @@ def preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, memoire=None
     return nom_voix
 
 
+PRISES = 3                    # (22/12, n° 10) toutes les prises se font AVANT le dessin (avant : 2 ici, puis d'autres après)
+
+
+def _meilleure_prise(p, compris, essai):
+    """(22/12) La MEILLEURE prise est gardée (avant : toujours la dernière, même moins bonne que la première)."""
+    note = (not p["_voix_defaut"], compris)
+    garde = p["son"] + ".meilleure.wav"
+    if essai == 0 or note >= p.get("_prise", {}).get("note", (False, -1)):
+        shutil.copyfile(p["son"], garde)
+        p["_prise"] = dict(note=note, duree=p["duree"], mots=p["mots"], defaut=p["_voix_defaut"])
+    else:
+        shutil.copyfile(garde, p["son"])
+        p["duree"], p["mots"], p["_voix_defaut"] = p["_prise"]["duree"], p["_prise"]["mots"], p["_prise"]["defaut"]
+
+
 def _debit(p, i, n):
     """(18/12, P6 du prompt de ChatGPT) débit de chaque phrase selon son intention (robot/cinema.py) ; VOIX_DEBIT=0 le coupe."""
     if os.environ.get("VOIX_DEBIT") == "0":
@@ -419,7 +435,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
     if nom_voix in CHATTERBOX or nom_voix in QWEN or nom_voix in POCKET:
         moteur = "qwen" if nom_voix in QWEN else "pocket" if nom_voix in POCKET else "chatterbox"
         a_faire = list(range(len(phrases)))
-        for essai in range(2):
+        for essai in range(PRISES):
             bruts = [phrases[i]["son"] + f".cb{essai}.wav" for i in a_faire]
             try:
                 _chatterbox([PR.pour_voix(phrases[i]["voix"]) for i in a_faire], bruts,
@@ -446,6 +462,7 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
                 compris = compris_de(p)
                 bafouille = p["duree"] > 0.7 * len(p["voix"].split()) + 1.5      # voix qui traîne ou répète
                 p["_voix_defaut"] = ("mots mal prononcés" if compris < SEUIL_COMPRIS else "voix qui traîne" if bafouille else "")
+                _meilleure_prise(p, compris, essai)
                 if p["_voix_defaut"]:
                     refaire.append(i)
                 if suivi:
@@ -456,9 +473,15 @@ def _preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, _tentes=())
                 break
             if essai == 0:
                 _essayer_mots(phrases, refaire, essayes, journal)
-            journal(f"  {len(refaire)} phrase(s) mal prononcée(s) : refaite(s)" if essai == 0 else
-                    f"  {len(refaire)} phrase(s) encore imparfaite(s) : gardée(s) telles quelles")
+            journal(f"  {len(refaire)} phrase(s) mal prononcée(s) : refaite(s)" if essai < PRISES - 1 else
+                    f"  {len(refaire)} phrase(s) encore imparfaite(s) : la meilleure des {PRISES} prises est gardée")
             a_faire = refaire
+        for p in phrases:
+            p.pop("_prise", None)
+            try:
+                os.remove(p["son"] + ".meilleure.wav")
+            except OSError:
+                pass
         return nom_voix
     a_faire = list(range(len(phrases)))                    # Kokoro (voix de femme) : même apprentissage
     for essai in range(2):

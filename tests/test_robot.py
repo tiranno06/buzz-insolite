@@ -395,6 +395,8 @@ class TestJamaisAbandonnee(unittest.TestCase):
         def script(s):
             comptes["ecrire"] += 1; return vrai_script(s)
         def monter(*a, **k):
+            if k.get("dessiner") is False:                # vérification avant le dessin (22/12) : rien n'est dessiné
+                return 70.0
             comptes["monter"] += 1
             if comptes["monter"] <= 4:                    # 3 essais dans l'étape + 1 dans la 1re reprise : puis ça passe
                 raise RuntimeError("montage planté")

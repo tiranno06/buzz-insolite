@@ -76,9 +76,10 @@ class TestDiscussion(unittest.TestCase):
 
     def test_reecriture_jusqu_a_un_texte_juste(self):
         bon = {"titre": VRAI["titre"], "phrases": [{"ecrit": t, "temps": min(5, 1 + i // 2)} for i, t in enumerate(BON)]}
-        reponses = [{"problemes": []}, {"note": 5, "remarques": [{"phrase": 0, "remarque": "accroche confuse"}]},  # tour 1
+        # (22/12) vérification et lecture en UNE question
+        reponses = [{"problemes": [], "note": 5, "remarques": [{"phrase": 0, "remarque": "accroche confuse"}]},          # tour 1
                     bon,                                                                                              # réécrit
-                    {"problemes": []}, {"note": 9, "remarques": []}]                                                   # tour 2
+                    {"problemes": [], "note": 9, "remarques": []}]                                                   # tour 2
         demander, appels = self._faux_ia(reponses)
         sc = script_de(VRAI["texte"])
         with mock.patch.object(recit.ia, "demander_json", demander), mock.patch.object(wikidata, "actif", lambda: False):

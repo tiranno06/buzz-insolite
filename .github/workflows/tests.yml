@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths: ["robot/**", "tests/**", "docs/index.html", ".github/workflows/**"]
+    paths: ["robot/**", "tests/**", "outils/**", "docs/index.html", ".github/workflows/**"]
   pull_request:                  # mises à jour proposées par Dependabot : testées avant d'être acceptées
   workflow_dispatch:
 
@@ -40,4 +40,4 @@ jobs:
       - name: Installer les bibliothèques
         run: uv pip install --system -q -r requirements.txt pyyaml || pip install -q -r requirements.txt pyyaml
       - name: Tests (aucun appel réseau ni IA)
-        run: env -u GITHUB_ACTIONS python -m unittest discover -s tests -v   # jamais d'envoi sur GitHub pendant les tests
+        run: env -u GITHUB_ACTIONS python outils/tests_rapides.py 4   # (22/12) tous les tests, 4 à la fois ; jamais d'envoi sur GitHub pendant les tests

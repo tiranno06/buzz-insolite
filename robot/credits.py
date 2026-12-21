@@ -27,8 +27,18 @@ def _pixel():
     return base64.b64encode(b.getvalue()).decode()
 
 
+ASSEZ_TEXTE = 3                            # (22/12, n° 8) au-delà, les autres IA ne sont plus essayées : chaque essai compte
+#                                            dans leur limite du jour (Groq : 100), et la garde vérifie toutes les 15 min
+
+
+def _grand(fourn, modele):
+    return (fourn, modele) in ia.GRANDS
+
+
 def _essai_texte(fourn):
-    modeles = ia.modeles(fourn)
+    # (22/12) les GRANDS modèles d'abord : ce sont eux qui écrivent et vérifient le récit. Avant, un petit modèle libre
+    # suffisait à dire « IA disponibles » et la création s'arrêtait 15 min plus tard faute de grande IA (Rome, 21/12)
+    modeles = sorted(ia.modeles(fourn), key=lambda m: not _grand(fourn, m))
     derniere = "aucun modèle"
     for modele in [m for m in modeles if (fourn, m) not in ia._MORTS][:5]:
         try:
@@ -97,12 +107,16 @@ def verifier(nombre=1, deja_en_cours=None, journal=print):
             continue
         if not ia.a_cle(f):
             texte[f] = (False, "pas de clé"); continue
+        if sum(ok for ok, _ in texte.values()) >= ASSEZ_TEXTE:
+            texte[f] = (False, "pas essayée (déjà assez d'IA)"); continue
         texte[f] = _essai_texte(f)
     for f in ia.VISION_ORDRE:
         if ia.secours_seulement(f):
             continue
         if not ia.a_cle(f) or not texte.get(f, (False,))[0]:
             vision[f] = (False, texte.get(f, (False, "pas de clé"))[1]); continue
+        if any(ok for ok, _ in vision.values()):
+            vision[f] = (False, "pas essayée (déjà une IA qui voit)"); continue
         vision[f] = _essai_image(f)
     ecrivent = [f for f, (ok, _) in texte.items() if ok]
     voient = [f for f, (ok, _) in vision.items() if ok]
@@ -110,6 +124,8 @@ def verifier(nombre=1, deja_en_cours=None, journal=print):
     raisons = []
     if len(ecrivent) < 2:
         raisons.append(f"{len(ecrivent)} IA qui écrit disponible (il en faut 2 : une écrit, une autre vérifie)")
+    if ecrivent and not any(_grand(f, texte[f][1]) for f in ecrivent):
+        raisons.append("aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)")
     if not voient:
         raisons.append("aucune IA qui voit les images disponible")
     if en_cours >= MAX_EN_MEME_TEMPS:

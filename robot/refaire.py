@@ -222,8 +222,9 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         if recit.est_niche(fmt):
             # (20/12, porte 1 : les 3 vidéos refaites du 19/12 avaient leur texte écrit par l'ANCIEN chemin de l'actualité,
             # avec un petit modèle, gemini-flash-lite) : une vidéo des niches est réécrite par la grande IA du récit
-            nouveau = None
-            if etape == "texte":
+            from . import brouillon                       # (22/12) réécriture déjà faite avant un arrêt faute d'IA
+            nouveau = (brouillon.reprendre(sujet, fmt, journal) or {}).get("script")
+            if nouveau is None and etape == "texte":
                 nouveau = recit.reecrire(script, sujet, articles, [dict(phrase="(texte)", texte=str(x)) for x in problemes] +
                                          ([dict(phrase="(texte)", texte=f"remarque de l'auteur : {remarque}")] if remarque else []),
                                          fmt, journal)
