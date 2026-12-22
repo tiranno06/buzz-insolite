@@ -2726,3 +2726,14 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   le dessin (3 prises avant, la meilleure gardée). Tests : `python outils/tests_rapides.py 4` (4 processus, copies à part).
 - **11. Poids** : fin de fabrication en H.264 medium CRF 22, 9 Mbit/s au plus (`couverture.ENCODAGE`) : 2 à 3 fois plus léger, sans
   différence visible. Tests : `tests/test_moins_d_appels.py`.
+
+## Phénomènes DESSINÉS des « Et si… ? » et accroches préparées (22/12, choix n° 6 et 7 de l'auteur)
+- **6. Forme « schema »** : `robot/schemas.py` choisit la scène d'après les mots de la phrase, SANS IA (`REGLES`, ordre = priorité, négations
+  écartées) ; `robot/rendu/schemas.js` la dessine (25 scènes : Lune, marée, axe, rotation, volcan en coupe, coulée, nuage, ombre,
+  thermomètre, gel, mer, ville, réseau, foule, plantes, astéroïde, sismographe, trou noir, champ magnétique, air, avions, gravité,
+  courant, corps, vitesse, nuit). Elle remplace les planches mot / objet / chiffres / lieu / liste, jamais une planche demandée par
+  l'auteur (`voulue`). La même scène ne revient que 3 phrases plus loin et avec un chiffre. Légende fixe par état (`LEGENDES`) ou le
+  chiffre dit. La Terre tourne vers l'EST (vers la droite). Nouvelle scène = dessin + règle + légende + exemple dans `tests/test_schemas.py`.
+- **7. `robot/accroches.py`** : une accroche écrite pour chacun des 67 sujets (histoire : phrase 0 ; « Et si » : phrase 1, « le choc »), donnée à
+  l'écrivain et montrée au lecteur ; affichée 🎣 sur le site. Défaut trouvé : `normaliser` jetait les `accroches_possibles` de l'IA. Nouveau
+  sujet = nouvelle accroche + `python -m robot.niches`. Tests : `tests/test_accroches.py`.

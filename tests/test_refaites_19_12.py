@@ -161,7 +161,7 @@ class TestPlanches(unittest.TestCase):
         EX.revalider(anim, s, lambda *a: None)
         pls = anim["scenes"][0]["planches"]
         self.assertFalse(any(p.get("nom") == "Cinq" for p in pls))
-        self.assertEqual(pls[0]["emoji"], "🌋")                 # le pictogramme du sujet, plus seulement des mots
+        self.assertEqual(pls[0].get("scene"), "volcan")         # (22/12) le volcan DESSINÉ, plus des mots seuls
         self.assertFalse(any(p.get("titre") == "BOUT D'UN MOIS" for p in pls))
         self.assertTrue({1, 2} <= {k for p in pls for k in p["phrases"]})
 

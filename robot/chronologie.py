@@ -90,7 +90,13 @@ SANS_ARTICLE = {"pendant", "durant", "face", "grace", "seul", "seule", "seuls", 
                 "janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre",
                 "decembre", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "dieu", "midi", "minuit",
                 "avant", "apres", "sous", "contre", "malgre", "depuis", "vers", "hier", "demain", "aujourd", "soudain", "puis",
-                "enfin", "alors", "ainsi", "pourtant", "cependant", "dix", "cent", "mille", "million", "millions"}
+                "enfin", "alors", "ainsi", "pourtant", "cependant", "dix", "cent", "mille", "million", "millions",
+                # (22/12, fausses alertes trouvées par le test des accroches : « Quatre empires… », « Sur cet empire… »,
+                # « Napoléon entre… » — le napoléon est aussi une pièce de monnaie)
+                "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "onze", "douze", "quinze", "vingt", "trente",
+                "quarante", "cinquante", "soixante", "sur", "sans", "avec", "par", "pour", "dans", "chez", "entre", "derriere",
+                "devant", "dessous", "selon", "moins", "plus", "peu", "beaucoup", "autant", "tant", "partout", "napoleon",
+                "cesar", "auguste", "louis", "charles", "guillaume", "alexandre", "venus", "mercure", "jupiter"}
 
 
 def article_manquant(phrase):

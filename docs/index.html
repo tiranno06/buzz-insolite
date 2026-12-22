@@ -663,7 +663,7 @@ function rendreNiches() {
     const cat = N[f] || [], libres = cat.filter(x => !faits.has(x.id)); reste += libres.length;
     return `<article class="card"><h3>${FMT[f]}</h3><p class="muted petit">${DESC[f]}<br>${libres.length} sujets à faire sur ${cat.length}</p>
       ${cat.map(x => faits.has(x.id) ? `<div class="muted petit">✅ <s>${esc(x.titre)}</s></div>`
-        : `<div class="rang" style="justify-content:space-between;margin:6px 0;flex-wrap:nowrap"><span class="petit">${esc(x.titre)}</span><button class="btn mini" type="button" data-niche="${esc(x.id)}" data-f="${f}">🎬 Créer</button></div>`).join("")
+        : `<div class="rang" style="justify-content:space-between;margin:6px 0;flex-wrap:nowrap"><span class="petit">${esc(x.titre)}${x.accroche ? `<br><i class="muted">🎣 ${esc(x.accroche)}</i>` : ""}</span><button class="btn mini" type="button" data-niche="${esc(x.id)}" data-f="${f}">🎬 Créer</button></div>`).join("")
         || `<p class="muted">Catalogue pas encore chargé.</p>`}</article>`;
   }).join("");
   $$("#niches-vue [data-niche]").forEach(b => b.onclick = () => creer({ sujet: b.dataset.niche, format: b.dataset.f }, "Vidéo lancée (environ 20 minutes)."));

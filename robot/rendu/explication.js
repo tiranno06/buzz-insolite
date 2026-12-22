@@ -4,6 +4,7 @@
 // gauche), un chapitre « 2 · L'AUDITION » sous le titre. Rien ne dépend de l'horloge : image = f(t).
 import { el, borne, prog, ease, mix, auMot } from "./moteur.js";
 import { FORMES } from "./motion.js";
+import { schema, prechargerSchemas } from "./schemas.js";
 
 const W = 1080, H = 1920, JAUNE = "#ffd600", ROUGE = "#e8323f", VERT = "#2ecc71", BLEU = "#3b8cff";
 const EMOJI = '"Noto Color Emoji", "Apple Color Emoji", sans-serif';
@@ -472,6 +473,7 @@ export const explication = async (sc, couche) => {
     const im = new Image(); im.src = pl.portrait;
     try { await im.decode(); pl._img = im; } catch (e) { pl._img = null; }
   }
+  if (planches.some(p => p.forme === "schema")) await prechargerSchemas();   // (22/12) scènes dessinées : la carte de la Terre
   const calque = !!sc.calque;                         // (14/12) Histoire : la planche se pose SUR la carte qui continue derrière
   return t => {
     cx.clearRect(0, 0, W, H);
@@ -501,7 +503,8 @@ export const explication = async (sc, couche) => {
       const dx = Math.sin(tl * 0.7 + i * 1.7) * 30 + (mode === "glisse" ? (1 - ent) * 160 - sor * 220 : 0);
       const dy = Math.cos(tl * 0.6 + i) * 20 + (mode === "monte" ? (1 - ent) * 160 - sor * 140 : 0);
       cx.translate(W / 2 + dx, Y + dy); cx.scale(k, k); cx.translate(-W / 2, -Y);
-      if (PLANCHES[pl.forme]) PLANCHES[pl.forme](cx, pl, tl);
+      if (pl.forme === "schema") schema(cx, pl, tl);
+      else if (PLANCHES[pl.forme]) PLANCHES[pl.forme](cx, pl, tl);
       else if (FORMES[pl.forme]) FORMES[pl.forme](cx, pl, tl, Y);
       cx.restore();
       if ((i > 0 || calque) && tl < 0.4) {                        // éclair jaune du changement de planche

@@ -2,273 +2,340 @@
  "histoire": [
   {
    "id": "histoire-05707ac084",
-   "titre": "Comment les Mongols ont conquis le plus grand empire de l'histoire"
+   "titre": "Comment les Mongols ont conquis le plus grand empire de l'histoire",
+   "accroche": "Un enfant chassé de sa tribu va conquérir l'Asie."
   },
   {
    "id": "histoire-41185c989a",
-   "titre": "Comment Rome est passée d'une ville à un empire"
+   "titre": "Comment Rome est passée d'une ville à un empire",
+   "accroche": "Un village du Tibre va avaler toute la Méditerranée."
   },
   {
    "id": "histoire-41093c5e8a",
-   "titre": "Alexandre le Grand : le plus grand empire en 11 ans"
+   "titre": "Alexandre le Grand : le plus grand empire en 11 ans",
+   "accroche": "Un roi de vingt ans part renverser l'Empire perse."
   },
   {
    "id": "histoire-8d33f3f492",
-   "titre": "La chute de l'Empire romain d'Occident"
+   "titre": "La chute de l'Empire romain d'Occident",
+   "accroche": "Un adolescent est le dernier empereur de Rome."
   },
   {
    "id": "histoire-e0039e6362",
-   "titre": "L'Empire ottoman : 600 ans d'histoire en une minute"
+   "titre": "L'Empire ottoman : 600 ans d'histoire en une minute",
+   "accroche": "Une petite tribu turque va tenir trois continents."
   },
   {
    "id": "histoire-06042f2b9e",
-   "titre": "Comment l'Empire byzantin a tenu mille ans"
+   "titre": "Comment l'Empire byzantin a tenu mille ans",
+   "accroche": "Rome tombe, mais son empire survit encore mille ans."
   },
   {
    "id": "histoire-f3a47707a2",
-   "titre": "Charlemagne et l'empire qui a donné la France et l'Allemagne"
+   "titre": "Charlemagne et l'empire qui a donné la France et l'Allemagne",
+   "accroche": "Trois petits-fils déchirent l'empire de Charlemagne."
   },
   {
    "id": "histoire-a28c7bcc31",
-   "titre": "Le califat omeyyade : de l'Espagne à l'Inde en un siècle"
+   "titre": "Le califat omeyyade : de l'Espagne à l'Inde en un siècle",
+   "accroche": "Une seule dynastie règne de l'Espagne jusqu'à l'Indus."
   },
   {
    "id": "histoire-aed404b69c",
-   "titre": "La Reconquista : 800 ans pour l'Espagne"
+   "titre": "La Reconquista : 800 ans pour l'Espagne",
+   "accroche": "L'Espagne met presque huit cents ans à se reconquérir."
   },
   {
    "id": "histoire-11d231209a",
-   "titre": "La guerre de Cent Ans en une minute"
+   "titre": "La guerre de Cent Ans en une minute",
+   "accroche": "La guerre de Cent Ans dure en réalité cent-seize ans."
   },
   {
    "id": "histoire-ed4aadaa77",
-   "titre": "La chute de Constantinople en 1453"
+   "titre": "La chute de Constantinople en 1453",
+   "accroche": "Des navires franchissent une colline pour prendre Constantinople."
   },
   {
    "id": "histoire-f0b2cf0b46",
-   "titre": "Comment une poignée d'Espagnols a fait tomber l'Empire aztèque"
+   "titre": "Comment une poignée d'Espagnols a fait tomber l'Empire aztèque",
+   "accroche": "Quelques centaines d'Espagnols font tomber un empire de millions d'habitants."
   },
   {
    "id": "histoire-7eaddaab52",
-   "titre": "La chute de l'Empire inca"
+   "titre": "La chute de l'Empire inca",
+   "accroche": "Moins de deux cents hommes capturent l'empereur inca."
   },
   {
    "id": "histoire-3ebe389668",
-   "titre": "L'Empire espagnol : le soleil ne s'y couchait jamais"
+   "titre": "L'Empire espagnol : le soleil ne s'y couchait jamais",
+   "accroche": "Sur cet empire, le soleil ne se couche jamais."
   },
   {
    "id": "histoire-a8cc97231b",
-   "titre": "L'Empire britannique : un quart de la planète"
+   "titre": "L'Empire britannique : un quart de la planète",
+   "accroche": "Une île pluvieuse finit par gouverner un quart du monde."
   },
   {
    "id": "histoire-a28cee7b5a",
-   "titre": "Napoléon : de la Corse à la moitié de l'Europe"
+   "titre": "Napoléon : de la Corse à la moitié de l'Europe",
+   "accroche": "Un officier corse inconnu fait trembler toute l'Europe."
   },
   {
    "id": "histoire-e080357e7b",
-   "titre": "La campagne de Russie de Napoléon"
+   "titre": "La campagne de Russie de Napoléon",
+   "accroche": "Napoléon entre en Russie et perd presque toute son armée."
   },
   {
    "id": "histoire-360165cb56",
-   "titre": "Comment la Russie est devenue le plus grand pays du monde"
+   "titre": "Comment la Russie est devenue le plus grand pays du monde",
+   "accroche": "Une petite principauté devient le plus grand pays du monde."
   },
   {
    "id": "histoire-8a19d3f617",
-   "titre": "La conquête de l'Ouest américain"
+   "titre": "La conquête de l'Ouest américain",
+   "accroche": "Les États-Unis doublent leur taille avec une simple signature."
   },
   {
    "id": "histoire-e503068f89",
-   "titre": "La guerre de Sécession en une minute"
+   "titre": "La guerre de Sécession en une minute",
+   "accroche": "Cette guerre tue plus d'Américains que la Seconde Guerre mondiale."
   },
   {
    "id": "histoire-b7ae99ffc7",
-   "titre": "Le partage de l'Afrique : un continent découpé en 30 ans"
+   "titre": "Le partage de l'Afrique : un continent découpé en 30 ans",
+   "accroche": "Des hommes découpent l'Afrique sans y inviter un seul Africain."
   },
   {
    "id": "histoire-8e47dce032",
-   "titre": "La Première Guerre mondiale en une minute"
+   "titre": "La Première Guerre mondiale en une minute",
+   "accroche": "Deux coups de feu à Sarajevo embrasent le monde entier."
   },
   {
    "id": "histoire-12e2b8399e",
-   "titre": "La chute des empires après 1918"
+   "titre": "La chute des empires après 1918",
+   "accroche": "Quatre empires disparaissent presque en même temps."
   },
   {
    "id": "histoire-9e3ab87b13",
-   "titre": "La Seconde Guerre mondiale en Europe en une minute"
+   "titre": "La Seconde Guerre mondiale en Europe en une minute",
+   "accroche": "En six semaines, la France entière s'effondre."
   },
   {
    "id": "histoire-5662288a6e",
-   "titre": "L'Empire du Japon : de l'île au Pacifique"
+   "titre": "L'Empire du Japon : de l'île au Pacifique",
+   "accroche": "Un archipel fermé au monde va conquérir le Pacifique."
   },
   {
    "id": "histoire-fac540cb0d",
-   "titre": "L'URSS : naissance et chute d'un géant"
+   "titre": "L'URSS : naissance et chute d'un géant",
+   "accroche": "Le plus grand pays du monde disparaît à Noël."
   },
   {
    "id": "histoire-814f9e0717",
-   "titre": "Le mur de Berlin : comment l'Allemagne a été coupée en deux"
+   "titre": "Le mur de Berlin : comment l'Allemagne a été coupée en deux",
+   "accroche": "Un matin, Berlin se réveille coupée en deux."
   },
   {
    "id": "histoire-3f0272ccdf",
-   "titre": "L'Empire perse des Achéménides"
+   "titre": "L'Empire perse des Achéménides",
+   "accroche": "Un roi perse avale trois royaumes en une vie."
   },
   {
    "id": "histoire-eeb1c7639c",
-   "titre": "Carthage contre Rome : les guerres puniques"
+   "titre": "Carthage contre Rome : les guerres puniques",
+   "accroche": "Des éléphants franchissent les Alpes pour écraser Rome."
   },
   {
    "id": "histoire-a66c3ee548",
-   "titre": "L'Empire de Tamerlan"
+   "titre": "L'Empire de Tamerlan",
+   "accroche": "Un chef boiteux va ravager l'Asie, de Delhi à Damas."
   },
   {
    "id": "histoire-74b89cb30b",
-   "titre": "Les Vikings : de la Scandinavie à l'Amérique"
+   "titre": "Les Vikings : de la Scandinavie à l'Amérique",
+   "accroche": "Les Vikings atteignent l'Amérique bien avant Christophe Colomb."
   },
   {
    "id": "histoire-6e1ed77634",
-   "titre": "L'Empire du Mali, le plus riche du monde"
+   "titre": "L'Empire du Mali, le plus riche du monde",
+   "accroche": "Un empereur distribue tant d'or que son cours s'effondre."
   },
   {
    "id": "histoire-464a16d056",
-   "titre": "L'Empire moghol en Inde"
+   "titre": "L'Empire moghol en Inde",
+   "accroche": "Un prince chassé de son royaume conquiert l'Inde du Nord."
   },
   {
    "id": "histoire-4bd0e2de92",
-   "titre": "La Chine unifiée par le premier empereur"
+   "titre": "La Chine unifiée par le premier empereur",
+   "accroche": "Un seul roi avale six royaumes et crée la Chine."
   },
   {
    "id": "histoire-cbfda9ad80",
-   "titre": "Les croisades en une minute"
+   "titre": "Les croisades en une minute",
+   "accroche": "Des dizaines de milliers d'Européens marchent vers Jérusalem."
   },
   {
    "id": "histoire-48aedfc909",
-   "titre": "La décolonisation : 50 pays libres en 20 ans"
+   "titre": "La décolonisation : 50 pays libres en 20 ans",
+   "accroche": "En vingt ans, des dizaines de pays naissent."
   }
  ],
  "et_si": [
   {
    "id": "et_si-a86955c0d5",
-   "titre": "Et si la Lune disparaissait ?"
+   "titre": "Et si la Lune disparaissait ?",
+   "accroche": "Sans elle, la plupart des marées s'effondreraient et l'axe de la Terre perdrait son stabilisateur."
   },
   {
    "id": "et_si-e97d927603",
-   "titre": "Et si le supervolcan de Yellowstone se réveillait ?"
+   "titre": "Et si le supervolcan de Yellowstone se réveillait ?",
+   "accroche": "Sous ce parc américain dort un réservoir de magma long d'environ 90 kilomètres."
   },
   {
    "id": "et_si-129f3c246f",
-   "titre": "Et si une tempête solaire comme celle de 1859 frappait aujourd'hui ?"
+   "titre": "Et si une tempête solaire comme celle de 1859 frappait aujourd'hui ?",
+   "accroche": "En 1859, des télégraphistes ont reçu des décharges et des aurores ont brillé jusqu'aux Caraïbes."
   },
   {
    "id": "et_si-77f6edae8f",
-   "titre": "Et si l'astéroïde des dinosaures n'était jamais tombé ?"
+   "titre": "Et si l'astéroïde des dinosaures n'était jamais tombé ?",
+   "accroche": "Ce jour-là, environ trois espèces sur quatre ont été condamnées."
   },
   {
    "id": "et_si-5e8fe9e49e",
-   "titre": "Et si la Terre arrêtait de tourner ?"
+   "titre": "Et si la Terre arrêtait de tourner ?",
+   "accroche": "À l'équateur, le sol file à près de 1 670 km/h, et tu ne sens rien."
   },
   {
    "id": "et_si-6f4db8e157",
-   "titre": "Et si le champ magnétique de la Terre s'inversait ?"
+   "titre": "Et si le champ magnétique de la Terre s'inversait ?",
+   "accroche": "Ce n'est pas de la science-fiction : c'est déjà arrivé il y a environ 780 000 ans."
   },
   {
    "id": "et_si-19210dc1d7",
-   "titre": "Et si toute la glace du Groenland fondait ?"
+   "titre": "Et si toute la glace du Groenland fondait ?",
+   "accroche": "Cette glace suffirait à faire monter toutes les mers d'environ 7 mètres."
   },
   {
    "id": "et_si-93737d98de",
-   "titre": "Et si toute la glace de la Terre fondait ?"
+   "titre": "Et si toute la glace de la Terre fondait ?",
+   "accroche": "Les mers monteraient d'environ 70 mètres et avaleraient des villes entières."
   },
   {
    "id": "et_si-9bfc417106",
-   "titre": "Et si le Gulf Stream s'arrêtait ?"
+   "titre": "Et si le Gulf Stream s'arrêtait ?",
+   "accroche": "Cet océan en mouvement transporte plus d'eau que tous les fleuves du monde réunis."
   },
   {
    "id": "et_si-97b8da35a6",
-   "titre": "Et si les abeilles disparaissaient ?"
+   "titre": "Et si les abeilles disparaissaient ?",
+   "accroche": "Environ trois quarts des grandes cultures dépendent, au moins un peu, des pollinisateurs."
   },
   {
    "id": "et_si-ab0241a32d",
-   "titre": "Et si un sursaut gamma touchait la Terre ?"
+   "titre": "Et si un sursaut gamma touchait la Terre ?",
+   "accroche": "En quelques secondes, il peut libérer autant d'énergie que le Soleil dans toute sa vie."
   },
   {
    "id": "et_si-c0f8b03779",
-   "titre": "Et si on tombait dans un trou noir ?"
+   "titre": "Et si on tombait dans un trou noir ?",
+   "accroche": "Tes pieds seraient attirés plus fort que ta tête, et ton corps s'étirerait comme un spaghetti."
   },
   {
    "id": "et_si-0231482b0e",
-   "titre": "Et si un hiver nucléaire arrivait ?"
+   "titre": "Et si un hiver nucléaire arrivait ?",
+   "accroche": "Le pire ne serait peut-être pas les bombes, mais la faim."
   },
   {
    "id": "et_si-5d885da928",
-   "titre": "Et si l'électricité s'arrêtait partout pendant un mois ?"
+   "titre": "Et si l'électricité s'arrêtait partout pendant un mois ?",
+   "accroche": "En quelques jours, même l'eau du robinet pourrait s'arrêter."
   },
   {
    "id": "et_si-af5ddc488f",
-   "titre": "Et si on vivait sur Mars ?"
+   "titre": "Et si on vivait sur Mars ?",
+   "accroche": "Là-bas, sans combinaison, tu perdrais connaissance en quelques secondes."
   },
   {
    "id": "et_si-4a55fc5b20",
-   "titre": "Et si le Soleil s'éteignait ?"
+   "titre": "Et si le Soleil s'éteignait ?",
+   "accroche": "Pendant 8 minutes, tu ne verrais rien : sa dernière lumière serait encore en route."
   },
   {
    "id": "et_si-2552577633",
-   "titre": "Et si un astéroïde fonçait vers la Terre ?"
+   "titre": "Et si un astéroïde fonçait vers la Terre ?",
+   "accroche": "Des télescopes surveillent déjà des dizaines de milliers d'objets qui passent près de la Terre."
   },
   {
    "id": "et_si-b5110f6660",
-   "titre": "Et si on creusait un trou à travers la Terre ?"
+   "titre": "Et si on creusait un trou à travers la Terre ?",
+   "accroche": "En chute libre dans le vide, tu traverserais la planète en une quarantaine de minutes."
   },
   {
    "id": "et_si-e89fc32329",
-   "titre": "Et si les océans s'évaporaient ?"
+   "titre": "Et si les océans s'évaporaient ?",
+   "accroche": "Les océans couvrent 71 % de la planète et cachent ses plus longues montagnes."
   },
   {
    "id": "et_si-eafbc87a32",
-   "titre": "Et si on arrêtait de dormir ?"
+   "titre": "Et si on arrêtait de dormir ?",
+   "accroche": "Le record documenté est de 264 heures : onze jours sans sommeil."
   },
   {
    "id": "et_si-5952d6bd39",
-   "titre": "Et si on vivait sans gravité ?"
+   "titre": "Et si on vivait sans gravité ?",
+   "accroche": "En orbite, les astronautes perdent chaque mois environ 1 % de la masse de certains os."
   },
   {
    "id": "et_si-7555aa4da7",
-   "titre": "Et si un méga-tsunami frappait l'Atlantique ?"
+   "titre": "Et si un méga-tsunami frappait l'Atlantique ?",
+   "accroche": "En Alaska, une vague a déjà arraché des arbres à plus de 500 mètres de hauteur."
   },
   {
    "id": "et_si-e27a502cab",
-   "titre": "Et si la Terre était deux fois plus grosse ?"
+   "titre": "Et si la Terre était deux fois plus grosse ?",
+   "accroche": "Deux fois plus large et aussi dense, elle doublerait ton poids."
   },
   {
    "id": "et_si-3635bc59ac",
-   "titre": "Et si Internet s'arrêtait d'un coup ?"
+   "titre": "Et si Internet s'arrêtait d'un coup ?",
+   "accroche": "Presque tout le trafic entre les continents passe par des câbles au fond des mers."
   },
   {
    "id": "et_si-7c53d0c616",
-   "titre": "Et si la population mondiale doublait ?"
+   "titre": "Et si la population mondiale doublait ?",
+   "accroche": "Nous sommes déjà plus de 8 milliards, contre 2,5 milliards en 1950."
   },
   {
    "id": "et_si-700cc3503c",
-   "titre": "Et si le mammouth revenait ?"
+   "titre": "Et si le mammouth revenait ?",
+   "accroche": "Les derniers mammouths vivaient encore quand les pyramides d'Égypte étaient déjà debout."
   },
   {
    "id": "et_si-c555deaf24",
-   "titre": "Et si on buvait de l'eau de mer ?"
+   "titre": "Et si on buvait de l'eau de mer ?",
+   "accroche": "Plus tu en boirais, plus tu aurais soif."
   },
   {
    "id": "et_si-d25b65f8f6",
-   "titre": "Et si les dinosaures vivaient encore ?"
+   "titre": "Et si les dinosaures vivaient encore ?",
+   "accroche": "En réalité, certains n'ont jamais disparu : ce sont les oiseaux."
   },
   {
    "id": "et_si-9bb3df1b3a",
-   "titre": "Et si on pouvait voyager à la vitesse de la lumière ?"
+   "titre": "Et si on pouvait voyager à la vitesse de la lumière ?",
+   "accroche": "À cette vitesse, tu ferais plus de sept fois le tour de la Terre en une seconde."
   },
   {
    "id": "et_si-a680a1dffb",
-   "titre": "Et si la Terre n'avait pas d'atmosphère ?"
+   "titre": "Et si la Terre n'avait pas d'atmosphère ?",
+   "accroche": "Le ciel serait noir en plein jour, et aucun son ne te parviendrait."
   },
   {
    "id": "et_si-6fae372db9",
-   "titre": "Et si un volcan islandais bloquait tous les avions ?"
+   "titre": "Et si un volcan islandais bloquait tous les avions ?",
+   "accroche": "C'est déjà arrivé en 2010 : environ 100 000 vols ont été annulés."
   }
  ]
 }

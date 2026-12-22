@@ -79,7 +79,7 @@ CAMPS = {"contre": ROUGE, "pour": VERT}
 PROPRES = ("personne", "duree", "lieu", "contraste", "duel", "trajet", "reseau", "audition", "argent", "document",
            "chronologie", "mot")
 NARRATIVES = ("trajet", "reseau", "audition", "argent", "document", "chronologie", "mot")   # (06/12) formes qui RACONTENT
-FORMES = PROPRES + MO.FORMES
+FORMES = PROPRES + ("schema",) + MO.FORMES           # (22/12) « schema » : phénomène DESSINÉ (robot/schemas.py)
 
 CONSIGNE = """Tu es motion designer d'une chaîne TikTok (actualité, histoire, « Et si… ? »). La vidéo n'a PAS de reconstitution 3D : elle est
 ENTIÈREMENT en motion design plein écran. RÈGLE PRINCIPALE : TOUT CE QUI EST DIT EST MONTRÉ. Chaque phrase a SA planche
@@ -368,6 +368,9 @@ def elements(phrase):
 def montre(pl, phrase):
     """Vrai si la planche montre quelque chose de PROPRE à la phrase : un nombre dit, un mot fort ; un nom seul suffit
     seulement pour une phrase qui n'a presque rien d'autre (sinon « Jensen Huang » seul « montrerait » toutes ses phrases)."""
+    if pl.get("forme") == "schema":
+        from . import schemas as SC
+        return SC.montre(pl, phrase)
     aff = textes_affiches(pl)
     nombres, noms, mots = elements(phrase)
     if nombres & MO._nombres(aff):
@@ -386,6 +389,8 @@ def _nettoyer(pl, forme):
         if forme == "flux" and pl.get("tampon"):
             out["tampon"] = _court(pl["tampon"], 14).upper()
         return out
+    if forme == "schema":
+        return {k: pl.get(k) or "" for k in ("forme", "scene", "etat", "valeur", "texte")}
     out = dict(forme=forme)
     if forme == "personne":
         out.update(nom=_court(pl.get("nom"), 24), role=_court(pl.get("role"), 60),
@@ -479,6 +484,10 @@ def raison_refus(pl, script):
     nums = pl.get("phrases") or []
     if forme not in FORMES:
         return f"forme inconnue « {forme} »"
+    if forme == "schema":                               # posée par le robot, jamais inventée par l'IA
+        from . import schemas as SC
+        return None if nums and all(isinstance(k, int) and 0 <= k < n - 1 for k in nums) and any(SC.montre(pl, ph[k]) for k in nums) \
+            else "scène dessinée sans rapport avec sa phrase"
     if not nums or any(not isinstance(k, int) or not 0 <= k < n - 1 for k in nums):
         return "phrases hors du texte (ou sur la question)"
     ici = " ".join(ph[k] for k in nums)
@@ -819,7 +828,8 @@ def expression_forte(t):
     """Les 2 mots forts qui se SUIVENT dans la phrase (« marées océaniques », « chambre magmatique », « stations côtières ») ;
     sinon le mot fort le plus long. Jamais deux mots pris à deux endroits de la phrase."""
     ws = re.findall(r"[A-Za-zÀ-ÿ’'-]+", t or "")
-    for a, b in zip(ws, ws[1:]):
+    colles = re.findall(r"[A-Za-zÀ-ÿ’'-]+|[,;:.!?«»]", t or "")       # (22/12) jamais par-dessus une virgule : « STABILISATEUR NOTRE »
+    for a, b in zip(colles, colles[1:]):
         if _mot_fort(a) and _mot_fort(b) and not a[:1].isupper() and not b[:1].isupper():
             return [a, b]
     seuls = [w for w in ws if _mot_fort(w)]
@@ -1133,7 +1143,7 @@ def planche_mot(t):
 
 def identique(a, b):
     """Deux planches qui montrent EXACTEMENT la même chose (même forme, même nom, rien d'autre)."""
-    cles = ("forme", "nom", "titre", "citation", "emoji", "valeur", "temoin", "face", "orateur", "propos", "noeuds", "depuis",
+    cles = ("forme", "scene", "etat", "nom", "titre", "citation", "emoji", "valeur", "temoin", "face", "orateur", "propos", "noeuds", "depuis",
             "vers", "mots", "variation")                  # (deux auditions de 11 h puis 3 h ne sont pas « identiques »)
     return all(a.get(c) == b.get(c) for c in cles) and str(a.get("infos") or "") == str(b.get("infos") or "") \
         and str(a.get("gens") or "") == str(b.get("gens") or "") and not a.get("infos")
@@ -1197,7 +1207,8 @@ def couvrir(planches, script):
             if id(pl) not in vues:
                 vues.add(id(pl))
                 out.append(pl)
-    return sans_vide(out)
+    from . import schemas as SC
+    return SC.dessiner(sans_vide(out), script)          # (22/12) « Et si » : le phénomène dessiné au lieu des mots
 
 
 def sans_vide(planches):
@@ -1263,7 +1274,7 @@ NOMS_FORMES = {"personne": "Personne qui parle", "duree": "Horloge (durée)", "l
                "document": "Document qui s'écrit", "chronologie": "Frise du temps", "mot": "Mots forts en très grand",
                "puce": "Puce électronique", "serveurs": "Serveurs", "objet": "Objet géant (pictogramme 3D)",
                "flux": "Flux (ce qui circule)", "bourse": "Bourse (hausse / baisse)", "chiffres": "Chiffres clés",
-               "liste": "Liste"}
+               "liste": "Liste", "schema": "Phénomène dessiné"}
 
 
 def refaire_selon_auteur(script, choix, journal=print):
@@ -1287,7 +1298,7 @@ def refaire_selon_auteur(script, choix, journal=print):
             ks = [k for k in pl["phrases"] if k in choix]
             if len(ks) == len(pl["phrases"]) and (not choix[ks[0]][0] or pl["forme"] == choix[ks[0]][0]):
                 for k in ks:
-                    neuves.setdefault(k, dict(pl, phrases=[k]))
+                    neuves.setdefault(k, dict(pl, phrases=[k], voulue=True))
         journal(f"  🎞️ planches refaites à ta demande : {len(neuves)}/{len(choix)} par l'IA ({fournisseur})")
     except Exception as e:
         journal(f"  🎞️ IA indisponible pour refaire les planches ({str(e)[:60]}) : planches sûres d'après le texte")

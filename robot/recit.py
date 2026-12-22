@@ -91,6 +91,8 @@ titres de 1 à 3 mots.
 
 RÈGLES (vérifiées ensuite, une faute = tout le texte à réécrire) :
 - Phrase 0 = la question du titre telle quelle (« Et si la Lune disparaissait d'un coup ? »).
+- Phrase 1 = LE CHOC : un fait VRAI et étonnant des sources, qui donne envie de rester (jamais une généralité comme « la Terre
+  changerait beaucoup ») ; si une ACCROCHE PRÉPARÉE est donnée, c'est elle.
 - Puis le scénario dans l'ORDRE du temps ; les repères ne reculent jamais. 4 à 6 repères de temps AU PLUS, et seulement
   ceux que les sources permettent : JAMAIS une échelle inventée (« une seconde plus tard… quelques minutes après… après un
   jour… ») avec une conséquence fabriquée pour chaque marche (vidéo de la Lune du 17/12 : « les jours pourraient durer
@@ -160,6 +162,10 @@ def consigne(format_):
 def _entree(sujet, articles, dossier):
     from . import dossier as D
     t = f"SUJET : {sujet.get('titre')}\n"
+    if sujet.get("accroche"):                         # (22/12, n° 7) accroche préparée pour ce sujet
+        ou = ("la phrase 1, juste après la question" if str(sujet.get("titre") or "").startswith("Et si") else "la phrase 0")
+        t += (f"ACCROCHE PRÉPARÉE (à reprendre mot pour mot comme {ou}, sauf si les SOURCES la contredisent) : "
+              f"« {sujet['accroche']} »\n")
     if sujet.get("debut") is not None:
         t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
     if dossier:
@@ -227,6 +233,10 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
         d["_dossier"] = dossier
     script = normaliser(_completer(d, format_), sujet, format_, qui, journal)
     script["_recit"] = {"auteur": qui, "tours": [], "lecture": None}
+    # (22/12) `normaliser` ne garde que ses propres champs : les autres accroches étaient PERDUES, le lecteur n'en a jamais vu
+    script["accroches_possibles"] = [str(a) for a in d.get("accroches_possibles") or [] if str(a).strip()][:3]
+    if format_ == "histoire" and sujet.get("accroche") and script["phrases"][0]["ecrit"].rstrip(".!") != sujet["accroche"].rstrip(".!"):
+        script["accroches_possibles"] = [sujet["accroche"]] + list(script.get("accroches_possibles") or [])   # le lecteur la voit
     from . import squelette as SQ
     script["_squelette"] = SQ.squelette(sujet, articles, dossier=dossier)
     if script["_squelette"]:

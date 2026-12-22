@@ -17,6 +17,7 @@ import os
 import re
 
 from . import buzz
+from .accroches import ACCROCHES
 from .commun import lire
 
 NICHES = ("histoire", "et_si")
@@ -173,7 +174,8 @@ def sujet(format_, s):
     """Le sujet tel que le robot l'utilise (comme un sujet du buzz)."""
     return dict(id=identifiant(format_, s), titre=s["titre"], resume=s["titre"], mots_cles=[], hashtags=[], videos=[],
                 niche=format_, wiki_fr=list(s.get("fr") or []), wiki_en=list(s.get("en") or []),
-                debut=s.get("debut"), fin=s.get("fin"), cles=list(s.get("cles") or []))
+                debut=s.get("debut"), fin=s.get("fin"), cles=list(s.get("cles") or []),
+                accroche=ACCROCHES.get(s["titre"], ""))
 
 
 def tous(format_):
@@ -255,7 +257,7 @@ def articles(s, journal=print):
 
 def pour_le_site():
     """Le catalogue tel que le site l'affiche (Créer → « L'Histoire en cartes » / « Et si… ? ») : docs/donnees/niches.json."""
-    return {f: [dict(id=s["id"], titre=s["titre"]) for s in tous(f)] for f in NICHES}
+    return {f: [dict(id=s["id"], titre=s["titre"], accroche=s["accroche"]) for s in tous(f)] for f in NICHES}
 
 
 if __name__ == "__main__":                                   # python -m robot.niches : met à jour docs/donnees/niches.json
