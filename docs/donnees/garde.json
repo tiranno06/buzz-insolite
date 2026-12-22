@@ -23,10 +23,22 @@
    "demande_le": "2026-12-22T15:36:51+01:00",
    "raison": "IA gratuites saturées un moment",
    "pas_avant": "2026-12-22T16:36+01:00"
+  },
+  {
+   "inputs": {
+    "refaire": "20261217-205029-1",
+    "etape": "texte",
+    "remarque": "Corrige ces erreurs et garde le reste. 1) Alexandre entre à Babylone en octobre 331 av. J.-C., juste après Gaugamèles ; seul l'incendie de Persépolis est de 330. 2) Accroche fausse : il n'est pas adolescent (roi à 20 ans) et l'Empire perse tombe en 4 ans environ ; les 11 ans sont la durée de toutes ses campagnes (334 à 323). 3) « porte-feuille de la culture » ne veut rien dire. 4) « il siège Tyr » est une faute : il assiège Tyr. 5) Pas « sans successeur » : il n'a désigné aucun successeur.",
+    "nombre": "1",
+    "origine": "ia_epuisees 2"
+   },
+   "demande_le": "2026-12-22T15:37:31+01:00",
+   "raison": "IA gratuites saturées un moment",
+   "pas_avant": "2026-12-22T16:37+01:00"
   }
  ],
  "credits": {
-  "le": "2026-12-22T15:36:51+01:00",
+  "le": "2026-12-22T15:37:31+01:00",
   "resume": "IA gratuites saturées un moment"
  },
  "creation": {
