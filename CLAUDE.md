@@ -85,7 +85,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 ## IA gratuites (`robot/ia.py`)
 - Liste officielle des modèles lue à chaque passage ; grands modèles (`GRANDS`) pour écrire et vérifier ; vérificateur ≠ auteur.
 - Fournisseur saturé à la minute : on passe au suivant puis on revient ; limite du jour : modèle mis de côté ; ne jamais
-  confondre les deux (messages « billing » de Groq et Gemini). Jamais de modèle « aiguilleur » (`ia.aiguilleur`).
+  confondre les deux (messages « billing » de Groq et Gemini). Jamais de modèle « aiguilleur » ni de modèle qui ne sait
+  pas écrire (`ia.aiguilleur`).
 - Demande trop longue pour un modèle : ce sont les SOURCES qui rétrécissent (`ia.sources_utiles`), jamais le texte à juger. Dans une
   demande, les sources sont suivies de « TEXTE : » ou « TA VERSION PRÉCÉDENTE : » (`SUITE_DES_SOURCES`). Une IA qui dit n'avoir pas
   reçu le texte est ignorée (`recit.texte_pas_recu`).

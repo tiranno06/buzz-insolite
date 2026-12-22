@@ -2781,3 +2781,6 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
 - Une scène plein écran cache la carte : la carte n'est alors pas dessinée. Le tunnel remplace le globe d'ouverture et retarde l'année
   du haut de l'écran (jamais deux années à la fois).
 - Huit sujets ajoutés au catalogue pour ces scènes (Cannes, Pompéi, Magellan, Rome la ville, Colomb, Marathon ; Lune qui se rapproche, fosse des Mariannes).
+- Première vraie vidéo d'essai (Pompéi, 22/12) : arrêtée après 1 h 30, quotas gratuits presque vides (Groq 100 demandes sur 100, Gemini
+  « quota dépassé »). Le récit avait été écrit par Llama 3.3 70B : 10 phrases, « fondée par les Romains » (faux). Brouillon retiré, reprise
+  le 23/12 à 9 h 05. « scaledown/toolcall:free » (OpenRouter), qui ne sait que choisir un outil, est écarté (`ia.SANS_TEXTE`).

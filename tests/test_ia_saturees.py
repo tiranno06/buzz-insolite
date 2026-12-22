@@ -241,6 +241,7 @@ class TestReecritureModeleEnveloppe(unittest.TestCase):
         donnees = {"data": [{"id": "~recursive/flint-latest:free", "context_length": 10**7},
                             {"id": "recursive/flint-v1.1:free", "context_length": 10**7},
                             {"id": "openrouter/auto:free", "context_length": 10**7},
+                            {"id": "scaledown/toolcall:free", "context_length": 10**7},
                             {"id": "z-ai/glm-5.3:free", "context_length": 1000}]}
         rep = mock.Mock(); rep.read.return_value = json.dumps(donnees).encode()
         with mock.patch("urllib.request.urlopen", return_value=rep):

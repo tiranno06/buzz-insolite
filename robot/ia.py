@@ -199,10 +199,14 @@ def disponibles():
 # Aiguilleurs d'OpenRouter : des noms qui renvoient la demande vers d'autres modèles (« ~… », « recursive/flint… »,
 # « openrouter/auto ») ; très lents et sans JSON (21/12, Rome empire arrêtée 2 fois) → jamais pris
 AIGUILLEURS = ("~", "recursive/", "openrouter/")
+# (22/12, Pompéi) « scaledown/toolcall:free » ne sait QUE choisir un outil (erreur 400 à chaque question) : 6 essais perdus
+SANS_TEXTE = ("toolcall",)
 
 
 def aiguilleur(nom):
-    return str(nom).lower().startswith(AIGUILLEURS) or "flint" in str(nom).lower()
+    """Vrai pour un modèle à ne jamais prendre : aiguilleur, ou modèle qui ne sait pas écrire de texte."""
+    bas = str(nom).lower()
+    return bas.startswith(AIGUILLEURS) or "flint" in bas or any(m in bas for m in SANS_TEXTE)
 
 
 def _modeles_openrouter(vision=False):
