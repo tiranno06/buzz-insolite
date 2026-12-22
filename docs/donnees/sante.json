@@ -1,15 +1,15 @@
 {
- "maj": "2026-12-21T11:38:18+01:00",
+ "maj": "2026-12-22T11:17:24+01:00",
  "ia": [
   {
    "nom": "groq",
    "ok": true,
-   "detail": "groq:openai/gpt-oss-120b"
+   "detail": "groq:qwen/qwen3.8-27b"
   },
   {
    "nom": "gemini",
    "ok": true,
-   "detail": "gemini:gemini-flash-latest"
+   "detail": "gemini:gemini-flash-lite-latest"
   },
   {
    "nom": "openrouter",
@@ -34,12 +34,12 @@
   {
    "nom": "sambanova",
    "ok": false,
-   "detail": "sambanova gemma-4-31B-it 402 : error : balance_units :0, billing_portal_url : https://cloud.sambanova.ai/plans/billing , code : PAYMENT_METHOD_REQUIRED , messag"
+   "detail": "sambanova gpt-oss-120b 402 : error : balance_units :0, billing_portal_url : https://cloud.sambanova.ai/plans/billing , code : PAYMENT_METHOD_REQUIRED , message "
   },
   {
    "nom": "ovh",
    "ok": false,
-   "detail": "ovh gemma-4-26b-a4b 429 : message : API rate limit exceeded , request_id : 993a823cc3f57a6ca27181251fe7de26"
+   "detail": "ovh Qwen3.5-397B-A17B 429 : message : API rate limit exceeded , request_id : 0556b52849eb5950c95281643327ed32"
   },
   {
    "nom": "mistral",
@@ -69,52 +69,46 @@
   "ok": true,
   "detail": "curieuseterre, petitsdramas"
  },
- "comptes": {
-  "lus": 0,
-  "total": 0,
-  "en_pause": []
- },
- "comptes_muets": {},
  "durees": {
+  "voix": 847,
+  "controle_final": 1551,
+  "ecriture": 72,
+  "texte": 1037,
+  "images": 163,
+  "reparation": 0,
   "montage": 943,
   "chef": 20,
-  "articles": 1,
-  "voix": 847,
-  "texte": 1037,
-  "reparation": 0,
-  "ecriture": 72,
-  "images": 163,
   "rangement": 68,
+  "articles": 1,
   "regles": 464,
-  "controle_final": 1551,
   "total": 5020
  },
  "creations_24h": {
-  "reussies": 10,
+  "reussies": 4,
   "ratees": 1,
   "en_cours": 0
  },
  "quotas": {
   "groq": {
-   "appels": 6,
-   "refus": 3,
-   "erreurs": 1,
-   "restant_demandes": "30",
+   "appels": 0,
+   "refus": 0,
+   "erreurs": 0,
+   "restant_demandes": "37",
    "limite_demandes": "100",
-   "restant_mots": "7540",
-   "sature": true
+   "restant_mots": "7619",
+   "sature": false
   },
   "gemini": {
-   "appels": 25,
-   "refus": 7,
-   "erreurs": 33,
+   "appels": 0,
+   "refus": 0,
+   "erreurs": 0,
    "sature": false
   },
   "openrouter": {
-   "appels": 2,
-   "refus": 9,
-   "erreurs": 2,
-   "sature": true
+   "appels": 0,
+   "refus": 0,
+   "erreurs": 0,
+   "sature": false
   },
   "zai": {
    "appels": 0,
@@ -137,7 +131,7 @@
   "sambanova": {
    "appels": 0,
    "refus": 0,
-   "erreurs": 1,
+   "erreurs": 0,
    "sature": false
   },
   "ovh": {
@@ -148,10 +142,10 @@
   },
   "mistral": {
    "appels": 0,
-   "refus": 3,
+   "refus": 0,
    "erreurs": 0,
    "restant_minute": "1",
-   "sature": true
+   "sature": false
   }
  },
  "premier_coup": {
@@ -303,68 +297,6 @@
    "le": "2026-11-25T20:27:28+01:00"
   }
  ],
- "sujets_remis": 0,
  "resume": "⚠️ En panne : sambanova, ovh · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
- "controles_en_avis": {},
- "essai_nuit": {
-  "le": "2026-12-22T09:17:14+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "ok",
-    "duree_s": 738.7
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.2 s de voix",
-    "duree_s": 34.2
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.1 s de voix",
-    "duree_s": 50.7
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.4
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 1.5
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.7
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:qwen/qwen3.8-27b",
-    "duree_s": 2.1
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-flash-latest",
-    "duree_s": 123.9
-   },
-   {
-    "nom": "Juge des vidéos (vidéo piège)",
-    "ok": true,
-    "detail": "défaut vu",
-    "duree_s": 14.8
-   }
-  ],
-  "ok": true,
-  "juge_video_fiable": true
- }
+ "controles_en_avis": {}
 }
