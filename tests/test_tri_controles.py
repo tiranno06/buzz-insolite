@@ -41,5 +41,14 @@ class TestTriDesControles(unittest.TestCase):
             self.assertTrue([p for p in controle.avant_publication(v, {}, forcer=True) if "contredit" in p])
 
 
+class TestStatistiques(unittest.TestCase):
+    def test_refus_de_tiktok_ne_plante_pas(self):
+        """(22/12) sans déguisement en navigateur, TikTok peut refuser : yt-dlp écrit « null » et la tâche plantait."""
+        from robot import stats
+        for sortie in ("null\n", "", "{}", "pas du json"):
+            with mock.patch.object(stats.subprocess, "run", return_value=mock.Mock(stdout=sortie, stderr="ERROR: refus")):
+                self.assertEqual(stats.videos_du_compte("x"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

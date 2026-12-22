@@ -26,7 +26,9 @@ def videos_du_compte(pseudo, n=30):
     try:
         r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "--no-warnings", "--socket-timeout", "30",
                             "--playlist-end", str(n), "-J", url], capture_output=True, text=True, timeout=180)
-        entrees = json.loads(r.stdout or "{}").get("entries") or []
+        entrees = (json.loads(r.stdout or "{}") or {}).get("entries") or []      # refus de TikTok : yt-dlp répond « null »
+        if not entrees:
+            print("  TikTok :", " ".join((r.stderr or "aucune vidéo sur ce compte").split())[-250:])
     except (OSError, ValueError, subprocess.SubprocessError):
         return []
     return [dict(id=str(e["id"]), compte=pseudo, url=f"https://www.tiktok.com/@{pseudo}/video/{e['id']}",
