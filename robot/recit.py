@@ -415,6 +415,9 @@ def examiner(script, articles, journal=print):
 def reecrire(script, sujet, articles, remarques, format_, journal=print):
     """La grande IA réécrit le texte ENTIER avec toutes les remarques ; None si la réponse est inutilisable."""
     from .ecrire import normaliser
+    dite = (script.get("_recit") or {}).get("remarque_auteur")   # (22/12) rappelée à CHAQUE réécriture : l'erreur ne revient pas
+    if dite and not any(dite in str(r.get("texte")) for r in remarques):
+        remarques = remarques + [dict(phrase="(texte)", texte=f"remarque de l'auteur (à respecter) : {dite}")]
     texte = (_entree(sujet, articles, script.get("_dossier")) + "\n\nTA VERSION PRÉCÉDENTE :\n" +
              json.dumps({"titre": script.get("titre"), "chapitres": script.get("chapitres"),
                          "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne")}

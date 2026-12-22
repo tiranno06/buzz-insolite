@@ -169,11 +169,17 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         fmt = v.get("format") or script.get("format")
         # une vidéo des niches est réécrite par la grande IA du récit
         from . import brouillon                           # (22/12) réécriture déjà faite avant un arrêt faute d'IA
+        if remarque:
+            script["_recit"] = dict(script.get("_recit") or {}, remarque_auteur=remarque)
         nouveau = (brouillon.reprendre(sujet, fmt, journal) or {}).get("script")
         if nouveau is None and etape == "texte":
+            (script.get("_recit") or {}).pop("lecture", None)
             nouveau = recit.reecrire(script, sujet, articles, [dict(phrase="(texte)", texte=str(x)) for x in problemes] +
                                      ([dict(phrase="(texte)", texte=f"remarque de l'auteur : {remarque}")] if remarque else []),
                                      fmt, journal)
+        if nouveau is None and etape == "texte" and remarque:
+            # (22/12) un texte neuf oublierait ce que l'auteur a demandé : on attend une grande IA
+            raise ia.AucuneIA("aucune grande IA libre pour corriger le texte avec la remarque de l'auteur")
         if nouveau is None:
             nouveau = recit.ecrire(sujet, articles, fmt, script.get("_dossier"), journal)
         anciens = {p["ecrit"]: p for p in ph}

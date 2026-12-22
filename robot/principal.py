@@ -95,7 +95,7 @@ def avec_ia(fonction, journal, attente_max_min=None):
 REPRISES_IA_MAX = 2         # (15/12, D) une création arrêtée faute d'IA repart au plus 2 fois (2 jours de suite)
 
 
-def remettre_apres_remise(base, sujets, refaire=None, etape=None):
+def remettre_apres_remise(base, sujets, refaire=None, etape=None, remarque=""):
     """(15/12, proposition D) Création arrêtée faute d'IA (limites du jour) : remise dans la file d'attente, elle repartira
     toute seule après 9 h 05 (heure de Paris), quand les IA ont de nouveau tout leur crédit. Jamais en simulation, ni plus
     de `REPRISES_IA_MAX` fois pour la même demande (le compte est dans « origine » : « ia_epuisees 1 », « ia_epuisees 2 »)."""
@@ -107,7 +107,7 @@ def remettre_apres_remise(base, sujets, refaire=None, etape=None):
         noter(f"⏸️ Création arrêtée faute d'IA {n + 1} fois de suite : elle n'est plus relancée toute seule.", "attention")
         return []
     if refaire:
-        demandes = [dict(refaire=refaire, etape=etape or "auto")]
+        demandes = [dict(refaire=refaire, etape=etape or "auto", remarque=remarque)]   # (22/12) la remarque de l'auteur était perdue
     elif base.get("libre"):
         demandes = [dict(libre=base["libre"])]
     else:
@@ -912,7 +912,7 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
     except IAEpuisees:
         avancement.finir(False, message_ia())
         noter(f"⏸️ Refaire « {v['titre']} » : {message_ia()} (l'ancienne vidéo est gardée)", "attention")
-        remettre_apres_remise({}, [], refaire=v["id"], etape=etape)
+        remettre_apres_remise({}, [], refaire=v["id"], etape=etape, remarque=remarque)
         return GARDEE
     except urllib.error.HTTPError as e:                       # vidéo de l'ancien code : pas d'archive de travail
         if e.code != 404:
@@ -927,7 +927,7 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
         except IAEpuisees:
             avancement.finir(False, message_ia())
             noter(f"⏸️ Refaire « {v['titre']} » : {message_ia()} (l'ancienne vidéo est gardée)", "attention")
-            remettre_apres_remise({}, [], refaire=v["id"], etape=etape)
+            remettre_apres_remise({}, [], refaire=v["id"], etape=etape, remarque=remarque)
             return GARDEE
         except Exception as e:
             traceback.print_exc()
@@ -967,7 +967,7 @@ def refaire_video(vid, etape="auto", remarque="", journal=print):
             if os.path.exists(vieille) and x["id"] != nv["id"]:
                 os.remove(vieille)
         noter(f"🔁 « {nv['titre']} » refaite ({etape}) : note {nv['controles']['note']}/100"
-              + (f", corrige : « {remarque} »" if remarque else "") + " — l'ancienne version est remplacée"
+              + (f", corrige : « {remarque[:160]} »" if remarque else "") + " — l'ancienne version est remplacée"
               + (f" ({len(vieilles) - 1} doublon(s) supprimé(s))" if len(vieilles) > 1 else ""))
     depot.enregistrer(appliquer, f"Vidéo refaite : {nv['titre']}")
     for tag in dict.fromkeys(a_supprimer + [v.get("tag")]):

@@ -2764,3 +2764,6 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   « vérifié par groq » du 16 au 22/12 avec de longues sources ne valent donc rien. Corrigé dans `ia.texte_trop_long`.
 - « Entre 149 et 146 av. J.-C. » était lu « l'an 149 » : fausse faute grave « trou de 117 à 192 », donc une réécriture inutile. Corrigé
   dans `histoire.annees_dites`. Le journal dit maintenant pourquoi chaque IA refuse une réécriture. Tests : `tests/test_texte_pas_coupe.py`.
+- Relecture à la main d'Alexandre, des Mongols et de la Lune (notées 100) : des erreurs de faits dans chacune (Babylone en 330 au lieu de 331,
+  Kubilaï « frère » d'Ögödei, marées du Soleil oubliées). Les trois sont refaites (« texte ») avec ces erreurs en remarque. Trouvé
+  au passage : la remarque était perdue quand la création attendait les IA.

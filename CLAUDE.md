@@ -70,6 +70,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   toujours là ou « à l'essai » (`liste_controle.EN_ESSAI`), et ne passe en FOND que s'il ne s'est jamais trompé sur les vraies vidéos.
 - **Retirer une phrase** : uniquement par `protection.retirer` / `peut_retirer` (une phrase avec une date, un chiffre ou un nom demande une
   2e preuve). Ajouter / retirer : toujours `commun.inserer_phrase` / `commun.retirer_phrase` (ils décalent le story-board).
+- La remarque de l'auteur (« Refaire ») est rappelée à chaque réécriture et gardée si la création attend les IA.
 - « Refaire » garde tout et ne corrige que les passages fautifs (`refaire.py`, `defauts.py`) ; pire que l'ancienne = l'ancienne reste.
 - Bouton « ✋ Fausse alerte » du site : 3 en 30 jours et le contrôle devient un simple avis.
 - **Un défaut vu sur une vraie vidéo = une correction à la source + un test avec le vrai texte**, pas une couche de contrôle de plus.

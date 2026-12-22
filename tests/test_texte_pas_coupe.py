@@ -78,5 +78,20 @@ class TestPlageAvantJC(unittest.TestCase):
         self.assertEqual(annees_dites("En 117, puis en 192"), [117, 192])
 
 
+class TestRemarqueDeLAuteur(unittest.TestCase):
+    def test_gardee_a_la_reprise(self):
+        from robot import credits, depot, principal
+        with mock.patch.object(principal, "simulation", return_value=False), mock.patch.object(depot, "en_ligne", return_value=True), \
+                mock.patch.object(ia, "epuisees_pour_la_journee", return_value=False), mock.patch.object(credits, "mettre_en_attente") as m:
+            principal.remettre_apres_remise({}, [], refaire="v1", etape="texte", remarque="Babylone : 331, pas 330")
+        self.assertEqual(m.call_args.args[0]["remarque"], "Babylone : 331, pas 330")
+
+    def test_rappelee_a_chaque_reecriture(self):
+        s = _script(); s["_recit"]["remarque_auteur"] = "Babylone : 331, pas 330"
+        with mock.patch.object(ia, "demander_json", side_effect=ia.AucuneIA("saturées")) as d:
+            self.assertIsNone(recit.reecrire(s, {"titre": "Rome"}, [], [dict(phrase=1, texte="mou")], "histoire", lambda *a: None))
+        self.assertIn("Babylone : 331, pas 330", d.call_args.args[1])
+
+
 if __name__ == "__main__":
     unittest.main()
