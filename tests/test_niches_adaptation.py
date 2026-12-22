@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from robot import ia, nombres, niches, couverture, texte_propre, liste_controle  # noqa: E402
+from robot import ia, nombres, niches, couverture, liste_controle  # noqa: E402
 
 
 class TestVoixDesDates(unittest.TestCase):

@@ -172,7 +172,7 @@ class TestFaussesAlertes(_SansReseau):
             self.assertFalse(protection.peut_retirer(s, 1, "remplissage", "", journal=lambda *a: None))
 
     def test_sante_rassemble_les_fausses_alertes(self):
-        from robot import commun, sante
+        from robot import sante
         fa = sante.compter_fausses_alertes({}, [dict(id="v1", cree_le="2026-12-15T10:00:00+01:00",
                                                      fausses_alertes=[dict(code="hors_sujet", phrase="Marc Aurèle")])])
         self.assertEqual(fa["alertes"][0]["code"], "hors_sujet")
@@ -214,7 +214,7 @@ class TestRemiseAZeroDesIA(unittest.TestCase):
         self.assertFalse(credits.limite_du_jour({"groq": {"raison": "trop de demandes"}}))
 
     def test_remise_en_file(self):
-        from robot import commun, principal
+        from robot import principal
         mis = []
         with mock.patch.object(principal, "simulation", return_value=False), \
                 mock.patch("robot.depot.en_ligne", return_value=True), \

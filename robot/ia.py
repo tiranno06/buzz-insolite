@@ -536,7 +536,50 @@ def texte_trop_long(code, bas, messages):
     garde = int(len(contenu) * part) - int(len(str(sys_.get("content") or "")) * (1 - part))
     if garde < 1500:
         return None
+    # (22/12, Rome empire notée 0/10 : « le texte de la vidéo n'a pas été fourni ») les sources sont AVANT le texte à juger : en
+    # coupant la fin, c'est le TEXTE qui disparaissait. Ce qui suit les sources est gardé entier, seules les sources rétrécissent
+    m = SUITE_DES_SOURCES.search(contenu)
+    if m:
+        tete, suite = contenu[:m.start()], contenu[m.start():]
+        place = garde - len(suite)
+        if place < 1200:
+            return None                                # même sans sources, ce modèle est trop petit : un autre
+        return [sys_, {"role": "user", "content": sources_utiles(tete, suite, place) + suite}]
     return [sys_] + [{"role": "user", "content": contenu[:garde] + "\n[… sources raccourcies pour tenir dans la limite]"}]
+
+
+SUITE_DES_SOURCES = re.compile(r"\n\n(?:TEXTE|TA VERSION PRÉCÉDENTE) :\n")
+NOTE_EXTRAITS = ("\n[… extraits des sources seulement : un fait absent de ces extraits n'est pas une faute, signale ce qui les "
+                 "CONTREDIT]")
+
+
+def sources_utiles(tete, suite, place):
+    """Les passages des sources qui parlent de ce que dit le texte (mêmes nombres, mêmes mots), dans leur ordre d'origine."""
+    k = re.search(r"(?:SOURCES|ARTICLES) :\n", tete)
+    debut, corps = (tete[:k.end()], tete[k.end():]) if k else ("", tete)
+    if len(debut) > place * 0.6:
+        debut = debut[:int(place * 0.6)] + "\n[…]\n\nSOURCES :\n"
+    place -= len(debut) + len(NOTE_EXTRAITS)
+
+    def mots(t):
+        return set(re.findall(r"\d{2,}|[^\W\d_]{5,}", t.lower()))
+    cherches = mots(suite)
+    morceaux = []
+    for ligne in corps.split("\n"):
+        while len(ligne) > 500:
+            c = ligne.rfind(". ", 200, 500) + 1 or 500
+            morceaux.append(ligne[:c]); ligne = ligne[c:].lstrip()
+        if ligne.strip():
+            morceaux.append(ligne)
+    notes = []
+    for i, t in enumerate(morceaux):
+        communs = mots(t) & cherches
+        notes.append((-sum(3 if x[0].isdigit() else 1 for x in communs), i))
+    pris = []
+    for _, i in sorted(notes):
+        if len(morceaux[i]) + 1 <= place:
+            pris.append(i); place -= len(morceaux[i]) + 1
+    return debut + "\n".join(morceaux[i] for i in sorted(pris)) + NOTE_EXTRAITS
 
 
 # ------------------------------------------------------------------ IA qui voit les images (contrôle qualité)

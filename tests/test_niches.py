@@ -208,7 +208,6 @@ class TestCatalogue(unittest.TestCase):
 
     def test_creation_automatique_dans_les_niches(self):
         PA = _r("publication_auto")
-        import datetime
         R = {"creation": {"niches": ["histoire", "et_si"], "heures": ["07:15", "16:15"], "formats": {}, "series": True}}
         vus = {PA.format_auto(R)}
         self.C.ecrire("garde.json", {"creation": {"2026-12-14": ["07:15"]}})

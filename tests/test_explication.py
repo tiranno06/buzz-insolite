@@ -1,7 +1,6 @@
 """(05/12) MOTION DESIGN PLEIN ÉCRAN comme base des sujets SANS action physique (l'auteur, après l'essai Nvidia : « oui
 vas-y ») ; la 3D reste pour les accidents, feux, explosions, catastrophes. Sans réseau ni IA."""
 import importlib
-import os
 import unittest
 from unittest import mock
 

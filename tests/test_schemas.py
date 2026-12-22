@@ -1,6 +1,5 @@
 """(22/12, n° 6) scènes dessinées des « Et si… ? » : la bonne scène pour la phrase, jamais une scène que la phrase ne raconte pas."""
 import os
-import re
 import unittest
 
 from robot import explication as X

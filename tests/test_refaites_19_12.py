@@ -6,7 +6,7 @@ import os
 import subprocess
 import unittest
 
-from robot import chronologie as CH, cinema, coherence, explication as EX, histoire as H, plans_histoire as P, preuves, regles
+from robot import chronologie as CH, cinema, explication as EX, histoire as H, plans_histoire as P, preuves, regles
 from robot.texte_niche import bien_bornee
 from robot.wikidata import dates_fausses
 

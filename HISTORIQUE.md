@@ -2757,3 +2757,10 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
   venaient de contrôles qui se trompaient (sans_verbe, evenement_double, non_montre, « 2 questions », frise, « a perdu l'incendie »).
   `regles.AVIS` ne bloque plus. Trouvé au passage : le choix « Cartes de l'Histoire » du site n'était jamais enregistré par le robot.
 - **12. CLAUDE.md** : 2 739 lignes contradictoires → règles en vigueur seulement ; tout l'ancien texte est ci-dessus.
+
+## Texte coupé avant d'être jugé (22/12, « Rome empire » arrêtée après une heure)
+- Groq limite chaque demande (8 000 jetons). Depuis le 16/12, une demande trop longue était raccourcie par la FIN ; or le texte de la
+  vidéo est après les sources : Groq jugeait sans texte (« le texte de la vidéo n'a pas été fourni », 0/10, « 0 faute »). Les
+  « vérifié par groq » du 16 au 22/12 avec de longues sources ne valent donc rien. Corrigé dans `ia.texte_trop_long`.
+- « Entre 149 et 146 av. J.-C. » était lu « l'an 149 » : fausse faute grave « trou de 117 à 192 », donc une réécriture inutile. Corrigé
+  dans `histoire.annees_dites`. Le journal dit maintenant pourquoi chaque IA refuse une réécriture. Tests : `tests/test_texte_pas_coupe.py`.

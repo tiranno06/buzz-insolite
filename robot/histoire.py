@@ -81,7 +81,10 @@ def annees_dites(t):
         suite = t[m.end():m.end() + 14].lower()
         avant = t[max(0, m.start() - 14):m.start()]
         annonce = bool(re.search(rf"{INTRO_ANNEE}$", avant, re.I)) or not avant.strip()
-        if av:
+        # (22/12, Rome empire) « entre 149 et 146 av. J.-C. » : les DEUX années sont avant J.-C. (149 était lu « l'an 149 », et le
+        # récit devait raconter en l'an 149 une révolte de l'an 149 avant J.-C.) ; elles descendent (149 > 146)
+        plage = None if av or signe else re.match(rf"\s*(?:et|à|au|jusqu['’]en|puis(?:\s+en)?|ou|[-–/])\s*(\d{{1,4}})\s*{AV_JC}", t[m.end():], re.I)
+        if av or (plage and v > int(plage.group(1))):
             out.append(-v)
         elif re.match(PAS_UNE_ANNEE, suite):
             continue

@@ -325,7 +325,19 @@ def lire(script, journal=print):
     except ia.AucuneIA:
         journal(f"  📖 lecteur indisponible (aucune grande IA libre : {ia.etat()[:400]})")
         return None
+    if texte_pas_recu(d):
+        journal(f"  🙈 {qui} n'a pas reçu le texte : réponse ignorée")
+        return None
     return _lecture_de(d, qui, alts, journal)
+
+
+def texte_pas_recu(d):
+    """(22/12, Rome empire) l'IA dit elle-même qu'elle n'a pas eu le texte : ni sa note (0/10) ni ses « 0 faute » ne comptent."""
+    return bool(re.search(r"\btexte\b[^.\"]{0,60}(?:pas (?:été )?(?:fourni|transmis|donné|reçu)|non fourni|manquant|\babsent)"
+                          r"|\baucun texte\b[^.\"]{0,40}(?:fourni|transmis|donné|reçu)",
+                          " ".join(str(x.get(k) or "") for c in ("a_ameliorer", "problemes")
+                                   for x in ((d.get(c) if isinstance(d, dict) else None) or []) if isinstance(x, dict)
+                                   and x.get("phrase") in (None, "", 0) for k in ("remarque", "explication")), re.I))
 
 
 def _lecture_de(d, qui, alts, journal):
@@ -381,11 +393,16 @@ def examiner(script, articles, journal=print):
     fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
     alts = accroches_possibles(script)
     demande = f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _texte_accroches(script, alts)
-    for exclure in ((fourn,), ()):
+    aveugles = []
+    for exclure in ((fourn,), (fourn,), ()):
         try:
-            d, qui = ia.demander_json(CONSIGNE_EXAMEN, demande, temperature=0.1, max_tokens=4000, exclure=exclure,
+            d, qui = ia.demander_json(CONSIGNE_EXAMEN, demande, temperature=0.1, max_tokens=4000, exclure=exclure + tuple(aveugles),
                                       journal=lambda *a: None, grand=True, seulement_grands=True)
         except ia.AucuneIA:
+            continue
+        if texte_pas_recu(d):                        # (22/12) son avis ne vaut rien : une autre IA
+            journal(f"  🙈 {qui} n'a pas reçu le texte : réponse ignorée")
+            aveugles.append(qui)
             continue
         lecture = _lecture_de(d, qui, alts, journal) if isinstance(d, dict) else None
         if lecture and lecture.get("note") is not None and isinstance(d.get("problemes"), list):
@@ -419,7 +436,7 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
             _ia.ECHEANCE = max(_ia.ECHEANCE, time.time() + ESSAI_REECRITURE_S)
         try:
             d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=12000,
-                                      journal=lambda *a: None, grand=True, seulement_grands=True, exclure=tuple(exclure))
+                                      journal=journal, grand=True, seulement_grands=True, exclure=tuple(exclure))
             d["famille"] = script.get("famille")
             if script.get("_dossier"):
                 d["_dossier"] = script["_dossier"]

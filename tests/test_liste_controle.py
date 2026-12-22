@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import unittest
 
-from robot import explication, familles, liste_controle as L, regles, sources
+from robot import explication, familles, liste_controle as L, regles
 
 ICI = os.path.join(os.path.dirname(__file__), "donnees", "rejeu_fort_hood")
 RENDU = os.path.join(os.path.dirname(__file__), "..", "robot", "rendu")

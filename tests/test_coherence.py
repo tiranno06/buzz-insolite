@@ -3,10 +3,8 @@ plus »). Les VRAIES données de la vidéo r10 (texte, durées de la voix, recon
 jour : la reconstitution doit raconter EXACTEMENT le texte (robot/coherence.py). Une correction future qui casse l'histoire
 fait échouer ce test AVANT d'arriver sur une vraie vidéo. Sans réseau ni IA. Toute modification doit garder ce rejeu au vert.
 """
-import copy
 import json
 import os
-import re
 import unittest
 from unittest import mock
 

@@ -5,7 +5,6 @@ A. « corriger » garde la vidéo : seules les phrases fautives changent ;
 B. la liste des défauts déjà vus (`defauts.CATALOGUE`) les trouve tous sur la r6 ;
 C. une correction ne crée AUCUN défaut nouveau (sinon l'ancienne phrase revient) ;
 D. une retouche automatique qui invente un mot (« partisan ielle ») est refusée."""
-import copy
 import importlib
 import json
 import os
