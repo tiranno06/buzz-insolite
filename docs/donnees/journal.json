@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-22T13:56:35+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Refaire « Alexandre le Grand : l'empire éclair » : IA gratuites saturées un moment (aucune limite du jour atteinte) : création arrêtée, elle repartira toute seule dans 1 heure (l'ancienne vidéo est gardée)"
+  },
+  {
+   "date": "2026-12-22T13:56:35+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : IA gratuites saturées un moment. Elle partira toute seule après 14:56 le 22/12, quand les IA gratuites auront de nouveau tout leur crédit."
+  },
+  {
    "date": "2026-12-22T13:56:10+01:00",
    "niveau": "info",
    "texte": "🔁 « De la bourgade à l'Empire romain » refaite (tout) : note 100/100 — l'ancienne version est remplacée"
