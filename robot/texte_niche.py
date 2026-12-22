@@ -140,9 +140,26 @@ def bien_bornee(e):
     return e
 
 
+LIGATURES = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st"}
+
+
+def sans_ligature_cassee(t):
+    """(22/12, Rome : « la dynastie fl avienne ») une lettre double de livre (« ﬂ ») copiée d'une source coupe le mot en deux."""
+    t = re.sub(r"([ﬀ-ﬆ]) ?(?=[a-zà-ÿ]{3,})", lambda m: LIGATURES[m.group(1)], str(t or ""))
+    t = re.sub("[ﬀ-ﬆ]", lambda m: LIGATURES[m.group(0)], t)
+    return re.sub(r"(?<![\w'’])(fl|ffl|ffi) (?=[a-zà-ÿ]{3,})", r"\1", t)
+
+
 def nettoyer(script, journal=print):
     """Applique toutes les retouches sûres ; renvoie le nombre de corrections."""
     n = 0
+    for i, p in enumerate(script.get("phrases") or []):
+        e = p.get("ecrit") or ""
+        if sans_ligature_cassee(e) != e:
+            p["ecrit"] = sans_ligature_cassee(e)
+            p.pop("voix", None)
+            journal(f"  ✏️ écran {i + 1} : mot coupé recollé")
+            n += 1
     for i, p in enumerate(script.get("phrases") or []):
         e = p.get("ecrit") or ""
         u = bien_bornee(date_avec_le(sans_attribution_vague(tutoyer(e)))) if i < len(script.get("phrases") or []) - 1 \

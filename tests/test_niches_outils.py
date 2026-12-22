@@ -205,5 +205,16 @@ class TestMoteurCartes(unittest.TestCase):
             self.assertIn(mot, js)
 
 
+class LigatureCassee(unittest.TestCase):
+    def test_vraie_phrase_de_rome(self):                 # 22/12
+        from robot import texte_niche
+        ph = "En 69, une violente guerre civile oppose quatre empereurs successifs avant la dynastie fl avienne."
+        s = dict(phrases=[dict(ecrit=ph), dict(ecrit="Et toi ?")])
+        texte_niche.nettoyer(s, lambda *_: None)
+        self.assertIn("la dynastie flavienne", s["phrases"][0]["ecrit"])
+        self.assertEqual(texte_niche.sans_ligature_cassee("la dynastie ﬂ avienne, le conﬂit et la ﬁn"), "la dynastie flavienne, le conflit et la fin")
+        self.assertEqual(texte_niche.sans_ligature_cassee("Une fleur au fil des ans"), "Une fleur au fil des ans")
+
+
 if __name__ == "__main__":
     unittest.main()
