@@ -848,27 +848,21 @@
    "apercu": "donnees/storyboards/20261217-191043-1-r3.json"
   },
   {
-   "id": "20261216-132912-1-r2",
-   "tag": "v-20261216-132912-1-r2",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261216-132912-1-r2/buzz-20261216-132912-1-r2.mp4",
-   "titre": "Comment Rome est devenue un empire",
-   "accroche": "DE SIMPLE CITÉ À EMPIRE GÉANT",
+   "id": "20261216-132912-1-r3",
+   "tag": "v-20261216-132912-1-r3",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261216-132912-1-r3/buzz-20261216-132912-1-r3.mp4",
+   "titre": "De la bourgade à l'Empire romain",
+   "accroche": "DE ROME À L'EMPIRE",
    "sujet_id": "histoire-41185c989a",
    "sujet": "Comment Rome est passée d'une ville à un empire",
-   "buzz": {
-    "vues": null,
-    "jaime": null,
-    "commentaires": null,
-    "score": null
-   },
-   "description": "Découvre comment Rome a conquis le monde antique pour devenir un empire immense ! 🏛️",
-   "question": "Selon toi, quel empereur romain a marqué l'Histoire ?",
+   "description": "Découvre comment un simple village sur le Tibre est devenu le maître absolu de la Méditerranée ! 🏛️⚔️",
+   "question": "Rome a-t-elle péri par ses ennemis ou par ses divisions ?",
    "hashtags": [
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 62.1,
+   "duree": 65.5,
    "sources": [
     {
      "media": "Wikipédia",
@@ -890,182 +884,134 @@
    "verifie": true,
    "credits": [
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
-    "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles",
     "Voies romaines : Itiner-e (CC BY 4.0)",
     "Routes et durées : ORBIS, Stanford (CC BY 3.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Œuvre : Mirys, Silvestre David (1742-1810) (1799), domaine public, Wikimedia Commons",
+    "Portraits : Wikimedia Commons (domaine public)",
     "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
    ],
    "style": "anime",
-   "extraits_perdus": 0,
-   "regles_non_respectees": [
-    "écran 1 : l'accroche contient une date : elle doit donner le fait le plus fou SANS date",
-    "écran 1 : accroche de 17 mots (10 au plus)"
-   ],
-   "ecrans_illustres": 13,
-   "ecrans_total": 13,
+   "regles_non_respectees": [],
    "format": "histoire",
    "voix": "qwen-epique",
-   "lieu": "Rome, Italie",
-   "humeur": "epique",
+   "humeur": "tension",
    "categorie": "histoire",
    "texte": [
-    "En 509 av. J.-C., la République romaine naît après l'expulsion du roi Tarquin le Superbe à Rome.",
-    "Le 18 juillet 390 av. J.-C., une horde gauloise menée par Brennus écrase l'armée romaine.",
-    "Mais les légions se relèvent et conquièrent toute la péninsule italienne.",
-    "Ensuite, Rome étend sa domination sur l'ensemble du bassin méditerranéen.",
-    "Puis, un siècle de guerres civiles déchire profondément la République.",
-    "Le 2 septembre 31 av. J.-C., Octave écrase la flotte de Marc Antoine à la bataille d'Actium.",
-    "En 30 av. J.-C., l'Égypte est annexée par Rome.",
-    "En 27 av. J.-C., le Sénat accorde à Octave le titre d'Auguste.",
-    "Cette transition instaure le principat et marque le début officiel de l'Empire romain.",
-    "Sous Auguste, la population d'Italie compte entre 1 et 2 millions d'esclaves.",
-    "Les deux premiers siècles connaissent une stabilité inédite appelée la Pax Romana.",
-    "Sous le règne de Trajan entre 98 et 117, l'Empire atteint sa plus grande extension territoriale.",
-    "L'empereur Hadrien fait ensuite bâtir de puissants limes pour fortifier les frontières.",
-    "L'Empire romain d'Occident s'effondre en 476 à la suite de crises internes ? Dis-le en commentaire !"
+    "La république la plus puissante s'est sabordée de l'intérieur.",
+    "Et cette cité détruite par les Gaulois va bâtir un empire géant.",
+    "Le 18 juillet 390 av. J.-C., des guerriers gaulois écrasent l'armée romaine et incendient Rome.",
+    "En 343 av. J.-C., les légions attaquent les Samnites pour conquérir l'Italie centrale.",
+    "Dès 214 av. J.-C., Rome affronte Carthage et lance les guerres de Macédoine.",
+    "En 146 av. J.-C., les Romains rasent Carthage et s'emparent de la Grèce.",
+    "En 58 av. J.-C., Jules César envahit la Gaule pour accroître sa gloire.",
+    "Mais les rivalités militaires plongent bientôt la République dans le chaos.",
+    "En 49 av. J.-C., César franchit le Rubicon et déclenche une guerre civile sanglante.",
+    "Le 2 septembre 31 av. J.-C., son héritier Octave triomphe de Marc Antoine à Actium.",
+    "En 27 av. J.-C., Octave prend le titre d'Auguste et fonde l'Empire romain.",
+    "En 69, une violente guerre civile oppose quatre empereurs successifs avant la dynastie fl avienne.",
+    "Sous l'empereur Trajan en 117, le territoire romain atteint son expansion maximale.",
+    "L'assassinat de Commode en 192 clôt l'ère des Antonins et précipite l'anarchie.",
+    "Rome a-t-elle péri par ses ennemis ou par ses divisions ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
-   "histoire": {
-    "faits": 1,
-    "montres": 1
-   },
-   "temoins": {
-    "images": 0,
-    "vu": ""
-   },
-   "conflits": [],
-   "gabarit": "",
    "essai": false,
-   "cree_le": "2026-12-19T23:49:43+01:00",
+   "cree_le": "2026-12-22T13:56:09+01:00",
    "ia_quotas": {
-    "gemini": {
-     "appels": 18,
-     "refus": 4,
-     "erreurs": 3
-    },
     "groq": {
-     "appels": 1,
-     "refus": 2,
+     "appels": 2,
+     "refus": 7,
      "erreurs": 1,
-     "restant_demandes": "0",
+     "restant_demandes": "38",
      "limite_demandes": "100",
-     "restant_mots": "6711"
+     "restant_mots": "7429"
+    },
+    "gemini": {
+     "appels": 4,
+     "refus": 4,
+     "erreurs": 5
     },
     "openrouter": {
      "appels": 0,
-     "refus": 4,
-     "erreurs": 2
+     "refus": 2,
+     "erreurs": 0
     },
     "sambanova": {
      "appels": 0,
      "refus": 0,
-     "erreurs": 1
+     "erreurs": 2
+    },
+    "ovh": {
+     "appels": 0,
+     "refus": 2,
+     "erreurs": 0
     },
     "mistral": {
      "appels": 0,
-     "refus": 9,
+     "refus": 2,
      "erreurs": 0,
      "restant_minute": "0"
     }
    },
-   "fabrication_s": 8207,
+   "fabrication_s": 1768,
    "controles": {
-    "note": 45,
+    "note": 100,
     "lignes": [
      {
       "niveau": "texte",
-      "ecran": 0,
-      "gravite": "grave",
-      "probleme": "phrase 0 : accroche de 17 mots (10 au plus)",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
       "corrige": true,
-      "essais": 2,
-      "solution": "phrase retirée"
+      "essais": 1,
+      "solution": "LanguageTool + IA"
      },
      {
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 7.0/10",
-      "corrige": false,
-      "essais": 1,
-      "solution": ""
-     },
-     {
-      "niveau": "voix",
-      "ecran": 17,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 3,
-      "prises": 6,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 19,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
+      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 8.0/10",
       "corrige": true,
-      "essais": 2,
-      "prises": 2,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 21,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": false,
-      "essais": 3,
-      "prises": 6,
-      "solution": "voix refaite"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 14,
-      "gravite": "grave",
-      "probleme": "écran 1 : accroche de 17 mots (10 au plus)",
-      "corrige": false,
-      "essais": 2,
-      "code": "accroche_longue"
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
      }
     ],
     "sautes": [],
     "corriges": 2,
-    "restants": 4,
-    "graves_restants": 4
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
-   "preuves": [],
-   "couverture_ms": 61900,
+   "couverture_ms": 65300,
    "durees": {
-    "texte": 111,
-    "images": 22,
-    "voix": 1120,
-    "montage": 500,
-    "controle_final": 5340,
-    "regles": 1025,
-    "chef": 17,
+    "texte": 264,
+    "images": 108,
+    "voix": 503,
+    "avant_dessin": 4,
+    "montage": 681,
+    "controle_final": 111,
+    "regles": 62,
+    "chef": 18,
     "reparation": 0,
-    "rangement": 80
+    "rangement": 106
    },
    "refaite": {
-    "de": "20261216-132912-1-r1",
+    "de": "20261216-132912-1-r2",
     "etape": "tout",
-    "remarque": "Refaite avec les règles du 19/12 (faits vérifiés sur les sources, années, lieux, noms de la carte)"
+    "remarque": ""
    },
    "pire": [],
    "avis": [
-    "à 24.3 s : « Actium » et « OCTAVE ÉCRASE » se chevauchent",
-    "à 27.4 s : « ÉGYPTE » passe sous les boutons de TikTok (à droite)",
-    "écran 10 : « 2 millions » : les sources donnent une fourchette (« one to two millions ») : dis « entre 1 et 2 millions » et garde le lieu et l'époque exacts de la source"
+    "7 phrases commencent par « En <année> » : récit monotone",
+    "à 42.9 s : « AUGUSTE » passe sous les boutons de TikTok (à droite)",
+    "à 44.4 s : « RÉPUBLIQUE ROMAINE » et « OCTAVE DEVIENT » se chevauchent"
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "a_verifier",
-   "refaite_de": "20261216-132912-1-r1",
-   "apercu": "donnees/storyboards/20261216-132912-1-r2.json"
+   "statut": "nouvelle",
+   "refaite_de": "20261216-132912-1-r2",
+   "apercu": "donnees/storyboards/20261216-132912-1-r3.json"
   }
  ]
 }
