@@ -2,18 +2,6 @@
  "en_attente": [
   {
    "inputs": {
-    "refaire": "20261218-221703-1",
-    "etape": "texte",
-    "nombre": "1",
-    "origine": "site",
-    "remarque": "Corrige ces erreurs et garde le reste. 1) « son frère Kubilaï » est faux : Kubilaï est le petit-fils de Gengis Khan et le frère de Möngke, grand khan mort en 1259 ; présente Möngke ou dis « petit-fils de Gengis Khan ». 2) Ordre : Kubilaï prend le pouvoir en mai 1260, PUIS la guerre civile éclate dans la famille."
-   },
-   "demande_le": "2026-12-22T10:50:00+01:00",
-   "raison": "à la demande de l'auteur, une vidéo à la fois",
-   "pas_avant": "2026-12-22T15:00+01:00"
-  },
-  {
-   "inputs": {
     "refaire": "20261218-221627-1",
     "etape": "texte",
     "nombre": "1",
@@ -23,23 +11,11 @@
    "demande_le": "2026-12-22T10:50:00+01:00",
    "raison": "à la demande de l'auteur, une vidéo à la fois",
    "pas_avant": "2026-12-22T17:00+01:00"
-  },
-  {
-   "inputs": {
-    "refaire": "20261217-205029-1",
-    "etape": "texte",
-    "remarque": "Corrige ces erreurs et garde le reste. 1) Alexandre entre à Babylone en octobre 331 av. J.-C., juste après Gaugamèles ; seul l'incendie de Persépolis est de 330. 2) Accroche fausse : il n'est pas adolescent (roi à 20 ans) et l'Empire perse tombe en 4 ans environ ; les 11 ans sont la durée de toutes ses campagnes (334 à 323). 3) « porte-feuille de la culture » ne veut rien dire. 4) « il siège Tyr » est une faute : il assiège Tyr. 5) Pas « sans successeur » : il n'a désigné aucun successeur.",
-    "nombre": "1",
-    "origine": "ia_epuisees 1"
-   },
-   "demande_le": "2026-12-22T13:56:35+01:00",
-   "raison": "IA gratuites saturées un moment",
-   "pas_avant": "2026-12-22T14:56+01:00"
   }
  ],
  "credits": {
-  "le": "2026-12-22T13:56:35+01:00",
-  "resume": "IA gratuites saturées un moment"
+  "le": "2026-12-22T15:00:37+01:00",
+  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
  },
  "creation": {
   "2026-12-12": [
