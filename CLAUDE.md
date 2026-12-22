@@ -35,10 +35,16 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 - Accroche forte (10 mots au plus, sans date) qui tient sa promesse ; phrases de 6 à 15 mots, 13 à 15 phrases (« Et si » : 12 à 14) ;
   tutoiement ; UNE question, à la fin, dans sa propre phrase : « … ? Dis-le en commentaire ! ».
 - Récit dans l'ordre du temps ; un fait dit une seule fois ; jamais « selon Wikipédia » ni « selon les scientifiques ».
-- **Histoire** : carte + planches de motion design, AUCUNE reconstitution 3D ; noms en français ; année affichée = année dite ;
+- **Histoire** : la carte est « la nuit vue de l'espace » (vraies frontières, vrai relief), ou « le duel » pour une guerre ; planches de
+  motion design par-dessus ; grandes scènes plein écran quand la phrase les nomme (voir plus bas) ; noms en français ; année affichée = année dite ;
   carte jamais en avance ni en retard sur le récit ; une planche sur deux phrases au plus ; rien de deviné : si la phrase ne donne
   rien de sûr à écrire, pas de planche. Pas d'habits, d'objets ni de couronnes d'une autre époque ou d'un autre peuple.
 - **Et si** : le phénomène est DESSINÉ (`robot/schemas.py` + `rendu/schemas.js`), pas des mots géants ; 6 repères de temps au plus.
+- **Grandes scènes** (`robot/spectacle.py` choisit, `robot/rendu/spectacle.js` dessine) : bataille, volcan, océan, ville qui pousse, tunnel du
+  temps (Histoire) ; Lune, Soleil qui s'éteint, descente au fond de l'océan (Et si, 55 % des phrases au plus). Une scène n'est posée QUE si la
+  phrase la nomme et si l'époque et le peuple conviennent (pas de fantassins chez les Mongols, pas de voiliers avant 1400, pas de Colisée
+  avant l'an 80, encerclement seulement s'il est dit) ; jamais deux fois la même caméra. Styles refusés par l'auteur : empire de feu, orage
+  rouge, marbre, blocs, chute. Réglages : `video.spectacle`, `video.carte_style` (`espace` par défaut).
 - Textes jamais coupés, ni sous les boutons de TikTok (marge droite de 173 à 190 px), ni l'un sur l'autre.
 - Voix `qwen-epique` (vitesse 0,75 : plus PETIT = plus RAPIDE) ; musique discrète qui suit les chapitres ; ni bruitages « ding » ni woosh.
 
@@ -53,7 +59,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu.
 5. **Voix** (`voix.py`, `qwen_voix.py` ; secours Chatterbox puis Kokoro) : prononciation (`prononciation.py`, `phonetique.py`,
    `romanisations.py`, dictionnaires d'abord), réécoute par Whisper, 3 prises au plus, jamais refaite après le dessin.
-6. **Réalisation** : `histoire.py` + `plans_histoire.py` + `cinema.py` (histoire), `explication.py` + `schemas.py` (Et si).
+6. **Réalisation** : `histoire.py` + `plans_histoire.py` + `cinema.py` (histoire), `explication.py` + `schemas.py` (Et si) ; les grandes
+   scènes sont posées en dernier, sur le story-board prêt à dessiner seulement (`realisateur.pour_rendu` → `spectacle.appliquer`).
    **Porte 2** `verif_storyboard.py` : image décalée de la voix, phrase sans image… réparé sans IA.
 7. **Avant le dessin** : règles vérifiées avec les vraies durées, images fixes regardées par l'IA.
 8. **Dessin** (`realisateur.py`, `robot/rendu/`) : Chromium sans écran, image = fonction du temps SEULEMENT (jamais l'horloge ni

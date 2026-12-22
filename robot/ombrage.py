@@ -69,8 +69,27 @@ def image(h, terre, pixel_m=1000.0):
     return "data:image/png;base64," + base64.b64encode(tampon.getvalue()).decode()
 
 
-def calculer(cadre, lire=None, journal=print):
-    """{data, boite (coordonnées « monde » 0-1 de moteur.js), credit} ou None."""
+HAUTEUR_MAX_M = 6500.0
+
+
+def hauteurs(h):
+    """(22/12, nuit vue de l'espace) les VRAIES hauteurs en image grise : racine de la hauteur (les collines restent fines),
+    mer = 0 ; relue par spectacle.js (creerEspace), qui en fait un vrai relief."""
+    import numpy as np
+    from PIL import Image
+    v = np.sqrt(np.clip(h, 0, HAUTEUR_MAX_M) / HAUTEUR_MAX_M) * 255
+    img = Image.fromarray(v.astype("uint8"), "L")
+    if max(img.size) > 1024:
+        k = 1024 / max(img.size)
+        img = img.resize((max(1, round(img.width * k)), max(1, round(img.height * k))), Image.LANCZOS)
+    tampon = io.BytesIO()
+    img.save(tampon, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(tampon.getvalue()).decode()
+
+
+def calculer(cadre, lire=None, journal=print, relief=False):
+    """{data, boite (coordonnées « monde » 0-1 de moteur.js), credit} ou None ; relief=True : les hauteurs (carte de nuit) au
+    lieu de l'ombre."""
     t = _tuiles(cadre) if cadre else None
     if not t:
         return None
@@ -95,4 +114,5 @@ def calculer(cadre, lire=None, journal=print):
     journal(f"  ⛰️ relief ombré : {x1 - x0 + 1} × {y1 - y0 + 1} tuiles (niveau {z})")
     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y0 + y1 + 1) / 2 / n))))
     pixel_m = 40075016 / (256 * n) * math.cos(math.radians(lat))
-    return dict(data=image(h, h > 0, pixel_m), boite=[x0 / n, y0 / n, (x1 + 1) / n, (y1 + 1) / n], credit=CREDIT)
+    donnees = dict(hauteur=hauteurs(h)) if relief else dict(data=image(h, h > 0, pixel_m))
+    return dict(donnees, boite=[x0 / n, y0 / n, (x1 + 1) / n, (y1 + 1) / n], credit=CREDIT)

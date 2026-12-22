@@ -428,7 +428,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
             <option value="0.6B">Rapide (0.6B, par défaut)</option>
             <option value="1.7B">Grand modèle (1.7B)</option></select></label>
           <label class="champ">Vitesse <span>0,75 = rythme vif (12/12) ; plus PETIT = plus RAPIDE</span><input type="number" id="r-vitesse" min="0.65" max="1.1" step="0.01"></label>
-          <label class="champ">Cartes de l'Histoire <span>Le fond des cartes : relief en couleurs, la Terre vue du ciel, ou un vieux parchemin</span><select id="r-carte-style"><option value="relief">🏔️ Relief en couleurs, comme un atlas (par défaut)</option>
+          <label class="champ">Cartes de l'Histoire <span>Le style des cartes : la nuit vue de l'espace, un atlas en couleurs, la Terre vue du ciel, ou un vieux parchemin</span><select id="r-carte-style"><option value="espace">🌌 La nuit vue de l'espace (par défaut)</option>
+            <option value="relief">🏔️ Relief en couleurs, comme un atlas</option>
             <option value="satellite">🛰️ Terre vue du ciel</option>
             <option value="parchemin">📜 Vieux parchemin</option></select></label>
         </div>
@@ -446,6 +447,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <label class="case"><input type="checkbox" id="r-musique"> Musique de fond (très discrète)</label>
         <label class="case"><input type="checkbox" id="r-bruitages"> Bruitages (ding sur les chiffres)</label>
         <label class="case"><input type="checkbox" id="r-transitions"> « Woosh » entre les écrans</label>
+        <label class="case"><input type="checkbox" id="r-spectacle"> Grandes scènes spectaculaires (bataille, volcan, Lune, océan…)</label>
         <label class="champ">Story-board à valider (vidéos lancées depuis le site) <span>une image par phrase et le plan choisi ; tu changes ce que tu veux, puis la vidéo est dessinée</span><select id="r-valider-plans">
           <option value="0">Non, dessiner tout de suite</option><option value="60">Oui, attendre 1 h au plus</option><option value="180">Oui, attendre 3 h au plus</option><option value="280">Oui, attendre 4 h 40 au plus</option></select></label>
         <div class="grille2">
@@ -808,7 +810,7 @@ function remplirReglages() {
   $("#r-mode").value = P.mode || "cocher"; $("#r-pub-auto").checked = !!P.auto;
   $("#r-pub-h1").value = (P.heures || [])[0] || ""; $("#r-pub-h2").value = (P.heures || [])[1] || ""; $("#r-compte").value = P.compte || "";
   $("#r-cre-auto").checked = !!C.auto; $("#r-cre-h1").value = (C.heures || [])[0] || ""; $("#r-cre-h2").value = (C.heures || [])[1] || "";
-  $("#r-carte-style").value = ["parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "relief";
+  $("#r-carte-style").value = ["relief", "parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "espace"; $("#r-spectacle").checked = V.spectacle !== false;
   $("#r-voix").value = ["qwen-epique", "qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-epique";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.75;
   $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-valider-plans").value = String(V.valider_plans ?? 0);
@@ -828,7 +830,7 @@ $("#form-reglages").onsubmit = e => {
       chaine: $("#r-chaine").value.trim(), heures_auto: $("#r-heures-auto").checked },
     chaine: { nom: $("#r-nom-chaine").value.trim(), logo: $("#r-logo").value },
     creation: { niches: $("#r-niches").value.split(",").filter(Boolean), paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, heures: heures("#r-cre-h1", "#r-cre-h2") },
-    video: { carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, valider_plans: +$("#r-valider-plans").value },
+    video: { carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, spectacle: $("#r-spectacle").checked, valider_plans: +$("#r-valider-plans").value },
     hashtags: { fixes: $("#r-tags").value.split(/\s+/).filter(Boolean), nombre: +$("#r-ntags").value }
   };
   commande("reglages", "", JSON.stringify(R), "Réglages envoyés au robot (1 à 2 min).");

@@ -44,7 +44,7 @@ def appliquer_reglages(d):
     from .voix import CHATTERBOX, KOKORO, QWEN, VOIX
     if Vd.get("voix") in VOIX or Vd.get("voix") in KOKORO or Vd.get("voix") in CHATTERBOX or Vd.get("voix") in QWEN:
         R["video"]["voix"] = Vd["voix"]
-    if Vd.get("carte_style") in ("relief", "satellite", "parchemin"):   # fond des cartes de l'Histoire
+    if Vd.get("carte_style") in ("espace", "relief", "satellite", "parchemin"):   # fond des cartes de l'Histoire
         R["video"]["carte_style"] = Vd["carte_style"]
     if "valider_plans" in Vd:                          # (13/12) story-board des niches à valider : 0 = jamais, sinon minutes
         R["video"]["valider_plans"] = max(0, min(280, int(Vd["valider_plans"] or 0)))
@@ -65,7 +65,7 @@ def appliquer_reglages(d):
         R["publication"]["chaine"] = str(P["chaine"]).strip().lstrip("@")[:60]
     if "heures_auto" in P:
         R["publication"]["heures_auto"] = bool(P["heures_auto"])
-    for k in ("musique", "bruitages", "transitions"):
+    for k in ("musique", "bruitages", "transitions", "spectacle"):
         if k in Vd:
             R["video"][k] = bool(Vd[k])
     if "paralleles" in C:

@@ -43,12 +43,33 @@ EFFETS = {"choc": ("choc.mp3", 0.85), "explosion": ("explosion.mp3", 1.0), "debr
           "impact": ("impact.mp3", 0.55)}   # (18/12) impact grave fabriqué par le robot (scènes historiques, flash)
 
 
+def _sons_spectacle(sb):
+    """(22/12) sons des grandes scènes : de vrais bruits de la scène (tambours, vent, explosion…), jamais de « ding » ni de woosh."""
+    out = []
+    for sc in sb.get("scenes") or []:
+        if sc.get("type") != "spectacle":
+            continue
+        d, f = float(sc["debut"]), float(sc["fin"])
+        st, ph = sc.get("style"), sc.get("phase")
+        L = {"bataille": [("tambours", 0.1, 6.0)] + ([("choc", 1.0, 0)] if ph != "face" else []),
+             "ville": [("marteau", 0.3, 5.0), ("foule", 0.6, 5.0)], "ocean": [("vent", 0.1, 6.5)] + ([("riviere", 0.2, 6.5)] if ph != "calme" else []),
+             "volcan": ([("explosion", min(1.1, (f - d) * 0.28), 0), ("debris", 2.0, 0)] if ph == "explosion" else [("vent", 0.2, 5.0)] if ph == "calme" else [("feu", 0.1, 6.0)]),
+             "soleil": [("vent", 0.3, 6.0)] if ph in ("gel", "nuit") else [], "descente": [], "temps": [],
+             "lune": [("impact", 0.1, 0), ("debris", 0.6, 0)] if (sc.get("etat") or {}).get("dechire", [1])[0] == 0 else [("vent", 0.2, 5.0)]}
+        if (sc.get("etat") or {}).get("abandon"):
+            L["ville"] = [("vent", 0.2, 6.0)]
+        for son, dt, du in L.get(st, []):
+            if d + dt < f - 0.3:
+                out.append(dict(son=son, t=round(d + dt, 2), **({"duree": round(min(du, f - d - dt), 2)} if du else {})))
+    return out
+
+
 def sons_histoire(sb):
     """(12/12, Mongols) cartes d'histoire : tambours de guerre sous une bataille racontée (épingle ⚔️), galop des
     cavaliers quand une flèche de conquête part ; jamais deux fois le même son à moins de 6 s, 6 sons au plus."""
+    out = _sons_spectacle(sb)
     if not sb.get("histoire") and not any(s.get("histoire") for s in sb.get("scenes") or []):
-        return []
-    out = []
+        return out
     # (13/12, règles E1 à E3) son de chaque PLONGÉE : galop, tambours, feu, foule, vent
     SONS_PLANS = {"accroche": ["cheval"], "chevauchee": ["cheval"], "invasion": ["cheval", "feu"], "apogee": ["cheval", "foule"],
                   "traversee": ["cheval", "riviere"], "soumission": ["cheval"], "bataille": ["tambours", "choc"], "siege": ["tambours", "feu"],
@@ -214,7 +235,7 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
             s["nuit"] = bool(sc.get("nuit")) or bool(anim.get("nuit"))
             if sc.get("histoire"):                      # (12/12) carte de l'Histoire : frontières de l'époque, crédit
                 from . import frontieres
-                fond = "Fond : Natural Earth" if sc.get("fond_carte") == "relief" else "Images : NASA"   # (12/12) relief Natural Earth
+                fond = "Fond : Natural Earth" if sc.get("espace") or sc.get("fond_carte") == "relief" else "Images : NASA"   # (12/12) relief Natural Earth
                 s["mention"] = " · ".join([frontieres.credit(), *(sc.get("credits") or []), fond]
                                           + (["Relief : AWS Terrain Tiles"] if anim.get("ombrage") else []))
                 if sc.get("lignes"):
@@ -260,6 +281,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         from . import inondation
         anim["satellite"] = inondation.chercher(script)
     satellite.appliquer(sb, anim, script, debuts, total)
+    from . import spectacle                            # (22/12) grandes scènes plein écran (bataille, volcan, Lune…)
+    spectacle.appliquer(sb, anim, script, debuts, total)
     from . import affichage                            # (06/12, Nvidia r5) jamais « voix_off », « CEO_Nvidia », « …de p » à l'écran
     affichage.nettoyer(sb, lambda *_: None)
     return sb

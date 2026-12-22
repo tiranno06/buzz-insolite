@@ -50,7 +50,8 @@ REGLAGES_DEFAUT = {
     "video": {"voix": "qwen-epique", "qwen_modele": "0.6B", "qwen_clonage": "complet", "valider_plans": 0, "rapide": True, "histoire_rendu": "planches", "vitesse": 0.75, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False,
               "rendu_machines": 12,        # (28/11) rendu 3D réparti sur N machines GitHub (au plus : les places libres) (1 = tout sur la même machine)
               "echelle_3d": 0.6667,
-              "carte_style": "relief"},  # (12/12) cartes de l'Histoire : « relief » (Natural Earth), « satellite » ou « parchemin »       # 3D calculée aux 2/3 de la résolution puis agrandie (textes toujours nets)
+              "spectacle": True,            # (22/12) grandes scènes plein écran (robot/spectacle.py)
+              "carte_style": "espace"},  # cartes de l'Histoire : « espace » (la nuit vue du ciel, 22/12), « relief » (Natural Earth), « satellite » ou « parchemin »       # 3D calculée aux 2/3 de la résolution puis agrandie (textes toujours nets)
     "publication": {"mode": "cocher",                 # cocher = tu coches « À publier » ; auto = tout part sans toi
                     "auto": True, "heures": ["12:30", "19:00"], "compte": "",
                     "chaine": "",                     # pseudo TikTok de la chaîne (statistiques)

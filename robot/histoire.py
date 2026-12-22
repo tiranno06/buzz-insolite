@@ -769,9 +769,14 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
         cadre_tout = [cadre_tout[0], max(cadre_tout[1], -50.0), cadre_tout[2], min(cadre_tout[3], 78.0)]
     try:                                             # (12/12) Réglages → style des cartes : satellite ou vieux parchemin
         from .commun import reglages
-        style = (reglages().get("video") or {}).get("carte_style") or "relief"
+        style = (reglages().get("video") or {}).get("carte_style") or "espace"
     except Exception:
         style = "relief"                             # (12/12) relief en couleurs de Natural Earth par défaut
+    espace = None                                    # (22/12) la nuit vue de l'espace, ou le duel pour une guerre
+    if style == "espace":
+        from .spectacle import carte as carte_spectacle
+        espace = carte_spectacle(" ".join(str(x or "") for x in ((sujet or {}).get("titre"), titre, script.get("titre"))),
+                                 [[t for t, _ in c["_geo"]] for c in cartes])
     PART_CROISSANCE = 0.3
     scenes, avant, cadre_avant = [], [], None
     for i, c in enumerate(cartes):
@@ -789,8 +794,8 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
                   points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
-                  frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style != "parchemin",
-                  parchemin=style == "parchemin", nuit=False, inclinaison=16,
+                  frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style not in ("parchemin", "espace"),
+                  parchemin=style == "parchemin", nuit=False, inclinaison=0 if espace else 16, **({"espace": espace} if espace else {}),
                   fond_carte="relief" if style == "relief" else "satellite",
                   depart_zoom=1.7 if premiere else 1.0, zoom_duree=2.4 if premiere else 1.6, marge=1.12,
                   etiquettes=[])
@@ -904,7 +909,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     scenes.append(dict(type="question", phrases=[n - 1], etiquettes=[], texte=question))
     # (12/12, idée n° 9 du rapport) GLOBE D'OUVERTURE : la Terre tourne jusqu'à la région, puis s'efface sur la 1re carte (ajouté
     # après les cartes, juste avant la question qui reste la dernière : dessiné par-dessus les cartes)
-    if scenes[0].get("cadre") and _globe_voulu():
+    if scenes[0].get("cadre") and _globe_voulu() and not espace:   # vue de l'espace : la courbure de la Terre y est déjà
         c0 = scenes[0]["cadre"]
         scenes.insert(len(scenes) - 1, dict(type="globe", phrases=[scenes[0]["phrases"][0]], lon=round((c0[0] + c0[2]) / 2, 2),
                               lat=round(max(-60.0, min(70.0, (c0[1] + c0[3]) / 2)), 2), duree_globe=2.6, sans_voile=True))
@@ -945,7 +950,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     try:                                             # (12/12) relief ombré sous les frontières (GitHub seulement)
         from . import ombrage
         if cadre_tout and ombrage.actif():
-            ombre = ombrage.calculer(cadre_tout)
+            ombre = ombrage.calculer(cadre_tout, relief=bool(espace))
     except Exception as e:
         print(f"  ⛰️ relief ombré impossible ({str(e)[:80]})")
     # (12/12, proposition n° 16) frise du temps en bas : de la 1re à la dernière année, un repère par carte

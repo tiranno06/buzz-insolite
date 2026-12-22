@@ -21,6 +21,36 @@
    "accroche": "Un adolescent est le dernier empereur de Rome."
   },
   {
+   "id": "histoire-53e6e10b9c",
+   "titre": "La bataille de Cannes : le piège d'Hannibal",
+   "accroche": "L'armée la plus nombreuse va tomber dans un piège."
+  },
+  {
+   "id": "histoire-450956d206",
+   "titre": "Pompéi : le jour où tout bascule",
+   "accroche": "Une ville romaine disparaît sous les cendres du Vésuve."
+  },
+  {
+   "id": "histoire-b4258604ae",
+   "titre": "Magellan : le premier tour du monde",
+   "accroche": "Cinq navires partent, un seul fera le tour du monde."
+  },
+  {
+   "id": "histoire-2609e4eb62",
+   "titre": "Rome : la ville qui pousse, de quelques cabanes à une capitale",
+   "accroche": "Quelques cabanes deviennent la capitale d'un immense empire."
+  },
+  {
+   "id": "histoire-2093e7bc9f",
+   "titre": "Christophe Colomb : trois navires vers l'inconnu",
+   "accroche": "Trois navires cherchent l'Asie et trouvent l'Amérique."
+  },
+  {
+   "id": "histoire-b16b0ce94c",
+   "titre": "La bataille de Marathon",
+   "accroche": "Une petite armée grecque arrête l'immense Empire perse."
+  },
+  {
    "id": "histoire-e0039e6362",
    "titre": "L'Empire ottoman : 600 ans d'histoire en une minute",
    "accroche": "Une petite tribu turque va tenir trois continents."
@@ -191,6 +221,16 @@
    "id": "et_si-e97d927603",
    "titre": "Et si le supervolcan de Yellowstone se réveillait ?",
    "accroche": "Sous ce parc américain dort un réservoir de magma long d'environ 90 kilomètres."
+  },
+  {
+   "id": "et_si-bc07781c79",
+   "titre": "Et si la Lune se rapprochait de la Terre ?",
+   "accroche": "En vrai, elle s'éloigne de 3,8 centimètres chaque année."
+  },
+  {
+   "id": "et_si-a35b6ba42e",
+   "titre": "Et si on descendait au point le plus profond des océans ?",
+   "accroche": "L'Everest entier y tiendrait sous l'eau."
   },
   {
    "id": "et_si-129f3c246f",

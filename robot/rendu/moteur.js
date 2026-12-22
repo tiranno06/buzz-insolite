@@ -10,6 +10,7 @@ import { creerPlan } from "./plan.js";
 import { motion } from "./motion.js";
 import { explication } from "./explication.js";
 import { mouvementCamera, transitionEntree, dessinerEvenement, finitionCinema } from "./cinema.js";
+import { creerEspace, spectacle } from "./spectacle.js";
 import { prechargerEmojis, emojisDeLaPage, prechargerAnimes, tempsEmojis, animerEmojisDeLaPage } from "./emoji3d.js";
 
 const W = 1080, H = 1920, FONDU = 0.35;
@@ -264,7 +265,16 @@ TYPES.carte = async (sc, couche) => {
   if (sc.effet === "pluie" || sc.effet === "orage")
     for (const z of allumes) { const bb = boite(z.g); for (let i = 0; i < 7; i++) taches.push({ x: mix(bb[0], bb[2], rnd()), y: mix(bb[1], bb[3], rnd()), r: 0.25 + rnd() * 0.35, ph: rnd() * 6 }); }
   const gouttes = Array.from({ length: 220 }, () => ({ x: rnd() * W, y: rnd() * H, v: 0.7 + rnd() * 0.6, l: 18 + rnd() * 26 }));
-  const fondSat = sc.satellite === false ? null : sc.fond_carte === "relief" ? "relief" : (sc.nuit ? "nuit" : "jour");
+  // (22/12) la nuit vue de l'espace / le duel : la carte est dessinée en relief, vue du ciel, avec les mêmes vraies frontières
+  let espace = null;
+  if (sc.espace) {
+    const zonesDe = k => allumes.map(z => ({ p: z.etapes?.length ? z.etapes[Math.min(k, z.etapes.length - 1)].p : z.p, couleur: z.couleur }));
+    const etats = [{ f: 0, zones: avant.length || sc.boucle ? (avant.length ? avant : zonesDe(0)) : [] }];
+    const nb = Math.max(1, ...allumes.map(z => z.etapes?.length || 1)), modele = allumes.find(z => (z.etapes?.length || 1) === nb);
+    for (let k = 0; k < nb; k++) etats.push({ f: nb > 1 ? modele.etapes[k].f : 0, zones: zonesDe(k) });
+    espace = await creerEspace({ vues: [debut, fin], etats, terres: tous.map(z => z.p), hauteur: SB?.ombrage?.hauteur, boiteHauteur: SB?.ombrage?.boite, duel: sc.espace === "duel" });
+  }
+  const fondSat = espace || sc.satellite === false ? null : sc.fond_carte === "relief" ? "relief" : (sc.nuit ? "nuit" : "jour");
   if (fondSat) {                           // toutes les tuiles du zoom, chargées d'avance (et celles du zoom au-dessus)
     const a_charger = new Map();
     for (let i = 0; i <= 24; i++) {
@@ -342,8 +352,10 @@ TYPES.carte = async (sc, couche) => {
     // tout l'écran d'un voile rouge → plus on est près, plus son aplat s'efface (la frontière et la carte restent)
     const pres = sc.histoire ? borne(Math.log(Math.max(1, s / (fin.s * derive * M.ds))) / Math.log(5)) : 0, aplat = 1 - 0.82 * pres;
     const ox = (ZONE.gauche + ZONE.droite) / 2 - camx * s, oy = (ZONE.haut + ZONE.bas) / 2 - camy * s;
-    const proj = ([x, y]) => [ox + x * s, oy + y * s];
+    let proj = ([x, y]) => [ox + x * s, oy + y * s];
     cx.setTransform(1, 0, 0, 1, 0, 0);
+    if (espace) proj = espace.dessiner(cx, { camx, camy, s, rot: M.rot, t, duree });
+    else {                                   // cartes à plat (relief, satellite, parchemin)
     const fond = cx.createLinearGradient(0, 0, 0, H);
     if (sc.parchemin) { fond.addColorStop(0, "#a8b9ad"); fond.addColorStop(1, "#8fa49a"); }   // (12/12) carte ancienne : mer grise-verte
     else { fond.addColorStop(0, "#08101f"); fond.addColorStop(1, "#0e1a30"); }
@@ -413,6 +425,7 @@ TYPES.carte = async (sc, couche) => {
       }
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
     }
+    }                                        // fin des cartes à plat
     // courbes d'intensité ressentie : de la plus faible (loin) à la plus forte (près de l'épicentre), qui s'allument une à une
     for (const c of contours) {
       const p = ease.sortie(prog(t, c.a, 0.7)); if (p <= 0) continue;
@@ -454,12 +467,14 @@ TYPES.carte = async (sc, couche) => {
       const q = ease.douce(prog(t, 0.4, 1.4));
       if (q > 0) {
         cx.save(); cx.lineCap = "round";
+        const s_ = s; if (espace) { cx.setTransform(1, 0, 0, 1, 0, 0); s = 1; }   // (22/12) vue de l'espace : tracés projetés
         for (const l of lignes) {
           cx.strokeStyle = l.p === 3 ? `rgba(170,220,255,${0.5 * q})` : l.p === 1 ? `rgba(255,214,90,${0.85 * q})` : `rgba(255,214,90,${0.45 * q})`;
           cx.lineWidth = (l.p === 1 ? 2.6 : 1.4) / s;
           cx.setLineDash(l.p === 3 ? [6 / s, 6 / s] : []);   // (18/12) lignes de navigation romaines (ORBIS) en pointillés bleus
-          cx.beginPath(); l.pts.forEach((pt, i) => i ? cx.lineTo(pt[0], pt[1]) : cx.moveTo(pt[0], pt[1])); cx.stroke();
+          cx.beginPath(); l.pts.forEach((q0, i) => { const pt = espace ? proj(q0) : q0; i ? cx.lineTo(pt[0], pt[1]) : cx.moveTo(pt[0], pt[1]); }); cx.stroke();
         }
+        s = s_;
         cx.restore();
       }
     }
@@ -593,7 +608,7 @@ TYPES.carte = async (sc, couche) => {
       // territoire, trajets fixes : même image à chaque rendu), un petit nuage de poussière derrière eux
       cx.save(); cx.setTransform(s, 0, 0, s, ox, oy);
       const montures = [];
-      allumes.slice(0, 4).forEach((z, zi) => {
+      if (!espace) allumes.slice(0, 4).forEach((z, zi) => {
         const p = ease.sortie(prog(t, (z.a ?? 0.2) + 0.4, 0.6)); if (p <= 0) return;
         const bb = boite(z.etapes?.length ? z.g : z.g), cxw = (bb[0] + bb[2]) / 2, cyw = (bb[1] + bb[3]) / 2;
         for (let k = 0; k < 3; k++) {
@@ -626,7 +641,7 @@ TYPES.carte = async (sc, couche) => {
         cx.save(); cx.fillStyle = "#fff"; cx.font = "64px 'Noto Color Emoji'"; cx.textAlign = "center"; cx.textBaseline = "alphabetic";
         cx.translate(x, y - 8); cx.scale(f, 2 - f); cx.globalAlpha = borne(age / 0.3); cx.fillText("🔥", 0, 0); cx.restore();
       }
-      for (let k = 0; k < 5; k++) {          // nuages qui passent au-dessus de la carte, avec leur ombre au sol
+      if (!espace) for (let k = 0; k < 5; k++) {   // nuages qui passent au-dessus de la carte, avec leur ombre au sol
         const x = ((k * 397 + t * (22 + k * 6)) % (W + 700)) - 350, y = 360 + ((k * 263) % 900);
         const g = cx.createRadialGradient(x + 30, y + 40, 0, x + 30, y + 40, 220);
         g.addColorStop(0, "rgba(0,0,0,.16)"); g.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = g; cx.fillRect(x - 200, y - 180, 460, 460);
@@ -664,7 +679,7 @@ TYPES.carte = async (sc, couche) => {
       dessinerEvenement(cx, sc.evenement, t, proj, merc, ZONE);
       finitionCinema(cx, sc, t, M);
     }
-    if (sc.histoire) {                       // (12/12, n° 17) finition : vignettage doux + grain de pellicule très léger
+    if (sc.histoire && !espace) {            // (12/12, n° 17) finition : vignettage doux + grain de pellicule très léger
       const v = cx.createRadialGradient(W / 2, H * 0.45, H * 0.28, W / 2, H * 0.45, H * 0.72);
       v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.42)");
       cx.fillStyle = v; cx.fillRect(0, 0, W, H);
@@ -1133,6 +1148,9 @@ TYPES.motion = (sc, couche) => motion(sc, couche);
 TYPES.explication = (sc, couche) => explication(sc, couche);
 TYPES.calque = (sc, couche) => explication(Object.assign({}, sc, { calque: true }), couche);   // (14/12) planche sur la carte (histoire)
 
+// ---- (22/12) SCÈNES SPECTACULAIRES plein écran (bataille, volcan, ville, océan, tunnel du temps, Lune, Soleil, descente)
+TYPES.spectacle = (sc, couche) => spectacle(sc, couche);
+
 // ---- SUITE : rien par-dessus, on revoit le décor (la 3D qui reprend après un encadré)
 TYPES.suite = async () => () => {};
 
@@ -1270,7 +1288,7 @@ window.rendre = t => {
     // (12/12, transitions) carte de l'Histoire : la nouvelle carte entre par un VOLET en diagonale (bord lumineux)
     // (18/12) le réalisateur varie l'entrée : volet, iris, zoom, rideau, fondu ou flash (robot/cinema.py, jamais 2 fois de suite)
     let echT = 1;
-    if (sc.type === "carte" && sc.inclinaison && i > 0 && entree < 1) {
+    if (sc.type === "carte" && (sc.inclinaison || sc.espace) && i > 0 && entree < 1) {
       const T = transitionEntree(sc, ease.douce(prog(t, sc.debut, FONDU * 1.6)));
       couche.style.opacity = Math.min(T.opacite, sortie);
       couche.style.clipPath = T.clip; echT = T.echelle;
@@ -1281,6 +1299,8 @@ window.rendre = t => {
     if (sc.inclinaison) couche.style.transformOrigin = "50% 62%";
     // (pas de filtre CSS : sans carte graphique il doublait le temps de chaque image ; le voile est dessiné par l'encadré)
     const tl = t - sc.debut;
+    // (22/12) décor entièrement caché par une scène plein écran : pas la peine de le dessiner (deux fois plus rapide)
+    if (base && SCENES.some(x => x.sc.type === "spectacle" && t >= x.sc.debut + FONDU && t < x.sc.fin)) { couche.style.display = "none"; return; }
     const r = dessiner(tl, (base ? finDecor : fin) - sc.debut);
     if (r && r.then) attentes.push(r);                       // plan du lieu : l'image attend que toutes ses tuiles soient là
     // étiquettes juste sous le titre (qui rétrécit) ET sous l'horloge / l'année géante (12/12 : « L'AVÈNEMENT DE GENGIS

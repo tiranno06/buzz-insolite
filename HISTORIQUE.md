@@ -2767,3 +2767,17 @@ modèle retiré ne change pas (modèle suivant). Test : `tests/test_ia_saturees.
 - Relecture à la main d'Alexandre, des Mongols et de la Lune (notées 100) : des erreurs de faits dans chacune (Babylone en 330 au lieu de 331,
   Kubilaï « frère » d'Ögödei, marées du Soleil oubliées). Les trois sont refaites (« texte ») avec ces erreurs en remarque. Trouvé
   au passage : la remarque était perdue quand la création attendait les IA.
+
+## Grandes scènes spectaculaires (22/12, choix de l'auteur sur maquettes)
+L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraient en haleine »). Après trois pages de maquettes, il a gardé :
+- Histoire : la nuit vue de l'espace, le duel (guerres), la bataille vue du ciel, la ville qui pousse, le volcan, seuls sur l'océan, le tunnel
+  du temps ; Et si : la Lune qui se déchire, le Soleil qui s'éteint, la descente. Refusés : empire de feu, orage rouge, marbre, blocs, chute.
+- La règle « Histoire : AUCUNE reconstitution 3D » (13/12) est donc remplacée : la carte et les grandes scènes sont dessinées en relief par
+  des programmes WebGL2 (`robot/rendu/shaders.js`, 540 × 960 agrandis, textes nets). Les vraies données restent : frontières Cliopatria, hauteurs
+  Terrain Tiles (`ombrage.hauteurs`), côtes Natural Earth ; les noms, trajets et épingles suivent la même caméra.
+- Le choix (`robot/spectacle.py`) est fait sans IA et mis à l'épreuve sur les vraies phrases des vidéos du 16 au 18/12 (`tests/test_spectacle.py`).
+- Mesuré sur 4 cœurs, 2 navigateurs : carte à plat 0,2 s par image, nuit de l'espace 0,5 s, bataille 0,3 s, ville / volcan 1,0 à 1,3 s, océan
+  jusqu'à 2 s (mesure faite pendant que les tests tournaient). Une vidéo d'environ 2 000 images : 17 min de calcul au moins, à diviser par le nombre de machines.
+- Une scène plein écran cache la carte : la carte n'est alors pas dessinée. Le tunnel remplace le globe d'ouverture et retarde l'année
+  du haut de l'écran (jamais deux années à la fois).
+- Huit sujets ajoutés au catalogue pour ces scènes (Cannes, Pompéi, Magellan, Rome la ville, Colomb, Marathon ; Lune qui se rapproche, fosse des Mariannes).

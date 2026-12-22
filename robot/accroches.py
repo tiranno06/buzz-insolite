@@ -4,6 +4,22 @@ faits connus : l'écrivain la reprend sauf si ses sources la contredisent, le le
 - « Et si… ? » : la 2e phrase, juste après la question (le fait VRAI qui donne envie de rester)."""
 
 ACCROCHES = {
+    "La bataille de Cannes : le piège d'Hannibal":
+        "L'armée la plus nombreuse va tomber dans un piège.",
+    "Pompéi : le jour où tout bascule":
+        "Une ville romaine disparaît sous les cendres du Vésuve.",
+    "Magellan : le premier tour du monde":
+        "Cinq navires partent, un seul fera le tour du monde.",
+    "Rome : la ville qui pousse, de quelques cabanes à une capitale":
+        "Quelques cabanes deviennent la capitale d'un immense empire.",
+    "Christophe Colomb : trois navires vers l'inconnu":
+        "Trois navires cherchent l'Asie et trouvent l'Amérique.",
+    "La bataille de Marathon":
+        "Une petite armée grecque arrête l'immense Empire perse.",
+    "Et si la Lune se rapprochait de la Terre ?":
+        "En vrai, elle s'éloigne de 3,8 centimètres chaque année.",
+    "Et si on descendait au point le plus profond des océans ?":
+        "L'Everest entier y tiendrait sous l'eau.",
     "Comment les Mongols ont conquis le plus grand empire de l'histoire":
         "Un enfant chassé de sa tribu va conquérir l'Asie.",
     "Comment Rome est passée d'une ville à un empire":
