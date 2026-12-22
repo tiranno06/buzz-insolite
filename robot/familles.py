@@ -15,40 +15,6 @@ raison : si l'IA dit « autre » ou un type sans rapport avec les mots du texte,
 """
 import re
 
-# récits : les 5 temps de chaque modèle d'histoire
-RECITS = {
-    "minute": ("le moment le plus fort, tout de suite (« 8 000 mètres en une minute. »)",
-               "le contexte : où, quand, qui (lieu et jour dans la même phrase)",
-               "le déroulé DANS L'ORDRE, étape par étape, avec les heures précises des articles en début de phrase",
-               "les conséquences : bilan, secours, enquête, ce qui se passe maintenant",
-               "une question au spectateur + « Dis-le en commentaire ! »"),
-    "avant_apres": ("le changement en une phrase choc (« À partir de lundi, c'est fini. »)",
-                    "AVANT : comment c'était jusqu'ici (un fait concret, un chiffre)",
-                    "ce qui change exactement, qui l'a décidé, à partir de quand",
-                    "APRÈS : ce que ça change concrètement pour toi ou pour les gens concernés",
-                    "une question au spectateur (« pour ou contre ? ») + « Dis-le en commentaire ! »"),
-    "enquete": ("le mystère ou la question que tout le monde se pose",
-                "ce qu'on sait déjà : lieu, date, personnes concernées (sans nom de victime ni de mineur)",
-                "les indices et les étapes, dans l'ordre où ils ont été découverts",
-                "ce qu'on ne sait pas encore, ce qui va se passer ensuite (la personne mise en cause reste « suspectée »)",
-                "une question au spectateur + « Dis-le en commentaire ! »"),
-    "portrait": ("le détail le plus fou sur ce personnage (personne, animal, objet)",
-                 "qui c'est : nom (sauf victime ou mineur), âge, lieu, ce qu'il fait",
-                 "ce qu'il a fait, raconté comme une petite histoire avec un début et une fin",
-                 "pourquoi ça buzze : les réactions, les chiffres de vues, ce qui étonne",
-                 "une question au spectateur + « Dis-le en commentaire ! »"),
-    "chiffre_fou": ("le chiffre étonnant, tout de suite (« 4,2 milliards. »)",
-                    "à quoi correspond ce chiffre : qui, quoi, où",
-                    "une COMPARAISON concrète pour se rendre compte (« c'est 3 fois la tour Eiffel », « autant que la Belgique »)",
-                    "pourquoi c'est important ou ce que ça change",
-                    "une question au spectateur + « Dis-le en commentaire ! »"),
-    "explication": ("la découverte ou la nouveauté en une phrase choc",
-                    "de quoi il s'agit, en mots simples (comme à un ami de 15 ans)",
-                    "comment ça marche ou comment on l'a découvert, étape par étape, avec une comparaison concrète",
-                    "ce que ça change pour nous, la suite",
-                    "une question au spectateur + « Dis-le en commentaire ! »"),
-}
-
 # famille → mots du texte, récit, ton, étiquette, musique, recette d'images ("3d" = reconstitution, "explication" sinon)
 # (l'ordre compte : la 1re famille dont les mots apparaissent l'emporte ; les drames physiques d'abord)
 FAMILLES = {
@@ -100,12 +66,6 @@ FAMILLES = {
                       recit="portrait", ton="leger", etiquette="PEOPLE", humeur="joie", images="explication"),
     "insolite": dict(mots=r"", recit="portrait", ton="leger", etiquette="INSOLITE", humeur="joie", images="explication"),
 }
-# type d'événement extrait par l'IA (gabarits.TYPES_EVENEMENT) → famille
-TYPE_VERS_FAMILLE = {"accident_route": "accident", "crash_avion": "accident", "naufrage": "accident", "deraillement": "accident",
-                     "incendie": "incendie_explosion", "explosion": "incendie_explosion", "manifestation": "manifestation",
-                     "meteo": "catastrophe", "catastrophe_naturelle": "catastrophe", "inondation": "catastrophe",
-                     "seisme": "catastrophe", "feu_foret": "catastrophe", "tempete": "catastrophe",
-                     "police_justice": "proces", "politique": "decision"}
 # un drame (des morts, des victimes) : ton grave quelle que soit la famille (jamais de musique joyeuse sur un deuil)
 DRAME = r"\bmorts?\b|\bmortes?\b|tu[ée]s?\b|tu[ée]es\b|d[ée]c[èe]s|d[ée]c[ée]d|victimes?|bless[ée]s? graves?|p[ée]ri|noy[ée]"
 
@@ -121,18 +81,6 @@ def famille_du_texte(texte):
         if n:
             scores.append((n + (0.5 if f["images"] == "3d" else 0), -k, nom))
     return max(scores)[2] if scores else "insolite"
-
-
-def famille_de(script_ou_sujet, type_ia=None):
-    """Famille d'une vidéo (texte écrit, ou sujet + résumé). Le type extrait par l'IA ne l'emporte que s'il est cohérent."""
-    d = script_ou_sujet or {}
-    texte = " ".join([str(d.get("titre") or ""), str(d.get("resume") or "")] +
-                     [str(p.get("ecrit") or "") for p in d.get("phrases") or [] if isinstance(p, dict)])
-    par_mots = famille_du_texte(texte)
-    par_ia = TYPE_VERS_FAMILLE.get(type_ia or "")
-    if par_ia and (par_ia == par_mots or re.search(motif(par_ia), texte.lower())):
-        return par_ia
-    return par_mots
 
 
 def motif(famille):
@@ -169,19 +117,6 @@ def est_drame(texte):
     return bool(re.search(DRAME, (texte or "").lower()))
 
 
-def consigne(famille):
-    """Paragraphe ajouté à la consigne d'écriture : la trame de récit de la famille, en 5 temps."""
-    f = info(famille)
-    temps = RECITS[f["recit"]]
-    ton = {"drame": "grave et sobre (jamais de blague, jamais « incroyable » sur un drame)",
-           "neutre": "clair et étonné, comme quand on explique une info surprenante à un ami",
-           "leger": "léger et amusé (on peut sourire, jamais se moquer d'une personne réelle)",
-           "epique": "enthousiaste, on sent l'exploit"}[f["ton"]]
-    return ("\nTRAME DE CE SUJET (famille « " + famille + " », récit « " + f["recit"] + " ») : raconte en 5 temps, dans cet ordre :\n" +
-            "\n".join(f"{i + 1}. {t}" for i, t in enumerate(temps)) +
-            f"\nTon : {ton}. Ne force jamais la trame : si les articles ne donnent pas un temps, passe au suivant.\n")
-
-
 def humeur(famille, texte, humeur_ia=None):
     """Musique : celle de la famille, sauf drame (toujours « emotion » ou « tension ») ; l'IA garde la main si elle est cohérente."""
     f = info(famille)
@@ -191,41 +126,3 @@ def humeur(famille, texte, humeur_ia=None):
         return humeur_ia if humeur_ia in ("tension", "emotion", "neutre") else f["humeur"]
     return humeur_ia if humeur_ia in ("neutre", "tension", "joie", "epique", "emotion") else f["humeur"]
 
-
-def etiquette(famille, texte):
-    """Étiquette en haut de l'écran : celle de la famille ; un drame (morts, victimes) est toujours « ACTUALITÉ » au minimum."""
-    e = info(famille)["etiquette"]
-    if est_drame(texte) and e in ("INSOLITE", "ANIMAUX", "PEOPLE", "RECORD", "TECH", "SPORT"):
-        return "ACTUALITÉ"
-    return e
-
-
-# références connues pour les scènes « échelle » (« c'est 3 fois la tour Eiffel ») : c'est le ROBOT qui donne leur taille,
-# jamais l'IA (elle choisit seulement la référence ; la valeur du sujet doit venir du texte ou des articles)
-REFERENCES = {
-    # hauteurs / longueurs (m)
-    "humain": dict(nom="un adulte", valeur=1.75, unite="m", emoji="🧍"),
-    "girafe": dict(nom="une girafe", valeur=5.5, unite="m", emoji="🦒"),
-    "bus": dict(nom="un bus", valeur=12, unite="m", emoji="🚌"),
-    "immeuble": dict(nom="un immeuble", valeur=30, unite="m", emoji="🏢"),
-    "statue_liberte": dict(nom="statue de la Liberté", valeur=93, unite="m", emoji="🗽"),
-    "terrain_foot": dict(nom="terrain de foot", valeur=105, unite="m", emoji="⚽"),
-    "tour_eiffel": dict(nom="tour Eiffel", valeur=330, unite="m", emoji="🗼"),
-    "burj_khalifa": dict(nom="Burj Khalifa", valeur=828, unite="m", emoji="🏙️"),
-    "everest": dict(nom="l'Everest", valeur=8849, unite="m", emoji="🏔️"),
-    # masses (tonnes)
-    "voiture_t": dict(nom="une voiture", valeur=1.5, unite="t", emoji="🚗"),
-    "elephant": dict(nom="un éléphant", valeur=6, unite="t", emoji="🐘"),
-    "baleine_bleue": dict(nom="baleine bleue", valeur=150, unite="t", emoji="🐋"),
-    "tour_eiffel_t": dict(nom="tour Eiffel", valeur=10100, unite="t", emoji="🗼"),
-    # surfaces (km²)
-    "paris": dict(nom="Paris", valeur=105, unite="km²", emoji="🗺️"),
-    "corse": dict(nom="la Corse", valeur=8680, unite="km²", emoji="🏝️"),
-    "belgique": dict(nom="la Belgique", valeur=30689, unite="km²", emoji="🇧🇪"),
-    "france": dict(nom="la France", valeur=551695, unite="km²", emoji="🇫🇷"),
-    # vitesses (km/h)
-    "guepard": dict(nom="un guépard", valeur=110, unite="km/h", emoji="🐆"),
-    "voiture_autoroute": dict(nom="sur autoroute", valeur=130, unite="km/h", emoji="🚗"),
-    "tgv": dict(nom="un TGV", valeur=320, unite="km/h", emoji="🚄"),
-    "avion_ligne": dict(nom="avion de ligne", valeur=900, unite="km/h", emoji="✈️"),
-}

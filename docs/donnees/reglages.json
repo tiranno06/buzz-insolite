@@ -1,37 +1,16 @@
 {
- "buzz": {
-  "comptes": [
-   "brut",
-   "hugodecrypte"
-  ],
-  "vues_min": 0,
-  "jaime_min": 10000,
-  "commentaires_min": 5000,
-  "heures": 72,
-  "en_pause": {},
-  "sujets_max": 5,
-  "alertes": false,
-  "actif": false
- },
  "video": {
   "voix": "qwen-epique",
   "vitesse": 0.75,
   "duree_min": 62,
   "musique": true,
   "bruitages": false,
-  "carte": true,
   "transitions": false,
-  "images_generiques": false,
-  "citations": false,
-  "citations_nombre": 12,
-  "citations_photos": 6,
-  "style": "anime",
   "carte_style": "relief",
   "rendu_machines": 12,
   "echelle_3d": 0.6667,
   "qwen_modele": "0.6B",
   "qwen_clonage": "complet",
-  "valider_scenario": 0,
   "valider_plans": 0,
   "rapide": true,
   "histoire_rendu": "planches"
@@ -48,20 +27,11 @@
  },
  "creation": {
   "auto": false,
-  "par_jour": 2,
   "heures": [
    "09:15",
    "16:15"
   ],
-  "formats": {
-   "vrai_faux": 0,
-   "semaine": false,
-   "chiffre": 0,
-   "region": 0,
-   "monde60": false
-  },
   "paralleles": 5,
-  "series": false,
   "niches": [
    "histoire",
    "et_si"

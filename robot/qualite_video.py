@@ -15,7 +15,6 @@ import os
 import re
 import subprocess
 
-SIGNES_PAR_SECONDE = 17          # vitesse de lecture d'un adulte (sous-titres BBC / Netflix)
 MARGE_LECTURE = 0.5              # secondes de lecture en plus (le mot reste à l'écran après la voix)
 # nos sous-titres suivent la voix mot à mot (karaoké) : la phrase entière se lit donc au rythme de la voix, déjà accélérée
 # (~22 signes par seconde mesurés sur Nvidia r6 et Fort Hood). On ne signale que la voix NETTEMENT trop rapide.

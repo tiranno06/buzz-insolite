@@ -44,7 +44,6 @@ class TestDatesBienComprises(unittest.TestCase):
         self.assertTrue(controle.porte_le_recit({"format": "histoire"}, PHRASES[5]))
         self.assertTrue(controle.porte_le_recit({"format": "histoire"}, "Le Sénat offre le titre à Octave."))
         self.assertFalse(controle.porte_le_recit({"format": "histoire"}, "Et tout commence par une république."))
-        self.assertFalse(controle.porte_le_recit({"format": "buzz"}, PHRASES[5]))
 
 
 class TestAccroche(unittest.TestCase):

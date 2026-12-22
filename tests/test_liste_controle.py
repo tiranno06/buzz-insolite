@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import unittest
 
-from robot import explication, familles, liste_controle as L, osm, physique, regles, sources
+from robot import explication, familles, liste_controle as L, regles, sources
 
 ICI = os.path.join(os.path.dirname(__file__), "donnees", "rejeu_fort_hood")
 RENDU = os.path.join(os.path.dirname(__file__), "..", "robot", "rendu")
@@ -64,21 +64,9 @@ def EXEMPLES():
         "emoji_deplace": (script(grave, [motion(1, titre="CONDAMNÉ À MORT", emoji="🎖️")], famille="crime"), None),
         "motion_superposees": (script(PH, [motion(1, titre="LA NOUVELLE LOI", emoji="⚖️"), motion(2, titre="LA VENTE DES PÉTARDS", emoji="🧨")]), None),
         "motion_vide": (script(PH, [motion(2, emoji="🧨")]), None),
-        "etiquette_doublon": (script(PH, [dict(type="suite", phrases=[1, 2], etiquettes=["NOUVELLE LOI", "Nouvelle loi"])]), None),
         "chiffre_absent": (script(PH, [motion(2, forme="chiffres", titre="LES CHIFFRES", infos=[dict(valeur="45 pétards", texte="")])]), None),
-        "repere_incomplet": (script(["Accroche.", "Le juge fédéral Anthony Mattivi suspend l'ordre.", "Et toi ?"],
-                                    [dict(type="3d", decor="tribunal", phrases=[0, 1], objets=[dict(id="j", type="personne", role="juge")],
-                                          actions=[], reperes=[dict(objet="j", texte="le juge federal Anthony", phrase=1)])]), None),
-        "personne_absente": (script(["Accroche.", "Un camion percute un mur sur l'autoroute.", "Le ministre réagit.", "Et toi ?"],
-                                    [dict(type="3d", decor="autoroute", phrases=[0, 1, 2],
-                                          objets=[dict(id="c", type="camion"), dict(id="m", type="personne", role="le ministre")],
-                                          actions=[dict(objet="m", faire="parler", phrase=2)])]), None),
-        "paralyse_marche": (script(["Il marche vers la base.", "Touché par la police, il reste paralysé à vie.", "Il est jugé.", "Et toi ?"],
-                                   [dict(type="3d", decor="campagne", accroche=True, phrases=[0], objets=[dict(id="h", type="personne", role="le tireur")],
-                                         actions=[dict(objet="h", faire="avancer", phrase=0)])]), None),
         "date_tronquee": (script(PH, lieu_date="PARIS · MARDI 3 MARS 202"), None),
         "jour_faux": (script(PH, lieu_date="PARIS · SAMEDI 6 DÉCEMBRE 2026"), None),
-        "lieu_faux": (script(PH, reel=dict(lat=1, lon=2, nom="October", precision="quartier")), None),
         "question_double": (script(PH, [dict(type="question", phrases=[5], texte="Et toi, qu'en penses-tu ?")]), None),
         "mention_longue": (script(PH, [dict(type="3d", phrases=[1], objets=[], actions=[],
                                             mention="Reconstitution · plan simplifié · positions approximatives · Relief : Terrain Tiles "
@@ -87,11 +75,8 @@ def EXEMPLES():
                      [dict(media="x", texte="The first execution by firing squad since 1945.")]),
         "motif_invente": (script(["Accroche.", "Le projet est annulé pour éviter un scandale public.", "La loi passe.", "Et toi ?"]),
                           [dict(media="x", texte="The plan was canceled following widespread criticism.")]),
-        "hashtag_leger": (dict(script(grave, famille="crime"), hashtags=["#justice", "#insolite", "#buzz"]), None),
         "famille_douteuse": (script(["Accroche.", "Il est toujours en recours devant la cour d'appel.", "Le tribunal le condamne.", "Et toi ?"],
                                     famille="animal"), None),
-        "commentaires_lecteurs": (script(PH), [dict(media="x", texte="The minister presented the law.\nPlease share your thoughts and "
-                                                                    "opinions below.\nNo sympathy. Rigo")]),
     }
     return d
 
@@ -136,8 +121,8 @@ class TestChaqueControle(unittest.TestCase):
 class TestRejeuFortHood(unittest.TestCase):
     """La vraie vidéo du 06/12 : tous les défauts trouvés, puis réparés, sans défaut nouveau."""
     VUS = {"titre_decousu", "texte_tronque", "emoji_deplace", "emoji_generique", "emoji_repete", "motion_superposees",
-           "personne_absente", "paralyse_marche", "repere_incomplet", "date_tronquee", "lieu_faux", "question_double",
-           "faux_ami", "commentaires_lecteurs", "famille_douteuse", "scene_3d_vide"}
+           "date_tronquee", "question_double",
+           "faux_ami", "famille_douteuse"}
 
     def test_tous_les_defauts_sont_trouves(self):
         s, a = fort_hood()
@@ -146,12 +131,11 @@ class TestRejeuFortHood(unittest.TestCase):
     def test_reparation_complete(self):
         s, a = fort_hood()
         n, textes = L.nettoyer(s, a, lambda *_: None)
-        self.assertGreater(n, 15)
+        self.assertGreater(n, 10)
         restes = [x for x in L.verifier(s, a) if x["bloquant"]]
         self.assertEqual(restes, [], restes)
         anim = s["animation"]
         self.assertEqual(anim["lieu_date"], "FORT HOOD, TEXAS · SAMEDI 5 DÉCEMBRE 2026")
-        self.assertNotIn("reel", anim)
         self.assertEqual(s["famille"], "crime")
         self.assertIn("exécution par peloton", s["phrases"][3]["ecrit"])
         self.assertEqual(textes, {3})
@@ -159,13 +143,8 @@ class TestRejeuFortHood(unittest.TestCase):
         self.assertNotIn("NOVEMBRE PÉNÈTRE", titres)
         self.assertFalse(any(re.search(r"diffu$|pr[ée]cipitatio$", str(t), re.I) for t in titres), titres)
         self.assertFalse(any(sc.get("emoji") in ("📌", "🎖️") for sc in anim["scenes"]))
-        for sc in anim["scenes"]:
-            if sc["type"] == "3d":
-                self.assertNotIn("juge", {o["id"] for o in sc["objets"]})
-                self.assertFalse([x for x in sc["actions"] if x["objet"] == "nidal" and x["faire"] == "avancer" and sc.get("accroche")])
         q = next(sc for sc in anim["scenes"] if sc["type"] == "question")
         self.assertTrue(q["texte"].startswith("Que penses-tu"))
-        self.assertNotIn("Rigo", a[0]["texte"])
 
     def test_reparer_deux_fois_ne_change_plus_rien(self):
         s, a = fort_hood()
@@ -174,20 +153,7 @@ class TestRejeuFortHood(unittest.TestCase):
         self.assertEqual(L.nettoyer(s, a, lambda *_: None)[0], 0)
         self.assertEqual(json.dumps(s, sort_keys=True, ensure_ascii=False), avant)
 
-    def test_aujourd_hui_ce_sujet_serait_en_motion_design(self):
-        s, _ = fort_hood()
-        s["famille"] = familles.famille_verifiee(s["famille"], s)
-        self.assertEqual(s["famille"], "crime")
-        self.assertTrue(explication.choisir(s))
 
-    def test_les_regles_physiques_retirent_juge_et_marche(self):
-        s, _ = fort_hood()
-        ph = [p["ecrit"] for p in s["phrases"]]
-        sc = copy.deepcopy(s["animation"]["scenes"][0])
-        faits = physique.appliquer(sc, lambda *_: None, " ".join(ph), ph)
-        self.assertTrue(any(f.startswith("E10") for f in faits))
-        self.assertTrue(any(f.startswith("P13") for f in faits))
-        self.assertNotIn("juge", {o["id"] for o in sc["objets"]})
 
 
 class TestCausesALaSource(unittest.TestCase):
@@ -202,18 +168,7 @@ class TestCausesALaSource(unittest.TestCase):
         self.assertEqual(familles.famille_verifiee("proces", s), "proces")
         self.assertEqual(familles.famille_verifiee("techno", dict(phrases=[dict(ecrit="Rien de précis.")])), "techno")
 
-    def test_jamais_un_mois_pour_un_lieu(self):
-        self.assertEqual(osm.candidats(["executed in October at Fort Leavenworth"])[1], ["Fort Leavenworth"])
-        for nom in ("October", "Saturday", "Noël", "The"):
-            self.assertFalse(osm.lieu_valable(nom))
-        self.assertTrue(osm.lieu_valable("Warraq"))
 
-    def test_date_jamais_coupee_au_milieu_de_l_annee(self):
-        from robot.realisateur import _lieu_date
-        self.assertEqual(_lieu_date("Fort Hood, Texas · samedi 6 décembre 2026"), "FORT HOOD, TEXAS · SAMEDI 6 DÉCEMBRE 2026")
-        self.assertEqual(L.corriger_date("X · MARDI 3 MARS 202", "en 2026"), "X · MARDI 3 MARS 2026")
-        self.assertEqual(L.corriger_date("X · SAMEDI 6 DÉCEMBRE 2026", ""), "X · 6 DÉCEMBRE 2026")
-        self.assertEqual(L.corriger_date("X · DIMANCHE 6 DÉCEMBRE 2026", ""), "X · DIMANCHE 6 DÉCEMBRE 2026")
 
     def test_titres_d_animation_au_mot_entier(self):
         from robot import motion, tout_montre
@@ -237,24 +192,7 @@ class TestCausesALaSource(unittest.TestCase):
     def test_president_sans_medaille(self):
         self.assertEqual(explication.emoji_role("président"), "🏛️")
 
-    def test_recit_judiciaire_en_motion_design_mais_fusillade_en_3d(self):
-        judiciaire = dict(famille="crime", phrases=[dict(ecrit=x) for x in [
-            "Il a été exécuté hier.", "En 2009, il tire sur des soldats.", "Il est condamné à mort en 2013.",
-            "La cour d'appel annule le sursis.", "La Cour suprême rejette son appel.", "Son avocat dénonce une décision précipitée.",
-            "Et toi ?"]])
-        self.assertTrue(explication.choisir(judiciaire))
-        fusillade = dict(famille="crime", phrases=[dict(ecrit=x) for x in [
-            "Un homme ouvre le feu dans un centre commercial.", "Il tire sur la foule.", "Les clients s'enfuient en courant.",
-            "La police abat le tireur.", "Et toi ?"]])
-        # (11/12, décision de l'auteur) la 3D est réservée aux accidents, incendies, explosions et catastrophes : une
-        # fusillade est racontée en motion design
-        self.assertTrue(explication.choisir(fusillade))
 
-    def test_commentaires_des_lecteurs_retires(self):
-        _, a = fort_hood()
-        texte = sources.sans_commentaires(a[0]["texte"].split("\n"))
-        self.assertTrue(texte[-1].startswith("Hasan is being held"))
-        self.assertFalse(any("sympathy" in x or "By signing up" in x or "Downfall" in x for x in texte))
 
     def test_pas_de_hashtag_leger_sur_un_drame(self):
         from robot import ecrire
@@ -267,10 +205,6 @@ class TestCausesALaSource(unittest.TestCase):
         legere = dict(famille="insolite", phrases=[dict(ecrit="Un chat fait du ski.")], hashtags=["chat"])
         self.assertIn("#insolite", ecrire.hashtags(legere, {}, R))
 
-    def test_consignes_d_ecriture(self):
-        from robot import ecrire
-        self.assertIn("peloton d'exécution", ecrire.CONSIGNE)
-        self.assertIn("firing squad", ecrire.CONSIGNE_VERIF)
 
 
 @unittest.skipUnless(shutil.which("node"), "node absent")

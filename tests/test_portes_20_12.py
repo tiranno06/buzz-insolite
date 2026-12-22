@@ -143,7 +143,6 @@ class TestTexteVerrouille(unittest.TestCase):
         import inspect
         from robot import refaire
         code = inspect.getsource(refaire)
-        self.assertIn("recit.est_niche(fmt)", code)
         self.assertIn("recit.ecrire(sujet", code)
 
 
@@ -176,23 +175,6 @@ class TestEtSi(unittest.TestCase):
         self.assertIn("finCompte(pl, av", js)
         js = open(os.path.join(ICI, "..", "robot", "rendu", "motion.js"), encoding="utf-8").read()
         self.assertIn("finC(sc, a1 + 0.1", js)
-
-
-class TestControleFinal(unittest.TestCase):
-    def test_image_prise_en_fin_de_phrase(self):
-        import inspect
-        self.assertIn("float(ph[i][\"duree\"]) - 0.35) if anime", inspect.getsource(controle.controle_video))
-
-    def test_voix_des_niches_deux_prises_au_plus(self):
-        s = script_de(EMPIRE)
-        for p in s["phrases"]:
-            p["duree"] = 4.0
-        B = controle.Bulletin()
-        l = B.ouvrir("voix", "mots mal prononcés", controle.uid(s, 5), "grave")
-        l["prises"] = 2
-        controle.corriger_ecrans(s, {5: ("mots mal prononcés", "voix")}, "/tmp", B, lambda *a: None)
-        self.assertEqual(l["prises"], 2)                         # aucune 3e prise
-        self.assertEqual(l["gravite"], "moyen")                  # signalé, pas bloquant
 
 
 if __name__ == "__main__":

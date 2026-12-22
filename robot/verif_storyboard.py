@@ -14,7 +14,6 @@ Règles (chacune réparée à coup sûr, sinon la vidéo est « à vérifier »)
 4. en motion design, les planches ne débordent pas sur la question (la carte de l'Histoire, elle, reste derrière) ;
 5. les décors de base se suivent dans l'ordre des phrases.
 """
-import re
 
 BASES = ("carte", "3d", "photo", "fond", "explication", "plongee")
 
@@ -118,21 +117,3 @@ def reparer(anim, script, journal=print):
         journal(f"  🧩 story-board : {x} (non réparé)")
     return reste
 
-
-def nombres_affiches_non_dits(anim, script):
-    """Nombres écrits par une planche, absents de TOUTES les phrases qu'elle couvre (contrôle, pour les règles)."""
-    ph = script.get("phrases") or []
-    out = []
-    for sc in (anim or {}).get("scenes") or []:
-        for pl in sc.get("planches") or []:
-            if not isinstance(pl, dict):
-                continue
-            idx = [i for i in pl.get("phrases") or sc.get("phrases") or [] if isinstance(i, int) and i < len(ph)]
-            dit = " ".join(str(ph[i].get("ecrit") or "") for i in idx)
-            dits = {re.sub(r"\D", "", x) for x in re.findall(r"\d[\d  .,]*", dit)}
-            for k in ("chiffre", "valeur", "nombre"):
-                v = str(pl.get(k) or "")
-                chiffres = re.sub(r"\D", "", v)
-                if chiffres and len(chiffres) >= 2 and chiffres not in dits and not any(chiffres in d for d in dits):
-                    out.append(f"planche « {str(pl.get('titre') or pl.get('forme') or '')[:30]} » : {v} jamais dit")
-    return out

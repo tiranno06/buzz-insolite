@@ -56,40 +56,7 @@ def textes(s):
     return [p["ecrit"] for p in s["phrases"]]
 
 
-class TestMotionDesignPasLa3D(unittest.TestCase):
-    def test_renverser_au_sens_politique(self):
-        self.assertIsNone(explication.physique(" ".join(R5)))
-        self.assertTrue(explication.choisir(script_de()))
-
-    def test_sens_figure_et_sens_propre(self):
-        for t in ("Les ventes de Nvidia explosent.", "Le cours de l'action s'est effondré.", "Un krach boursier.",
-                  "Il a renversé le gouvernement.", "Des propos incendiaires.", "Une tempête politique secoue Washington."):
-            self.assertIsNone(explication.physique(t), t)
-        for t in ("Un camion-citerne s'est renversé sur le périphérique.", "Un piéton a été renversé par un bus.",
-                  "Une explosion a détruit l'usine.", "Un immeuble s'est effondré.", "Un incendie ravage la forêt."):
-            self.assertTrue(explication.physique(t), t)
-
-
 class TestTextePropre(unittest.TestCase):
-    def _propre(self):
-        s = script_de()
-        with SANS_IA_():
-            coherence.decouper(s, lambda *_: None)
-            TP.appliquer(s, ARTICLES, lambda *_: None, duree_min=0)
-        return s
-
-    def test_redite_retiree(self):
-        t = textes(self._propre())
-        self.assertFalse(any(x.startswith("Il admet sous serment") for x in t))
-        self.assertTrue(any(x.startswith("Huang a reconnu sous serment") for x in t))
-        self.assertEqual(t[0], R5[0])                     # jamais l'accroche
-
-    def test_citation_recollee_a_son_auteur(self):
-        t = textes(self._propre())
-        self.assertNotIn("Catherine Cortez Masto.", t)
-        self.assertTrue(any(x.endswith("selon Catherine Cortez Masto.") for x in t))
-        self.assertFalse(any("Sen." in x for x in t))
-
     def test_citation_anglaise_traduite_ou_signalee(self):
         s = script_de()
         with mock.patch.object(importlib.import_module("robot.ia"), "demander_json", return_value=(dict(traduction="Votre jugement et votre honnêteté sont mis en doute aujourd'hui"), "x")):
@@ -103,36 +70,16 @@ class TestTextePropre(unittest.TestCase):
         pbs = regles.verifier(s, ARTICLES)
         self.assertIn("citation_anglaise", {p["regle"] for p in pbs})
 
-    def test_remplissage_retire(self):
-        t = textes(self._propre())
-        self.assertNotIn("Un délai suspect après l’audition.", t)
-        self.assertNotIn("Un montant colossal sous contrôle américain.", t)
-        self.assertFalse(TP.remplissage("Elizabeth Warren accuse Jensen de mensonge."))
-        self.assertFalse(TP.remplissage("Il arrive."))
 
-    def test_dates_en_chiffres(self):
-        t = " ".join(textes(self._propre()))
-        self.assertIn("Mardi 1er décembre", t)
-        self.assertIn("le 2 décembre", t)
 
-    def test_faux_amis_et_assignation(self):
-        t = " ".join(textes(self._propre()))
-        self.assertIn("envisage d'assigner en justice le conseil", t)
-        self.assertNotIn("de assignation", t)
-        self.assertIn("son habilitation de sécurité", t)
-        self.assertNotIn("clé de sécurité", t)
 
-    def test_vie_privee_seulement_si_deux_articles(self):
-        s = script_de()
-        self.assertEqual(TP.vie_privee(s, ARTICLES), [])          # 3 médias en parlent : gardée
-        self.assertEqual(TP.vie_privee(s, ARTICLES[2:]), [(12, "liaison")])   # un seul : retirée
-        self.assertFalse(TP.vie_privee(script_de(["Une liaison ferroviaire rouvre.", "Et toi ?"]), []))
+
 
     def test_regles_trouvent_les_defauts_de_r5(self):
         s = script_de()
         with SANS_IA_():
             r = {p["regle"] for p in regles.verifier(s, ARTICLES[2:])}
-        self.assertTrue({"redite", "remplissage", "vie_privee", "citation_anglaise"} <= r, r)
+        self.assertTrue({"redite", "remplissage", "citation_anglaise"} <= r, r)
 
 
 class TestAffichagePropre(unittest.TestCase):

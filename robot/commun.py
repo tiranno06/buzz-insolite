@@ -13,8 +13,6 @@ SORTIE = os.environ.get("ROBOT_SORTIE") or os.path.join(RACINE, "sortie")   # fi
 POLICES = os.path.join(RACINE, "polices")
 CACHE = os.environ.get("ROBOT_CACHE") or os.path.expanduser("~/.cache/buzz-insolite")   # voix et modèles téléchargés
 PARIS = ZoneInfo("Europe/Paris")
-NAVIGATEUR = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-              "Chrome/131.0 Safari/537.36")
 ROBOT_UA = "buzz-insolite-robot/1.0 (+https://github.com/tiranno06/buzz-insolite)"
 
 
@@ -49,34 +47,18 @@ def ecrire(nom, contenu):
 
 
 REGLAGES_DEFAUT = {
-    "buzz": {
-        "comptes": ["hugodecrypte", "brutofficiel", "franceinfo", "leparisien", "20minutesfrance", "euronewsfr", "bfmtv",
-                    "lemondefr", "konbini", "tf1info", "loopsider", "ouestfrance", "lefigaro", "le.huffpost",
-                    # actu du monde entier (demande de l'auteur du 24/11) : comptes internationaux lus par yt-dlp (essai du 24/11)
-                    "bbcnews", "cnn", "dailymail", "unilad", "ladbible", "washingtonpost", "nytimes", "cbsnews", "skynews",
-                    "abcnews", "insider", "aljazeeraenglish", "reuters", "foxnews"],
-        "vues_min": 500000, "jaime_min": 10000, "commentaires_min": 1000,
-        "heures": 72,                                 # âge maximum d'une vidéo virale prise en compte
-        "sujets_max": 5,                              # (05/12) seulement le top 5 des nouveaux sujets dans la liste
-        "alertes": True,                              # (05/12) alertes officielles USGS / GDACS comme sujets
-        "actif": True,                                # (12/12) faux = plus aucun relevé de l'actualité (chaîne passée aux niches)
-    },
-    "video": {"style": "anime", "voix": "qwen-epique", "qwen_modele": "0.6B", "qwen_clonage": "complet", "valider_scenario": 0, "valider_plans": 0, "rapide": True, "histoire_rendu": "planches", "vitesse": 0.75, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False, "carte": True,
-              "images_generiques": False,
-              "citations": True, "citations_nombre": 12, "citations_photos": 6,
+    "video": {"voix": "qwen-epique", "qwen_modele": "0.6B", "qwen_clonage": "complet", "valider_plans": 0, "rapide": True, "histoire_rendu": "planches", "vitesse": 0.75, "duree_min": 62, "musique": True, "bruitages": False, "transitions": False,
               "rendu_machines": 12,        # (28/11) rendu 3D réparti sur N machines GitHub (au plus : les places libres) (1 = tout sur la même machine)
               "echelle_3d": 0.6667,
-              "carte_style": "relief"},  # (12/12) cartes de l'Histoire : « relief » (Natural Earth), « satellite » ou « parchemin »       # 3D calculée aux 2/3 de la résolution puis agrandie (textes toujours nets)  # courtes citations des vidéos d'origine (25/11)           # banques d'images (Pixabay…) : coupées, seulement les vrais sujets
+              "carte_style": "relief"},  # (12/12) cartes de l'Histoire : « relief » (Natural Earth), « satellite » ou « parchemin »       # 3D calculée aux 2/3 de la résolution puis agrandie (textes toujours nets)
     "publication": {"mode": "cocher",                 # cocher = tu coches « À publier » ; auto = tout part sans toi
                     "auto": True, "heures": ["12:30", "19:00"], "compte": "",
                     "chaine": "",                     # pseudo TikTok de la chaîne (statistiques)
                     "heures_auto": False},            # heures choisies par les statistiques quand elles sont connues
-    "creation": {"auto": False, "series": True, "par_jour": 2, "heures": ["09:15", "16:15"],
+    "creation": {"auto": False, "heures": ["09:15", "16:15"],
                  "paralleles": 5,                     # machines GitHub qui fabriquent en même temps (1 à 5)
-                 "formats": {"vrai_faux": 3, "semaine": True, "chiffre": 5, "region": 7, "monde60": True},
-                 # (12/12) niches de la chaîne : la création automatique fait ces formats à tour de rôle (vide = l'actualité)
-                 "niches": []},   # 1 vidéo sur 3 en « Vrai ou faux ? » (0 = jamais) ; semaine le dimanche
-    "hashtags": {"fixes": ["#insolite", "#actu", "#buzz"], "nombre": 6},
+                 "niches": ["histoire", "et_si"]},     # la création automatique les fait à tour de rôle
+    "hashtags": {"fixes": ["#apprendresurtiktok"], "nombre": 6},
     "chaine": {"nom": "Curieuse Terre", "logo": "logo-curieuse-terre.png"},   # (12/12) nom et logo de la chaîne (docs/marque/)
 }
 

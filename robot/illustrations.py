@@ -22,7 +22,6 @@ import urllib.request
 from .portraits import UA, licence_libre
 
 MAXI = 3
-CREDIT = "Illustrations : œuvres du domaine public, Wikimedia Commons"
 OEUVRE = re.compile(r"\b(painting|peinture|tableau|oil on canvas|huile sur toile|engraving|gravure|etching|eau-forte|"
                     r"lithograph|lithographie|miniature|manuscript|manuscrit|illumination|fresco|fresque|mosaic|mosaique|"
                     r"woodcut|xylograph|drawing|dessin|tapestry|tapisserie|chronicle|chronique|codex|illustration)\b", re.I)
@@ -157,8 +156,3 @@ def chercher(anim, script, journal=print, lire=None, telecharger=None):
                                  credit=f"Œuvre : {o.get('auteur') or 'auteur inconnu'} ({o.get('date') or 's.d.'}), domaine public, Wikimedia Commons")
     return anim
 
-
-def credits(script):
-    """Lignes de crédit pour la description TikTok (auteur + titre de chaque œuvre)."""
-    return [f"{o.get('auteur') or 'auteur inconnu'}, « {o.get('fichier', '')} » ({o.get('date') or 's.d.'}), domaine public"
-            for o in (script.get("_illustrations") or {}).values()]

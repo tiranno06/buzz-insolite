@@ -50,8 +50,6 @@ FORMES = (("Empire", "Empire"), ("Kingdom", "Royaume"), ("Khanate", "Khanat"), (
           ("Caliphate", "Califat"), ("Republic", "République"), ("Duchy", "Duché"), ("Principality", "Principauté"),
           ("Confederation", "Confédération"), ("Emirate", "Émirat"), ("dynasty", "Dynastie"), ("Dynasty", "Dynastie"),
           ("Horde", "Horde"), ("Tsardom", "Tsarat"), ("City-States", "Cités-États"), ("Kingdoms", "Royaumes"))
-ANGLAIS = re.compile(r"\b(the|of|and|kingdom|empire$|khanate|sultanate|caliphate|dynasty|great|western|eastern|northern|"
-                     r"southern|republic|duchy|city-states|tribes|states|confederacy|lands)\b", re.I)
 # lieux qui s'écrivent autrement en français (« Kingdom of Georgia » → « Royaume de Géorgie »)
 LIEUX = {"Georgia": "Géorgie", "England": "Angleterre", "Scotland": "Écosse", "Hungary": "Hongrie", "Poland": "Pologne",
          "Bohemia": "Bohême", "Castile": "Castille", "Aragon": "Aragon", "Sicily": "Sicile", "Naples": "Naples",

@@ -20,9 +20,6 @@ ROME = re.compile(r"\b(rom(e|ain|aine|ains|aines)|c[ée]sar|auguste|l[ée]gion|g
 COMBAT = re.compile(r"\b(batailles?|si[èe]ges?|assi[èe]g|combat|affront|d[ée]fai|vainc|vainqu|[ée]cras|victoire|"
                     r"triomph|bat |battu|d[ée]route|massacr|prise? de|prend)", re.I)
 CREDIT_VOIES = "Voies romaines : Itiner-e (CC BY 4.0)"
-CREDIT_LIEUX = "Lieux antiques : Pleiades (CC BY)"
-
-
 def _charger(nom):
     if nom not in _CACHE:
         try:

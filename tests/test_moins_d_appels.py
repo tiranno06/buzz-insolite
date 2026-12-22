@@ -129,7 +129,7 @@ class TestAvantLeDessin(unittest.TestCase):
         with mock.patch.object(controle, "_probe", return_value=(63, 1080, 1920, True)), \
                 mock.patch.object(controle, "sous_titres_ecoutes", return_value={0: 0.4}), \
                 mock.patch("subprocess.run"):
-            self.assertEqual(controle.controle_video("x.mp4", s, "/tmp", B, lambda *a: None, anime=True), {})
+            self.assertEqual(controle.controle_video("x.mp4", s, "/tmp", B, lambda *a: None), {})
         self.assertEqual([l["niveau"] for l in B.ouverts("voix")], ["voix"])   # signalée à l'auteur
         self.assertEqual(B.restants("grave"), [])
 

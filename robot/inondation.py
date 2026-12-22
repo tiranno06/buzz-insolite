@@ -11,7 +11,6 @@ Téléchargé seulement sur GitHub (ou DONNEES_REELLES=1).
 """
 import base64
 import io
-import math
 import os
 import re
 import urllib.request
@@ -120,7 +119,3 @@ def chercher(script, journal=print):
         journal(f"  🌊 carte des côtes noyées impossible ({str(e)[:80]})")
         return None
 
-
-def _tuile(lon, lat, z):
-    n = 2 ** z
-    return int((lon + 180) / 360 * n), int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)

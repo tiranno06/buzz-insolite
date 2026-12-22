@@ -12,9 +12,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from robot import bon_sens as BS
 from robot import liste_controle as LC
-from robot import physique as P
 from robot import qualite_video as QV
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -29,39 +27,6 @@ def script_avec(scenes, phrases=("Un fait.", "Un autre fait.", "Et toi, qu'en pe
     return dict(phrases=[dict(ecrit=p, duree=3.0) for p in phrases], animation=dict(scenes=list(scenes)))
 
 
-class TestBonSens(unittest.TestCase):
-    """ConceptNet + ATOMIC : seulement des avis (l'insolite est fait de l'inhabituel)."""
-
-    def test_lieux_inhabituels(self):
-        self.assertTrue(BS.inhabituel("bateau", "desert"))
-        self.assertTrue(BS.inhabituel("voiture", "mer"))
-        self.assertFalse(BS.inhabituel("camion", "usine"))          # décor voisin de la ville
-        self.assertFalse(BS.inhabituel("voiture", "ville"))         # décor « partout »
-        self.assertFalse(BS.inhabituel("personne", "desert"))       # une personne va partout : jamais jugée
-        self.assertFalse(BS.inhabituel("avion", "mer"))             # ce qui vole passe au-dessus de tout
-
-    def test_actions_impossibles(self):
-        self.assertTrue(BS.ne_peut_pas("cochon", "voler"))
-        self.assertFalse(BS.ne_peut_pas("oiseau", "voler"))
-
-    def test_aucune_contradiction_avec_le_code_de_la_reconstitution(self):
-        """Ce que nos règles PERMETTENT ne doit jamais être déclaré impossible par les bases (sinon avis faux à chaque vidéo)."""
-        contradictions = [(t, a) for a, peut in P.PEUT.items() for t in P.TAILLE if peut(t) and BS.ne_peut_pas(t, a)]
-        self.assertEqual(contradictions, [])
-
-    def test_tailles_des_modeles_reelles(self):
-        """Chaque modèle 3D chargé (scenes3d.js, MODELES) a une taille réelle (Wikipédia, tailles_reelles.json)."""
-        with open(os.path.join(RACINE, "robot", "rendu", "scenes3d.js"), encoding="utf-8") as f:
-            js = f.read()
-        bloc = js[js.index("const MODELES = {"): js.index("};", js.index("const MODELES = {"))]
-        fautes = []
-        for t, taille, mesure in re.findall(r"^\s*(\w+):\s*\[[^\]]*\[[^\]]*\],\s*([\d.]+),\s*\"([lh])\"", bloc, re.M):
-            msg = BS.taille_fausse(t, float(taille))
-            if msg and BS.taille_reelle(t):
-                fautes.append(msg)
-        self.assertEqual(fautes, [])
-        self.assertTrue(BS.taille_fausse("voiture", 12))
-        self.assertIsNone(BS.taille_fausse("voiture", 4.5))
 
 
 class TestTerritoiresDisputes(unittest.TestCase):
@@ -81,20 +46,8 @@ class TestTerritoiresDisputes(unittest.TestCase):
         for pays in ("spain", "india", "china", "russia", "ukraine", "israel", "morocco"):
             self.assertNotIn(pays, noms)
 
-    def test_consignes_des_ia(self):
-        from robot import ecrire
-        self.assertIn("contrôlé par", ecrire.CONSIGNE)
-        self.assertIn("revendiqué par", ecrire.CONSIGNE_VERIF)
 
 
-class TestListesDeReference(unittest.TestCase):
-    def test_lois_et_deontologie_donnees_aux_ia(self):
-        from robot import controle, equipe
-        from robot.listes_de_reference import DEONTOLOGIE, LOIS
-        self.assertGreaterEqual(len(LOIS), 10)
-        self.assertIn("gravité", controle.CONSIGNE_3D)
-        self.assertIn("Reconstitution", equipe.CONSIGNE_REALISATEUR)
-        self.assertTrue(all(r in equipe.CONSIGNE_CHEF for _, r in DEONTOLOGIE))
 
 
 class TestControlesALEssai(unittest.TestCase):
@@ -103,40 +56,13 @@ class TestControlesALEssai(unittest.TestCase):
     def essais(self, script):
         return {x["regle"]: x for x in LC.verifier(script, []) if x["regle"] in LC.EN_ESSAI}
 
-    def test_chaque_essai_a_son_exemple(self):
-        sur_mesure = dict(id="b", type="sur_mesure", nom="voiture ancienne", pieces=[dict(forme="boite", taille=[40, 1, 2], pos=[0, 0.5, 0])])
-        s = script_avec([scene_3d([dict(id="v", type="bateau")], decor="desert", mention="Images : NASA"),
-                         scene_3d([dict(id="c", type="cochon")], [dict(objet="c", faire="voler", phrase=1)], decor="ferme"),
-                         scene_3d([sur_mesure], decor="route")],
-                        phrases=("Le bateau s'échoue.", "La Crimée, territoire russe, est touchée.", "Et toi, qu'en penses-tu ?"))
-        # aucune action PERMISE par nos règles n'est déclarée impossible par les bases (voir TestBonSens) : on simule le cas
-        vrai = BS.ne_peut_pas
-        with mock.patch.object(BS, "ne_peut_pas", lambda t, a: (t, a) == ("voiture", "avancer") or vrai(t, a)):
-            s["animation"]["scenes"].append(scene_3d([dict(id="v", type="voiture")], [dict(objet="v", faire="avancer", phrase=0)]))
-            trouves = self.essais(s)
-        self.assertEqual(set(trouves) | {"epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte", "texte_chevauche"}, LC.EN_ESSAI)
-        self.assertFalse(any(x["bloquant"] for x in trouves.values()))
-        self.assertTrue(all("à l'essai" in x["message"] for x in trouves.values()))
-
-    def test_scene_normale_sans_avis(self):
-        s = script_avec([scene_3d([dict(id="v", type="voiture"), dict(id="c", type="camion")],
-                                  [dict(objet="v", faire="heurter", cible="c", phrase=1)], decor="autoroute",
-                                  mention="Reconstitution · plan simplifié · positions approximatives")])
-        self.assertEqual(self.essais(s), {})
-
-    def test_regles_ne_bloquent_pas_mais_gardent_l_avis(self):
-        from robot import regles
-        s = script_avec([scene_3d([dict(id="v", type="bateau")], decor="desert")])
-        pbs = regles.verifier(s, [])
-        self.assertFalse(any(p["regle"] in LC.EN_ESSAI for p in pbs))
-        self.assertTrue(any("bateau" in a for a in s["_avis"]))
-
-    def test_controle_valide_par_l_auteur_devient_bloquant(self):
-        s = script_avec([scene_3d([dict(id="v", type="bateau")], decor="desert")])
-        with mock.patch("robot.commun.reglages", return_value={"controles": {"valides": ["bon_sens_lieu", "inconnu"]}}):
-            self.assertEqual(LC.valides(), {"bon_sens_lieu"})
-            self.assertTrue(self.essais(s)["bon_sens_lieu"]["bloquant"])
-        self.assertFalse(self.essais(s)["bon_sens_lieu"]["bloquant"])
+    def test_territoire_signale_puis_bloquant_quand_l_auteur_le_valide(self):
+        s = script_avec([], phrases=("Tout commence.", "La Crimée, territoire russe, est touchée.", "Et toi, qu'en penses-tu ?"))
+        x = self.essais(s)["territoire_dispute"]
+        self.assertFalse(x["bloquant"]); self.assertIn("à l'essai", x["message"])
+        with mock.patch("robot.commun.reglages", return_value={"controles": {"valides": ["territoire_dispute", "inconnu"]}}):
+            self.assertEqual(LC.valides(), {"territoire_dispute"})
+            self.assertTrue(self.essais(s)["territoire_dispute"]["bloquant"])
 
 
 class TestQualiteVideo(unittest.TestCase):
@@ -209,27 +135,6 @@ class TestAuHasard(unittest.TestCase):
     """2 000 scènes 3D tirées au hasard : le code de la reconstitution ne plante jamais, ne laisse aucune action impossible,
     et se stabilise (un 4e passage ne change plus rien). A trouvé le 06/12 : bulldozer « près de l'épave » … de lui-même."""
 
-    def test_code_de_la_reconstitution(self):
-        h = random.Random(6)
-        types = list(P.TAILLE)
-        for n in range(2000):
-            objs = [dict(id=f"o{i}", type=h.choice(types), voie=h.choice([0, 1, 2, None])) for i in range(h.randint(1, 8))]
-            acts = [dict(objet=h.choice(objs)["id"], faire=h.choice(list(P.PEUT)), phrase=h.randint(0, 8), t=h.random() * 20,
-                         cible=h.choice(objs)["id"]) for _ in range(h.randint(0, 12))]
-            sc = dict(type="3d", decor=h.choice(["route", "ville", "autoroute", "port", "usine"]), objets=objs, actions=acts,
-                      phrases=list(range(9)))
-            for _ in range(3):
-                P.appliquer(sc, journal=lambda *a: None)
-            avant = copy.deepcopy(sc)
-            self.assertEqual(P.appliquer(sc, journal=lambda *a: None), [], f"scène {n} ne se stabilise pas")
-            self.assertEqual(sc, avant)
-            types_ = {o["id"]: o["type"] for o in sc["objets"]}
-            for a in sc["actions"]:
-                if a.get("objet") in types_ and a["faire"] in P.PEUT:
-                    self.assertTrue(P.PEUT[a["faire"]](types_[a["objet"]]), f"scène {n} : {types_[a['objet']]} {a['faire']}")
-            for o in sc["objets"]:
-                if o["type"] == "bulldozer":
-                    self.assertNotIn(f"près de l'épave {o['id']} ", json.dumps(sc))
 
     def test_nettoyage_de_la_liste_sur_textes_au_hasard(self):
         """La réparation de la liste de contrôle ne plante jamais et ne change plus rien au 2e passage."""

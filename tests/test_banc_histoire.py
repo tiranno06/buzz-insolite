@@ -13,8 +13,7 @@ from datetime import datetime
 from unittest import mock
 from zoneinfo import ZoneInfo
 
-from robot import (chronologie as CH, coherence, credits, ecrire, liste_controle, protection, regles, squelette as SQ,
-                   texte_propre, voix)
+from robot import (chronologie as CH, coherence, credits, ecrire, liste_controle, protection, regles, squelette as SQ, voix)
 
 ICI = os.path.join(os.path.dirname(__file__), "donnees")
 from tests.test_rome import PHRASES as ROME  # noqa: E402
@@ -73,9 +72,6 @@ class TestBancDEssai(_SansReseau):
         coherence.decouper(s, journal)
         CH.remettre_dans_l_ordre(s, journal)
         liste_controle.nettoyer(s, articles, journal)
-        coherence.corriger_texte(s, journal, articles=articles)
-        texte_propre.sans_redites(s, journal, articles=articles)
-        texte_propre.sans_remplissage(s, journal)
         R = {"hashtags": {"fixes": []}, "video": {}}
         for _ in range(2):
             pbs = regles.verifier(s, articles, ["#histoire", "#rome", "#apprendresurtiktok"], 66.0, "description", s.get("question"))
@@ -115,7 +111,6 @@ class TestPhrasesProtegees(_SansReseau):
         s = _rome()
         self.assertTrue(protection.protegee(s, 5))                 # Actium
         self.assertFalse(protection.protegee(s, 1))                # « Et tout commence par une république… »
-        self.assertFalse(protection.protegee(dict(s, format="buzz"), 5))
 
     def test_sans_ia_gardee_et_signalee(self):
         s = _rome()
@@ -172,12 +167,12 @@ class TestFaussesAlertes(_SansReseau):
         d = {}
         for k in range(3):
             protection.ajouter(d, "remplissage", video=f"v{k}")
-        protection.ecrire(d)
         s = _rome()
-        self.assertFalse(protection.peut_retirer(s, 1, "remplissage", "", journal=lambda *a: None))
+        with mock.patch.object(protection, "lire", return_value=d):
+            self.assertFalse(protection.peut_retirer(s, 1, "remplissage", "", journal=lambda *a: None))
 
     def test_sante_rassemble_les_fausses_alertes(self):
-        from robot import sante
+        from robot import commun, sante
         fa = sante.compter_fausses_alertes({}, [dict(id="v1", cree_le="2026-12-15T10:00:00+01:00",
                                                      fausses_alertes=[dict(code="hors_sujet", phrase="Marc Aurèle")])])
         self.assertEqual(fa["alertes"][0]["code"], "hors_sujet")
@@ -219,7 +214,7 @@ class TestRemiseAZeroDesIA(unittest.TestCase):
         self.assertFalse(credits.limite_du_jour({"groq": {"raison": "trop de demandes"}}))
 
     def test_remise_en_file(self):
-        from robot import principal
+        from robot import commun, principal
         mis = []
         with mock.patch.object(principal, "simulation", return_value=False), \
                 mock.patch("robot.depot.en_ligne", return_value=True), \

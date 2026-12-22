@@ -65,11 +65,6 @@ class TestContexteDesIA(unittest.TestCase):
 
 
 class TestReglesDeLActualite(unittest.TestCase):
-    def test_vie_privee_sautee_pour_l_histoire(self):
-        script = dict(format="histoire", phrases=[dict(ecrit="Accroche."), dict(ecrit="Louis XIV souffre de la maladie de la pierre."),
-                                                  dict(ecrit="Et toi ?")])
-        self.assertEqual(texte_propre.vie_privee(script, []), [])
-        self.assertTrue(texte_propre.vie_privee(dict(script, format="buzz"), []))
 
     def test_jour_faux_avant_1583(self):
         self.assertIsNone(liste_controle.jour_faux("Le samedi 14 octobre 1066, Guillaume gagne à Hastings."))
@@ -88,13 +83,16 @@ class TestCouverture(unittest.TestCase):
 
 
 class TestSanteEtEssai(unittest.TestCase):
-    def test_sources_des_niches_quand_le_buzz_est_coupe(self):
-        from robot import sante
+    def test_la_sante_verifie_les_sources_des_niches(self):
+        from robot import frontieres, sante, sources
         from unittest import mock
-        with mock.patch("robot.buzz.actif", return_value=False), \
-                mock.patch("robot.sante.verifier_sources_niches", return_value=["niches"]) as v:
-            self.assertEqual(sante.verifier_sources(), ["niches"])
-            v.assert_called_once()
+        with mock.patch.object(sources, "article_wikipedia", side_effect=lambda t, l, **k: {"titre": t, "texte": "x" * 400}), \
+                mock.patch.object(frontieres, "annees", return_value=[1279]), mock.patch.object(frontieres, "noms", return_value=["Mongol Empire"]):
+            r = sante.verifier_sources()
+        self.assertEqual([x["ok"] for x in r], [True] * 3)
+        with mock.patch.object(sources, "article_wikipedia", return_value=None), \
+                mock.patch.object(frontieres, "annees", side_effect=OSError("site muet")):
+            self.assertEqual([x["ok"] for x in sante.verifier_sources()], [False] * 3)
 
 
 if __name__ == "__main__":

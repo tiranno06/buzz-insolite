@@ -69,45 +69,5 @@ class TestNoteAvecDefautGrave(unittest.TestCase):
         self.assertLessEqual(b.note(), 49)
 
 
-class TestChaquePhraseJouee(unittest.TestCase):
-    OBJETS = [dict(id="huang", type="personne", nom="Jensen Huang", role="PDG Nvidia"),
-              dict(id="warren", type="personne", nom="Elizabeth Warren", role="sénatrice"),
-              dict(id="scott", type="personne", nom="Tim Scott", role="sénateur")]
-    TEXTES = ["Nvidia devant le Sénat.", "Jensen Huang entre dans la salle d'audience.",
-              "Elizabeth Warren a accusé Nvidia de vendre des puces à la Chine.",
-              "Brian Mast a qualifié la réponse de Huang de honteuse.",
-              "Nvidia a créé deux postes pour surveiller les exportations.",
-              "Tim Scott prévient : la sécurité nationale passe avant tout.", "Et toi, qu'en penses-tu ?"]
-
-    def _jouer(self, scenes_en_plus=()):
-        sc = dict(type="3d", phrases=[1], objets=[dict(o) for o in self.OBJETS], actions=[])
-        s = script_de(self.TEXTES, objets=[], scenes=[sc, *scenes_en_plus])
-        _r("mise_en_scene").jouer_chaque_phrase(s, lambda *_: None)
-        return s, sc
-
-    def test_la_personne_citee_parle(self):
-        _, sc = self._jouer()
-        parle = {a["phrase"]: a["objet"] for a in sc["actions"] if a["faire"] == "parler"}
-        self.assertEqual(parle.get(2), "warren")
-        self.assertEqual(parle.get(5), "scott")
-        self.assertNotIn(3, parle)          # Brian Mast parle, pas Huang
-        self.assertNotIn(4, parle)          # « Nvidia a créé » ne fait pas parler le PDG
-        self.assertEqual(sc["suivis"]["2"], "warren")
-
-    def test_noms_affiches_seulement_a_leur_phrase(self):
-        _, sc = self._jouer()
-        warren = next(r for r in sc["reperes"] if r["objet"] == "warren")
-        self.assertEqual(warren["jusqu_a"], 3)
-
-    def test_pictogramme_retire_pendant_la_parole(self):
-        ico = dict(type="icone", phrases=[2], valeur="WARREN")
-        self._jouer([ico])
-        self.assertEqual(ico["type"], "suite")
-
-    def test_physique_parler(self):
-        self.assertTrue(_r("physique").PEUT["parler"]("personne"))
-        self.assertFalse(_r("physique").PEUT["parler"]("voiture"))
-
-
 if __name__ == "__main__":
     unittest.main()

@@ -52,11 +52,6 @@ def main():
         if R["creation"].get("auto") else []
     reprendre_coupees(E)                                 # créations coupées par GitHub (machine arrêtée) : remises en file
     relancer_attente(E)                                  # créations en attente des IA : lancées dès qu'elles sont prêtes
-    try:                                                 # alertes officielles (séismes, cyclones…) : une fois par heure
-        from . import alertes
-        alertes.verifier_si_temps()
-    except Exception as e:
-        print(f"Alertes officielles impossibles : {str(e)[:120]}")
     if not pub_dus and not cre_dus:
         print("Rien à faire maintenant.")
         return
@@ -117,7 +112,7 @@ def main():
         ecrire("file.json", file)
     depot.enregistrer(appliquer, f"Garde de {now:%H:%M}")
     for h in lancer:
-        format_ = format_auto(R, now, h)
+        format_ = format_auto(R)
         if depot.en_ligne():
             # les crédits des IA sont vérifiés AVANT (demande de l'auteur du 25/11) : sinon la création attend
             from . import credits
@@ -147,8 +142,8 @@ def demande_de(titre, job):
     if not m or not j:
         return None
     format_, sujets = m.group(1), j.group(2).strip()
-    if not sujets and format_ not in ("semaine", "monde60"):
-        return None                                      # sujet libre (texte inconnu) ou sujet de la presse : pas de reprise
+    if not sujets:
+        return None                                      # sujet écrit à la main (texte inconnu) : pas de reprise
     return {"nombre": "1", "sujet": sujets, "format": format_, "origine": "reprise"}
 
 
@@ -227,11 +222,11 @@ def reprendre_coupees(E):
     coupees = [c for c in creations_coupees(depuis) if f"{c[0]}/{c[1]}" not in deja]
     if not coupees:
         return
-    sujets = (lire("buzz.json") or {}).get("sujets") or []
-    ids = lambda s: [s["id"], *(s.get("alias") or [])]                 # anciens identifiants d'un sujet fusionné compris
-    faits = {i for s in sujets if s.get("statut") == "utilise" for i in ids(s)}
-    videos = {v["id"] for v in (lire("file.json") or {}).get("videos") or []}
-    titres = {i: s.get("titre", "") for s in sujets for i in ids(s)}
+    from . import niches
+    F = lire("file.json") or {}
+    videos = {v["id"] for v in F.get("videos") or []}
+    faits = {v.get("sujet_id") for v in F.get("videos") or [] if v.get("statut") != "ecartee"}
+    titres = {s["id"]: s["titre"] for f in niches.NICHES for s in niches.tous(f)}
 
     def appliquer():
         G = lire("garde.json") or {}
@@ -250,15 +245,10 @@ def reprendre_coupees(E):
                 noter(f"❌ « {nom} » : la machine de GitHub s'est encore arrêtée en route ({n + 1}e fois). Plus de reprise "
                       "automatique : relance-la à la main si tu veux.", "erreur")
                 continue
-            niches = (reglages().get("creation") or {}).get("niches") or []
-            if niches and not d.get("refaire") and (d.get("format") or "buzz") not in niches:
-                continue                                 # (12/12) une création de l'ancien thème n'est jamais reprise
+            if not d.get("refaire") and d.get("format") not in niches.NICHES:
+                continue                                 # une création de l'ancien thème n'est jamais reprise
             if premier in faits or (d.get("refaire") and d["refaire"] not in videos):
                 continue                                 # déjà fait entre-temps (ou vidéo à refaire disparue)
-            if premier and premier not in titres:
-                noter(f"⚠️ Une création coupée par GitHub n'a pas pu être relancée : son sujet n'est plus dans l'onglet "
-                      "Sujets (remplacé par une nouvelle recherche). Relance-la depuis l'onglet Sujets.", "attention")
-                continue
             if any((x.get("inputs") or {}) == d for x in attente):
                 continue                                 # déjà dans la file (même création coupée plusieurs fois)
             R[cle]["relance"] = True
@@ -341,40 +331,12 @@ def a_lancer(attente, places):
     return out
 
 
-SERIES = {0: ("chiffre", "LE CHIFFRE DU LUNDI", "lechiffredulundi"),
-          4: ("vrai_faux", "VRAI OU FAUX DU VENDREDI", "vraioufauxduvendredi")}
-
-
-def serie_du_jour(R, now, h):
-    """Séries récurrentes (amélioration 23 du 25/11) : le 1er créneau du lundi = « Le chiffre du lundi », du vendredi =
-    « Vrai ou faux du vendredi » (les abonnés reviennent pour un rendez-vous). (format, étiquette, hashtag) ou None."""
-    if not R["creation"].get("series", True) or h != min(R["creation"]["heures"]):
-        return None
-    return SERIES.get(now.weekday())
-
-
-def format_auto(R, now, h):
-    """Séries du lundi et du vendredi ; dimanche, dernier créneau : « 3 actus de la semaine » ; samedi soir : « Le monde en
-    60 secondes » ; sinon « Vrai ou faux ? » une vidéo sur N ; sinon buzz."""
-    # (12/12) la chaîne passe à ses NICHES (« l'Histoire en cartes », « Et si… ? ») : elles se suivent à tour de rôle
-    niches = [x for x in (R["creation"].get("niches") or []) if x in ("histoire", "et_si")]
-    if niches:
-        deja = sum(len(x) for x in (lire("garde.json") or {}).get("creation", {}).values())
-        return niches[deja % len(niches)]
-    serie = serie_du_jour(R, now, h)
-    if serie:
-        return serie[0]
-    F = R["creation"].get("formats") or {}
-    if F.get("semaine") and now.weekday() == 6 and h == max(R["creation"]["heures"]):
-        return "semaine"
-    if F.get("monde60") and now.weekday() == 5 and h == max(R["creation"]["heures"]):
-        return "monde60"                                    # samedi soir : « Le monde en 60 secondes »
+def format_auto(R):
+    """Les niches de la création automatique, à tour de rôle (réglage `creation.niches`, les deux par défaut)."""
+    from .niches import NICHES
+    choisies = [x for x in (R["creation"].get("niches") or []) if x in NICHES] or list(NICHES)
     deja = sum(len(x) for x in (lire("garde.json") or {}).get("creation", {}).values())
-    for nom in ("vrai_faux", "chiffre", "region"):          # 1 vidéo sur N pour chaque format (0 = jamais)
-        n = int(F.get(nom) or 0)
-        if n and deja % n == n - 1:
-            return nom
-    return "buzz"
+    return choisies[deja % len(choisies)]
 
 
 if __name__ == "__main__":

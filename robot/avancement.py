@@ -186,18 +186,6 @@ def progres_etape(nom, fraction, detail=None):
     _envoyer()
 
 
-def progres(pourcent, detail=None):
-    """Progrès donné directement en pourcentage (ancien fonctionnement, gardé pour les autres appels)."""
-    if not _etat:
-        return
-    if not _etat.get("_etapes"):
-        _etat["pourcent"] = max(_etat.get("pourcent", 0), min(99, round(pourcent, 1)))
-    if detail is not None:
-        _etat["detail"] = detail
-    _maj_pourcent()
-    _envoyer()
-
-
 def finir(ok, texte):
     if not _etat:
         return
@@ -235,23 +223,6 @@ def contenu():
 
 
 _VERROU = threading.Lock()                      # voix et images avancent en même temps (deux fils d'exécution)
-
-
-def publier_medias(ids):
-    """Vidéos et images déjà prises par CETTE vidéo : les autres machines ne les reprennent pas (jamais deux vidéos en
-    construction avec les mêmes passages)."""
-    if _etat:
-        _etat["medias"] = sorted({str(i).rsplit("-", 1)[0] for i in ids if i})[-300:]
-        _envoyer(force=True)
-
-
-def medias_des_autres():
-    """Médias pris par les autres vidéos en construction en ce moment."""
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        return set()
-    moi = _nom()
-    return {m for f, (_, d) in _lire_branche().items() if f != moi and d.get("etat") == "en_cours" and _age_min(d) < 30
-            for m in d.get("medias") or []}
 
 
 def _envoyer(force=False):
@@ -299,34 +270,6 @@ def _lire_branche():
             except Exception:
                 pass
     return out
-
-
-def attendre_validation(minutes, journal=print):
-    """(04/12, proposition E de l'auteur) PAUSE AVANT LE DESSIN 3D : l'aperçu du scénario est déjà sur le site ; la barre
-    d'avancement montre « ✅ C'est bon » et « ✏️ Corriger » (ordre `valider_scenario` → fichier « ok-<machine> » sur la branche
-    avancement). Renvoie {"ok": True} ou {"remarque": "…"} ; personne n'a répondu au bout de `minutes` = None (on dessine)."""
-    if os.environ.get("GITHUB_ACTIONS") != "true" or not _etat or not minutes:
-        return None
-    moi, debut = "ok-" + _nom(), time.time()
-    etape_avant = (_etat.get("etape"), _etat.get("detail"))
-    _etat.update(validation="attente", etape="🎬 À toi : regarde l'aperçu 3D et valide le scénario",
-                 detail=f"sans réponse dans {minutes} min, le dessin commence quand même")
-    _envoyer(force=True)
-    journal(f"  🎬 en attente de ta validation du scénario 3D ({minutes} min au plus)")
-    try:
-        while time.time() - debut < minutes * 60:
-            d = _lire_branche().get(moi)
-            if d:
-                r = d[1]
-                journal("  🎬 scénario validé par l'auteur" if r.get("ok") else f"  🎬 remarque de l'auteur : {str(r.get('remarque'))[:120]}")
-                return {"ok": True} if r.get("ok") else {"remarque": str(r.get("remarque") or "")[:600]}
-            time.sleep(20)
-        journal("  🎬 pas de réponse : le dessin commence")
-        return None
-    finally:
-        _etat.pop("validation", None)
-        _etat.update(etape=etape_avant[0], detail=etape_avant[1] or "")
-        _envoyer(force=True)
 
 
 def repondre_validation(fichier, ok, remarque="", plans=None, remarques=None):

@@ -1,20 +1,31 @@
-"""Règles vérifiées sur CHAQUE vidéo finie (demande de l'auteur du 25/11 : « que ça n'arrive plus »).
+"""Règles vérifiées sur CHAQUE vidéo, avant le dessin puis sur la vidéo finie.
 
-Chaque règle vient d'un défaut déjà vu sur une vraie vidéo. `verifier` les passe toutes sur la vidéo entière ; `reparer`
-ne corrige QUE les passages fautifs (une phrase, un écran) ; la vidéo est ensuite remontée (seuls les écrans changés sont
-refaits) et TOUTES les règles sont revérifiées, pour qu'une correction ne casse rien ailleurs. Une règle encore cassée après
-2 tours = problème grave : la vidéo n'est jamais publiée (controle.avant_publication) et la santé de la nuit la refait.
-
-Règles : extraits perdus ; écran sans image ; même passage montré deux fois ; vidéo de plus d'1 minute ; plus de 70 %
-d'écrans illustrés ; hashtags (3 à 10, mots entiers) ; tutoiement ; dates et années présentes dans les articles ; caractères
-que la police n'affiche pas (« 1☒0 », vidéo CAN r11) ; phrase absurde (« 18 7 18 », CAN r13) ; unités anglaises converties
-(pieds, miles → m, km) ; gros titre absent de la phrase dite (« CLOSED BEACHES ») ; accroche mal écrite ; question finale ;
-description ; citation en anglais, redite, vie privée non confirmée, remplissage, texte technique à l'écran (06/12).
+`verifier` les passe toutes ; `reparer` ne corrige QUE les passages fautifs ; tout est ensuite revérifié.
+(22/12, n° 9 : 7 vidéos refaites ou bloquées par des alertes FAUSSES) les règles sont rangées en deux classes :
+  - FOND : un fait faux, une date fausse, une phrase cassée, une image décalée de la voix → réparé, sinon la vidéo est
+    « à vérifier » ;
+  - AVIS (`AVIS`) : style, présentation, ou contrôle qui s'est déjà trompé → réparé quand c'est possible, sinon seulement
+    SIGNALÉ dans la fiche de la vidéo, jamais bloquant.
 """
 import re
 import os
 
 from . import commun, controle, ecrire, ia, nombres, protection
+
+AVIS = {
+    # contrôles qui se sont trompés sur de vraies vidéos (25 versions relues le 22/12)
+    "sans_verbe", "evenement_double", "non_montre", "repetition", "redite", "remplissage", "mot_inconnu_titre",
+    # présentation : à améliorer, jamais une raison de retenir la vidéo
+    "accroche", "accroche_longue", "accroche_datee", "accroche_sans_article", "hashtags", "titre_decousu",
+    "emoji_generique", "emoji_repete", "emoji_deplace", "motion_superposees", "motion_vide", "planche_citation", "planche_role",
+    "planche_chiffre", "planches_identiques", "faux_ami", "motif_invente", "question_double", "mention_longue", "caracteres",
+    "famille_douteuse",
+}
+
+
+def bloque(pb):
+    """Vrai si ce problème retient la vidéo (règle de FOND)."""
+    return pb.get("regle") not in AVIS
 
 MOIS = "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre"
 _VOUS = re.compile(r"\b(vous|votre|vos|imaginez|découvrez|regardez|dites|pensez-vous|saviez-vous)\b", re.I)
@@ -84,13 +95,6 @@ def convertir_unites(t):
 def _sans_accents(t):
     import unicodedata
     return "".join(c for c in unicodedata.normalize("NFD", (t or "").lower()) if unicodedata.category(c) != "Mn")
-
-
-def titre_hors_phrase(ecran, phrase):
-    """Mots du gros titre jaune absents de la phrase dite (titre en anglais « CLOSED BEACHES », « 10 SAILS », ou sans
-    rapport avec ce qui est dit). Les chiffres et les mots de 1 ou 2 lettres ne comptent pas."""
-    dits = set(re.findall(r"[a-z]+", _sans_accents(convertir_unites(phrase))))
-    return [m for m in re.findall(r"[a-z]{3,}", _sans_accents(ecran)) if m not in dits]
 
 
 _PETITS = set("""cette elles leurs aussi alors avant apres après depuis entre encore toute toutes autres comme selon
@@ -219,164 +223,103 @@ def regles_du_recit(script, articles=()):
 
 
 def verifier(script, articles, hashtags=None, duree=None, description=None, question=None, video=None):
-    """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon.
-    `video` : la vidéo finie (règle « écran figé »)."""
+    """Toutes les règles sur la vidéo entière. Renvoie [{regle, ecran (indice ou None), message}] ; [] = tout est bon
+    (`bloque(pb)` dit si le problème retient la vidéo). `video` : la vidéo finie (règle « écran figé »)."""
+    from . import affichage, defauts as DF, liste_controle as LC, texte_propre as TP, tout_montre as TM
+    from .montage import REMPLACER
     ph = script["phrases"]
     pb = []
-    # RÈGLE PRINCIPALE de l'auteur (06/12) : tout ce qui est dit est reconstruit en 3D ou fait en motion design
-    from . import tout_montre as TM
+
+    def ajoute(regle, i, message, **plus):
+        pb.append(dict(regle=regle, ecran=i, message=(f"écran {i + 1} : " if isinstance(i, int) else "") + message, **plus))
+    ecrit = [p.get("ecrit") or "" for p in ph]
+    # ---- ce qui est dit est montré, à temps
     for i in TM.non_montrees(script):
-        pb.append(dict(regle="non_montre", ecran=i, message=f"écran {i + 1} : rien de ce qui est dit n'est montré à l'écran"))
+        ajoute("non_montre", i, "rien de ce qui est dit n'est montré à l'écran")
     if video and os.path.exists(video):
         for i, a, b in TM.ecrans_figes(video, script):
-            pb.append(dict(regle="ecran_fige", ecran=i, message=f"écran {i + 1} : image figée de {a:.0f} à {b:.0f} s"))
-    if controle.extraits_perdus(script):
-        pb.append(dict(regle="extraits_perdus", ecran=None,
-                       message=f"{len(controle.extraits_perdus(script))} extrait(s) de l'événement perdu(s)"))
-    for i, p in enumerate(ph[:-1]):
-        if not p.get("media"):
-            pb.append(dict(regle="ecran_vide", ecran=i, message=f"écran {i + 1} sans image (écran de texte)"))
-    vus = {}
-    for i, p in enumerate(ph[:-1]):
-        m = p.get("media") or {}
-        if not m or m.get("suite") or m.get("type") in ("carte", "anime"):
-            continue
-        cle = (controle._base(m), round(float(m.get("debut") or 0), 1))
-        if cle in vus:
-            pb.append(dict(regle="doublon", ecran=i, message=f"écran {i + 1} : même passage que l'écran {vus[cle] + 1}"))
-        else:
-            vus[cle] = i
+            ajoute("ecran_fige", i, f"image figée de {a:.0f} à {b:.0f} s")
+    for x in script.get("_storyboard_restant") or []:      # (20/12, porte 2) story-board que le contrôle n'a pas su réparer
+        ajoute("storyboard", None, f"story-board : {x}")
     if duree is not None and duree < 61:
-        pb.append(dict(regle="duree", ecran=None, message=f"vidéo de {duree:.0f} s : il faut PLUS d'1 minute"))
-    illustres, total = controle.part_illustree(script)
-    if total and illustres < 0.7 * total:
-        pb.append(dict(regle="illustration", ecran=None, message=f"{illustres} écran(s) illustré(s) sur {total}"))
-    if hashtags is not None:
-        mauvais = [h for h in hashtags if not re.fullmatch(r"#[\wÀ-ÿ]{3,}", h)]
-        if mauvais or not 3 <= len(hashtags) <= 10 or len(set(hashtags)) != len(hashtags):
-            pb.append(dict(regle="hashtags", ecran=None, message=f"hashtags incorrects : {' '.join(hashtags)}"))
-    for i, p in enumerate(ph):
-        if VOUVOIEMENT.search(p.get("ecrit") or ""):
-            pb.append(dict(regle="tutoiement", ecran=i, message=f"écran {i + 1} : « vous » au lieu de « tu »"))
-    for nom, t in (("question", question), ("description", description)):
-        if t and VOUVOIEMENT.search(t):
-            pb.append(dict(regle="tutoiement", ecran=None, champ=nom, message=f"{nom} : « vous » au lieu de « tu »"))
+        ajoute("duree", None, f"vidéo de {duree:.0f} s : il faut PLUS d'1 minute")
+    # ---- les faits
     bas = _texte_articles(articles)
     if bas.strip():
-        for i, p in enumerate(ph):
-            douteuses = dates_douteuses(p.get("ecrit") or "", bas)
+        for i, t in enumerate(ecrit):
+            douteuses = dates_douteuses(t, bas)
             if douteuses:
-                pb.append(dict(regle="date", ecran=i, dates=douteuses,
-                               message=f"écran {i + 1} : date absente des articles ({', '.join(douteuses)})"))
-    for i, j in repetitions(ph):
-        pb.append(dict(regle="repetition", ecran=i, avant=j,
-                       message=f"écran {i + 1} : redit le fait de l'écran {j + 1} (« {(ph[i].get('ecrit') or '')[:40]} »)"))
-    for i, p in enumerate(ph):                          # (06/12, Nvidia r7 : « **53 millions de dollars** » à l'écran)
-        if re.search(r"\*|__|`", p.get("ecrit") or ""):
-            pb.append(dict(regle="markdown", ecran=i, message=f"écran {i + 1} : astérisques de mise en forme à l'écran"))
-    for i, p in enumerate(ph[:-1]):
-        if phrase_coupee(p.get("ecrit")):
-            pb.append(dict(regle="phrase_coupee", ecran=i, message=f"écran {i + 1} : phrase coupée (« {(p.get('ecrit') or '')[-40:]} »)"))
-    if _texte_articles(articles).strip():
+                ajoute("date", i, f"date absente des sources ({', '.join(douteuses)})", dates=douteuses)
         for i in hors_sujet(ph, articles, script):
-            pb.append(dict(regle="hors_sujet", ecran=i, message=f"écran {i + 1} : phrase HORS SUJET (« {(ph[i].get('ecrit') or '')[:50]} »)"))
-    for i, p in enumerate(ph):
-        if controle.phrase_absurde(p.get("ecrit")):
-            pb.append(dict(regle="phrase_absurde", ecran=i, message=f"écran {i + 1} : phrase absurde (« {(p.get('ecrit') or '')[:30]} »)"))
-    for i, p in enumerate(ph):
-        if _RE_UNITE.search(p.get("ecrit") or "") or _RE_UNITE.search(p.get("ecran") or ""):
-            pb.append(dict(regle="unites", ecran=i, message=f"écran {i + 1} : unité anglaise (pieds, miles…)"))
-        if p.get("ecran") and titre_hors_phrase(p["ecran"], p.get("ecrit") or ""):
-            pb.append(dict(regle="titre", ecran=i, message=f"écran {i + 1} : titre « {p['ecran']} » absent de la phrase dite"))
-    if script.get("accroche") and _accroche_fautive(script["accroche"], script.get("titre", "")):
-        pb.append(dict(regle="accroche", ecran=None, message=f"accroche mal écrite : « {script['accroche']} »"))
-    if script.get("verifie") is False:                       # aucune 2e IA n'a pu vérifier les faits (IA saturées)
-        pb.append(dict(regle="texte_non_verifie", ecran=None, message="faits non vérifiés par une 2e IA"))
-    from .montage import REMPLACER
-    for i, p in enumerate(ph):
-        if any(c in REMPLACER for c in (p.get("ecrit") or "") + (p.get("ecran") or "")):
-            pb.append(dict(regle="caracteres", ecran=i, message=f"écran {i + 1} : caractère que la police n'affiche pas"))
-    # (06/12, Nvidia r5, 100/100 avec des défauts visibles) : citation en anglais, même fait dit deux fois, vie privée non
-    # confirmée par 2 articles, phrase de remplissage, texte technique à l'écran (« voix_off », titre coupé « …de p »)
-    from . import affichage, texte_propre as TP
-    for i in TP.citations_anglaises(script):
-        pb.append(dict(regle="citation_anglaise", ecran=i, message=f"écran {i + 1} : citation laissée en anglais"))
+            ajoute("hors_sujet", i, f"phrase HORS SUJET (« {ecrit[i][:50]} »)")
+    if script.get("verifie") is False:                     # aucune 2e IA n'a pu vérifier les faits (IA saturées)
+        ajoute("texte_non_verifie", None, "faits non vérifiés par une 2e IA")
+    pb += regles_du_recit(script, articles)                # ordre des dates, frise, horloge, preuves dans les sources…
+    # ---- le texte
+    for i, t in enumerate(ecrit):
+        if VOUVOIEMENT.search(t):
+            ajoute("tutoiement", i, "« vous » au lieu de « tu »")
+        if re.search(r"\*|__|`", t):
+            ajoute("markdown", i, "astérisques de mise en forme à l'écran")
+        if i < len(ph) - 1 and phrase_coupee(t):
+            ajoute("phrase_coupee", i, f"phrase coupée (« {t[-40:]} »)")
+        if controle.phrase_absurde(t):
+            ajoute("phrase_absurde", i, f"phrase absurde (« {t[:30]} »)")
+        if _RE_UNITE.search(t):
+            ajoute("unites", i, "unité anglaise (pieds, miles…)")
+        if any(c in REMPLACER for c in t):
+            ajoute("caracteres", i, "caractère que la police n'affiche pas")
+        mal = DF.mots_inconnus(t, articles)
+        if mal:
+            ajoute("mot_inconnu", i, f"mot qui n'existe pas ({', '.join(mal[:3])})", mots=mal)
+        if 0 < i < len(ph) - 1 and TP.remplissage(t, " ".join(x for k, x in enumerate(ecrit) if k != i)):
+            ajoute("remplissage", i, f"phrase de remplissage (« {t} »)")
+    for nom, t in (("question", question), ("description", description)):
+        if t and VOUVOIEMENT.search(t):
+            ajoute("tutoiement", None, f"{nom} : « vous » au lieu de « tu »", champ=nom)
+    for i, j in repetitions(ph):
+        ajoute("repetition", i, f"redit le fait de l'écran {j + 1} (« {ecrit[i][:40]} »)", avant=j)
     for garder, retirer in TP.redites(script, lambda *_: None):
-        pb.append(dict(regle="redite", ecran=retirer, avant=garder,
-                       message=f"écran {retirer + 1} : même fait que l'écran {garder + 1} (« {(ph[retirer].get('ecrit') or '')[:40]} »)"))
-    if bas.strip():
-        for i, nom in TP.vie_privee(script, articles):
-            if 0 < i < len(ph) - 1:
-                pb.append(dict(regle="vie_privee", ecran=i, message=f"écran {i + 1} : vie privée ({nom}) confirmée par moins de 2 articles"))
-    for i in range(1, len(ph) - 1):
-        if TP.remplissage(ph[i].get("ecrit"), " ".join(q.get("ecrit") or "" for k, q in enumerate(ph) if k != i)):
-            pb.append(dict(regle="remplissage", ecran=i, message=f"écran {i + 1} : phrase de remplissage (« {ph[i].get('ecrit')} »)"))
+        ajoute("redite", retirer, f"même fait que l'écran {garder + 1} (« {ecrit[retirer][:40]} »)", avant=garder)
+    for i in TP.citations_anglaises(script):
+        ajoute("citation_anglaise", i, "citation laissée en anglais")
+    if not ecrit or ("?" not in ecrit[-1] and "commentaire" not in ecrit[-1].lower()):
+        ajoute("question_finale", len(ph) - 1, "la dernière phrase ne pose pas de question")
+    # ---- titre, accroche, description, hashtags
+    if script.get("accroche") and _accroche_fautive(script["accroche"], script.get("titre", "")):
+        ajoute("accroche", None, f"accroche mal écrite : « {script['accroche']} »")
+    mal = DF.mots_inconnus(script.get("titre"), articles)
+    if mal:
+        ajoute("mot_inconnu_titre", None, f"titre : mot qui n'existe pas ({', '.join(mal[:3])})", mots=mal)
+    if description is not None and not str(description).strip():
+        ajoute("description", None, "description vide")
+    if hashtags is not None:
+        bons = TP.hashtags_propres(hashtags, script, lambda *_: None) if hashtags else []
+        if [h for h in hashtags if h not in bons or not re.fullmatch(r"#[\wÀ-ÿ]{3,}", h)] or not 3 <= len(hashtags) <= 10 \
+                or len(set(hashtags)) != len(hashtags):
+            ajoute("hashtags", None, f"hashtags incorrects : {' '.join(hashtags)}")
+    # ---- les images
     if isinstance(script.get("animation"), dict):
         restes = affichage.defauts(script["animation"])
         if restes:
-            pb.append(dict(regle="affichage", ecran=None, message=f"texte technique ou coupé à l'écran : {', '.join(map(str, restes[:3]))}"))
-    if hashtags:
-        mal = [h for h in hashtags if h not in TP.hashtags_propres(hashtags, script, lambda *_: None)]
-        if mal:
-            pb.append(dict(regle="hashtags", ecran=None, message=f"hashtag(s) mal écrit(s) : {' '.join(mal)}"))
-    # (06/12, Nvidia r6) titre qui accuse à tort, mot qui n'existe pas, « réintégration » sans le départ, planches fausses
-    from . import defauts as DF
-    for nom in ("titre", "description"):
-        if script.get("format") != "histoire" and DF.titre_accusateur(script.get(nom)):   # (12/12) « l'assassinat de César » = un fait
-            pb.append(dict(regle="titre_accusateur", ecran=None, champ=nom,
-                           message=f"{nom} qui présente une accusation grave comme un fait : « {str(script.get(nom))[:60]} »"))
-    for i, p in enumerate(ph):
-        mal = DF.mots_inconnus(p.get("ecrit"), articles)
-        if mal:
-            pb.append(dict(regle="mot_inconnu", ecran=i, mots=mal, message=f"écran {i + 1} : mot qui n'existe pas ({', '.join(mal[:3])})"))
-    mal = DF.mots_inconnus(script.get("titre"), articles)
-    if mal:
-        pb.append(dict(regle="mot_inconnu", ecran=None, champ="titre", mots=mal, message=f"titre : mot qui n'existe pas ({', '.join(mal[:3])})"))
-    for i in DF.contexte_manquant(script):
-        pb.append(dict(regle="contexte", ecran=i, message=f"écran {i + 1} : parle d'un retour (réintégration) sans dire le départ d'avant"))
+            ajoute("affichage", None, f"texte technique ou coupé à l'écran : {', '.join(map(str, restes[:3]))}")
     for regle, k, k0, msg in DF.planches_fautives(script, articles):
-        pb.append(dict(regle=regle, ecran=k0, planche=k, message=f"planche {k + 1} : {msg}"))
-    # (12/12, Mongols) RÉCIT des niches : ordre des dates, phrase sans verbe, sources citées, même fait deux fois, accroche
-    # datée, date contraire à Wikidata ; étiquettes de carte en anglais. Graves = bloquants (réparés, sinon jamais publiée).
-    pb += regles_du_recit(script, articles)
-    # (06/12, Fort Hood) liste de contrôle complète de la 3D, du motion design, de l'habillage et du texte (liste_controle.py) :
-    # un défaut bloquant = une règle ; un simple avis est seulement écrit au journal
-    from . import liste_controle as LC
-    avis = []
-    for x in LC.verifier(script, articles):
-        if x.get("bloquant"):
-            pb.append({k: v for k, v in x.items() if k != "bloquant"})
-        else:
-            avis.append(x["message"])
-    # (06/12, plan « tout intégrer ») contrôles de la vidéo finie (épilepsie, images figées ou noires, sous-titres) : avis
-    if video and os.path.exists(video):
+        ajoute(regle, k0, f"planche {k + 1} : {msg}", planche=k)
+    autres = LC.verifier(script, articles)
+    if video and os.path.exists(video):                    # épilepsie, images noires, sous-titres trop rapides
         from . import qualite_video as QV
-        for x in QV.verifier(video, script):
-            if LC.bloquant(x["regle"]):
-                pb.append(x)
-            else:
-                avis.append(x["message"])
-    for d in script.get("_chevauchements") or []:   # (12/12) boîtes des textes relevées dans le moteur (chevauchements.py)
-        x = dict(regle="texte_chevauche", ecran=d.get("phrase"), message=f"à {d['t']:.1f} s : {d['detail']}")
-        if LC.bloquant("texte_chevauche"):
+        autres += QV.verifier(video, script)
+    autres += [dict(regle="texte_chevauche", ecran=d.get("phrase"), message=f"à {d['t']:.1f} s : {d['detail']}")
+               for d in script.get("_chevauchements") or []]
+    avis = []
+    for x in autres:                                       # contrôles « à l'essai » : signalés seulement
+        x = {k: v for k, v in x.items() if k != "bloquant"}
+        if LC.bloquant(x["regle"]):
             pb.append(x)
         else:
             avis.append(x["message"])
-    from . import protection                    # (15/12, B + H) problèmes refusés par la 2e preuve = simples avis
-    pb, muets_ = protection.filtrer(script, pb)
-    avis += muets_
-    script["_avis"] = sorted(set(avis) | set(script.get("_avis_texte") or []))   # avis des contrôles « à l'essai » et trous du récit : jamais bloquants
-    if hashtags and LC.est_grave(script) and any(LC.hashtag_leger(h) for h in hashtags) \
-            and not any(x["regle"] == "hashtag_leger" for x in pb):
-        pb.append(dict(regle="hashtag_leger", ecran=None,
-                       message=f"hashtag(s) léger(s) sur un sujet grave : {' '.join(h for h in hashtags if LC.hashtag_leger(h))}"))
-    for x in script.get("_storyboard_restant") or []:      # (20/12, porte 2) story-board que le contrôle n'a pas su réparer
-        pb.append(dict(regle="storyboard", ecran=None, message=f"story-board : {x}"))
-    fin = (ph[-1].get("ecrit") or "") if ph else ""
-    if "?" not in fin and "commentaire" not in fin.lower():
-        pb.append(dict(regle="question_finale", ecran=len(ph) - 1, message="la dernière phrase ne pose pas de question"))
-    if description is not None and not str(description).strip():
-        pb.append(dict(regle="description", ecran=None, message="description vide"))
+    pb, muets_ = protection.filtrer(script, pb)            # problèmes refusés par la 2e preuve = simples avis
+    script["_avis"] = sorted(set(avis + muets_) | set(script.get("_avis_texte") or []))
     return pb
 
 
@@ -452,16 +395,7 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
         images_.add(-1)
     for pb in problemes:
         r, i = pb["regle"], pb.get("ecran")
-        if r == "extraits_perdus":
-            avant = [dict(p.get("media") or {}) for p in ph]
-            controle.reposer_extraits(script, journal)
-            images_ |= {k for k, p in enumerate(ph) if (p.get("media") or {}) != avant[k]}
-        elif r in ("ecran_vide", "doublon") and i is not None:
-            m = _media_de_secours(script, i)
-            if m:
-                ph[i]["media"] = m; ph[i].pop("_sig", None); images_.add(i)
-                journal(f"  règle « {r} », écran {i + 1} : {('suite de la vidéo d’avant' if m.get('suite') else 'image de l’événement non montrée')}")
-        elif r == "tutoiement" and i is not None:
+        if r == "tutoiement" and i is not None:
             nouveau = _demander(CONSIGNE_TUTOIEMENT, ph[i]["ecrit"], journal)
             if nouveau and not VOUVOIEMENT.search(nouveau):
                 _changer(ph[i], nouveau); textes.add(i)
@@ -517,14 +451,9 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
                 return textes, images_ | {-1}, champs
         elif r == "unites" and i is not None:
             nouveau = convertir_unites(ph[i]["ecrit"])
-            if ph[i].get("ecran"):
-                ph[i]["ecran"] = convertir_unites(ph[i]["ecran"]).upper(); ph[i].pop("_sig", None); images_.add(i)
             if nouveau != ph[i]["ecrit"]:
                 journal(f"  règle « unités », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
                 _changer(ph[i], nouveau); textes.add(i)
-        elif r == "titre" and i is not None:            # titre absent de la phrase : retiré (seul l'écran est refait)
-            journal(f"  règle « titre », écran {i + 1} : « {ph[i]['ecran']} » retiré")
-            ph[i]["ecran"] = ""; ph[i].pop("_sig", None); images_.add(i)
         elif r == "accroche":
             from .phonetique import avec_accents       # (20/12, Chute de Rome : « EMPIRE GEANT » : seul l'accent manquait)
             corrigee = avec_accents(script["accroche"])
@@ -561,8 +490,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
                 commun.retirer_phrase(script, i)
                 return textes, images_ | {-1}, champs
             _changer(ph[i], ph[i]["ecrit"]); textes.add(i)
-        elif r in ("redite", "vie_privee", "remplissage") and i is not None and 0 < i < len(ph) - 1:
-            if r != "vie_privee" and controle._duree_sans(ph, i) < 61:
+        elif r in ("redite", "remplissage") and i is not None and 0 < i < len(ph) - 1:
+            if controle._duree_sans(ph, i) < 61:
                 continue                                  # trop court sans elle : la réparation la remplace par un fait
             if not protection.peut_retirer(script, i, r, pb.get("message", ""), articles, journal):
                 continue
@@ -592,21 +521,8 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             textes |= changes
             if n:
                 images_.add(-1)
-            if r == "hashtag_leger":
-                champs.add("hashtags")
             return textes, images_, champs
         # ---- (06/12, Nvidia r6)
-        elif r == "titre_accusateur":
-            from . import defauts as DF
-            if pb.get("champ") == "description":
-                script["description"] = f"{script.get('titre', '')} 👀".strip() if not DF.titre_accusateur(script.get("titre")) else ""
-                champs.add("description")
-            elif DF.reparer_titre(script, articles, journal):
-                champs.add("titre"); images_.add(-1)            # le titre est écrit à l'écran : la vidéo est remontée
-        elif r == "mot_inconnu" and pb.get("champ") == "titre":
-            from . import defauts as DF
-            if DF.reparer_titre(script, articles, journal):
-                champs.add("titre"); images_.add(-1)
         elif r == "mot_inconnu" and i is not None:
             nouveau = _sans_mot_inconnu(script, i, pb.get("mots") or [], articles, journal)
             if nouveau is None and 0 < i < len(ph) - 1 and not _essentielle(ph[i]["ecrit"]) \
@@ -617,14 +533,10 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
             if nouveau:
                 journal(f"  règle « mot inconnu », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
                 _changer(ph[i], nouveau); textes.add(i); _planche_suit(script, i, images_, journal)
-        elif r == "contexte" and i is not None:
-            from . import reparation
-            nouveau = reparation.corriger_phrase(script, i, "la phrase parle d'un RETOUR (réintégration) mais la vidéo n'a jamais dit "
-                                                 "le DÉPART d'avant : réécris-la pour dire brièvement les deux (par exemple « avait "
-                                                 "démissionné … puis a été réintégré »), avec les faits des articles", articles, journal) if articles else ""
-            if nouveau and RETOUR_OK(nouveau):
-                journal(f"  règle « contexte », écran {i + 1} : « {ph[i]['ecrit']} » → « {nouveau} »")
-                _changer(ph[i], nouveau); textes.add(i); _planche_suit(script, i, images_, journal)
+        elif r == "mot_inconnu_titre":
+            if script.get("sujet_titre") and script["sujet_titre"] != script.get("titre"):   # le titre du sujet, sans faute
+                script["titre"] = str(script["sujet_titre"])[:70]
+                champs.add("titre"); images_.add(-1)            # le titre est écrit à l'écran : la vidéo est remontée
         elif r in ("planche_citation", "planche_role", "planche_chiffre", "planches_identiques"):
             from . import defauts as DF
             fautes = [(x["regle"], x["planche"], x.get("ecran"), x["message"]) for x in problemes
@@ -635,14 +547,9 @@ def reparer(script, problemes, articles, R, journal=print, sujet=None):
     return textes, images_, champs
 
 
-def RETOUR_OK(t):
-    from .defauts import DEPART
-    return bool(DEPART.search(t))
-
-
 def _essentielle(t):
-    from . import coherence
-    return coherence.phrase_essentielle(t)
+    from . import controle
+    return controle.porte_le_recit({}, t)
 
 
 def _planche_suit(script, i, images_, journal):
@@ -732,20 +639,3 @@ def _demander(consigne, texte, journal):
     except Exception:
         return ""
 
-
-def _media_de_secours(script, i):
-    """Image pour un écran vide ou en double, SANS doublon : une image de l'événement pas encore montrée (extrait, image
-    fixe), sinon la suite de la vraie vidéo de l'écran d'avant."""
-    ph = script["phrases"]
-    montres = {(controle._base(p.get("media")), round(float((p.get("media") or {}).get("debut") or 0), 1))
-               for p in ph if p.get("media")}
-    for m in script.get("_citations_toutes") or []:
-        if (controle._base(m), round(float(m.get("debut") or 0), 1)) not in montres and m.get("chemin"):
-            import os
-            if os.path.exists(m["chemin"]):
-                return dict(m, suite=False, reelle=True)
-    return controle._image_deja_bonne(script, i)
-
-
-def hashtags_corriges(script, sujet, R):
-    return ecrire.hashtags(script, sujet or {}, R)

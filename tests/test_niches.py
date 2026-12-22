@@ -148,20 +148,15 @@ class TestEtSi(unittest.TestCase):
                                                 "Au bout d'un jour, la mer se calme.", "Après un mois, les nuits sont noires.",
                                                 "Dans mille ans, l'axe de la Terre penche.", "Les saisons deviennent folles.",
                                                 "Et toi, tu ferais quoi ? Dis-le en commentaire !"]]}
-        self.assertTrue(EX.choisir(s, {"video": {"motion_base": False}}))
         rec = EX.recette(s)
         self.assertEqual(rec[0][0], "La question")
         self.assertEqual([c for c, _ in rec][-1], "Bien plus tard")
         self.assertTrue(all(c in EX.TEMPS_ET_SI for c, _ in rec))
 
-    def test_histoire_jamais_en_motion_design(self):
-        self.assertFalse(_r("explication").choisir({"format": "histoire", "phrases": [{"ecrit": "En 1206, il devient khan."}]}))
 
     def test_verification_permet_le_scenario(self):
         E = _r("ecrire")
         self.assertIn("ET SI", E.VERIF_ET_SI)
-        self.assertIn("histoire", E.FORMATS)
-        self.assertIn("et_si", E.FORMATS)
 
     def test_hashtags_de_la_niche(self):
         E = _r("ecrire")
@@ -215,9 +210,9 @@ class TestCatalogue(unittest.TestCase):
         PA = _r("publication_auto")
         import datetime
         R = {"creation": {"niches": ["histoire", "et_si"], "heures": ["07:15", "16:15"], "formats": {}, "series": True}}
-        vus = {PA.format_auto(R, datetime.datetime(2026, 12, 14, 7, 15), "07:15")}
+        vus = {PA.format_auto(R)}
         self.C.ecrire("garde.json", {"creation": {"2026-12-14": ["07:15"]}})
-        vus.add(PA.format_auto(R, datetime.datetime(2026, 12, 14, 16, 15), "16:15"))
+        vus.add(PA.format_auto(R))
         self.assertEqual(vus, {"histoire", "et_si"})
 
     def test_catalogue_du_site_a_jour(self):
@@ -229,13 +224,6 @@ class TestCatalogue(unittest.TestCase):
 class TestGrandNettoyage(unittest.TestCase):
     """(12/12) Fin de l'actualité : plus aucun relevé, et une création de l'ancien thème n'est jamais reprise."""
 
-    def test_releve_coupe(self):
-        from robot import buzz
-        with mock.patch.object(buzz, "reglages", lambda: {"buzz": {"actif": False}}), \
-                mock.patch.object(buzz, "relever", side_effect=AssertionError("relevé lancé")):
-            buzz.main()
-        with mock.patch.object(buzz, "reglages", lambda: {"buzz": {}}):
-            self.assertTrue(buzz.actif())
 
     def test_ancien_format_jamais_repris(self):
         from robot import depot, publication_auto as P

@@ -67,14 +67,14 @@ class TestReparationAutomatique(unittest.TestCase):
         self.assertNotIn("éclipse", s["phrases"][2]["ecrit"])
         self.assertFalse(retiree)
 
-    def test_reecriture_avec_un_chiffre_invente_refusee_puis_phrase_retiree(self):
+    def test_reecriture_avec_un_chiffre_invente_refusee(self):
         s = script_de()
         rep = ({"ecrit": "Nvidia a vendu 900 000 puces en Chine."}, "essai")
         with mock.patch.object(_r("ia"), "demander_json", return_value=rep):
             textes, scene, retiree = _r("reparation").appliquer(s, [("texte", 2, "hors sujet")], ARTICLES, 0, lambda *_: None)
-        self.assertTrue(retiree)
-        self.assertFalse(any("éclipse" in p["ecrit"] or "900" in p["ecrit"] for p in s["phrases"]))
-        self.assertEqual(len(s["phrases"]), len(TEXTES) - 1)
+        # une phrase avec un nom ou un chiffre n'est retirée que si une grande IA confirme (protection) : ici elle reste, signalée
+        self.assertFalse(any("900" in p["ecrit"] for p in s["phrases"]))
+        self.assertEqual(len(s["phrases"]), len(TEXTES))
 
     def test_jamais_l_accroche_ni_la_question(self):
         s = script_de()
@@ -95,9 +95,6 @@ class TestReparationAutomatique(unittest.TestCase):
         _r("reparation").fermer_pour_reverifier(B)
         self.assertEqual([l["niveau"] for l in B.ouverts()], ["voix"])
 
-    def test_refaire_auto_choisit_le_texte(self):
-        v = dict(controles=dict(lignes=[dict(niveau="chef", corrige=False, details=[dict(nature="texte")])]))
-        self.assertEqual(_r("refaire").etape_auto(v), "texte")
 
     def test_relance_limitee_et_jamais_un_essai(self):
         rep = _r("reparation")
@@ -125,27 +122,6 @@ class TestMotionDesign(unittest.TestCase):
         self.assertEqual(formes["bourse"]["variation"], "+2,7 %")
         self.assertEqual(m[0]["forme"], "puce")          # le plus parlant d'abord
 
-    def test_valider_refuse_chiffre_non_dit_et_nom_invente(self):
-        s = script_de()
-        mo = _r("motion")
-        journal = []
-        g = mo.valider([dict(phrase=5, forme="bourse", nom="Nvidia", variation="+9 %"),
-                        dict(phrase=1, forme="puce", nom="Intel", titre="LA PUCE"),
-                        dict(phrase=0, forme="chiffres", infos=[dict(valeur="11 heures")]),
-                        dict(phrase=7, forme="liste", points=[dict(texte="a"), dict(texte="b")]),
-                        dict(phrase=3, forme="soucoupe")], s, journal.append)
-        self.assertEqual(g, [])
-        self.assertEqual(len(journal), 5)
-
-    def test_valider_garde_une_animation_juste_et_jamais_deux_de_suite(self):
-        s = script_de()
-        g = _r("motion").valider([dict(phrase=1, forme="chiffres", titre="L'audition", infos=[dict(valeur="11 heures", texte="d'audition")]),
-                                  dict(phrase=2, forme="chiffres", infos=[dict(valeur="2025")]),
-                                  dict(phrase=3, forme="flux", titre="Interdit", depuis=dict(nom="Nvidia"), vers=dict(nom="Chine"),
-                                       quoi="puces", bloque=True)], s, lambda *_: None)
-        self.assertEqual([x["phrase"] for x in g], [1, 3])
-        self.assertEqual(g[0]["titre"], "L'AUDITION")
-        self.assertTrue(g[1]["bloque"])
 
     def test_pose_par_dessus_la_3d_et_jamais_sur_un_moment_fort(self):
         n = len(TEXTES)
@@ -169,13 +145,6 @@ class TestMotionDesign(unittest.TestCase):
         _r("motion").poser(s, [dict(phrase=5, forme="bourse", nom="Nvidia", variation="+2,7 %")], lambda *_: None)
         self.assertEqual(s["animation"]["scenes"][2]["type"], "motion")
 
-    def test_appliquer_sans_ia_et_sous_garde(self):
-        s = script_de()
-        co = _r("coherence")
-        with mock.patch.object(_r("ia"), "demander_json", side_effect=RuntimeError("pas d'IA")):
-            n = co.garde(s, "motion design", lambda: _r("motion").appliquer(s, lambda *_: None), lambda *_: None)
-        self.assertGreaterEqual(n, 2)
-        self.assertNotIn("_conflits", s)
 
     def test_moteur_connait_le_motion_design(self):
         import os
@@ -183,12 +152,9 @@ class TestMotionDesign(unittest.TestCase):
         with open(os.path.join(racine, "robot", "rendu", "moteur.js"), encoding="utf-8") as f:
             moteur = f.read()
         self.assertIn('from "./motion.js"', moteur)
-        self.assertIn("motion", _r("realisateur").TYPES)
         with open(os.path.join(racine, "outils", "copier_moteur.sh"), encoding="utf-8") as f:
             copie = f.read()
         self.assertIn("motion.js", copie)
-        with open(os.path.join(racine, "robot", "principal.py"), encoding="utf-8") as f:
-            self.assertIn("motion.appliquer", f.read())
 
 
 class TestPasDeDoubleFabrication(unittest.TestCase):

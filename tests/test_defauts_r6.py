@@ -63,13 +63,13 @@ class _Base(unittest.TestCase):
 class TestDefautsTrouves(_Base):
     def test_tous_les_defauts_de_la_r6(self):
         r = {p["regle"] for p in defauts.examiner(self.s, self.a, TAGS)}
-        attendus = {"redite", "titre_accusateur", "mot_inconnu", "contexte", "planche_citation", "planche_chiffre",
+        attendus = {"redite", "mot_inconnu", "planche_citation", "planche_chiffre",
                     "planche_role", "planches_identiques"}
         self.assertTrue(attendus <= r, attendus - r)
 
     def test_catalogue_complet(self):
         regles_cat = {c[0] if isinstance(c, (list, tuple)) else c.get("regle") for c in defauts.CATALOGUE}
-        for x in ("titre_accusateur", "mot_inconnu", "contexte", "planche_citation", "planches_identiques"):
+        for x in ("mot_inconnu", "planche_citation", "planches_identiques"):
             self.assertIn(x, regles_cat)
 
 
@@ -80,11 +80,10 @@ class TestCorrectionCiblee(_Base):
         defauts.corriger(self.s, self.a, {"video": {}}, lambda *_: None, None, TAGS)
         self.assertEqual(defauts.nouveaux(avant, self.s, self.a, TAGS), [])
         reste = {p["regle"] for p in defauts.examiner(self.s, self.a, TAGS)}
-        self.assertFalse(reste & {"redite", "titre_accusateur", "mot_inconnu", "planche_citation", "planche_chiffre",
+        self.assertFalse(reste & {"redite", "mot_inconnu", "planche_citation", "planche_chiffre",
                                   "planche_role", "planches_identiques"}, reste)
         changees = [u for u, t in vieux.items() if any(p["uid"] == u and p["ecrit"] != t for p in self.s["phrases"])]
         self.assertLessEqual(len(changees), 1, changees)               # seule la phrase « partisan ielle » change
-        self.assertFalse(defauts.titre_accusateur(self.s["titre"]))
         self.assertNotIn("ielle", " ".join(p["ecrit"] for p in self.s["phrases"]))
 
     def test_revenir_a_l_ancienne_phrase(self):

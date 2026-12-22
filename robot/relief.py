@@ -9,7 +9,6 @@ l'action (la route, le sentier) reste plate : jamais un véhicule qui flotte ou 
 """
 import io
 import math
-import os
 import urllib.request
 
 from .commun import ROBOT_UA
@@ -19,7 +18,6 @@ ZOOM = 13                        # ~19 m par pixel à l'équateur : bien assez p
 TAILLE_M = 1600                  # côté du carré couvert (mètres), comme le sol de la scène 3D
 N = 65                           # points par côté (64 carreaux de 25 m)
 ECART_MIN = 12.0                 # en dessous : terrain plat, rien n'est ajouté
-DECORS = ("montagne", "foret", "campagne", "ferme", "desert", "riviere")
 CREDIT = "Relief : Terrain Tiles (Mapzen, AWS Open Data)"
 
 
@@ -88,21 +86,3 @@ def chercher(lat, lon, journal=print):
         journal(f"  ⛰️ relief impossible : {str(e)[:100]}")
         return None
 
-
-def appliquer(sb, anim, scenes_3d=None):
-    """Pose le relief rangé dans `anim["relief"]` sur chaque scène 3D d'un décor de nature."""
-    r = anim.get("relief")
-    if not r:
-        return 0
-    n = 0
-    for s in sb.get("scenes") or []:
-        if s.get("type") in ("3d", "suite") and s.get("decor") in DECORS and not s.get("reel"):
-            s["relief"] = r
-            if CREDIT not in (s.get("mention") or ""):
-                s["mention"] = ((s.get("mention") or "") + " · " + CREDIT).strip(" ·")
-            n += 1
-    return n
-
-
-def faut_il(anim, sb):
-    return any(s.get("type") == "3d" and s.get("decor") in DECORS for s in sb.get("scenes") or []) and bool(os.environ.get("GITHUB_ACTIONS") or os.environ.get("DONNEES_REELLES"))

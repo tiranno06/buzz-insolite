@@ -58,10 +58,6 @@ def charger():
     return {**_DICO["charge"], **APPRIS}
 
 
-def oublier_cache():
-    _DICO["charge"] = None
-
-
 def _ordinal(n):
     if n == 1:
         return "premier"
@@ -252,11 +248,6 @@ français (lieux, personnes, organisations, expressions anglaises, arabes, espag
 « Moustafa Madbouli », « Shenzhen » → « Chènn-djeun », « Würzburg » → « Vurtz-bourg »). Garde les mots tels quels quand un
 Français les lit déjà correctement (Paris, Washington, Trump, Madrid). Réponds uniquement en JSON :
 {"mots": [{"mot": "Ring Road", "langue": "en", "dire": "Rinng Rôde"}]}"""
-
-ESPEAK_LANGUES = {"en": "en-us", "ar": "ar", "es": "es", "de": "de", "it": "it", "pt": "pt", "ru": "ru", "zh": "cmn", "ja": "ja",
-                  "tr": "tr", "nl": "nl", "pl": "pl", "uk": "uk", "hi": "hi", "fa": "fa", "he": "he", "ko": "ko", "el": "el",
-                  "sv": "sv", "da": "da", "no": "nb", "fi": "fi", "cs": "cs", "hu": "hu", "ro": "ro", "id": "id", "vi": "vi"}
-
 
 def noms_etrangers(texte):
     """Groupes de mots à majuscule (« Ring Road », « Mostafa Madbouly ») ou mots isolés absents du dictionnaire français."""

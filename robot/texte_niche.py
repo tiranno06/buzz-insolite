@@ -163,7 +163,7 @@ def nettoyer(script, journal=print):
     if isinstance(d, str) and d:
         u = description_propre(tutoyer(d))
         if u != d:
-            journal(f"  ✏️ description retouchée (tutoiement, rien sur la fabrication)")
+            journal("  ✏️ description retouchée (tutoiement, rien sur la fabrication)")
             script["description"] = u; n += 1
     m = debut_monotone([p.get("ecrit") or "" for p in script.get("phrases") or []])
     if m:

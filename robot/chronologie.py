@@ -172,11 +172,6 @@ def annee(p):
     return annee_de(p)
 
 
-def _noms_propres(t):
-    ms = re.findall(r"\b[A-ZÀ-Ý][a-zà-ÿ'’-]{3,}", str(t or ""))
-    return {_plat(m) for m in ms} - {"selon", "apres", "avant", "pendant", "ensuite", "alors", "mais", "cette", "dans"}
-
-
 def personnes(t):
     """(12/12, Mongols r3) les PERSONNES citées en entier (« Gengis Khan », « Kubilai Khan ») : avant, chaque mot comptait
     seul et « la mort de Kubilai Khan » passait pour une 2e mort de Gengis Khan (« Khan »), phrase juste retirée."""
@@ -422,8 +417,3 @@ def retirer_meta(script, journal=print):
         journal(f"  📏 {n} phrase(s) qui parlaient des sources : formule retirée")
     return n
 
-
-def periode(script):
-    """(1re, dernière) année du récit, dans l'ORDRE (vidéo des Mongols : « 1272 – 1227 » à l'envers)."""
-    ans = [a for a in (annee(p) for p in script.get("phrases") or []) if a is not None]
-    return (min(ans), max(ans)) if ans else (None, None)

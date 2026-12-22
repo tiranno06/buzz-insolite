@@ -8,14 +8,14 @@ on:
         description: "Nombre de vidéos (1 à 10)"
         default: "1"
       sujet:
-        description: "Identifiant d'un sujet de l'onglet Buzz (facultatif)"
+        description: "Identifiant d'un sujet de l'onglet Sujets (facultatif)"
         default: ""
       libre:
         description: "Sujet écrit à la main (facultatif)"
         default: ""
       format:
-        description: "buzz, vrai_faux, semaine (3 actus de la semaine), chiffre (chiffre fou), monde60 (monde en 60 s), region (près de chez toi), histoire (l'Histoire en cartes), et_si (Et si… ?)"
-        default: "buzz"
+        description: "histoire (l'Histoire en cartes) ou et_si (Et si… ?)"
+        default: "histoire"
       origine:
         description: "site, auto…"
         default: "site"
@@ -34,10 +34,10 @@ on:
 
 permissions:
   contents: write                # données du site et Releases (adresse publique des vidéos pour Buffer)
-  actions: write                 # vidéo sans assez d'images : refaite tout de suite (principal.reparer_tout_de_suite)
+  actions: write                 # relancer la garde quand une place se libère, refaire une vidéo
 
 # Plusieurs machines en même temps (demande de l'auteur du 24/11) : le job « plan » répartit les sujets (un sujet + des
-# réserves par machine, réservés dans buzz.json), puis « fabriquer » lance une machine par vidéo, N à la fois au plus
+# réserves par machine, un sujet différent par machine), puis « fabriquer » lance une machine par vidéo, N à la fois au plus
 # (Réglages → creation.paralleles, 3 par défaut ; dépôt public = machines gratuites).
 jobs:
   plan:
@@ -70,7 +70,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
         # vérifie d'abord les crédits des IA gratuites : pas assez = création mise en attente (lancée par la garde)
-        run: python -m robot.principal --plan --nombre "${{ inputs.nombre || '1' }}" --sujet "${{ inputs.sujet }}" --libre "$LIBRE" --format "${{ inputs.format || 'buzz' }}" --refaire "${{ inputs.refaire }}" --etape "${{ inputs.etape || 'auto' }}" --remarque "$REMARQUE" --origine "${{ inputs.origine }}"
+        run: python -m robot.principal --plan --nombre "${{ inputs.nombre || '1' }}" --sujet "${{ inputs.sujet }}" --libre "$LIBRE" --format "${{ inputs.format || 'histoire' }}" --refaire "${{ inputs.refaire }}" --etape "${{ inputs.etape || 'auto' }}" --remarque "$REMARQUE" --origine "${{ inputs.origine }}"
 
   creer:
     needs: plan
@@ -96,10 +96,6 @@ jobs:
       ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}   # facultatif
       SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}   # facultatif (compte SANS carte bancaire)
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}         # facultatif : vidéos Vimeo sous licence libre
-      FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}   # facultatif (28/11) : sons CC0 à la demande
       HF_TOKEN: ${{ secrets.HF_TOKEN }}                     # facultatif (28/11) : modèles Hugging Face à accès accepté
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -177,18 +173,10 @@ jobs:
       - name: Installer les bibliothèques
         run: |
           uv pip install --system -q -r requirements.txt || pip install -q -r requirements.txt
-          # PySceneDetect SANS ses dépendances : il réclame opencv-python (OpenCV 5), qui remplacerait l'OpenCV 4 de
-          # requirements.txt et casserait l'agrandissement des photos (OpenCV 5 ne lit plus les modèles .pb)
-          uv pip install --system -q --no-deps scenedetect==0.7.3 click platformdirs tqdm || pip install -q --no-deps scenedetect==0.7.3 click platformdirs tqdm
-          # IRIS (Electronic Arts, MIT) : contrôle des flashs dangereux pour les épileptiques, SANS ses dépendances pour la même
-          # raison (opencv-python 5) ; scipy installé à part. Absent = contrôle sauté (qualite_video.py)
+          # IRIS (Electronic Arts, MIT) : contrôle des flashs dangereux pour les épileptiques, SANS ses dépendances (il
+          # réclame opencv-python 5, qui écraserait OpenCV 4) ; scipy installé à part. Absent = contrôle sauté (qualite_video.py)
           uv pip install --system -q "scipy<2" || pip install -q "scipy<2" || true
           uv pip install --system -q --no-deps iris-pse-detection==1.1.2 || pip install -q --no-deps iris-pse-detection==1.1.2 || true
-      - name: Installer yt-dlp et deno (vraies vidéos du sujet sous licence libre, YouTube Creative Commons)
-        run: uv pip install --system -q -U "yt-dlp[default]" || pip install -q -U yt-dlp
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
       - name: Retrouver la voix d'homme Qwen3 déjà installée (voix par défaut depuis le 28/11)
         id: cache-qwen
         uses: actions/cache@v6
@@ -231,7 +219,7 @@ jobs:
       - name: Fabriquer (une vidéo par machine)
         run: |
           ( while true; do sleep 60; free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "🧠 mémoire utilisée : " u " Mo (+ " s " Mo sur le disque)"}'; done ) &
-          python -m robot.principal --nombre 1 --sujet "${{ matrix.machine.sujets }}" --libre "$LIBRE" --format "${{ inputs.format || 'buzz' }}" --refaire "$REFAIRE" --etape "$ETAPE" --remarque "$REMARQUE"
+          python -m robot.principal --nombre 1 --sujet "${{ matrix.machine.sujets }}" --libre "$LIBRE" --format "${{ inputs.format || 'histoire' }}" --refaire "$REFAIRE" --etape "$ETAPE" --remarque "$REMARQUE"
         env:
           LIBRE: ${{ inputs.libre }}
           REFAIRE: ${{ inputs.refaire }}

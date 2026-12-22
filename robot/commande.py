@@ -3,7 +3,7 @@
     ACTION=a_publier ID=<vidéo> python -m robot.commande
 Actions sur une vidéo : a_publier, retirer, ecarter, supprimer, publier_maintenant, publier_force (malgré un défaut grave
 signalé par le contrôle qualité : décision de l'auteur), publiee (TEXTE = lien TikTok), texte
-(TEXTE = JSON {description, question, hashtags}). Sujets : sujet_ignorer, sujet_remettre. Autres : reglages (TEXTE = JSON),
+(TEXTE = JSON {description, question, hashtags}). Autres : reglages (TEXTE = JSON),
 buffer_test.
 """
 import json
@@ -40,19 +40,12 @@ def _liste_textes(x, maxi, long):
 def appliquer_reglages(d):
     """Seuls les réglages connus sont gardés, avec des bornes raisonnables."""
     R = reglages()
-    B, Vd, P, C, Hs = (d.get(k) or {} for k in ("buzz", "video", "publication", "creation", "hashtags"))
-    if "comptes" in B:
-        R["buzz"]["comptes"] = [c.lstrip("@") for c in _liste_textes(B["comptes"], 40, 40)]
-    for k, mini, maxi in (("vues_min", 0, 10**9), ("jaime_min", 0, 10**8), ("commentaires_min", 0, 10**7), ("heures", 6, 240)):
-        if k in B:
-            R["buzz"][k] = max(mini, min(maxi, int(B[k])))
+    Vd, P, C, Hs = (d.get(k) or {} for k in ("video", "publication", "creation", "hashtags"))
     from .voix import CHATTERBOX, KOKORO, QWEN, VOIX
-    if Vd.get("style") in ("anime", "classique"):          # nouveau style « 100 % fabriqué » (26/11) ou ancien montage
-        R["video"]["style"] = Vd["style"]
     if Vd.get("voix") in VOIX or Vd.get("voix") in KOKORO or Vd.get("voix") in CHATTERBOX or Vd.get("voix") in QWEN:
         R["video"]["voix"] = Vd["voix"]
-    if "valider_scenario" in Vd:                       # (04/12) pause avant le dessin 3D : 0 = jamais, sinon minutes
-        R["video"]["valider_scenario"] = max(0, min(60, int(Vd["valider_scenario"] or 0)))
+    if Vd.get("carte_style") in ("relief", "satellite", "parchemin"):   # fond des cartes de l'Histoire
+        R["video"]["carte_style"] = Vd["carte_style"]
     if "valider_plans" in Vd:                          # (13/12) story-board des niches à valider : 0 = jamais, sinon minutes
         R["video"]["valider_plans"] = max(0, min(280, int(Vd["valider_plans"] or 0)))
     if Vd.get("qwen_modele") in ("0.6B", "1.7B"):           # (04/12) finesse de la voix Qwen3 : rapide ou grand modèle
@@ -72,15 +65,11 @@ def appliquer_reglages(d):
         R["publication"]["chaine"] = str(P["chaine"]).strip().lstrip("@")[:60]
     if "heures_auto" in P:
         R["publication"]["heures_auto"] = bool(P["heures_auto"])
-    for k in ("musique", "bruitages", "transitions", "carte", "images_generiques", "citations"):
+    for k in ("musique", "bruitages", "transitions"):
         if k in Vd:
             R["video"][k] = bool(Vd[k])
-    if "citations_nombre" in Vd:
-        R["video"]["citations_nombre"] = max(1, min(15, int(Vd["citations_nombre"])))
     if "paralleles" in C:
         R["creation"]["paralleles"] = max(1, min(5, int(C["paralleles"])))
-    if "series" in C:
-        R["creation"]["series"] = bool(C["series"])
     if "niches" in C:                                  # (12/12) création automatique dans les niches de la chaîne
         R["creation"]["niches"] = [x for x in (C["niches"] or []) if x in ("histoire", "et_si")][:2]
     Ch = d.get("chaine") or {}                         # (12/12) nom et logo de la chaîne (habillage des vidéos)
@@ -88,20 +77,11 @@ def appliquer_reglages(d):
         R["chaine"]["nom"] = str(Ch["nom"]).strip()[:40] or REGLAGES_DEFAUT["chaine"]["nom"]
     if "logo" in Ch and re.fullmatch(r"logo-[a-z0-9-]{1,30}\.png", str(Ch["logo"])):
         R["chaine"]["logo"] = str(Ch["logo"])
-    F = C.get("formats") or {}
-    if "vrai_faux" in F:
-        R["creation"]["formats"]["vrai_faux"] = max(0, min(10, int(F["vrai_faux"])))
-    for k in ("semaine", "monde60"):
-        if k in F:
-            R["creation"]["formats"][k] = bool(F[k])
-    for k in ("chiffre", "region"):
-        if k in F:
-            R["creation"]["formats"][k] = max(0, min(10, int(F[k])))
     if "fixes" in Hs:
         R["hashtags"]["fixes"] = ["#" + h.lstrip("#") for h in _liste_textes(Hs["fixes"], 5, 30)]
     if "nombre" in Hs:
         R["hashtags"]["nombre"] = max(3, min(10, int(Hs["nombre"])))
-    ecrire("reglages.json", {k: R[k] for k in REGLAGES_DEFAUT})
+    ecrire("reglages.json", {k: v for k, v in R.items() if k != "buzz"})
     noter("⚙️ Réglages enregistrés.")
 
 
@@ -127,14 +107,6 @@ def appliquer(action, vid, texte):
         comptes = publier.comptes_tiktok()
         noter("🔌 Buffer répond. Comptes TikTok reliés : " + (", ".join(c["nom"] for c in comptes) or "aucun"))
         return
-    if action in ("sujet_ignorer", "sujet_remettre"):
-        B = lire("buzz.json") or {"sujets": []}
-        for s in B["sujets"]:
-            if s["id"] == vid:
-                s["statut"] = "ignore" if action == "sujet_ignorer" else "nouveau"
-                noter(("🙈 Sujet ignoré : " if action == "sujet_ignorer" else "↩️ Sujet remis : ") + s["titre"])
-        return ecrire("buzz.json", B)
-
     file = publier.mettre_a_jour(lire("file.json") or {"videos": []})
     if action == "controle_remettre":                   # (15/12, H) contrôle remis en service par l'auteur
         from . import protection
@@ -153,7 +125,7 @@ def appliquer(action, vid, texte):
             depot.supprimer_release(tag)
         noter(f"🧹 Ménage : {len(tags)} fichier(s) vidéo qui n'étaient plus sur le site supprimé(s).")
         return
-    v = None if action == "menage_classique" else _video(file, vid)
+    v = _video(file, vid)
     if action == "a_publier":
         if v.get("statut") == "a_verifier":
             v["force"] = True              # cochée par l'auteur malgré le bulletin : publiée « quand même » à son créneau
@@ -191,15 +163,6 @@ def appliquer(action, vid, texte):
         if "question" in d: v["question"] = str(d["question"]).strip()[:200]
         if "hashtags" in d: v["hashtags"] = ["#" + h.lstrip("#") for h in _liste_textes(d["hashtags"], 10, 40)]
         noter(f"✏️ Description de « {v['titre']} » modifiée.")
-    elif action == "menage_classique":           # 27/11 : on repart à zéro avec le nouveau style « 100 % fabriqué »
-        anciennes = [x for x in file["videos"] if x.get("style", "classique") != "anime"]
-        for x in anciennes:
-            depot.supprimer_release(x.get("tag"))
-            mini = os.path.join(MINIATURES, f"{x['id']}.jpg")
-            if os.path.exists(mini):
-                os.remove(mini)
-            file["videos"].remove(x)
-        noter(f"🧹 Ménage : {len(anciennes)} vidéo(s) de l'ancien style supprimée(s) du site (il ne reste que le nouveau style).")
     elif action == "fausse_alerte":               # (15/12, H) l'auteur dit qu'un contrôle s'est trompé sur cette vidéo
         from . import protection
         d = json.loads(texte or "{}")

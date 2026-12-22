@@ -5,7 +5,7 @@ deux fois ») RETIRAIT une bonne phrase ; la vidéo devenait moins bonne que si 
 Marc Aurèle disparus de la vidéo de Rome). Règles, pour TOUTES les vidéos :
 
 A. Une phrase qui porte un fait du récit est PROTÉGÉE (`protegee`) : dans les niches, une date, un chiffre ou un nom propre
-   (`controle.porte_le_recit`) ; dans l'actualité, un fait essentiel (`coherence.phrase_essentielle`).
+   (`controle.porte_le_recit`).
 B. Pour retirer une phrase protégée, il faut DEUX preuves : le contrôle qui la trouve fautive, PLUS une grande IA qui confirme,
    avec les sources, qu'elle est vraiment fausse, hors sujet ou une redite exacte (`confirmer`). IA indisponible = pas de
    2e preuve = la phrase est GARDÉE et le doute est SIGNALÉ (`script["_protections"]`, fiche de la vidéo).
@@ -38,10 +38,8 @@ def protegee(script, i):
     if not 0 <= i < len(ph):
         return False
     e = ph[i].get("ecrit") or ""
-    from . import coherence, controle
-    if script.get("format") in ("histoire", "et_si"):
-        return controle.porte_le_recit(script, e)
-    return coherence.phrase_essentielle(e)
+    from . import controle
+    return controle.porte_le_recit(script, e)
 
 
 # ---------------------------------------------------------------------------------------------------- H. fausses alertes
@@ -52,12 +50,6 @@ def lire():
         return d if isinstance(d, dict) else {}
     except Exception:
         return {}
-
-
-def ecrire(d):
-    os.makedirs(os.path.dirname(FICHIER), exist_ok=True)
-    with open(FICHIER, "w", encoding="utf-8") as f:
-        json.dump(d, f, ensure_ascii=False, indent=1)
 
 
 def ajouter(d, code, video="", phrase="", qui="robot", le=None):

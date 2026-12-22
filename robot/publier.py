@@ -134,14 +134,6 @@ def envoyer(v, R, quand_iso=None):
     raise ErreurBuffer(f"Buffer a refusé la vidéo : {derniere}")
 
 
-def annuler(post_id):
-    """Efface une publication programmée sur Buffer."""
-    rep = _gql('mutation { deletePost(input: { id: %s }) { __typename ... on MutationError { message } } }'
-               % json.dumps(post_id))["deletePost"]
-    if rep.get("message"):
-        raise ErreurBuffer(f"Buffer n'a pas pu annuler : {rep['message']}")
-
-
 def mettre_a_jour(file):
     """Les vidéos programmées dont l'heure est passée sont comptées comme publiées."""
     now = maintenant()

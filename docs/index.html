@@ -152,7 +152,7 @@ textarea { min-height: 76px; }
 .grille2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .barre { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0 6px; }
 .barre > div { height: 100%; background: var(--jaune); border-radius: 99px; width: 0; transition: width .6s; }
-#avancement, #buzz-av { border-color: #3A4A6E; }
+#avancement { border-color: #3A4A6E; }
 .journal { padding-left: 0; list-style: none; }
 .journal li { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); font-size: 14px; }
 .journal time { color: var(--muted); font-size: 12px; margin-right: 6px; display: block; }
@@ -222,7 +222,7 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
   <button class="btn mini primaire" id="installer" hidden>📲 Installer l'application</button>
 </header>
 <nav class="tabs" role="tablist" aria-label="Navigation">
-  <button data-tab="buzz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sujets<span class="count" id="n-buzz"></span></button>
+  <button data-tab="sujets" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sujets<span class="count" id="n-buzz"></span></button>
   <button data-tab="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m11 9 3 2-3 2z"/></svg>Vidéos<span class="count" id="n-videos"></span></button>
   <button data-tab="creer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Créer</button>
   <button data-tab="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Plus</button>
@@ -234,28 +234,13 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
   <div class="card" id="avancement" hidden></div>
 
   <!-- ================= SUJETS ================= -->
-  <section data-vue="buzz">
+  <section data-vue="sujets">
     <h2>Sujets</h2>
     <p class="soustitre">Les deux niches de la chaîne : chaque sujet a ses sources (Wikipédia). Touche « Créer » pour en faire une vidéo.</p>
     <div class="grille" id="niches-vue"></div>
     <article class="card" id="ce-jour" style="margin-top:12px"><h3>📅 Ce jour-là dans l'Histoire</h3>
       <p class="muted petit">Les grands événements arrivés un <span id="ce-jour-date"></span> (Wikipédia). Les anniversaires
         « ronds » (50, 100, 500 ans…) sont en tête : un sujet parfait pour une vidéo du jour.</p><div id="ce-jour-liste" class="petit">Chargement…</div></article>
-    <div id="buzz-ancien" hidden>
-    <div class="entete-vue">
-      <div><h2>Sujets</h2><p class="soustitre" id="buzz-info"></p></div>
-      <div class="rang">
-        <button class="btn" id="buzz-maj">🔄 Chercher de nouveaux sujets</button>
-        <button class="btn primaire" id="buzz-meilleurs">🎬 Vidéos des 2 meilleurs</button>
-      </div>
-    </div>
-    <div id="buzz-av" class="card" style="display:none;margin-top:14px"></div>
-    <div class="filtres" id="buzz-filtres">
-      <button data-f="nouveau" aria-pressed="true">À traiter</button><button data-f="utilise">En vidéo</button>
-      <button data-f="ignore">Ignorés</button><button data-f="tous">Tous</button>
-    </div>
-    <div class="grille" id="buzz-liste"></div>
-    </div>
   </section>
 
   <!-- ================= VIDÉOS ================= -->
@@ -424,30 +409,8 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
         <label class="champ">Thème des vidéos créées toutes seules <span>une vidéo par créneau, sujets pris dans l'ordre du catalogue</span>
           <select id="r-niches"><option value="histoire">🗺️ L'Histoire en cartes</option>
             <option value="et_si">🤔 Et si… ?</option><option value="histoire,et_si">🗺️ + 🤔 les deux, à tour de rôle</option></select></label>
-        <div hidden><label class="case"><input type="checkbox" id="r-series"> Séries : « Le chiffre du lundi » et « Vrai ou faux du vendredi » (1re vidéo du jour)</label>
         <div class="grille2"><label class="champ">1re heure <input type="time" id="r-cre-h1"></label>
           <label class="champ">2e heure <input type="time" id="r-cre-h2"></label></div>
-        </div><div hidden>
-        <label class="champ">« Vrai ou faux ? » <select id="r-vf"><option value="0">jamais</option><option value="2">1 vidéo sur 2</option>
-          <option value="3">1 vidéo sur 3</option><option value="5">1 vidéo sur 5</option></select></label>
-        <label class="case"><input type="checkbox" id="r-semaine"> « Les 3 actus folles de la semaine » le dimanche (dernier créneau)</label>
-        <label class="champ">« Le chiffre fou du jour » <select id="r-chiffre"><option value="0">jamais</option><option value="4">1 vidéo sur 4</option>
-          <option value="5">1 vidéo sur 5</option><option value="7">1 vidéo sur 7</option></select></label>
-        <label class="champ">« Ça s'est passé près de chez toi » <select id="r-region"><option value="0">jamais</option><option value="5">1 vidéo sur 5</option>
-          <option value="7">1 vidéo sur 7</option><option value="10">1 vidéo sur 10</option></select></label>
-        <label class="case"><input type="checkbox" id="r-monde60"> « Le monde en 60 secondes » le samedi (dernier créneau)</label>
-        </div>
-      </div>
-      <div class="card" hidden>
-        <h3>🔥 Détection du buzz</h3>
-        <div class="grille2">
-          <label class="champ">Vues minimum <input type="number" id="r-vues" min="0" step="50000"></label>
-          <label class="champ">J'aime minimum <input type="number" id="r-jaime" min="0" step="1000"></label>
-          <label class="champ">Commentaires minimum <input type="number" id="r-com" min="0" step="100"></label>
-          <label class="champ">Vidéos de moins de (heures) <input type="number" id="r-heures" min="6" max="240"></label>
-        </div>
-        <label class="champ">Comptes TikTok d'actualité surveillés <span>un par ligne, sans @</span><textarea id="r-comptes" rows="6"></textarea></label>
-        <div class="petit muted" id="r-comptes-etat"></div>
       </div>
       <div class="card">
         <h3>🎙️ Voix et description</h3>
@@ -465,9 +428,6 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
             <option value="0.6B">Rapide (0.6B, par défaut)</option>
             <option value="1.7B">Grand modèle (1.7B)</option></select></label>
           <label class="champ">Vitesse <span>0,75 = rythme vif (12/12) ; plus PETIT = plus RAPIDE</span><input type="number" id="r-vitesse" min="0.65" max="1.1" step="0.01"></label>
-          <label class="champ">Style des vidéos <span>« Animé » : tout est dessiné (cartes, chiffres, 3D), aucune image d'un autre média</span><select id="r-style">
-            <option value="anime">🎨 Animé (recommandé, depuis le 26/11)</option>
-            <option value="classique">🎞️ Classique (extraits et photos)</option></select></label>
           <label class="champ">Cartes de l'Histoire <span>Le fond des cartes : relief en couleurs, la Terre vue du ciel, ou un vieux parchemin</span><select id="r-carte-style"><option value="relief">🏔️ Relief en couleurs, comme un atlas (par défaut)</option>
             <option value="satellite">🛰️ Terre vue du ciel</option>
             <option value="parchemin">📜 Vieux parchemin</option></select></label>
@@ -484,16 +444,10 @@ dialog form { position: absolute; top: 8px; right: 8px; z-index: 1; }
           <div id="pr-liste" style="margin-top:8px"></div>
         </div>
         <label class="case"><input type="checkbox" id="r-musique"> Musique de fond (très discrète)</label>
-        <label class="case"><input type="checkbox" id="r-bruitages"> Bruitages (ding sur les chiffres, « dun dun » du vrai / faux)</label>
+        <label class="case"><input type="checkbox" id="r-bruitages"> Bruitages (ding sur les chiffres)</label>
         <label class="case"><input type="checkbox" id="r-transitions"> « Woosh » entre les écrans</label>
-        <label class="case"><input type="checkbox" id="r-carte"> Carte animée du lieu</label>
-        <label class="champ">Valider le scénario 3D avant le dessin <span>le robot attend ton « ✅ » sur la barre d'avancement (sinon il dessine quand même)</span><select id="r-valider">
-          <option value="0">Non, jamais attendre</option><option value="15">Oui, attendre 15 min au plus</option><option value="30">Oui, attendre 30 min au plus</option></select></label>
         <label class="champ">Story-board à valider (vidéos lancées depuis le site) <span>une image par phrase et le plan choisi ; tu changes ce que tu veux, puis la vidéo est dessinée</span><select id="r-valider-plans">
           <option value="0">Non, dessiner tout de suite</option><option value="60">Oui, attendre 1 h au plus</option><option value="180">Oui, attendre 3 h au plus</option><option value="280">Oui, attendre 4 h 40 au plus</option></select></label>
-        <label class="case"><input type="checkbox" id="r-generiques"> Images de banques (Pixabay…) quand il n'y a pas de vraie photo du sujet</label>
-        <label class="case"><input type="checkbox" id="r-citations"> Extraits et photos de l'événement (vidéos d'origine de tous les comptes suivis, photos des articles ; source affichée)</label>
-        <label>Nombre d'extraits par vidéo (au plus) <select id="r-citations-nb"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label>
         <div class="grille2">
           <label class="champ">Hashtags de la chaîne <span>ajoutés à chaque vidéo</span><input type="text" id="r-tags"></label>
           <label class="champ">Nombre de hashtags <input type="number" id="r-ntags" min="3" max="10"></label>
@@ -535,34 +489,27 @@ function toast(t) { $(".toast")?.remove(); const d = document.createElement("div
 // ---------------- données d'exemple (mode démo) ----------------
 const ilya = h => new Date(Date.now() - h * 3600e3).toISOString();
 const DEMO_DATA = {
-  "buzz.json": { maj: ilya(0.5), lues: 312, retenues: 9, comptes: { hugodecrypte: { ok: true, videos: 30 }, brut: { ok: true, videos: 30 }, bfmtv: { ok: false, videos: 0 } },
-    sujets: [
-      { id: "a1", titre: "Un village autrichien change de nom", resume: "Lassés des moqueries, les habitants ont voté.", vues: 4200000, jaime: 310000, commentaires: 12400, score: 9100, statut: "nouveau", insolite: 9,
-        videos: [{ compte: "hugodecrypte", url: "#", vues: 2600000, jaime: 190000, commentaires: 8100 }, { compte: "brut", url: "#", vues: 1600000, jaime: 120000, commentaires: 4300 }], hashtags_viraux: ["autriche", "insolite"] },
-      { id: "a2", titre: "Quatre volontaires sortent d'un an sur « Mars »", resume: "Fin de la mission CHAPEA 2 de la NASA.", vues: 1300000, jaime: 98000, commentaires: 3100, score: 4200, statut: "utilise", video_id: "20261124-131000", insolite: 8,
-        videos: [{ compte: "franceinfo", url: "#", vues: 1300000, jaime: 98000, commentaires: 3100 }] } ] },
   "file.json": { videos: [
-    { id: "20261124-131000", titre: "1 an enfermés sur « Mars »", sujet: "Quatre volontaires sortent d'un an sur « Mars »", description: "Ils ont passé 378 jours dans une fausse base martienne 🚀",
-      question: "Tu tiendrais 1 an enfermé ?", hashtags: ["#nasa", "#mars", "#insolite", "#actu", "#buzz"], duree: 62.4, statut: "nouvelle", verifie: true, ecrans_illustres: 13,
-      verification: { par: "groq:llama-3.3-70b-versatile", corrigees: 1, retirees: 0 }, sources: [{ media: "Euronews", titre: "La NASA termine sa 2e mission martienne simulée", lien: "#" }], url: "", cree_le: ilya(2) } ] },
-  "journal.json": { evenements: [{ date: ilya(2), niveau: "info", texte: "🎬 Nouvelle vidéo « 1 an enfermés sur « Mars » » (62 s, 13 écrans illustrés)" },
-    { date: ilya(0.5), niveau: "info", texte: "🔥 Buzz : 1 sujet(s) au-dessus des seuils" }] },
-  "reglages.json": { buzz: { comptes: ["hugodecrypte", "brut", "bfmtv"], vues_min: 500000, jaime_min: 10000, commentaires_min: 1000, heures: 72 },
+    { id: "20261212-131000", titre: "Et si la Lune disparaissait ?", sujet: "Et si la Lune disparaissait ?", format: "et_si", description: "Marées, jours, saisons : tout changerait 🌙",
+      question: "Tu regarderais encore le ciel ?", hashtags: ["#etsi", "#science", "#apprendresurtiktok"], duree: 68.4, statut: "nouvelle", verifie: true,
+      verification: { par: "une 2e IA", corrigees: 1, retirees: 0 }, sources: [{ media: "Wikipédia", titre: "Lune", lien: "#" }], url: "", cree_le: ilya(2) } ] },
+  "journal.json": { evenements: [{ date: ilya(2), niveau: "info", texte: "🎬 Nouvelle vidéo « Et si la Lune disparaissait ? » (68 s)" }] },
+  "reglages.json": {
     video: { voix: "qwen-epique", vitesse: 0.75 }, publication: { mode: "cocher", auto: true, heures: ["12:30", "19:00"], compte: "" },
-    creation: { auto: false, par_jour: 2, heures: ["07:15", "16:15"] }, hashtags: { fixes: ["#insolite", "#actu", "#buzz"], nombre: 6 } },
+    creation: { auto: false, par_jour: 2, heures: ["09:15", "16:15"] }, hashtags: { fixes: ["#apprendresurtiktok"], nombre: 6 } },
   "garde.json": {},
   "niches.json": { histoire: [{ id: "histoire-demo", titre: "Comment les Mongols ont conquis le plus grand empire de l'histoire" }],
     et_si: [{ id: "et_si-demo", titre: "Et si la Lune disparaissait ?" }] },
   "prononciation.json": { mots: { "Ferguson": { dire: "Feurgueusonne", source: "auteur" }, "Gueye": { dire: "Guèye", source: "robot" } } },
   "stats.json": { maj: ilya(1), chaine: "ma_chaine", lues: 12, retrouvees: 9, videos_mesurees: 8, vues_total: 412000, vues_mediane: 18000,
     meilleures_heures: ["12:00", "19:00"], heures: [{ nom: "19:00", videos: 4, vues_mediane: 26000, vues_moyennes: 41000 }, { nom: "12:00", videos: 4, vues_mediane: 15000, vues_moyennes: 19000 }],
-    formats: [{ nom: "vrai_faux", videos: 3, vues_mediane: 31000, vues_moyennes: 44000 }, { nom: "buzz", videos: 5, vues_mediane: 14000, vues_moyennes: 21000 }],
-    humeurs: [], hashtags: [{ nom: "#insolite", videos: 8, vues_mediane: 18000, vues_moyennes: 30000 }, { nom: "#espace", videos: 2, vues_mediane: 52000, vues_moyennes: 52000 }],
-    top: [{ id: "20261124-131000", titre: "1 an enfermés sur « Mars »", vues: 98000, jaime: 7100, commentaires: 640 }] },
+    formats: [{ nom: "histoire", videos: 3, vues_mediane: 31000, vues_moyennes: 44000 }, { nom: "et_si", videos: 5, vues_mediane: 14000, vues_moyennes: 21000 }],
+    humeurs: [], hashtags: [{ nom: "#histoire", videos: 8, vues_mediane: 18000, vues_moyennes: 30000 }, { nom: "#espace", videos: 2, vues_mediane: 52000, vues_moyennes: 52000 }],
+    top: [{ id: "20261212-131000", titre: "Et si la Lune disparaissait ?", vues: 98000, jaime: 7100, commentaires: 640 }] },
   "sante.json": { maj: ilya(5), resume: "✅ Tout fonctionne", ia: [{ nom: "mistral", ok: true }, { nom: "groq", ok: true }],
-    sources: [{ nom: "PeerTube (vidéos libres)", ok: true, detail: "14 vidéos" }], buffer: { nom: "Buffer", ok: true, detail: "buzz.insolite" },
-    comptes: { lus: 27, total: 28, en_pause: [] }, durees: { voix: 420, images: 300, montage: 180, total: 1800 },
-    creations_24h: { reussies: 4, ratees: 0, en_cours: 1 }, reparations: [], sujets_remis: 0 }
+    sources: [{ nom: "Wikipédia en français", ok: true, detail: "page lue" }], buffer: { nom: "Buffer", ok: true, detail: "curieuseterre" },
+    durees: { voix: 420, images: 300, montage: 180, total: 1800 },
+    creations_24h: { reussies: 4, ratees: 0, en_cours: 1 }, reparations: [] }
 };
 const NOMS = Object.keys(DEMO_DATA);
 let D = null, DEMO = false;
@@ -607,12 +554,12 @@ async function ordre(workflow, inputs, msg) {
   return false;
 }
 const commande = (action, id, texte = "", msg = "Ordre envoyé au robot (1 à 2 min).") => ordre("commande.yml", { action, id: id || "", texte }, msg);
-const creer = (inputs, msg) => ordre("creer.yml", { nombre: "1", sujet: "", libre: "", format: "buzz", origine: "site", simulation: "0", ...inputs }, msg);
+const creer = (inputs, msg) => ordre("creer.yml", { nombre: "1", sujet: "", libre: "", format: "histoire", origine: "site", simulation: "0", ...inputs }, msg);
 
 // ---------------- rendu ----------------
-let fBuzz = "nouveau", fVid = "nouvelle";
-const FMT = { histoire: "🗺️ L'Histoire en cartes", et_si: "🤔 Et si… ?", vrai_faux: "❓ Vrai ou faux", semaine: "🏆 3 actus de la semaine", chiffre: "🔢 Chiffre fou", monde60: "🌍 Le monde en 60 s", region: "📍 Près de chez toi" };
-const NOM_GROUPE = n => ({ histoire: "🗺️ Histoire en cartes", et_si: "🤔 Et si… ?", buzz: "🔥 Buzz du jour", vrai_faux: "❓ Vrai ou faux", semaine: "🏆 3 actus", chiffre: "🔢 Chiffre fou", monde60: "🌍 Monde en 60 s", region: "📍 Près de chez toi", neutre: "🎵 neutre", tension: "🎵 suspense", joie: "🎵 joyeuse" }[n] || n);
+let fVid = "nouvelle";
+const FMT = { histoire: "🗺️ L'Histoire en cartes", et_si: "🤔 Et si… ?" };
+const NOM_GROUPE = n => ({ histoire: "🗺️ Histoire en cartes", et_si: "🤔 Et si… ?", neutre: "🎵 neutre", tension: "🎵 suspense", joie: "🎵 joyeuse" }[n] || n);
 function tableau(titre, liste) {
   if (!(liste || []).length) return "";
   const max = Math.max(...liste.map(e => e.vues_mediane), 1);
@@ -630,29 +577,6 @@ function rendreStats() {
     + tableau("🕐 Vues selon l'heure de publication", S.heures) + tableau("🎬 Vues selon le format", S.formats)
     + tableau("#️⃣ Hashtags qui marchent", S.hashtags) + tableau("🎵 Vues selon la musique", S.humeurs);
 }
-const CATEG = c => c ? String(c).replace(/_/g, " ").replace(/^./, x => x.toUpperCase()) : "";
-function carteSujet(s, rang = 0) {
-  const comptes = [...new Set((s.videos || []).map(v => "@" + v.compte))].join(", ");
-  const statut = s.statut || "nouveau";
-  const liens = (s.videos || []).filter(v => v.url && v.url !== "#" && !v.indisponible).map((v, i) => `<a href="${esc(v.url)}" target="_blank" rel="noopener" data-lecteur="${esc(v.lecteur || ("https://www.tiktok.com/player/v1/" + (v.id || "")))}">▶️ vidéo ${i + 1}</a>`).join(" · ");
-  const lieu = [CATEG(s.categorie), s.ville_france].filter(Boolean).join(" · ");
-  return `<article class="card sujet">
-    <div class="haut">${rang ? `<span class="numero ${rang === 1 ? "premier" : ""}">N° ${rang}</span>` : ""}${statut !== "nouveau" ? `<span class="tag ${statut}">${LIB[statut] || statut}</span>` : ""}
-      ${lieu ? `<span>${esc(lieu)}</span>` : ""}${s.insolite >= 7 ? '<span>· 🤯 très insolite</span>' : ""}${s.tendance ? '<span title="aussi en tendance sur Google">· 🔎 Google</span>' : ""}${s.sous_seuils ? '<span title="Moins de vues que tes seuils : ajouté pour avoir toujours 5 sujets">· 📉 sous les seuils</span>' : ""}${s.alerte ? `<span class="tag alerte" title="Alerte officielle ${esc(s.alerte.source)} : l'événement vient d'arriver, avant même qu'il buzze">🚨 Alerte officielle${s.alerte.niveau ? " " + esc(s.alerte.niveau) : ""}</span>` : ""}</div>
-    <h3>${esc(s.titre)}</h3>
-    ${s.alerte && !(s.videos || []).length ? `<div class="chiffres"><span>🚨 Source : <b>${esc(s.alerte.source)}</b></span>${s.alerte.magnitude ? `<span>Magnitude <b>${esc(String(s.alerte.magnitude).replace(".", ","))}</b></span>` : ""}<span>${s.medias != null ? `<b>${s.medias}</b> média${s.medias > 1 ? "s" : ""}` : "presse : à vérifier"}</span></div>` : `<div class="chiffres"><span><b>${nb(s.vues)}</b> vues</span><span><b>${nb(s.jaime)}</b> j'aime</span>${s.medias != null ? `<span><b>${s.medias}</b> média${s.medias > 1 ? "s" : ""}${s.medias < 3 ? " (peu)" : ""}</span>` : `<span><b>${nb(s.commentaires)}</b> comm.</span>`}</div>`}
-    <div class="actions">
-      ${statut === "utilise" && s.video_id ? `<button class="btn" data-voir="${esc(s.video_id)}">🎬 Voir la vidéo</button>` : ""}
-      ${statut === "ignore" ? `<button class="btn" data-a="sujet_remettre" data-id="${esc(s.id)}">↩️ Remettre</button>`
-        : `<button class="btn primaire" data-a="sujet_creer" data-id="${esc(s.id)}">${statut === "utilise" ? "Refaire une vidéo" : "Créer la vidéo"}</button>`}
-    </div>
-    <details class="repli"><summary>Résumé, sources, ignorer</summary>
-      <p class="petit" style="margin:0 0 6px">${esc(s.resume)}</p>
-      <div class="chiffres"><span>💬 <b>${nb(s.commentaires)}</b> commentaires</span><span>⚡ score <b>${nb(s.score)}</b></span>${s.tendance ? `<span>🔎 Google ${esc(s.tendance.pays)} : « ${esc(s.tendance.recherche)} » ${esc(s.tendance.trafic || "")}</span>` : ""}</div>
-      <p class="muted petit" style="margin:4px 0 8px">Vu chez ${esc(comptes) || "—"}${liens ? " · " + liens : ""}${s.alerte && s.alerte.url ? ` · <a href="${esc(s.alerte.url)}" target="_blank" rel="noopener">🚨 fiche officielle ${esc(s.alerte.source)}</a>` : ""}</p>
-      ${statut === "ignore" ? "" : `<button class="btn mini discret" data-a="sujet_ignorer" data-id="${esc(s.id)}">🙈 Ignorer ce sujet</button>`}
-    </details></article>`;
-}
 // (12/12) la chaîne fait ses deux niches : l'onglet Sujets montre leurs catalogues (déjà faits barrés, un bouton par sujet)
 function rendreNiches() {
   const N = D["niches.json"] || {}, faits = new Set(((D["file.json"] || {}).videos || []).filter(v => v.statut !== "ecartee").map(v => v.sujet_id));
@@ -667,7 +591,6 @@ function rendreNiches() {
         || `<p class="muted">Catalogue pas encore chargé.</p>`}</article>`;
   }).join("");
   $$("#niches-vue [data-niche]").forEach(b => b.onclick = () => creer({ sujet: b.dataset.niche, format: b.dataset.f }, "Vidéo lancée (environ 20 minutes)."));
-  $("#n-buzz").textContent = "";
   ceJourLa();
   const nom = ((D["reglages.json"] || {}).chaine || {}).nom;
   if (nom) { $(".brand h1").textContent = nom; $("#nom-chaine-aff").textContent = nom; }
@@ -689,21 +612,6 @@ async function ceJourLa() {
         <button class="btn mini" type="button" data-cejour="${esc(sujet)}">🎬 Créer</button></div>`; }).join("") || "Rien trouvé pour aujourd'hui.";
     $$("#ce-jour-liste [data-cejour]").forEach(b => b.onclick = () => creer({ libre: b.dataset.cejour, format: "histoire" }, "Vidéo lancée (environ 20 minutes)."));
   } catch (e) { $("#ce-jour-liste").textContent = "Wikipédia ne répond pas pour l'instant."; ceJourCharge = ""; }
-}
-function rendreBuzz() {
-  const B = D["buzz.json"] || {}, S = B.sujets || [];
-  const R = D["reglages.json"]?.buzz || {};
-  const info = $("#buzz-info");
-  info.textContent = B.maj ? `Relevé ${quand(B.maj)} · ${B.lues || 0} vidéos lues · nouveau relevé chaque jour à 6 h` : "Pas encore de relevé : touche « Chercher de nouveaux sujets ».";
-  info.title = `Seuils : ${nb(R.vues_min)} vues, ${nb(R.jaime_min)} j'aime, ${nb(R.commentaires_min)} commentaires`;
-  // les 5 qui buzzent le plus gardent leur numéro (N° 1 à 5) dans toutes les listes
-  const top = S.filter(s => !["ignore", "sans_source"].includes(s.statut)).sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 5);
-  const rang = s => top.indexOf(s) + 1;
-  const liste = S.filter(s => fBuzz === "tous" || (s.statut || "nouveau") === fBuzz || (fBuzz === "nouveau" && s.statut === "en_cours")
-    || (fBuzz === "ignore" && ["sans_source", "echec"].includes(s.statut))).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
-  $("#buzz-liste").innerHTML = liste.map(s => carteSujet(s, rang(s))).join("")
-    || `<p class="muted">${S.length ? "Rien ici pour l'instant." : "Pas encore de sujet : touche « Chercher de nouveaux sujets »."}</p>`;
-  $("#n-buzz").textContent = "";
 }
 const NIV = { texte: "📝 Texte", voix: "🗣️ Voix", images: "🖼️ Images", video: "🎬 Vidéo finie", publication: "📤 Publication" };
 function bulletin(v) {
@@ -769,8 +677,7 @@ function carteVideo(v) {
     : v.verifie === false ? "⚠️ faits NON vérifiés (aucune 2e IA disponible)" : "";
   const sources = (v.sources || []).map(s => `<li><a href="${esc(s.lien)}" target="_blank" rel="noopener">${esc(s.media)} — ${esc(s.titre)}</a></li>`).join("");
   const boutons = boutonsVideo(v);
-  const perdus = (v.extraits_perdus ? `<p class="petit"><b>🎞️ ${v.extraits_perdus} extrait(s) de l'événement perdu(s)</b> : publication bloquée, à refaire.</p>` : "")
-    + ((v.regles_non_respectees || []).length ? `<p class="petit"><b>📏 Règle(s) non respectée(s)</b> (publication bloquée) : ${v.regles_non_respectees.map(esc).join(" ; ")}</p>` : "");
+  const perdus = ((v.regles_non_respectees || []).length ? `<p class="petit"><b>📏 Règle(s) non respectée(s)</b> (publication bloquée) : ${v.regles_non_respectees.map(esc).join(" ; ")}</p>` : "");
   // (28/11) VALIDATION EN UN GESTE depuis le téléphone : deux grands boutons sous la miniature d'une vidéo à valider
   const aValider = ["nouvelle", "a_verifier"].includes(v.statut) && !attente(v.id);
   // (05/12) PUBLIER DIRECTEMENT, sans passer par la file : un appui puis « Confirmer ? »
@@ -779,7 +686,7 @@ function carteVideo(v) {
       <button class="btn grand vert" data-a="${pub}" data-id="${v.id}" title="Envoi tout de suite à TikTok (touche 2 fois pour confirmer)">🚀 Publier maintenant</button>
       <button class="btn grand" data-a="a_publier" data-id="${v.id}" title="Publiée au prochain créneau (12 h 30 ou 19 h)">🕒 Mettre dans la file</button>
       <button class="btn grand" data-a="voir_refaire" data-id="${v.id}">🔁 À refaire</button></div>` : "";
-  const apercu = v.apercu ? `<a class="btn mini" href="${lienApercu(v.apercu)}" target="_blank" rel="noopener">👁️ Aperçu 3D</a>` : "";
+  const apercu = v.apercu ? `<a class="btn mini" href="${lienApercu(v.apercu)}" target="_blank" rel="noopener">👁️ Aperçu animé</a>` : "";
   const note = v.controles ? `<span class="note ${v.controles.note < 90 ? "moyen" : ""}" title="Note du contrôle qualité">${v.controles.note}/100</span>` : "";
   const rangBoutons = `<div class="rang">${boutons}</div>`;
   return `<article class="card video">
@@ -800,17 +707,17 @@ function carteVideo(v) {
       <div class="desc">${esc(v.description)}\n\n${esc(v.question)}\n\n${esc((v.hashtags || []).join(" "))}</div>
       <div class="rang">${apercu}<button class="btn mini" data-a="copier" data-id="${v.id}">📋 Copier la description</button>
         ${v.url ? `<a class="btn mini" href="${esc(v.url)}" target="_blank" rel="noopener">⬇️ Télécharger</a>` : ""}</div>
-      <div class="muted petit" style="margin-top:8px">Sujet : ${esc(v.sujet)}${v.buzz?.vues ? ` · ${nb(v.buzz.vues)} vues · ${nb(v.buzz.commentaires)} commentaires` : ""}</div>
+      <div class="muted petit" style="margin-top:8px">Sujet : ${esc(v.sujet)}</div>
       ${bulletin(v)}
       ${v.essai ? "" : `<details style="margin-top:8px"><summary class="petit">🔁 Refaire en corrigeant</summary>
         <p class="petit muted">Le robot reprend le travail de cette vidéo et ne refait que ce qui ne va pas, en le CORRIGEANT. La nouvelle version remplace celle-ci.</p>
         <label class="champ petit">Que refaire ? <select id="re-${v.id}"><option value="auto">🤖 Ce qui pose problème (choisi par le robot)</option>
           <option value="controle">🛡️ Seulement les contrôles (vidéo gardée)</option><option value="images">🖼️ Les images</option><option value="voix">🎙️ La voix</option><option value="texte">✍️ Le texte</option><option value="tout">🔄 Toute la vidéo (nouvelle version)</option></select></label>
-        <label class="champ petit">Qu'est-ce qui ne va pas ? (facultatif, ex. « le camion doit être à gauche »)<input type="text" id="rm-${v.id}"></label>
+        <label class="champ petit">Qu'est-ce qui ne va pas ? (facultatif, ex. « la carte change trop vite »)<input type="text" id="rm-${v.id}"></label>
         <button class="btn mini primaire" data-a="refaire" data-id="${v.id}">🔁 Refaire</button></details>`}
       ${v.refaite_de ? `<p class="petit muted">🔁 Version refaite (${esc(v.refaite?.etape || "")}${v.refaite?.remarque ? " : « " + esc(v.refaite.remarque) + " »" : ""})</p>` : ""}
       <details style="margin-top:8px"><summary class="petit">Sources, vérification, texte, modifier</summary>
-        <p class="petit">${ver} · ${v.ecrans_illustres ?? "?"} écrans illustrés${(v.credits || []).length ? " · images : " + esc(v.credits.join(", ")) : ""}</p>
+        <p class="petit">${ver}${(v.credits || []).length ? " · images : " + esc(v.credits.join(", ")) : ""}</p>
         <ul class="petit">${sources}</ul>
         <p class="petit muted">${esc((v.texte || []).join(" "))}</p>
         <label class="champ petit">Description<textarea id="d-${v.id}">${esc(v.description)}</textarea></label>
@@ -870,21 +777,18 @@ function rendreSante() {
   if (!S.maj) { $("#sante").innerHTML = `<p class="muted">Pas encore de bilan : il arrive après la première nuit (ou « Vérifier maintenant »).</p>`; return; }
   const ligne = x => `<div class="creneau"><span>${x.ok ? "✅" : "❌"} ${esc(x.nom)}</span><span class="muted petit">${esc(x.detail || "")}</span></div>`;
   const min = s => s >= 60 ? `${Math.round(s / 60)} min` : `${s} s`;
-  const C = S.creations_24h || {}, K = S.comptes || {};
-  const avecBuzz = ((D["reglages.json"] || {}).buzz || {}).actif !== false;   // (12/12) niches : plus de presse ni de comptes TikTok
+  const C = S.creations_24h || {};
   $("#sante").innerHTML = `<div class="card"><h3>${esc(S.resume || "")}</h3><p class="petit muted">Bilan du ${quand(S.maj)}</p></div>
     <div class="card"><h3>🤖 IA gratuites</h3>${(S.ia || []).map(ligne).join("")}</div>
     ${S.essai_nuit ? `<div class="card"><h3>🧪 Essai complet de la nuit ${S.essai_nuit.ok ? "✅" : "❌"}</h3><p class="petit muted">${quand(S.essai_nuit.le)}</p>${(S.essai_nuit.resultats || []).map(r => `<div class="creneau"><span>${r.ok ? "✅" : "❌"} ${esc(r.nom)}</span><span class="muted petit">${esc(r.detail || "")} · ${r.duree_s} s</span></div>`).join("")}</div>` : ""}
     <div class="card"><h3>📊 Quotas des IA gratuites (24 h)</h3>${Object.entries(S.quotas || {}).map(([f, q]) => `<div class="creneau"><span>${q.sature ? "🟠" : "🟢"} ${esc(f)}</span><span class="petit">${q.appels || 0} appel(s) · ${q.refus || 0} refus « trop de demandes »${q.restant_jour ? " · reste aujourd'hui : " + esc(q.restant_jour) : q.restant_demandes ? " · reste : " + esc(q.restant_demandes) + (q.limite_demandes ? "/" + esc(q.limite_demandes) : "") : ""}</span></div>`).join("") || '<p class="petit muted">Mesuré à partir des prochaines vidéos.</p>'}
       <p class="petit muted">🟠 = saturée (plus de 30 % de refus) : le robot passe à l'IA suivante.</p></div>
-    <div class="card"><h3>${avecBuzz ? "🎞️ Sources de vidéos et presse" : "📚 Sources des vidéos (Wikipédia, frontières de l'époque)"}</h3>${(S.sources || []).map(ligne).join("")}</div>
+    <div class="card"><h3>📚 Sources des vidéos (Wikipédia, frontières de l'époque)</h3>${(S.sources || []).map(ligne).join("")}</div>
     <div class="card"><h3>📤 Publication</h3>${S.buffer ? ligne(S.buffer) : ""}</div>
-    ${avecBuzz ? `<div class="card"><h3>👀 Comptes TikTok suivis</h3><p class="petit">${K.lus ?? "?"} lus sur ${K.total ?? "?"}${(K.en_pause || []).length ? " · en pause 7 jours : " + K.en_pause.map(p => "@" + esc(p)).join(", ") : ""}</p></div>` : ""}
     <div class="card"><h3>🎬 Créations des dernières 24 h</h3><p class="petit">✅ ${C.reussies ?? 0} réussie(s) · ❌ ${C.ratees ?? 0} ratée(s) · ⏳ ${C.en_cours ?? 0} en cours</p></div>
     <div class="card"><h3>⏱️ Temps moyen de chaque étape (10 dernières vidéos)</h3>${Object.entries(S.durees || {}).map(([k, v]) => `<div class="creneau"><span>${esc(NOMS_ETAPES[k] || k)}</span><b>${min(v)}</b></div>`).join("") || '<p class="petit muted">Pas encore mesuré.</p>'}</div>
     <div class="card"><h3>✋ Contrôles passés en simple avis</h3>${Object.entries(S.controles_en_avis || {}).map(([c, n]) => `<div class="creneau"><span>${esc(c)} · ${n} fausse(s) alerte(s) en 30 jours</span><button class="btn mini" data-a="controle_remettre" data-c="${esc(c)}">🔁 Remettre</button></div>`).join("") || '<p class="petit muted">Aucun : tous les contrôles fonctionnent normalement. Un contrôle qui se trompe 3 fois en 30 jours (bouton « ✋ Fausse alerte » d\'une vidéo, ou 2e avis d\'une IA) ne fait plus que signaler.</p>'}</div>
-    <div class="card"><h3>🔧 Réparations automatiques</h3>${(S.reparations || []).map(r => `<p class="petit">${quand(r.le)} · « ${esc(r.titre)} » refaite (${esc(r.etape)}) : ${esc(r.raison)}</p>`).join("") || '<p class="petit muted">Aucune pour l\'instant.</p>'}
-      ${S.sujets_remis ? `<p class="petit">${S.sujets_remis} sujet(s) bloqué(s) remis en jeu.</p>` : ""}</div>`;
+    <div class="card"><h3>🔧 Réparations automatiques</h3>${(S.reparations || []).map(r => `<p class="petit">${quand(r.le)} · « ${esc(r.titre)} » refaite (${esc(r.etape)}) : ${esc(r.raison)}</p>`).join("") || '<p class="petit muted">Aucune pour l\'instant.</p>'}</div>`;
 }
 function rendrePrononciation() {
   const M = ((D["prononciation.json"] || {}).mots) || {};
@@ -893,34 +797,27 @@ function rendrePrononciation() {
     <button class="btn mini" type="button" data-pr-suppr="${esc(mot)}" aria-label="Retirer ${esc(mot)}">✕</button></div>`).join("")
     || '<p class="petit muted">Aucun mot pour l\'instant.</p>';
 }
-function rendre() { rendrePrononciation(); rendreBuzz(); rendreNiches(); rendreVideos(); rendrePublication(); rendreStats(); rendreSante(); rendreJournal(); }
+function rendre() { rendrePrononciation(); rendreNiches(); rendreVideos(); rendrePublication(); rendreStats(); rendreSante(); rendreJournal(); }
 
 // ---------------- réglages ----------------
 function remplirReglages() {
   const R = D["reglages.json"] || {};
   $("#r-repo").value = store.get("bi_repo", ""); $("#r-jeton").value = "";
   $("#r-jeton").placeholder = conn().token ? "clé enregistrée sur cet appareil ✓" : "github_pat_…";
-  const P = R.publication || {}, C = R.creation || {}, B = R.buzz || {}, V = R.video || {}, H = R.hashtags || {};
+  const P = R.publication || {}, C = R.creation || {}, V = R.video || {}, H = R.hashtags || {};
   $("#r-mode").value = P.mode || "cocher"; $("#r-pub-auto").checked = !!P.auto;
   $("#r-pub-h1").value = (P.heures || [])[0] || ""; $("#r-pub-h2").value = (P.heures || [])[1] || ""; $("#r-compte").value = P.compte || "";
-  $("#r-cre-auto").checked = !!C.auto; $("#r-series").checked = C.series !== false; $("#r-cre-h1").value = (C.heures || [])[0] || ""; $("#r-cre-h2").value = (C.heures || [])[1] || "";
-  $("#r-vues").value = B.vues_min ?? 500000; $("#r-jaime").value = B.jaime_min ?? 10000; $("#r-com").value = B.commentaires_min ?? 1000;
-  $("#r-heures").value = B.heures ?? 72; $("#r-comptes").value = (B.comptes || []).join("\n");
-  const E = (D["buzz.json"] || {}).comptes || {};
-  $("#r-comptes-etat").textContent = Object.keys(E).length ? "Dernier relevé : " + Object.entries(E).map(([k, e]) => `${e.ok ? "🟢" : "🔴"} @${k}`).join("  ") : "";
-  $("#r-style").value = V.style === "classique" ? "classique" : "anime";
+  $("#r-cre-auto").checked = !!C.auto; $("#r-cre-h1").value = (C.heures || [])[0] || ""; $("#r-cre-h2").value = (C.heures || [])[1] || "";
   $("#r-carte-style").value = ["parchemin", "satellite"].includes(V.carte_style) ? V.carte_style : "relief";
   $("#r-voix").value = ["qwen-epique", "qwen-bernard", "qwen-narrateur", "pocket-javert", "qwen-narratrice", "qwen-auteur", "chatterbox-bernard", "kokoro-ff_siwis"].includes(V.voix) ? V.voix : "qwen-epique";
   $("#r-qwen-modele").value = V.qwen_modele === "1.7B" ? "1.7B" : "0.6B"; $("#r-vitesse").value = V.vitesse ?? 0.75;
-  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-carte").checked = V.carte !== false; $("#r-valider").value = String(V.valider_scenario || 0); $("#r-valider-plans").value = String(V.valider_plans ?? 0); $("#r-generiques").checked = !!V.images_generiques; $("#r-citations").checked = V.citations !== false; $("#r-citations-nb").value = String(V.citations_nombre || 12);
+  $("#r-musique").checked = V.musique !== false; $("#r-bruitages").checked = V.bruitages !== false; $("#r-transitions").checked = !!V.transitions; $("#r-valider-plans").value = String(V.valider_plans ?? 0);
   $("#r-chaine").value = P.chaine || ""; $("#r-heures-auto").checked = !!P.heures_auto;
   const MH = (D["stats.json"] || {}).meilleures_heures || [];
   $("#r-heures-stats").textContent = MH.length ? `Meilleures heures d'après tes vidéos : ${MH.join(" et ")}.` : "Les statistiques n'ont pas encore assez de vidéos (2 par heure au moins).";
   $("#r-paralleles").value = C.paralleles ?? 5;
   $("#r-niches").value = (C.niches || []).join(",");
   const Ch = R.chaine || {}; $("#r-nom-chaine").value = Ch.nom || "Curieuse Terre"; $("#r-logo").value = Ch.logo || "logo-curieuse-terre.png";
-  const F = C.formats || {}; $("#r-vf").value = String(F.vrai_faux ?? 3); $("#r-semaine").checked = F.semaine !== false;
-  $("#r-chiffre").value = String(F.chiffre ?? 5); $("#r-region").value = String(F.region ?? 7); $("#r-monde60").checked = F.monde60 !== false;
   $("#r-tags").value = (H.fixes || []).join(" "); $("#r-ntags").value = H.nombre ?? 6;
 }
 $("#form-reglages").onsubmit = e => {
@@ -930,10 +827,8 @@ $("#form-reglages").onsubmit = e => {
     publication: { mode: $("#r-mode").value, auto: $("#r-pub-auto").checked, heures: heures("#r-pub-h1", "#r-pub-h2"), compte: $("#r-compte").value.trim(),
       chaine: $("#r-chaine").value.trim(), heures_auto: $("#r-heures-auto").checked },
     chaine: { nom: $("#r-nom-chaine").value.trim(), logo: $("#r-logo").value },
-    creation: { niches: $("#r-niches").value.split(",").filter(Boolean), paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, series: $("#r-series").checked, heures: heures("#r-cre-h1", "#r-cre-h2"), formats: { vrai_faux: +$("#r-vf").value, semaine: $("#r-semaine").checked, chiffre: +$("#r-chiffre").value, region: +$("#r-region").value, monde60: $("#r-monde60").checked } },
-    buzz: { vues_min: +$("#r-vues").value, jaime_min: +$("#r-jaime").value, commentaires_min: +$("#r-com").value, heures: +$("#r-heures").value,
-      comptes: $("#r-comptes").value.split(/\s+/).map(x => x.replace(/^@/, "")).filter(Boolean) },
-    video: { style: $("#r-style").value, carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, carte: $("#r-carte").checked, valider_scenario: +$("#r-valider").value, valider_plans: +$("#r-valider-plans").value, images_generiques: $("#r-generiques").checked, citations: $("#r-citations").checked, citations_nombre: +$("#r-citations-nb").value },
+    creation: { niches: $("#r-niches").value.split(",").filter(Boolean), paralleles: +$("#r-paralleles").value || 5, auto: $("#r-cre-auto").checked, heures: heures("#r-cre-h1", "#r-cre-h2") },
+    video: { carte_style: $("#r-carte-style").value, voix: $("#r-voix").value, qwen_modele: $("#r-qwen-modele").value, vitesse: +$("#r-vitesse").value, musique: $("#r-musique").checked, bruitages: $("#r-bruitages").checked, transitions: $("#r-transitions").checked, valider_plans: +$("#r-valider-plans").value },
     hashtags: { fixes: $("#r-tags").value.split(/\s+/).filter(Boolean), nombre: +$("#r-ntags").value }
   };
   commande("reglages", "", JSON.stringify(R), "Réglages envoyés au robot (1 à 2 min).");
@@ -1011,15 +906,7 @@ function barre(a) {
     <span class="muted petit">${fini ? "" : `${Math.round(a.pourcent)} % de la vidéo · encore ~${Math.max(1, Math.round(a.reste_s / 60))} min${finPrevue(a)}`}</span></div>
     <div class="barre"><div style="width:${a.pourcent || 0}%"></div></div><div class="muted petit">🤖 machine ${esc(a.machine || "1")} · ${esc(a.titre || "")}</div>
     ${!fini && avStoryboards.has(a._fichier) ? `<a class="btn mini" style="margin-top:6px" href="${lienApercu(`https://raw.githubusercontent.com/${conn().repo}/avancement/sb-${a._fichier}`)}" target="_blank" rel="noopener">👁️ Aperçu 3D (pendant le rendu)</a>` : ""}
-    ${!fini && a.validation === "plans" ? `<div style="margin-top:8px"><button class="btn" style="background:#E0262F;color:#fff" onclick="ouvrirPlanches('${esc(a._fichier)}')">🎬 À toi : voir et valider le story-board</button></div>` : ""}
-    ${!fini && a.validation === "attente" ? `<div style="margin-top:6px"><button class="btn mini" style="background:#1f9d55;color:#fff" onclick="validerScenario('${esc(a._fichier)}', true)">✅ C'est bon, dessine</button>
-      <button class="btn mini" onclick="validerScenario('${esc(a._fichier)}', false)">✏️ Corriger…</button></div>` : ""}</div>`;
-}
-// (04/12) réponse à la pause avant le dessin 3D (réglage « Valider le scénario 3D avant le dessin »)
-function validerScenario(fichier, ok) {
-  const remarque = ok ? "" : (prompt("Qu'est-ce qui ne va pas dans la reconstitution ? (ex. « le camion doit être à gauche »)") || "").trim();
-  if (!ok && !remarque) return;
-  commande("valider_scenario", fichier, JSON.stringify({ ok, remarque }), ok ? "Validé : le dessin commence (1 à 2 min)." : "Remarque envoyée : le robot corrige puis dessine.");
+    ${!fini && a.validation === "plans" ? `<div style="margin-top:8px"><button class="btn" style="background:#E0262F;color:#fff" onclick="ouvrirPlanches('${esc(a._fichier)}')">🎬 À toi : voir et valider le story-board</button></div>` : ""}</div>`;
 }
 // (13/12) STORY-BOARD À VALIDER : une image par phrase, le plan choisi par le réalisateur ; l'auteur garde ou change
 async function ouvrirPlanches(fichier) {
@@ -1108,72 +995,11 @@ function montrer(v) {
   history.replaceState(null, "", "#" + v); window.scrollTo(0, 0);
 }
 $$("nav.tabs button").forEach(b => b.onclick = () => montrer(b.dataset.tab));
-$$("#buzz-filtres button").forEach(b => b.onclick = () => { fBuzz = b.dataset.f; $$("#buzz-filtres button").forEach(x => x.setAttribute("aria-pressed", x === b)); rendreBuzz(); });
 $$("#vid-filtres button").forEach(b => b.onclick = () => { fVid = b.dataset.f; $$("#vid-filtres button").forEach(x => x.setAttribute("aria-pressed", x === b)); rendreVideos(); });
-$("#buzz-maj").onclick = async () => {
-  if (await ordre("buzz.yml", {}, "Recherche lancée : suis son avancement juste en dessous du bouton.")) { buzzDemande = Date.now(); suivreBuzz(); }
-};
-// ---------------- avancement de la RECHERCHE de sujets (04/12, l'auteur : « je ne sais pas si la recherche s'est lancée ») ----
-// Le site lit les tâches « Buzz du moment » de GitHub : en file d'attente, en cours (temps écoulé, barre d'après la durée
-// des dernières recherches, étape en cours), puis terminée (nombre de sujets) ou en échec.
-let buzzDemande = 0, buzzActif = false, buzzMinuteur = 0, buzzFini = null;
-async function suivreBuzz() {
-  clearTimeout(buzzMinuteur);
-  const c = conn(), boite = $("#buzz-av");
-  if (DEMO || !c.repo || !c.token || !boite) return;
-  const h = { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json" };
-  try {
-    const r = await fetch(`https://api.github.com/repos/${c.repo}/actions/workflows/buzz.yml/runs?per_page=10&t=${Date.now()}`, { headers: h });
-    if (!r.ok) throw new Error();
-    const runs = (await r.json()).workflow_runs || [];
-    const duree = x => (new Date(x.updated_at) - new Date(x.run_started_at || x.created_at)) / 1e3;
-    const finies = runs.filter(x => x.status === "completed" && x.conclusion === "success").map(duree).filter(d => d > 30).sort((a, b) => a - b);
-    const typ = finies.length ? finies[Math.floor(finies.length / 2)] : 300;
-    const actif = runs.find(x => x.status !== "completed");
-    const hh = t => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    if (actif) {
-      buzzActif = true; buzzFini = null;
-      let html;
-      if (actif.status !== "in_progress") html = `<b>⏳ Recherche demandée : en attente d'une machine GitHub…</b><div class="barre"><div style="width:2%"></div></div>`;
-      else {
-        const ecoule = (Date.now() - new Date(actif.run_started_at || actif.created_at)) / 1e3;
-        let etape = "";
-        try {
-          const j = await (await fetch(`https://api.github.com/repos/${c.repo}/actions/runs/${actif.id}/jobs`, { headers: h })).json();
-          const st = (j.jobs || [])[0]?.steps || [], en = st.find(x => x.status === "in_progress");
-          if (en) etape = ` · étape ${st.indexOf(en) + 1}/${st.length} : ${esc(en.name)}`;
-        } catch { /* étape inconnue : la barre suffit */ }
-        const pc = Math.min(95, Math.round(100 * ecoule / typ));
-        html = `<b>🔎 Recherche en cours depuis ${Math.max(1, Math.round(ecoule / 60))} min</b> — fin prévue vers ${hh(Date.now() + Math.max(0, typ - ecoule) * 1e3)}
-          <div class="barre"><div style="width:${pc}%"></div></div><div class="muted petit">Le robot lit les comptes TikTok suivis puis l'IA regroupe les vidéos par sujet${etape}</div>`;
-      }
-      boite.innerHTML = html; boite.style.display = "";
-    } else {
-      const der = runs[0];
-      if (buzzActif && der) { buzzFini = der; await charger(); }
-      buzzActif = false;
-      const recent = buzzFini && Date.now() - new Date(buzzFini.updated_at) < 15 * 60e3;
-      if (recent) {
-        const n = (((D || {})["buzz.json"] || {}).sujets || []).length;
-        boite.innerHTML = buzzFini.conclusion === "success"
-          ? `<b>✅ Recherche terminée à ${hh(buzzFini.updated_at)}</b> : ${n} sujet(s) trouvé(s), affichés ci-dessous.`
-          : `<b>❌ La recherche a échoué à ${hh(buzzFini.updated_at)}</b> (${esc(buzzFini.conclusion || "?")}). Relance-la ; si ça recommence, regarde l'onglet 🩺 Santé.`;
-        boite.style.display = "";
-      } else if (Date.now() - buzzDemande < 2 * 60e3) {
-        boite.innerHTML = `<b>📨 Recherche demandée : GitHub la prépare…</b><div class="barre"><div style="width:1%"></div></div>`; boite.style.display = "";
-      } else boite.style.display = "none";
-    }
-  } catch { /* pas de réseau : on réessaie plus tard */ }
-  const vite = buzzActif || Date.now() - buzzDemande < 2 * 60e3;
-  buzzMinuteur = setTimeout(suivreBuzz, document.hidden ? 60e3 : vite ? 8e3 : 45e3);
-}
-suivreBuzz();
-$("#buzz-meilleurs").onclick = () => creer({ nombre: "2" }, "Série de 2 vidéos lancée (environ 15 minutes).");
 $("#sante-maintenant").onclick = () => ordre("sante.yml", {}, "Vérification lancée (environ 10 min).");
-const UNE_SEULE = f => f === "semaine" || f === "monde60";
 function majCreer() {
-  const f = $("#c-format").value, n = UNE_SEULE(f) ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
-  $$("#c-nb button").forEach(b => { b.disabled = UNE_SEULE(f) && b.dataset.n !== "1"; b.setAttribute("aria-pressed", +b.dataset.n === n); });
+  const f = $("#c-format").value, n = Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
+  $$("#c-nb button").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.n === n); });
   $$("#c-fmts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
   const D_ = D || {}, typ = (((D_["sante.json"] || {}).durees || {}).total || 30 * 60), places = Math.max(1, (((D_["reglages.json"] || {}).creation || {}).paralleles) || 5);
   const fin = new Date(Date.now() + Math.ceil(n / places) * typ * 1e3).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
@@ -1193,7 +1019,7 @@ function majCreer() {
 $$("#c-nb button").forEach(b => b.onclick = () => { $("#c-nombre").value = b.dataset.n; majCreer(); });
 $$("#c-fmts button").forEach(b => b.onclick = () => { $("#c-format").value = b.dataset.f; majCreer(); });
 majCreer();
-$("#c-serie").onclick = () => { const f = $("#c-format").value, n = UNE_SEULE(f) ? 1 : Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
+$("#c-serie").onclick = () => { const f = $("#c-format").value, n = Math.max(1, Math.min(10, +$("#c-nombre").value || 1));
   creer({ nombre: String(n), format: f }, `${n} vidéo(s) lancée(s) (environ ${n * 14} minutes).`); };
 $("#c-un").onclick = () => { const t = $("#c-libre").value.trim(), f = $("#c-format").value; if (!t) return toast("Écris d'abord le sujet.");
   creer({ libre: t, format: ["histoire", "et_si"].includes(f) ? f : "histoire" }, "Vidéo lancée (environ 15 minutes)."); };
@@ -1225,8 +1051,6 @@ document.addEventListener("click", async e => {
     catch { toast("Copie impossible ici : sélectionne le texte à la main."); }
     return;
   }
-  if (a === "sujet_creer") return creer({ sujet: id }, "Vidéo lancée sur ce sujet (environ 7 minutes).");
-  if (a === "sujet_ignorer" || a === "sujet_remettre") return commande(a, id);
   if (a === "refaire") {
     creer({ refaire: id, etape: $("#re-" + id).value, remarque: ($("#rm-" + id).value || "").trim().slice(0, 300), origine: "refaire" },
       "Le robot refait la vidéo en corrigeant (environ 20 à 40 min).");
@@ -1306,29 +1130,11 @@ $("#qr_copier").onclick = async () => {
   history.replaceState(null, "", location.pathname);
   setTimeout(() => toast("Clé GitHub installée sur cet appareil ✓"), 400);
 })();
-const VUES = ["buzz", "videos", "creer", "plus", ...SOUS_PLUS];
+const VUES = ["sujets", "videos", "creer", "plus", ...SOUS_PLUS];
 if (VUES.includes(location.hash.slice(1))) montrer(location.hash.slice(1));
 charger().then(() => suivre(false));
 setInterval(() => { if (!document.hidden) charger(); }, 120e3);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-</script>
-<div id="lecteur-tt" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px">
-  <iframe id="lecteur-cadre" title="Vidéo TikTok" allow="autoplay; encrypted-media; fullscreen" style="border:0;border-radius:12px;background:#000;width:min(360px,92vw);height:min(640px,78vh)"></iframe>
-  <div class="rang"><a id="lecteur-lien" class="btn mini" target="_blank" rel="noopener">Ouvrir dans TikTok</a><button class="btn mini" id="lecteur-fermer">✖ Fermer</button></div>
-</div>
-<script>
-// Vidéos d'origine : lecteur officiel de TikTok dans la page (marche sans l'appli ni compte ; le lien direct reste en secours)
-document.addEventListener("click", e => {
-  const a = e.target.closest("a[data-lecteur]");
-  if (!a) return;
-  e.preventDefault();
-  document.getElementById("lecteur-cadre").src = a.dataset.lecteur;
-  document.getElementById("lecteur-lien").href = a.href;
-  document.getElementById("lecteur-tt").style.display = "flex";
-});
-document.getElementById("lecteur-fermer").onclick = () => {
-  document.getElementById("lecteur-tt").style.display = "none"; document.getElementById("lecteur-cadre").src = "about:blank";
-};
 </script>
 </body>
 </html>

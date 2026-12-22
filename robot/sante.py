@@ -1,12 +1,8 @@
 """Santé du robot ET réparation automatique, sans l'aide de l'auteur (workflow sante.yml : chaque nuit, ou bouton du site).
 
-Vérifie : IA gratuites (texte et regard), sources de vidéos libres (YouTube CC, PeerTube, Internet Archive, Wikimedia,
-Vimeo), presse (Bing), Buffer, comptes TikTok suivis, créations des dernières 24 h, durée de chaque étape.
-Répare tout seul :
-- comptes TikTok muets 3 contrôles de suite → mis en pause 7 jours (`buzz.en_pause`), puis réessayés ;
-- sujets restés « en_cours » plus de 6 h ou « echec » (création plantée) → remis en « nouveau » une fois ;
-- vidéos pas encore publiées : l'IA revoit des images de la vidéo ; trop d'images hors sujet, ou vidéo « à vérifier » →
-  REFAITE en corrigeant (robot/refaire.py), 1 fois au plus par vidéo (11/12), 3 réparations par nuit au plus.
+Vérifie : IA gratuites (texte et regard), sources des niches (Wikipédia, frontières de l'époque), Buffer, créations des
+dernières 24 h, durée de chaque étape. Range : doublons, brouillons, fichiers sans vidéo, vieilles archives. Vidéo « à
+vérifier » : refaite en corrigeant, 1 fois au plus, seulement si la création automatique est allumée.
 Résultat : docs/donnees/sante.json (onglet « 🩺 Santé » du site) + journal.
 """
 import datetime
@@ -15,7 +11,6 @@ import re
 import os
 import subprocess
 import sys
-import tempfile
 import urllib.parse
 import urllib.request
 
@@ -77,22 +72,6 @@ def quotas_ia(videos):
 
 
 def verifier_sources():
-    from . import buzz, images, sources
-    if not buzz.actif():                         # (12/12) chaîne passée à ses niches : leurs vraies sources
-        return verifier_sources_niches()
-    tests = [
-        ("Presse (Bing Actualités)", lambda: f"{len(sources.bing('France', n=5))} articles"),
-        ("PeerTube (vidéos libres)", lambda: f"{len(images._cand_peertube('Paris', print))} vidéos"),
-        ("Internet Archive (vidéos libres)", lambda: f"{len(images._cand_archive('Paris', print))} vidéos"),
-        ("Wikimedia Commons", lambda: _json("https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srsearch=Paris&srlimit=1")["query"]["search"][0]["title"]),
-        ("YouTube Creative Commons", lambda: f"{len(images._cand_youtube('Paris', print))} vidéos"),
-    ]
-    if os.environ.get("VIMEO_TOKEN"):
-        tests.append(("Vimeo (vidéos libres)", lambda: f"{len(images._cand_vimeo('Paris', print))} vidéos"))
-    return [_ok(n, f) for n, f in tests]
-
-
-def verifier_sources_niches():
     """(12/12) Sources des niches « l'Histoire en cartes » et « Et si… ? » : pages Wikipédia (français, anglais) et frontières
     de l'époque (historical-basemaps). La presse, les vidéos libres et les comptes TikTok ne servent plus."""
     from . import frontieres, sources
@@ -114,24 +93,6 @@ def verifier_buffer():
     if not os.environ.get("BUFFER_API_KEY"):
         return {"nom": "Buffer", "ok": False, "detail": "pas de clé"}
     return _ok("Buffer", lambda: ", ".join(c["nom"] for c in publier.comptes_tiktok()))
-
-
-def comptes_et_pauses(precedent):
-    """Comptes TikTok : muets à 3 contrôles de suite = pause de 7 jours (réessayés ensuite)."""
-    B = lire("buzz.json") or {}
-    R = reglages()
-    series = dict((precedent or {}).get("comptes_muets") or {})
-    pauses = dict(R["buzz"].get("en_pause") or {})
-    for pseudo, e in (B.get("comptes") or {}).items():
-        series[pseudo] = 0 if e.get("ok") else series.get(pseudo, 0) + 1
-        if series[pseudo] >= 3 and pseudo not in pauses:
-            pauses[pseudo] = iso()
-            noter(f"🩺 Compte @{pseudo} muet 3 fois de suite : mis en pause 7 jours (réessayé ensuite).", "attention")
-    limite = maintenant() - datetime.timedelta(days=7)
-    for pseudo, quand in list(pauses.items()):
-        if datetime.datetime.fromisoformat(quand) < limite:
-            pauses.pop(pseudo); series[pseudo] = 0
-    return series, pauses
 
 
 def durees_moyennes(videos):
@@ -157,37 +118,6 @@ def creations_24h():
     return {"reussies": sum(1 for x in recents if x.get("conclusion") == "success"),
             "ratees": sum(1 for x in recents if x.get("conclusion") == "failure"),
             "en_cours": sum(1 for x in recents if x.get("status") != "completed")}
-
-
-CONSIGNE_AUDIT = """On te montre des images d'une vidéo TikTok d'actualité sur le SUJET donné. Pour chaque image numérotée,
-dis si elle a un rapport avec le sujet (le sujet lui-même, son lieu, ses personnes, son domaine) : "colle" true / false.
-Une image de titre ou de texte compte comme « colle ». Réponds uniquement en JSON :
-{"images": [{"n": numéro, "colle": true/false, "probleme": "…"}]}"""
-
-
-def audit_video(v, journal=print):
-    """Revoit 8 images de la vidéo finie : renvoie la liste des problèmes trouvés (vide = rien à redire)."""
-    with tempfile.TemporaryDirectory() as d:
-        mp4 = os.path.join(d, "v.mp4")
-        req = urllib.request.Request(v["url"], headers={"User-Agent": ROBOT_UA})
-        with urllib.request.urlopen(req, timeout=300) as r, open(mp4, "wb") as f:
-            f.write(r.read())
-        duree = float(v.get("duree") or 60)
-        imgs = []
-        for k in range(8):
-            img = os.path.join(d, f"i{k}.jpg")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{duree * (0.06 + 0.11 * k):.2f}", "-i", mp4,
-                            "-frames:v", "1", "-vf", "scale=432:-2", img])
-            if os.path.exists(img):
-                imgs.append(img)
-        problemes = []
-        for k in range(0, len(imgs), 5):
-            paquet = imgs[k:k + 5]
-            avis, _ = ia.regarder_json(CONSIGNE_AUDIT, f"SUJET : {v.get('sujet') or v['titre']}", paquet, journal=journal)
-            for a in avis.get("images") or []:
-                if a.get("colle") is False:
-                    problemes.append(str(a.get("probleme") or "image hors sujet")[:80])
-        return problemes if len(problemes) >= 2 else []
 
 
 def deja_en_refaire():
@@ -264,11 +194,7 @@ def reparer(journal=print):
             raisons = [l["probleme"] for l in (v.get("controles") or {}).get("lignes") or [] if not l.get("corrige")][:3] or ["à vérifier"]
             etape = "auto"
         else:
-            try:
-                raisons = audit_video(v, journal)
-            except Exception as e:
-                journal(f"  audit de « {v['titre']} » impossible ({str(e)[:80]})")
-            etape = "images"
+            continue
         if not raisons:
             continue
         remarque = "Réparation automatique : " + " ; ".join(raisons)[:250]
@@ -280,21 +206,6 @@ def reparer(journal=print):
         else:
             journal(f"  réparation de « {v['titre']} » non lancée : {r.stderr[-160:]}")
     return faites
-
-
-def debloquer_sujets():
-    """Sujets restés réservés plus de 6 h, ou en échec : remis en jeu (une seule fois pour un échec)."""
-    B = lire("buzz.json") or {"sujets": []}
-    remis = 0
-    for s in B.get("sujets") or []:
-        vieux = False
-        if s.get("statut") == "en_cours" and s.get("reserve_le"):
-            vieux = maintenant() - datetime.datetime.fromisoformat(s["reserve_le"]) > datetime.timedelta(hours=6)
-        if vieux or (s.get("statut") == "echec" and not s.get("deja_remis")):
-            s["statut"] = "nouveau"; s.pop("reserve_le", None)
-            s["deja_remis"] = s.get("deja_remis", False) or not vieux
-            remis += 1
-    return B, remis
 
 
 def reparer_brouillons(journal=print):
@@ -463,22 +374,16 @@ def main():
         if ia.a_cle(f):
             journal(f"  modèles {f} : texte {', '.join(ia.modeles(f)) or 'aucun'} ; images {', '.join(ia.modeles(f, vision=True)) or 'aucun'}")
     ias, sources_, buffer_ = verifier_ia(), verifier_sources(), verifier_buffer()
-    from . import buzz
-    series, pauses = comptes_et_pauses(precedent) if buzz.actif() else ({}, dict(reglages()["buzz"].get("en_pause") or {}))
     videos = (lire("file.json") or {}).get("videos") or []
     # création automatique en pause (27/11 : nouveau style en cours de mise au point) : aucune vidéo refaite toute seule
     en_pause = not (reglages().get("creation") or {}).get("auto", True)
     reparations = [] if "--sans-reparation" in sys.argv or en_pause else reparer(journal)
-    B, remis = debloquer_sujets()
-    B_comptes = (lire("buzz.json") or {}).get("comptes") or {}
     # (audit du 19/12) une IA facultative SANS clé n'est pas « en panne » (zai, cloudflare, cerebras s'affichaient en panne)
     pannes = [x["nom"] for x in ias + sources_ + [buffer_] if not x["ok"] and "pas de clé" not in str(x.get("detail") or "")]
     S = {"maj": iso(), "ia": ias, "sources": sources_, "buffer": buffer_,
-         "comptes": {"lus": sum(1 for e in B_comptes.values() if e.get("ok")), "total": len(B_comptes),
-                     "en_pause": sorted(pauses)},
-         "comptes_muets": series, "durees": durees_moyennes(videos), "creations_24h": creations_24h(),
+         "durees": durees_moyennes(videos), "creations_24h": creations_24h(),
          "quotas": quotas_ia(videos), "premier_coup": premier_coup(videos),
-         "reparations": (reparations + (precedent.get("reparations") or []))[:20], "sujets_remis": remis,
+         "reparations": (reparations + (precedent.get("reparations") or []))[:20],
          "resume": ("✅ Tout fonctionne" if not pannes else "⚠️ En panne : " + ", ".join(pannes))
          + (f" · {premier_coup(videos)['texte']}" if premier_coup(videos)["videos"] else "")}
 
@@ -488,9 +393,6 @@ def main():
         from . import protection
         S["controles_en_avis"] = protection.en_avis(fa)
         ecrire("sante.json", S)
-        R = reglages(); R["buzz"]["en_pause"] = pauses; ecrire("reglages.json", R)
-        if remis:
-            B2, _ = debloquer_sujets(); ecrire("buzz.json", B2)
         F = lire("file.json") or {"videos": []}
         for v in F["videos"]:
             if any(r["id"] == v["id"] for r in reparations):
@@ -501,8 +403,8 @@ def main():
         orphelins = retirer_orphelins(F["videos"])
         if orphelins:
             journal(f"  🧹 {len(orphelins)} miniature(s) / story-board(s) sans vidéo retiré(s) du site")
-        noter(f"🩺 Santé du robot : {S['resume']}" + (f" ; {len(reparations)} vidéo(s) en réparation" if reparations else "")
-              + (f" ; {remis} sujet(s) débloqué(s)" if remis else ""), "info" if not pannes else "attention")
+        noter(f"🩺 Santé du robot : {S['resume']}" + (f" ; {len(reparations)} vidéo(s) en réparation" if reparations else ""),
+              "info" if not pannes else "attention")
     depot.enregistrer(appliquer, "Santé du robot")
 
 

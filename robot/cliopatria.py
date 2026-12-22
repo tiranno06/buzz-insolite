@@ -128,15 +128,6 @@ def etapes(nom, a1, a2, maxi=6):
     return [(x["de"], x["g"]) for x in c]
 
 
-def par_wiki(titre, a):
-    """L'État dont la page Wikipédia (anglaise) est `titre`, présent l'année a (« Mongol_Empire » → « Mongol Empire »)."""
-    t = str(titre or "").replace("_", " ").strip().lower()
-    for x in _vivantes(int(a)):
-        if x["wiki"].replace("_", " ").strip().lower() == t:
-            return x["nom"]
-    return None
-
-
 def wiki_de(nom):
     """Titre de la page Wikipédia ANGLAISE d'un territoire (pour trouver son nom français dans Wikidata)."""
     n = str(nom or "").strip().lower()

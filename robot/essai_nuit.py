@@ -2,8 +2,7 @@
 SANS publier ni ajouter de vidéo sur le site, pour qu'une panne soit trouvée avant les vraies vidéos.
 
 Maillons essayés : tests du code (montage complet compris), voix d'homme (Qwen3 et Chatterbox, 1 phrase), calage des mots
-(Whisper), téléchargement d'une vidéo TikTok d'origine, recadrage et agrandissement (OpenCV), orthographe (LanguageTool),
-IA qui écrit, IA qui voit. Résultat : sante.json → « essai_nuit » (onglet Santé) ; une panne est écrite dans le journal.
+(Whisper), sources des niches (Wikipédia, frontières de l'époque), orthographe (LanguageTool), IA qui écrit, IA qui voit. Résultat : sante.json → « essai_nuit » (onglet Santé) ; une panne est écrite dans le journal.
 """
 import os
 import subprocess
@@ -25,14 +24,14 @@ def _essai(nom, fonction):
 
 
 def main():
-    from . import citations, ia, langue, vision, voix
+    from . import frontieres, ia, langue, sources, voix
     d = tempfile.mkdtemp()
     res = []
 
     def tests():
         env = {k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"}   # les tests n'envoient jamais rien sur GitHub
         try:
-            r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=RACINE, capture_output=True,
+            r = subprocess.run([sys.executable, "outils/tests_rapides.py", "4"], cwd=RACINE, capture_output=True,
                                text=True, timeout=1200, env=env)
         finally:
             # (audit du 19/12) les tests écrivent dans docs/ (fausses miniatures et story-boards) : l'essai de la nuit les
@@ -59,46 +58,14 @@ def main():
     res.append(_essai("Voix d'homme de secours (Chatterbox)", voix_secours))
     res.append(_essai("Calage des mots (Whisper)", lambda: f"{len(voix.mots_entendus(wav))} mots entendus"))
 
-    video = os.path.join(d, "tiktok.mp4")
-
-    def tiktok():
-        stock = (lire("videos_lues.json") or {}).get("videos") or []
-        if not stock:
-            raise RuntimeError("aucune vidéo lue par le relevé du buzz")
-        derniere = None
-        for v in stock[:3]:
-            try:
-                citations.telecharger(v["url"], video)
-                return f"@{v.get('compte')} : {citations._duree(video):.0f} s"
-            except Exception as e:
-                derniere = e
-        raise derniere
-    from . import buzz
-    if buzz.actif():
-        res.append(_essai("Téléchargement d'une vidéo TikTok d'origine", tiktok))
-    else:                                        # (12/12) niches : plus de vidéo d'origine ; sources des niches essayées
-        from . import frontieres, sources
-
-        def niches_sources():
-            a = sources.article_wikipedia("Empire mongol", "fr", maxi=2000, journal=lambda *x: None)
-            if not a:
-                raise RuntimeError("Wikipédia ne répond pas")
-            return f"Wikipédia lue ; {len(frontieres.noms(1279))} territoires sur la carte de 1279"
-        res.append(_essai("Sources des niches (Wikipédia, frontières de l'époque)", niches_sources))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=duration=4:size=1280x720:rate=30",
-                        video], check=False)
-
+    def sources_niches():
+        a = sources.article_wikipedia("Empire mongol", "fr", maxi=2000, journal=lambda *x: None)
+        if not a:
+            raise RuntimeError("Wikipédia ne répond pas")
+        return f"Wikipédia lue ; {len(frontieres.noms(1279))} territoires sur la carte de 1279"
+    res.append(_essai("Sources des niches (Wikipédia, frontières de l'époque)", sources_niches))
     image = os.path.join(d, "image.jpg")
-
-    def opencv():
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "2", "-i", video, "-frames:v", "1", "-vf", "scale=600:-2", image],
-                       check=True, timeout=60)
-        cx = vision.centre_visages(image, video=False)
-        grand = vision.agrandir(image)
-        if grand == image:
-            raise RuntimeError("agrandissement impossible (modèle FSRCNN ou OpenCV)")
-        return f"visage : {cx}, photo agrandie"
-    res.append(_essai("Recadrage et agrandissement (OpenCV)", opencv))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=640x360", "-frames:v", "1", image], check=False)
     res.append(_essai("Orthographe (LanguageTool)", lambda: f"{len(langue.verifier_texte('Les joueur sont rentrés.'))} faute(s) vue(s)"))
     res.append(_essai("IA qui écrit", lambda: ia.demander_json('Réponds en JSON : {"ok": true}', "Essai, réponds en json.",
                                                                max_tokens=200, journal=lambda *a: None)[1]))

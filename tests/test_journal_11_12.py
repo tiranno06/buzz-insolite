@@ -28,12 +28,11 @@ class TestRefaireRefuseNEstPasUnePanne(unittest.TestCase):
 
 
 class TestNosHashtags(unittest.TestCase):
-    def test_hashtags_des_series_jamais_mal_ecrits(self):
+    def test_hashtags_de_la_chaine_jamais_mal_ecrits(self):
         T = _r("texte_propre")
         s = {"phrases": [{"ecrit": "mot " * 50}], "titre": "Netanyahou démissionne"}
-        garde = T.hashtags_propres(["#vraioufauxduvendredi", "#lechiffredulundi", "#souponsexterieures"], s, lambda *_: None)
-        self.assertIn("#vraioufauxduvendredi", garde)
-        self.assertIn("#lechiffredulundi", garde)
+        garde = T.hashtags_propres(["#apprendresurtiktok", "#souponsexterieures"], s, lambda *_: None)
+        self.assertIn("#apprendresurtiktok", garde)
         self.assertNotIn("#souponsexterieures", garde)
 
 
@@ -100,7 +99,7 @@ class TestPublication(unittest.TestCase):
     def video(self, **kw):
         v = dict(id="essai-pub", titre="Essai", statut="a_verifier", duree=64, description="Un fait 👀", texte=[
             "Vrai ou faux ? Netanyahou quitte le pouvoir.", "C'est vrai !", "Il dirigeait le pays.", "Et toi, tu en penses quoi ?"],
-            hashtags=["#vraioufauxduvendredi", "#netanyahou", "#israel"], url="https://exemple.org/v.mp4",
+            hashtags=["#apprendresurtiktok", "#netanyahou", "#israel"], url="https://exemple.org/v.mp4",
             ecrans_total=3, ecrans_illustres=3, controles={})
         v.update(kw)
         return v
@@ -112,8 +111,7 @@ class TestPublication(unittest.TestCase):
 
     def test_vieux_faux_blocages_leves(self):
         v = self.video(regles_non_respectees=["2 questions dans la vidéo (une seule, à la fin)",
-                                              "une seule question, à la fin (phrase 4)",
-                                              "hashtag(s) mal écrit(s) : #vraioufauxduvendredi"])
+                                              "une seule question, à la fin (phrase 4)"])
         self.assertEqual(self.bloque(v), [])
 
     def test_quand_meme_ne_bloque_pas_sur_la_presentation(self):

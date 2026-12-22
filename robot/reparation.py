@@ -170,7 +170,7 @@ def _chronologie_sure(script, i, nouveau):
 
 def appliquer(script, reparations, articles, tour, journal=print):
     """Répare. Renvoie (phrases dont le texte a changé, la scène 3D a-t-elle changé, une phrase a-t-elle été retirée)."""
-    from . import coherence, regles
+    from . import regles
     textes, scene, retiree = set(), False, False
     ph = script["phrases"]
     from . import explication
@@ -183,10 +183,8 @@ def appliquer(script, reparations, articles, tour, journal=print):
             # la planche de motion design de la phrase est refaite d'après son texte
             scene |= explication.refaire_planches(script, {k}, journal)
             continue
-        if nature == "image" and k is not None and script.get("animation"):
-            scene |= bool(coherence.garde(script, f"réparation de l'image de la phrase {k + 1}", lambda k=k, raison=raison:
-                                          controle.corriger_anime(script, {k: (raison, "anime")}, tour, journal), journal))
-            continue
+        if nature == "image" and k is not None:
+            continue                                       # carte de l'Histoire : rien à refaire phrase par phrase
         if k is None:
             if nature == "texte":                          # défaut de texte sans phrase : la phrase hors sujet est cherchée
                 hs = regles.hors_sujet(ph, articles, script) if articles else []
@@ -202,7 +200,7 @@ def appliquer(script, reparations, articles, tour, journal=print):
             textes.add(k)
             if motion:                                     # la planche suit le nouveau texte (jamais l'ancienne image)
                 scene |= explication.refaire_planches(script, {k}, journal)
-        elif 0 < k < len(ph) - 1 and (not coherence.phrase_essentielle(ph[k]["ecrit"]) or tour >= 1) \
+        elif 0 < k < len(ph) - 1 and (not protection.protegee(script, k) or tour >= 1) \
                 and protection.peut_retirer(script, k, "chef", raison, articles, journal):
             journal(f"  🔧 phrase {k + 1} retirée ({raison[:60]}) : « {ph[k]['ecrit'][:70]} »")
             commun.retirer_phrase(script, k)

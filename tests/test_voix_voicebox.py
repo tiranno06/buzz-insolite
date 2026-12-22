@@ -67,16 +67,6 @@ class TestVoixVoicebox(unittest.TestCase):
 class TestValidationScenario(unittest.TestCase):
     """(04/12, proposition E) pause facultative avant le dessin 3D : jamais bloquante hors des machines GitHub."""
 
-    def test_sans_github_pas_de_pause(self):
-        from robot import avancement
-        self.assertIsNone(avancement.attendre_validation(15, lambda *a: None))
-
-    def test_reglage_borne(self):
-        from unittest import mock
-        from robot import commande
-        with mock.patch.object(commande, "ecrire") as e, mock.patch.object(commande, "noter"):
-            commande.appliquer_reglages({"video": {"valider_scenario": 999}})
-            self.assertEqual(e.call_args[0][1]["video"]["valider_scenario"], 60)
 
     def test_ordre_refuse_un_nom_bizarre(self):
         from unittest import mock

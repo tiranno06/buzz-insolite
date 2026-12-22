@@ -13,7 +13,6 @@ Le chiffrement : AES-GCM (bibliothèque « cryptography »), clé de 32 octets t
 """
 import base64
 import hashlib
-import io
 import json
 import os
 import subprocess

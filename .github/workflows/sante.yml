@@ -28,7 +28,6 @@ jobs:
       SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}   # facultatif (compte SANS carte bancaire)
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-      VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -48,9 +47,5 @@ jobs:
       - name: Installer les outils
         run: |
           uv pip install --system -q "Pillow>=11,<14" "numpy<3" || pip install -q "Pillow>=11,<14" "numpy<3"
-          uv pip install --system -q -U "yt-dlp[default]" || pip install -q -U yt-dlp
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
       - name: Vérifier, réparer, écrire la santé
         run: python -m robot.sante

@@ -60,9 +60,6 @@ def _feminin(mot):
 # lettre. Chiffres romains, siècles, ères et intervalles d'années mis en mots AVANT les nombres (les sous-titres gardent
 # l'écriture d'origine : seule la voix change).
 ROMAINS = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
-ORDINAUX = {1: "premier", 2: "deuxième", 3: "troisième", 4: "quatrième", 5: "cinquième", 9: "neuvième"}
-
-
 def romain(s):
     """Valeur d'un chiffre romain bien formé (« XIV » → 14), sinon None."""
     if not s or not re.fullmatch(r"M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})", s):

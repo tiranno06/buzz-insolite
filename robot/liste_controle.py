@@ -1,4 +1,4 @@
-"""Liste de contrôle COMPLÈTE de la 3D, du motion design, de l'habillage et du texte (06/12, après la vidéo Fort Hood ;
+"""Liste de contrôle du motion design, de l'habillage et du texte (06/12, après la vidéo Fort Hood ;
 l'auteur : « une multitude de listes complètes de tests et de règles pour qu'il n'y ait plus le moindre problème dans les
 créations 3D et motion design »).
 
@@ -32,43 +32,22 @@ CONTROLES = [
     ("motion_superposees", "motion", "deux animations au même moment ou qui se suivent du même côté (l'une cache l'autre)",
                                      "Fort Hood, 06/12", True),
     ("motion_vide", "motion", "animation sans titre, sans nom, sans chiffre ni point (un cadre vide)", "Fort Hood, 06/12", True),
-    ("etiquette_doublon", "motion", "la même étiquette deux fois dans la même scène", "Fort Hood, 06/12", True),
     ("chiffre_absent", "motion", "chiffre affiché qui n'est dit dans aucune phrase de sa scène", "Nvidia r5, 06/12", True),
-    # ---- 3D
-    ("repere_incomplet", "3d", "nom d'une personne coupé (« le juge federal Anthony ») ou sans ses accents : nom complet du texte",
-                               "Fort Hood, 06/12", True),
-    ("personne_absente", "3d", "juge, président, ministre, avocat… debout sur le lieu de l'événement alors qu'il agit ailleurs",
-                               "Fort Hood, 06/12", True),
-    ("paralyse_marche", "3d", "personne paralysée (le texte le dit) qui marche ou court", "Fort Hood, 06/12", True),
-    ("scene_3d_vide", "3d", "reconstitution 3D où presque rien ne se passe (figurines immobiles) : le sujet aurait dû être en "
-                            "motion design", "Fort Hood, 06/12", False),
-    ("style_inadapte", "3d", "récit surtout judiciaire (moins de 30 % de phrases physiques) fait en 3D", "Fort Hood, 06/12", False),
     # ---- habillage (bandeau du haut, carte, question, mentions)
     ("date_tronquee", "habillage", "lieu et date coupés au milieu d'un nombre (« DÉCEMBRE 202 »)", "Fort Hood, 06/12", True),
     ("jour_faux", "habillage", "jour de la semaine qui ne correspond pas à la date (« SAMEDI 6 DÉCEMBRE 2026 » = dimanche)",
                                "Fort Hood, 06/12", True),
-    ("lieu_faux", "habillage", "épingle de carte sur un mois, un jour ou un mot courant (« October »)", "Fort Hood, 06/12", True),
     ("question_double", "habillage", "carte finale « Et toi ? » puis la question qui recommence par « Et toi, »", "Fort Hood, 06/12", True),
     ("mention_longue", "habillage", "mention du bas trop longue pour une ligne (elle chevauchait la source)", "Fort Hood, 06/12", True),
     # ---- texte
     ("faux_ami", "texte", "traduction fausse d'un mot anglais des articles (« firing squad » → « fusillade »)", "Fort Hood, 06/12", True),
     ("motif_invente", "texte", "une raison inventée (« pour éviter un scandale ») absente des articles", "Fort Hood, 06/12", True),
-    ("hashtag_leger", "texte", "#insolite, #buzz, #drole sur un drame, un procès ou une exécution", "Fort Hood, 06/12", True),
     ("famille_douteuse", "texte", "famille du sujet que les mots du texte ne soutiennent pas (procès classé « animal »)",
                                   "Fort Hood, 06/12", True),
-    ("commentaires_lecteurs", "sources", "commentaires des lecteurs lus comme l'article (« No sympathy for the Devil. Rigo »)",
-                                         "Fort Hood, 06/12", True),
 ]
-# ---- À L'ESSAI (06/12, plan « tout intégrer ») : tirés des grandes bases publiques (ConceptNet, ATOMIC, tailles réelles,
-# Natural Earth, déontologie de la BBC). Ils SIGNALENT seulement (avis au journal et dans `script["_avis"]`) ; un contrôle
+# ---- À L'ESSAI (06/12) : tirés de bases publiques (Natural Earth, IRIS, Grammalecte). Ils SIGNALENT seulement (avis au journal et dans `script["_avis"]`) ; un contrôle
 # ne devient bloquant que lorsque l'auteur l'a validé après plusieurs vidéos : Réglages → `controles.valides` (liste de codes).
 CONTROLES += [
-    ("bon_sens_lieu", "3d", "objet jamais vu dans ce décor par les bases de bon sens (bateau dans le désert, poisson sur "
-                            "l'autoroute) : souvent une erreur de décor, parfois l'insolite du jour", "essai 06/12", False),
-    ("bon_sens_action", "3d", "action que les bases disent impossible pour cet objet (« un cochon ne vole pas »)", "essai 06/12", False),
-    ("taille_irreelle", "3d", "objet fabriqué pièce par pièce plus grand ou plus petit que dans la réalité", "essai 06/12", False),
-    ("reconstitution_non_signalee", "habillage", "scène 3D sans la mention « Reconstitution » (BBC, Ofcom : ne pas tromper)",
-                                                 "essai 06/12", False),
     ("territoire_dispute", "texte", "territoire disputé (Natural Earth) présenté comme appartenant à un pays : dire "
                                     "« contrôlé par… », « revendiqué par… »", "essai 06/12", False),
     # vidéo finie (qualite_video.py)
@@ -81,7 +60,7 @@ CONTROLES += [
 ]
 CODES = {c[0] for c in CONTROLES}
 BLOQUANTS = {c[0] for c in CONTROLES if c[4]}
-EN_ESSAI = {"bon_sens_lieu", "bon_sens_action", "taille_irreelle", "reconstitution_non_signalee", "territoire_dispute",
+EN_ESSAI = {"territoire_dispute",
             "epilepsie", "ecran_noir", "lecture_rapide", "fin_de_ligne", "grammalecte", "texte_chevauche"}
 
 
@@ -392,34 +371,6 @@ def sans_motif(phrase, motif):
     return re.sub(r",\s*\.$", ".", u)
 
 
-# ---------------------------------------------------------------------------------------------- noms des personnes
-def nom_complet(texte, phrases_txt):
-    """« le juge federal Anthony » → « le juge fédéral Anthony Mattivi » : accents repris du texte dit, prénom complété par le
-    nom de famille qui le suit dans le texte."""
-    u = str(texte or "")
-    if not u:
-        return u
-    mots_src = re.findall(r"[A-Za-zÀ-ÿ'’-]+", phrases_txt)
-    accents = {}
-    for w in mots_src:
-        if _plat(w) != w.lower():
-            accents.setdefault(_plat(w), w)
-
-    def accent(m):
-        w = m.group(0)
-        v = accents.get(w.lower()) if w.lower() == _plat(w) else None
-        if not v:
-            return w
-        return v.upper() if w.isupper() and len(w) > 1 else (v[:1].upper() + v[1:] if w[:1].isupper() else v[:1].lower() + v[1:])
-    u = re.sub(r"[A-Za-zÀ-ÿ'’-]+", accent, u)
-    dernier = re.search(r"([A-ZÀ-Ý][a-zà-ÿ'’-]+)\s*$", u)
-    if dernier:
-        suite = re.search(re.escape(dernier.group(1)) + r"\s+([A-ZÀ-Ý][a-zà-ÿ'’-]{2,})", phrases_txt)
-        if suite and suite.group(1) not in u and _plat(suite.group(1)) not in PETITS:
-            u = u.rstrip() + " " + suite.group(1)
-    return u
-
-
 # ---------------------------------------------------------------------------------------------- contrôle
 def _sc_phrase_txt(sc, ph):
     return " ".join(ph[k] for k in sc.get("phrases") or [] if isinstance(k, int) and 0 <= k < len(ph))
@@ -475,38 +426,6 @@ def verifier(script, articles=None):
             ajoute("motion_superposees", min(kb), "deux animations sur la même phrase", scene=j2)
         elif any(abs(x - y) == 1 for x in ka for y in kb) and (a.get("cote") or "droite") == (b.get("cote") or "droite"):
             ajoute("motion_superposees", min(kb), "deux animations qui se suivent du même côté", scene=j2)
-    for j, sc in enumerate(scenes):
-        etq = [(_plat(e if isinstance(e, str) else e.get("texte", ""))) for e in sc.get("etiquettes") or []]
-        if len(set(x for x in etq if x)) < len([x for x in etq if x]):
-            ajoute("etiquette_doublon", (sc.get("phrases") or [None])[0], "même étiquette deux fois", scene=j)
-    # ---- 3D
-    from . import physique as P
-    k_par = P.phrase_paralysie(ph)
-    for j, sc in enumerate(scenes):
-        if sc.get("type") != "3d":
-            continue
-        objets = [o for o in sc.get("objets") or [] if isinstance(o, dict)]
-        for r in sc.get("reperes") or []:
-            if isinstance(r, dict) and r.get("texte") and nom_complet(r["texte"], tout) != r["texte"]:
-                ajoute("repere_incomplet", r.get("phrase"), f"repère « {r['texte']} » : nom incomplet ou sans accents", scene=j)
-        if sc.get("decor") not in ("interieur", "tribunal"):
-            for o in objets:
-                acts = {a.get("faire") for a in sc.get("actions") or [] if isinstance(a, dict) and a.get("objet") == o.get("id")}
-                if o.get("type") in P.HUMAINS and P.absent_du_lieu(o) and acts <= {"parler", "apparaitre", "avancer"}:
-                    ajoute("personne_absente", None, f"« {o.get('role') or o.get('id')} » n'était pas sur le lieu", scene=j)
-        if k_par is not None:
-            actions = [a for a in sc.get("actions") or [] if isinstance(a, dict)]
-            qui = P.personne_paralysee(objets, actions, ph, k_par) if objets else None
-            if qui and any(a.get("objet") == qui and a.get("faire") in P.MARCHE and (sc.get("accroche") or int(a.get("phrase") or 0) >= k_par)
-                           for a in actions):
-                ajoute("paralyse_marche", k_par, f"« {qui} » est paralysé mais marche", scene=j)
-        fortes = [a for a in sc.get("actions") or [] if isinstance(a, dict) and a.get("faire") not in ("parler", "apparaitre", "avancer")]
-        if objets and all(o.get("type") in P.HUMAINS + ("batiment",) for o in objets) and not fortes and len(sc.get("phrases") or []) >= 3:
-            ajoute("scene_3d_vide", (sc.get("phrases") or [None])[0], "reconstitution où presque rien ne bouge", scene=j)
-    if any(sc.get("type") == "3d" for sc in scenes):
-        from . import explication as EX
-        if script.get("famille") in EX.JUDICIAIRES and EX.part_physique(ph) <= EX.PART_PHYSIQUE_MAX:
-            ajoute("style_inadapte", None, f"récit judiciaire ({EX.part_physique(ph):.0%} de phrases physiques) fait en 3D")
     # ---- habillage
     ld = str(anim.get("lieu_date") or "")
     if date_tronquee(ld):
@@ -514,10 +433,6 @@ def verifier(script, articles=None):
     jf = jour_faux(ld)
     if jf:
         ajoute("jour_faux", None, f"« {ld} » : ce jour-là est un {jf[1]}, pas un {jf[0]}")
-    from .osm import lieu_valable
-    reel = anim.get("reel") if isinstance(anim.get("reel"), dict) else None
-    if reel and reel.get("nom") and not lieu_valable(reel["nom"]):
-        ajoute("lieu_faux", None, f"épingle sur « {reel['nom']} », qui n'est pas un lieu")
     for j, sc in enumerate(scenes):
         if sc.get("type") == "question" and re.match(r"\s*et toi\b", str(sc.get("texte") or ""), re.I) \
                 and not (sc.get("titre") and not re.match(r"\s*et toi", sc["titre"], re.I)):
@@ -532,14 +447,6 @@ def verifier(script, articles=None):
             mo = motif_invente(p, art)
             if mo and 0 < i < len(ph) - 1:
                 ajoute("motif_invente", i, f"écran {i + 1} : raison absente des articles (« {mo} »)", motif=mo)
-        for a in articles or []:
-            if isinstance(a, dict) and commentaires(a.get("texte")):
-                ajoute("commentaires_lecteurs", None, f"article de {a.get('media') or a.get('source') or '?'} : commentaires de lecteurs")
-                break
-    if grave:
-        legers = [h for h in (script.get("hashtags") or []) if hashtag_leger(h)]
-        if legers:
-            ajoute("hashtag_leger", None, f"hashtag(s) léger(s) sur un sujet grave : {' '.join(legers)}")
     pb += essais(script, scenes, ph)
     from . import familles
     if script.get("famille") and familles.famille_verifiee(script["famille"], script) != script["famille"]:
@@ -551,10 +458,6 @@ def verifier(script, articles=None):
 MENTION_MAX = 110
 
 # ---------- contrôles à l'essai ----------
-# noms des sujets d'objets fabriqués → type de la table des tailles (« barrière » fabriquée = barrière)
-NOMS_TAILLES = {"bus": "bus", "camion": "camion", "voiture": "voiture", "maison": "maison", "train": "train", "bateau": "bateau",
-                "arbre": "arbre", "poteau": "poteau", "conteneur": "conteneur", "cuve": "cuve", "eolienne": "eolienne",
-                "lampadaire": "lampadaire", "panneau": "panneau", "wagon": "wagon_citerne"}
 # un territoire disputé « possédé » : appartient à, fait partie de, territoire russe / chinois…, province de
 POSSESSION = re.compile(r"\b(?:appartien\w*|fait partie d|font partie d|(?:territoire|province|region|ile|iles) "
                         r"(?:russe|ukrainien\w*|chinois\w*|indien\w*|pakistanais\w*|marocain\w*|israelien\w*|syrien\w*|"
@@ -604,47 +507,11 @@ def territoire_possede(phrase):
 
 
 def essais(script, scenes, ph):
-    """Contrôles à l'essai (bon sens, tailles, mention, territoires) : jamais bloquants tant qu'ils ne sont pas validés."""
-    from . import bon_sens as BS
-    from . import physique as P
+    """Contrôles à l'essai (grammaire, territoires disputés) : jamais bloquants tant qu'ils ne sont pas validés."""
     out = []
 
     def ajoute(regle, ecran, message, **kw):
         out.append(dict(regle=regle, ecran=ecran, message=message + " (contrôle à l'essai)", bloquant=bloquant(regle), **kw))
-    for j, sc in enumerate(scenes):
-        if sc.get("type") != "3d":
-            continue
-        decor, vus = sc.get("decor"), set()
-        for o in sc.get("objets") or []:
-            if not isinstance(o, dict):
-                continue
-            t = o.get("type")
-            if t in vus:
-                continue
-            vus.add(t)
-            if BS.inhabituel(t, decor):
-                ajoute("bon_sens_lieu", None, f"{t} dans le décor « {decor} » : jamais vu ensemble par les bases", scene=j)
-            for a in sc.get("actions") or []:
-                if isinstance(a, dict) and a.get("objet") == o.get("id") and BS.ne_peut_pas(t, a.get("faire")) \
-                        and (P.PEUT.get(a.get("faire")) is None or P.PEUT[a.get("faire")](t)):
-                    ajoute("bon_sens_action", a.get("phrase"), f"{t} qui doit « {a.get('faire')} » : impossible d'après les bases", scene=j)
-                    break
-            if t == "sur_mesure":
-                nom = _plat(o.get("nom") or o.get("role") or o.get("id"))
-                cle = next((v for k, v in NOMS_TAILLES.items() if re.search(r"\b" + k, nom)), None)
-                pieces = [p for p in o.get("pieces") or [] if isinstance(p, dict) and isinstance(p.get("taille"), list)
-                          and isinstance(p.get("pos"), list) and len(p["taille"]) == 3 and len(p["pos"]) == 3]
-                if cle and pieces:
-                    try:
-                        xs = [p["pos"][0] - p["taille"][0] / 2 for p in pieces] + [p["pos"][0] + p["taille"][0] / 2 for p in pieces]
-                        zs = [p["pos"][2] - p["taille"][2] / 2 for p in pieces] + [p["pos"][2] + p["taille"][2] / 2 for p in pieces]
-                        msg = BS.taille_fausse(cle, round(max(max(xs) - min(xs), max(zs) - min(zs)), 1), marge=0.5)
-                    except (TypeError, ValueError):
-                        msg = None
-                    if msg:
-                        ajoute("taille_irreelle", None, msg, scene=j)
-        if not sc.get("sans_habillage") and sc.get("mention") is not None and "reconstitution" not in _plat(sc.get("mention")):
-            ajoute("reconstitution_non_signalee", (sc.get("phrases") or [None])[0], "scène 3D sans la mention « Reconstitution »", scene=j)
     from . import grammalecte_fr as GR
     gc = GR.correcteur()
     for i, p in enumerate(ph):
@@ -655,12 +522,6 @@ def essais(script, scenes, ph):
             ajoute("territoire_dispute", i, f"écran {i + 1} : « {tp[0]} » est un territoire disputé ({tp[1]}) : "
                                             f"dire « contrôlé par… » ou « revendiqué par… »")
     return out
-
-
-def commentaires(texte):
-    """Vrai si un texte d'article contient la section des commentaires des lecteurs."""
-    from .sources import DEBUT_COMMENTAIRES
-    return any(DEBUT_COMMENTAIRES.search(l) for l in str(texte or "").split("\n"))
 
 
 # ---------------------------------------------------------------------------------------------- réparations sûres
@@ -693,12 +554,6 @@ def nettoyer(script, articles=None, journal=print):
     scenes = _scenes(script)
     grave = est_grave(script)
     from .affichage import couper_au_mot
-    # ---- sources : commentaires des lecteurs retirés
-    from .sources import sans_commentaires
-    for a in articles or []:
-        if isinstance(a, dict) and commentaires(a.get("texte")):
-            a["texte"] = "\n".join(sans_commentaires(str(a["texte"]).split("\n")))
-            faits.append(f"commentaires de lecteurs retirés ({a.get('media') or '?'})")
     # ---- texte : faux amis, raisons inventées
     if art.strip():
         for i, p in enumerate(script.get("phrases") or []):
@@ -716,11 +571,6 @@ def nettoyer(script, articles=None, journal=print):
                 textes.add(i)
         ph = _phrases(script)
         tout = " ".join(ph)
-    # ---- hashtags et famille
-    if grave and script.get("hashtags"):
-        h = [x for x in script["hashtags"] if not hashtag_leger(x)]
-        if h != script["hashtags"]:
-            faits.append("hashtags légers retirés d'un sujet grave"); script["hashtags"] = h
     from . import familles
     if script.get("famille"):
         f = familles.famille_verifiee(script["famille"], script)
@@ -734,15 +584,6 @@ def nettoyer(script, articles=None, journal=print):
     nouveau = corriger_date(couper_au_mot(ld, 48), tout + " " + art)
     if nouveau != ld:
         faits.append(f"lieu et date « {ld} » → « {nouveau} »"); anim["lieu_date"] = nouveau
-    from .osm import lieu_valable
-    reel = anim.get("reel") if isinstance(anim.get("reel"), dict) else None
-    if reel and reel.get("nom") and not lieu_valable(reel["nom"]):
-        faits.append(f"épingle « {reel['nom']} » retirée (ce n'est pas un lieu)"); anim.pop("reel", None)
-        for sc in scenes:
-            for pt in sc.get("points") or []:
-                if isinstance(pt, dict) and pt.get("nom") == reel["nom"]:
-                    pt["nom"] = (anim.get("lieu") or {}).get("nom") if isinstance(anim.get("lieu"), dict) else ""
-            sc.pop("reel", None)
     for sc in scenes:
         if sc.get("type") == "question" and isinstance(sc.get("texte"), str) and re.match(r"\s*et toi\b", sc["texte"], re.I) \
                 and not (sc.get("titre") and not re.match(r"\s*et toi", sc["titre"], re.I)):
@@ -756,40 +597,6 @@ def nettoyer(script, articles=None, journal=print):
                 k = next((i for i, m in enumerate(morceaux) if re.search(r"plan simplifi|approximati|illustration", m, re.I)), None)
                 morceaux.pop(k if k is not None else 0)
             sc["mention"] = " · ".join(morceaux); faits.append("mention du bas raccourcie à une ligne")
-    # ---- 3D : noms complets, personnes absentes, paralysé (les règles physiques le font aussi : ici pour toute réalisation)
-    from . import physique as P
-    k_par = P.phrase_paralysie(ph)
-    for sc in scenes:
-        if sc.get("type") != "3d":
-            continue
-        for r in sc.get("reperes") or []:
-            if isinstance(r, dict) and r.get("texte"):
-                n = nom_complet(r["texte"], tout)
-                if n != r["texte"]:
-                    faits.append(f"repère « {r['texte']} » → « {n} »"); r["texte"] = n
-        for o in sc.get("objets") or []:
-            if isinstance(o, dict) and isinstance(o.get("role"), str) and o["role"]:
-                n = nom_complet(o["role"], tout)
-                if n != o["role"]:
-                    o["role"] = n
-        objets = [o for o in sc.get("objets") or [] if isinstance(o, dict)]
-        actions = [a for a in sc.get("actions") or [] if isinstance(a, dict)]
-        if sc.get("decor") not in ("interieur", "tribunal"):
-            for o in list(objets):
-                acts = {a.get("faire") for a in actions if a.get("objet") == o.get("id")}
-                if o.get("type") in P.HUMAINS and P.absent_du_lieu(o) and acts <= {"parler", "apparaitre", "avancer"}:
-                    objets.remove(o)
-                    actions = [a for a in actions if a.get("objet") != o.get("id") and a.get("cible") != o.get("id")]
-                    sc["reperes"] = [r for r in sc.get("reperes") or [] if not (isinstance(r, dict) and r.get("objet") == o.get("id"))]
-                    faits.append(f"« {o.get('role') or o.get('id')} » retiré de la scène (il n'était pas sur le lieu)")
-        if k_par is not None and objets:
-            qui = P.personne_paralysee(objets, actions, ph, k_par)
-            avant = len(actions)
-            actions = [a for a in actions if not (a.get("objet") == qui and a.get("faire") in P.MARCHE
-                                                  and (sc.get("accroche") or int(a.get("phrase") or 0) >= k_par))]
-            if len(actions) < avant:
-                faits.append(f"« {qui} » est paralysé : il ne marche plus")
-        sc["objets"], sc["actions"] = objets, actions
     # ---- motion design
     motions = [sc for sc in scenes if sc.get("type") == "motion"]
     emojis_pris = []
@@ -825,7 +632,7 @@ def nettoyer(script, articles=None, journal=print):
         if e:
             emojis_pris.append(e)
     # deux animations sur la même phrase : la 2e part ; deux qui se suivent : de part et d'autre de l'écran
-    garde, cote = [], "droite"
+    garde = []
     for sc in scenes:
         if sc.get("type") != "motion":
             garde.append(sc); continue
@@ -841,15 +648,6 @@ def nettoyer(script, articles=None, journal=print):
         garde.append(sc)
     if len(garde) != len(scenes):
         anim["scenes"] = garde
-    for sc in anim.get("scenes") or []:
-        etq, vus_ = [], set()
-        for e in sc.get("etiquettes") or []:
-            cle = _plat(e if isinstance(e, str) else (e or {}).get("texte", ""))
-            if cle and cle in vus_:
-                faits.append("étiquette en double retirée"); continue
-            vus_.add(cle); etq.append(e)
-        if sc.get("etiquettes"):
-            sc["etiquettes"] = etq
     _journal(journal, faits)
     return len(faits), textes
 

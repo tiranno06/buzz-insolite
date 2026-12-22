@@ -21,59 +21,6 @@ from . import ia
 from . import motion as MO
 from .coherence import question_finale
 
-FAMILLES_3D = {"accident", "incendie_explosion", "catastrophe"}      # (11/12) les seules familles en reconstitution 3D
-FAMILLES_MOTION = {"proces", "decision", "economie", "techno", "science_espace", "sante", "record", "disparition", "celebrite"}
-PHYSIQUE = re.compile(r"accident|collision|percut|renvers|explos|incendi|en feu|flammes|brasier|s[ée]isme|inond|naufrag|"
-                      r"d[ée]raill|crash|s'est [ée]cras|effondr|fusillade|tornade|ouragan|temp[êe]te|[ée]ruption", re.I)
-# (06/12, Nvidia r5 faite en 3D à cause de « les démocrates pourraient le RENVERSER dès janvier ») : un mot physique employé au
-# sens FIGURÉ ne compte pas. Sens figuré = le mot est suivi ou précédé de ce qui n'est pas un objet physique.
-FIGURES = [
-    # renverser un gouvernement, un président, la tendance ; « le / la / les renverser » sans véhicule dans la phrase
-    (r"renvers", r"renvers\w*\s+(?:le |la |les |l['’]|un |une |ce |cette |son |sa |ses )?(?:gouvernement|r[ée]gime|pouvoir|"
-                 r"pr[ée]sident|premier ministre|majorit[ée]|tendance|situation|vapeur|d[ée]cision|vote|jugement|arr[êe]t|"
-                 r"verdict|rapport de force|alliance|dirigeant|patron|chef|direction|conseil|ordre)|renversement de (?:situation|"
-                 r"tendance|majorit[ée]|alliance|pouvoir|r[ée]gime)|(?:pourrai\w*|veu\w*|tent\w*|cherch\w*|voul\w*|peu\w*|"
-                 r"risqu\w*|afin de|pour) (?:le |la |les |l['’])renvers"),
-    (r"explos", r"explos\w*\s+(?:des |les |de |du |la |le )?(?:ventes|prix|cours|chiffres?|records?|compteurs?|audiences?|"
-                r"bourse|demande|nombre|factures?|co[ûu]ts?|budgets?|b[ée]n[ée]fices?|actions?|valorisation|abonn|vues|"
-                r"dettes?|loyers?|tarifs?|commandes?|d[ée]penses?|recettes?|profits?|revenus?|chiffre d['’]affaires)|"
-                r"(?:ventes|prix|cours|chiffres?|records?|audiences?|bourse|demande|co[ûu]ts?|b[ée]n[ée]fices?|actions?|"
-                r"valorisation|vues|dettes?|loyers?|tarifs?|commandes?|d[ée]penses?|recettes?|profits?|revenus?)\s+(?:\S+\s+){0,3}explos"),
-    (r"effondr", r"(?:march[ée]s?|bourse|actions?|cours|titre|ventes|prix|monnaie|devise|euro|dollar|bitcoin|cote|popularit[ée]|"
-                 r"audiences?|chiffre|confiance|natalit[ée]|r[ée]gime|empire|syst[èe]me|valeur|valorisation|indice|"
-                 r"[ée]conomie|march[ée])\s+(?:\w+\s+){0,2}(?:s['’])?(?:est |se |s['’]|a )?\s*effondr|effondrement (?:des |du |de la |de l['’])"
-                 r"(?:march|bours|action|cours|vente|prix|monnaie|confiance|natalit|r[ée]gime|empire|syst|valeur|[ée]conomie)"),
-    (r"crash", r"crash (?:boursier|financier|de la bourse|des march|du bitcoin|des cryptos?)|krach"),
-    (r"temp[êe]te", r"temp[êe]te (?:politique|m[ée]diatique|diplomatique|financi[èe]re|boursi[èe]re|judiciaire|de critiques|"
-                   r"d['’]indignation|sur les r[ée]seaux|dans un verre)"),
-    (r"incendi", r"incendiaires?|propos incendi|incendier (?:la toile|les r[ée]seaux)"),
-    (r"flammes", r"(?:descendu|descend\w*|mis|met) en flammes|feu et (?:à )?flammes"),
-    (r"en feu", r"(?:bourse|march[ée]|r[ée]seaux|toile|salle|public|stade) (?:\w+ )?en feu"),
-    (r"[ée]ruption", r"[ée]ruption cutan|[ée]ruption de (?:col[èe]re|joie)"),
-    (r"inond", r"inond\w* (?:le march|les r[ée]seaux|la toile|de (?:messages|commentaires|demandes|courriels|plaintes|appels))"),
-]
-VEHICULE_RENVERSE = (r"voiture|camion|bus|car\b|v[ée]hicule|moto|scooter|v[ée]lo|train|tram|bateau|navire|citerne|tracteur|"
-                     r"pi[ée]ton|chauffard|conducteur|automobiliste|tonneau|chaussée|route|autoroute")
-
-
-def physique(texte):
-    """Le mot d'un événement PHYSIQUE (choc, feu, explosion, séisme…) employé au sens propre, phrase par phrase ; None si
-    tous les mots trouvés sont au sens figuré (« le renverser dès janvier », « les ventes explosent », « krach »)."""
-    for phrase in re.split(r"(?<=[.!?])\s+", str(texte or "")):
-        for m in PHYSIQUE.finditer(phrase):
-            mot = m.group(0).lower()
-            figure = False
-            for racine, motif in FIGURES:
-                if re.match(racine, mot, re.I) and re.search(motif, phrase, re.I):
-                    figure = True
-            if mot.startswith("renvers") and not re.search(VEHICULE_RENVERSE, phrase, re.I) and not re.search(
-                    r"\bse renvers|s['’]est renvers|renvers[ée]e?s? (?:par|sur)", phrase, re.I):
-                figure = True                          # « renverser » sans véhicule ni chute : sens politique
-            if not figure:
-                return m.group(0)
-    return None
-
-
 JAUNE, ROUGE, VERT, BLEU = "#ffd600", "#e8323f", "#2ecc71", "#3b8cff"
 CAMPS = {"contre": ROUGE, "pour": VERT}
 PROPRES = ("personne", "duree", "lieu", "contraste", "duel", "trajet", "reseau", "audition", "argent", "document",
@@ -123,42 +70,6 @@ Donne aussi "titre" (titre affiché en haut, 45 signes au plus, le mot le plus f
 (ex. "WASHINGTON · 3 DÉCEMBRE"), "source" (ex. "Source : Sénat américain, Bloomberg") et "cles" (pour chaque phrase, 1 ou
 2 mots importants à surligner : {"0": ["contrebande"]}).
 Réponds uniquement en JSON : {"titre": "", "lieu_date": "", "source": "", "cles": {}, "planches": [{"phrases": [0], "forme": "trajet", "chapitre": "La contrebande", ...}]}"""
-
-
-def choisir(script, reglages=None):
-    """Vrai si la vidéo est en motion design plein écran (sujet sans action physique)."""
-    if script.get("format") == "et_si":             # (12/12) « Et si… ? » : toujours en motion design
-        return True
-    if reglages is not None and not ((reglages.get("video") or {}).get("motion_base", True)):
-        return False
-    if script.get("format") in ("semaine", "monde60", "histoire"):
-        return False
-    phrases = [p["ecrit"] for p in script.get("phrases") or []]
-    texte = " ".join(phrases)
-    famille = script.get("famille")
-    if famille in JUDICIAIRES and part_physique(phrases) <= PART_PHYSIQUE_MAX:
-        return True                                 # (06/12, Fort Hood) un récit surtout judiciaire : motion design
-    # (11/12, décision de l'auteur) la 3D SEULEMENT là où notre moteur est vraiment bon : accidents, incendies / explosions,
-    # catastrophes naturelles, quand le texte raconte l'action. Tout le reste (manifestation, sport, animal, crime, procès,
-    # insolite…) est en motion design : la 3D y donnait des figurines immobiles.
-    return not (famille in FAMILLES_3D and physique(texte))
-
-
-# (06/12, Fort Hood : 17 phrases dont 1 seule raconte la fusillade de 2009, le reste = condamnation, appels, Cour suprême ;
-# faite en 3D : 4 figurines immobiles dans un champ) : un crime ou un procès raconté SURTOUT par la justice est en motion
-# design ; la 3D reste pour un crime dont l'action physique est le cœur du récit
-JUDICIAIRES = {"crime", "proces", "disparition"}
-PART_PHYSIQUE_MAX = 0.3
-ACTION_CRIME = re.compile(r"\b(?:tir[ée]?s?|tire|abat|abattu|poignard|frapp|braqu|fusillade|attaque|course-poursuite|"
-                          r"s'enfui|prend la fuite|percut|explos|incendi|en feu|agress|enl[èe]v)", re.I)
-
-
-def part_physique(phrases):
-    """Part des phrases (sans la question) qui racontent une action physique (choc, tir, fuite, feu…)."""
-    ph = [p for p in phrases[:-1] if p] if len(phrases) > 1 else list(phrases)
-    if not ph:
-        return 0.0
-    return sum(1 for p in ph if physique(p) or ACTION_CRIME.search(p)) / len(ph)
 
 
 # ---------------------------------------------------------------- (11/12) RECETTES
@@ -694,7 +605,6 @@ def valider(brut, script, journal=print, prises=()):
 DUREE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s+(heures?|minutes?|jours?|semaines?|mois|ans|années?)\b", re.I)
 DATE = re.compile(r"\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)?\s*(\d{1,2})(?:er)?\s+(janvier|février|mars|avril|mai|juin|juillet|"
                   r"août|septembre|octobre|novembre|décembre)\b", re.I)
-NOM_ROLE = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ-]+(?:\s+[A-ZÀ-Ý][a-zà-ÿ-]+)+)\s*,\s*([^,.;:«»]{4,70})\s*,")
 # (Nvidia r4 du 05/12 : « Le président Donald Trump a… » donnait une planche « 🏛️ DONALD ») : le rôle AVANT le nom complet
 ROLES = (r"pr[ée]sidente?|s[ée]nat(?:eur|rice)|ministre|PDG|patronne?|directeur|directrice|juge|procureure?|d[ée]put[ée]e?|"
          r"maire|gouverneure?|porte-parole|cheffe?|fondat(?:eur|rice)|secr[ée]taire|ambassadeur|ambassadrice|avocate?|"

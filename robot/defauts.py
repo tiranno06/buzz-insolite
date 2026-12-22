@@ -43,11 +43,7 @@ CATALOGUE = [
     ("annee_negative", "année avant J.-C. écrite avec un signe moins", "Rome, 16/12 (« En -390, Brennus… »)"),
     ("frise_fausse", "frise ou période qui ne va pas de la 1re à la dernière année racontée", "Rome, 16/12 (« 390 av. J.-C. – 390 »)"),
     ("annee_affichee", "année affichée par l'horloge différente de l'année dite", "Rome, 16/12 (« 31 av. J.-C. » pour « en -32 »)"),
-    ("extraits_perdus", "extrait de l'événement trouvé mais plus à l'écran", "CAN r10, 25/11"),
-    ("ecran_vide", "écran sans image", "vidéos des étoiles, 24/11"),
-    ("doublon", "même passage vidéo deux fois", "25/11"),
     ("duree", "vidéo d'1 minute ou moins", "24/11"),
-    ("illustration", "moins de 70 % d'écrans illustrés", "24/11"),
     ("hashtags", "hashtags découpés, mal écrits ou inventés", "CAN r9 « #c #a #n », Nvidia r5 « #souponsexterieures »"),
     ("tutoiement", "« vous » au lieu de « tu »", "Nvidia, 05/12"),
     ("date", "date absente des articles", "25/11"),
@@ -57,23 +53,18 @@ CATALOGUE = [
     ("hors_sujet", "phrase sur un autre sujet (éclipse)", "Nvidia r1, 05/12"),
     ("phrase_absurde", "« 18 7 18 », nombre seul", "CAN r13, 25/11"),
     ("unites", "pieds, miles, livres", "Seattle, 25/11"),
-    ("titre", "gros titre absent de la phrase dite", "CLOSED BEACHES, 25/11"),
     ("accroche", "accroche mal écrite", "COASTE, 25/11"),
     ("texte_non_verifie", "faits non vérifiés par une 2e IA", "25/11"),
     ("caracteres", "caractère que la police n'a pas (1☒0)", "CAN r11, 25/11"),
     ("citation_anglaise", "citation laissée en anglais", "Nvidia r5, 06/12"),
     ("redite", "même fait dit deux fois avec d'autres mots", "Nvidia r5 et r6, 06/12"),
-    ("vie_privee", "vie privée confirmée par moins de 2 articles", "Nvidia r5, 06/12"),
     ("remplissage", "phrase sans fait (« Un délai suspect. »)", "Nvidia r5, 06/12"),
     ("affichage", "« voix_off », mot coupé « de p » à l'écran", "Nvidia r5, 06/12"),
     ("question_finale", "pas de question à la fin", "24/11"),
     ("storyboard", "story-board faux : images décalées de la voix, question posée sur un fait, phrase sans image", "Chute de Rome, Yellowstone, Rome empire, 19/12"),
     ("description", "description vide", "arche, 25/11"),
     # ---- ajoutés le 06/12 après la r6
-    ("titre_accusateur", "titre / hashtag qui présente une accusation grave comme un fait, ou l'attribue à la mauvaise "
-                         "personne (« PDG NVIDIA : Espionnage en Chine »)", "Nvidia r6, 06/12"),
     ("mot_inconnu", "mot qui n'existe pas (« partisanielle », « partisan ielle »)", "Nvidia r6, 06/12"),
-    ("contexte", "« réintégration » sans dire qu'il était parti avant", "Nvidia r6, 06/12"),
     ("planche_citation", "fausse citation entre guillemets sur une planche (« Admet contrebande de puces »)", "Nvidia r6, 06/12"),
     ("planche_role", "rôle inventé sur une planche (« Donald Trump, ex-président »)", "Nvidia r6, 06/12"),
     ("planche_chiffre", "« chiffre clé » sans chiffre (« vendredi »)", "Nvidia r6, 06/12"),
@@ -86,76 +77,20 @@ CATALOGUE = [
     ("emoji_deplace", "🎖️ sur une condamnation à mort", "Fort Hood, 06/12"),
     ("motion_superposees", "deux animations l'une sur l'autre", "Fort Hood, 06/12"),
     ("motion_vide", "animation sans aucun texte", "Fort Hood, 06/12"),
-    ("etiquette_doublon", "même étiquette deux fois dans une scène", "Fort Hood, 06/12"),
     ("chiffre_absent", "chiffre affiché jamais dit dans sa phrase", "Nvidia r5, 06/12"),
-    ("repere_incomplet", "« le juge federal Anthony » (nom coupé, sans accents)", "Fort Hood, 06/12"),
-    ("personne_absente", "juge fédéral debout sur le lieu de la fusillade", "Fort Hood, 06/12"),
-    ("paralyse_marche", "homme paralysé à vie qui marche", "Fort Hood, 06/12"),
     ("date_tronquee", "« SAMEDI 6 DÉCEMBRE 202 »", "Fort Hood, 06/12"),
     ("jour_faux", "« SAMEDI 6 DÉCEMBRE 2026 » (un dimanche)", "Fort Hood, 06/12"),
-    ("lieu_faux", "épingle « October » sur la carte", "Fort Hood, 06/12"),
     ("question_double", "« Et toi ? » puis « Et toi, … » sur la carte finale", "Fort Hood, 06/12"),
     ("mention_longue", "mention du bas sur 2 lignes, par-dessus la source", "Fort Hood, 06/12"),
     ("faux_ami", "« firing squad » traduit « fusillade »", "Fort Hood, 06/12"),
     ("motif_invente", "« pour éviter un scandale » absent des articles", "Fort Hood, 06/12"),
-    ("hashtag_leger", "#insolite #buzz sur une exécution", "Fort Hood, 06/12"),
     ("famille_douteuse", "procès classé « animal » (« ours » dans « toujours »)", "Fort Hood, 06/12"),
-    ("commentaires_lecteurs", "commentaires des lecteurs lus comme l'article", "Fort Hood, 06/12"),
 ]
 
 
 def _plat(t):
     t = unicodedata.normalize("NFD", str(t or "").replace("’", "'").lower())
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
-
-
-# ------------------------------------------------------------------- titre, description, hashtags qui accusent à tort
-# accusations GRAVES : jamais affirmées comme un fait dans un titre, sauf « soupçons de », « accusé de », « affaire »…
-ACCUSATIONS = r"espion(?:nage|ne|s)?|meurtr\w*|assassin\w*|viol(?:s|eur|eurs)?|terroris\w*|trahison|traitre|p[ée]dophil\w*|" \
-              r"p[ée]docrimin\w*|escroc\w*|corrompu\w*|corruption|blanchiment|kidnapp\w*|enl[eè]vement"
-QUALIFIE = re.compile(r"soup[çc]on|accus|pr[ée]sum|suspect|enqu[êe]te|affaire|selon|all[ée]gu|pr[ée]tendu|\?|«|accusation", re.I)
-
-
-def titre_accusateur(titre):
-    """Vrai si le titre affirme une accusation grave (espionnage, meurtre, viol…) sans « soupçons de », « affaire »,
-    « accusé de », point d'interrogation…"""
-    t = str(titre or "")
-    return bool(re.search(rf"\b(?:{ACCUSATIONS})\b", t, re.I)) and not QUALIFIE.search(t)
-
-
-def hashtag_accusateur(h):
-    """« #nvidiaespionnage » : un nom collé à une accusation grave (le hashtag seul « #espionnage » reste permis)."""
-    m = re.search(rf"(?:{ACCUSATIONS})", h.lower().lstrip("#"))
-    return bool(m) and len(h.lstrip("#")) - len(m.group(0)) >= 3
-
-
-CONSIGNE_TITRE = """Le titre de cette vidéo TikTok d'actualité présente une accusation grave comme un fait, ou l'attribue à la
-mauvaise personne. Écris un NOUVEAU titre court (60 signes au plus), exact d'après le texte de la vidéo et les extraits
-d'articles : un soupçon reste un soupçon (« soupçons d'espionnage », « accusée de »), et il vise la bonne personne. Pas de
-mot inventé, pas de Markdown, pas de parenthèses. Réponds uniquement en JSON : {"titre": "..."}"""
-
-
-def reparer_titre(script, articles, journal=print):
-    from . import ia, regles
-    texte = "\n".join(p["ecrit"] for p in script["phrases"])
-    for _ in range(2):
-        try:
-            d, _q = ia.demander_json(CONSIGNE_TITRE, f"TITRE ACTUEL : {script.get('titre')}\nTEXTE :\n{texte}\nARTICLES : "
-                                     f"{regles._contexte(articles, texte, 2000)}", temperature=0.3, journal=lambda *a: None, grand=True)
-            t = str(d.get("titre") or "").strip().strip("*")
-        except Exception:
-            t = ""
-        if t and len(t) <= 70 and not titre_accusateur(t) and not mots_inconnus(t, articles):
-            journal(f"  🏷️ titre corrigé : « {script.get('titre')} » → « {t} »")
-            script["titre"] = t
-            return True
-    # sûr, sans IA : le titre du sujet s'il est juste, sinon la partie du titre qui n'accuse pas
-    for t in (script.get("sujet_titre"), re.split(r"\s*[:–—-]\s*", str(script.get("titre") or ""))[0]):
-        if t and not titre_accusateur(t) and len(t) >= 8:
-            journal(f"  🏷️ titre corrigé (sans IA) : « {script.get('titre')} » → « {t} »")
-            script["titre"] = t
-            return True
-    return False
 
 
 # ------------------------------------------------------------------------------------------- mots qui n'existent pas
@@ -209,20 +144,6 @@ def mots_inconnus(texte, articles=None, dico=None):
             continue
         out.append(w)
     return list(dict.fromkeys(out))
-
-
-# ---------------------------------------------------------------- contexte : « réintégration » sans le départ d'avant
-RETOUR = re.compile(r"r[ée]int[ée]gr\w*|reinstat\w*|de retour (?:à la t[êe]te|au pouvoir|à son poste)|revenu à la t[êe]te|"
-                    r"retrouve son poste|reprend (?:la t[êe]te|son poste)", re.I)
-DEPART = re.compile(r"d[ée]mission\w*|limog\w*|[ée]vinc\w*|[ée]cart[ée]\w*|suspendu\w*|renvoy\w*|quitt\w*|d[ée]part|chass[ée]\w*|"
-                    r"destitu\w*|r[ée]voqu\w*|lic[ée]nci\w*|parti\b", re.I)
-
-
-def contexte_manquant(script):
-    """Phrases qui parlent d'un RETOUR (réintégration) alors qu'aucune phrase d'avant ne dit le départ : [indice]."""
-    ph = script.get("phrases") or []
-    return [i for i, p in enumerate(ph[:-1]) if RETOUR.search(p.get("ecrit") or "")
-            and not any(DEPART.search(q.get("ecrit") or "") for q in ph[:i + 1])]
 
 
 # ------------------------------------------------------------------------------------------------ planches fautives
@@ -302,7 +223,7 @@ def reparer_planches(script, fautes, journal=print):
     if refaire:
         change |= explication.refaire_planches(script, refaire, journal)
     if change:
-        journal(f"  🎞️ planche(s) réparée(s) : " + " ; ".join(m for _, _, _, m in fautes)[:200])
+        journal("  🎞️ planche(s) réparée(s) : " + " ; ".join(m for _, _, _, m in fautes)[:200])
     return change
 
 
@@ -380,11 +301,6 @@ def revenir(script, pbs, ancienne, journal=print):
             regles._changer(p, vieux["ecrit"])
             remis.add(i)
     return remis
-
-
-# ------------------------------------------------------------------------------- A. corriger SEULEMENT ce qui est faux
-TEXTE = {"mot_inconnu", "contexte"}
-PLANCHES = {"planche_citation", "planche_role", "planche_chiffre", "planches_identiques"}
 
 
 def corriger(script, articles, R, journal=print, sujet=None, hashtags=None):

@@ -12,11 +12,12 @@ Chaque sujet a ses SOURCES fixes : des pages Wikipédia précises (français, pu
 `cles` (histoire) : morceaux des noms de territoires d'historical-basemaps (« Mongol », « Khanate »…), secours quand l'IA
 ne répond pas ; `debut` / `fin` : les années racontées.
 """
+import hashlib
 import json
 import os
 import re
+import unicodedata
 
-from . import buzz
 from .accroches import ACCROCHES
 from .commun import lire
 
@@ -160,8 +161,14 @@ CATALOGUE = {"histoire": HISTOIRE, "et_si": ET_SI}
 ETIQUETTES = {"histoire": "HISTOIRE", "et_si": "ET SI… ?"}
 
 
+def empreinte(titre):
+    """Empreinte stable d'un titre, d'après ses mots."""
+    bas = "".join(c for c in unicodedata.normalize("NFD", str(titre or "").lower()) if unicodedata.category(c) != "Mn")
+    return hashlib.sha1(" ".join(sorted(set(re.findall(r"[a-z0-9]{4,}", bas)))[:8]).encode()).hexdigest()[:10]
+
+
 def identifiant(format_, s):
-    return f"{format_}-" + buzz.identifiant(s["titre"])
+    return f"{format_}-" + empreinte(s["titre"])
 
 
 def deja_faits():

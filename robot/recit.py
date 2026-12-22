@@ -552,10 +552,3 @@ def complet(script):
 def est_niche(format_):
     return format_ in PLANS
 
-
-def resume_lecture(script):
-    """Une ligne pour la fiche de la vidéo."""
-    r = script.get("_recit") or {}
-    l = r.get("lecture") or {}
-    return {"auteur": r.get("auteur"), "note_lecteur": l.get("note"), "lecteur": l.get("par"), "tours": len(r.get("tours") or [])}
-

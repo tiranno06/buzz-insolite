@@ -129,9 +129,6 @@ class TestFaussesAlertes(unittest.TestCase):
                                               {"ecrit": "En 509 av. J.-C., la République romaine naît."}, {"ecrit": "Et toi ?"}]}
         self.assertNotIn("sans_verbe", [f["code"] for f in CH.problemes(s, [], "histoire")])
 
-    def test_pas_d_incendie_perdu_dans_une_video_d_histoire(self):
-        s = {"format": "histoire", "phrases": [{"ecrit": "Rome brûle et l'incendie ravage la ville."}, {"ecrit": "Et toi ?"}]}
-        self.assertEqual(coherence.faits_du_texte(s), set())
 
 
 class TestPlanches(unittest.TestCase):

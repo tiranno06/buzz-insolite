@@ -15,30 +15,10 @@ Rien n'est inventé : une animation ne montre que ce que la phrase dit.
 """
 import re
 
-from . import ia
 
 FORMES = ("puce", "serveurs", "objet", "flux", "bourse", "chiffres", "liste")
-MAXI = 4
 FORTS = {"heurter", "exploser", "bruler", "se_coucher", "effondrer", "deverser", "tomber", "couler", "tonneau", "deraper"}
 REMPLACABLES = {"suite", "icone", "mot"}            # une scène qui ne montre rien d'utile laisse sa place à l'animation
-
-CONSIGNE = """Tu es motion designer pour une chaîne TikTok d'actualité. On te donne le texte DIT, phrase par phrase (numérotées),
-et le dossier du sujet. Propose 2 à 4 animations de MOTION DESIGN qui EXPLIQUENT le sujet : l'objet central (une puce, un
-téléphone, un médicament, une fusée…), les chiffres clés, qui vend / envoie quoi à qui, l'action en bourse, les points clés.
-Chaque animation est posée sur UNE phrase qui en parle. Formes :
-- "puce" : une puce électronique / un processeur ("nom" = modèle ou marque cité, "infos" = caractéristiques DITES) ;
-- "serveurs" : centre de données, intelligence artificielle, calcul ("infos") ;
-- "objet" : tout autre objet central ("emoji", "nom", "infos") ;
-- "flux" : quelque chose qui va d'un acteur à un autre ("depuis" {nom, emoji}, "vers" {nom, emoji}, "quoi", "emoji_quoi",
-  "bloque": true si c'est interdit / bloqué / sanctionné, "mot_bloque" : INTERDIT, BLOQUÉ, SANCTION…) ;
-- "bourse" : une action qui monte ou baisse ("nom", "variation" comme "+2,7 %" ou "-4 %", "texte" court) ;
-- "chiffres" : 2 ou 3 chiffres clés de la phrase ("infos" : [{"valeur", "texte"}]) ;
-- "liste" : 2 à 4 points clés courts de la phrase ("points" : [{"texte", "ok": true / false}]).
-RÈGLES : chaque chiffre affiché est DIT dans la phrase choisie ; chaque nom est dans le texte ; jamais la 1re phrase ni la
-dernière ; jamais deux animations sur des phrases qui se suivent ; "titre" de 3 à 5 mots ; textes très courts (30 signes) ;
-"valeur" = le chiffre et son unité (« 208 milliards »), "texte" = ce qu'il mesure (« transistors »). Varie les formes.
-Réponds uniquement en JSON : {"motions": [{"phrase": 4, "forme": "puce", "titre": "...", ...}]}"""
-
 
 def _plat(t):
     import unicodedata
@@ -72,55 +52,6 @@ def _textes(m):
 
 def _propres(t):
     return [w for w in re.findall(r"\b[A-ZÀ-Ý][\wÀ-ÿ-]{1,}", t) if not w.isupper() or len(w) >= 2]
-
-
-def valider(motions, script, journal=print):
-    """Garde les animations sûres (voir le haut du fichier), nettoyées, triées par phrase."""
-    ph = [p["ecrit"] for p in script["phrases"]]
-    n = len(ph)
-    tout = _plat(" ".join(ph) + " " + str(script.get("titre") or "") + " " + str(script.get("sujet_titre") or ""))
-    gardes, prises = [], set()
-    for m in motions or []:
-        if not isinstance(m, dict):
-            continue
-        k = m.get("phrase")
-        k = int(k) if str(k).isdigit() else None
-        forme = str(m.get("forme") or "")
-        raison = None
-        if forme not in FORMES:
-            raison = f"forme inconnue « {forme} »"
-        elif k is None or not 0 < k < n - 1:
-            raison = "jamais l'accroche ni la question"
-        elif k in prises or k - 1 in prises or k + 1 in prises:
-            raison = "deux animations trop proches"
-        if not raison:
-            dits = _nombres_dits(ph[k])
-            for x in _textes(m):
-                faux = _nombres(x) - dits
-                if faux:
-                    raison = f"chiffre « {', '.join(sorted(faux))} » jamais dit dans la phrase {k + 1}"
-                    break
-                nom = next((w for w in _propres(x) if len(w) > 2 and not re.search(r"\b" + re.escape(_plat(w)) + r"\b", tout)), None)
-                if nom and x is not m.get("titre") and x is not m.get("mot_bloque"):
-                    raison = f"nom « {nom} » absent du texte"
-                    break
-        if not raison:
-            if forme == "chiffres" and not [i for i in m.get("infos") or [] if isinstance(i, dict) and i.get("valeur")]:
-                raison = "chiffres : aucun chiffre"
-            elif forme == "liste" and len([p for p in m.get("points") or [] if isinstance(p, dict) and p.get("texte")]) < 2:
-                raison = "liste : 2 points au moins"
-            elif forme == "flux" and not ((m.get("depuis") or {}).get("nom") and (m.get("vers") or {}).get("nom")):
-                raison = "flux : il faut un départ et une arrivée"
-            elif forme == "bourse" and not re.search(r"\d", str(m.get("variation") or "")):
-                raison = "bourse : variation absente"
-        if raison:
-            journal(f"  🎬 animation écartée ({raison})")
-            continue
-        gardes.append(_propre(m, k, forme))
-        prises.add(k)
-        if len(gardes) >= MAXI:
-            break
-    return sorted(gardes, key=lambda x: x["phrase"])
 
 
 def _court(x, n=30):
@@ -164,7 +95,6 @@ VERDICT = re.compile(r"\b(?:vrai|faux|oui|non|autoris|interdit|permis|tenue?s?|r
 PUCE = re.compile(r"\b(puces?|processeurs?|semi-?conducteurs?|GPU|chips?|circuits? int[ée]gr[ée]s?)\b", re.I)
 SERVEURS = re.compile(r"\b(centres? de donn[ée]es|data ?centers?|serveurs?|supercalculateurs?|intelligence artificielle|IA)\b")
 BOURSE = re.compile(r"\b(actions?|bourse|titre|cours|valorisation|Wall Street|Nasdaq|CAC)\b", re.I)
-HAUSSE = re.compile(r"\b(hausse|monte|grimpe|bondit|progresse|gagne|s'envole)", re.I)
 BAISSE = re.compile(r"\b(baisse|chute|recule|perd|plonge|d[ée]gringole)", re.I)
 VERS = re.compile(r"\b(export\w*|vend\w*|livr\w*|envo\w+|exp[ée]di\w*|transf[ée]r\w*)\b.{0,60}?\b(?:à|au|aux|vers|en)\s+(?:la |le |l')?([A-ZÀ-Ý][\wÀ-ÿ-]+)", re.I)
 INTERDIT = re.compile(r"\b(interdi|bloqu|restrei|sanction|embargo|suspend)", re.I)
@@ -218,27 +148,6 @@ def secours(script):
     return sorted(out, key=lambda m: (PRIORITE[m["forme"]], m["phrase"]))
 
 
-def proposer(script, journal=print):
-    """Animations proposées par l'IA motion designer (secours : d'après les mots), puis contrôlées."""
-    d = script.get("_dossier") or {}
-    texte = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))
-    dossier = "\n".join(f"- {x}" for x in (d.get("points_cles") or d.get("essentiel") or [])[:8]) if isinstance(d, dict) else ""
-    brut = []
-    try:
-        r, qui = ia.demander_json(CONSIGNE, f"SUJET : {script.get('titre', '')}\n\nTEXTE DIT :\n{texte}\n\nDOSSIER :\n{dossier}",
-                                  temperature=0.3, max_tokens=1800, journal=lambda *a: None)
-        brut = r.get("motions") or []
-        journal(f"  🎬 motion design : {len(brut)} animation(s) proposée(s) ({qui})")
-    except Exception as e:
-        journal(f"  🎬 motion design : IA indisponible ({str(e)[:60]}), animations d'après le texte")
-    gardes = valider(brut, script, journal)
-    if len(gardes) < 2:                                 # pas assez : le secours complète (toujours contrôlé)
-        deja = {g["phrase"] for g in gardes}
-        gardes += valider([m for m in secours(script) if all(abs(m["phrase"] - x) > 1 for x in deja)], script, lambda *a: None)
-        gardes = sorted(gardes, key=lambda x: x["phrase"])[:MAXI]
-    return gardes
-
-
 def poser(script, motions, journal=print):
     """Chaque animation va sur sa phrase. Renvoie le nombre d'animations posées."""
     anim = script.get("animation") or {}
@@ -275,8 +184,3 @@ def poser(script, motions, journal=print):
         journal(f"  🎬 phrase {k + 1} : motion design « {m['forme']} » — {m.get('titre') or ''}")
     return poses
 
-
-def appliquer(script, journal=print):
-    if not (script.get("animation") or {}).get("scenes"):
-        return 0
-    return poser(script, proposer(script, journal), journal)

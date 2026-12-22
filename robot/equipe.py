@@ -1,19 +1,7 @@
-"""Équipe de contrôle par plusieurs IA (demande de l'auteur du 27/11 : « plusieurs contrôles et garde-fous, un quadruple
-contrôle, toute une équipe d'agents IA »). Chaque agent est une IA DIFFÉRENTE de celle qui a fait le travail qu'il juge
-(quand plusieurs fournisseurs gratuits répondent), comme dans une rédaction où l'on ne relit jamais son propre texte.
-
-L'équipe complète d'une vidéo :
-  1. le rédacteur (ecrire.ecrire) écrit ;
-  2. le vérificateur des faits (ecrire.verifier, autre fournisseur) corrige ce qui n'est pas dans les articles ;
-  3. le RÉALISATEUR CRITIQUE (ici, `critique_storyboard`) relit la reconstitution 3D AVANT le rendu : chronologie, physique
-     (un camion ne vole pas), objets absents, personnes qui n'étaient pas sur place, étapes oubliées ;
-  4. le contrôle de la voix (voix.preparer : Whisper réécoute chaque phrase) ;
-  5. le regard sur la 3D rendue (controle._regarder_anime : objet qui flotte, caméra dans un mur…) ;
-  6. les règles (regles.py) ;
-  7. le RÉDACTEUR EN CHEF (ici, `redacteur_en_chef`) : dernier avis sur la vidéo finie (texte + 6 images), comme un humain qui
-     la regarde avant publication ; un défaut grave = « à vérifier » (jamais publiée seule).
-Toutes les corrections d'un agent sont des RETRAITS ou des DÉPLACEMENTS sûrs (jamais d'invention) ; un agent indisponible
-n'arrête jamais la fabrication (il est noté « sauté » dans le bulletin).
+"""Les contrôles faits par une IA, chacun par une IA DIFFÉRENTE de celle qui a fait le travail quand c'est possible :
+- le RÉDACTEUR EN CHEF (`redacteur_en_chef`) regarde la vidéo finie (son compris, sinon des images fixes) et signale un défaut grave ;
+- `comparer_versions` : vidéo corrigée contre ancienne, dans les deux ordres ; - `juge_fiable` : vidéo piège de l'essai de la nuit.
+Un défaut grave = « à vérifier » (jamais publiée seule) ; une IA indisponible n'arrête jamais la fabrication (« sauté »).
 """
 import os
 import re
@@ -21,19 +9,8 @@ import subprocess
 
 from . import ia
 
-CONSIGNE_REALISATEUR = """Tu es réalisateur de reconstitutions 3D d'actualité. On te donne le texte de la vidéo (phrases numérotées)
-et le plan de la reconstitution : objets (type, place) et actions (phrase, objet, action, cible). Trouve UNIQUEMENT les vraies
-erreurs :
-- physique : un véhicule, un bâtiment ou une personne qui vole, monte en l'air ou tombe du ciel (seuls avion et hélico volent) ;
-- chronologie : une conséquence montrée AVANT sa cause (feu avant le choc qui l'a provoqué), un choc sur une cible déjà détruite ;
-- présence : une personne qui n'était PAS sur place (président, ministre, porte-parole qui réagit de loin) ;
-- contresens : une action qui contredit la phrase qu'elle illustre.
-Pour chaque erreur, propose UNE correction parmi : {"retirer": n° de l'action}, {"deplacer": n° de l'action, "phrase": nouvelle
-phrase}, {"retirer_objet": "id"}. Réponds uniquement en JSON : {"erreurs": [{"explication": "...", "correction": {...}}]}
-Liste vide s'il n'y a rien à corriger."""
-# (06/12) erreurs physiques des bancs d'essai publics et règles de déontologie des reconstitutions
-from .listes_de_reference import texte_deontologie as _texte_deontologie, texte_lois as _texte_lois  # noqa: E402
-CONSIGNE_REALISATEUR += "\n" + _texte_lois() + "\n" + _texte_deontologie()
+# (06/12) règles de déontologie (BBC, Ofcom, Charte de Munich, Charte de Paris sur l'IA)
+from .listes_de_reference import texte_deontologie as _texte_deontologie  # noqa: E402
 
 CONSIGNE_CHEF = """Tu es rédacteur en chef d'une chaîne TikTok (actualité, histoire, « Et si… ? »). Voici le texte dit dans une vidéo et 6 images prises
 dans l'ordre. Dis s'il y a un défaut GRAVE qui empêche de publier : fait faux ou absurde dans le texte, image vide / noire / cassée,
@@ -157,62 +134,6 @@ def confirmer(script, d, articles, journal=print):
     reel = r.get("reel")
     journal(f"  🧑‍💼 défaut de la phrase {k + 1} {'confirmé' if reel else 'NON confirmé'} par {qui} : {str(r.get('pourquoi'))[:120]}")
     return bool(reel) if isinstance(reel, bool) else None
-
-
-def _resume_storyboard(anim):
-    lignes, n = [], 0
-    for sc in anim.get("scenes") or []:
-        if sc.get("type") != "3d" or sc.get("accroche"):
-            continue
-        for o in sc.get("objets") or []:
-            lignes.append(f"objet {o['id']} : {o['type']} (position {o.get('position', o.get('x', 0))}, altitude {o.get('altitude', 0)})")
-        for a in sc.get("actions") or []:
-            lignes.append(f"action {n} : phrase {a.get('phrase')} · {a['objet']} {a['faire']}" + (f" → {a['cible']}" if a.get("cible") else ""))
-            a["_n"] = n; n += 1
-    return "\n".join(lignes)
-
-
-def critique_storyboard(script, anim, journal=print, exclure=(), remarque=""):
-    """Agent 3 : relit la reconstitution AVANT le rendu et applique les corrections sûres. Renvoie le nombre de corrections."""
-    plan = _resume_storyboard(anim)
-    if not plan:
-        return 0
-    phrases = "\n".join(f"{i}. {p['ecrit']}" for i, p in enumerate(script["phrases"]))
-    try:
-        auteur = (f"\n\nREMARQUE DE L'AUTEUR (prioritaire, à appliquer si elle reste fidèle au texte) :\n{remarque}" if remarque else "")
-        d, qui = ia.demander_json(CONSIGNE_REALISATEUR, f"TEXTE :\n{phrases}\n\nPLAN :\n{plan}{auteur}", temperature=0.1, max_tokens=1500,
-                                  exclure=exclure, journal=lambda *a: None)
-    except Exception as e:
-        journal(f"  🎬 réalisateur critique indisponible ({str(e)[:60]}) : reconstitution non relue")
-        return 0
-    n_phrases, faites = len(script["phrases"]), 0
-    for err in d.get("erreurs") or []:
-        c = (err or {}).get("correction") or {}
-        for sc in anim.get("scenes") or []:
-            if sc.get("type") != "3d" or sc.get("accroche"):
-                continue
-            acts = sc.get("actions") or []
-            if "retirer" in c:                          # jamais le cœur du récit (choc, feu, explosion, renversement, fuite) :
-                avant = len(acts)                         # le critique avait retiré la collision (Gizeh r3, 28/11)
-                sc["actions"] = [a for a in acts if a.get("_n") != c.get("retirer")
-                                 or a.get("faire") in ("heurter", "bruler", "exploser", "se_coucher", "deverser", "effondrer", "couler")]
-                faites += avant != len(sc["actions"])
-            elif "deplacer" in c and str(c.get("phrase", "")).isdigit() and 0 < int(c["phrase"]) < n_phrases - 1:
-                for a in acts:
-                    if a.get("_n") == c.get("deplacer") and int(c["phrase"]) in sc.get("phrases", []) + [a.get("phrase")]:
-                        a["phrase"] = int(c["phrase"]); faites += 1
-            elif "retirer_objet" in c:
-                ob = c.get("retirer_objet")
-                if any(o["id"] == ob for o in sc.get("objets") or []) and not any(a.get("objet") == ob and a.get("faire") in ("bruler", "exploser", "heurter") for a in acts):
-                    sc["objets"] = [o for o in sc["objets"] if o["id"] != ob]
-                    sc["actions"] = [a for a in acts if a.get("objet") != ob and a.get("cible") != ob]
-                    faites += 1
-        if faites:
-            journal(f"  🎬 réalisateur critique ({qui}) : {err.get('explication', '')[:120]}")
-    for sc in anim.get("scenes") or []:
-        for a in sc.get("actions") or []:
-            a.pop("_n", None)
-    return faites
 
 
 def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None):

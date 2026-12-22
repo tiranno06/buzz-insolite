@@ -11,7 +11,6 @@ Alice Huang et l'agence d'espionnage, les 53 millions de dollars, la menace d'as
     (mesuré dans la zone de l'action, sans le titre ni les sous-titres) ; `relancer` y ajoute une nouvelle planche (motion
     design) ou une animation de coin (3D) au milieu de la phrase.
 Contrôlé par la règle « non_montre » et la règle « ecran_fige » (regles.py) : graves, réparées, sinon jamais publiée."""
-import re
 import subprocess
 
 from . import explication as EX

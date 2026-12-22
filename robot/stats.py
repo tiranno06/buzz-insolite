@@ -1,20 +1,39 @@
 """Statistiques de la chaîne (workflow stats.yml, toutes les 3 heures) : vues, j'aime, commentaires de nos vidéos publiées.
 
-Le robot lit le compte TikTok de la chaîne (Réglages → Publication → « Pseudo TikTok de la chaîne ») comme il lit les
-comptes d'actualité, retrouve chacune de nos vidéos (heure de publication + texte de la description), puis calcule :
+Le robot lit le compte TikTok de la chaîne (Réglages → Publication → « Pseudo TikTok de la chaîne »), retrouve chacune de nos vidéos (heure de publication + texte de la description), puis calcule :
 - les meilleures heures de publication (vues médianes selon l'heure, 2 vidéos au moins par heure) ;
 - ce qui marche le mieux : formats, ambiances, hashtags (vues moyennes, 2 vidéos au moins).
 Résultat : `stats` dans chaque vidéo de file.json + docs/donnees/stats.json (onglet « 📊 Stats » du site).
 Les meilleures heures servent à la publication automatique si la case « Heures choisies par les statistiques » est cochée.
 """
 import datetime
+import json
 import re
 import statistics
+import subprocess
+import sys
 
-from . import buzz, depot
+from . import depot
 from .commun import PARIS, ecrire, iso, lire, maintenant, noter, reglages
 
 AGE_MIN_H = 24                    # une vidéo n'entre dans les comparaisons qu'après 24 h en ligne
+
+
+def videos_du_compte(pseudo, n=30):
+    """Dernières vidéos de NOTRE compte TikTok avec leurs chiffres (liste vide si TikTok ne répond pas). Demande simple, jamais
+    déguisée en navigateur (règle de l'auteur du 25/11)."""
+    url = f"https://www.tiktok.com/@{pseudo}"
+    try:
+        r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "--no-warnings", "--socket-timeout", "30",
+                            "--playlist-end", str(n), "-J", url], capture_output=True, text=True, timeout=180)
+        entrees = json.loads(r.stdout or "{}").get("entries") or []
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+    return [dict(id=str(e["id"]), compte=pseudo, url=f"https://www.tiktok.com/@{pseudo}/video/{e['id']}",
+                 vues=e.get("view_count") or 0, jaime=e.get("like_count") or 0,
+                 commentaires=e.get("comment_count") or 0, partages=e.get("repost_count") or 0,
+                 date=e.get("timestamp") or e.get("release_timestamp") or 0,
+                 texte=str(e.get("description") or e.get("title") or "")[:400]) for e in entrees if e.get("id")]
 
 
 def _mots(t):
@@ -78,8 +97,7 @@ def analyser(videos, now=None):
     return {"maj": iso(now), "videos_mesurees": len(mures), "vues_total": sum(v["stats"]["vues"] for v in videos if v.get("stats")),
             "vues_mediane": round(statistics.median(toutes)) if toutes else 0,
             "heures": heures, "meilleures_heures": sorted(meilleures) if len(meilleures) == 2 else [],
-            "formats": groupe(lambda v: [v.get("format") or "buzz"]),
-            "categories": groupe(lambda v: [v.get("categorie") or ""]),
+            "formats": groupe(lambda v: [v.get("format") or ""]),
             "familles": groupe(lambda v: [v.get("famille") or ""]),   # (28/11) quelles familles de sujets marchent
             "humeurs": groupe(lambda v: [v.get("humeur") or "neutre"]),
             "hashtags": groupe(lambda v: [h.lower() for h in v.get("hashtags") or []])[:15],
@@ -92,7 +110,7 @@ def main():
     if not pseudo:
         print("Pseudo TikTok de la chaîne non réglé : rien à mesurer.")
         return
-    tiktok = buzz.videos_du_compte(pseudo, n=60)
+    tiktok = videos_du_compte(pseudo, n=60)
     if not tiktok:
         print(f"@{pseudo} : aucune vidéo lue (compte vide ou TikTok refuse) : on réessaiera.")
         # (audit du 19/12) chaîne renommée (buzz.insolite → curieuseterre) : sans vidéo lue, le site montrait encore les
@@ -121,12 +139,9 @@ def main():
                 v["non_vue_sur_tiktok"] = iso()
                 noter(f"⚠️ « {v['titre']} » : envoyée à Buffer mais introuvable sur TikTok 2 h après l'heure prévue. "
                       "Regarde dans Buffer (publication refusée ?) et sur l'appli TikTok (brouillons, notifications).", "erreur")
-        # Vidéo vue en ligne puis DISPARUE de la chaîne (retirée par TikTok, souvent pour droits d'auteur ; amélioration
-        # 25 du 25/11) : alerte, et les comptes cités dans cette vidéo sont mis de côté 30 jours pour les extraits
+        # Vidéo vue en ligne puis DISPARUE de la chaîne (retirée par TikTok, souvent pour droits d'auteur) : alerte
         ids_en_ligne = {str(x.get("id")) for x in tiktok}
         plus_ancienne = min((x.get("date") or 0 for x in tiktok), default=0)
-        R2 = reglages()
-        risque = R2["video"].setdefault("sources_a_risque", {})
         for v in file["videos"]:
             lien = v.get("lien_tiktok") or ""
             vid = lien.rstrip("/").rsplit("/", 1)[-1]
@@ -135,14 +150,8 @@ def main():
             if plus_ancienne and en_ligne_le(v).timestamp() < plus_ancienne:
                 continue                                      # trop ancienne : hors des 60 vidéos lues, pas une disparition
             v["retiree_le"] = iso()
-            comptes = sorted({c.split(" ")[0].lstrip("@") for c in v.get("credits") or [] if "extrait cité" in c or "image citée" in c})
-            for c in comptes:
-                risque[c] = iso()
             noter(f"🚨 « {v['titre']} » a DISPARU de la chaîne TikTok (retirée, souvent pour droits d'auteur). "
-                  + (f"Extraits de {', '.join('@' + c for c in comptes)} mis de côté 30 jours. " if comptes else "")
                   + "Regarde les notifications de l'appli TikTok.", "erreur")
-        if risque:
-            ecrire("reglages.json", R2)
         S = analyser(file["videos"])
         S["chaine"] = pseudo; S["lues"] = len(tiktok); S["retrouvees"] = len(paires)
         ecrire("file.json", file); ecrire("stats.json", S)

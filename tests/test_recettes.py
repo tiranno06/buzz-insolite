@@ -17,24 +17,6 @@ def script_de(textes, famille="insolite"):
     return {"famille": famille, "titre": "Essai", "phrases": [{"ecrit": t, "voix": t} for t in textes]}
 
 
-class TestTroisDSeulementPourLesDrames(unittest.TestCase):
-    def test_accident_raconte_en_3d(self):
-        EX = _r("explication")
-        s = script_de(["Un camion percute une voiture sur l'autoroute.", "Le choc est violent.", "Et toi ?"], "accident")
-        self.assertFalse(EX.choisir(s))
-
-    def test_autres_familles_en_motion_design(self):
-        EX = _r("explication")
-        for famille in ("manifestation", "sport", "animal", "insolite", "crime", "sauvetage", "proces", "economie"):
-            s = script_de(["Des milliers de personnes marchent dans Paris.", "La police encadre le cortège.", "Et toi ?"], famille)
-            self.assertTrue(EX.choisir(s), famille)
-
-    def test_drame_sans_action_racontee_en_motion_design(self):
-        EX = _r("explication")
-        s = script_de(["L'aide internationale arrive au Népal.", "Les dons dépassent 2 millions d'euros.", "Et toi ?"], "catastrophe")
-        self.assertTrue(EX.choisir(s))
-
-
 class TestRecettes(unittest.TestCase):
     def test_structure_en_quatre_temps(self):
         EX = _r("explication")
@@ -89,15 +71,6 @@ class TestBancDEssai(unittest.TestCase):
             s2 = dict(s, animation={"style": "explication", "scenes": [{"type": "explication", "planches": planches}]})
             self.assertFalse([f for f in DF.planches_fautives(s2) if f[0] == "planches_identiques"], nom)
 
-
-class TestDroitAuBut(unittest.TestCase):
-    def test_consignes(self):
-        E, D = _r("ecrire"), _r("dossier")
-        self.assertIn("13 à 15 phrases", E.CONSIGNE)
-        self.assertIn("8 mots au plus", E.CONSIGNE)
-        self.assertIn("DROIT AU BUT", E.CONSIGNE)
-        self.assertLessEqual(D.PHRASES_MAX, 16)
-        self.assertNotIn("18 à 24", D.consigne({"points": [{"texte": "x"}] * 12, "personnes": [{}] * 6}))
 
 
 class TestMoinsDeCouches(unittest.TestCase):
