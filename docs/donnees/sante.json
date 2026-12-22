@@ -305,5 +305,66 @@
  ],
  "sujets_remis": 0,
  "resume": "⚠️ En panne : sambanova, ovh · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
- "controles_en_avis": {}
+ "controles_en_avis": {},
+ "essai_nuit": {
+  "le": "2026-12-22T01:50:48+01:00",
+  "resultats": [
+   {
+    "nom": "Tests du code (montage compris)",
+    "ok": true,
+    "detail": "ok",
+    "duree_s": 614.3
+   },
+   {
+    "nom": "Voix d'homme (Qwen3, par défaut)",
+    "ok": true,
+    "detail": "2.3 s de voix",
+    "duree_s": 25.1
+   },
+   {
+    "nom": "Voix d'homme de secours (Chatterbox)",
+    "ok": true,
+    "detail": "3.4 s de voix",
+    "duree_s": 46.0
+   },
+   {
+    "nom": "Calage des mots (Whisper)",
+    "ok": true,
+    "detail": "7 mots entendus",
+    "duree_s": 0.5
+   },
+   {
+    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
+    "ok": true,
+    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
+    "duree_s": 1.4
+   },
+   {
+    "nom": "Orthographe (LanguageTool)",
+    "ok": true,
+    "detail": "1 faute(s) vue(s)",
+    "duree_s": 0.5
+   },
+   {
+    "nom": "IA qui écrit",
+    "ok": true,
+    "detail": "groq:qwen/qwen3.8-27b",
+    "duree_s": 1.3
+   },
+   {
+    "nom": "IA qui voit",
+    "ok": true,
+    "detail": "gemini:gemini-3.6-flash",
+    "duree_s": 41.1
+   },
+   {
+    "nom": "Juge des vidéos (vidéo piège)",
+    "ok": true,
+    "detail": "défaut vu",
+    "duree_s": 10.5
+   }
+  ],
+  "ok": true,
+  "juge_video_fiable": true
+ }
 }
