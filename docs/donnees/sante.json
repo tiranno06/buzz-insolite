@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-22T11:17:24+01:00",
+ "maj": "2026-12-23T10:55:24+01:00",
  "ia": [
   {
    "nom": "groq",
@@ -38,8 +38,8 @@
   },
   {
    "nom": "ovh",
-   "ok": false,
-   "detail": "ovh Qwen3.5-397B-A17B 429 : message : API rate limit exceeded , request_id : 0556b52849eb5950c95281643327ed32"
+   "ok": true,
+   "detail": "ovh:DeepSeek-V4.1-Flash-1017"
   },
   {
    "nom": "mistral",
@@ -69,23 +69,10 @@
   "ok": true,
   "detail": "curieuseterre, petitsdramas"
  },
- "durees": {
-  "voix": 847,
-  "controle_final": 1551,
-  "ecriture": 72,
-  "texte": 1037,
-  "images": 163,
-  "reparation": 0,
-  "montage": 943,
-  "chef": 20,
-  "rangement": 68,
-  "articles": 1,
-  "regles": 464,
-  "total": 5020
- },
+ "durees": {},
  "creations_24h": {
-  "reussies": 4,
-  "ratees": 1,
+  "reussies": 7,
+  "ratees": 0,
   "en_cours": 0
  },
  "quotas": {
@@ -93,9 +80,9 @@
    "appels": 0,
    "refus": 0,
    "erreurs": 0,
-   "restant_demandes": "37",
+   "restant_demandes": "99",
    "limite_demandes": "100",
-   "restant_mots": "7619",
+   "restant_mots": "7833",
    "sature": false
   },
   "gemini": {
@@ -149,11 +136,11 @@
   }
  },
  "premier_coup": {
-  "videos": 6,
-  "bonnes": 3,
-  "part": 0.5,
+  "videos": 0,
+  "bonnes": 0,
+  "part": 0.0,
   "objectif": 0.8,
-  "texte": "3/6 vidéos publiables du 1er coup (50%, objectif 80%)"
+  "texte": "0/0 vidéos publiables du 1er coup (0%, objectif 80%)"
  },
  "reparations": [
   {
@@ -297,67 +284,6 @@
    "le": "2026-11-25T20:27:28+01:00"
   }
  ],
- "resume": "⚠️ En panne : sambanova, ovh · 3/6 vidéos publiables du 1er coup (50%, objectif 80%)",
- "controles_en_avis": {},
- "essai_nuit": {
-  "le": "2026-12-23T09:15:27+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "ok",
-    "duree_s": 708.4
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.6 s de voix",
-    "duree_s": 40.6
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "2.9 s de voix",
-    "duree_s": 50.7
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.3
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 1.6
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.6
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:qwen/qwen3.8-27b",
-    "duree_s": 6.0
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-4-hydrogen",
-    "duree_s": 323.5
-   },
-   {
-    "nom": "Juge des vidéos (vidéo piège)",
-    "ok": true,
-    "detail": "défaut vu",
-    "duree_s": 117.0
-   }
-  ],
-  "ok": true,
-  "juge_video_fiable": true
- }
+ "resume": "⚠️ En panne : sambanova",
+ "controles_en_avis": {}
 }

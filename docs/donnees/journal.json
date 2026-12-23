@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-23T10:55:25+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova"
+  },
+  {
    "date": "2026-12-23T09:53:31+01:00",
    "niveau": "attention",
    "texte": "⏸️ « Pompéi : le jour où tout bascule » : IA gratuites saturées un moment (aucune limite du jour atteinte) : création arrêtée, elle repartira toute seule dans 1 heure (temps écoulé (ovh DeepSeek-V4.1-Flash-1017 injoignable : The read operation timed out))"
