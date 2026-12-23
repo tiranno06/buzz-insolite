@@ -5,11 +5,11 @@
     "format": "histoire",
     "sujet": "histoire-450956d206",
     "nombre": "1",
-    "origine": "ia_epuisees 2"
+    "origine": "ia_epuisees 1"
    },
    "demande_le": "2026-12-23T09:53:31+01:00",
-   "raison": "IA gratuites saturées un moment",
-   "pas_avant": "2026-12-23T10:53+01:00"
+   "raison": "correction du robot en cours (réponses vides de Groq)",
+   "pas_avant": "2026-12-23T11:45+01:00"
   }
  ],
  "credits": {
