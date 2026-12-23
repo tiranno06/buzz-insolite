@@ -1,8 +1,20 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "sujet": "histoire-450956d206",
+    "format": "histoire",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-23T14:07:26+01:00",
+   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
+  }
+ ],
  "credits": {
-  "le": "2026-12-23T11:53:09+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
+  "le": "2026-12-23T14:07:26+01:00",
+  "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
  },
  "creation": {},
  "publication": {},
