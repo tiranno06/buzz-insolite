@@ -287,6 +287,7 @@ def fourchettes(phrase, articles):
 
 def problemes(script, articles=(), format_="histoire"):
     """Fautes du texte, phrase par phrase : {phrase, code, texte, grave}."""
+    from .recit import exemple_recopie
     ph = script.get("phrases") or []
     n = len(ph)
     out = []
@@ -298,6 +299,10 @@ def problemes(script, articles=(), format_="histoire"):
         e = str(p.get("ecrit") or "")
         if i < n - 1 and not a_un_verbe(e) and not (i == 0 and accroche_nominale(e)):
             faute(i, "sans_verbe", "phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)")
+        copie = exemple_recopie(e, script.get("titre"))
+        if copie:                                   # une question passe-partout n'est pas fausse : jamais bloquante
+            faute(i, "exemple_recopie", f"« {copie} » est un EXEMPLE de la consigne, pas un fait de ce sujet : écris une phrase propre au sujet",
+                  grave=i < n - 1 and "coup suivant" not in e)
         if collee(e):
             faute(i, "phrase_collee", "deux phrases collées sans point (majuscule au milieu)")
         if META.search(e):

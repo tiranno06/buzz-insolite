@@ -141,7 +141,7 @@ def hors_sujet(ph, articles, script=None):
 from .liste_controle import CODES as LC_CODES
 
 
-RECIT_CODES = {"fait_contredit", "phrase_mal_bornee", "sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
+RECIT_CODES = {"exemple_recopie", "fait_contredit", "phrase_mal_bornee", "sans_verbe", "phrase_collee", "parle_des_sources", "accroche_datee", "accroche_longue", "annee_recule",
                "evenement_double", "date_fausse", "nom_anglais", "periode_a_l_envers",
                "accroche_sans_article", "annee_negative", "frise_fausse", "annee_affichee"}
 
@@ -202,7 +202,9 @@ def regles_du_recit(script, articles=()):
             out.append(dict(regle=f["code"], ecran=f["phrase"], message=f"écran {f['phrase'] + 1} : {f['texte']}"))
     for f in script.get("_preuves") or []:            # (19/12) phrase contredite par le passage de ses sources
         k = f.get("phrase")
-        if isinstance(k, int) and k < len(script.get("phrases") or []) and script["phrases"][k].get("ecrit") == f.get("texte"):
+        # (23/12) retrouvée par son TEXTE : une phrase ajoutée ou retirée avant elle change son numéro, la faute se perdait
+        k = next((j for j, q in enumerate(script.get("phrases") or []) if q.get("ecrit") == f.get("texte")), None)
+        if k is not None:
             out.append(dict(regle="fait_contredit", ecran=k, message=f"écran {k + 1} : fait contredit par les sources ({f.get('raison', '')})"))
     out += lisibilite_texte(script)
     anim = script.get("animation") or {}

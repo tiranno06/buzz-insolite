@@ -2792,3 +2792,8 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   « 24 octobre 79 » non lu ; horloge à « 1700 av. J.-C. » (année d'une comparaison) ; planche « 100 QUARANTE » (nombres en lettres) ; Empire
   romain étiqueté « CENDRES » ; volcan calme pendant l'éruption ; ville qui pousse après le séisme ; « Pompei » / « Pompéi ». Reste ouvert :
   un chiffre des sources attribué à la mauvaise chose (temple de « 142 mètres ») n'est vu par aucun contrôle.
+- Pompéi, 2e version (23/12, 73,7 s, 79 min, 49/100). Dates, année affichée, nombres, noms de la carte : corrigés pour de bon. Nouveaux défauts,
+  corrigés à la source (`test_deuxieme_version`) : l'IA avait RECOPIÉ l'exemple de notre consigne (« un enfant chassé de sa propre tribu ») ;
+  une phrase contredite par les sources (« colonie romaine » en 290 av. J.-C.) restait dans le texte ; la même ville calme 5 fois, avec des toits
+  romains au VIIIe siècle av. J.-C. ; volcan calme sur « le Vésuve s'éveille ». Reste ouvert : les 2,8 m sont des PONCES tombées du ciel, pas les
+  coulées (la vérification a changé le mauvais mot) ; « Plinius » au lieu de Pline le Jeune ; Saint-Empire affiché en 1763.

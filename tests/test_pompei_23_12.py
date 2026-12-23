@@ -1,5 +1,6 @@
 """(23/12) Première vraie vidéo aux grandes scènes, « Pompéi » : défauts vus, rejoués avec le vrai texte."""
 import unittest
+from unittest import mock
 
 from robot import chronologie, histoire as H, nombres, principal, recit, spectacle
 
@@ -66,6 +67,29 @@ class Pompei(unittest.TestCase):
         self.assertEqual(c[10]["phase"], "cendres")
         self.assertNotIn(5, c)                                            # une ville abîmée ne « pousse » pas
         self.assertNotEqual(c.get(11, {}).get("style"), "ville")
+
+    def test_deuxieme_version(self):
+        """Le vrai texte de la 2e vidéo : exemple de la consigne recopié, fait contredit gardé, ville calme 5 fois."""
+        ph = ["Une ville romaine disparaît sous les cendres du Vésuve.", "Et tout commence par un enfant chassé de sa propre tribu.",
+              "Au VIIIe siècle av. J.-C., des colons osques fondent Pompéi sur la côte tyrrhénienne.",
+              "En 425 av. J.-C., les Samnites conquièrent Pompéi, renforçant son rôle stratégique.",
+              "Sauf que, en 290 av. J.-C., Rome intègre le territoire et Pompéi devient une colonie romaine.",
+              "Puis, le 5 février 62, un séisme dévaste la ville, fragilisant ses bâtiments.",
+              "Mais personne ne voit venir le coup suivant : le Vésuve s’éveille le 24 octobre 79.",
+              "Le 24 octobre 79, une colonne plinienne projette 1,5 million de tonnes de matière par seconde.",
+              "La chute fut-elle brutale ou lente ? Dis-le en commentaire !"]
+        s = dict(titre="Pompéi : le jour où tout bascule", format="histoire", phrases=[dict(ecrit=t, voix=t) for t in ph],
+                 _preuves=[dict(phrase=4, texte=ph[4], raison="pas encore une colonie")])
+        self.assertIn(("exemple_recopie", 1), [(f["code"], f["phrase"]) for f in chronologie.problemes(s) if f["grave"]])
+        self.assertEqual(recit.exemple_recopie(ph[1], "La conquête de l'Empire mongol"), "")
+        for t in TEXTE[:-1] + ph[2:6]:
+            self.assertEqual(recit.exemple_recopie(t, s["titre"]), "")
+        c = spectacle.choisir(dict(style="histoire", scenes=[dict(type="carte", espace="espace")]), s)
+        self.assertFalse({2, 3, 4} & set(c))                              # pas de toits romains avant les Romains
+        self.assertEqual(c[6]["phase"], "explosion")                      # « le Vésuve s'éveille »
+        with mock.patch("robot.protection.confirmer", return_value=True):
+            principal.retirer_les_fausses(s, [], lambda *a: None)
+        self.assertEqual([p["ecrit"] for p in s["phrases"]], [ph[0], ph[2], ph[3]] + ph[5:])
 
     def test_un_seul_nom(self):
         s = script()

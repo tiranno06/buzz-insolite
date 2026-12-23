@@ -33,12 +33,13 @@ Donne aussi "chapitres" : 5 titres de 1 à 3 mots, un par temps, propres au suje
 « Les conquêtes », « L'apogée », « Le déclin »).
 
 RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire) :
+- Les phrases entre « » de cette consigne montrent un STYLE, sur d'autres sujets : n'en recopie JAMAIS une.
 - Phrase 0 = L'ACCROCHE : le fait le plus étonnant du sujet, en 10 mots au plus, phrase COMPLÈTE (sujet + verbe conjugué),
   SANS date (« Un berger de la steppe a bâti le plus grand empire de l'histoire. »). Elle a "temps": 1 et "annee": null.
   Elle doit CHOQUER ou intriguer dès la 1re seconde : un contraste fou, un chiffre énorme, un destin incroyable.
-- Phrase 1 = LA PROMESSE, sans date (« Et tout commence par un enfant chassé de sa propre tribu. ») : elle donne envie de
+- Phrase 1 = LA PROMESSE, sans date (« Et tout commence par <un fait vrai de CE sujet>. ») : elle donne envie de
   rester jusqu'au bout ; "temps": 1, "annee": null.
-  (18/12) Cette promesse DOIT être TENUE par la suite du récit (si elle annonce un enfant chassé, on voit cet enfant
+  (18/12) Cette promesse DOIT être TENUE par la suite du récit (si elle annonce un exilé, on voit cet exilé
   devenir le héros) : une promesse oubliée = faute.
 - BOUCLES DE CURIOSITÉ : toutes les 4 à 5 phrases, une phrase AFFIRMATIVE ouvre une attente (« Mais personne ne voit venir
   le coup suivant. », « Sauf qu'un ennemi attend dans l'ombre. ») et la phrase d'après y répond. Jamais un point
@@ -67,7 +68,7 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
   personne la première fois (« son petit-fils Kubilaï »).
 - Mots simples, phrases qui s'enchaînent (« Mais », « Alors », « Pourtant »), tutoiement quand tu parles au spectateur.
 - 13 à 15 phrases en tout, la dernière = la question qui fait débattre + « Dis-le en commentaire ! » ("temps": 5,
-  "annee": null). La question est une phrase FRANÇAISE complète (« La chute fut-elle brutale ou lente ? », jamais « brutale
+  "annee": null). La question porte sur CE sujet, phrase FRANÇAISE complète (« La chute fut-elle brutale ou lente ? », jamais « brutale
   ou transformation lente ») ; tutoiement partout (accroche, question, description).
 - Pas plus de la MOITIÉ des phrases qui commencent par « En <année>, » : varie (« Huit ans plus tard, », « Cette année-là, »,
   « Au printemps 336 av. J.-C., », le nom du héros en tête). Une date complète prend « le » : « Le 4 septembre 476, »
@@ -410,6 +411,25 @@ def examiner(script, articles, journal=print):
         break                                        # réponse incomplète : les deux questions séparées
     qui, faits = relire(script, articles, journal)
     return qui, faits, lire(script, journal)
+
+
+def exemple_recopie(phrase, sujet=""):
+    """(23/12, Pompéi : « Et tout commence par un enfant chassé de sa propre tribu. », l'exemple de la consigne, dit dans la vidéo)
+    la phrase d'exemple (6 mots au moins) recopiée telle quelle, ou « ». Jamais pour un sujet mongol : l'exemple y est vrai."""
+    if re.search(r"mongol|gengis|tem[uü]jin", str(sujet or ""), re.I):
+        return ""
+    plat_ = lambda t: " ".join(re.findall(r"[a-z0-9]+", _sans_accent(t)))  # noqa: E731
+    p = f" {plat_(phrase)} "
+    exemples = [m.strip() for m in re.findall(r"«([^«»]{25,160})»", CONSIGNE_HISTOIRE + CONSIGNE_ET_SI)] + ANCIENS_EXEMPLES
+    return next((x for x in exemples if len(plat_(x).split()) >= 6 and "et si" not in plat_(x) and f" {plat_(x)} " in p), "")
+
+
+ANCIENS_EXEMPLES = ["Et tout commence par un enfant chassé de sa propre tribu."]
+
+
+def _sans_accent(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(t or "").lower()) if unicodedata.category(c) != "Mn")
 
 
 def reecrire(script, sujet, articles, remarques, format_, journal=print):

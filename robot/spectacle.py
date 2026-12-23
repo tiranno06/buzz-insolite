@@ -73,7 +73,7 @@ def _histoire(phrases, titre, annees):
     sujet = plat(titre)
     premiere = next((a for a in annees if a is not None), None)
     romain = bool(re.search(r"\brom(e|ains?|aines?)\b", tout))
-    etat_navires, taille, erupte, compte, out = None, None, False, {}, {}
+    etat_navires, taille, erupte, compte, out, calmes = None, None, False, {}, {}, 0
     volcan_sujet = bool(re.search(r"volcan|vesuve|pompei|eruption|krakatoa|santorin|etna", sujet))
     for k, p in enumerate(phrases[:-1]):                 # jamais la question
         t, a = plat(p), annees[k] if annees[k] is not None else premiere
@@ -82,10 +82,14 @@ def _histoire(phrases, titre, annees):
         s = None
         if VOLCAN.search(t) or (volcan_sujet and re.search(r"\bnuage\b|\bexplos(e|ion)\b|\bpompei\b", t)) or (
                 volcan_sujet and erupte and re.search(r"\bperi(t|ssent)\b|\bmeur(t|ent)\b|\bvictimes?\b", t)):
-            explose = bool(re.search(r"\bexplos|\beruptions?\b|\bse reveille\b|\bentre en eruption\b|\bcrache|\bprojet(te|tent)\b|\bcolonne\b|\bjailli", t)) and k > 0
+            explose = bool(re.search(r"\bexplos|\beruptions?\b|\bs['’]eveille\b|\bse reveille\b|\bentre en eruption\b|\bcrache|\bprojet(te|tent)\b|\bcolonne\b|\bjailli", t)) and k > 0
             cendres = bool(re.search(r"\bcendres?\b|\bponces?\b|\bensevel|\brecouv|\bnuees?\b", t))
             phase = "explosion" if explose and not erupte else "cendres" if cendres else "nuage" if erupte or k == 0 or re.search(r"\bnuage\b", t) else "calme"
             erupte = erupte or (phase != "calme" and k > 0)
+            # (23/12, Pompéi : la même ville calme 5 fois, et des toits romains au VIIIe siècle av. J.-C.)
+            if phase == "calme" and (a < -100 or calmes >= 2):
+                continue
+            calmes += phase == "calme"
             s = dict(style="volcan", phase=phase)
             if not re.search(r"\bpompei\b|\bherculanum\b", tout):
                 s["sans_ville"] = True

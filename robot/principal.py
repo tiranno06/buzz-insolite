@@ -216,6 +216,24 @@ def noms_accentues(script, articles_=()):
                 d[champ] = corrige(d[champ])
 
 
+def retirer_les_fausses(script, articles_=(), journal=print):
+    """(23/12, Pompéi : « un enfant chassé de sa propre tribu », et la colonie de 290 av. J.-C. contredite par les sources mais
+    gardée) avant la voix : une phrase recopiée de la consigne ou contredite par ses sources est retirée, toujours par
+    `protection` (une phrase avec une date ou un nom demande une 2e IA). La durée est complétée ensuite (porte 1)."""
+    from . import protection, recit
+    contredites = {f.get("texte"): f.get("raison", "") for f in script.get("_preuves") or []}
+    for i in range(len(script.get("phrases") or []) - 2, 0, -1):      # jamais l'accroche ni la question
+        e = script["phrases"][i].get("ecrit")
+        if "coup suivant" not in str(e) and recit.exemple_recopie(e, script.get("titre")):
+            code, raison = "exemple_recopie", "phrase d'exemple de la consigne, étrangère au sujet"
+        elif e in contredites:
+            code, raison = "fait_contredit", contredites[e]
+        else:
+            continue
+        if protection.retirer(script, i, code, raison, articles_, journal):
+            journal(f"  ✂️ phrase retirée ({raison[:90]}) : « {e} »")
+
+
 def verrouiller_texte(script, articles_, format_, journal=print):
     """(20/12, porte 1) dernière étape du texte, sans IA : après elle, le texte est GELÉ (la réalisation des images part de
     lui ; plus aucune étape ne doit ajouter de phrase sans décaler le storyboard, `commun.inserer_phrase`).
@@ -308,6 +326,7 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     try:                                                # (19/12) chaque phrase confrontée au passage exact de ses sources
         from . import preuves
         preuves.verifier(script, articles_, journal)
+        retirer_les_fausses(script, articles_, journal)
     except Exception as e:
         journal(f"  (preuves impossibles : {str(e)[:80]})")
     n = langue.corriger(script, journal, articles_)
