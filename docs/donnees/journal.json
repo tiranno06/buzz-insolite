@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-23T15:45:08+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Pompéi : le jour où tout bascule » (74 s) — à regarder puis cocher « À publier »"
+  },
+  {
+   "date": "2026-12-23T15:45:08+01:00",
+   "niveau": "info",
+   "texte": "🧹 « Pompéi : le jour où tout bascule » remplace 1 ancienne(s) vidéo(s) du même sujet : 20261223-115910-1"
+  },
+  {
    "date": "2026-12-23T14:21:06+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, openrouter ; voient : gemini)."

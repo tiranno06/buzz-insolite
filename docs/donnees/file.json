@@ -1,23 +1,23 @@
 {
  "videos": [
   {
-   "id": "20261223-115910-1",
-   "tag": "v-20261223-115910-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261223-115910-1/buzz-20261223-115910-1.mp4",
-   "titre": "Pompei : l’éruption qui fige le temps",
-   "accroche": "CITÉ EN CENDRES",
+   "id": "20261223-142611-1",
+   "tag": "v-20261223-142611-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261223-142611-1/buzz-20261223-142611-1.mp4",
+   "titre": "Pompéi : le jour où tout bascule",
+   "accroche": "CHOC",
    "sujet_id": "histoire-450956d206",
    "sujet": "Pompéi : le jour où tout bascule",
-   "description": "⚔️ Découvre comment une ville s’est arrêtée net sous le Vésuve.",
-   "question": "La ville a-t-elle péri en un jour ou en deux ?",
+   "description": "Une ville romaine disparait sous les cendres du Vésuve 🌋",
+   "question": "La chute fut-elle brutale ou lente ?",
    "hashtags": [
-    "#pompei",
+    "#pompéi",
     "#vésuve",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 62.4,
+   "duree": 73.7,
    "sources": [
     {
      "media": "Wikipédia",
@@ -47,50 +47,52 @@
    ],
    "style": "anime",
    "regles_non_respectees": [
-    "animation « 100 QUARANTE » : chiffre 10040 jamais dit dans sa phrase"
+    "écran 6 : fait contredit par les sources (Les passages indiquent explicitement qu'en 290 av. J.-C., Pompéi tombe sous la domination romaine 'sans pour autant devenir une cité romaine à proprement parler)"
    ],
    "format": "histoire",
    "voix": "qwen-epique",
    "humeur": "tension",
    "categorie": "histoire",
    "texte": [
-    "En 79, Pompéi, ville romaine prospère, disparaît sous les cendres du Vésuve.",
-    "Et tout commence avec une petite cité née au carrefour des Grecs et des Étrusques.",
-    "Vers 425 av. J.-C., les Samnites s’emparent de Pompei, comme le prouvent les inscriptions.",
-    "En 80 av. J.-C., Pompéi devient une colonie romaine.",
-    "En 62, un séisme majeur brise thermes et aqueducs, affaiblissant la ville.",
-    "Sauf que les habitants ne réparent jamais complètement les structures endommagées.",
-    "Sous Auguste, vers le Ier siècle av. J.-C., le temple de Jupiter se dresse, mesurant cent quarante-deux mètres.",
-    "Le 24 octobre 79, le Vésuve projette une colonne plinienne gigantesque.",
-    "Alors la nuée s’abat, déversant des cendres et des ponces sur Pompei.",
-    "Au VIe s. av. J.-C., les Étrusques s'emparent de la cité.",
-    "Mais la cendre s’accumule, atteignant deux virgule huit mètres, ensevelissant tout.",
-    "Environ trois mille habitants périssent, dont Pline l’Ancien qui tente de sauver des victimes.",
-    "Pourtant, le Vésuve n’est pas le volcan le plus violent jamais enregistré.",
-    "Il atteint un indice VEI de cinq, inférieur au VEI six de l’éruption de 1700 av. J.-C.",
-    "La ville a-t-elle péri en un jour ou en deux ?"
+    "Une ville romaine disparaît sous les cendres du Vésuve.",
+    "Et tout commence par un enfant chassé de sa propre tribu.",
+    "Au VIIIe siècle av. J.-C., des colons osques fondent Pompéi sur la côte tyrrhénienne.",
+    "Mais les Étrusques s’emparent de la ville vers 570 av. J.-C. et érige la première muraille.",
+    "En 425 av. J.-C., les Samnites conquièrent Pompéi, renforçant son rôle stratégique.",
+    "Sauf que, en 290 av. J.-C., Rome intègre le territoire et Pompéi devient une colonie romaine.",
+    "En 80 av. J.-C., le général Sulla fonde une colonie pour 2 000 vétérans.",
+    "Puis, le 5 février 62, un séisme dévaste la ville, fragilisant ses bâtiments.",
+    "Mais personne ne voit venir le coup suivant : le Vésuve s’éveille le 24 octobre 79.",
+    "Le 24 octobre 79, une colonne plinienne projette 1,5 million de tonnes de matière par seconde.",
+    "Alors, les coulées pyroclastiques recouvrent Pompéi de 2,8 mètres de scories.",
+    "Environ 3 000 habitants périssent, figés dans le temps.",
+    "Pourtant, le jeune Plinius consigne le drame dans une lettre à Tacite.",
+    "En 1763, une inscription révèle l’emplacement du site et déclenche les premières fouilles.",
+    "En 1860, Giuseppe Fiorelli invente le plâtre pour reproduire les corps, ouvrant la voie à l’archéologie moderne.",
+    "Aujourd’hui, la photogrammétrie 3D et l’IA reconstituent les espaces invisibles, préservant le patrimoine.",
+    "La chute fut-elle brutale ou lente ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
    "essai": false,
-   "cree_le": "2026-12-23T12:59:02+01:00",
+   "cree_le": "2026-12-23T15:45:06+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 4,
+     "appels": 3,
      "refus": 6,
-     "erreurs": 11
+     "erreurs": 6
     },
     "groq": {
-     "appels": 6,
-     "refus": 5,
-     "erreurs": 4,
-     "restant_demandes": "99",
+     "appels": 4,
+     "refus": 7,
+     "erreurs": 2,
+     "restant_demandes": "97",
      "limite_demandes": "100",
-     "restant_mots": "4337"
+     "restant_mots": "2311"
     },
     "openrouter": {
-     "appels": 4,
-     "refus": 22,
-     "erreurs": 8
+     "appels": 1,
+     "refus": 32,
+     "erreurs": 4
     },
     "sambanova": {
      "appels": 0,
@@ -98,18 +100,18 @@
      "erreurs": 1
     },
     "ovh": {
-     "appels": 1,
-     "refus": 4,
+     "appels": 4,
+     "refus": 25,
      "erreurs": 0
     },
     "mistral": {
      "appels": 0,
-     "refus": 12,
+     "refus": 7,
      "erreurs": 0,
      "restant_minute": "0"
     }
    },
-   "fabrication_s": 3592,
+   "fabrication_s": 4735,
    "controles": {
     "note": 49,
     "lignes": [
@@ -117,53 +119,67 @@
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "lecteur (openrouter:particle-ai/particle-1:free) : 7.0/10",
-      "corrige": false,
+      "probleme": "lecteur (ovh:Meta-Llama-3_3-70B-Instruct) : 8.0/10",
+      "corrige": true,
       "essais": 1,
       "solution": "texte entier réécrit par la grande IA"
      },
      {
+      "niveau": "voix",
+      "ecran": 19,
+      "gravite": "moyen",
+      "probleme": "mots mal prononcés",
+      "corrige": true,
+      "essais": 1,
+      "solution": ""
+     },
+     {
       "niveau": "regles",
-      "ecran": 21,
+      "ecran": 22,
       "gravite": "grave",
-      "probleme": "animation « 100 QUARANTE » : chiffre 10040 jamais dit dans sa phrase",
+      "probleme": "écran 6 : fait contredit par les sources (Les passages indiquent explicitement qu'en 290 av. J.-C., Pompéi tombe sous la domination romaine 'sans pour autant devenir une cité romaine à proprement parl",
       "corrige": false,
       "essais": 1,
-      "code": "chiffre_absent"
+      "code": "fait_contredit"
      }
     ],
     "sautes": [],
-    "corriges": 0,
-    "restants": 2,
+    "corriges": 2,
+    "restants": 1,
     "graves_restants": 1
    },
    "reprises": 0,
-   "couverture_ms": 62232,
+   "couverture_ms": 73500,
    "durees": {
-    "articles": 0,
-    "ecriture": 360,
-    "texte": 501,
-    "images": 7,
-    "voix": 1159,
-    "avant_dessin": 12,
-    "montage": 870,
-    "controle_final": 123,
-    "regles": 172,
-    "chef": 246,
+    "articles": 1,
+    "ecriture": 46,
+    "texte": 1777,
+    "images": 92,
+    "voix": 1345,
+    "avant_dessin": 13,
+    "montage": 1023,
+    "controle_final": 145,
+    "regles": 190,
+    "chef": 29,
     "reparation": 0,
-    "rangement": 129
+    "rangement": 145
    },
    "refaite": null,
    "pire": [],
    "avis": [
-    "à 38.1 s : « CENDRES » et « ÉTRUSQUES » se chevauchent",
-    "écran 13 : « est » — Confusion probable : “est” une forme conjuguée du verbe “être”. Pour la conjonction de coordination, écrivez “et”. (« et » ?) (contrôle à l'essai)",
-    "écran 8 : saut de 27 av. J.-C. à 79 sans rien dire de ce qui s'est passé entre les deux (59 : En 59, survient un événement suffisamment notable pour que l'historien) : raconte le plus important, ou ajoute une transition"
+    "à 26.1 s : « fonde une colonie pour 2 000 vétérans » passe sous les boutons de TikTok (à droite)",
+    "à 51.2 s : « EMPIRE ROMAIN » et « PLINIUS » se chevauchent",
+    "à 51.2 s : « consigne le drame dans une lettre » passe sous les boutons de TikTok (à droite)",
+    "écran 12 : « 3 000 » — Grands nombres : utilisez des espaces insécables. (« 3 000 » ?) (contrôle à l'essai)",
+    "écran 14 : saut de 79 à 1763 sans rien dire de ce qui s'est passé entre les deux (90 : Cette longue période de prospérité s'interrompt avec la guerre menée c ; 107 : Construit sous Auguste, il mesure approximativement 142 mètres sur 107) : raconte le plus important, ou ajoute une transition",
+    "écran 15 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 16 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 7 : « 2 000 » — Grands nombres : utilisez des espaces insécables. (« 2 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
    "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261223-115910-1.json"
+   "apercu": "donnees/storyboards/20261223-142611-1.json"
   }
  ]
 }
