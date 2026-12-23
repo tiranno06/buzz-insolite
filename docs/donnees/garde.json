@@ -1,8 +1,20 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "format": "histoire",
+    "sujet": "histoire-450956d206",
+    "nombre": "1",
+    "origine": "ia_epuisees 2"
+   },
+   "demande_le": "2026-12-23T09:53:31+01:00",
+   "raison": "IA gratuites saturées un moment",
+   "pas_avant": "2026-12-23T10:53+01:00"
+  }
+ ],
  "credits": {
-  "le": "2026-12-23T09:20:45+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
+  "le": "2026-12-23T09:53:31+01:00",
+  "resume": "IA gratuites saturées un moment"
  },
  "creation": {},
  "publication": {},
