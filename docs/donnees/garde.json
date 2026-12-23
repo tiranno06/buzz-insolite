@@ -1,20 +1,8 @@
 {
- "en_attente": [
-  {
-   "inputs": {
-    "format": "histoire",
-    "sujet": "histoire-450956d206",
-    "nombre": "1",
-    "origine": "ia_epuisees 1"
-   },
-   "demande_le": "2026-12-23T09:53:31+01:00",
-   "raison": "correction du robot en cours (réponses vides de Groq)",
-   "pas_avant": "2026-12-23T11:45+01:00"
-  }
- ],
+ "en_attente": [],
  "credits": {
-  "le": "2026-12-23T09:53:31+01:00",
-  "resume": "IA gratuites saturées un moment"
+  "le": "2026-12-23T11:53:09+01:00",
+  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
  },
  "creation": {},
  "publication": {},

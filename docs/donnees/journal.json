@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-23T11:53:09+01:00",
+   "niveau": "info",
+   "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, gemini, openrouter ; voient : gemini)."
+  },
+  {
    "date": "2026-12-23T10:55:25+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova"
