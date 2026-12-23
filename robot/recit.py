@@ -554,10 +554,14 @@ def chapitres_du_script(script):
 
 def annee_de(p):
     """Année d'une phrase : celle donnée par l'IA, sinon la 1re dite."""
+    from .histoire import annees_dites, siecle_dit
+    a = annees_dites(p.get("ecrit"))
+    # (23/12, Pompéi : « Au VIe s. av. J.-C., les Étrusques… » raconté en pleine éruption de 79) un siècle dit range la phrase
+    s = None if a else siecle_dit(p.get("ecrit"))
+    if s and not (isinstance(p.get("annee"), int) and s[0] <= p["annee"] <= s[1]):
+        return (s[0] + s[1]) // 2
     if isinstance(p.get("annee"), int):
         return p["annee"]
-    from .histoire import annees_dites
-    a = annees_dites(p.get("ecrit"))
     return a[0] if a else None
 
 

@@ -34,7 +34,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 - **Tout ce qui est dit est montré** ; une carte change toutes les 6,5 s au plus ; jamais un écran vide ou figé.
 - Accroche forte (10 mots au plus, sans date) qui tient sa promesse ; phrases de 6 à 15 mots, 13 à 15 phrases (« Et si » : 12 à 14) ;
   tutoiement ; UNE question, à la fin, dans sa propre phrase : « … ? Dis-le en commentaire ! ».
-- Récit dans l'ordre du temps ; un fait dit une seule fois ; jamais « selon Wikipédia » ni « selon les scientifiques ».
+- Récit dans l'ordre du temps (un siècle dit compte aussi ; l'année d'une comparaison ne compte pas) ; un fait dit une seule fois ; à l'écran,
+  les nombres de plusieurs mots en chiffres (`nombres.en_chiffres`) ; jamais « selon Wikipédia » ni « selon les scientifiques ».
 - **Histoire** : la carte est « la nuit vue de l'espace » (vraies frontières, vrai relief), ou « le duel » pour une guerre ; planches de
   motion design par-dessus ; grandes scènes plein écran quand la phrase les nomme (voir plus bas) ; noms en français ; année affichée = année dite ;
   carte jamais en avance ni en retard sur le récit ; une planche sur deux phrases au plus ; rien de deviné : si la phrase ne donne

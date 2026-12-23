@@ -146,3 +146,60 @@ def dire_les_nombres(texte):
         t = re.sub(r"(\d)\s?" + re.escape(unite) + r"(?![\w²])", r"\1 " + mot, t)
     t = re.sub(r"(\d{1,3}(?:[\s  .]\d{3})+|\d+)(?:,(\d+))?", un, t)
     return t
+
+
+_MOT_NB = (r"(?:z[ée]ro|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|"
+           r"quarante|cinquante|soixante|cents?|mille)")
+_SUITE_NB = re.compile(rf"\b{_MOT_NB}(?:(?:\s+et\s+|-et-|[\s-]+){_MOT_NB})*(?:\s+virgule\s+{_MOT_NB}(?:[\s-]+{_MOT_NB})*)?\b", re.I)
+
+
+def _valeurs():
+    if not _VALEURS:
+        for n in list(range(0, 1000)) + [1000 * k for k in range(1, 1000)]:
+            _VALEURS[_cle_nb(en_lettres(n))] = n
+    return _VALEURS
+
+
+_VALEURS = {}
+
+
+def _cle_nb(t):
+    t = re.sub(r"\bune\b", "un", re.sub(r"[\s-]+", " ", str(t).lower()).replace("zero", "zéro"))
+    return re.sub(r"\bet ", "", re.sub(r"\b(cent|vingt)s\b", r"\1", t)).strip()
+
+
+def _lire_nb(t):
+    """Valeur d'un nombre écrit en mots (« cent quarante-deux » → 142), ou None s'il n'est pas correct."""
+    V, k = _valeurs(), _cle_nb(t)
+    if k in V:
+        return V[k]
+    if " mille " in f" {k}":
+        gauche, _, droite = k.rpartition("mille ")
+        g = 1 if not gauche.strip() else V.get(gauche.strip())
+        d = V.get(droite.strip())
+        if g and d and d < 1000 and g < 1000:
+            return 1000 * g + d
+    return None
+
+
+def en_chiffres(texte):
+    """(23/12, Pompéi : « cent quarante-deux mètres » donnait la planche « 100 QUARANTE », et « deux virgule huit mètres »
+    s'affichait en lettres) l'inverse de `dire_les_nombres`, pour le texte à l'ÉCRAN : « 142 mètres », « 2,8 mètres ».
+    Un nombre d'un seul mot (« cinq navires », « mille ») reste en lettres ; au moindre doute, rien ne change."""
+    def un(m):
+        brut = m.group(0)
+        if len(re.findall(_MOT_NB, brut, re.I)) < 2 or re.search(r"\bmille\s+et\b", brut, re.I):
+            return brut
+        entier, _, dec = re.sub(r"\s+virgule\s+", "|", brut, flags=re.I).partition("|")
+        v = _lire_nb(entier)
+        if v is None:
+            return brut
+        if dec:
+            zeros = re.match(r"(?:z[ée]ro[\s-]+)*", dec, re.I).group(0)
+            d = _lire_nb(dec[len(zeros):])
+            return brut if d is None else f"{v},{'0' * len(re.findall('z', zeros, re.I))}{d}"
+        avant = m.string[max(0, m.start() - 14):m.start()]
+        est_annee = re.search(r"\b(?:en|dès|vers|depuis|an|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|"
+                              r"novembre|décembre)\s+$", avant, re.I) or re.match(r"\s*(?:avant|après|av\.|apr\.)", m.string[m.end():], re.I)
+        return str(v) if v < 1000 or est_annee else f"{v:,}".replace(",", " ")
+    return _SUITE_NB.sub(un, str(texte or ""))

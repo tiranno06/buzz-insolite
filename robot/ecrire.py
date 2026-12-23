@@ -6,7 +6,7 @@ Le texte est écrit UNIQUEMENT à partir des articles trouvés (sources.py). Cha
 """
 import re
 
-from . import familles, ia
+from . import familles, ia, nombres
 
 REGLES_SUJET = """Règles à respecter quel que soit le sujet :
 - uniquement des faits présents dans les articles ; si un point n'est pas sûr, ne le dis pas ;
@@ -125,7 +125,7 @@ def normaliser(d, sujet, format_, qui, journal=print):
     from .langue import pronominaux                          # « le camion renverse sur » → « se renverse » (28/11)
     for p in phrases:
         p["voix"] = pronominaux(str(p["voix"]).strip())
-        p["ecrit"] = pronominaux(str(p.get("ecrit") or p["voix"]).strip())
+        p["ecrit"] = nombres.en_chiffres(pronominaux(str(p.get("ecrit") or p["voix"]).strip()))
         p["ecran"] = str(p.get("ecran") or "").strip()[:24]
         p["image"] = str(p.get("image") or sujet["titre"]).strip()[:60]
         p["entite"] = str(p.get("entite") or "").strip()[:80]

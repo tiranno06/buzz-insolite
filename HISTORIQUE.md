@@ -2787,3 +2787,8 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
 - Pompéi arrêtée une 2e fois (23/12, 9 h 53, crédits neufs) : Gemini surchargé (503) et Groq qui refusait sa propre réponse, VIDE : gpt-oss
   réfléchit dans la même place que sa réponse (3 600 au plus à cause des 8 000 par minute). Déduit du journal, pas mesuré : la prochaine
   création le confirmera. Réflexion courte demandée quand la place est comptée.
+- Pompéi finie (23/12, 62 s, 1 h de fabrication ; plus aucune réponse vide de Groq). Images réussies, texte mauvais (note 49/100, « à vérifier »).
+  Corrigé à la source (`tests/test_pompei_23_12.py`) : « VIe s. av. J.-C. » en pleine éruption (siècles lus, phrase ajoutée rangée seule) ;
+  « 24 octobre 79 » non lu ; horloge à « 1700 av. J.-C. » (année d'une comparaison) ; planche « 100 QUARANTE » (nombres en lettres) ; Empire
+  romain étiqueté « CENDRES » ; volcan calme pendant l'éruption ; ville qui pousse après le séisme ; « Pompei » / « Pompéi ». Reste ouvert :
+  un chiffre des sources attribué à la mauvaise chose (temple de « 142 mètres ») n'est vu par aucun contrôle.

@@ -15,7 +15,7 @@ from .cinema import plat
 from .histoire import annees_dites
 
 PART_ET_SI = 0.55              # part des phrases d'un « Et si » en grande scène (les autres : schémas)
-MAXI = {"bataille": 2, "volcan": 5, "ocean": 5, "ville": 4}
+MAXI = {"bataille": 2, "volcan": 6, "ocean": 5, "ville": 4}
 CAMPS = {"rouge": "#d8301f", "bleu": "#1c5fd0", "jaune": "#e0a010", "vert": "#2f9a4a", "violet": "#8a3fd0", "orange": "#e8701a"}
 TUNNEL_S = 2.8                 # durée du tunnel du temps, à la fin de la phrase d'introduction
 REPERES_TUNNEL = (1969, 1889, 80, -2560)   # Lune, tour Eiffel, Colisée, pyramides (dessinés par spectacle.js)
@@ -55,6 +55,7 @@ OCEAN = re.compile(r"\bnavires?\b|\bcaravelles?\b|\bnefs?\b|\bvoiliers?\b|\bnauf
 TEMPETE = re.compile(r"\btempetes?\b|\bnaufrag|\bcoul(e|ent)\b|\bsombr(e|ent)\b|\bperd(u|us|ent)?\b|\bdisparai")
 VILLE = re.compile(r"\bvillages?\b|\bbourgades?\b|\bcabanes?\b|\bhabitants\b|\bplus grande ville\b|\bse vide\b|\ben ruines?\b|"
                    r"\b(la|cette) (ville|cite) (grandit|s'etend|s'agrandit|se construit|renait|est reconstruite|est fondee|se depeuple)|\bmaisons?\b|\bimmeubles?\b")
+ABIMEE = re.compile(r"\brepar|\bendommag|\bbris(e|ent)\b|\bseisme|\btremblement")   # une ville abîmée n'est pas une ville qui pousse
 VILLE_TUILES = re.compile(r"\brom(e|ain|ains|aine|aines)\b|\bpompei\b|\bbyzan|\bconstantinople\b|\bathen|\bcarthage\b")
 
 
@@ -79,8 +80,9 @@ def _histoire(phrases, titre, annees):
         if a is None:
             continue
         s = None
-        if VOLCAN.search(t) or (volcan_sujet and re.search(r"\bnuage\b|\bexplos(e|ion)\b|\bpompei\b", t)):
-            explose = bool(re.search(r"\bexplos|\beruptions?\b|\bse reveille\b|\bentre en eruption\b|\bcrache", t)) and k > 0
+        if VOLCAN.search(t) or (volcan_sujet and re.search(r"\bnuage\b|\bexplos(e|ion)\b|\bpompei\b", t)) or (
+                volcan_sujet and erupte and re.search(r"\bperi(t|ssent)\b|\bmeur(t|ent)\b|\bvictimes?\b", t)):
+            explose = bool(re.search(r"\bexplos|\beruptions?\b|\bse reveille\b|\bentre en eruption\b|\bcrache|\bprojet(te|tent)\b|\bcolonne\b|\bjailli", t)) and k > 0
             cendres = bool(re.search(r"\bcendres?\b|\bponces?\b|\bensevel|\brecouv|\bnuees?\b", t))
             phase = "explosion" if explose and not erupte else "cendres" if cendres else "nuage" if erupte or k == 0 or re.search(r"\bnuage\b", t) else "calme"
             erupte = erupte or (phase != "calme" and k > 0)
@@ -100,7 +102,7 @@ def _histoire(phrases, titre, annees):
             s["phase"] = "tempete" if TEMPETE.search(t) else "calme"
             if s["phase"] == "calme":
                 s["etat"] = {"aube": [0.45, 1]}
-        elif VILLE_TUILES.search(tout) and VILLE.search(t) and -800 <= a <= 1500:
+        elif VILLE_TUILES.search(tout) and VILLE.search(t) and not ABIMEE.search(t) and -800 <= a <= 1500:
             vide = bool(re.search(r"\bse vide\b|\bruines?\b|\bse depeuple\b|\babandonn", t))
             petite = bool(re.search(r"\bvillages?\b|\bbourgades?\b|\bcabanes?\b", t))
             grande = bool(re.search(r"\bmillion|\bplus grande ville\b|\b[1-9]\d\d 000\b", t))

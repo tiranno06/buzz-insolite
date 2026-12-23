@@ -70,12 +70,32 @@ def annees_negatives_en_clair(t):
     return re.sub(rf"((?:^|{INTRO_ANNEE}|\(|,\s))[-−–](\d{{1,4}})\b(?!\s*(?:av|avant)\b)", rempl, str(t or ""), flags=re.I)
 
 
+# (23/12, Pompéi) « inférieur au VEI six de l'éruption de 1700 av. J.-C. » : l'année d'une COMPARAISON n'est pas celle du récit
+# (l'horloge finissait sur « 1700 av. J.-C. » pendant l'éruption de 79)
+COMPARAISON = re.compile(r"\b(?:inf[ée]rieur|sup[ée]rieur|comparable|semblable|[ée]quivalent)e?s?\s+(?:à|au|aux)\b", re.I)
+
+
+def siecle_dit(t):
+    """(1re année, dernière année) du 1er siècle cité (« Au VIe s. av. J.-C. » → (-600, -501)), ou None."""
+    m = re.search(rf"\b([IVX]+)(?:er|e|ème)\s*(?:si[èe]cle|s\.)\s*({AV_JC})?", str(t or ""))
+    if not m:
+        return None
+    from .nombres import romain
+    n = romain(m.group(1))
+    if not n or n > 21:
+        return None
+    return (-100 * n, -100 * n + 99) if m.group(2) else (100 * n - 99, 100 * n)
+
+
 def annees_dites(t):
     """Les années citées dans une phrase, dans l'ordre (« 1206 », « 323 avant J.-C. », « en 1914 »).
     (16/12, Rome) « En -390 » = 390 av. J.-C. ; « En 14, Auguste… » = l'an 14 (une année de moins de 100 n'est lue qu'après
     un mot qui annonce une année : « en », « dès », « vers », « l'an »…)."""
     out = []
     t = str(t or "")
+    compare = COMPARAISON.search(t)
+    if compare:
+        t = t[:compare.start()]
     for m in re.finditer(rf"(?<![\w,.])([-−–])?(\d{{1,4}})\b\s*({AV_JC})?", t):
         signe, v, av = m.group(1), int(m.group(2)), m.group(3)
         suite = t[m.end():m.end() + 14].lower()
@@ -95,7 +115,7 @@ def annees_dites(t):
         elif (not annonce and not re.search(rf"(?:{MOIS_ANNEE}|\b(?:entre|et|à|ou|puis|jusqu'à|jusqu’à))\s+$", avant, re.I)
               and re.match(r"\s*[a-zà-ÿ]", suite) and not re.match(r"\s*(?:et|à|au|ou|av|apr|avant|après|ap)\b", suite)):
             continue                                 # (19/12, Rome : « plus de 210 théories » = l'an 210) un nombre suivi d'un nom
-        elif 100 <= v <= 2030 or (1 <= v < 100 and re.search(rf"{INTRO_ANNEE}$", avant, re.I) and re.match(r"\s*[,.:;]|\s+(apr|ap\.|après)", suite)):
+        elif 100 <= v <= 2030 or (1 <= v < 100 and re.search(rf"(?:{INTRO_ANNEE}|\b{MOIS_ANNEE}\s+)$", avant, re.I) and re.match(r"\s*[,.:;]|\s+(apr|ap\.|après)", suite)):
             out.append(v)
     return out
 
@@ -681,6 +701,10 @@ def etiquette_juste(t, geometry, annee):
     propres = lambda x: {w for w in re.split(r"[^a-z]+", _plat(x)) if len(w) >= 3 and w not in GENERIQUES}
     ref = {w[:3] for w in propres(vrai) | propres(t.get("nom") or "")}
     if e and vrai and propres(vrai) and not ({w[:3] for w in propres(e)} & ref):
+        e = _court(vrai, 22)
+    # (23/12, Pompéi : l'Empire romain étiqueté « CENDRES », « ÉRUPTION », « LE VÉSUVE ») son vrai nom n'a que des mots
+    # « génériques » (empire, romain) : la règle d'avant ne le regardait pas
+    elif e and vrai and propres(e) and re.search(r"\brom(?:e|ain|aine|an)\b", _plat(f"{vrai} {t.get('nom')}")) and not any(w.startswith("rom") for w in propres(e)):
         e = _court(vrai, 22)
     p = _plat(e or vrai)
     if isinstance(annee, int) and annee < -27 and re.search(r"\bempire romain\b|\broman empire\b", p):

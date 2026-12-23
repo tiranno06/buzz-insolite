@@ -196,6 +196,26 @@ def mode_rapide():
         return True
 
 
+def noms_accentues(script, articles_=()):
+    """(23/12, « Pompei » et « Pompéi » dans la même vidéo) un nom propre du TITRE d'un article français garde ses accents partout."""
+    from .phonetique import plat
+    noms = {}
+    for a in articles_ or []:
+        if "(en)" in str(a.get("media") or ""):
+            continue
+        for w in re.findall(r"\b[A-ZÀ-Ý][a-zà-ÿ]{4,}\b", str(a.get("titre") or "")):
+            if not w.isascii():
+                noms[plat(w).lower()] = w
+    if not noms:
+        return
+    motif = re.compile(r"\b(" + "|".join(map(re.escape, noms)) + r")\b", re.I)
+    corrige = lambda t: motif.sub(lambda m: noms[m.group(0).lower()] if m.group(0)[0].isupper() and not m.group(0).isupper() else m.group(0), t)  # noqa: E731
+    for d in [script] + list(script.get("phrases") or []):
+        for champ in ("titre", "description", "question", "ecrit", "voix"):
+            if isinstance(d.get(champ), str):
+                d[champ] = corrige(d[champ])
+
+
 def verrouiller_texte(script, articles_, format_, journal=print):
     """(20/12, porte 1) dernière étape du texte, sans IA : après elle, le texte est GELÉ (la réalisation des images part de
     lui ; plus aucune étape ne doit ajouter de phrase sans décaler le storyboard, `commun.inserer_phrase`).
@@ -208,6 +228,7 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     for champ in ("accroche", "titre"):                 # (20/12, Chute de Rome : « EFFONDREMENT D'UN EMPIRE GEANT »)
         if script.get(champ):
             script[champ] = avec_accents(script[champ])
+    noms_accentues(script, articles_)
     if commun.question_a_la_fin(script):
         journal(f"  🔒 question finale ajoutée comme phrase à elle : « {script['question'][:60]} »")
     # (20/12, Yellowstone r3 : la règle « répétition » a retiré une redite APRÈS la voix → vidéo de 54 s) les redites sont
@@ -237,6 +258,7 @@ def verrouiller_texte(script, articles_, format_, journal=print):
         except Exception as e:                           # réponse illisible : nouvel essai au tour suivant
             journal(f"  🔒 ajout de faits impossible ({str(e)[:80]})")
         journal(f"  🔒 texte trop court : {len(script['phrases']) - avant} phrase(s) de faits ajoutée(s) avant les images")
+    noms_accentues(script, articles_)                    # les phrases ajoutées aussi
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
     CH.alleger_reperes(script, articles_, journal)

@@ -369,9 +369,9 @@ def controle_texte_ajout(script, articles, journal=print):
             a["voix"] = str(a.get("ecrit") or a.get("texte") or "")   # (20/12, Yellowstone : ajouts sans « voix » = 0 ajouté)
         if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \
                 and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a["voix"]))) >= 5:
-            commun.inserer_phrase(script, place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=str(a.get("ecrit") or a["voix"]),
+            commun.inserer_phrase(script, place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=nombres.en_chiffres(str(a.get("ecrit") or a["voix"])),
                                                ecran=str(a.get("ecran") or "")[:24], image=str(a.get("image") or script.get("theme_image", "")),
-                                               entite=str(a.get("entite") or "")[:80]))
+                                               entite=str(a.get("entite") or "")[:80], ajout=True))
 
 
 # ------------------------------------------------------------------ 5. avant publication

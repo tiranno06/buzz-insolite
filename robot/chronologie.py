@@ -381,16 +381,21 @@ def remettre_dans_l_ordre(script, journal=print):
     n = len(ph)
     if n < 5:
         return 0
-    blocs, cle = [], None
+    blocs, cle, seuls = [], None, []
     for i in range(1, n - 1):
         a = annee(ph[i])
-        if a is not None or not blocs:
+        # (23/12, Pompéi) une phrase AJOUTÉE après coup part seule : « Mais la cendre s'accumule… » suivait l'éruption, et serait
+        # partie au VIe siècle av. J.-C. avec la phrase glissée juste avant elle
+        if a is not None and ph[i].get("ajout") and blocs:
+            seuls.append([a, i, [ph[i]]])
+        elif a is not None or not blocs:
             cle = a if a is not None else (cle if cle is not None else -10 ** 6)
             blocs.append([cle, i, [ph[i]]])
         else:
             blocs[-1][2].append(ph[i])
+    blocs = sorted(blocs + seuls, key=lambda b: b[1])
     tri = sorted(blocs, key=lambda b: (b[0], b[1]))
-    if [b[1] for b in tri] == [b[1] for b in blocs]:
+    if [p for b in tri for p in b[2]] == ph[1:-1]:
         return 0
     script["phrases"] = [ph[0]] + [p for b in tri for p in b[2]] + [ph[-1]]
     bouges = sum(1 for x, y in zip(tri, blocs) if x[1] != y[1])
