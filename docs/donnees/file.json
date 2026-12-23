@@ -1,3 +1,169 @@
 {
- "videos": []
+ "videos": [
+  {
+   "id": "20261223-115910-1",
+   "tag": "v-20261223-115910-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261223-115910-1/buzz-20261223-115910-1.mp4",
+   "titre": "Pompei : l’éruption qui fige le temps",
+   "accroche": "CITÉ EN CENDRES",
+   "sujet_id": "histoire-450956d206",
+   "sujet": "Pompéi : le jour où tout bascule",
+   "description": "⚔️ Découvre comment une ville s’est arrêtée net sous le Vésuve.",
+   "question": "La ville a-t-elle péri en un jour ou en deux ?",
+   "hashtags": [
+    "#pompei",
+    "#vésuve",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 62.4,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Pompéi",
+     "lien": "https://fr.wikipedia.org/wiki/Pomp%C3%A9i"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Éruption du Vésuve en 79",
+     "lien": "https://fr.wikipedia.org/wiki/%C3%89ruption_du_V%C3%A9suve_en_79"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Eruption of Mount Vesuvius in 79 AD",
+     "lien": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Voies romaines : Itiner-e (CC BY 4.0)",
+    "Routes et durées : ORBIS, Stanford (CC BY 3.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)"
+   ],
+   "style": "anime",
+   "regles_non_respectees": [
+    "animation « 100 QUARANTE » : chiffre 10040 jamais dit dans sa phrase"
+   ],
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "humeur": "tension",
+   "categorie": "histoire",
+   "texte": [
+    "En 79, Pompéi, ville romaine prospère, disparaît sous les cendres du Vésuve.",
+    "Et tout commence avec une petite cité née au carrefour des Grecs et des Étrusques.",
+    "Vers 425 av. J.-C., les Samnites s’emparent de Pompei, comme le prouvent les inscriptions.",
+    "En 80 av. J.-C., Pompéi devient une colonie romaine.",
+    "En 62, un séisme majeur brise thermes et aqueducs, affaiblissant la ville.",
+    "Sauf que les habitants ne réparent jamais complètement les structures endommagées.",
+    "Sous Auguste, vers le Ier siècle av. J.-C., le temple de Jupiter se dresse, mesurant cent quarante-deux mètres.",
+    "Le 24 octobre 79, le Vésuve projette une colonne plinienne gigantesque.",
+    "Alors la nuée s’abat, déversant des cendres et des ponces sur Pompei.",
+    "Au VIe s. av. J.-C., les Étrusques s'emparent de la cité.",
+    "Mais la cendre s’accumule, atteignant deux virgule huit mètres, ensevelissant tout.",
+    "Environ trois mille habitants périssent, dont Pline l’Ancien qui tente de sauver des victimes.",
+    "Pourtant, le Vésuve n’est pas le volcan le plus violent jamais enregistré.",
+    "Il atteint un indice VEI de cinq, inférieur au VEI six de l’éruption de 1700 av. J.-C.",
+    "La ville a-t-elle péri en un jour ou en deux ?"
+   ],
+   "famille": "histoire",
+   "essai": false,
+   "cree_le": "2026-12-23T12:59:02+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 4,
+     "refus": 6,
+     "erreurs": 11
+    },
+    "groq": {
+     "appels": 6,
+     "refus": 5,
+     "erreurs": 4,
+     "restant_demandes": "99",
+     "limite_demandes": "100",
+     "restant_mots": "4337"
+    },
+    "openrouter": {
+     "appels": 4,
+     "refus": 22,
+     "erreurs": 8
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "ovh": {
+     "appels": 1,
+     "refus": 4,
+     "erreurs": 0
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 12,
+     "erreurs": 0,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 3592,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (openrouter:particle-ai/particle-1:free) : 7.0/10",
+      "corrige": false,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 21,
+      "gravite": "grave",
+      "probleme": "animation « 100 QUARANTE » : chiffre 10040 jamais dit dans sa phrase",
+      "corrige": false,
+      "essais": 1,
+      "code": "chiffre_absent"
+     }
+    ],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 2,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "couverture_ms": 62232,
+   "durees": {
+    "articles": 0,
+    "ecriture": 360,
+    "texte": 501,
+    "images": 7,
+    "voix": 1159,
+    "avant_dessin": 12,
+    "montage": 870,
+    "controle_final": 123,
+    "regles": 172,
+    "chef": 246,
+    "reparation": 0,
+    "rangement": 129
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 38.1 s : « CENDRES » et « ÉTRUSQUES » se chevauchent",
+    "écran 13 : « est » — Confusion probable : “est” une forme conjuguée du verbe “être”. Pour la conjonction de coordination, écrivez “et”. (« et » ?) (contrôle à l'essai)",
+    "écran 8 : saut de 27 av. J.-C. à 79 sans rien dire de ce qui s'est passé entre les deux (59 : En 59, survient un événement suffisamment notable pour que l'historien) : raconte le plus important, ou ajoute une transition"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261223-115910-1.json"
+  }
+ ]
 }
