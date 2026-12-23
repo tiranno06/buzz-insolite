@@ -90,6 +90,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 - Demande trop longue pour un modèle : ce sont les SOURCES qui rétrécissent (`ia.sources_utiles`), jamais le texte à juger. Dans une
   demande, les sources sont suivies de « TEXTE : » ou « TA VERSION PRÉCÉDENTE : » (`SUITE_DES_SOURCES`). Une IA qui dit n'avoir pas
   reçu le texte est ignorée (`recit.texte_pas_recu`).
+- Groq, `gpt-oss`, réponse plafonnée : réflexion courte (`reasoning_effort: low`, `ia.PLACE_COMPTEE`), sinon la réponse revient vide.
 - Pour savoir si on simule : `ia.simulation()` / `commun.simulation()` (GitHub pose `SIMULATION=0`).
 
 ## Données et licences

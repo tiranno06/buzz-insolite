@@ -327,6 +327,9 @@ def lire_json(texte):
     raise ValueError("pas de JSON dans la réponse")
 
 
+PLACE_COMPTEE = 4500        # réponse courte permise : la réflexion doit laisser la place au texte
+
+
 def _appel(fourn, modele, messages, temperature, max_tokens, timeout=180, json_libre=False):
     F = FOURNISSEURS[fourn]
     corps = {"model": modele, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
@@ -334,6 +337,10 @@ def _appel(fourn, modele, messages, temperature, max_tokens, timeout=180, json_l
     # à chaque essai) ; le JSON est alors retrouvé dans le texte par `lire_json`
     if fourn in ("mistral", "groq", "gemini") and not json_libre:
         corps["response_format"] = {"type": "json_object"}
+    # (23/12, Pompéi arrêtée 2 fois) gpt-oss RÉFLÉCHIT avant d'écrire, dans la même place que la réponse : plafonné à 3 600
+    # mots-machine par la limite de Groq, il rendait une réponse VIDE (« failed_generation : » sans rien) et vidait la minute
+    if fourn == "groq" and "gpt-oss" in modele and max_tokens <= PLACE_COMPTEE:
+        corps["reasoning_effort"] = "low"
     req = urllib.request.Request(F["url"].format(**os.environ), data=json.dumps(corps).encode(), method="POST",
                                  headers=entetes(fourn))
     st = QUOTAS.setdefault(fourn, {"appels": 0, "refus": 0, "erreurs": 0})

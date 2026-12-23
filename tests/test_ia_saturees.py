@@ -125,6 +125,33 @@ class TestJsonMalFormeGroq(unittest.TestCase):
         self.assertEqual(d, {"ok": True})
 
 
+class TestReflexionCourteGroq(unittest.TestCase):
+    """23/12 (Pompéi) : réponse vide de Groq, toute la place était prise par la réflexion du modèle."""
+
+    def _corps(self, fourn, modele, max_tokens):
+        import json
+        vus = []
+
+        class Rep:
+            headers = {}
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b'{"choices": [{"message": {"content": "{}"}}]}'
+
+        def ouvrir(req, timeout=0):
+            vus.append(json.loads(req.data)); return Rep()
+        with mock.patch("urllib.request.urlopen", side_effect=ouvrir), \
+                mock.patch.dict(ia.os.environ, {"GROQ_API_KEY": "essai", "GEMINI_API_KEY": "essai"}):
+            ia._appel(fourn, modele, [], 0.5, max_tokens)
+        return vus[0]
+
+    def test_reflexion_courte_quand_la_place_est_comptee(self):
+        self.assertEqual(self._corps("groq", "openai/gpt-oss-120b", 3600).get("reasoning_effort"), "low")
+        self.assertNotIn("reasoning_effort", self._corps("groq", "openai/gpt-oss-120b", 5000))
+        self.assertNotIn("reasoning_effort", self._corps("groq", "qwen/qwen3.8-27b", 3600))
+        self.assertNotIn("reasoning_effort", self._corps("gemini", "gemini-3.8-flash", 3600))
+
+
 class TestRefaireSansIA(unittest.TestCase):
     def test_refaire_remis_en_file_au_lieu_de_planter(self):
         import inspect

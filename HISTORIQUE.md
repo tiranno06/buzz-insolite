@@ -2784,3 +2784,6 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
 - Première vraie vidéo d'essai (Pompéi, 22/12) : arrêtée après 1 h 30, quotas gratuits presque vides (Groq 100 demandes sur 100, Gemini
   « quota dépassé »). Le récit avait été écrit par Llama 3.3 70B : 10 phrases, « fondée par les Romains » (faux). Brouillon retiré, reprise
   le 23/12 à 9 h 05. « scaledown/toolcall:free » (OpenRouter), qui ne sait que choisir un outil, est écarté (`ia.SANS_TEXTE`).
+- Pompéi arrêtée une 2e fois (23/12, 9 h 53, crédits neufs) : Gemini surchargé (503) et Groq qui refusait sa propre réponse, VIDE : gpt-oss
+  réfléchit dans la même place que sa réponse (3 600 au plus à cause des 8 000 par minute). Déduit du journal, pas mesuré : la prochaine
+  création le confirmera. Réflexion courte demandée quand la place est comptée.
