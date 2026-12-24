@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-24T11:15:57+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova · 1/1 vidéos publiables du 1er coup (100%, objectif 80%)"
+  },
+  {
    "date": "2026-12-24T10:24:07+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Pompéi : l’éruption qui fige le temps » (66 s) — à regarder puis cocher « À publier »"
