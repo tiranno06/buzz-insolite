@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-24T09:15:46+01:00",
+   "niveau": "info",
+   "texte": "🧪 Essai de la nuit : tout fonctionne"
+  },
+  {
    "date": "2026-12-23T15:45:08+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Pompéi : le jour où tout bascule » (74 s) — à regarder puis cocher « À publier »"
