@@ -1,15 +1,15 @@
 {
  "videos": [
   {
-   "id": "20261223-142611-1",
-   "tag": "v-20261223-142611-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261223-142611-1/buzz-20261223-142611-1.mp4",
-   "titre": "Pompéi : le jour où tout bascule",
-   "accroche": "CHOC",
+   "id": "20261224-091702-1",
+   "tag": "v-20261224-091702-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261224-091702-1/buzz-20261224-091702-1.mp4",
+   "titre": "Pompéi : l’éruption qui fige le temps",
+   "accroche": "CHOC HISTORIQUE",
    "sujet_id": "histoire-450956d206",
    "sujet": "Pompéi : le jour où tout bascule",
-   "description": "Une ville romaine disparait sous les cendres du Vésuve 🌋",
-   "question": "La chute fut-elle brutale ou lente ?",
+   "description": "Une ville romaine engloutie, un témoignage figé du quotidien antique 🌋",
+   "question": "La catastrophe de Pompéi a-t-elle changé notre vision du quotidien romain ?",
    "hashtags": [
     "#pompéi",
     "#vésuve",
@@ -17,7 +17,7 @@
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 73.7,
+   "duree": 66.2,
    "sources": [
     {
      "media": "Wikipédia",
@@ -46,52 +46,49 @@
     "Portraits : Wikimedia Commons (domaine public)"
    ],
    "style": "anime",
-   "regles_non_respectees": [
-    "écran 6 : fait contredit par les sources (Les passages indiquent explicitement qu'en 290 av. J.-C., Pompéi tombe sous la domination romaine 'sans pour autant devenir une cité romaine à proprement parler)"
-   ],
+   "regles_non_respectees": [],
    "format": "histoire",
    "voix": "qwen-epique",
    "humeur": "tension",
    "categorie": "histoire",
    "texte": [
     "Une ville romaine disparaît sous les cendres du Vésuve.",
-    "Et tout commence par un enfant chassé de sa propre tribu.",
-    "Au VIIIe siècle av. J.-C., des colons osques fondent Pompéi sur la côte tyrrhénienne.",
-    "Mais les Étrusques s’emparent de la ville vers 570 av. J.-C. et érige la première muraille.",
-    "En 425 av. J.-C., les Samnites conquièrent Pompéi, renforçant son rôle stratégique.",
-    "Sauf que, en 290 av. J.-C., Rome intègre le territoire et Pompéi devient une colonie romaine.",
-    "En 80 av. J.-C., le général Sulla fonde une colonie pour 2 000 vétérans.",
-    "Puis, le 5 février 62, un séisme dévaste la ville, fragilisant ses bâtiments.",
-    "Mais personne ne voit venir le coup suivant : le Vésuve s’éveille le 24 octobre 79.",
-    "Le 24 octobre 79, une colonne plinienne projette 1,5 million de tonnes de matière par seconde.",
-    "Alors, les coulées pyroclastiques recouvrent Pompéi de 2,8 mètres de scories.",
-    "Environ 3 000 habitants périssent, figés dans le temps.",
-    "Pourtant, le jeune Plinius consigne le drame dans une lettre à Tacite.",
-    "En 1763, une inscription révèle l’emplacement du site et déclenche les premières fouilles.",
-    "En 1860, Giuseppe Fiorelli invente le plâtre pour reproduire les corps, ouvrant la voie à l’archéologie moderne.",
-    "Aujourd’hui, la photogrammétrie 3D et l’IA reconstituent les espaces invisibles, préservant le patrimoine.",
-    "La chute fut-elle brutale ou lente ? Dis-le en commentaire !"
+    "En 80 av. J.-C., le général Sulla crée Pompéi avec 2 000 vétérans.",
+    "Le 5 février 62, un violent séisme détruit une grande partie de la cité.",
+    "Mais les citadins ne renforcent aucune barrière contre le volcan.",
+    "Ils pensent que le Vésuve restera endormi pendant des siècles.",
+    "Le 24 octobre 79, le Vésuve explose, projetant une colonne de trente kilomètres.",
+    "Sauf que Plinius le Jeune décrit une nuée en forme d’aiguille.",
+    "Alors la flotte de Pline l’Ancien part de Misène, mais les navires peinent à traverser.",
+    "Pourtant, la première vague pyroclastique s’abat sur Pompéi en soirée, ensevelissant les rues.",
+    "Environ 3 000 âmes meurent sous deux mètres huit de cendres.",
+    "Sauf que cette couche conserve chaque maison comme un tableau figé.",
+    "Aujourd'hui, le site accueille plus de deux millions de visiteurs chaque année, illustrant son importance culturelle mondiale.",
+    "La ville aurait été fondée bien avant le VIe siècle, probablement au VIIIe siècle av. J.-C., par des colons osques et grecs.",
+    "Et tout commence par la colonie romaine fondée sur une terre fertile.",
+    "En 1763, une inscription de la porte indique l’emplacement exact.",
+    "La catastrophe de Pompéi a-t-elle changé notre vision du quotidien romain ?"
    ],
    "famille": "histoire",
    "essai": false,
-   "cree_le": "2026-12-23T15:45:06+01:00",
+   "cree_le": "2026-12-24T10:24:05+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 3,
-     "refus": 6,
-     "erreurs": 6
+     "appels": 13,
+     "refus": 3,
+     "erreurs": 19
     },
     "groq": {
-     "appels": 4,
-     "refus": 7,
-     "erreurs": 2,
-     "restant_demandes": "97",
+     "appels": 9,
+     "refus": 8,
+     "erreurs": 11,
+     "restant_demandes": "99",
      "limite_demandes": "100",
-     "restant_mots": "2311"
+     "restant_mots": "4334"
     },
     "openrouter": {
-     "appels": 1,
-     "refus": 32,
+     "appels": 2,
+     "refus": 16,
      "erreurs": 4
     },
     "sambanova": {
@@ -100,86 +97,66 @@
      "erreurs": 1
     },
     "ovh": {
-     "appels": 4,
-     "refus": 25,
+     "appels": 1,
+     "refus": 6,
      "erreurs": 0
     },
     "mistral": {
      "appels": 0,
-     "refus": 7,
+     "refus": 20,
      "erreurs": 0,
      "restant_minute": "0"
     }
    },
-   "fabrication_s": 4735,
+   "fabrication_s": 4023,
    "controles": {
-    "note": 49,
+    "note": 100,
     "lignes": [
      {
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "lecteur (ovh:Meta-Llama-3_3-70B-Instruct) : 8.0/10",
+      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 8.0/10",
       "corrige": true,
       "essais": 1,
       "solution": "texte entier réécrit par la grande IA"
-     },
-     {
-      "niveau": "voix",
-      "ecran": 19,
-      "gravite": "moyen",
-      "probleme": "mots mal prononcés",
-      "corrige": true,
-      "essais": 1,
-      "solution": ""
-     },
-     {
-      "niveau": "regles",
-      "ecran": 22,
-      "gravite": "grave",
-      "probleme": "écran 6 : fait contredit par les sources (Les passages indiquent explicitement qu'en 290 av. J.-C., Pompéi tombe sous la domination romaine 'sans pour autant devenir une cité romaine à proprement parl",
-      "corrige": false,
-      "essais": 1,
-      "code": "fait_contredit"
      }
     ],
     "sautes": [],
-    "corriges": 2,
-    "restants": 1,
-    "graves_restants": 1
+    "corriges": 1,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
-   "couverture_ms": 73500,
+   "couverture_ms": 66000,
    "durees": {
-    "articles": 1,
-    "ecriture": 46,
-    "texte": 1777,
-    "images": 92,
-    "voix": 1345,
-    "avant_dessin": 13,
-    "montage": 1023,
-    "controle_final": 145,
-    "regles": 190,
-    "chef": 29,
+    "articles": 0,
+    "ecriture": 586,
+    "texte": 764,
+    "images": 116,
+    "voix": 843,
+    "avant_dessin": 3,
+    "montage": 858,
+    "controle_final": 110,
+    "regles": 48,
+    "chef": 679,
     "reparation": 0,
-    "rangement": 145
+    "rangement": 110
    },
    "refaite": null,
    "pire": [],
    "avis": [
-    "à 26.1 s : « fonde une colonie pour 2 000 vétérans » passe sous les boutons de TikTok (à droite)",
-    "à 51.2 s : « EMPIRE ROMAIN » et « PLINIUS » se chevauchent",
-    "à 51.2 s : « consigne le drame dans une lettre » passe sous les boutons de TikTok (à droite)",
-    "écran 12 : « 3 000 » — Grands nombres : utilisez des espaces insécables. (« 3 000 » ?) (contrôle à l'essai)",
-    "écran 14 : saut de 79 à 1763 sans rien dire de ce qui s'est passé entre les deux (90 : Cette longue période de prospérité s'interrompt avec la guerre menée c ; 107 : Construit sous Auguste, il mesure approximativement 142 mètres sur 107) : raconte le plus important, ou ajoute une transition",
-    "écran 15 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 16 : rien de ce qui est dit n'est montré à l'écran",
-    "écran 7 : « 2 000 » — Grands nombres : utilisez des espaces insécables. (« 2 000 » ?) (contrôle à l'essai)"
+    "à 23.7 s : « EMPIRE ROMAIN » et « que Plinius le Jeune décrit un » se chevauchent",
+    "à 23.7 s : « que Plinius le Jeune décrit une nuée » passe sous les boutons de TikTok (à droite)",
+    "à 24.8 s : « Misène » et « SAUF » se chevauchent",
+    "écran 10 : « 3 000 » — Grands nombres : utilisez des espaces insécables. (« 3 000 » ?) (contrôle à l'essai)",
+    "écran 13 : saut de 79 à 550 sans rien dire de ce qui s'est passé entre les deux (107 : Construit sous Auguste, il mesure approximativement 142 mètres sur 107) : raconte le plus important, ou ajoute une transition",
+    "écran 2 : « 2 000 » — Grands nombres : utilisez des espaces insécables. (« 2 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261223-142611-1.json"
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261224-091702-1.json"
   }
  ]
 }
