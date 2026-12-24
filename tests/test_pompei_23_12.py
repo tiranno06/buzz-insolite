@@ -91,6 +91,52 @@ class Pompei(unittest.TestCase):
             principal.retirer_les_fausses(s, [], lambda *a: None)
         self.assertEqual([p["ecrit"] for p in s["phrases"]], [ph[0], ph[2], ph[3]] + ph[5:])
 
+    def test_troisieme_version_ordre_et_images(self):
+        ph = ["Une ville romaine disparaît sous les cendres du Vésuve.", "En 80 av. J.-C., le général Sulla crée Pompéi avec 2 000 vétérans.",
+              "Le 24 octobre 79, le Vésuve explose, projetant une colonne de trente kilomètres.",
+              "Sauf que Plinius le Jeune décrit une nuée en forme d’aiguille.",
+              "Sauf que cette couche conserve chaque maison comme un tableau figé.",
+              "Aujourd'hui, le site accueille plus de deux millions de visiteurs chaque année.",
+              "La ville aurait été fondée bien avant le VIe siècle, probablement au VIIIe siècle av. J.-C., par des colons osques et grecs.",
+              "En 1763, une inscription de la porte indique l’emplacement exact.", "Et toi ?"]
+        s = dict(titre="Pompéi : l’éruption qui fige le temps", format="histoire", phrases=[dict(ecrit=t, voix=t) for t in ph])
+        s["phrases"][5]["ajout"] = s["phrases"][6]["ajout"] = True
+        chronologie.remettre_dans_l_ordre(s, lambda *a: None)
+        self.assertEqual([p["ecrit"] for p in s["phrases"]], [ph[k] for k in (0, 6, 1, 2, 3, 4, 7, 5, 8)])
+        c = spectacle.choisir(dict(style="histoire", scenes=[dict(type="carte", espace="espace")]), s)
+        self.assertNotIn("ville", [x["style"] for x in c.values()])        # après l'éruption, la ville ne pousse plus
+        from robot import plans_histoire
+        self.assertNotIn("Sauf", " ".join([plans_histoire.sujet(ph[3]), *plans_histoire.acteurs(ph[3], "", None)]))
+        principal.noms_accentues(s)
+        self.assertIn("Pline le Jeune", s["phrases"][4]["ecrit"])
+        self.assertEqual(nombres.en_chiffres("Trois mille âmes meurent sous deux mètres huit de cendres."), "3 000 âmes meurent sous 2,8 mètres de cendres.")
+        self.assertEqual([f["etiquette"] for f in H.sans_doublon_de_nom([dict(etiquette="SAINT-EMPIRE ROMAIN") for _ in range(2)], [])],
+                         ["SAINT-EMPIRE ROMAIN", ""])
+
+    def test_derniere_reecriture_relue(self):
+        """100/100 le 24/12 : le texte réécrit au dernier tour gardait le tampon « vérifié » de la version d'avant."""
+        texte = lambda mot: dict(format="histoire", phrases=[dict(ecrit=f"{mot} {k} avance vers la ville.", voix="x") for k in range(9)])  # noqa: E731
+        faute = [dict(phrase=2, type="faux", explication="contraire aux sources", piste="")]
+        note = dict(note=9)
+
+        def essai(avis):
+            avis = list(avis)
+            with mock.patch.object(recit, "_dates"), mock.patch("robot.chronologie.problemes", return_value=[]), \
+                    mock.patch.object(recit, "examiner", side_effect=lambda *a: avis.pop(0)), \
+                    mock.patch.object(recit.ia, "demander_json", return_value=(texte("Le nouveau chef"), "groq:g")):
+                return recit.ameliorer(texte("Le chef"), {"titre": "x"}, [], "histoire", lambda *a: None, tours=1)
+        s = essai([("g:a", faute, note), ("g:b", [], note)])
+        self.assertIn("nouveau", s["phrases"][2]["ecrit"])
+        self.assertTrue(s["verifie"] and recit.complet(s))
+        s = essai([("g:a", faute, note), (None, [], None)])                # personne pour la relire : jamais « vérifiée »
+        self.assertFalse(s["verifie"] or recit.complet(s))
+        s = essai([("g:a", faute, note), ("g:b", faute + faute, note)])    # pire que la version d'avant
+        self.assertNotIn("nouveau", s["phrases"][2]["ecrit"])
+        self.assertEqual(s["_fautes"][0]["texte"], s["phrases"][2]["ecrit"])
+        with mock.patch("robot.protection.confirmer", return_value=True):
+            principal.retirer_les_fausses(s, [], lambda *a: None)
+        self.assertEqual(len(s["phrases"]), 8)
+
     def test_un_seul_nom(self):
         s = script()
         principal.noms_accentues(s, [dict(media="Wikipédia", titre="Pompéi"), dict(media="Wikipedia (en)", titre="Pompeii")])

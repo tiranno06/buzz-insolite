@@ -202,4 +202,8 @@ def en_chiffres(texte):
         est_annee = re.search(r"\b(?:en|dès|vers|depuis|an|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|"
                               r"novembre|décembre)\s+$", avant, re.I) or re.match(r"\s*(?:avant|après|av\.|apr\.)", m.string[m.end():], re.I)
         return str(v) if v < 1000 or est_annee else f"{v:,}".replace(",", " ")
-    return _SUITE_NB.sub(un, str(texte or ""))
+    # (24/12, Pompéi 3) « deux mètres huit de cendres » → « 2,8 mètres »
+    t = re.sub(rf"\b({_MOT_NB}(?:[\s-]+{_MOT_NB})*) (mètres?) ({_MOT_NB}(?:-{_MOT_NB})*)\b(?=\s+(?:de|d['’])|\s*[,.;!?]|$)",
+               lambda m: f"{_lire_nb(m.group(1))},{_lire_nb(m.group(3))} {m.group(2)}"
+               if _lire_nb(m.group(1)) is not None and 0 < (_lire_nb(m.group(3)) or 0) < 100 else m.group(0), str(texte or ""), flags=re.I)
+    return _SUITE_NB.sub(un, t)

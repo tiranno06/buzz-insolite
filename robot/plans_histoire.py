@@ -457,7 +457,7 @@ def lieux_nommes(texte):
 
 SEQ_MAJ = re.compile(r"(?<![.!?]\s)(?<!^)\b((?:[A-ZÀ-Ý][\w\-’']+)(?:\s+(?:[A-ZÀ-Ý][\w\-’']+|khan|occidentaux|occidental|khwarazmien|"
                      r"[a-zà-ÿ]+(?:ien|ienne|ois|oise|ais|aise|ique|ale|al|aux)))*)")
-MOTS_CREUX = {"Alors", "Mais", "Pourtant", "Puis", "Ensuite", "Enfin", "Son", "Sa", "Ses", "Le", "La", "Les", "Ce", "Cette", "En", "Dis"}
+MOTS_CREUX = {"Sauf", "Alors", "Mais", "Pourtant", "Puis", "Ensuite", "Enfin", "Son", "Sa", "Ses", "Le", "La", "Les", "Ce", "Cette", "En", "Dis"}
 
 
 def noms_propres(texte):
@@ -1038,7 +1038,7 @@ GROUPE_SUJET = re.compile(r"^(?:il|elle|ils|elles|(?:le|la|les|l'|ses|son|sa|leu
 
 def sans_debut(texte):
     """« En 1206, lors d'un grand qurultay, il devient… » → « il devient… » (dates, liaisons et compléments retirés)."""
-    t = texte.strip()
+    t = re.sub(r"^\s*Sauf qu(?:e\s+|['’])", "", texte.strip())   # (24/12) médaillon « SAUF » de la personne « Sauf que Pline… »
     for _ in range(12):
         u = DEBUT_PHRASE.sub("", t, count=1)
         if u == t:

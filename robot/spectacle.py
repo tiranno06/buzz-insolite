@@ -106,7 +106,7 @@ def _histoire(phrases, titre, annees):
             s["phase"] = "tempete" if TEMPETE.search(t) else "calme"
             if s["phase"] == "calme":
                 s["etat"] = {"aube": [0.45, 1]}
-        elif VILLE_TUILES.search(tout) and VILLE.search(t) and not ABIMEE.search(t) and -800 <= a <= 1500:
+        elif VILLE_TUILES.search(tout) and VILLE.search(t) and not ABIMEE.search(t) and not (volcan_sujet and erupte) and -800 <= a <= 1500:
             vide = bool(re.search(r"\bse vide\b|\bruines?\b|\bse depeuple\b|\babandonn", t))
             petite = bool(re.search(r"\bvillages?\b|\bbourgades?\b|\bcabanes?\b", t))
             grande = bool(re.search(r"\bmillion|\bplus grande ville\b|\b[1-9]\d\d 000\b", t))

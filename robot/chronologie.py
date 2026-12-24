@@ -389,6 +389,9 @@ def remettre_dans_l_ordre(script, journal=print):
     blocs, cle, seuls = [], None, []
     for i in range(1, n - 1):
         a = annee(ph[i])
+        # (24/12, Pompéi 3 : « Aujourd'hui, le site accueille… » avant « En 1763… ») aujourd'hui = la fin du récit
+        if re.match(r"\s*(?:aujourd['’]hui|de nos jours)\b", str(ph[i].get("ecrit") or ""), re.I):
+            a = 3000
         # (23/12, Pompéi) une phrase AJOUTÉE après coup part seule : « Mais la cendre s'accumule… » suivait l'éruption, et serait
         # partie au VIe siècle av. J.-C. avec la phrase glissée juste avant elle
         if a is not None and ph[i].get("ajout") and blocs:

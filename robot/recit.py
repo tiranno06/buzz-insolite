@@ -476,7 +476,8 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
     if nouveau is None:
         journal(f"  ✍️ réécriture impossible ({erreur[:400]}) : version précédente gardée")
         return None
-    nouveau["_recit"] = script.get("_recit") or {}
+    # (24/12, Pompéi 3 : 100/100 pour un texte jamais relu) une réécriture ne garde NI l'avis du vérificateur NI celui du lecteur
+    nouveau["_recit"] = {k: v for k, v in (script.get("_recit") or {}).items() if k not in ("verifie_par", "lecture")}
     if script.get("_squelette"):
         nouveau["_squelette"] = script["_squelette"]
     journal(f"  ✍️ texte entier réécrit par {qui} ({len(remarques)} remarque(s) prises en compte)")
@@ -490,6 +491,16 @@ def _dates(script, sujet, journal):
         wikidata.verifier(script, sujet, journal)
     except Exception as e:  # Wikidata injoignable : la relecture des IA continue
         journal(f"  📅 Wikidata indisponible : {str(e)[:120]}")
+
+
+FAUTES_GRAVES = ("faux", "ordre", "cassee", "redite", "source", "invente", "absurde")
+
+
+def _avec_phrase(script, faits):
+    """Les fautes signalées, avec le TEXTE de leur phrase (son numéro change quand une autre phrase est ajoutée ou retirée)."""
+    ph = script.get("phrases") or []
+    return [dict(f, texte=ph[int(f["phrase"])].get("ecrit")) for f in faits or []
+            if str(f.get("phrase")).isdigit() and int(f["phrase"]) < len(ph)]
 
 
 def ameliorer(script, sujet, articles, format_, journal=print, tours=None, budget_s=None):
@@ -523,9 +534,9 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         if lecture and lecture.get("accroche_nouvelle"):
             changer_accroche(script, lecture.pop("accroche_nouvelle"), journal)
         script.setdefault("_recit", {})["lecture"] = lecture
+        script["_fautes"] = _avec_phrase(script, faits)
         note = (lecture or {}).get("note")
-        graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in ("faux", "ordre", "cassee", "redite", "source",
-                                                                                     "invente", "absurde")]
+        graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in FAUTES_GRAVES]
         score = (len(graves), -(note or 0))
         if meilleur_score is None or score < meilleur_score:
             meilleur, meilleur_score = script, score
@@ -554,7 +565,13 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
     # dernier tour : la dernière version est jugée elle aussi, la meilleure est gardée
     _dates(script, sujet, journal)
     regles = CH.problemes(script, articles, format_)
-    score = (len([p for p in regles if p["grave"]]), -(((script.get("_recit") or {}).get("lecture") or {}).get("note") or 0))
+    relu, faits = (script.get("_recit") or {}).get("verifie_par"), script.get("_fautes") or []
+    if script is not meilleur and not relu:          # (24/12) réécrite au dernier tour : personne ne l'a encore lue
+        relu, faits, lecture = examiner(script, articles, journal)
+        script["_recit"].update(verifie_par=relu, lecture=lecture)
+        script["_fautes"] = _avec_phrase(script, faits)
+    score = (len([p for p in regles if p["grave"]]) + len([f for f in faits if f["type"] in FAUTES_GRAVES]),
+             -(((script.get("_recit") or {}).get("lecture") or {}).get("note") or 0))
     if meilleur_score is not None and meilleur_score < score:
         journal("  ↩️ la version précédente était meilleure : elle est gardée")
         script = meilleur

@@ -58,7 +58,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
    le texte entier. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
    Phrase recopiée d'un exemple de la consigne, ou contredite par les sources : retirée (`principal.retirer_les_fausses`).
-   **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu.
+   **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
+   perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
 5. **Voix** (`voix.py`, `qwen_voix.py` ; secours Chatterbox puis Kokoro) : prononciation (`prononciation.py`, `phonetique.py`,
    `romanisations.py`, dictionnaires d'abord), réécoute par Whisper, 3 prises au plus, jamais refaite après le dessin.
 6. **Réalisation** : `histoire.py` + `plans_histoire.py` + `cinema.py` (histoire), `explication.py` + `schemas.py` (Et si) ; les grandes

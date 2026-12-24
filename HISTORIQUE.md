@@ -2797,3 +2797,8 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   une phrase contredite par les sources (« colonie romaine » en 290 av. J.-C.) restait dans le texte ; la même ville calme 5 fois, avec des toits
   romains au VIIIe siècle av. J.-C. ; volcan calme sur « le Vésuve s'éveille ». Reste ouvert : les 2,8 m sont des PONCES tombées du ciel, pas les
   coulées (la vérification a changé le mauvais mot) ; « Plinius » au lieu de Pline le Jeune ; Saint-Empire affiché en 1763.
+- Pompéi, 3e version (24/12, 66 s, 67 min, notée 100/100 À TORT). Cause : le texte réécrit au DERNIER tour gardait le tampon « vérifié » et la note de
+  la version d'avant ; personne ne l'avait relu (« Sulla crée Pompéi », nuée « en forme d'aiguille » au lieu d'un pin). Corrigé : une réécriture perd
+  ces deux avis, la dernière est relue, sinon la porte 1 attend ; un fait dit faux ou inventé est retiré si une 2e IA confirme ; les phrases
+  ajoutées pour la durée sont vérifiées aussi. Et : « VIe siècle… VIIIe siècle av. J.-C. » lu après J.-C. ; « Aujourd'hui » avant 1763 ;
+  médaillon « SAUF » ; « Plinius » ; « SAINT-EMPIRE ROMAIN » deux fois ; ville qui pousse après l'éruption ; « deux mètres huit ».

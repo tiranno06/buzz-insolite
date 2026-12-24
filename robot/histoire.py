@@ -84,7 +84,9 @@ def siecle_dit(t):
     n = romain(m.group(1))
     if not n or n > 21:
         return None
-    return (-100 * n, -100 * n + 99) if m.group(2) else (100 * n - 99, 100 * n)
+    # (24/12, Pompéi 3) « avant le VIe siècle, probablement au VIIIe siècle av. J.-C. » : l'ère est dite une seule fois, à la fin
+    avant = m.group(2) or re.search(rf"^[^.!?\d]*\b[IVX]+(?:er|e|ème)\s*(?:si[èe]cle|s\.)\s*{AV_JC}", str(t)[m.end():])
+    return (-100 * n, -100 * n + 99) if avant else (100 * n - 99, 100 * n)
 
 
 def annees_dites(t):
@@ -755,6 +757,8 @@ def sans_doublon_de_nom(formes, points):
     for f in formes:
         if _plat(f.get("etiquette")) in villes:
             f["etiquette"] = ""
+        elif f.get("etiquette"):                     # (24/12) « SAINT-EMPIRE ROMAIN » écrit deux fois l'un sous l'autre
+            villes.add(_plat(f["etiquette"]))
     return formes
 
 

@@ -199,15 +199,13 @@ def mode_rapide():
 def noms_accentues(script, articles_=()):
     """(23/12, « Pompei » et « Pompéi » dans la même vidéo) un nom propre du TITRE d'un article français garde ses accents partout."""
     from .phonetique import plat
-    noms = {}
+    noms = {"plinius": "Pline", "vesuvius": "Vésuve"}         # (24/12) noms latins ou anglais repris de la page anglaise
     for a in articles_ or []:
         if "(en)" in str(a.get("media") or ""):
             continue
         for w in re.findall(r"\b[A-ZÀ-Ý][a-zà-ÿ]{4,}\b", str(a.get("titre") or "")):
             if not w.isascii():
                 noms[plat(w).lower()] = w
-    if not noms:
-        return
     motif = re.compile(r"\b(" + "|".join(map(re.escape, noms)) + r")\b", re.I)
     corrige = lambda t: motif.sub(lambda m: noms[m.group(0).lower()] if m.group(0)[0].isupper() and not m.group(0).isupper() else m.group(0), t)  # noqa: E731
     for d in [script] + list(script.get("phrases") or []):
@@ -221,7 +219,9 @@ def retirer_les_fausses(script, articles_=(), journal=print):
     gardée) avant la voix : une phrase recopiée de la consigne ou contredite par ses sources est retirée, toujours par
     `protection` (une phrase avec une date ou un nom demande une 2e IA). La durée est complétée ensuite (porte 1)."""
     from . import protection, recit
-    contredites = {f.get("texte"): f.get("raison", "") for f in script.get("_preuves") or []}
+    # (24/12, Pompéi 3) les faits que le dernier vérificateur dit faux ou inventés aussi (avant : signalés, puis oubliés)
+    contredites = {f.get("texte"): f.get("explication", "") for f in script.get("_fautes") or [] if f.get("type") in ("faux", "invente", "absurde")}
+    contredites.update({f.get("texte"): f.get("raison", "") for f in script.get("_preuves") or []})
     for i in range(len(script.get("phrases") or []) - 2, 0, -1):      # jamais l'accroche ni la question
         e = script["phrases"][i].get("ecrit")
         if "coup suivant" not in str(e) and recit.exemple_recopie(e, script.get("titre")):
@@ -276,6 +276,12 @@ def verrouiller_texte(script, articles_, format_, journal=print):
         except Exception as e:                           # réponse illisible : nouvel essai au tour suivant
             journal(f"  🔒 ajout de faits impossible ({str(e)[:80]})")
         journal(f"  🔒 texte trop court : {len(script['phrases']) - avant} phrase(s) de faits ajoutée(s) avant les images")
+    if any(p.get("ajout") for p in script["phrases"]) and not simulation():
+        from . import preuves                            # (24/12, Pompéi 3) une phrase ajoutée est vérifiée comme les autres
+        preuves.verifier(script, articles_, journal)
+        retirer_les_fausses(script, articles_, journal)
+        for p in script["phrases"]:
+            p["voix"] = p.get("voix") or controle.nombres.dire_les_nombres(p["ecrit"])
     noms_accentues(script, articles_)                    # les phrases ajoutées aussi
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
