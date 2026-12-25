@@ -1,8 +1,20 @@
 {
- "en_attente": [],
+ "en_attente": [
+  {
+   "inputs": {
+    "sujet": "et_si-a86955c0d5",
+    "format": "et_si",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-25T17:15:10+01:00",
+   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié) ; aucune IA qui voit les images disponible"
+  }
+ ],
  "credits": {
-  "le": "2026-12-23T14:21:06+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
+  "le": "2026-12-25T17:15:10+01:00",
+  "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié) ; aucune IA qui voit les images disponible"
  },
  "creation": {},
  "publication": {},
