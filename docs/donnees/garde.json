@@ -21,10 +21,21 @@
    },
    "demande_le": "2026-12-25T21:42:04+01:00",
    "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
+  },
+  {
+   "inputs": {
+    "sujet": "histoire-b4258604ae",
+    "format": "histoire",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-25T21:42:42+01:00",
+   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
   }
  ],
  "credits": {
-  "le": "2026-12-25T21:42:04+01:00",
+  "le": "2026-12-25T21:42:42+01:00",
   "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
  },
  "creation": {},
