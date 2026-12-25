@@ -573,19 +573,6 @@ def signature(pl):
             _plat(pl.get("chef")), _plat(pl.get("cible")), json.dumps(pl.get("composition") or {}, sort_keys=True))
 
 
-def clones(anim):
-    """Paires de phrases dont les plongées sont identiques (même plan, même lieu, mêmes acteurs, même décor)."""
-    vus, out = {}, []
-    for sc in (anim or {}).get("scenes") or []:
-        if sc.get("type") == "plongee":
-            s_ = signature(sc)
-            if s_ in vus:
-                out.append((vus[s_], sc["phrases"][0]))
-            else:
-                vus[s_] = sc["phrases"][0]
-    return out
-
-
 def _chercher_lieu(nom):
     """(19/12, Rome refaite : « Carthage » posée aux États-Unis par GeoNames, l'arc partait de Rome vers l'Atlantique) le
     lieu ANTIQUE (Pleiades) d'abord, la ville d'aujourd'hui (GeoNames) ensuite."""

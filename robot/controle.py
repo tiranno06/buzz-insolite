@@ -62,7 +62,7 @@ class Bulletin:
 
 # ------------------------------------------------------------------ 1. texte
 CONSIGNE_REECRIRE = """Tu corriges certaines phrases d'un texte de vidéo TikTok (chaîne « Buzz et insolite »). On te donne le
-texte complet numéroté, les articles de presse, et pour chaque phrase à corriger le problème. Réécris SEULEMENT ces phrases,
+texte complet numéroté, les articles, et pour chaque phrase à corriger le problème. Réécris SEULEMENT ces phrases,
 avec des faits présents dans les articles. Pour chacune : "voix" (nombres en lettres), "ecrit" (nombres en chiffres),
 "ecran" (chiffre fort ou nom, 3 mots max, ou ""), "image" (2 à 4 mots anglais concrets et filmables), "entite" (la vraie
 personne / le lieu / l'objet dont parle la phrase, comme le titre de son article Wikipédia, ou "").

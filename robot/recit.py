@@ -115,8 +115,10 @@ CONSIGNE_RELIRE = """Tu es VÉRIFICATEUR d'une vidéo d'histoire / de science. O
 Tu ne réécris RIEN : tu SIGNALES chaque faute, phrase par phrase :
 - "faux" : un fait, une date, un chiffre, un nom ou un lieu qui contredit les sources ou n'y est pas ; un chiffre dont la
   PORTÉE a changé (la source parle de l'Italie, le texte de « tout l'empire » ; la source donne « 1 à 2 millions », le texte
-  « 2 millions » ; une estimation présentée comme sûre) est "faux" ;
-- "ordre" : une phrase racontée avant un événement qui s'est passé avant elle ;
+  « 2 millions » ; une estimation présentée comme sûre) est "faux" ; pour CHAQUE chiffre, vérifie ce qu'il MESURE (« 2,8 m de
+  scories et 1,8 m de cendres » : « 2,8 m de cendres » est "faux") ;
+- "ordre" : une phrase racontée avant un événement qui s'est passé avant elle ; une phrase SANS DATE aussi (« tout commence
+  avec une colonie romaine » avant « en 425 av. J.-C. », alors que la ville ne devient colonie qu'en 80 av. J.-C.) ;
 - "cassee" : phrase sans verbe, incomplète, deux phrases collées, mot qui n'existe pas ;
 - "redite" : un événement déjà raconté ;
 - "source" : la phrase parle des sources au lieu de raconter (« Wikipédia rappelle », « selon les scientifiques »,

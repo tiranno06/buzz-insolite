@@ -4,7 +4,7 @@
 //  - spectacle(sc, couche) : scène plein écran (bataille, volcan, ville, océan, tunnel du temps, Lune, Soleil, descente)
 //    posée par robot/spectacle.py sur les phrases qui en parlent.
 // Tout dépend du temps de la scène seulement. Le dessin est calculé en 540 × 960 puis agrandi ; les textes restent nets.
-import { ESP, BAT, VIL, NAV, TPS, LUN, SOL, FOS, POST } from "./shaders.js";
+import { ESP, BAT, VIL, NAV, TPS, LUN, SOL, FOS, MOU, POST } from "./shaders.js";
 
 const W = 1080, H = 1920, LW = 540, LH = 960;
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -61,7 +61,7 @@ function passe(src, u, cible, textures) {
 }
 const ZERO = [0, 0, 0, 0];
 function dessiner(cx, S, t, textures = {}) {     // une scène (S : programme, caméra, réglages) → sur le canvas 1080 × 1920
-  passe(S.src, { M: 0, a: ZERO, b: ZERO, fr: [9, 0, 0, 0], ce: [0.5, 0.5], ...S.u, t }, FB, { N: TEX.N, ...textures });
+  passe(S.src, { M: 0, a: ZERO, b: ZERO, v: ZERO, fr: [9, 0, 0, 0], ce: [0.5, 0.5], ...S.u, t }, FB, { N: TEX.N, ...textures });
   gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, TEX.I); gl.generateMipmap(gl.TEXTURE_2D);
   passe(POST, { t, fx: S.fx || [1, 0, 0, 0] }, null, { I: TEX.I, N: TEX.N });
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
@@ -69,7 +69,7 @@ function dessiner(cx, S, t, textures = {}) {     // une scène (S : programme, c
 }
 
 // ------------------------------------------------------------------ LA NUIT VUE DE L'ESPACE / LE DUEL (vraies frontières)
-const NC = 1024, PORTEE = 96;                     // carré de 1024 points ; distances gardées jusqu'à 96 points d'une frontière
+let NC = 1024; const PORTEE = 96;                 // carré de 1024 points ; distances gardées jusqu'à 96 points d'une frontière
 function distances(dedans) {                      // distance exacte (Felzenszwalb) de chaque point au point « dedans » le plus proche
   const n = NC, INF = 1e9, g = new Float32Array(n * n), f = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), out = new Float32Array(n * n);
   for (let x = 0; x < n; x++) {
@@ -99,24 +99,29 @@ async function imageDe(data) {
 
 // `vues` : vues de début et de fin {x, y, s} de la carte ; `etats` : [{f, zones: [{p (Path2D), couleur}]}] dans l'ordre
 // (le 1er = le territoire d'avant), f = fraction de la scène ; `terres` : contours des pays (côtes).
-export async function creerEspace({ vues, etats, terres, hauteur, boiteHauteur, duel }) {
+export async function creerEspace({ vues, etats, terres, hauteur, boiteHauteur, duel, fin = false }) {
   demarrer();
   const demi = Math.max(...vues.map(v => 540 / v.s)), dx = Math.abs(vues[0].x - vues.at(-1).x), dy = Math.abs(vues[0].y - vues.at(-1).y);
   const cote = Math.min(1.25, Math.max(dx, dy) + demi * 5.2);
   const X0 = (vues[0].x + vues.at(-1).x) / 2 - cote / 2, Y0 = (vues[0].y + vues.at(-1).y) / 2 - cote / 2;
   const relief = hauteur ? await imageDe(hauteur) : null;
-  const cv = document.createElement("canvas"); cv.width = cv.height = NC; const c2 = cv.getContext("2d", { willReadFrequently: true });
-  const poser = f => { for (const d of [-1, 0, 1]) { c2.setTransform(NC / cote, 0, 0, NC / cote, (d - X0) * NC / cote, -Y0 * NC / cote); f(); } c2.setTransform(1, 0, 0, 1, 0, 0); };
+  const cv = document.createElement("canvas"); cv.width = cv.height = fin ? 1536 : 1024; const c2 = cv.getContext("2d", { willReadFrequently: true });
+  const poser = f => { const NC = cv.width; for (const d of [-1, 0, 1]) { c2.setTransform(NC / cote, 0, 0, NC / cote, (d - X0) * NC / cote, -Y0 * NC / cote); f(); } c2.setTransform(1, 0, 0, 1, 0, 0); };
   const lire = () => c2.getImageData(0, 0, NC, NC).data;
   let pret = null;
   const preparer = () => {
     if (pret) return pret;
+    NC = cv.width;
     c2.fillStyle = "#000"; c2.fillRect(0, 0, NC, NC);
     if (relief) poser(() => c2.drawImage(relief, boiteHauteur[0], boiteHauteur[1], boiteHauteur[2] - boiteHauteur[0], boiteHauteur[3] - boiteHauteur[1]));
     const h = lire().slice();
     c2.fillStyle = "#000"; c2.fillRect(0, 0, NC, NC); c2.fillStyle = "#fff"; poser(() => { for (const p of terres) c2.fill(p); });
     const m = lire(), n = NC * NC, dans = new Uint8Array(n), hors = new Uint8Array(n), TH = new Uint8Array(n * 4);
-    for (let i = 0; i < n; i++) { dans[i] = m[i * 4] > 127 ? 1 : 0; hors[i] = 1 - dans[i]; }
+    for (let i = 0; i < n; i++) { dans[i] = m[i * 4] > 127 ? 1 : 0;
+      if (fin && relief) {                       // gros plan : la côte vient des vraies hauteurs (les contours des pays sont trop grossiers)
+        const x = X0 + (i % NC + 0.5) / NC * cote, y = Y0 + (((i / NC) | 0) + 0.5) / NC * cote;
+        if (x > boiteHauteur[0] && x < boiteHauteur[2] && y > boiteHauteur[1] && y < boiteHauteur[3]) dans[i] = h[i * 4] >= 3 ? 1 : 0;
+      } hors[i] = 1 - dans[i]; }
     const a = distances(hors), b = distances(dans);
     for (let i = 0; i < n; i++) { TH[i * 4] = h[i * 4]; TH[i * 4 + 1] = borne(0.5 + (a[i] - b[i]) / (2 * PORTEE)) * 255; }
     const rgba = d => texture(NC, NC, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, d);
@@ -127,6 +132,10 @@ export async function creerEspace({ vues, etats, terres, hauteur, boiteHauteur, 
         for (let i = 0; i < n; i++) if (d[i * 4] > 127) camp[i] = k + 1;
         couleurs.push(rgb(z.couleur).map(v => 255 * Math.pow(v / 255, 1.8)));
       });
+      if (fin && relief && e.zones.length) {      // gros plan : le territoire s'arrête à la vraie côte (son contour est grossier)
+        const pres = distances(Uint8Array.from(camp, c => (c ? 1 : 0)));
+        for (let i = 0; i < n; i++) camp[i] = !dans[i] ? 0 : camp[i] || (pres[i] < 70 ? 1 : 0);
+      }
       const bord = new Uint8Array(n), dedans = new Uint8Array(n), dehors = new Uint8Array(n);
       for (let i = 0; i < n; i++) { dedans[i] = camp[i] ? 1 : 0; dehors[i] = 1 - dedans[i];
         const y = (i / NC) | 0, x = i % NC; bord[i] = !camp[i] || (x < NC - 1 && camp[i + 1] !== camp[i]) || (y < NC - 1 && camp[i + NC] !== camp[i]) ? 1 : 0; }
@@ -211,16 +220,40 @@ const STYLES = {
     const o = 0.35 + (sc.plan || 0) * 1.15 + t * 0.055, R0 = mix(0.72, 1.70, g), h = mix(0.30, 0.86, g);
     return { src: VIL, u: { M: 0, ro: [0.08 + Math.sin(o) * R0, h, Math.cos(o) * R0], ta: [0.08, mix(0.02, -0.10, g), 0], fo: 1.7, a: [g, pose, 0, ab], b: [0, sc.colisee ? 1 : 0, 0, 0] }, fx: [1.3, 0, 0, 0] };
   },
-  // le volcan. phase : « calme », « explosion », « nuage », « cendres »
+  // le volcan. phase : « calme », « explosion », « nuage », « cendres » ; vue : « rouge » (la nuit), « jour » (panache gris), « pluie »
+  // (pierres ponces qui tombent sur la ville), « pin » (le nuage en forme de pin parasol, vu de la mer)
   volcan(t, d, sc) {
     const ph = sc.phase || "explosion", x = borne(t / d), t0 = Math.min(1.1, d * 0.28), k = t - t0, expl = ph === "explosion", feu = ph !== "calme" && (!expl || k > 0);
     const er = !feu ? 0 : expl ? 0.04 + 0.96 * doux(0, 1.1, k) : 1, T = !feu ? 0 : expl ? 1 - Math.exp(-k * 0.55) : ph === "nuage" ? mix(0.72, 1, x) : 1;
+    const vue = feu ? sc.vue || "rouge" : "rouge", pin = vue === "pin";
     const [sx, sy] = secousse(t, expl && k > 0 ? 0.012 * Math.exp(-k * 0.9) + 0.0015 : feu ? 0.0012 : 0);
-    const C = [[-0.28, 0.30, 1.75, 0.10, 0.36, 1.35], [0.62, 0.22, 1.10, 0.30, 0.30, 0.85], [-0.75, 0.62, 1.55, -0.30, 0.44, 1.30], [0.20, 0.95, 1.95, 0.05, 0.70, 1.50]][(sc.plan || 0) % 4];
-    const vis = expl ? mix(0.62, 1.05, doux(-0.3, 2.4, k)) : ph === "calme" ? 0.60 : ph === "nuage" ? 1.35 : 0.85;
+    let C = [[-0.28, 0.30, 1.75, 0.10, 0.36, 1.35], [0.62, 0.22, 1.10, 0.30, 0.30, 0.85], [-0.75, 0.62, 1.55, -0.30, 0.44, 1.30], [0.20, 0.95, 1.95, 0.05, 0.70, 1.50]][(sc.plan || 0) % 4];
+    if (pin) C = [-0.9, 0.16, 2.6, 0.3, 0.22, 1.7];
+    const vis = expl ? mix(0.62, 1.05, doux(-0.3, 2.4, k)) : ph === "calme" ? 0.60 : pin ? 1.75 : ph === "nuage" ? 1.35 : 0.85;
     return { src: VIL, u: { M: 1, ro: [mix(C[0], C[3], x), mix(C[1], C[4], x), mix(C[2], C[5], x)], ta: [0.10 + sx, vis + sy, -4.6], fo: feu ? 1.18 : 1.35,
-      a: [er, T, ph === "cendres" ? 1 : ph === "nuage" ? 0.35 : expl ? doux(1.2, 3.4, k) : 0, 0], b: [expl && k > 0 ? Math.exp(-k * 3.2) : 0, sc.sans_ville ? 1 : 0, 0, 0] },
-      fx: [feu ? 1.42 : 1.15, expl && k > 0 ? Math.exp(-k * 2.5) : 0, expl && k > 0 ? 0.12 * Math.exp(-k * 6) : 0, 0] };
+      v: [vue === "rouge" ? 0 : pin ? 0.8 : 1, vue === "pluie" ? doux(-0.4, 0.9, t) : 0, pin ? 1 : 0, 0],
+      a: [er, T, vue === "pluie" ? 0.4 : ph === "cendres" ? 1 : ph === "nuage" ? 0.35 : expl ? doux(1.2, 3.4, k) : 0, 0], b: [expl && k > 0 ? Math.exp(-k * 3.2) : 0, sc.sans_ville ? 1 : 0, 0, 0] },
+      fx: [vue !== "rouge" ? 0.95 : feu ? 1.42 : 1.15, expl && k > 0 ? Math.exp(-k * 2.5) : 0, expl && k > 0 ? 0.12 * Math.exp(-k * 6) : 0, 0] };
+  },
+  // un tremblement de terre dans une ville antique : le sol tremble, des murs tombent, la poussière monte
+  seisme(t, d, sc) {
+    const x = borne(t / d), f = Math.max(0, t - 0.35), force = 0.030 * Math.exp(-Math.max(0, f - d * 0.45) * 1.1) * borne(f * 4), [sx, sy] = secousse(t, force), o = 0.9 + (sc.plan || 0) * 1.3 + t * 0.03;
+    return { src: VIL, u: { M: 0, ro: [Math.sin(o) * 0.95 + sx * 0.4, 0.40 + sy * 0.4, Math.cos(o) * 0.95], ta: [sx, -0.04 + sy, 0], fo: 1.55, a: [0.72, 1.0, 0, 0], b: ZERO, v: [doux(0.05, 0.75, x) * 1.1, 0.42 * doux(0.10, 0.65, x), 0, 0] }, fx: [1.3, borne(force * 12), 0, 0] };
+  },
+  // les galères antiques, à la rame et à la voile. etat : lueur (0-1, une éruption à l'horizon)
+  galeres(t, d, sc) {
+    const x = borne(t / d), s = (sc.plan || 0) % 2 ? -1 : 1, o = s * mix(0.95, 0.45, x), R0 = mix(5.6, 4.6, x);
+    return { src: NAV, u: { ro: [Math.sin(o) * R0, 1.55 + 0.10 * Math.sin(t * 0.8), Math.cos(o) * R0], ta: [0, 0.72 + 0.05 * Math.sin(t), -0.6], fo: 1.5, a: [0.30, 0, Math.min(5, sc.nombre || 4), sc.lueur ? 0.85 : 0.45], b: [-o * 0.4, 1, 0, 0], fr: [9, 1, 0, 0] }, fx: [1.75, 0, 0, 0] };
+  },
+  // les fouilles : la cendre se retire, les murs et les rues réapparaissent, le volcan au fond
+  fouilles(t, d, sc) {
+    const x = borne(t / d), s = (sc.plan || 0) % 2 ? -1 : 1;
+    return { src: VIL, u: { M: 1, ro: [s * mix(-0.70, -0.25, x), mix(0.62, 0.44, x), mix(1.75, 1.35, x)], ta: [s * 0.10, mix(-0.45, 0.0, x), -1.6], fo: 1.35, a: ZERO, b: ZERO, v: [0, 0, 0, mix(0.10, 1, doux(0, 0.92, x))] }, fx: [0.95, 0, 0, 0] };
+  },
+  // le moulage au plâtre du vide laissé dans la cendre
+  moulage(t, d) {
+    const x = borne(t / d);
+    return { src: MOU, u: { ro: [0, 0, mix(1.02, 1.14, x)], ta: [0.0, mix(0.06, 0.10, x), 1], fo: 1, a: [doux(0.10, 0.58, x), doux(0.60, 0.92, x), 0, 0] }, fx: [0.92, 0, 0, 0] };
   },
   // seuls sur l'océan. etat : navires (au début, à la fin), houle, aube
   ocean(t, d, sc) {
@@ -278,8 +311,10 @@ export async function spectacle(sc, couche) {
   const cx = cv.getContext("2d"), style = STYLES[sc.style];
   if (!style) throw new Error("style de scène inconnu : " + sc.style);
   return (t, duree) => {
-    const d = Math.max(0.5, (sc.fin ?? duree) - (sc.debut ?? 0)), S = style(Math.max(0, t), d, sc);
-    dessiner(cx, S, t);
+    const d = Math.max(0.5, (sc.fin ?? duree) - (sc.debut ?? 0));
+    // boucle (sous la question) : la caméra revient doucement au tout début de la scène ; la dernière image = la première de la vidéo
+    const d0 = sc.boucle ? sc.boucle : d, S = style(sc.boucle ? Math.max(0, d0 * (1 - t / d)) : Math.max(0, t), d0, sc);
+    dessiner(cx, S, sc.boucle ? t - d : t);
     if (S.annee != null) {                        // tunnel du temps : l'année qui recule
       ecrire(cx, annee(S.annee), 1010, 210, ["#fff", "rgba(90,110,255,.95)"], "Cinzel, Poppins, serif");
       ecrire(cx, S.annee < 0 ? "AV. J.-C." : "", 1130, 50, ["#cfd8ff", "rgba(0,0,0,.9)"]);

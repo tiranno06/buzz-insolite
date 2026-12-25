@@ -15,7 +15,6 @@ from robot import regles as R  # noqa: E402
 from robot import plans_histoire as P  # noqa: E402
 from robot import squelette as SQ  # noqa: E402
 from robot import ia  # noqa: E402
-from robot import familles as FA  # noqa: E402
 
 
 class TestAnneesNegatives(unittest.TestCase):
@@ -43,12 +42,6 @@ class TestVerbeHorsLexique(unittest.TestCase):
     def test_pronominal_inconnu(self):
         self.assertTrue(CH.a_un_verbe("Mais les légionnaires citoyens se ressaisissent face aux montagnards samnites."))
         self.assertFalse(CH.a_un_verbe("Un délai suspect après l'audition."))
-
-
-class TestFamilleDesNiches(unittest.TestCase):
-    def test_histoire_jamais_incendie(self):
-        d = {"format": "histoire", "phrases": [{"ecrit": "Brennus pille et brûle Rome sous les flammes."}]}
-        self.assertEqual(FA.famille_verifiee("incendie_explosion", d), "histoire")
 
 
 class TestFourchettes(unittest.TestCase):

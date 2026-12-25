@@ -40,11 +40,13 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   motion design par-dessus ; grandes scènes plein écran quand la phrase les nomme (voir plus bas) ; noms en français ; année affichée = année dite ;
   carte jamais en avance ni en retard sur le récit ; une planche sur deux phrases au plus ; rien de deviné : si la phrase ne donne
   rien de sûr à écrire, pas de planche. Pas d'habits, d'objets ni de couronnes d'une autre époque ou d'un autre peuple.
+- **Lieux** (`robot/lieux.py`) : la carte zoome sur le lieu du récit et écrit les villes citées (coordonnées Wikipédia, Wikidata, Pleiades ; un pays ou un
+  homonyme n'est jamais un point) ; une conquête ou une étendue garde la carte entière.
 - **Et si** : le phénomène est DESSINÉ (`robot/schemas.py` + `rendu/schemas.js`), pas des mots géants ; 6 repères de temps au plus.
-- **Grandes scènes** (`robot/spectacle.py` choisit, `robot/rendu/spectacle.js` dessine) : bataille, volcan, océan, ville qui pousse, tunnel du
-  temps (Histoire) ; Lune, Soleil qui s'éteint, descente au fond de l'océan (Et si, 55 % des phrases au plus). Une scène n'est posée QUE si la
+- **Grandes scènes** (`robot/spectacle.py` choisit, `robot/rendu/spectacle.js` dessine) : bataille, volcan (4 vues : rouge, jour, pluie de
+  pierres, pin), séisme, galères, fouilles, moulage, océan, ville qui pousse, tunnel du temps (Histoire) ; Lune, Soleil qui s'éteint, descente au fond de l'océan (Et si, 55 % des phrases au plus). Une scène n'est posée QUE si la
   phrase la nomme et si l'époque et le peuple conviennent (pas de fantassins chez les Mongols, pas de voiliers avant 1400, pas de Colisée
-  avant l'an 80, encerclement seulement s'il est dit) ; jamais deux fois la même caméra. Styles refusés par l'auteur : empire de feu, orage
+  avant l'an 80, encerclement seulement s'il est dit) ; jamais deux fois la même caméra ; sous la question, la vidéo revient à sa 1re image. Styles refusés par l'auteur : empire de feu, orage
   rouge, marbre, blocs, chute. Réglages : `video.spectacle`, `video.carte_style` (`espace` par défaut).
 - Textes jamais coupés, ni sous les boutons de TikTok (marge droite de 173 à 190 px), ni l'un sur l'autre.
 - Voix `qwen-epique` (vitesse 0,75 : plus PETIT = plus RAPIDE) ; musique discrète qui suit les chapitres ; ni bruitages « ding » ni woosh.
@@ -57,17 +59,19 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 3. **Articles** (`sources.py`) : pages Wikipédia entières ; `squelette.py` (événements marquants), `dossier.py`, `impact.py`, `inondation.py`.
 4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
    le texte entier. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
+   `mesures.py` : un chiffre garde ce qu'il MESURE dans les sources ; `chronologie.etats_en_avance` : pas de « colonie » avant sa fondation.
    Phrase recopiée d'un exemple de la consigne, ou contredite par les sources : retirée (`principal.retirer_les_fausses`).
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
    perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
 5. **Voix** (`voix.py`, `qwen_voix.py` ; secours Chatterbox puis Kokoro) : prononciation (`prononciation.py`, `phonetique.py`,
-   `romanisations.py`, dictionnaires d'abord), réécoute par Whisper, 3 prises au plus, jamais refaite après le dessin.
+   `romanisations.py`, dictionnaires d'abord), réécoute par Whisper, 3 prises au plus, jamais refaite après le dessin ;
+   phrases réparties sur 3 machines (`voix.yml`, `voix_morceau.py`), et tout est dit ici si elles ne répondent pas.
 6. **Réalisation** : `histoire.py` + `plans_histoire.py` + `cinema.py` (histoire), `explication.py` + `schemas.py` (Et si) ; les grandes
    scènes sont posées en dernier, sur le story-board prêt à dessiner seulement (`realisateur.pour_rendu` → `spectacle.appliquer`).
    **Porte 2** `verif_storyboard.py` : image décalée de la voix, phrase sans image… réparé sans IA.
 7. **Avant le dessin** : règles vérifiées avec les vraies durées, images fixes regardées par l'IA.
 8. **Dessin** (`realisateur.py`, `robot/rendu/`) : Chromium sans écran, image = fonction du temps SEULEMENT (jamais l'horloge ni
-   `Math.random`), réparti sur 12 machines au plus (`rendu.yml`). **Une phrase = un morceau de vidéo** (`morceaux.py`) :
+   `Math.random`), réparti sur 12 machines au plus (`rendu.yml`), à travail égal (`realisateur.COUT_SCENE`). **Une phrase = un morceau de vidéo** (`morceaux.py`) :
    une correction ne redessine que ses phrases.
 9. **Montage et son** (`montage.py`, `sons.py` : -14 LUFS), **contrôle final** (`controle.py`, `equipe.py`), couverture, rangement
    dans une Release `v-<id>`, fiche dans `docs/donnees/file.json`.
@@ -106,7 +110,7 @@ Dictionnaires et bibliothèques de dessins : Releases « dictionnaires » et « 
 - Site : `docs/index.html` (GitHub Pages, une seule page, téléphone d'abord). Onglets : Sujets, Vidéos, Créer, Plus. Les boutons
   lancent `commande.yml` (`robot/commande.py`) ou `creer.yml`. Un réglage ajouté au site doit aussi l'être dans `commande.appliquer_reglages`.
 - L'aperçu animé (`docs/apercu.html`, `docs/rendu/`) est recopié par `apercu.yml` : ne pas modifier `docs/rendu/` à la main.
-- Tâches : `creer`, `rendu`, `garde` (15 min), `metronome` (relance les autres, GitHub saute des horaires), `stats`, `sante` et `essai` (nuit),
+- Tâches : `creer`, `rendu`, `voix`, `garde` (15 min), `metronome` (relance les autres, GitHub saute des horaires), `stats`, `sante` et `essai` (nuit),
   `tests`, `secrets` (gitleaks), `commande`, `apercu`, et à la main `musiques`, `voix-essai`.
 - Buffer est appelé UNE fois, AVANT `depot.enregistrer` (qui peut se répéter) : sinon double publication.
 - Cartes « 3d » et « maquettes » (`video.histoire_rendu`) : gardées en réserve à la demande de l'auteur, `planches` est le style en service.

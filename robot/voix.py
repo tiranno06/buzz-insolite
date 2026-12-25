@@ -232,12 +232,90 @@ def _python_pocket(journal=print):
     return py
 
 
+VOIX_MACHINES, VOIX_MIN = 3, 9          # machines au plus (celle-ci comprise) ; en dessous de 9 phrases, tout ici
+
+
+def _voix_repartie(textes, bruts, emotions, nom_voix, journal):
+    """(25/12, « accélérer la fabrication » : la voix prenait 10 min) Une partie des phrases est dite par d'autres machines GitHub
+    (voix.yml, Release temporaire), même modèle et même voix de référence. Renvoie True si toutes les phrases sont là ; ce qui manque
+    est dit ici. Jamais pour la voix de l'auteur (elle reste chiffrée sur cette machine)."""
+    import json
+    import secrets
+    import shutil
+    import tempfile
+    import time
+    if len(textes) < VOIX_MIN or not (os.environ.get("GITHUB_ACTIONS") and os.environ.get("GH_TOKEN")) or os.environ.get("VOIX_LOCALE"):
+        return False
+    from . import realisateur as R
+    try:
+        libres = R.places_libres()
+    except Exception:
+        libres = 0
+    n = min(VOIX_MACHINES, (libres or 0) + 1)
+    if n < 2:
+        return False
+    # les autres machines mettent ~1 min 30 à s'installer : celle-ci dit 3 phrases de plus ; longues phrases réparties équitablement
+    charge, groupes = [-3.0 * sum(map(len, textes)) / len(textes)] + [0.0] * (n - 1), [[] for _ in range(n)]
+    for i in sorted(range(len(textes)), key=lambda i: -len(textes[i])):
+        k = min(range(n), key=lambda k: charge[k])
+        groupes[k].append(i)
+        charge[k] += len(textes[i])
+    tag, d, t0 = f"voix-{time.strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}", tempfile.mkdtemp(prefix="voix-"), time.time()
+    complet = _reglage("qwen_clonage", "complet") == "complet"
+    cree = False
+    try:
+        fichiers = []
+        for k in range(1, n):
+            f = os.path.join(d, f"travail-{k}.json")
+            with open(f, "w", encoding="utf-8") as fh:
+                json.dump({"voix": nom_voix, "complet": complet, "modele": QWEN_MODELES.get(_reglage("qwen_modele", "0.6B"), QWEN_MODELES["0.6B"]),
+                           "phrases": [{"texte": textes[i], "chemin": f"phrase-{i}.wav", "emotion": emotions[i]} for i in groupes[k]]}, fh, ensure_ascii=False)
+            fichiers.append(f)
+        if R._gh("release", "create", tag, *fichiers, "--prerelease", "--title", "voix temporaire", "--notes", "phrases d'une vidéo en cours").returncode:
+            return False
+        cree = True
+        partis = [k for k in range(1, n) if not R._gh("workflow", "run", "voix.yml", "-f", f"etiquette={tag}", "-f", f"morceau={k}").returncode]
+        journal(f"  🗣️ voix répartie sur {len(partis) + 1} machines ({len(textes)} phrases)")
+        os.environ["VOIX_LOCALE"] = "1"
+        ici = groupes[0] + [i for k in range(1, n) if k not in partis for i in groupes[k]]
+        _chatterbox([textes[i] for i in ici], [bruts[i] for i in ici], [emotions[i] for i in ici], "qwen", journal, nom_voix)
+        mien, recus = time.time() - t0, set(ici)
+        while partis and time.time() - t0 < mien + 240:
+            for k in list(partis):
+                if not R._gh("release", "download", tag, "--pattern", f"voix-{k}.zip", "--dir", d, "--clobber", timeout=300).returncode:
+                    sous = os.path.join(d, str(k))
+                    shutil.unpack_archive(os.path.join(d, f"voix-{k}.zip"), sous)
+                    for i in groupes[k]:
+                        if os.path.exists(os.path.join(sous, f"phrase-{i}.wav")):
+                            shutil.copy(os.path.join(sous, f"phrase-{i}.wav"), bruts[i])
+                            recus.add(i)
+                    partis.remove(k)
+            if partis:
+                time.sleep(8)
+        reste = [i for i in range(len(textes)) if i not in recus]
+        if reste:
+            journal(f"  🗣️ {len(reste)} phrase(s) non reçue(s) : dites ici")
+            _chatterbox([textes[i] for i in reste], [bruts[i] for i in reste], [emotions[i] for i in reste], "qwen", journal, nom_voix)
+        journal(f"  🗣️ voix répartie terminée en {time.time() - t0:.0f} s")
+        return True
+    except Exception as e:
+        journal(f"  🗣️ voix répartie impossible ({str(e)[:100]}) : tout est dit ici")
+        return False
+    finally:
+        os.environ.pop("VOIX_LOCALE", None)
+        shutil.rmtree(d, ignore_errors=True)
+        if cree:
+            R._gh("release", "delete", tag, "--yes", "--cleanup-tag")
+
+
 def _chatterbox(textes, bruts, emotions=None, moteur="chatterbox", journal=print, nom_voix=None):
     """Fabrique toutes les phrases avec Chatterbox (ou Qwen3-TTS, moteur="qwen", même voix de référence). Les phrases sont réparties entre plusieurs calculs qui tournent EN MÊME
     TEMPS (chacun charge le modèle une fois et prend sa part des cœurs du processeur)."""
     import json
     from .commun import RACINE
     emotions = emotions or [0.5] * len(textes)
+    if moteur == "qwen" and nom_voix != "qwen-auteur" and _voix_repartie(textes, bruts, emotions, nom_voix, journal):
+        return
     n = processus_voix(len(textes), moteur)
     coeurs = max(1, (os.cpu_count() or 2) // n)
     journal(f"  voix {moteur} : {n} calcul(s) en même temps, {coeurs} cœur(s) chacun"

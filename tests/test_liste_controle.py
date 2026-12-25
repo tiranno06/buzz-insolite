@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import unittest
 
-from robot import explication, familles, liste_controle as L, regles
+from robot import explication, liste_controle as L, regles
 
 ICI = os.path.join(os.path.dirname(__file__), "donnees", "rejeu_fort_hood")
 RENDU = os.path.join(os.path.dirname(__file__), "..", "robot", "rendu")
@@ -75,8 +75,6 @@ def EXEMPLES():
                      [dict(media="x", texte="The first execution by firing squad since 1945.")]),
         "motif_invente": (script(["Accroche.", "Le projet est annulé pour éviter un scandale public.", "La loi passe.", "Et toi ?"]),
                           [dict(media="x", texte="The plan was canceled following widespread criticism.")]),
-        "famille_douteuse": (script(["Accroche.", "Il est toujours en recours devant la cour d'appel.", "Le tribunal le condamne.", "Et toi ?"],
-                                    famille="animal"), None),
     }
     return d
 
@@ -122,7 +120,7 @@ class TestRejeuFortHood(unittest.TestCase):
     """La vraie vidéo du 06/12 : tous les défauts trouvés, puis réparés, sans défaut nouveau."""
     VUS = {"titre_decousu", "texte_tronque", "emoji_deplace", "emoji_generique", "emoji_repete", "motion_superposees",
            "date_tronquee", "question_double",
-           "faux_ami", "famille_douteuse"}
+           "faux_ami"}
 
     def test_tous_les_defauts_sont_trouves(self):
         s, a = fort_hood()
@@ -136,7 +134,6 @@ class TestRejeuFortHood(unittest.TestCase):
         self.assertEqual(restes, [], restes)
         anim = s["animation"]
         self.assertEqual(anim["lieu_date"], "FORT HOOD, TEXAS · SAMEDI 5 DÉCEMBRE 2026")
-        self.assertEqual(s["famille"], "crime")
         self.assertIn("exécution par peloton", s["phrases"][3]["ecrit"])
         self.assertEqual(textes, {3})
         titres = [sc.get("titre") for sc in anim["scenes"] if sc["type"] == "motion"]
@@ -157,19 +154,6 @@ class TestRejeuFortHood(unittest.TestCase):
 
 
 class TestCausesALaSource(unittest.TestCase):
-    def test_mots_des_familles_au_debut_d_un_mot(self):
-        # « ours » dans « toujours », « lion » dans « million », « chat » dans « achat »
-        self.assertNotEqual(familles.famille_du_texte("il est toujours en recours, un million d'achats"), "animal")
-        self.assertEqual(familles.famille_du_texte("un ours attaque un randonneur"), "animal")
-
-    def test_famille_de_l_ia_verifiee(self):
-        s = dict(phrases=[dict(ecrit="Le tireur est condamné à mort par le tribunal militaire.")])
-        self.assertEqual(familles.famille_verifiee("animal", s), "proces")
-        self.assertEqual(familles.famille_verifiee("proces", s), "proces")
-        self.assertEqual(familles.famille_verifiee("techno", dict(phrases=[dict(ecrit="Rien de précis.")])), "techno")
-
-
-
     def test_titres_d_animation_au_mot_entier(self):
         from robot import motion, tout_montre
         m = motion._propre(dict(titre="dénonce une précipitation barbare"), 3, "objet")

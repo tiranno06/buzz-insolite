@@ -42,8 +42,6 @@ CONTROLES = [
     # ---- texte
     ("faux_ami", "texte", "traduction fausse d'un mot anglais des articles (« firing squad » → « fusillade »)", "Fort Hood, 06/12", True),
     ("motif_invente", "texte", "une raison inventée (« pour éviter un scandale ») absente des articles", "Fort Hood, 06/12", True),
-    ("famille_douteuse", "texte", "famille du sujet que les mots du texte ne soutiennent pas (procès classé « animal »)",
-                                  "Fort Hood, 06/12", True),
 ]
 # ---- À L'ESSAI (06/12) : tirés de bases publiques (Natural Earth, IRIS, Grammalecte). Ils SIGNALENT seulement (avis au journal et dans `script["_avis"]`) ; un contrôle
 # ne devient bloquant que lorsque l'auteur l'a validé après plusieurs vidéos : Réglages → `controles.valides` (liste de codes).
@@ -225,7 +223,6 @@ def groupe_contigu(phrase, n=3):
 GENERIQUES = {"📌", "📰", "❓", "🔲", "▪️", "⬜"}
 JOYEUX = {"🎖️", "🎖", "🏅", "🏆", "🥇", "🎉", "🎊", "🥳", "😀", "😃", "😄", "😁", "😂", "🤣", "😊", "👍", "👏", "❤️", "💖",
           "✨", "🌟", "🎁", "🍾", "🥂", "💃", "🕺", "😎", "🤩", "🙌"}
-GRAVES = {"crime", "proces", "catastrophe", "accident", "incendie_explosion", "disparition"}
 LEGERS = {"insolite", "buzz", "drole", "humour", "lol", "fun", "wtf", "mdr", "trop", "incroyable", "fyp", "viral", "pourtoi"}
 
 
@@ -233,7 +230,7 @@ def est_grave(script):
     """Drame, procès, condamnation, deuil : ton grave (ni pictogramme joyeux, ni hashtag léger)."""
     from . import familles
     texte = " ".join(_phrases(script) + [str(script.get("titre") or "")])
-    return script.get("famille") in GRAVES or familles.est_drame(texte) or bool(
+    return familles.est_drame(texte) or bool(
         re.search(r"ex[ée]cut|condamn|peine de mort|perp[ée]tuit|meurtr|assassin|fusillad|attentat", texte, re.I))
 
 
@@ -448,10 +445,6 @@ def verifier(script, articles=None):
             if mo and 0 < i < len(ph) - 1:
                 ajoute("motif_invente", i, f"écran {i + 1} : raison absente des articles (« {mo} »)", motif=mo)
     pb += essais(script, scenes, ph)
-    from . import familles
-    if script.get("famille") and familles.famille_verifiee(script["famille"], script) != script["famille"]:
-        ajoute("famille_douteuse", None, f"famille « {script['famille']} » que le texte ne soutient pas "
-                                         f"(« {familles.famille_verifiee(script['famille'], script)} » d'après les mots)")
     return pb
 
 
@@ -571,11 +564,6 @@ def nettoyer(script, articles=None, journal=print):
                 textes.add(i)
         ph = _phrases(script)
         tout = " ".join(ph)
-    from . import familles
-    if script.get("famille"):
-        f = familles.famille_verifiee(script["famille"], script)
-        if f != script["famille"]:
-            faits.append(f"famille « {script['famille']} » → « {f} »"); script["famille"] = f
     if anim is None:
         _journal(journal, faits)
         return len(faits), textes

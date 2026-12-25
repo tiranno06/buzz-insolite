@@ -2,7 +2,7 @@
 
 TikTok (par Buffer) ne prend pas d'image de couverture à part : il prend une IMAGE DE LA VIDÉO (`thumbnailOffset`). On
 fabrique donc une vraie couverture — l'image la plus forte de la reconstitution, assombrie en haut et en bas, l'accroche en
-très gros (jaune, contour noir), l'étiquette rouge (ACTUALITÉ, INSOLITE…) et le logo — et on la colle 0,4 s à la FIN de la
+très gros (jaune, contour noir), l'étiquette rouge (HISTOIRE, ET SI…) et le logo — et on la colle 0,4 s à la FIN de la
 vidéo (après la question). La couverture de TikTok vise cette image ; la même sert de miniature sur le site.
 Les textes restent dans les zones libres de TikTok (ni sous la loupe en haut, ni sous les boutons à droite, ni sous la
 description en bas).
@@ -64,7 +64,7 @@ def dessiner(fond, accroche, etiquette, sortie):
     haut_ligne = int(taille * 1.08)
     y0 = 430
     # étiquette rouge au-dessus du titre
-    e = montage.affichable(etiquette or "ACTUALITÉ").upper()
+    e = montage.affichable(etiquette or "HISTOIRE").upper()
     fe = _police(54)
     we = int(d.textlength(e, font=fe)) + 56
     d.rounded_rectangle([montage.MARGE_COTES, y0 - 110, montage.MARGE_COTES + we, y0 - 26], radius=16, fill=montage.ROUGE)

@@ -239,21 +239,13 @@ TYPES.carte = async (sc, couche) => {
   // un lieu précis (ville) : on plonge sur lui, le pays coloré reste autour ; sinon on cadre ce qui est coloré
   if (!points.length || sc.cadrer_zones) for (const z of allumes) b = boite(z.g, b);
   for (const p of points) b = [Math.min(b[0], p.xy[0]), Math.min(b[1], p.xy[1]), Math.max(b[2], p.xy[0]), Math.max(b[3], p.xy[1])];
-  // (05/12) VRAIES données officielles (séisme : courbes d'intensité USGS ; feux : foyers vus par la NASA) : on cadre la zone touchée
-  const dn = sc.donnees || null;
-  if (dn?.boite) { const [x0, y1] = merc(dn.boite[0], dn.boite[1]), [x1, y0] = merc(dn.boite[2], dn.boite[3]);
-    b = [Math.min(b[0], x0), Math.min(b[1], y0), Math.max(b[2], x1), Math.max(b[3], y1)]; }
-  const contours = (dn?.contours || []).map((c, i, L) => ({ ...c, a: 1.2 + 1.6 * i / Math.max(1, L.length - 1),
-    p: c.lignes.map(l => l.map(q => merc(q[0], q[1]))) }));
-  const foyers = (dn?.foyers || []).map((f, i, L) => ({ xy: merc(f[0], f[1]), r: 1 + Math.min(3, Math.sqrt(f[2] || 1) / 3), a: 1.0 + 2.6 * i / Math.max(1, L.length) }));
-  const epi = dn?.epicentre ? merc(dn.epicentre[0], dn.epicentre[1]) : null;
   // (12/12) cadre FIXE pour toute une suite de cartes (la caméra ne saute pas d'une époque à l'autre)
   if (sc.cadre?.length === 4) { const [x0, y1] = merc(sc.cadre[0], sc.cadre[1]), [x1, y0] = merc(sc.cadre[2], sc.cadre[3]); b = [x0, y0, x1, y1]; }
   // rien de coloré ni aucun lieu : la zone demandée (un lieu seul = un point : on zoome dessus)
   else if (!allumes.length && !points.length) { const z = ZONES[sc.zone] || ZONES.france; const [x0, y1] = merc(z[0], z[1]), [x1, y0] = merc(z[2], z[3]); b = [x0, y0, x1, y1]; }
   const zw = ZONE.droite - ZONE.gauche, zh = ZONE.bas - ZONE.haut;
   const vueDe = bb => {
-    const largeur = Math.max(bb[2] - bb[0], (bb[3] - bb[1]) * zw / zh, dn?.boite ? 0.0008 : points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
+    const largeur = Math.max(bb[2] - bb[0], (bb[3] - bb[1]) * zw / zh, sc.relief_local ? 0.001 : points.length && !allumes.length ? 0.0025 : points.length ? 0.012 : 0.0025) * (sc.marge ?? 1.35);
     return { x: (bb[0] + bb[2]) / 2, y: (bb[1] + bb[3]) / 2, s: zw / largeur };
   };
   const fin = vueDe(b);
@@ -272,7 +264,8 @@ TYPES.carte = async (sc, couche) => {
     const etats = [{ f: 0, zones: avant.length || sc.boucle ? (avant.length ? avant : zonesDe(0)) : [] }];
     const nb = Math.max(1, ...allumes.map(z => z.etapes?.length || 1)), modele = allumes.find(z => (z.etapes?.length || 1) === nb);
     for (let k = 0; k < nb; k++) etats.push({ f: nb > 1 ? modele.etapes[k].f : 0, zones: zonesDe(k) });
-    espace = await creerEspace({ vues: [debut, fin], etats, terres: tous.map(z => z.p), hauteur: SB?.ombrage?.hauteur, boiteHauteur: SB?.ombrage?.boite, duel: sc.espace === "duel" });
+    const ombre = (sc.relief_local && SB?.ombrage_local) || SB?.ombrage;   // (25/12) gros plan : relief fin, côtes tirées du relief
+    espace = await creerEspace({ vues: [debut, fin], etats, terres: tous.map(z => z.p), hauteur: ombre?.hauteur, boiteHauteur: ombre?.boite, fin: ombre === SB?.ombrage_local && !!ombre, duel: sc.espace === "duel" });
   }
   const fondSat = espace || sc.satellite === false ? null : sc.fond_carte === "relief" ? "relief" : (sc.nuit ? "nuit" : "jour");
   if (fondSat) {                           // toutes les tuiles du zoom, chargées d'avance (et celles du zoom au-dessus)
@@ -426,36 +419,6 @@ TYPES.carte = async (sc, couche) => {
       cx.strokeStyle = z.couleur; cx.lineWidth = 3.5 / s; cx.globalAlpha = p; cx.stroke(z.p); cx.globalAlpha = 1;
     }
     }                                        // fin des cartes à plat
-    // courbes d'intensité ressentie : de la plus faible (loin) à la plus forte (près de l'épicentre), qui s'allument une à une
-    for (const c of contours) {
-      const p = ease.sortie(prog(t, c.a, 0.7)); if (p <= 0) continue;
-      cx.save(); cx.strokeStyle = c.c; cx.globalAlpha = 0.9 * p; cx.shadowColor = c.c; cx.shadowBlur = 18;
-      cx.lineWidth = (3 + c.v * 0.6) / s;
-      for (const l of c.p) { cx.beginPath(); l.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke(); }
-      cx.restore();
-    }
-    if (epi) {                               // l'épicentre : des ondes qui partent de lui, sans fin
-      const [ex, ey] = epi, unite = 1 / s, v = borne(prog(t, 0.8, 0.5));
-      cx.save();
-      for (let k = 0; k < 3; k++) {
-        const ph = ((t * 0.55 + k / 3) % 1), r = (12 + ph * 160) * unite;
-        cx.strokeStyle = `rgba(255,80,60,${(1 - ph) * 0.85 * v})`; cx.lineWidth = 5 * unite;
-        cx.beginPath(); cx.arc(ex, ey, r, 0, 7); cx.stroke();
-      }
-      cx.fillStyle = `rgba(255,70,50,${v})`; cx.shadowColor = "#ff3b2f"; cx.shadowBlur = 25;
-      cx.beginPath(); cx.arc(ex, ey, 11 * unite, 0, 7); cx.fill(); cx.restore();
-    }
-    if (foyers.length) {                     // foyers de feu vus par satellite : ils apparaissent dans l'ordre où ils ont été vus
-      cx.save(); cx.globalCompositeOperation = "lighter";
-      for (const f of foyers) {
-        const p = ease.sortie(prog(t, f.a, 0.35)); if (p <= 0) continue;
-        const r = (6 + 5 * f.r) / s * (0.85 + 0.15 * Math.sin(t * 5 + f.a * 9));
-        const g = cx.createRadialGradient(f.xy[0], f.xy[1], 0, f.xy[0], f.xy[1], r);
-        g.addColorStop(0, `rgba(255,230,120,${0.95 * p})`); g.addColorStop(0.4, `rgba(255,110,20,${0.75 * p})`); g.addColorStop(1, "rgba(255,60,0,0)");
-        cx.fillStyle = g; cx.beginPath(); cx.arc(f.xy[0], f.xy[1], r, 0, 7); cx.fill();
-      }
-      cx.restore();
-    }
     const visibles = borne(prog(t, 0.6, 1));
     for (const tc of taches) {               // taches qui « respirent » (comme une image radar)
       const r = tc.r * (b[2] - b[0]) / 5 * (1 + 0.15 * Math.sin(t * 1.6 + tc.ph));   // rayon en coordonnées « monde »

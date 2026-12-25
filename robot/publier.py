@@ -72,14 +72,14 @@ def compte(R):
     return liste[0]
 
 
-MENTION_IA = "🤖 Voix et texte générés par IA, faits vérifiés dans la presse."
+MENTION_IA = "🤖 Voix et texte générés par IA, faits vérifiés dans des encyclopédies."
 
 
 def texte(v, mention_ia=False):
     """Description TikTok : texte + question + hashtags (2 200 caractères au plus). `mention_ia` : quand Buffer ne peut pas
     poser l'étiquette « contenu généré par IA » de TikTok, la description le dit (règle de TikTok)."""
     sources = list(dict.fromkeys(x.get("media", "") for x in v.get("sources") or [] if x.get("media") not in
-                                 ("Google Actualités", "Wikipédia (contexte)", "Descriptions des vidéos TikTok virales", "Sujet du buzz")))[:4]
+                                 ("Wikipédia (contexte)",)))[:4]
     pied = ("📰 Sources : " + ", ".join(sources)) if sources else ""
     if v.get("credits"):                                      # licences CC BY : l'auteur est cité aussi dans la description
         pied += ("\n" if pied else "") + "🎞️ Crédits : " + " · ".join(v["credits"])[:600]

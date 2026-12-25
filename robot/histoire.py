@@ -791,6 +791,12 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
                     c["_etapes"][t["nom"]] = et
         precedente = c["carte"]
         c["_cadre"] = _cadre_de(c)
+    try:                                             # (25/12) villes DITES écrites sur la carte, caméra au plus près du récit
+        from . import lieux, ombrage
+        if ombrage.actif():
+            lieux.poser(cartes, script, sujet)
+    except Exception as e:
+        print(f"  📍 lieux impossibles ({str(e)[:80]})")
     tout = [gg for c in cartes for _, gg in c["_geo"]]
     cadre_tout = F.boite(tout) if tout else None
     if cadre_tout:
@@ -809,7 +815,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     scenes, avant, cadre_avant = [], [], None
     for i, c in enumerate(cartes):
         premiere = i == 0
-        formes = [dict(geometry=gg, couleur=t["couleur"], etiquette=etiquette_juste(t, gg, c.get("annee")),
+        formes = [dict(geometry=gg, couleur=t["couleur"], etiquette="" if c.get("_local") else etiquette_juste(t, gg, c.get("annee")),
                        a=(0.6 if premiere else 0.15) + 0.2 * j)
                   for j, (t, gg) in enumerate(c["_geo"])]
         for f, (t, _) in zip(formes, c["_geo"]):
@@ -819,6 +825,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
         cadre = c["_cadre"] or cadre_tout
         if premiere and cadre_tout:
             cadre = cadre_tout                       # l'accroche montre tout l'empire, puis la caméra va où l'histoire commence
+        cadre = c.get("_zoom") or cadre
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
                   points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
@@ -840,6 +847,11 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
             sc["cadre"] = cadre
         if cadre_avant and cadre and cadre_avant != cadre:
             sc["cadre_avant"] = cadre_avant          # (12/12, proposition n° 10) la caméra VOYAGE d'une carte à l'autre
+            if c.get("_zoom") or cartes[i - 1].get("_zoom"):
+                from .lieux import voyage
+                sc["cadre_avant"] = voyage(cadre_avant, cadre)
+        if c.get("_local"):
+            sc["relief_local"] = True
         cadre_avant = cadre or cadre_avant
         # (12/12) batailles RACONTÉES dans la scène (Wikidata, CC0) : épingle ⚔️ à leur vrai lieu
         from . import histoire_donnees as HD
@@ -931,6 +943,9 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
                       formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant], points=[], fleches=[], etiquettes=[])
         if cadre_avant and scenes[0].get("cadre") and cadre_avant != scenes[0]["cadre"]:
             boucle["cadre_avant"] = cadre_avant
+            if any(c.get("_zoom") for c in cartes):
+                from .lieux import voyage
+                boucle["cadre_avant"] = voyage(cadre_avant, boucle["cadre"])
             boucle["zoom_duree"] = 1.8
         scenes.append(boucle)
     question = script.get("question") or ph[-1]["ecrit"]
@@ -974,11 +989,15 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     ans = [c["annee"] for c in cartes if isinstance(c.get("annee"), int)]
     periode = " – ".join(dict.fromkeys(x for x in (nom_annee(min(ans)), nom_annee(max(ans))) if x)) if ans else ""
     from .affichage import couper_au_mot
-    ombre = None
+    ombre = ombre_locale = None
     try:                                             # (12/12) relief ombré sous les frontières (GitHub seulement)
         from . import ombrage
         if cadre_tout and ombrage.actif():
             ombre = ombrage.calculer(cadre_tout, relief=bool(espace))
+        proches = [c["_zoom"] for c in cartes if c.get("_local")]
+        if espace and proches and ombrage.actif():   # gros plans : un relief plus fin autour de la ville du récit
+            cx, cy = sum(b[0] + b[2] for b in proches) / 2 / len(proches), sum(b[1] + b[3] for b in proches) / 2 / len(proches)
+            ombre_locale = ombrage.calculer([cx - 2.2, cy - 1.8, cx + 2.2, cy + 1.8], relief=True, fin=True)
     except Exception as e:
         print(f"  ⛰️ relief ombré impossible ({str(e)[:80]})")
     # (12/12, proposition n° 16) frise du temps en bas : de la 1re à la dernière année, un repère par carte
@@ -986,7 +1005,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
     if len(ans) >= 2 and max(ans) > min(ans):
         frise = dict(debut=min(ans), fin=max(ans), debut_txt=nom_annee(min(ans)), fin_txt=nom_annee(max(ans)),
                      marques=[dict(annee=c["annee"], phrase=c["phrases"][0]) for c in cartes if not c.get("_suite")])
-    return dict(style="histoire", famille="histoire", titre=t, lieu=None, nuit=False, chrono=chrono, cles={}, ombrage=ombre,
+    return dict(style="histoire", famille="histoire", titre=t, lieu=None, nuit=False, chrono=chrono, cles={}, ombrage=ombre, **({"ombrage_local": ombre_locale} if ombre_locale else {}),
                 frise=frise, lieu_date=couper_au_mot(" · ".join(x for x in (str(zone or "").upper(), periode) if x), 48),
                 source=source[:110], scenes=scenes)
 

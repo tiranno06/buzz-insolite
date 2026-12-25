@@ -2805,3 +2805,8 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
 - Pompéi, 4e version (25/12, 64,6 s, 46 min, 90/100) : la dernière réécriture a bien été relue (Gemini). Récit dans l'ordre, faits justes sauf :
   « tout commence avec une colonie romaine » avant les Samnites de 425 av. J.-C. (la colonie date de 80 av. J.-C.), et 2,8 m de « cendres » (ce sont
   des ponces ; 1,8 m de cendres). Les 2 dernières fautes du relecteur n'étaient montrées à personne : elles vont dans les avis (`fautes_restantes`).
+- Dix améliorations choisies par l'auteur (25/12, `tests/test_ameliorations_25_12.py`) après Pompéi 4 : zoom sur le lieu et villes écrites (`lieux.py`) ;
+  volcan en quatre vues, séisme, galères, fouilles, moulage, fin qui revient à la 1re image ; ce que mesure un chiffre (`mesures.py`, « 2,8 » était
+  coupé en « 2 » et « 8 ») ; état raconté avant sa date ; voix sur plusieurs machines, dessin partagé à travail égal, 9 tâches fantômes du 7/12
+  qui prenaient des places ignorées. Code de l'actualité retiré : familles de faits divers, contrôle « famille_douteuse », données de séismes et
+  de feux sur la carte, consignes qui parlaient de presse. Page Wikipédia d'Herculanum : taille fausse (1 000 km), d'où la règle sur `dim`.

@@ -1,7 +1,5 @@
-"""Articles de presse sur un sujet : c'est de là que viennent les faits de la vidéo (jamais de la vidéo TikTok d'un autre).
-
-Flux RSS publics de médias français et européens + Bing Actualités (français, et anglais pour l'actu du monde) + Google Actualités (titres et résumés). Les sites qui refusent les
-robots (erreur 401/403) sont simplement laissés de côté : on ne contourne jamais un refus.
+"""Pages Wikipédia d'un sujet : c'est de là que viennent les faits de la vidéo (jamais de la vidéo TikTok d'un autre). Un site qui refuse
+les robots (erreur 401/403) est laissé de côté : on ne contourne jamais un refus.
 """
 import re
 import urllib.error
@@ -27,7 +25,7 @@ def _ouvrir(url, timeout=25):
 
 
 def contexte_wikipedia(requete, n=2, journal=print):
-    """Résumés Wikipédia (en français) des pages qui correspondent au sujet : contexte vérifiable quand la presse ne suffit pas."""
+    """Résumés Wikipédia (en français) des pages qui correspondent au sujet : contexte vérifiable."""
     import json, time
     out = []
     try:

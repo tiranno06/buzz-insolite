@@ -14,7 +14,7 @@ REGLES_SUJET = """Règles à respecter quel que soit le sujet :
 - pas d'insulte, pas de moquerie d'une personne réelle, pas de conseil médical ou financier ;
 - ton neutre et étonné, jamais d'opinion politique."""
 
-CONSIGNE_VERIF = """Tu es vérificateur des faits. On te donne des articles de presse et le texte d'une vidéo TikTok.
+CONSIGNE_VERIF = """Tu es vérificateur des faits. On te donne des articles d'encyclopédie et le texte d'une vidéo TikTok.
 Juge SEULEMENT les phrases marquées « À JUGER ». Une phrase est BONNE si :
 - son fait est confirmé par les articles (même dit autrement) ;
 - ou c'est une transition, une accroche, une question au spectateur, ou une explication générale évidente et sans risque
@@ -33,7 +33,7 @@ laissée en anglais (à traduire en français, fidèlement). (06/12, Fort Hood) 
 par… », « revendiqué par… ». Une RAISON (« pour éviter un scandale », « afin de… ») que les articles ne donnent pas est à retirer ; une
 phrase au passif qui CACHE qui a agi (« le projet est annulé ») nomme l'auteur si les articles le disent (« Trump annule ») ;
 chaque mot entre guillemets ou chaque jugement (« barbare ») est attribué à la personne qui l'a VRAIMENT dit.
-Une phrase HORS SUJET est à RETIRER (correction "") même si elle est vraie : un article mélange parfois plusieurs actualités
+Une phrase HORS SUJET est à RETIRER (correction "") même si elle est vraie : un article mélange parfois plusieurs sujets
 (vidéo Macy's du 27/11 : « une attaque iranienne sur un complexe gazier au Qatar » dans une vidéo sur une parade à New York).
 Une phrase est à CORRIGER si un fait est faux, exagéré ou absent des articles : donne alors une CORRECTION fidèle aux articles
 (même longueur, même style). Ne retire une phrase (correction "") que si aucune correction honnête n'est possible.
@@ -132,8 +132,8 @@ def normaliser(d, sujet, format_, qui, journal=print):
     d["phrases"] = phrases
     d["format"] = format_
     texte_dit = " ".join(p["ecrit"] for p in phrases)
-    d["famille"] = familles.famille_verifiee(d.get("famille"), d)
-    d["humeur"] = familles.humeur(d["famille"], texte_dit, d.get("humeur"))   # jamais de musique joyeuse sur un drame
+    d["famille"] = familles.NICHES_FAMILLES.get(format_, "histoire")
+    d["humeur"] = familles.humeur(texte_dit, d.get("humeur"))   # jamais de musique joyeuse sur un drame
     if format_ in ("histoire", "et_si") and d["humeur"] == "neutre":   # (12/12) niches : épopée historique, suspense du « Et si »
         d["humeur"] = "epique" if format_ == "histoire" else "tension"
     if format_ in ("histoire", "et_si") and d["humeur"] == "joie":

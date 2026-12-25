@@ -15,7 +15,7 @@ from .cinema import plat
 from .histoire import annees_dites
 
 PART_ET_SI = 0.55              # part des phrases d'un « Et si » en grande scène (les autres : schémas)
-MAXI = {"bataille": 2, "volcan": 6, "ocean": 5, "ville": 4}
+MAXI = {"bataille": 2, "volcan": 6, "ocean": 5, "ville": 4, "seisme": 1, "galeres": 2, "fouilles": 2, "moulage": 1}
 CAMPS = {"rouge": "#d8301f", "bleu": "#1c5fd0", "jaune": "#e0a010", "vert": "#2f9a4a", "violet": "#8a3fd0", "orange": "#e8701a"}
 TUNNEL_S = 2.8                 # durée du tunnel du temps, à la fin de la phrase d'introduction
 REPERES_TUNNEL = (1969, 1889, 80, -2560)   # Lune, tour Eiffel, Colisée, pyramides (dessinés par spectacle.js)
@@ -56,6 +56,11 @@ TEMPETE = re.compile(r"\btempetes?\b|\bnaufrag|\bcoul(e|ent)\b|\bsombr(e|ent)\b|
 VILLE = re.compile(r"\bvillages?\b|\bbourgades?\b|\bcabanes?\b|\bhabitants\b|\bplus grande ville\b|\bse vide\b|\ben ruines?\b|"
                    r"\b(la|cette) (ville|cite) (grandit|s'etend|s'agrandit|se construit|renait|est reconstruite|est fondee|se depeuple)|\bmaisons?\b|\bimmeubles?\b")
 ABIMEE = re.compile(r"\brepar|\bendommag|\bbris(e|ent)\b|\bseisme|\btremblement")   # une ville abîmée n'est pas une ville qui pousse
+SEISME = re.compile(r"\bseismes?\b|\btremblements? de terre\b|\bla terre tremble\b|\bsecousses?\b")
+GALERES = re.compile(r"\bgaleres?\b|\btriremes?\b|\bquadriremes?\b|\bnavires?\b|\bflottes?\b|\bbateaux?\b")     # Antiquité : à la rame
+FOUILLES = re.compile(r"\bfouill|\barcheolog|\bredecouv|\bexhum|\bdegag\w+ .{0,30}\b(ruines?|rues?|site|ville|cite|vestiges?)|"
+                      r"\b(emplacement|ruines?|vestiges?) .{0,30}\b(site|ville|cite|decouv|reappar)|\bmet(tent)? au jour\b")
+MOULAGE = re.compile(r"\bmoulages?\b|\bplatre\b")
 VILLE_TUILES = re.compile(r"\brom(e|ain|ains|aine|aines)\b|\bpompei\b|\bbyzan|\bconstantinople\b|\bathen|\bcarthage\b")
 
 
@@ -73,24 +78,49 @@ def _histoire(phrases, titre, annees):
     sujet = plat(titre)
     premiere = next((a for a in annees if a is not None), None)
     romain = bool(re.search(r"\brom(e|ains?|aines?)\b", tout))
-    etat_navires, taille, erupte, compte, out, calmes = None, None, False, {}, {}, 0
+    etat_navires, taille, erupte, compte, out, calmes, vue_avant = None, None, False, {}, {}, 0, "rouge"
     volcan_sujet = bool(re.search(r"volcan|vesuve|pompei|eruption|krakatoa|santorin|etna", sujet))
     for k, p in enumerate(phrases[:-1]):                 # jamais la question
         t, a = plat(p), annees[k] if annees[k] is not None else premiere
         if a is None:
             continue
         s = None
-        if VOLCAN.search(t) or (volcan_sujet and re.search(r"\bnuage\b|\bexplos(e|ion)\b|\bpompei\b", t)) or (
-                volcan_sujet and erupte and re.search(r"\bperi(t|ssent)\b|\bmeur(t|ent)\b|\bvictimes?\b", t)):
+        if volcan_sujet and a > 1400 and k > 0:              # (25/12, Pompéi 4 : la fin presque vide) la redécouverte
+            if MOULAGE.search(t):
+                s = dict(style="moulage")
+            elif FOUILLES.search(t) and re.search(r"\bpompei\b|\bherculanum\b", tout):
+                s = dict(style="fouilles")
+        elif -800 <= a <= 1450 and SEISME.search(t) and VILLE_TUILES.search(tout) and not re.search(r"\bdepuis\b|\bapres le\b|\bpeur\b", t):
+            s = dict(style="seisme")
+        elif -800 <= a <= 500 and k > 0 and GALERES.search(t) and re.search(r"\brom(e|ain|ains|aine|aines)\b|\bpline\b|\bgrec|\bathen|\bcarthag|\bactium\b|\bsalamine\b", tout) \
+                and not re.search(r"\bpont\b|\bfleuve\b|\brhin\b|\bdanube\b", t):
+            n = _nombre_navires(t)
+            s = dict(style="galeres", nombre=n or 4, **({"lueur": 1} if erupte else {}))
+        elif VOLCAN.search(t) or (volcan_sujet and re.search(r"\bnuage\b|\bnuees?\b|\bexplos(e|ion)\b|\bpompei\b", t)) or (
+                volcan_sujet and erupte and re.search(r"\bperi(t|ssent)\b|\bmeurent\b|\bvictimes?\b", t)):
             explose = bool(re.search(r"\bexplos|\beruptions?\b|\bs['’]eveille\b|\bse reveille\b|\bentre en eruption\b|\bcrache|\bprojet(te|tent)\b|\bcolonne\b|\bjailli", t)) and k > 0
             cendres = bool(re.search(r"\bcendres?\b|\bponces?\b|\bensevel|\brecouv|\bnuees?\b", t))
             phase = "explosion" if explose and not erupte else "cendres" if cendres else "nuage" if erupte or k == 0 or re.search(r"\bnuage\b", t) else "calme"
+            if erupte and re.search(r"\d.{0,12}\b(ames|morts?|victimes|corps|personnes|habitants)\b", t):
+                continue                                 # un nombre de victimes : le compteur le montre mieux qu'un volcan de plus
             erupte = erupte or (phase != "calme" and k > 0)
             # (23/12, Pompéi : la même ville calme 5 fois, et des toits romains au VIIIe siècle av. J.-C.)
             if phase == "calme" and (a < -100 or calmes >= 2):
                 continue
             calmes += phase == "calme"
             s = dict(style="volcan", phase=phase)
+            # (25/12, Pompéi 4 : le même volcan rouge 5 fois) quatre vues, choisies par ce que dit la phrase ; jamais deux fois de suite la même
+            if phase != "calme" and k > 0:
+                vue = "pin" if re.search(r"\bpins?\b|\bparasol\b|\bde loin\b|\bau large\b|\bde l'autre cote de la baie\b", t) else \
+                    "pluie" if re.search(r"\bponces?\b|\bpluie\b|\bpleuv|\btomb(e|ent)\b|\bpyroclastes?\b|\blapilli\b|\bmetres?\b.{0,20}\bcendres?\b|\brecouv", t) else \
+                    "jour" if phase == "explosion" or re.search(r"\bcolonne\b|\bmatin\b|\bmidi\b|\bjour\b", t) else "rouge"
+                if re.search(r"\bnuit\b|\blave\b|\bnuees? ardentes?\b", t):
+                    vue = "rouge"
+                if vue == vue_avant:
+                    vue = {"rouge": "pluie", "pluie": "rouge", "jour": "pluie", "pin": "rouge"}[vue]
+                vue_avant = vue
+                if vue != "rouge":
+                    s["vue"] = vue
             if not re.search(r"\bpompei\b|\bherculanum\b", tout):
                 s["sans_ville"] = True
         elif 1400 <= a <= 1850 and OCEAN.search(t):
@@ -273,10 +303,22 @@ def appliquer(sb, anim, script, debuts, total, journal=print):
         sb["scenes"].append(dict(s, type="spectacle", debut=round(a, 3), fin=round(b, 3), sans_voile=True, etiquettes=[]))
         n += 1
     n += _tunnel(sb, anim, script, debuts, choix)
-    sb["scenes"].sort(key=lambda s: s["debut"])
+    n += _boucle(sb, debuts, total)
+    sb["scenes"].sort(key=lambda s: (s["debut"], s.get("type") == "question"))
     if n:
         journal(f"  🎬 {n} grande(s) scène(s) : " + ", ".join(dict.fromkeys(s["style"] for s in sb["scenes"] if s["type"] == "spectacle")))
     return n
+
+
+def _boucle(sb, debuts, total):
+    """(25/12, les 15 dernières secondes presque vides) la question est posée sur la PREMIÈRE grande scène : la caméra y revient, et la
+    dernière image est exactement la première de la vidéo (TikTok la relance sans coupure visible)."""
+    q = next((s for s in sb["scenes"] if s.get("type") == "question"), None)
+    s0 = next((s for s in sb["scenes"] if s.get("type") == "spectacle" and s["debut"] < 0.05), None)
+    if not q or not s0 or q["debut"] < debuts[-1] - 0.05 or total - q["debut"] < 1.5 or s0["style"] == "temps":
+        return 0
+    sb["scenes"].append(dict(s0, debut=q["debut"], fin=round(total, 3), boucle=round(s0["fin"] - s0["debut"], 3)))
+    return 1
 
 
 def _tunnel(sb, anim, script, debuts, choix):

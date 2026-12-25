@@ -19,7 +19,6 @@ AVIS = {
     "accroche", "accroche_longue", "accroche_datee", "accroche_sans_article", "hashtags", "titre_decousu",
     "emoji_generique", "emoji_repete", "emoji_deplace", "motion_superposees", "motion_vide", "planche_citation", "planche_role",
     "planche_chiffre", "planches_identiques", "faux_ami", "motif_invente", "question_double", "mention_longue", "caracteres",
-    "famille_douteuse",
 }
 
 

@@ -309,7 +309,8 @@ class TestPlansFidelesSansClone(unittest.TestCase):
         script, anim, lieux = donnees()
         a = copy.deepcopy(anim)
         mise_en_scene(script, a, lieux)
-        self.assertEqual(PH.clones(a), [])
+        S = [PH.signature(sc) for sc in a["scenes"] if sc.get("type") == "plongee"]
+        self.assertEqual(len(S), len(set(S)))
         # un plan joué deux fois revient avec une autre variante
         vus = {}
         for sc in a["scenes"]:

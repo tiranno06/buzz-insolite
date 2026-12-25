@@ -84,7 +84,6 @@ CATALOGUE = [
     ("mention_longue", "mention du bas sur 2 lignes, par-dessus la source", "Fort Hood, 06/12"),
     ("faux_ami", "« firing squad » traduit « fusillade »", "Fort Hood, 06/12"),
     ("motif_invente", "« pour éviter un scandale » absent des articles", "Fort Hood, 06/12"),
-    ("famille_douteuse", "procès classé « animal » (« ours » dans « toujours »)", "Fort Hood, 06/12"),
 ]
 
 

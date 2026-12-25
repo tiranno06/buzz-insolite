@@ -4,7 +4,7 @@ disent les sources. Donné à l'IA qui écrit (recit.py) et au squelette des év
 
 from . import ia
 
-CONSIGNE = """Tu es documentaliste pour une chaîne TikTok. On te donne des articles (presse, ou encyclopédie pour l'histoire et la science) sur UN sujet.
+CONSIGNE = """Tu es documentaliste pour une chaîne TikTok. On te donne des articles d'encyclopédie sur UN sujet.
 Prépare le DOSSIER du sujet, SEULEMENT avec ce que disent les articles (rien d'inventé, rien de supposé), EN FRANÇAIS :
 - "essentiel" : le fait central en 1 phrase simple ;
 - "pourquoi" : pourquoi c'est important ou pourquoi ça fait réagir, en 1 ou 2 phrases simples (l'enjeu, ce qui est grave

@@ -28,7 +28,8 @@ CONSIGNE = """Tu es un vérificateur de faits très strict. Pour chaque PHRASE d
 - "soutenue" : chaque fait de la phrase (qui, quoi, où, quand, combien, à qui) est dit dans les passages, avec la même portée ;
 - "contredite" : un fait est différent dans les passages (autre destinataire, autre lieu, autre date, autre chiffre), OU un
   chiffre est sorti de son contexte (une expérience en laboratoire, un autre volcan, un autre pays, une autre époque
-  présentés comme le sujet), OU la phrase exagère nettement (« définitivement », « tout », « jamais » quand le passage est
+  présentés comme le sujet), OU un chiffre qui MESURE autre chose (« 2,8 m de cendres » quand le passage dit « 2,8 m de
+  scories et 1,8 m de cendres »), OU la phrase exagère nettement (« définitivement », « tout », « jamais » quand le passage est
   nuancé) ;
 - "absente" : les passages ne parlent pas de ce fait (ni pour, ni contre).
 Une conséquence HYPOTHÉTIQUE d'un « Et si… ? » au conditionnel est « soutenue » si elle s'appuie sur un fait des passages.
@@ -47,7 +48,8 @@ def _mots(t):
 
 
 def _nombres(t):
-    return {n.replace(" ", "").replace("\u202f", "") for n in re.findall(r"\d[\d \u202f]*", str(t or ""))}
+    # (25/12) « 2,8 » est UN nombre (avant : « 2 » et « 8 », on retrouvait n'importe quel passage des sources)
+    return {re.sub(r"[ \u202f\u00a0]", "", n).replace(".", ",") for n in re.findall(r"\d[\d \u202f\u00a0]*(?:[.,]\d+)?", str(t or ""))}
 
 
 def passages(articles, taille=TAILLE_PASSAGE):
@@ -84,8 +86,8 @@ def correction_sure(avant, apres, articles):
     if not apres or len(re.findall(r"[.!?](\s|$)", apres)) > 1 or len(apres.split()) > len(str(avant).split()) * 1.6 + 4:
         return False
     src = " ".join(str(a.get("texte") or "") for a in articles or [])
-    ps = _plat(src)
-    if any(n not in src.replace(" ", "").replace("\u202f", "") for n in _nombres(apres) - _nombres(avant)):
+    ps, nombres_src = _plat(src), _nombres(src)
+    if any(n not in nombres_src for n in _nombres(apres) - _nombres(avant)):
         return False
     for nom in re.findall(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}", apres):
         if nom not in avant and _plat(nom)[:5] not in ps:
@@ -95,6 +97,8 @@ def correction_sure(avant, apres, articles):
 
 def verifier(script, articles, journal=print, demander=None):
     """Juge chaque phrase contre ses passages. Corrige ce qui peut l'être, range le reste dans script["_preuves"]."""
+    from . import mesures
+    mesures.corriger(script, articles, journal)          # sans IA : un chiffre qui mesure autre chose dans les sources
     ph = script.get("phrases") or []
     pas = passages(articles)
     if len(ph) < 3 or not pas:

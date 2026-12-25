@@ -55,7 +55,7 @@ def racines(t):
 
 
 # ------------------------------------------------------------------------------------------------------- 1. redites
-CONSIGNE_REDITE = """Voici deux phrases d'une même vidéo d'actualité. La phrase B raconte-t-elle le MÊME fait que la phrase A
+CONSIGNE_REDITE = """Voici deux phrases d'une même vidéo. La phrase B raconte-t-elle le MÊME fait que la phrase A
 (même action, même personne, même chose), même avec d'autres mots ? Un détail nouveau mais secondaire (« contrairement à ses
 déclarations de 2025 ») ne fait pas un fait nouveau. Réponds uniquement en JSON : {"meme_fait": true|false, "plus_riche":
 "A"|"B"}"""
@@ -116,7 +116,7 @@ def en_anglais(citation):
     return en >= 2 and en > 2 * fr and not re.search(r"[éèêàùçâîôû]", citation)
 
 
-CONSIGNE_TRADUIRE = """Traduis en français cette citation tirée d'une vidéo d'actualité (fidèlement, naturellement, au plus
+CONSIGNE_TRADUIRE = """Traduis en français cette citation tirée d'une vidéo (fidèlement, naturellement, au plus
 près du sens ; sans rien ajouter, sans chiffre ni nom nouveau, 25 mots au plus). Réponds uniquement en JSON :
 {"traduction": ""}"""
 

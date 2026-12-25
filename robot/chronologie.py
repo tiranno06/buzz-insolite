@@ -200,7 +200,7 @@ def evenement(phrase):
 
 
 # fautes graves pour la RÉÉCRITURE du récit seulement (signalées à l'auteur, jamais bloquantes pour la vidéo)
-POUR_LA_REECRITURE = {"trou_majeur", "fourchette_reduite", "trop_de_reperes"}
+POUR_LA_REECRITURE = {"trou_majeur", "fourchette_reduite", "trop_de_reperes", "etat_avant_date", "mesure_fausse"}
 # (19/12, Yellowstone : « Une seconde plus tard… Au bout d'une heure… Après un jour… Dans une semaine… » — 10 repères de temps
 # inventés pour une chronologie que les sources ne donnent pas) un « Et si » a 6 repères de temps au plus
 REPERES_TEMPS = re.compile(r"\b(une seconde|une minute|une heure|un jour|une semaine|un mois|un an|une d[ée]cennie|un si[èe]cle|"
@@ -285,8 +285,30 @@ def fourchettes(phrase, articles):
     return out
 
 
+ETATS = r"(colonie|capitale|republique|empire|royaume|province|duche|comte|forteresse|protectorat)"
+DEVIENT = re.compile(r"\b(?:transform\w+|devien\w+|devenu\w*|fond\w+|proclam\w+|erig\w+|cre\w+|fai(?:t|sant) de|nomm\w+|instaur\w+)\b.{0,60}?\b" + ETATS + r"\b")
+
+
+def etats_en_avance(ph):
+    """(25/12, Pompéi 4 : « tout commence avec une colonie romaine », puis 425 av. J.-C., puis « en 80 av. J.-C., Sylla transforme
+    Pompéi en colonie ») [(phrase sans date, phrase datée où cet état commence, état)] : seulement si une phrase datée plus
+    ancienne les sépare, donc si l'ordre du récit est sûrement faux. L'accroche n'est pas concernée."""
+    out = []
+    for j in range(3, len(ph) - 1):
+        m, a = DEVIENT.search(_plat(ph[j].get("ecrit"))), annee(ph[j])
+        if not m or a is None:
+            continue
+        for i in range(1, j - 1):
+            t = _plat(ph[i].get("ecrit"))
+            if annee(ph[i]) is None and re.search(rf"\b(?:une?|la|cette) {m.group(1)}\b", t) and not DEVIENT.search(t) \
+                    and any((annee(ph[k]) if annee(ph[k]) is not None else a) < a for k in range(i + 1, j)):
+                out.append((i, j, m.group(1)))
+    return out
+
+
 def problemes(script, articles=(), format_="histoire"):
     """Fautes du texte, phrase par phrase : {phrase, code, texte, grave}."""
+    from . import mesures
     from .recit import exemple_recopie
     ph = script.get("phrases") or []
     n = len(ph)
@@ -336,6 +358,9 @@ def problemes(script, articles=(), format_="histoire"):
                                          "l'histoire doit avancer dans le temps")
             if plus_tard is None or a > plus_tard[0]:
                 plus_tard = (a, i)
+        for i, j, etat in etats_en_avance(ph):
+            faute(i, "etat_avant_date", f"« {etat} » est déjà là phrase {i}, mais ne le devient que phrase {j} ({annee(ph[j])}), après des "
+                                        "faits plus anciens : décris la situation d'AVANT, ou commence plus tard")
     # le même événement (mort, naissance, fondation, sacre, chute) de la même personne raconté deux fois
     vus = {}
     for i, p in enumerate(ph[:-1]):
@@ -360,6 +385,8 @@ def problemes(script, articles=(), format_="histoire"):
     for i, p in enumerate(ph[:-1]):                         # (16/12, Rome) « 2 millions d'esclaves » pour « 1 à 2 millions »
         for message in fourchettes(p.get("ecrit"), articles):
             faute(i, "fourchette_reduite", message)
+        for faux, vrai, nb in mesures.fautes(p.get("ecrit"), articles):
+            faute(i, "mesure_fausse", f"dans les sources, {nb} mesure « {vrai} », pas « {faux} »")
     if articles and format_ in ("histoire", "et_si"):         # (18/12, P9) fiche des faits : chiffre / année introuvable
         from . import fiche as FI
         for lg in FI.construire(script, articles):

@@ -23,9 +23,9 @@ def actif():
     return bool(os.environ.get("GITHUB_ACTIONS") or os.environ.get("DONNEES_REELLES"))
 
 
-def _tuiles(cadre):
+def _tuiles(cadre, fin=False):
     lon0, lat0, lon1, lat1 = cadre
-    for z in range(7, 2, -1):
+    for z in range(9 if fin else 7, 2, -1):
         n = 2 ** z
         x0 = int((lon0 + 180) / 360 * n)
         x1 = int((lon1 + 180) / 360 * n)
@@ -33,7 +33,7 @@ def _tuiles(cadre):
             lat = max(-84, min(84, lat))
             return int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
         y0, y1 = ty(lat1), ty(lat0)
-        if x1 - x0 + 1 <= LARGEUR_MAX and y1 - y0 + 1 <= LARGEUR_MAX * 2:
+        if x1 - x0 + 1 <= LARGEUR_MAX + 2 * fin and y1 - y0 + 1 <= LARGEUR_MAX * 2:
             return z, max(0, x0), min(n - 1, x1), max(0, y0), min(n - 1, y1)
     return None
 
@@ -72,25 +72,25 @@ def image(h, terre, pixel_m=1000.0):
 HAUTEUR_MAX_M = 6500.0
 
 
-def hauteurs(h):
+def hauteurs(h, maxi=1024):
     """(22/12, nuit vue de l'espace) les VRAIES hauteurs en image grise : racine de la hauteur (les collines restent fines),
     mer = 0 ; relue par spectacle.js (creerEspace), qui en fait un vrai relief."""
     import numpy as np
     from PIL import Image
     v = np.sqrt(np.clip(h, 0, HAUTEUR_MAX_M) / HAUTEUR_MAX_M) * 255
     img = Image.fromarray(v.astype("uint8"), "L")
-    if max(img.size) > 1024:
-        k = 1024 / max(img.size)
+    if max(img.size) > maxi:
+        k = maxi / max(img.size)
         img = img.resize((max(1, round(img.width * k)), max(1, round(img.height * k))), Image.LANCZOS)
     tampon = io.BytesIO()
     img.save(tampon, "PNG", optimize=True)
     return "data:image/png;base64," + base64.b64encode(tampon.getvalue()).decode()
 
 
-def calculer(cadre, lire=None, journal=print, relief=False):
+def calculer(cadre, lire=None, journal=print, relief=False, fin=False):
     """{data, boite (coordonnées « monde » 0-1 de moteur.js), credit} ou None ; relief=True : les hauteurs (carte de nuit) au
-    lieu de l'ombre."""
-    t = _tuiles(cadre) if cadre else None
+    lieu de l'ombre ; fin=True : gros plan sur une petite région (tuiles plus détaillées)."""
+    t = _tuiles(cadre, fin) if cadre else None
     if not t:
         return None
     import numpy as np
@@ -102,11 +102,14 @@ def calculer(cadre, lire=None, journal=print, relief=False):
         with urllib.request.urlopen(req, timeout=30) as r:
             return Image.open(io.BytesIO(r.read())).convert("RGB")
     lire = lire or lire_web
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex:                        # (25/12) tuiles téléchargées ensemble, pas une par une
+        tuiles = dict(ex.map(lambda q: (q, lire(z, *q)), [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]))
     lignes = []
     for y in range(y0, y1 + 1):
         ligne = []
         for x in range(x0, x1 + 1):
-            px = np.asarray(lire(z, x, y), dtype="float32")
+            px = np.asarray(tuiles[(x, y)], dtype="float32")
             ligne.append(px[..., 0] * 256 + px[..., 1] + px[..., 2] / 256 - 32768)
         lignes.append(np.hstack(ligne))
     h = np.vstack(lignes)
@@ -114,5 +117,5 @@ def calculer(cadre, lire=None, journal=print, relief=False):
     journal(f"  ⛰️ relief ombré : {x1 - x0 + 1} × {y1 - y0 + 1} tuiles (niveau {z})")
     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y0 + y1 + 1) / 2 / n))))
     pixel_m = 40075016 / (256 * n) * math.cos(math.radians(lat))
-    donnees = dict(hauteur=hauteurs(h)) if relief else dict(data=image(h, h > 0, pixel_m))
+    donnees = dict(hauteur=hauteurs(h, 1400 if fin else 1024)) if relief else dict(data=image(h, h > 0, pixel_m))
     return dict(donnees, boite=[x0 / n, y0 / n, (x1 + 1) / n, (y1 + 1) / n], credit=CREDIT)

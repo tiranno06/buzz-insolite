@@ -51,9 +51,13 @@ def _sons_spectacle(sb):
             continue
         d, f = float(sc["debut"]), float(sc["fin"])
         st, ph = sc.get("style"), sc.get("phase")
+        if sc.get("boucle"):                             # sous la question : rien ne couvre la voix
+            continue
         L = {"bataille": [("tambours", 0.1, 6.0)] + ([("choc", 1.0, 0)] if ph != "face" else []),
              "ville": [("marteau", 0.3, 5.0), ("foule", 0.6, 5.0)], "ocean": [("vent", 0.1, 6.5)] + ([("riviere", 0.2, 6.5)] if ph != "calme" else []),
              "volcan": ([("explosion", min(1.1, (f - d) * 0.28), 0), ("debris", 2.0, 0)] if ph == "explosion" else [("vent", 0.2, 5.0)] if ph == "calme" else [("feu", 0.1, 6.0)]),
+             "seisme": [("impact", 0.35, 0), ("debris", 0.7, 0)], "galeres": [("riviere", 0.1, 6.0), ("tambours", 0.2, 6.0)],
+             "fouilles": [("vent", 0.1, 5.0)], "moulage": [],
              "soleil": [("vent", 0.3, 6.0)] if ph in ("gel", "nuit") else [], "descente": [], "temps": [],
              "lune": [("impact", 0.1, 0), ("debris", 0.6, 0)] if (sc.get("etat") or {}).get("dechire", [1])[0] == 0 else [("vent", 0.2, 5.0)]}
         if (sc.get("etat") or {}).get("abandon"):
@@ -262,6 +266,8 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         sb["chrono_geant"] = True
         if anim.get("ombrage"):
             sb["ombrage"] = anim["ombrage"]
+        if anim.get("ombrage_local"):
+            sb["ombrage_local"] = anim["ombrage_local"]
         fr = anim.get("frise")                           # (12/12) frise du temps : chaque repère à l'instant de sa phrase
         if isinstance(fr, dict) and fr.get("marques"):
             sb["frise"] = dict(fr, marques=[dict(annee=m["annee"], a=round(debuts[m["phrase"]], 3)) for m in fr["marques"]
@@ -305,13 +311,36 @@ def _gh(*args, timeout=120):
     return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=timeout)
 
 
+# (25/12) temps de dessin d'une image, mesuré scène par scène (ms sur 4 cœurs) : un volcan ou des galères coûtent 3 fois une carte
+COUT_SCENE = {"volcan": 760, "ville": 800, "seisme": 850, "galeres": 1000, "fouilles": 1000, "ocean": 900, "bataille": 600, "moulage": 270,
+              "temps": 270, "lune": 400, "soleil": 500, "descente": 600}
+
+
+def partager(sb, images, n, ips=30):
+    """n + 1 bornes (numéros d'images) : chaque machine reçoit le même TRAVAIL, pas la même durée (Pompéi 4 : la machine qui
+    avait trois volcans faisait attendre toutes les autres)."""
+    scenes = sb.get("scenes") or []
+    couts = []
+    for i in range(images):
+        t = (i + 0.5) / ips
+        ici = [s for s in scenes if float(s.get("debut") or 0) <= t < float(s.get("fin") or 0)]
+        sp = next((s for s in ici if s.get("type") == "spectacle"), None)
+        couts.append(70 + (COUT_SCENE.get(sp.get("style"), 700) if sp else 350 if any(s.get("espace") for s in ici) else 200))
+    total, cumul, bornes = sum(couts), 0, [0]
+    for i, c in enumerate(couts):
+        cumul += c
+        if len(bornes) < n and cumul >= total * len(bornes) / n:
+            bornes.append(max(bornes[-1] + 1, i + 1))
+    return bornes + [images]
+
+
 def _rendre_reparti(fichier, sortie, n, duree, journal):
-    """(28/11) RENDU RÉPARTI sur n machines GitHub (gratuites : dépôt public) : la vidéo est coupée en n plages égales
-    (sur des images entières), dessinées en même temps, puis recollées SANS réencodage."""
+    """(28/11) RENDU RÉPARTI sur n machines GitHub (gratuites : dépôt public) : la vidéo est coupée en n plages
+    qui demandent le même travail (`partager`, sur des images entières), dessinées en même temps, puis recollées SANS réencodage."""
     import shutil
     ips = 30
-    images = int(round(duree * ips))
-    bornes = [round(images * k / n) / ips for k in range(n + 1)]
+    with open(fichier, encoding="utf-8") as f:
+        bornes = [x / ips for x in partager(json.load(f), int(round(duree * ips)), n, ips)]
     dossier = os.path.join(os.path.dirname(sortie) or ".", "rendu-tout")
     os.makedirs(dossier, exist_ok=True)
     try:
@@ -366,7 +395,7 @@ def _rendre_plages(fichier, plages, dossier, journal, machines=None):
                     if not d.returncode and os.path.exists(os.path.join(dossier, f"morceau-{k}.mp4")):
                         faits[k] = os.path.join(dossier, f"morceau-{k}.mp4")
             if len(faits) < n:
-                time.sleep(20)
+                time.sleep(8)
         for k in range(1, n):
             if k not in faits:
                 journal(f"  morceau {k} non reçu : dessiné sur cette machine")
@@ -388,14 +417,21 @@ LIMITE_GITHUB, MARGE_MACHINES, MACHINES_MAX = 20, 2, 12
 def places_libres():
     """Nombre de machines GitHub encore libres (None si inconnu). Une création de vidéo en cours compte pour 2 (sa machine et
     ses morceaux), les autres tâches pour 1."""
-    occupees = 0
+    import datetime
+    occupees, maintenant = 0, datetime.datetime.now(datetime.timezone.utc)
+
+    def fantome(x):                                                     # (25/12) 9 tâches du 7/12 restées « en attente » pour toujours
+        try:                                                            # chez GitHub : comptées, elles prenaient la moitié des machines
+            return maintenant - datetime.datetime.fromisoformat(x["createdAt"].replace("Z", "+00:00")) > datetime.timedelta(hours=7)
+        except (KeyError, TypeError, ValueError):
+            return False
     for statut in ("in_progress", "queued"):
-        r = _gh("run", "list", "--status", statut, "--limit", "100", "--json", "workflowName", timeout=60)
+        r = _gh("run", "list", "--status", statut, "--limit", "100", "--json", "workflowName,createdAt", timeout=60)
         if r.returncode:
             return None
         try:
             occupees += sum(2 if "créer" in (x.get("workflowName") or "").lower() or "creer" in (x.get("workflowName") or "").lower()
-                            else 1 for x in json.loads(r.stdout or "[]"))
+                            else 1 for x in json.loads(r.stdout or "[]") if not fantome(x))
         except ValueError:
             return None
     return max(0, LIMITE_GITHUB - MARGE_MACHINES - occupees)

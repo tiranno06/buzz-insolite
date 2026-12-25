@@ -1,0 +1,51 @@
+name: Morceau de voix
+run-name: "Voix ${{ inputs.etiquette }} · morceau ${{ inputs.morceau }}"
+
+# (25/12, « accélérer la fabrication ») VOIX RÉPARTIE : la machine qui fabrique une vidéo dépose les phrases dans une Release
+# temporaire puis lance cette tâche ; celle-ci dit SES phrases (même modèle, même voix de référence) et les dépose au même endroit.
+# Si elle échoue ou tarde, la première machine dit elle-même les phrases qui manquent (robot/voix.py, _voix_repartie).
+on:
+  workflow_dispatch:
+    inputs:
+      etiquette:
+        description: "Release temporaire qui contient travail-N.json"
+        required: true
+      morceau:
+        description: "Numéro du morceau"
+        required: true
+
+permissions:
+  contents: write                # lire les phrases et déposer les sons dans la Release temporaire
+
+concurrency:
+  group: voix-${{ inputs.etiquette }}-${{ inputs.morceau }}
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIQUETTE: ${{ inputs.etiquette }}
+      MORCEAU: ${{ inputs.morceau }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Retrouver la voix Qwen3 déjà installée
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/venv-qwen
+            ~/.cache/hf-qwen
+          key: qwen-v1-py312-0.1.1
+          fail-on-cache-miss: true
+      - name: Dire les phrases
+        run: |
+          set -e
+          mkdir -p /tmp/voix && cd /tmp/voix
+          gh release download "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --pattern "travail-$MORCEAU.json" --dir .
+          cd "$GITHUB_WORKSPACE" && python -m robot.voix_morceau "/tmp/voix/travail-$MORCEAU.json" /tmp/voix/sons
+          python -c "import shutil,sys; shutil.make_archive('/tmp/voix/voix-'+sys.argv[1], 'zip', '/tmp/voix/sons')" "$MORCEAU"
+          gh release upload "$ETIQUETTE" "/tmp/voix/voix-$MORCEAU.zip" --clobber

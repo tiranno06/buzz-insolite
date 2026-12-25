@@ -29,7 +29,7 @@ TOURS = 3
 # lieu d'être refaite 3 ou 4 fois (vidéos refaites jusqu'à 11 fois du 04 au 11/12)
 VERSIONS_MAX = 1
 
-CONSIGNE_CORRIGER = """Une phrase d'une vidéo TikTok d'actualité a un défaut GRAVE (fait faux, hors sujet, absurde…). Réécris-la
+CONSIGNE_CORRIGER = """Une phrase d'une vidéo TikTok a un défaut GRAVE (fait faux, hors sujet, absurde…). Réécris-la
 en UNE phrase simple et vraie, sur le MÊME sujet que la vidéo, avec SEULEMENT des faits présents dans les extraits d'articles
 donnés (nombres en chiffres, tutoiement si tu t'adresses au spectateur). La phrase doit apporter un fait NOUVEAU : jamais un
 fait déjà dit dans une autre phrase du texte de la vidéo (même avec d'autres mots : « admet la contrebande » = « reconnaît que
@@ -37,7 +37,7 @@ des puces ont été détournées »). Si les articles ne permettent pas d'écrir
 réponds "ecrit": "" (la phrase sera simplement retirée, c'est très bien).
 Réponds uniquement en JSON : {"ecrit": "...", "fait_nouveau": "le fait que cette phrase est seule à dire"}"""
 
-CONSIGNE_REDITE = """Voici le texte d'une vidéo d'actualité (phrases numérotées) et une phrase CANDIDATE. La candidate dit-elle
+CONSIGNE_REDITE = """Voici le texte d'une vidéo (phrases numérotées) et une phrase CANDIDATE. La candidate dit-elle
 un fait NOUVEAU, absent de toutes les autres phrases ? Une reformulation (autres mots, même fait) n'est PAS nouvelle.
 Réponds uniquement en JSON : {"nouveau": true|false, "deja_dit_phrase": numéro ou null}"""
 

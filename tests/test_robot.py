@@ -997,11 +997,10 @@ class TestProfondeurNvidia(unittest.TestCase):
             self.assertEqual(essais[0], ("groq", "openai/gpt-oss-120b"))
             self.assertEqual(ia.ordre_des_essais(), [("mistral", "mistral-petit"), ("groq", "groq-petit")])
 
-    def test_audition_au_senat_est_un_proces(self):
+    def test_jamais_de_musique_joyeuse_sur_un_drame(self):
         from robot import familles
-        self.assertEqual(familles.famille_du_texte(
-            "Le patron de Nvidia est auditionné sous serment par une commission d'enquête du Sénat sur la contrebande de puces."),
-            "proces")
+        self.assertEqual(familles.humeur("L'éruption fait 3 000 victimes.", "joie"), "tension")
+        self.assertEqual(familles.humeur("Un empire naît.", "epique"), "epique")
 
 
 class TestTexteDaNang(unittest.TestCase):
