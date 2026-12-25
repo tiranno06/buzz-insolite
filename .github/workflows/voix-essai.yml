@@ -46,7 +46,7 @@ jobs:
           ffmpeg -y -v error -i /tmp/pocket0.wav -f lavfi -t 0.12 -i anullsrc=r=24000:cl=mono -i /tmp/pocket1.wav \
             -filter_complex "[0:a]aresample=24000,aformat=channel_layouts=mono[a];[2:a]aresample=24000,aformat=channel_layouts=mono[c];[a][1:a][c]concat=n=3:v=0:a=1,atempo=1.2" \
             -ar 44100 -b:a 160k extraits_voix/4_pocket_javert.mp3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: extraits-voix
           path: extraits_voix/
