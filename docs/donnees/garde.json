@@ -21,10 +21,21 @@
    },
    "demande_le": "2026-12-25T21:11:58+01:00",
    "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
+  },
+  {
+   "inputs": {
+    "sujet": "et_si-5e8fe9e49e",
+    "format": "et_si",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-25T21:12:03+01:00",
+   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
   }
  ],
  "credits": {
-  "le": "2026-12-25T21:11:58+01:00",
+  "le": "2026-12-25T21:12:03+01:00",
   "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
  },
  "creation": {},
