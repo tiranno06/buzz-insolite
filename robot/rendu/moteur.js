@@ -206,7 +206,7 @@ TYPES.carte = async (sc, couche) => {
   // (12/12, cartes de l'HISTOIRE) frontières d'une époque fournies par le robot (historical-basemaps) : territoires colorés
   // à leur vraie forme de l'année, et ceux de la scène d'avant qui s'effacent pendant que les nouveaux apparaissent
   for (const f of sc.formes || []) if (f?.geometry)
-    allumes.push({ p: chemin(f.geometry), g: f.geometry, couleur: couleur(f.couleur || sc.couleur || "rouge"), a: f.a ?? 0.2, etiquette: f.etiquette,
+    allumes.push({ p: chemin(f.geometry), g: f.geometry, couleur: couleur(f.couleur || sc.couleur || "rouge"), a: f.a ?? 0.2, etiquette: f.etiquette, place: f.place, ville: f.ville,
       // (12/12, Cliopatria) l'empire GRANDIT pendant la scène : formes successives, chacune à sa fraction de la scène
       etapes: (f.etapes || []).filter(e => e?.geometry).map(e => ({ f: +e.f || 0, p: chemin(e.geometry), g: e.geometry })).sort((x, y) => x.f - y.f) });
   if (sc.histoire && (sc.fleches || []).some(f => f.cavalier)) {   // blocs d'unités (cavalerie), préparés une fois
@@ -293,7 +293,8 @@ TYPES.carte = async (sc, couche) => {
   if (creditPlan) { creditPlan.style.top = (ZONE.bas - 10) + "px"; creditPlan.style.opacity = 0; }
   const reperes = points.map(p => { const e = el("div", "repere" + (p.bataille ? " bataille" : ""), couche, echapper(p.nom)); return e; });
   const etiqs = allumes.filter(z => z.etiquette).map(z => {
-    const e = el("div", "repere", couche, echapper(z.etiquette)); const bb = boite(z.g); e._xy = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2]; e._a = z.a; return e; });
+    const e = el("div", z.place && !z.ville ? "repere territoire" : "repere", couche, echapper(z.etiquette)); const bb = boite(z.g);
+    e._xy = z.place ? merc(z.place[0], z.place[1]) : [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2]; e._a = z.a; return e; });
   // (12/12, propositions n° 12 et 15) compteur du chiffre fort + portrait d'époque, posés dans un coin de la carte
   let compteur = null, portrait = null;
   if (sc.compteur) {

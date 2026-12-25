@@ -44,6 +44,12 @@ def lignes_du_titre(d, texte, largeur, taille_max=150, taille_min=70, lignes_max
     return taille_min, lignes
 
 
+def titre_couverture(script):
+    """(25/12, Cannes : « CHOC » tout seul en couverture) un mot seul ne dit rien du sujet : le titre à la place."""
+    a = str(script.get("accroche") or "").strip()
+    return a if len(a.split()) >= 2 or not script.get("titre") else script["titre"]
+
+
 def dessiner(fond, accroche, etiquette, sortie):
     """`fond` : image (chemin) ; écrit un PNG 1080 × 1920 dans `sortie`."""
     im = Image.open(fond).convert("RGB")
@@ -182,7 +188,7 @@ def fabriquer(video, script, etiquette, dossier, journal=print):
             except Exception as e:
                 journal(f"  🖼️ image propre impossible ({str(e)[:80]}) : image de la vidéo")
         fond = fond or image_de(video, INSTANT_FORT_S, os.path.join(dossier, "couverture_fond.jpg"))
-        png = dessiner(fond, script.get("accroche") or script.get("titre", ""), etiquette, os.path.join(dossier, "couverture.png"))
+        png = dessiner(fond, titre_couverture(script), etiquette, os.path.join(dossier, "couverture.png"))
         ms = ajouter(video, png)
         journal(f"  🖼️ couverture dessinée ajoutée (TikTok la prendra à {ms / 1000:.1f} s)")
         return ms, png

@@ -20,6 +20,7 @@ from .histoire_donnees import plat
 NOM = re.compile(r"[A-ZÀ-Ý][\wà-ÿ’'-]*[\wà-ÿ](?:\s+(?:(?:de|du|des|la|le|les)\s+|l['’]|d['’])?[A-ZÀ-Ý][\wà-ÿ-]+)*")
 PAS_UN_LIEU = {plat(x) for x in """Le La Les Un Une Des Du De En Et Mais Puis Alors Sauf Depuis Pendant Après Avant Quand Dans Sous Sur Vers Pour Par
  Avec Sans Il Elle Ils Elles On Tu Ce Cette Ces Son Sa Ses Leur Leurs Au Aux À Aujourd'hui Environ Plus Très Tout Toute Tous Imagine
+ Pourtant Résultat Or Ainsi Donc Cependant Toutefois Même Seul Seule Seuls Désormais Bilan Car Ni
  Penses-tu Selon Enfin Ensuite Bientôt Soudain Chaque Deux Trois Quatre Cinq Six Sept Huit Neuf Dix Cent Mille Empire République
  Dieu Sénat Nord Sud Est Ouest Orient Occident Moyen Âge Antiquité Renaissance""".split()}
 TROP_GRAND = {"country", "adm1st", "adm2nd", "waterbody", "river", "satellite", "camera"}
@@ -97,7 +98,7 @@ def trouver(phrases, annees, journal=print, lire=None):
         wiki = {}
     out = {}
     for n, a in par_nom.items():
-        bat = HD.batailles_dites(f"la bataille de {n}", a) if isinstance(a, int) else []
+        bat = (HD.batailles_dites(f"la bataille de {n}", a) or HD.batailles_dites(f"la bataille du lac {n}", a)) if isinstance(a, int) else []
         antique = HD.lieu_antique(n) if isinstance(a, int) and a < 1500 else None
         if bat:
             lat, lon = bat[0]["lat"], bat[0]["lon"]
@@ -192,6 +193,15 @@ def poser(cartes, script, sujet=None, journal=print, lire=None):
                 c["_geo"] = [(t, g) for t, g in c.get("_geo") or [] if _dedans(g, foyer["lat"], foyer["lon"])][:1]
         elif i and ici and not ETENDUE.search(texte):
             c["_zoom"] = _boite(ici, 16.0)
+        elif i > 1 and cartes[i - 1].get("_zoom") and cartes[i - 1].get("_sur") and c.get("annee") == cartes[i - 1].get("annee") \
+                and not ETENDUE.search(texte):
+            # (25/12, Cannes : à la phrase d'après, la caméra repartait sur toute la Méditerranée) même année, aucun autre lieu dit :
+            # le récit est toujours au même endroit, la caméra y reste et s'approche encore un peu
+            ici = cartes[i - 1]["_sur"]
+            c["_zoom"] = _boite(ici, 16.0 if cartes[i - 1]["_zoom"][2] - cartes[i - 1]["_zoom"][0] < 15 else 11.0)
+            c["villes"] += [dict(v) for v in ici if plat(v["nom"]) not in deja]
+        if c.get("_zoom") and ici:
+            c["_sur"] = ici
     if nb:
         journal(f"  📍 lieux écrits sur les cartes : {', '.join(dict.fromkeys(v['nom'] for c in cartes for v in c.get('villes') or []))}"
                 + (f" (sujet local autour de {foyer['nom']})" if local else ""))

@@ -48,6 +48,7 @@ BATAILLE = re.compile(r"\bbatailles?\b|\baffront(e|ent)\b|\bdefai(t|sent)\b (?!d
                       r"\btriomphe(nt)? d|\bmet(tent)? en deroute|\barmees? .{0,40}\b(face|choc|encercl)|\bencercl(e|ent)\b")
 PAS_BATAILLE = re.compile(r"\bactium\b|\bnavales?\b|\bflottes?\b|\bsiege\b|\bassieg|\bnavires?\b|\bsalamine\b|\blepante\b|\bepidemi|\bfamine|"
                           r"\bquerelles?\b|\bguerres? civiles?\b|\brevoltes?\b|\bvilles?\b")
+MANOEUVRE = re.compile(r"\bflancs?\b|\bcavalerie\b|\bcentre (romain|adverse|ennemi|carthaginois)|\bailes\b|\bcharge(nt)?\b|\bmelee\b|\benveloppe|\bs.enfonce")
 PIEGE = re.compile(r"\bencercl|\bpiege\b|\breferm|\benvelopp|\bprend(re)? en tenaille")
 VOLCAN = re.compile(r"\beruptions?\b|\bvolcans?\b|\bvesuve\b|\betna\b|\bcendres?\b|\bpierres? ponces?\b|\bnuees? ardentes?\b|\bla montagne\b|\blave\b")
 OCEAN = re.compile(r"\bnavires?\b|\bcaravelles?\b|\bnefs?\b|\bvoiliers?\b|\bnaufrages?\b|\bocean\b|\btempetes?\b|\bequipages?\b|\batlantique\b|"
@@ -80,6 +81,14 @@ def _histoire(phrases, titre, annees):
     romain = bool(re.search(r"\brom(e|ains?|aines?)\b", tout))
     etat_navires, taille, erupte, compte, out, calmes, vue_avant = None, None, False, {}, {}, 0, "rouge"
     volcan_sujet = bool(re.search(r"volcan|vesuve|pompei|eruption|krakatoa|santorin|etna", sujet))
+    # (25/12, Cannes : l'encerclement, le moment clé, n'était pas montré) dans un sujet « bataille de… », les phrases de l'année de CETTE
+    # bataille qui parlent de la manœuvre ou du combat ont leur scène, avant les autres batailles
+    m = re.search(r"\bbataille (?:de la |de |du |d')([a-z]{4,})", sujet)
+    an = next((annees[k] for k, p in enumerate(phrases) if m and annees_dites(p) and re.search(rf"\b{m.group(1)}\b", plat(p))), None)
+    coeur = {k for k, p in enumerate(phrases[:-1]) if an is not None and annees[k] == an and (BATAILLE.search(plat(p)) or MANOEUVRE.search(plat(p)))
+             and not re.search(r"\d.{0,20}\b(morts?|perissent|tues?|victimes)\b", plat(p))}
+    ailleurs = {k for k in range(len(phrases)) if coeur and k not in coeur}
+    restent = lambda k: sum(1 for j in coeur if j > k)   # noqa: E731
     for k, p in enumerate(phrases[:-1]):                 # jamais la question
         t, a = plat(p), annees[k] if annees[k] is not None else premiere
         if a is None:
@@ -146,7 +155,7 @@ def _histoire(phrases, titre, annees):
             if annees[k] is not None and a >= 80 and "rome" in tout and not re.search(r"\bpompei\b|\bconstantinople\b|\bcarthage\b", sujet):
                 s["colisee"] = True                      # le Colisée est inauguré en 80
             taille = a_
-        elif k > 0 and -800 <= a <= 1500 and annees[k] is not None and BATAILLE.search(t) and not PAS_BATAILLE.search(t) and not AUTRES_ARMEES.search(sujet + " " + t):
+        elif k > 0 and -800 <= a <= 1500 and annees[k] is not None and (BATAILLE.search(t) or k in coeur) and not PAS_BATAILLE.search(t) and not AUTRES_ARMEES.search(sujet + " " + t):
             s = dict(style="bataille", phase="piege" if PIEGE.search(t) else "face" if re.search(r"\baffront(e|ent)\b|\bfait face\b|\bs'avance|\bmarche(nt)? (sur|vers)", t) else "choc")
             if not PIEGE.search(tout):                   # on ne montre jamais un camp plus nombreux si le texte ne le dit pas
                 s["egales"] = True
@@ -155,6 +164,8 @@ def _histoire(phrases, titre, annees):
         if not s:
             continue
         maxi = MAXI[s["style"]] + (2 if s["style"] == "bataille" and "bataille" in sujet else 0)
+        if s["style"] == "bataille" and k in ailleurs and restent(k) + compte.get("bataille", 0) >= maxi:
+            continue                                     # les places vont d'abord à la bataille du titre
         if compte.get(s["style"], 0) >= maxi:
             continue
         s["plan"] = compte.get(s["style"], 0)

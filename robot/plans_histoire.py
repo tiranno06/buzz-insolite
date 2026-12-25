@@ -1142,6 +1142,15 @@ def sans_mot_qui_pend(t):
     return t
 
 
+def role_entier(action, n=40):
+    """(25/12, Cannes : « HANNIBAL, prépare une double enveloppe qui va ») trop long : coupé AVANT la partie qui ne tient pas."""
+    from . import explication as EX
+    court = sans_mot_qui_pend(EX._court(action, n))
+    if len(court) >= len(str(action or "").strip(" .,;:!")):
+        return court
+    return sans_mot_qui_pend(re.split(r"\s+(?:qui|que|dont|où|tandis|pendant|afin|pour|avant|après|en \w+ant)\b|\s*[,;:]", court)[0]) or court
+
+
 def est_personne(nom, texte=""):
     """Un nom de personne (« Marc Antoine », « son rival Brutus ») plutôt qu'un lieu ou un peuple : précédé d'un mot de
     parenté ou de fonction, ou fait de prénoms / noms sans article et absent des lieux connus (GeoNames, Pleiades)."""
@@ -1199,7 +1208,7 @@ def planche_de(k, texte, code, annee, chef, cible, peuple=None):
     if nb:                                           # le chiffre seul : la phrase est déjà dans les sous-titres
         pl = dict(forme="chiffres", infos=[dict(valeur=nb, texte="")])
     elif code in PERSONNE_PLAN and chef and not GROUPE.search(_plat(chef)):
-        pl = dict(forme="personne", nom=chef, role=sans_mot_qui_pend(EX._court(action, 40)), points=[an] if an else [],
+        pl = dict(forme="personne", nom=chef, role=role_entier(action), points=[an] if an else [],
                   couleur="#9aa3b5" if code == "mort" else None, emoji=emoji_du_plan(code, texte, peuple) or None,
                   initiales=initiales(chef))
     elif code in EMOJI_PLAN:
@@ -1222,7 +1231,7 @@ def planche_de(k, texte, code, annee, chef, cible, peuple=None):
             # (18/12, Mongols du 15/12 : « ⚔️ Temüjin » écrit comme un LIEU pour « Temüjin bat ses anciens alliés ») : une
             # bataille sans lieu dit, menée par une personne, = la planche de cette personne
             # (16/12, Rome : « 🗺️ Trajan », « 🧱 Hadrien » : une PERSONNE sur une planche de lieu) → la planche de la personne
-            pl = dict(forme="personne", nom=titre, role=sans_mot_qui_pend(EX._court(_apres(texte, titre) or action, 40)),
+            pl = dict(forme="personne", nom=titre, role=role_entier(_apres(texte, titre) or action),
                       points=[an] if an else [], emoji=emoji_du_plan(code, texte, peuple),
                       initiales=initiales(titre))
             pl = {c: v for c, v in pl.items() if v not in (None, "", [])}

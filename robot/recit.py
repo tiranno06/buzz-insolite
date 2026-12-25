@@ -310,6 +310,7 @@ def changer_accroche(script, nouvelle, journal=print):
     ancienne = p0.get("ecrit")
     p0["ecrit"] = p0["voix"] = nouvelle
     script.setdefault("_recit", {})["accroche_avant"] = ancienne
+    script["_accroche_choisie"] = nouvelle
     journal(f"  🎣 accroche choisie par le lecteur : « {nouvelle} » (avant : « {ancienne} »)")
 
 
@@ -563,6 +564,10 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         if nouveau is None:
             script.setdefault("_recit", {})["reecriture_manquee"] = True    # (20/12, porte 1) jamais un texte non corrigé
             break
+        choisie = script.get("_accroche_choisie")       # (25/12, Cannes : la réécriture avait remplacé l'accroche choisie par une plus faible)
+        if choisie and not any(r["phrase"] == 0 for r in remarques) and nouveau.get("phrases"):
+            nouveau["phrases"][0].update(ecrit=choisie, voix=choisie)
+            nouveau["_accroche_choisie"] = choisie
         script = nouveau
     # dernier tour : la dernière version est jugée elle aussi, la meilleure est gardée
     _dates(script, sujet, journal)

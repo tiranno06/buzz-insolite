@@ -165,7 +165,7 @@ def inserer_phrase(script, i, phrase):
 
 GLUE = re.compile(r"\s*\?\s*Dis-le en commentaire\s*!?\s*$")
 VRAIE_QUESTION = re.compile(r"\b(?:tu|toi|ton|ta|tes|vous|quel(?:le)?s?|qui|que|quoi|comment|pourquoi|combien|o[ùu]|est-ce|lequel|"
-                            r"laquelle)\b|-tu\b|-t-il\b|-t-elle\b|^(?:et si|si tu)\b", re.I)
+                            r"laquelle)\b|-(?:t-)?(?:tu|ils?|elles?|on|ce|nous)\b|^(?:et si|si tu)\b", re.I)
 
 
 def question_a_la_fin(script, defaut="Et toi, tu en penses quoi ? Dis-le en commentaire !"):

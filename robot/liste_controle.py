@@ -324,6 +324,7 @@ def corriger_date(t, textes=""):
 # ---------------------------------------------------------------------------------------------- texte
 # (anglais des articles, traduction fausse dans le texte, bonne traduction) — (06/12, Fort Hood)
 FAUX_AMIS = [
+    (r"envelop|enveloppement", r"\bdouble enveloppe\b", "double encerclement"),      # (25/12, Cannes : « double envelopment »)
     (r"firing squad", r"\bfusillades?(?: militaires?)?\b", "exécution par peloton"),
     (r"live-?stream\w* (?:the |his )?execution|execution .{0,40}live-?stream", r"\bdiffuser la sentence\b", "diffuser l'exécution"),
     (r"eventually", r"\béventuellement\b", "finalement"),

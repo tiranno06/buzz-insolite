@@ -2812,3 +2812,7 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   de feux sur la carte, consignes qui parlaient de presse. Page Wikipédia d'Herculanum : taille fausse (1 000 km), d'où la règle sur `dim`.
 - « Et si la Lune » perdue le 25/12 : la vérification des IA attendait 3 min chaque IA muette et dépassait les 10 min permises. Désormais 30 s par
   question, 2 modèles muets au plus par fournisseur (`credits._essayer`), 20 min permises.
+- Cannes (25/12, 62,2 s, 37 min au lieu de 46 pour Pompéi, 90/100 ; voix sur 3 machines : 366 s, dessin et montage, sur 12 machines : 462 s). Faits et dates justes. Défauts, corrigés
+  à la source (`tests/test_cannes_25_12.py`) : question dite DEUX fois (« est-elle » pas reconnu comme une question) ; l'encerclement, moment clé, pas
+  montré ; pastilles « ROME » et « CARTHAGE » en mer (milieu du territoire) ; boucliers de la bataille au Sahara (milieu de la carte) et sur « après la
+  défaite » ; « prépare une double enveloppe qui va » coupé ; couverture « CHOC » ; l'accroche choisie par le lecteur perdue à la réécriture.

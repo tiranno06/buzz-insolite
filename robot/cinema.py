@@ -150,6 +150,8 @@ def evenement(code, texte, chef, cible, lieu, annee=None):
     if not lieu or lieu.get("lat") is None:
         return None
     base = dict(lat=round(lieu["lat"], 3), lon=round(lieu["lon"], 3))
+    if code == "bataille" and re.search(r"\bapres (la|cette|sa|leur|une) \w*\s?(defaite|bataille|victoire|deroute)\b", p):
+        return None                                       # (25/12, Cannes) la suite d'une bataille n'est pas une bataille
     if code in ("bataille", "revolte") or (code == "invasion" and re.search(r"\b(bataille|affront|ecrase|bat )", p)):
         lieu_nom = plat((lieu or {}).get("nom") or "")
         adverse = cible if cible and plat(cible) != lieu_nom else ""      # un lieu n'est jamais un camp
@@ -210,6 +212,11 @@ def appliquer(anim, script, journal=print):
                 lieu = P.lieu_de_phrase(k, t, s, s.get("annee"))
             except Exception:
                 lieu = None
+            if code in ("bataille", "revolte") and lieu and not lieu.get("nom"):
+                # (25/12, Cannes : les boucliers dessinés au Sahara, au milieu de la carte) lieu pas dit dans la phrase : celui que la
+                # carte vient de montrer la même année, sinon pas de bataille sur la carte
+                lieu = next((dict(p, nom=p["nom"].lstrip("⚔️ ")) for c in reversed(cartes[:cartes.index(s) + 1]) if c.get("annee") == s.get("annee")
+                             for p in c.get("points") or [] if p.get("lat") is not None), None)
             _, cible = P.acteurs(t, code, lieu, dernier)
             e = evenement(code, t, chef, cible, lieu, s.get("annee"))
             if e:

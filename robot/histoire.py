@@ -691,6 +691,19 @@ GENERIQUES = {"empire", "royaume", "republique", "cite", "cites", "etat", "etats
               "grand", "grande", "occident", "orient", "romain", "romaine", "sultanat", "khanat", "califat", "dynastie"}
 
 
+def place_du_nom(etiquette, geometry, annee):
+    """(25/12, Cannes : une pastille de ville « ROME » en pleine mer, « CARTHAGE » en Sardaigne) où écrire le nom d'un territoire : sur
+    la vraie ville s'il porte le nom de sa ville (avec la pastille), sinon au milieu de son plus grand morceau, SANS pastille."""
+    from .histoire_donnees import lieu_antique
+    from .lieux import _dedans
+    from .plans_histoire import centre
+    v = lieu_antique(etiquette) if etiquette and isinstance(annee, int) and annee < 600 else None
+    if v and _dedans(geometry, v["lat"], v["lon"], 0.6):
+        return dict(place=[round(v["lon"], 3), round(v["lat"], 3)], ville=True)
+    c = centre(geometry)
+    return dict(place=[c[1], c[0]]) if c else {}
+
+
 def etiquette_juste(t, geometry, annee):
     """(19/12, « Pourquoi Rome est tombée » refaite : en 476, l'empire d'ORIENT étiqueté « EMPIRE D'OCCIDENT » ; en 50 av. J.-C.
     la République étiquetée « EMPIRE ROMAIN ») le nom écrit sur un territoire doit être le sien :
@@ -819,6 +832,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
                        a=(0.6 if premiere else 0.15) + 0.2 * j)
                   for j, (t, gg) in enumerate(c["_geo"])]
         for f, (t, _) in zip(formes, c["_geo"]):
+            f.update(place_du_nom(f["etiquette"], f["geometry"], c["annee"]))
             et = c["_etapes"].get(t["nom"])
             if et:
                 f["etapes"] = [dict(f=round(PART_CROISSANCE * k / (len(et) - 1), 3), annee=a, geometry=g) for k, (a, g) in enumerate(et)]
@@ -826,6 +840,11 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
         if premiere and cadre_tout:
             cadre = cadre_tout                       # l'accroche montre tout l'empire, puis la caméra va où l'histoire commence
         cadre = c.get("_zoom") or cadre
+        if c.get("_zoom"):                           # pays dont le milieu est hors du cadre : son nom resterait collé au bord
+            for f in formes:
+                x, y = f.get("place") or (None, None)
+                if x is not None and not (cadre[0] < x < cadre[2] and cadre[1] < y < cadre[3]):
+                    f["etiquette"] = ""
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
                   points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
@@ -860,6 +879,8 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
             for b in HD.batailles_dites(ph[k]["ecrit"], c["annee"]):
                 if _plat(b["nom"]) not in deja and len(sc["points"]) < 5:
                     deja.add(_plat(b["nom"]))
+                    # (25/12) « Zama » puis « bataille de Zama » l'un sous l'autre : un seul nom, celui de la bataille
+                    sc["points"] = [v for v in sc["points"] if v.get("bataille") or not re.search(rf"\b{re.escape(_plat(v['nom']))}$", _plat(b["nom"]))]
                     sc["points"].append(dict(nom="⚔️ " + b["nom"][:28], lat=b["lat"], lon=b["lon"], bataille=True))
         # (18/12, demande de l'auteur) VRAI TRAJET de la campagne racontée : les batailles réelles (Wikidata) du même
         # conflit, dans l'ordre des dates, reliées par une ligne qui avance de bataille en bataille

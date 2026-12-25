@@ -41,12 +41,13 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   carte jamais en avance ni en retard sur le récit ; une planche sur deux phrases au plus ; rien de deviné : si la phrase ne donne
   rien de sûr à écrire, pas de planche. Pas d'habits, d'objets ni de couronnes d'une autre époque ou d'un autre peuple.
 - **Lieux** (`robot/lieux.py`) : la carte zoome sur le lieu du récit et écrit les villes citées (coordonnées Wikipédia, Wikidata, Pleiades ; un pays ou un
-  homonyme n'est jamais un point) ; une conquête ou une étendue garde la carte entière.
+  homonyme n'est jamais un point) ; une conquête ou une étendue garde la carte entière. Même année et aucun autre lieu dit : la caméra reste sur place.
+  Le nom d'un territoire n'a pas de pastille de ville (`histoire.place_du_nom`). Un combat sans lieu connu n'est pas dessiné sur la carte.
 - **Et si** : le phénomène est DESSINÉ (`robot/schemas.py` + `rendu/schemas.js`), pas des mots géants ; 6 repères de temps au plus.
 - **Grandes scènes** (`robot/spectacle.py` choisit, `robot/rendu/spectacle.js` dessine) : bataille, volcan (4 vues : rouge, jour, pluie de
   pierres, pin), séisme, galères, fouilles, moulage, océan, ville qui pousse, tunnel du temps (Histoire) ; Lune, Soleil qui s'éteint, descente au fond de l'océan (Et si, 55 % des phrases au plus). Une scène n'est posée QUE si la
   phrase la nomme et si l'époque et le peuple conviennent (pas de fantassins chez les Mongols, pas de voiliers avant 1400, pas de Colisée
-  avant l'an 80, encerclement seulement s'il est dit) ; jamais deux fois la même caméra ; sous la question, la vidéo revient à sa 1re image. Styles refusés par l'auteur : empire de feu, orage
+  avant l'an 80, encerclement seulement s'il est dit) ; jamais deux fois la même caméra ; la bataille du TITRE passe avant les autres ; sous la question, la vidéo revient à sa 1re image. Styles refusés par l'auteur : empire de feu, orage
   rouge, marbre, blocs, chute. Réglages : `video.spectacle`, `video.carte_style` (`espace` par défaut).
 - Textes jamais coupés, ni sous les boutons de TikTok (marge droite de 173 à 190 px), ni l'un sur l'autre.
 - Voix `qwen-epique` (vitesse 0,75 : plus PETIT = plus RAPIDE) ; musique discrète qui suit les chapitres ; ni bruitages « ding » ni woosh.
