@@ -1,6 +1,155 @@
 {
  "videos": [
   {
+   "id": "20261225-164327-1",
+   "tag": "v-20261225-164327-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261225-164327-1/buzz-20261225-164327-1.mp4",
+   "titre": "Le piège d'Hannibal à Cannes",
+   "accroche": "CHOC",
+   "sujet_id": "histoire-53e6e10b9c",
+   "sujet": "La bataille de Cannes : le piège d'Hannibal",
+   "description": "Une armée massive écrasée par un génie tactique. ⚔️",
+   "question": "La stratégie de Cannes est-elle toujours pertinente aujourd’hui ?",
+   "hashtags": [
+    "#hannibal",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 62.2,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Bataille de Cannes",
+     "lien": "https://fr.wikipedia.org/wiki/Bataille_de_Cannes"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Battle of Cannae",
+     "lien": "https://en.wikipedia.org/wiki/Battle_of_Cannae"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Voies romaines : Itiner-e (CC BY 4.0)",
+    "Routes et durées : ORBIS, Stanford (CC BY 3.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)",
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+   ],
+   "style": "anime",
+   "regles_non_respectees": [],
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "humeur": "tension",
+   "categorie": "histoire",
+   "texte": [
+    "L'armée la plus nombreuse tombe dans un piège mortel.",
+    "Et tout commence par la traversée audacieuse des Alpes.",
+    "En 218 av. J.-C., Hannibal écrase les Romains à la Trébie.",
+    "En 217 av. J.-C., il piège une seconde armée au lac Trasimène.",
+    "Le 2 août 216 av. J.-C., les Romains déploient environ 86 000 hommes à Cannes.",
+    "Mais Hannibal prépare une double enveloppe qui va renverser le cours.",
+    "Résultat : le centre romain s’enfonce tandis que ses ailes sont encerclées.",
+    "Sauf que la cavalerie carthaginoise frappe les flancs, écrasant la résistance.",
+    "En quelques heures, près de 70 000 légionnaires périssent, un carnage sans précédent.",
+    "Pourtant Rome panique, consulte les Livres sibyllins et sacrifie des victimes.",
+    "Après la défaite, les Romains réforment leurs légions et adoptent de nouvelles tactiques.",
+    "En 203 av. J.-C., Hannibal est rappelé en Afrique, marquant la fin de son offensive italienne.",
+    "En 202 av. J.-C., Scipion l'Africain bat Carthage à Zama, clôturant la guerre.",
+    "Des siècles plus tard, le plan Schlieffen s’inspire du modèle de Cannes, publié en 1913.",
+    "La stratégie de Cannes est-elle toujours pertinente aujourd’hui.",
+    "La stratégie de Cannes est-elle toujours pertinente aujourd’hui ?"
+   ],
+   "famille": "histoire",
+   "essai": false,
+   "cree_le": "2026-12-25T17:20:14+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 7,
+     "refus": 6,
+     "erreurs": 7
+    },
+    "groq": {
+     "appels": 5,
+     "refus": 0,
+     "erreurs": 2,
+     "restant_demandes": "98",
+     "limite_demandes": "100",
+     "restant_mots": "6947"
+    },
+    "openrouter": {
+     "appels": 1,
+     "refus": 17,
+     "erreurs": 2
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "ovh": {
+     "appels": 2,
+     "refus": 7,
+     "erreurs": 0
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 4,
+     "erreurs": 0,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 2207,
+   "controles": {
+    "note": 90,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 6.0/10",
+      "corrige": false,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     }
+    ],
+    "sautes": [],
+    "corriges": 0,
+    "restants": 1,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "couverture_ms": 61967,
+   "durees": {
+    "articles": 0,
+    "ecriture": 114,
+    "texte": 833,
+    "images": 12,
+    "voix": 442,
+    "avant_dessin": 3,
+    "montage": 462,
+    "controle_final": 119,
+    "regles": 53,
+    "chef": 17,
+    "reparation": 0,
+    "rangement": 140
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 19.1 s : « ROME » et « HANNIBAL » se chevauchent",
+    "à 20.4 s : « prépare une double enveloppe qui va » passe sous les boutons de TikTok (à droite)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261225-164327-1.json"
+  },
+  {
    "id": "20261225-091605-1",
    "tag": "v-20261225-091605-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261225-091605-1/buzz-20261225-091605-1.mp4",
