@@ -214,6 +214,17 @@ def noms_accentues(script, articles_=()):
                 d[champ] = corrige(d[champ])
 
 
+def fautes_restantes(script, journal=print):
+    """(25/12, Pompéi 4 : « 2 faute(s) signalée(s) » au dernier tour, jamais montrées à personne) ce que le dernier relecteur
+    reproche encore à une phrase toujours dite va dans les avis de la vidéo (signalé, jamais bloquant)."""
+    for f in script.get("_fautes") or []:
+        k = next((j for j, p in enumerate(script.get("phrases") or []) if p.get("ecrit") == f.get("texte")), None)
+        if k is not None:
+            msg = f"écran {k + 1} : le relecteur doute encore ({f.get('type') or 'remarque'}) — {f.get('explication', '')}"
+            script.setdefault("_avis_texte", []).append(msg)
+            journal(f"  🔎 {msg}")
+
+
 def retirer_les_fausses(script, articles_=(), journal=print):
     """(23/12, Pompéi : « un enfant chassé de sa propre tribu », et la colonie de 290 av. J.-C. contredite par les sources mais
     gardée) avant la voix : une phrase recopiée de la consigne ou contredite par ses sources est retirée, toujours par
@@ -350,6 +361,7 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
             B.ouvrir("texte", f"phrase {f['phrase']} : {f['texte']}", f["phrase"], "grave")
         elif f["grave"]:                                # (16/12) trou majeur : signalé à l'auteur, jamais bloquant
             script.setdefault("_avis_texte", []).append(f"écran {f['phrase'] + 1} : {f['texte']}")
+    fautes_restantes(script, journal)
     lec = (script.get("_recit") or {}).get("lecture") or {}
     if lec.get("note") is not None:
         B.ajouter("texte", f"lecteur ({lec.get('par')}) : {lec['note']}/10", corrige=lec["note"] >= recit.NOTE_MIN,

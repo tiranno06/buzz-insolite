@@ -137,6 +137,13 @@ class Pompei(unittest.TestCase):
             principal.retirer_les_fausses(s, [], lambda *a: None)
         self.assertEqual(len(s["phrases"]), 8)
 
+    def test_fautes_restantes_montrees(self):
+        s = script()
+        s["_fautes"] = [dict(phrase=2, type="faux", explication="contraire aux sources", texte=TEXTE[2]),
+                        dict(phrase=3, type="faux", explication="x", texte="phrase retirée depuis")]
+        principal.fautes_restantes(s, lambda *a: None)
+        self.assertEqual(s["_avis_texte"], ["écran 3 : le relecteur doute encore (faux) — contraire aux sources"])
+
     def test_un_seul_nom(self):
         s = script()
         principal.noms_accentues(s, [dict(media="Wikipédia", titre="Pompéi"), dict(media="Wikipedia (en)", titre="Pompeii")])

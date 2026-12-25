@@ -2802,3 +2802,6 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   ces deux avis, la dernière est relue, sinon la porte 1 attend ; un fait dit faux ou inventé est retiré si une 2e IA confirme ; les phrases
   ajoutées pour la durée sont vérifiées aussi. Et : « VIe siècle… VIIIe siècle av. J.-C. » lu après J.-C. ; « Aujourd'hui » avant 1763 ;
   médaillon « SAUF » ; « Plinius » ; « SAINT-EMPIRE ROMAIN » deux fois ; ville qui pousse après l'éruption ; « deux mètres huit ».
+- Pompéi, 4e version (25/12, 64,6 s, 46 min, 90/100) : la dernière réécriture a bien été relue (Gemini). Récit dans l'ordre, faits justes sauf :
+  « tout commence avec une colonie romaine » avant les Samnites de 425 av. J.-C. (la colonie date de 80 av. J.-C.), et 2,8 m de « cendres » (ce sont
+  des ponces ; 1,8 m de cendres). Les 2 dernières fautes du relecteur n'étaient montrées à personne : elles vont dans les avis (`fautes_restantes`).
