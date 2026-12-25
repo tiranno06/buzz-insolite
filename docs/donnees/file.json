@@ -1,23 +1,21 @@
 {
  "videos": [
   {
-   "id": "20261224-091702-1",
-   "tag": "v-20261224-091702-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261224-091702-1/buzz-20261224-091702-1.mp4",
-   "titre": "Pompéi : l’éruption qui fige le temps",
-   "accroche": "CHOC HISTORIQUE",
+   "id": "20261225-091605-1",
+   "tag": "v-20261225-091605-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261225-091605-1/buzz-20261225-091605-1.mp4",
+   "titre": "Pompéi : le jour où tout bascule",
+   "accroche": "POMPÉI : LE JOUR OÙ TOUT",
    "sujet_id": "histoire-450956d206",
    "sujet": "Pompéi : le jour où tout bascule",
-   "description": "Une ville romaine engloutie, un témoignage figé du quotidien antique 🌋",
-   "question": "La catastrophe de Pompéi a-t-elle changé notre vision du quotidien romain ?",
+   "description": "⚔️ Découvre comment une catastrophe naturelle a figé une cité romaine à jamais. 🌋",
+   "question": "Penses-tu que l’éruption a changé à jamais notre vision du passé ?",
    "hashtags": [
-    "#pompéi",
-    "#vésuve",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 66.2,
+   "duree": 64.6,
    "sources": [
     {
      "media": "Wikipédia",
@@ -53,43 +51,44 @@
    "categorie": "histoire",
    "texte": [
     "Une ville romaine disparaît sous les cendres du Vésuve.",
-    "En 80 av. J.-C., le général Sulla crée Pompéi avec 2 000 vétérans.",
-    "Le 5 février 62, un violent séisme détruit une grande partie de la cité.",
-    "Mais les citadins ne renforcent aucune barrière contre le volcan.",
-    "Ils pensent que le Vésuve restera endormi pendant des siècles.",
-    "Le 24 octobre 79, le Vésuve explose, projetant une colonne de trente kilomètres.",
-    "Sauf que Plinius le Jeune décrit une nuée en forme d’aiguille.",
-    "Alors la flotte de Pline l’Ancien part de Misène, mais les navires peinent à traverser.",
-    "Pourtant, la première vague pyroclastique s’abat sur Pompéi en soirée, ensevelissant les rues.",
-    "Environ 3 000 âmes meurent sous deux mètres huit de cendres.",
-    "Sauf que cette couche conserve chaque maison comme un tableau figé.",
-    "Aujourd'hui, le site accueille plus de deux millions de visiteurs chaque année, illustrant son importance culturelle mondiale.",
-    "La ville aurait été fondée bien avant le VIe siècle, probablement au VIIIe siècle av. J.-C., par des colons osques et grecs.",
-    "Et tout commence par la colonie romaine fondée sur une terre fertile.",
-    "En 1763, une inscription de la porte indique l’emplacement exact.",
-    "La catastrophe de Pompéi a-t-elle changé notre vision du quotidien romain ?"
+    "Et tout commence avec une colonie romaine prospère en Campanie.",
+    "Vers 425 av. J.-C., les Samnites s'emparent de la cité.",
+    "En 80 av. J.-C., Sylla transforme Pompéi en colonie pour 2 000 vétérans.",
+    "Les rues s’animent, les thermes s’épanouissent, le commerce fleurit.",
+    "Le 5 février 62, un séisme fracasse thermes et aqueducs de la ville.",
+    "Mais les réparations peinent, les fondations restent fragiles.",
+    "Le 24 octobre 79, le Vésuve projette une colonne de trente kilomètres de haut.",
+    "Depuis le port de Misène, Pline l'Ancien lance des galères pour secourir la côte.",
+    "L'éruption dévastatrice engloutit aussi la ville voisine d'Herculanum.",
+    "Alors la pluie de pyroclastes recouvre Pompéi de 2,8 mètres de cendres.",
+    "Sauf que Pline l'Ancien meurt asphyxié à Stabies en tentant d’évacuer les habitants.",
+    "Pline le Jeune décrit la nuée comme un pin géant dans ses lettres à Tacite.",
+    "Environ 3 000 âmes restent figées sous les cendres.",
+    "En 1763, une inscription révèle l’emplacement perdu du site.",
+    "Alors Giuseppe Fiorelli, en 1860, invente le moulage des empreintes humaines.",
+    "Penses-tu que l’éruption a changé à jamais notre vision du passé ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
    "essai": false,
-   "cree_le": "2026-12-24T10:24:05+01:00",
+   "cree_le": "2026-12-25T10:01:44+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 13,
-     "refus": 3,
-     "erreurs": 19
+     "appels": 19,
+     "refus": 4,
+     "erreurs": 15
     },
     "groq": {
-     "appels": 9,
-     "refus": 8,
-     "erreurs": 11,
-     "restant_demandes": "99",
+     "appels": 5,
+     "refus": 2,
+     "erreurs": 6,
+     "restant_demandes": "98",
      "limite_demandes": "100",
-     "restant_mots": "4334"
+     "restant_mots": "6892"
     },
     "openrouter": {
-     "appels": 2,
-     "refus": 16,
-     "erreurs": 4
+     "appels": 0,
+     "refus": 3,
+     "erreurs": 0
     },
     "sambanova": {
      "appels": 0,
@@ -98,65 +97,63 @@
     },
     "ovh": {
      "appels": 1,
-     "refus": 6,
+     "refus": 3,
      "erreurs": 0
     },
     "mistral": {
      "appels": 0,
-     "refus": 20,
+     "refus": 3,
      "erreurs": 0,
      "restant_minute": "0"
     }
    },
-   "fabrication_s": 4023,
+   "fabrication_s": 2739,
    "controles": {
-    "note": 100,
+    "note": 90,
     "lignes": [
      {
       "niveau": "texte",
       "ecran": null,
       "gravite": "moyen",
-      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 8.0/10",
-      "corrige": true,
+      "probleme": "lecteur (gemini:gemini-3.6-flash) : 6.5/10",
+      "corrige": false,
       "essais": 1,
       "solution": "texte entier réécrit par la grande IA"
      }
     ],
     "sautes": [],
-    "corriges": 1,
-    "restants": 0,
+    "corriges": 0,
+    "restants": 1,
     "graves_restants": 0
    },
    "reprises": 0,
-   "couverture_ms": 66000,
+   "couverture_ms": 64367,
    "durees": {
-    "articles": 0,
-    "ecriture": 586,
-    "texte": 764,
-    "images": 116,
-    "voix": 843,
-    "avant_dessin": 3,
-    "montage": 858,
+    "articles": 1,
+    "ecriture": 392,
+    "texte": 561,
+    "images": 51,
+    "voix": 593,
+    "avant_dessin": 9,
+    "montage": 668,
     "controle_final": 110,
-    "regles": 48,
-    "chef": 679,
+    "regles": 220,
+    "chef": 33,
     "reparation": 0,
-    "rangement": 110
+    "rangement": 131
    },
    "refaite": null,
    "pire": [],
    "avis": [
-    "à 23.7 s : « EMPIRE ROMAIN » et « que Plinius le Jeune décrit un » se chevauchent",
-    "à 23.7 s : « que Plinius le Jeune décrit une nuée » passe sous les boutons de TikTok (à droite)",
-    "à 24.8 s : « Misène » et « SAUF » se chevauchent",
-    "écran 10 : « 3 000 » — Grands nombres : utilisez des espaces insécables. (« 3 000 » ?) (contrôle à l'essai)",
-    "écran 13 : saut de 79 à 550 sans rien dire de ce qui s'est passé entre les deux (107 : Construit sous Auguste, il mesure approximativement 142 mètres sur 107) : raconte le plus important, ou ajoute une transition",
-    "écran 2 : « 2 000 » — Grands nombres : utilisez des espaces insécables. (« 2 000 » ?) (contrôle à l'essai)"
+    "écran 14 : « 3 000 » — Grands nombres : utilisez des espaces insécables. (« 3 000 » ?) (contrôle à l'essai)",
+    "écran 15 : saut de 79 à 1763 sans rien dire de ce qui s'est passé entre les deux (90 : Cette longue période de prospérité s'interrompt avec la guerre menée c ; 107 : Construit sous Auguste, il mesure approximativement 142 mètres sur 107) : raconte le plus important, ou ajoute une transition",
+    "écran 16 : rien de ce qui est dit n'est montré à l'écran",
+    "écran 4 : « 2 000 » — Grands nombres : utilisez des espaces insécables. (« 2 000 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
    "statut": "nouvelle",
-   "apercu": "donnees/storyboards/20261224-091702-1.json"
+   "apercu": "donnees/storyboards/20261225-091605-1.json"
   }
  ]
 }
