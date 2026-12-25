@@ -468,7 +468,7 @@ class TestCreditsIA(unittest.TestCase):
         """reponses : {fournisseur: exception ou None (= répond)}"""
         from robot import credits, ia
         import urllib.error, io
-        def appel(fourn, modele, messages, t, m):
+        def appel(fourn, modele, messages, t, m, timeout=180):
             e = reponses.get(fourn)
             if e:
                 raise urllib.error.HTTPError("u", e[0], "x", {}, io.BytesIO(e[1].encode()))

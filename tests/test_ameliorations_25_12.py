@@ -174,6 +174,17 @@ class TestVitesse(unittest.TestCase):                    # n° 21
         with mock.patch.object(realisateur, "_gh", side_effect=lambda *a, **k: mock.Mock(returncode=0, stdout=json.dumps(ancien + recent if "queued" in a else []))):
             self.assertEqual(realisateur.places_libres(), 20 - 2 - 1)
 
+    def test_ia_muette_ne_bloque_pas_la_preparation(self):
+        from robot import credits
+        vus = []
+
+        def muette(f, m, msgs, t, n, timeout=180):
+            vus.append(timeout)
+            raise TimeoutError("The read operation timed out")
+        with mock.patch.object(credits.ia, "_appel", muette):
+            self.assertEqual(credits._essayer("groq", ["a", "b", "c", "d"], "?"), (False, "ne répond pas (30 s)"))
+        self.assertEqual(vus, [30, 30])
+
     def test_travail_partage(self):
         sb = dict(scenes=[dict(type="carte", espace="espace", debut=0, fin=60), dict(type="spectacle", style="volcan", debut=0, fin=20)])
         b = realisateur.partager(sb, 1800, 6)

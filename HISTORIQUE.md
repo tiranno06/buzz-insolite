@@ -2810,3 +2810,5 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   coupé en « 2 » et « 8 ») ; état raconté avant sa date ; voix sur plusieurs machines, dessin partagé à travail égal, 9 tâches fantômes du 7/12
   qui prenaient des places ignorées. Code de l'actualité retiré : familles de faits divers, contrôle « famille_douteuse », données de séismes et
   de feux sur la carte, consignes qui parlaient de presse. Page Wikipédia d'Herculanum : taille fausse (1 000 km), d'où la règle sur `dim`.
+- « Et si la Lune » perdue le 25/12 : la vérification des IA attendait 3 min chaque IA muette et dépassait les 10 min permises. Désormais 30 s par
+  question, 2 modèles muets au plus par fournisseur (`credits._essayer`), 20 min permises.

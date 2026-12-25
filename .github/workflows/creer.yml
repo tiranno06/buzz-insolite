@@ -42,7 +42,7 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     outputs:
       plan: ${{ steps.plan.outputs.plan }}
       paralleles: ${{ steps.plan.outputs.paralleles }}

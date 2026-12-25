@@ -31,6 +31,27 @@ ASSEZ_TEXTE = 3                            # (22/12, n° 8) au-delà, les autres
 #                                            dans leur limite du jour (Groq : 100), et la garde vérifie toutes les 15 min
 
 
+ATTENTE_REPONSE = 30                       # secondes pour une question de deux mots
+MUETS_MAX = 2                              # deux modèles muets : le fournisseur est en panne, on passe au suivant
+
+
+def _essayer(fourn, modeles, contenu):
+    """(répond, modèle ou raison). (25/12, « Et si la Lune » perdue : chaque IA muette faisait attendre 3 min, la vérification
+    dépassait les 10 min permises et la création était coupée sans rien dire.)"""
+    derniere, muets = "aucun modèle", 0
+    for modele in [m for m in modeles if (fourn, m) not in ia._MORTS][:5]:
+        try:
+            ia._appel(fourn, modele, [{"role": "user", "content": contenu}], 0, 20, timeout=ATTENTE_REPONSE)
+            return True, modele
+        except Exception as e:
+            derniere = _raison(e)
+            if isinstance(e, TimeoutError) or "timed out" in str(e).lower():
+                derniere, muets = f"ne répond pas ({ATTENTE_REPONSE} s)", muets + 1
+                if muets >= MUETS_MAX:
+                    break
+    return False, derniere
+
+
 def _grand(fourn, modele):
     return (fourn, modele) in ia.GRANDS
 
@@ -39,28 +60,14 @@ def _essai_texte(fourn):
     # (22/12) les GRANDS modèles d'abord : ce sont eux qui écrivent et vérifient le récit. Avant, un petit modèle libre
     # suffisait à dire « IA disponibles » et la création s'arrêtait 15 min plus tard faute de grande IA (Rome, 21/12)
     modeles = sorted(ia.modeles(fourn), key=lambda m: not _grand(fourn, m))
-    derniere = "aucun modèle"
-    for modele in [m for m in modeles if (fourn, m) not in ia._MORTS][:5]:
-        try:
-            ia._appel(fourn, modele, [{"role": "user", "content": 'Réponds en json : {"ok": true}'}], 0, 20)
-            return True, modele
-        except Exception as e:
-            derniere = _raison(e)
-    return False, derniere
+    return _essayer(fourn, modeles, 'Réponds en json : {"ok": true}')
 
 
 def _essai_image(fourn):
     modeles = ia.modeles(fourn, vision=True)
     contenu = [{"type": "text", "text": 'Réponds en json : {"ok": true}'},
                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + _pixel()}}]
-    derniere = "aucun modèle"
-    for modele in [m for m in modeles if (fourn, m) not in ia._MORTS][:5]:
-        try:
-            ia._appel(fourn, modele, [{"role": "user", "content": contenu}], 0, 20)
-            return True, modele
-        except Exception as e:
-            derniere = _raison(e)
-    return False, derniere
+    return _essayer(fourn, modeles, contenu)
 
 
 def _raison(e):
