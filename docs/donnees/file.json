@@ -1,6 +1,159 @@
 {
  "videos": [
   {
+   "id": "20261226-100530-1",
+   "tag": "v-20261226-100530-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-100530-1/buzz-20261226-100530-1.mp4",
+   "titre": "Et si la Lune disparaissait d'un coup ?",
+   "accroche": "Sans elle, les marées océaniques diminueraient fortement et l'axe terrestre perdrait son stabilisateur.",
+   "sujet_id": "et_si-a86955c0d5",
+   "sujet": "Et si la Lune disparaissait ?",
+   "description": "Imagine les conséquences fascinantes et dramatiques pour notre planète si la Lune venait soudainement à s'éteindre et s'effacer du ciel.",
+   "question": "Penses-tu qu'une civilisation humaine pourrait survivre sur une Terre sans Lune ?",
+   "hashtags": [
+    "#lune",
+    "#etsi",
+    "#science",
+    "#apprendresurtiktok"
+   ],
+   "duree": 66.1,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Lune",
+     "lien": "https://fr.wikipedia.org/wiki/Lune"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Marée",
+     "lien": "https://fr.wikipedia.org/wiki/Mar%C3%A9e"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Moon",
+     "lien": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Tide",
+     "lien": "https://en.wikipedia.org/wiki/Tide"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+   ],
+   "style": "anime",
+   "regles_non_respectees": [],
+   "format": "et_si",
+   "voix": "qwen-epique",
+   "humeur": "tension",
+   "categorie": "et_si",
+   "texte": [
+    "Et si la Lune disparaissait d'un coup ?",
+    "Sans elle, les marées océaniques diminueraient fortement et l'axe terrestre perdrait son stabilisateur.",
+    "En quelques secondes, l'obscurité nocturne deviendrait bien plus profonde sans son reflet lumineux.",
+    "L'attraction gravitationnelle lunaire s'éteindrait instantanément, coupant net la principale force des marées.",
+    "La gravité à la surface de la Lune est de 1,62 m/s², soit 6 fois inférieure à celle de la Terre.",
+    "Dès les jours suivants, le Soleil générerait seul de faibles marées réduites à environ 40 % de leur amplitude.",
+    "En temps normal, les marées engendrent des frottements dissipant l'énergie cinétique de rotation de la Terre sous forme de chaleur.",
+    "Sans le freinage principal de la Lune, le ralentissement de la rotation terrestre s'atténuerait fortement.",
+    "Au fil des siècles, la durée de nos journées n'augmenterait presque plus.",
+    "Sur des millions d'années, l'inclinaison de l'axe terrestre de 23,44° commencerait à dériver lentement.",
+    "Cette instabilité géante de l'axe terrestre déréglerait le rythme habituel des saisons sur notre planète.",
+    "Le climat mondial subirait alors des variations chaotiques et extrêmes à très long terme.",
+    "Avec seulement 1 % de la masse terrestre, la Lune assurait un équilibre vital.",
+    "Penses-tu qu'une civilisation humaine pourrait survivre sur une Terre sans Lune ? Dis-le en commentaire !"
+   ],
+   "famille": "science",
+   "essai": false,
+   "cree_le": "2026-12-26T10:52:59+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 15,
+     "refus": 4,
+     "erreurs": 4
+    },
+    "groq": {
+     "appels": 6,
+     "refus": 0,
+     "erreurs": 3,
+     "restant_demandes": "46",
+     "limite_demandes": "100",
+     "restant_mots": "6988"
+    }
+   },
+   "fabrication_s": 2849,
+   "controles": {
+    "note": 90,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": 9,
+      "gravite": "grave",
+      "probleme": "phrase 9 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": 10,
+      "gravite": "grave",
+      "probleme": "phrase 10 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "phrase retirée"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 7.0/10",
+      "corrige": false,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     }
+    ],
+    "sautes": [],
+    "corriges": 2,
+    "restants": 1,
+    "graves_restants": 0
+   },
+   "reprises": 0,
+   "couverture_ms": 65867,
+   "durees": {
+    "articles": 0,
+    "ecriture": 494,
+    "texte": 991,
+    "images": 102,
+    "voix": 481,
+    "avant_dessin": 11,
+    "montage": 426,
+    "controle_final": 110,
+    "regles": 191,
+    "chef": 14,
+    "reparation": 0,
+    "rangement": 113
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 13.9 s : « GRAVITATIONNELLE » passe sous les boutons de TikTok (à droite)",
+    "à 39.0 s : « JOURNÉES » passe sous les boutons de TikTok (à droite)",
+    "à 52.9 s : « MONDIAL » passe sous les boutons de TikTok (à droite)",
+    "à 52.9 s : « SUBIRAIT ALORS DES VARIATIONS » passe sous les boutons de TikTok (à droite)",
+    "écran 10 : le relecteur doute encore (flou) — La phrase ne précise pas comment l'inclinaison commencerait à dériver ni à quel rythme, alors que les sources indiquent que sans la Lune l'inclinaison varierait fortement, pas « lentement ».",
+    "écran 10 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)",
+    "écran 11 : phrase sans verbe conjugué : réécris-la en vraie phrase (sujet + verbe)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261226-100530-1.json"
+  },
+  {
    "id": "20261225-164327-1",
    "tag": "v-20261225-164327-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261225-164327-1/buzz-20261225-164327-1.mp4",
