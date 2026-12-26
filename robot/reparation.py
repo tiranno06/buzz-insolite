@@ -25,6 +25,7 @@ import subprocess
 from . import commun, controle, ia, protection
 
 TOURS = 3
+TOURS_RAPIDE = 2
 # (11/12, « moins de couches ») UNE seule correction automatique : au-delà, la vidéo attend l'auteur (« à vérifier ») au
 # lieu d'être refaite 3 ou 4 fois (vidéos refaites jusqu'à 11 fois du 04 au 11/12)
 VERSIONS_MAX = 1
@@ -170,7 +171,7 @@ def _chronologie_sure(script, i, nouveau):
 
 def appliquer(script, reparations, articles, tour, journal=print):
     """Répare. Renvoie (phrases dont le texte a changé, la scène 3D a-t-elle changé, une phrase a-t-elle été retirée)."""
-    from . import regles
+    from . import faits, regles
     textes, scene, retiree = set(), False, False
     ph = script["phrases"]
     from . import explication
@@ -200,6 +201,10 @@ def appliquer(script, reparations, articles, tour, journal=print):
             textes.add(k)
             if motion:                                     # la planche suit le nouveau texte (jamais l'ancienne image)
                 scene |= explication.refaire_planches(script, {k}, journal)
+        elif nature == "texte" and faits.remplacer(script, k, journal, raison):      # (26/12) contourné : un fait prouvé, jamais un trou
+            textes.add(k)
+            if motion:
+                scene |= explication.refaire_planches(script, {k}, journal)
         elif 0 < k < len(ph) - 1 and (not protection.protegee(script, k) or tour >= 1) \
                 and protection.peut_retirer(script, k, "chef", raison, articles, journal):
             journal(f"  🔧 phrase {k + 1} retirée ({raison[:60]}) : « {ph[k]['ecrit'][:70]} »")
@@ -227,9 +232,6 @@ def relancer(v, journal=print):
     from . import depot
     graves = [l["probleme"] for l in (v.get("controles") or {}).get("lignes") or [] if not l.get("corrige") and l.get("gravite") == "grave"]
     if not graves or v.get("essai") or not depot.en_ligne():
-        return False
-    if commun.reglages()["video"].get("rapide", True):     # (13/12) mode rapide : signalé, jamais refait tout seul
-        journal("  ⏩ mode rapide : défaut grave signalé, la vidéo n'est pas refaite toute seule")
         return False
     if version(v["id"]) >= VERSIONS_MAX:
         commun.noter(f"🚨 « {v['titre']} » : défaut grave toujours là après {VERSIONS_MAX} versions refaites seules — "

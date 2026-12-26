@@ -92,7 +92,7 @@ def avec_ia(fonction, journal, attente_max_min=None):
             time.sleep(300)
 
 
-REPRISES_IA_MAX = 2         # (15/12, D) une création arrêtée faute d'IA repart au plus 2 fois (2 jours de suite)
+REPRISES_IA_MAX = 14        # (26/12) une création arrêtée faute d'IA repart toute seule (avant : 2 fois, puis l'auteur devait la relancer)
 
 
 def remettre_apres_remise(base, sujets, refaire=None, etape=None, remarque=""):
@@ -126,13 +126,26 @@ def remettre_apres_remise(base, sujets, refaire=None, etape=None, remarque=""):
     return out
 
 
+def remettre_apres_panne(sujet, format_, libre=""):
+    """(26/12, « pas d'abandon ») une vidéo qui plante 4 fois de suite n'est pas oubliée : nouvel essai dans 1 heure, 2 fois au plus
+    (une vraie panne du robot ne se répare pas en recommençant sans fin)."""
+    m = re.match(r"panne (\d+)$", os.environ.get("ORIGINE") or "")
+    n = int(m.group(1)) if m else 0
+    if simulation() or not depot.en_ligne() or n >= 2:
+        return False
+    from . import credits
+    inputs = dict(format=format_, nombre="1", origine=f"panne {n + 1}", **(dict(libre=libre) if libre else dict(sujet=sujet.get("id"))))
+    credits.mettre_en_attente(inputs, "étape en panne, nouvel essai", pas_avant=credits.dans_minutes(60))
+    return True
+
+
 MESSAGE_IA_EPUISEES = ("IA gratuites épuisées pour aujourd'hui (limites du jour atteintes) : création arrêtée, "
                        "elle repartira toute seule demain après 9 h 05, quand les IA auront de nouveau tout leur crédit")
 MESSAGE_IA_SATUREES = ("IA gratuites saturées un moment (aucune limite du jour atteinte) : création arrêtée, "
                        "elle repartira toute seule dans 1 heure")
 
 
-MESSAGE_IA_ARRET = ("IA gratuites épuisées ou saturées : création arrêtée pour la 3e fois de suite, elle ne repart PLUS toute "
+MESSAGE_IA_ARRET = ("IA gratuites épuisées ou saturées : création arrêtée trop de fois de suite, elle ne repart PLUS toute "
                     "seule (à relancer depuis le site, de préférence après 9 h 05)")
 
 
@@ -189,7 +202,7 @@ def emojis_animes_dans(sb):
 
 def mode_rapide():
     """(13/12, l'auteur : « pourquoi est-ce si lent ? ») mode rapide, par défaut : 2 tours d'écriture au plus, et AUCUNE
-    réparation automatique en boucle ni vidéo refaite toute seule ; un défaut restant est SIGNALÉ (« à vérifier »)."""
+    réparation automatique en boucle. (26/12) un défaut grave est réparé tout seul (2 tours au plus), puis la vidéo refaite UNE fois."""
     try:
         return bool(reglages()["video"].get("rapide", True))
     except Exception:
@@ -245,6 +258,29 @@ def retirer_les_fausses(script, articles_=(), journal=print):
             journal(f"  ✂️ phrase retirée ({raison[:90]}) : « {e} »")
 
 
+def relever_les_faits(sujet, articles_, format_, dossier, journal=print):
+    """(26/12) Range dans le dossier la liste des faits prouvés (robot/faits.py). Aucune IA libre : la création attend et repart."""
+    from . import faits
+    if len(faits.de(dossier)) < faits.MINIMUM:
+        dossier["faits"] = avec_ia(lambda: faits.preparer(sujet, articles_, format_, journal), journal)
+    return dossier["faits"]
+
+
+def prouver(script, articles_, journal=print):
+    """(26/12, « pas d'abandon, seulement des problèmes contournés ») chaque phrase est confrontée aux sources ; une phrase non prouvée est
+    réécrite d'après un fait prouvé, puis jugée de nouveau ; au dernier tour, le robot met lui-même la phrase du fait."""
+    from . import faits, preuves
+    preuves.verifier(script, articles_, journal)
+    if not faits.garantir(script, articles_, journal):
+        return
+    preuves.verifier(script, articles_, journal)
+    for i, raison in faits.suspectes(script).items():
+        if not faits.remplacer(script, i, journal, raison):
+            journal(f"  🧱 phrase {i + 1} encore douteuse, plus aucun fait libre : « {script['phrases'][i]['ecrit'][:80]} »")
+        else:                                            # le fait posé tel quel est prouvé mot pour mot : plus rien à lui reprocher
+            script["_preuves"] = [f for f in script.get("_preuves") or [] if f.get("phrase") != i]
+
+
 def verrouiller_texte(script, articles_, format_, journal=print):
     """(20/12, porte 1) dernière étape du texte, sans IA : après elle, le texte est GELÉ (la réalisation des images part de
     lui ; plus aucune étape ne doit ajouter de phrase sans décaler le storyboard, `commun.inserer_phrase`).
@@ -262,7 +298,7 @@ def verrouiller_texte(script, articles_, format_, journal=print):
         journal(f"  🔒 question finale ajoutée comme phrase à elle : « {script['question'][:60]} »")
     # (20/12, Yellowstone r3 : la règle « répétition » a retiré une redite APRÈS la voix → vidéo de 54 s) les redites sont
     # traitées ICI, avant la durée : la phrase redite est réécrite (ou retirée), puis la durée est complétée
-    from . import regles
+    from . import faits, regles
     for _ in range(3):
         reps = regles.repetitions(script["phrases"])
         if not reps or simulation():
@@ -281,18 +317,19 @@ def verrouiller_texte(script, articles_, format_, journal=print):
             break
         avant = len(script["phrases"])
         try:
-            controle.controle_texte_ajout(script, articles_, journal, strict=essai_ < 2)
+            controle.controle_texte_ajout(script, (faits.pour_ajout(script) if essai_ < 2 else []) or articles_, journal, strict=essai_ < 2)
         except ia.AucuneIA:
             break
         except Exception as e:                           # réponse illisible : nouvel essai au tour suivant
             journal(f"  🔒 ajout de faits impossible ({str(e)[:80]})")
         journal(f"  🔒 texte trop court : {len(script['phrases']) - avant} phrase(s) de faits ajoutée(s) avant les images")
     if any(p.get("ajout") for p in script["phrases"]) and not simulation():
-        from . import preuves                            # (24/12, Pompéi 3) une phrase ajoutée est vérifiée comme les autres
-        preuves.verifier(script, articles_, journal)
+        prouver(script, articles_, journal)              # (24/12, Pompéi 3) une phrase ajoutée est vérifiée comme les autres
         retirer_les_fausses(script, articles_, journal)
         for p in script["phrases"]:
             p["voix"] = p.get("voix") or controle.nombres.dire_les_nombres(p["ecrit"])
+    if not simulation():                                 # (26/12) toujours trop court : des faits prouvés sont ajoutés sans IA
+        faits.allonger(script, controle.duree_estimee, DUREE_TEXTE_MIN, journal)
     noms_accentues(script, articles_)                    # les phrases ajoutées aussi
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
@@ -341,8 +378,7 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     from . import texte_niche                           # (17/12) tutoiement, attributions vagues, dates, description
     texte_niche.nettoyer(script, journal)
     try:                                                # (19/12) chaque phrase confrontée au passage exact de ses sources
-        from . import preuves
-        preuves.verifier(script, articles_, journal)
+        prouver(script, articles_, journal)
         retirer_les_fausses(script, articles_, journal)
     except Exception as e:
         journal(f"  (preuves impossibles : {str(e)[:80]})")
@@ -430,11 +466,14 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="histoire", secours
         from . import brouillon                               # (22/12) récit déjà écrit avant un arrêt faute d'IA : repris
         ancien = brouillon.reprendre(sujet, format_, journal)
         if ancien:
-            E["script"], E["dossier_sujet"] = ancien["script"], ancien.get("dossier")
+            E["script"], E["dossier_sujet"] = ancien["script"], ancien.get("dossier") or {}
+            E["script"]["_dossier"] = E["dossier_sujet"]
+            relever_les_faits(sujet, E["articles"], format_, E["dossier_sujet"], journal)
             return
         from . import dossier as DS                           # (04/12, vidéo Nvidia) dossier du sujet AVANT l'écriture
         if "dossier_sujet" not in E:
             E["dossier_sujet"] = DS.preparer(sujet, E["articles"], journal)
+        relever_les_faits(sujet, E["articles"], format_, E["dossier_sujet"], journal)      # (26/12) les faits prouvés D'ABORD
         from . import recit                                   # UNE grande IA écrit toute l'histoire, d'un coup
         E["script"] = avec_ia(lambda: recit.ecrire(sujet, E["articles"], format_, E.get("dossier_sujet"), journal), journal)
     etape("ecriture", 12, ecriture)
@@ -679,13 +718,9 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="histoire", secours
     # remontée, puis TOUT est revérifié (règles, histoire, rédacteur en chef) ; 3 tours ; il en reste = vidéo refaite aussitôt
     def reparation_():
         from . import reparation
-        if mode_rapide():
-            reste = B.restants("grave")
-            if reste:
-                journal("  ⏩ mode rapide : pas de réparation automatique, défaut(s) signalé(s) — "
-                        + " ; ".join(l["probleme"][:80] for l in reste))
-            return
-        for tour in range(reparation.TOURS):
+        # (26/12, l'auteur : « aucune intervention de ma part ») un défaut grave est réparé tout seul, même en mode rapide : seules
+        # les phrases changées sont redessinées (2 tours au plus en mode rapide)
+        for tour in range(reparation.TOURS_RAPIDE if mode_rapide() else reparation.TOURS):
             a_faire = reparation.a_reparer(script, B)
             if not a_faire:
                 break
@@ -892,7 +927,8 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="histoire", at
                     time.sleep(20)
         if v is None:
             avancement.finir(False, "Vidéo impossible après 4 tentatives")
-            noter(f"❌ « {s['titre']} » : vidéo impossible après 4 tentatives (sujet suivant)", "erreur")
+            noter(f"❌ « {s['titre']} » : vidéo impossible après 4 tentatives", "erreur")
+            remettre_apres_panne(s, format_, libre)
             continue
 
         vieux_tags = []

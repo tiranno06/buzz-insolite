@@ -60,10 +60,14 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 2. **Crédits des IA** (`credits.py`) avant de commencer ; sinon la création attend dans `garde.json` (« en_attente ») ; IA épuisées
    pour la journée = reprise après 9 h 05 (heure de Paris), à partir du brouillon gardé 7 jours (`brouillon.py`).
 3. **Articles** (`sources.py`) : pages Wikipédia entières ; `squelette.py` (événements marquants), `dossier.py`, `impact.py`, `inondation.py`.
+   **Les faits d'abord** (`faits.py`) : 12 à 26 faits, chacun avec la phrase EXACTE de la source (retrouvée sans IA, chiffres compris) ; trop
+   peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. L'IA écrit avec cette liste, chaque phrase porte le n° de son fait.
 4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
    le texte entier. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
    `mesures.py` : un chiffre garde ce qu'il MESURE dans les sources ; `chronologie.etats_en_avance` : pas de « colonie » avant sa fondation.
-   `preuves.py` : un fait dont les sources ne parlent pas est signalé (« à relire »), jamais remplacé par son contraire ni retiré.
+   `preuves.py` : un fait dont les sources ne parlent pas est signalé (« à relire »), jamais remplacé par son contraire ni retiré ;
+   un reproche dont l'extrait cité n'est pas dans les sources est ignoré. Puis `principal.prouver` → `faits.garantir` : une phrase
+   douteuse est réécrite d'après un fait prouvé pas encore dit ; si l'IA échoue, le robot met lui-même la phrase du fait.
    Phrase recopiée d'un exemple de la consigne, ou contredite par les sources : retirée (`principal.retirer_les_fausses`).
    Durée : on compte le texte ÉCRIT (`controle.duree_estimee`) ; ajout de phrases sous 60 s, arrêt à 64 s ; au-delà de 75 s, la grande IA raccourcit.
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
@@ -81,7 +85,9 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 9. **Montage et son** (`montage.py`, `sons.py` : -14 LUFS), **contrôle final** (`controle.py`, `equipe.py`), couverture, rangement
    dans une Release `v-<id>`, fiche dans `docs/donnees/file.json`.
 
-`video.rapide` (vrai) : pas de réparation automatique après coup ; un défaut grave est signalé et la vidéo attend l'auteur.
+**Aucune intervention de l'auteur, jamais d'abandon** (26/12) : un problème se CONTOURNE. Défaut grave après le montage : réparé tout seul
+(`reparation.py`, 2 tours avec `video.rapide`), puis la vidéo est refaite une fois. IA épuisées : la création repart toute seule (14 fois au plus) ;
+panne : nouvel essai 1 h après (2 fois). Ne jamais ajouter d'étape qui attend l'auteur.
 
 ## Contrôles (`robot/regles.py`)
 - **FOND** (fait faux, date fausse, phrase cassée, image décalée, durée, texte non vérifié…) : réparé, sinon « à vérifier ».

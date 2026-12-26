@@ -2829,3 +2829,13 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   Espagne fissurée par une mutinerie, cheval et trait droit pour un trajet en mer ; « À », « CHAUFFE » en géant, silhouette « OCÉANS », Lune barrée pour la
   force centrifuge ; accents noirs hors du surligneur ; chiffres écrits avec des espaces fines jamais montrés en compteur (`motion._nombres`).
   Reste : « Séville » le 6 septembre 1522 (les sources disent Sanlúcar), les pages de la Terre qui ne parlent pas d'un arrêt, donc peu de matière sûre.
+
+## 26/12 (soir) — Les faits d'abord, plus d'intervention, plus d'abandon
+L'auteur : « pourquoi il y a autant d'erreurs à chaque fois ? », puis « je ne veux aucune intervention de ma part », puis « pas d'abandon,
+seulement des problèmes résolus en essayant de les contourner ». Une pause de relecture et le tri des sujets avaient été proposés : REFUSÉS.
+- Cause : l'IA écrivait d'après des pages entières, on vérifiait après (Terre : « +70 °C » inventé ; Magellan : la correction niait un fait vrai).
+- `robot/faits.py` : faits prouvés avec la phrase exacte de la source, écriture avec ces faits seulement, phrase douteuse remplacée par un fait
+  prouvé (IA, sinon le robot), texte trop court allongé avec des faits prouvés, sans IA.
+- Le vérificateur (`preuves.py`) doit citer l'extrait qui contredit la phrase ; extrait introuvable = reproche ignoré.
+- Réparation automatique des défauts graves remise en marche (coupée le 13/12 par le mode rapide), bornée à 2 tours puis une refaite.
+- « Et si » : l'IA doit nommer le phénomène dans chaque phrase, pour qu'il soit dessiné au lieu d'un mot géant.

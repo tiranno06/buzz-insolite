@@ -97,7 +97,7 @@ class TestBrouillon(unittest.TestCase):
             self.assertIsNone(brouillon.reprendre(s, "histoire", lambda *a: None))
 
     def test_message_juste_quand_plus_de_reprise(self):
-        with mock.patch.dict(os.environ, {"ORIGINE": "ia_epuisees 2"}):
+        with mock.patch.dict(os.environ, {"ORIGINE": "ia_epuisees 14"}):
             self.assertIn("PLUS", principal.message_ia())
         with mock.patch.dict(os.environ, {"ORIGINE": "site"}):
             self.assertIn("repartira", principal.message_ia())

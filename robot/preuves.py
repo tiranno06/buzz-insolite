@@ -39,7 +39,7 @@ Un pourcentage garde sa BASE : « 40 % de la marée due à la Lune » n'est pas 
 Pour "contredite", donne "correction" : la MÊME phrase corrigée d'après les passages, une seule phrase, même longueur,
 tutoiement, sans aucun fait absent des passages.
 Réponds en JSON : {"phrases": [{"n": numéro, "verdict": "soutenue|contredite|absente", "raison": "courte",
-"correction": "…"}]}"""
+"correction": "…", "extrait": "pour « contredite » : les mots EXACTS du passage qui disent autre chose, recopiés"}]}"""
 
 
 def _plat(t):
@@ -129,12 +129,15 @@ def verifier(script, articles, journal=print, demander=None):
     pas = passages(articles)
     if len(ph) < 3 or not pas:
         return []
+    from . import faits as FT                            # (26/12) d'abord la phrase exacte du fait que la phrase raconte
+    connus = {f["n"]: f for f in FT.de(script.get("_dossier"))}
     blocs = []
     for i, p in enumerate(ph[:-1]):
         txt = str(p.get("ecrit") or "")
         if not re.search(r"\d|[A-ZÀ-Ý][a-zà-ÿ]{2,}.*[A-ZÀ-Ý]|\b(envoy|donn|dans|sous|vers|apr)", txt) and len(txt.split()) < 6:
             continue
-        best = meilleurs(txt, pas)
+        cites = [dict(texte=connus[n]["contexte"][:900], media=connus[n].get("page", "")) for n in FT.numeros(p) if n in connus][:2]
+        best = cites + meilleurs(txt, pas)[:3 - len(cites)]
         if best:
             blocs.append((i, txt, best))
     if not blocs:
@@ -151,7 +154,8 @@ def verifier(script, articles, journal=print, demander=None):
     except Exception as e:
         journal(f"  🔎 preuves : IA indisponible ({str(e)[:60]}), rien de jugé")
         return []
-    fautes, absentes = [], []
+    fautes, absentes, jugees = [], [], {i for i, _, _ in blocs}
+    tout = FT.plat_mots(" ".join(b["texte"] for _, _, best in blocs for b in best))
     for x in (r.get("phrases") if isinstance(r, dict) else None) or []:
         try:
             i = int(x.get("n"))
@@ -161,6 +165,12 @@ def verifier(script, articles, journal=print, demander=None):
         if not 0 <= i < len(ph) - 1 or verdict not in ("contredite", "absente"):
             continue
         avant = ph[i]["ecrit"]
+        jugees.discard(i)
+        extrait = FT.plat_mots(x.get("extrait"))
+        if verdict == "contredite" and len(extrait.split()) >= 3 and extrait not in tout:
+            journal(f"  🔎 phrase {i} : reproche ignoré, l'extrait cité par le vérificateur n'est pas dans les sources")
+            jugees.add(i)                                # (26/12) le vérificateur aussi doit prouver ce qu'il dit
+            continue
         if verdict == "absente" or PAS_DIT.search(_plat(raison).replace("’", "'")):
             absentes.append(dict(phrase=i, texte=avant, raison=raison[:160]))
             continue                                     # les sources n'en parlent pas : signalé, ni nié ni retiré
@@ -174,7 +184,8 @@ def verifier(script, articles, journal=print, demander=None):
         else:
             fautes.append(dict(phrase=i, texte=avant, raison=str(x.get("raison") or "")[:160]))
             journal(f"  🔎 phrase {i} contredite par les sources, non corrigée : {x.get('raison', '')}")
-    script["_preuves"] = fautes
+    script["_preuves"], script["_absentes"] = fautes, absentes
+    script["_soutenues"] = [ph[i]["ecrit"] for i in sorted(jugees)]
     for a in absentes:
         journal(f"  🔎 phrase {a['phrase']} : les passages des sources n'en parlent pas « {a['texte'][:90]} »")
         avis = f"écran {a['phrase'] + 1} : pas retrouvé dans les sources (à relire) : « {a['texte'][:90]} »"

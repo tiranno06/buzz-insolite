@@ -1,5 +1,5 @@
-"""(13/12, l'auteur : « pourquoi est-ce si lent ? ») mode rapide : 2 tours d'écriture au plus, aucune réparation en boucle,
-jamais de vidéo refaite toute seule ; un défaut restant est signalé."""
+"""(13/12, l'auteur : « pourquoi est-ce si lent ? ») mode rapide : 2 tours d'écriture au plus ; un défaut
+grave est réparé tout seul, puis la vidéo refaite une fois au plus."""
 import unittest
 from unittest import mock
 
@@ -23,10 +23,15 @@ class TestModeRapide(unittest.TestCase):
         self.assertEqual(len(reecrit), recit.TOURS_RAPIDE)
         self.assertLessEqual(recit.TOURS_RAPIDE, 2)
 
-    def test_jamais_refaite_toute_seule(self):
+    def test_refaite_une_seule_fois(self):
+        """(26/12, l'auteur : « aucune intervention de ma part ») défaut grave restant : refaite une fois, jamais en boucle."""
         v = {"id": "x", "titre": "t", "controles": {"lignes": [{"probleme": "p", "gravite": "grave", "corrige": False}]}}
         with mock.patch("robot.depot.en_ligne", return_value=True), mock.patch("subprocess.run") as run:
-            self.assertFalse(reparation.relancer(v, lambda *a: None))
+            run.return_value = mock.Mock(returncode=0, stderr="")
+            self.assertTrue(reparation.relancer(v, lambda *a: None))
+            run.reset_mock()
+            with mock.patch("robot.commun.noter"):
+                self.assertFalse(reparation.relancer(dict(v, id="x-r1"), lambda *a: None))
             run.assert_not_called()
 
 

@@ -171,13 +171,28 @@ def _entree(sujet, articles, dossier):
               f"« {sujet['accroche']} »\n")
     if sujet.get("debut") is not None:
         t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
+    from . import faits as FT                         # (26/12) les faits d'abord : l'IA écrit avec la liste des faits prouvés
+    prouves = FT.de(dossier)
+    if len(prouves) >= FT.MINIMUM:                    # le dossier résumé par une IA n'est pas prouvé : seulement qui est qui et les mots
+        dossier = {k: v for k, v in dossier.items() if k in ("essentiel", "personnes", "termes")}
     if dossier:
         t += "\n" + D.texte_pour_ia(dossier) + "\n"
+    if prouves:
+        t += "\n" + FT.consigne_ecriture("et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire") + "\n"
+    if len(prouves) >= FT.MINIMUM:
+        return t + f"\nSOURCES :\nFAITS PROUVÉS :\n{FT.bloc(prouves)}"
     from . import squelette as SQ                     # (15/12, E) événements marquants datés : pas de grand saut muet
     sq = SQ.texte_pour_ia(SQ.squelette(sujet, articles, dossier=dossier))
     if sq:
         t += "\n" + sq + "\n"
-    return t + f"\nSOURCES :\n{_sources(articles)}"
+    return t + "\nSOURCES :\n" + (f"FAITS PROUVÉS :\n{FT.bloc(prouves)}\n\n" if prouves else "") + _sources(articles)
+
+
+def _sources_du_texte(script, articles):
+    """Les sources pour vérifier CE texte : les faits prouvés d'abord (avec leur phrase exacte), puis les pages."""
+    from . import faits as FT
+    prouves = FT.de(script.get("_dossier"))
+    return (f"FAITS PROUVÉS (phrases exactes des sources) :\n{FT.bloc(prouves)}\n\n" if prouves else "") + _sources(articles, 24000 if prouves else 30000)
 
 
 def _texte_numerote(script):
@@ -253,19 +268,19 @@ def relire(script, articles, journal=print):
     """Vérificateur d'un AUTRE fournisseur : liste des fautes (jamais de réécriture)."""
     fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
     try:
-        d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
+        d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
                                   temperature=0.1, max_tokens=3000, exclure=(fourn,), journal=lambda *a: None, grand=True,
                                   seulement_grands=True)
     except ia.AucuneIA:
         try:                                         # aucun autre fournisseur : le même, mais un grand modèle
-            d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
+            d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
                                       temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True, seulement_grands=True)
         except ia.AucuneIA:
             # (17/12, Lune, Alexandre, Chute de Rome : texte accepté SANS aucune vérification des faits — Gemini saturée,
             # deux vidéos en même temps) : dernier essai avec tous les modèles (les grands d'abord) ; sinon le texte est
             # marqué « non vérifié » (règle texte_non_verifie : jamais publié sans l'auteur)
             try:
-                d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
+                d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
                                           temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True)
             except ia.AucuneIA:
                 journal("  🔎 vérification des faits impossible (aucune IA libre) : le texte sera marqué « non vérifié »")
@@ -396,7 +411,7 @@ def examiner(script, articles, journal=print):
     réponse sans note ou aucune IA = les deux questions séparées, comme avant."""
     fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
     alts = accroches_possibles(script)
-    demande = f"SOURCES :\n{_sources(articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _texte_accroches(script, alts)
+    demande = f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _texte_accroches(script, alts)
     aveugles = []
     for exclure in ((fourn,), (fourn,), ()):
         try:
@@ -443,7 +458,7 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
         remarques = remarques + [dict(phrase="(texte)", texte=f"remarque de l'auteur (à respecter) : {dite}")]
     texte = (_entree(sujet, articles, script.get("_dossier")) + "\n\nTA VERSION PRÉCÉDENTE :\n" +
              json.dumps({"titre": script.get("titre"), "chapitres": script.get("chapitres"),
-                         "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne")}
+                         "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne", "fait") if k != "fait" or p.get(k)}
                                      for p in script["phrases"]]}, ensure_ascii=False) +
              "\n\nREMARQUES :\n" + "\n".join(f"- phrase {r.get('phrase')} : {r.get('texte')}" for r in remarques))
     # (12/12, Mongols r2 : un modèle a répondu un JSON illisible et toute la réécriture était perdue) : 3 essais, en
@@ -520,7 +535,7 @@ def ameliorer(script, sujet, articles, format_, journal=print, tours=None, budge
 
 
 def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budget_s=None):
-    from . import chronologie as CH
+    from . import chronologie as CH, faits as FT
     import time
     meilleur, meilleur_score, debut = script, None, time.time()
     # (22/12) la marque n'était JAMAIS effacée : après UNE réécriture manquée, le « nouvel essai » de principal.texte_niche ne
@@ -531,7 +546,7 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
             journal(f"  ⏱️ mode rapide : {budget_s // 60} min de relecture atteintes, la meilleure version est gardée")
             break
         _dates(script, sujet, journal)
-        regles = CH.problemes(script, articles, format_)
+        regles = CH.problemes(script, articles, format_) + FT.problemes(script)
         qui_verif, faits, lecture = examiner(script, articles, journal)
         script.setdefault("_recit", {})["verifie_par"] = qui_verif
         if lecture and lecture.get("accroche_nouvelle"):
@@ -571,7 +586,7 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         script = nouveau
     # dernier tour : la dernière version est jugée elle aussi, la meilleure est gardée
     _dates(script, sujet, journal)
-    regles = CH.problemes(script, articles, format_)
+    regles = CH.problemes(script, articles, format_) + FT.problemes(script)
     relu, faits = (script.get("_recit") or {}).get("verifie_par"), script.get("_fautes") or []
     if script is not meilleur and not relu:          # (24/12) réécrite au dernier tour : personne ne l'a encore lue
         relu, faits, lecture = examiner(script, articles, journal)

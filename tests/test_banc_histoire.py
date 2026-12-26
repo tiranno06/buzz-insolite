@@ -225,7 +225,7 @@ class TestRemiseAZeroDesIA(unittest.TestCase):
             self.assertIn("pas_avant", mis[0][1])
             mis.clear()
             with mock.patch("robot.principal.noter"):
-                principal.remettre_apres_remise(dict(format="histoire", origine="ia_epuisees 2"), ["x"])
+                principal.remettre_apres_remise(dict(format="histoire", origine="ia_epuisees 14"), ["x"])
             self.assertEqual(mis, [])                               # 2 reprises au plus
 
 

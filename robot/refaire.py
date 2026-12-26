@@ -31,7 +31,7 @@ def archiver(script, articles, bulletin, dossier, vid):
     """Archive du travail (rangée dans la Release). Renvoie son chemin."""
     chemin = os.path.join(dossier, f"travail-{vid}.tar.gz")
     with open(os.path.join(dossier, "script.json"), "w", encoding="utf-8") as f:
-        json.dump({k: v for k, v in script.items() if not k.startswith("_") or k == "_musique"}, f,
+        json.dump({k: v for k, v in script.items() if not k.startswith("_") or k in ("_musique", "_dossier")}, f,
                   ensure_ascii=False, default=str)
     with open(os.path.join(dossier, "articles.json"), "w", encoding="utf-8") as f:
         json.dump(articles, f, ensure_ascii=False)
@@ -133,10 +133,11 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         journal(f"  🎯 vidéo gardée : {len(avant)} défaut(s) connu(s) à corriger, rien d'autre ne change")
         defauts.corriger(script, articles, R, journal, sujet, tags)
         # (19/12) le texte gardé repasse quand même par les preuves et les retouches sûres du jour
-        from . import preuves, texte_niche as _tn
+        from . import texte_niche as _tn
+        from .principal import prouver
         _tn.nettoyer(script, journal)
         try:
-            preuves.verifier(script, articles, journal)
+            prouver(script, articles, journal)
         except Exception as e:
             journal(f"  (preuves impossibles : {str(e)[:80]})")
         script.pop("_sig_anime", None)                    # redessinée avec le moteur du jour (défauts de dessin corrigés)
@@ -172,6 +173,10 @@ def preparer(v, sujet, etape, remarque, dossier, repo, R, journal=print):
         if remarque:
             script["_recit"] = dict(script.get("_recit") or {}, remarque_auteur=remarque)
         nouveau = (brouillon.reprendre(sujet, fmt, journal) or {}).get("script")
+        if nouveau is None:                               # (26/12) réécrit d'après des faits prouvés, comme une vidéo neuve
+            from .principal import relever_les_faits
+            script["_dossier"] = script.get("_dossier") or {}
+            relever_les_faits(sujet, articles, fmt, script["_dossier"], journal)
         if nouveau is None and etape == "texte":
             (script.get("_recit") or {}).pop("lecture", None)
             nouveau = recit.reecrire(script, sujet, articles, [dict(phrase="(texte)", texte=str(x)) for x in problemes] +
