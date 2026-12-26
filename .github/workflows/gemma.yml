@@ -1,0 +1,78 @@
+name: Faits relevés par Gemma 4
+run-name: "Faits ${{ inputs.etiquette }} · morceau ${{ inputs.morceau }}"
+
+# (26/12, demande de l'auteur) Gemma 4 (Google, Apache 2.0) installée sur la machine : ni clé, ni limite du jour. La machine qui
+# fabrique une vidéo dépose des passages de Wikipédia dans une Release temporaire ; celle-ci en relève les faits (robot/gemma.py).
+# Si elle échoue ou tarde, les autres IA relèvent les faits comme avant. Essai à la main : etiquette = essai.
+on:
+  workflow_dispatch:
+    inputs:
+      etiquette:
+        description: "Release temporaire qui contient travail-N.json (ou « essai »)"
+        required: true
+        default: essai
+      morceau:
+        description: "Numéro du morceau"
+        required: true
+        default: "1"
+
+permissions:
+  contents: write                # lire les passages et déposer les faits dans la Release temporaire
+
+concurrency:
+  group: gemma-${{ inputs.etiquette }}-${{ inputs.morceau }}
+
+jobs:
+  faits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ETIQUETTE: ${{ inputs.etiquette }}
+      MORCEAU: ${{ inputs.morceau }}
+      # version figée du modèle et son empreinte ; 12,7 Go : trop gros pour la réserve de GitHub (10 Go), retéléchargé à chaque fois
+      MODELE: https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf
+      EMPREINTE: 811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Retrouver llama.cpp déjà installé
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/venv-gemma
+          key: gemma-v1-py312-0.3.38
+      - name: Télécharger Gemma 4 et installer llama.cpp (en même temps)
+        env:
+          DEJA: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -e
+          sudo mkdir -p /mnt/gemma && sudo chown "$USER" /mnt/gemma
+          curl -sSfL --retry 5 --retry-all-errors -C - -o /mnt/gemma/modele.gguf "$MODELE" & telechargement=$!
+          if [ "$DEJA" != "true" ]; then
+            python -m venv ~/venv-gemma
+            # calculs du processeur sans « -march=native » : la réserve sert à des machines différentes
+            CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON" CMAKE_BUILD_PARALLEL_LEVEL=4 \
+              ~/venv-gemma/bin/pip install -q llama-cpp-python==0.3.38
+          fi
+          wait "$telechargement"
+          echo "$EMPREINTE  /mnt/gemma/modele.gguf" | sha256sum -c -
+      - name: Relever les faits
+        run: |
+          set -e
+          mkdir -p /tmp/gemma && cd /tmp/gemma
+          if [ "$ETIQUETTE" = "essai" ]; then
+            cp "$GITHUB_WORKSPACE/tests/donnees/gemma_essai.json" "travail-$MORCEAU.json"
+          else
+            gh release download "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --pattern "travail-$MORCEAU.json" --dir .
+          fi
+          ~/venv-gemma/bin/python -P "$GITHUB_WORKSPACE/robot/gemma_machine.py" /mnt/gemma/modele.gguf "travail-$MORCEAU.json" "reponse-$MORCEAU.json"
+          if [ "$ETIQUETTE" = "essai" ]; then cat "reponse-$MORCEAU.json"; fi
+      - name: Rendre les faits (vide en cas d'échec, la première machine n'attend pas pour rien)
+        if: always() && inputs.etiquette != 'essai'
+        run: |
+          mkdir -p /tmp/gemma && cd /tmp/gemma
+          [ -s "reponse-$MORCEAU.json" ] || echo "[]" > "reponse-$MORCEAU.json"
+          gh release upload "$ETIQUETTE" "reponse-$MORCEAU.json" --clobber --repo "$GITHUB_REPOSITORY"

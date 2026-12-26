@@ -61,7 +61,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    pour la journée = reprise après 9 h 05 (heure de Paris), à partir du brouillon gardé 7 jours (`brouillon.py`).
 3. **Articles** (`sources.py`) : pages Wikipédia entières ; `squelette.py` (événements marquants), `dossier.py`, `impact.py`, `inondation.py`.
    **Les faits d'abord** (`faits.py`) : 12 à 26 faits, chacun avec la phrase EXACTE de la source (retrouvée sans IA, chiffres compris) ; trop
-   peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. L'IA écrit avec cette liste, chaque phrase porte le n° de son fait.
+   peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. **Gemma 4** (`gemma.py`, `gemma.yml`, 3 machines à part, sans clé
+   ni limite) les relève d'abord, ~15 min ; elle n'écrit JAMAIS le récit (pas assez bonne) ; absente ou en retard, les autres IA font tout. L'IA écrit avec cette liste, chaque phrase porte le n° de son fait.
 4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
    le texte entier. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
    `mesures.py` : un chiffre garde ce qu'il MESURE dans les sources ; `chronologie.etats_en_avance` : pas de « colonie » avant sa fondation.
@@ -121,7 +122,7 @@ Dictionnaires et bibliothèques de dessins : Releases « dictionnaires » et « 
 - Site : `docs/index.html` (GitHub Pages, une seule page, téléphone d'abord). Onglets : Sujets, Vidéos, Créer, Plus. Les boutons
   lancent `commande.yml` (`robot/commande.py`) ou `creer.yml`. Un réglage ajouté au site doit aussi l'être dans `commande.appliquer_reglages`.
 - L'aperçu animé (`docs/apercu.html`, `docs/rendu/`) est recopié par `apercu.yml` : ne pas modifier `docs/rendu/` à la main.
-- Tâches : `creer`, `rendu`, `voix`, `garde` (15 min), `metronome` (relance les autres, GitHub saute des horaires), `stats`, `sante` et `essai` (nuit),
+- Tâches : `creer`, `rendu`, `voix`, `gemma`, `garde` (15 min), `metronome` (relance les autres, GitHub saute des horaires), `stats`, `sante` et `essai` (nuit),
   `tests`, `secrets` (gitleaks), `commande`, `apercu`, et à la main `musiques`, `voix-essai`.
 - Buffer est appelé UNE fois, AVANT `depot.enregistrer` (qui peut se répéter) : sinon double publication.
 - Cartes « 3d » et « maquettes » (`video.histoire_rendu`) : gardées en réserve à la demande de l'auteur, `planches` est le style en service.

@@ -255,7 +255,26 @@ def juger(faits, journal=print, exclure=(), demander=None):
 
 def preparer(sujet, articles, format_, journal=print, demander=None):
     """Liste des faits prouvés, numérotés à partir de 1. Lève AucuneIA si aucune IA n'a pu répondre une seule fois."""
+    from . import gemma
     faits, prises, elargi, repondu, derniere, tour = [], set(), False, False, None, 0
+
+    def garder(bruts, qui):
+        neufs, refus = [], []
+        for x in bruts:
+            f, raison = _valable(x, articles)
+            if not f:
+                refus.append(raison)
+            elif not redite(f["fait"], [g["fait"] for g in faits + neufs], 0.75):
+                neufs.append(f)
+        gardes = juger(neufs, journal, (qui.split(":")[0],), demander)
+        faits.extend(gardes)
+        journal(f"  🧱 faits prouvés ({qui}) : {len(gardes)} gardé(s), {len(refus)} refusé(s)"
+                + (f" ({', '.join(sorted(set(refus))[:3])})" if refus else ""))
+    if demander is None:                                  # (26/12) Gemma 4 d'abord, sans clé ni limite : le crédit des autres sert à écrire
+        bruts = gemma.relever(sujet, articles, prises, journal)
+        if bruts:
+            garder(bruts, "gemma")
+            repondu = bool(faits)
     while tour < TOURS and len(faits) < VOULU:
         if tour >= 2 and not elargi:
             elargi = True
@@ -276,17 +295,7 @@ def preparer(sujet, articles, format_, journal=print, demander=None):
             derniere = e
             continue
         repondu = True
-        neufs, refus = [], []
-        for x in (d.get("faits") if isinstance(d, dict) else None) or []:
-            f, raison = _valable(x, articles)
-            if not f:
-                refus.append(raison)
-            elif not redite(f["fait"], [g["fait"] for g in faits + neufs], 0.75):
-                neufs.append(f)
-        gardes = juger(neufs, journal, (qui.split(":")[0],), demander)
-        faits += gardes
-        journal(f"  🧱 faits prouvés ({qui}) : {len(gardes)} gardé(s), {len(refus)} refusé(s)"
-                + (f" ({', '.join(sorted(set(refus))[:3])})" if refus else ""))
+        garder((d.get("faits") if isinstance(d, dict) else None) or [], qui)
     if not repondu and derniere:
         raise derniere
     faits = sorted(faits, key=lambda f: -f["importance"])[:MAXIMUM]

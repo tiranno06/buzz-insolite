@@ -2839,3 +2839,12 @@ seulement des problèmes résolus en essayant de les contourner ». Une pause de
 - Le vérificateur (`preuves.py`) doit citer l'extrait qui contredit la phrase ; extrait introuvable = reproche ignoré.
 - Réparation automatique des défauts graves remise en marche (coupée le 13/12 par le mode rapide), bornée à 2 tours puis une refaite.
 - « Et si » : l'IA doit nommer le phénomène dans chaque phrase, pour qu'il soit dessiné au lieu d'un mot géant.
+
+## Gemma 4 relève les faits (26/12, demande de l'auteur : « ajoute Gemma 4 »)
+Les grandes IA gratuites sont épuisées après ~3 vidéos par jour (Magellan mis en attente). Gemma 4 26B-A4B (Google, Apache 2.0) tourne
+sur les machines GitHub, sans carte graphique, clé ni limite. Essai sur Magellan (4 cœurs, 16 Go) : 7 faits prouvés sur 8, le 8e refusé
+par le robot ; ~4 mots-machine écrits par seconde, 13,9 Go de mémoire (donc jamais sur la machine qui fabrique). Récit écrit par elle :
+pas assez bon (« le premier homme accompli »), elle ne fait que relever les faits. `robot/gemma.py` répartit 6 lectures de 6 000 signes
+sur 3 machines (`gemma.yml`) ; chaque fait passe par `faits._valable` puis par la 2e IA. Modèle figé, empreinte SHA-256 vérifiée,
+12,7 Go téléchargés à chaque fois (trop gros pour la réserve de GitHub). Essai à la main : tâche « Faits relevés par Gemma 4 »,
+etiquette « essai » (`tests/donnees/gemma_essai.json`).

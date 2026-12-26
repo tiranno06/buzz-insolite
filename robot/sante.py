@@ -243,7 +243,7 @@ def a_menager(videos, releases):
     tags = []
     for r in releases:
         t = r.get("tagName") or ""
-        if re.match(r"^(v|rendu)-", t) and t not in sur_le_site and _age_jours(r.get("createdAt")) * 24 >= ORPHELINE_H:
+        if re.match(r"^(v|rendu|gemma)-", t) and t not in sur_le_site and _age_jours(r.get("createdAt")) * 24 >= ORPHELINE_H:
             tags.append(t)
     archives = []
     for v in videos:

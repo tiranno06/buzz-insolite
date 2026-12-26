@@ -1073,7 +1073,7 @@ class TestMenageAutomatique(unittest.TestCase):
                   dict(id="e", tag="v-e", statut="publiee", publiee_le=vieux, archive_effacee_le=recent)]
         releases = [dict(tagName="v-a", createdAt=vieux), dict(tagName="v-zz", createdAt=vieux),
                     dict(tagName="v-neuve", createdAt=maintenant().isoformat()),
-                    dict(tagName="rendu-123", createdAt=vieux), dict(tagName="dictionnaires", createdAt=vieux)]
+                    dict(tagName="rendu-123", createdAt=vieux), dict(tagName="gemma-1", createdAt=vieux), dict(tagName="dictionnaires", createdAt=vieux)]
         tags, archives = sante.a_menager(videos, releases)
-        self.assertEqual(sorted(tags), ["rendu-123", "v-zz"])
+        self.assertEqual(sorted(tags), ["gemma-1", "rendu-123", "v-zz"])
         self.assertEqual(archives, [("v-a", "a"), ("v-c", "c")])
