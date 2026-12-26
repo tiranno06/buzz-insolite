@@ -27,7 +27,7 @@ def _plat(t):
 
 def _nombres(t):
     from .coherence import en_chiffres
-    return {n.replace(" ", "").replace(",", ".").rstrip(".") for n in re.findall(r"\d[\d\s]*(?:[.,]\d+)?", en_chiffres(str(t or "")))}
+    return {re.sub(r"\s", "", n).replace(",", ".").rstrip(".") for n in re.findall(r"\d[\d\s]*(?:[.,]\d+)?", en_chiffres(str(t or "")))}
 
 
 def _nombres_dits(phrase):

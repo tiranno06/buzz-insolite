@@ -73,6 +73,10 @@ def meilleure_suggestion(mot, reps):
         fin = (r[-1:].lower() != mot[-1:].lower())
         notes.append((d, fin, len(r) != len(mot) - 1 and len(r) != len(mot), rang, r))
     d, fin, _, _, r = min(notes)
+    # (26/12, Terre : « gyres », mot juste, devenu « gares ») une lettre REMPLACÉE par une autre donne un autre mot : l'IA décide avec
+    # la phrase entière. Seuls un accent, une lettre en trop ou oubliée, deux lettres inversées sont corrigés tout seuls
+    if d and len(_sans_accents(r)) == len(base) and sorted(_sans_accents(r)) != sorted(base):
+        return None
     return r if d <= 2 and not (fin and len(reps) > 1 and d > 0 and mot[-1:].lower() in "e" and r[-1:].lower() == "é") else None
 
 

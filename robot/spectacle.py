@@ -11,7 +11,7 @@ Règle d'or (rien d'inventé, « tout ce qui est dit est montré ») : une scèn
 pas de scène. Une scène d'une autre époque ou d'un autre peuple est interdite (fantassins à bouclier, voiliers, maisons à tuiles)."""
 import re
 
-from .cinema import plat
+from .cinema import PAS_LA_MER, plat
 from .histoire import annees_dites
 
 PART_ET_SI = 0.55              # part des phrases d'un « Et si » en grande scène (les autres : schémas)
@@ -44,7 +44,7 @@ def carte(titre, formes_par_carte):
 # fantassins à lance et bouclier : ni avant l'Antiquité, ni après le Moyen Âge, ni chez les peuples de cavaliers ou d'Amérique
 AUTRES_ARMEES = re.compile(r"mongol|gengis|tamerlan|timour|\bhuns?\b|attila|steppe|nomade|azteque|\bincas?\b|\bmali\b|\bsonghai|viking|moghol|"
                            r"\bqin\b|\bhan\b|\bchin(e|ois)|japon|samourai|arabe|omeyyade|calife")
-BATAILLE = re.compile(r"\bbatailles?\b|\baffront(e|ent)\b|\bdefai(t|sent)\b (?!de\b)|\bbat(tent)? (les?|la|l'|[A-Za-z]+ a\b|porus|darius)|\becras(e|ent)\b|"
+BATAILLE = re.compile(r"\bbatailles?\b|\baffront(e|ent)\b" + PAS_LA_MER + r"|\bdefai(t|sent)\b (?!de\b)|\bbat(tent)? (les?|la|l'|[A-Za-z]+ a\b|porus|darius)|\becras(e|ent)\b|"
                       r"\btriomphe(nt)? d|\bmet(tent)? en deroute|\barmees? .{0,40}\b(face|choc|encercl)|\bencercl(e|ent)\b")
 PAS_BATAILLE = re.compile(r"\bactium\b|\bnavales?\b|\bflottes?\b|\bsiege\b|\bassieg|\bnavires?\b|\bsalamine\b|\blepante\b|\bepidemi|\bfamine|"
                           r"\bquerelles?\b|\bguerres? civiles?\b|\brevoltes?\b|\bvilles?\b")

@@ -11,7 +11,7 @@ import re
 import unicodedata
 
 ANNEE = re.compile(r"\b(\d{3,4})\b(?!\s*(?:km|m\b|%|°|kg|millions?|milliards?|000))")
-NOMBRE = re.compile(r"\b(\d[\d\s  ]*(?:[,.]\d+)?)\s*(millions?|milliards?|km²|km|%|hommes|soldats|morts|cavaliers|navires)?",
+NOMBRE = re.compile(r"\b(\d[\d\s  ]*(?:[,.]\d+)?)\s*(millions?|milliards?|km/h|m/s²?|°\s?C\b|km²|km|%|hommes|soldats|morts|cavaliers|navires)?",
                     re.I)
 
 
@@ -51,19 +51,27 @@ def _chiffres(texte):
             v = float(brut)
         except ValueError:
             continue
-        if v < 2:
+        if v < 2 and re.sub(r"\s", "", (m.group(2) or "").lower()) not in UNITE_EXIGEE:
             continue
         out.append((brut, m.group(2) or ""))
     return out
 
 
-def _trouve_nombre(brut, sources_plat):
+# (26/12, Terre : « +70 °C », « -180 °C », « 0,034 m/s² » inventés, mais jugés « retrouvés » parce que 70, 180 et 0 sont écrits ailleurs
+# dans les pages) pour ces unités, le nombre doit porter la MÊME unité dans les sources
+UNITE_EXIGEE = {"°c": r"°\s?c\b|degres|celsius", "km/h": r"km\s?/\s?h|kilometres? (?:par heure|per hour)|km\s?h", "m/s": r"m\s?/\s?s|m\W{0,3}s\s?[−-]",
+                "m/s²": r"m\s?/\s?s|m\W{0,3}s\s?[−-]"}
+
+
+def _trouve_nombre(brut, sources_plat, unite=""):
     entier = brut.split(".")[0]
-    variantes = {brut, brut.replace(".", ","), entier}
+    variantes = {brut, brut.replace(".", ",")}          # (26/12) « 0,034 » n'est pas retrouvé parce que « 0 » est écrit quelque part
     if len(entier) > 3:                                 # 6000 → « 6 000 », « 6,000 », « 6.000 »
         groupes = re.sub(r"(\d)(?=(\d{3})+$)", r"\1 ", entier)
         variantes |= {groupes, groupes.replace(" ", ","), groupes.replace(" ", "."), groupes.replace(" ", " ")}
-    return any(re.search(r"(?<![\d])" + re.escape(v) + r"(?![\d])", sources_plat) for v in variantes if v)
+    exige = UNITE_EXIGEE.get(re.sub(r"\s", "", str(unite).lower()))
+    suite = rf"(?:[.,]\d+)?\s{{0,2}}(?:{exige})" if exige else r"(?![\d])"
+    return any(re.search(r"(?<![\d])" + re.escape(v) + suite, sources_plat) for v in variantes if v)
 
 
 def ligne(phrase, sources_plat, sources_sq=None):
@@ -78,7 +86,7 @@ def ligne(phrase, sources_plat, sources_sq=None):
         if not _trouve_nombre(str(a), sources_plat):
             absents.append(str(a))
     for brut, unite in chiffres:
-        if not _trouve_nombre(brut, sources_plat):
+        if not _trouve_nombre(brut, sources_plat, unite):
             absents.append(f"{brut} {unite}".strip())
     noms_absents = []
     if sources_sq is not None:

@@ -18,6 +18,7 @@ import re
 
 from . import frontieres as F
 from . import ia
+from .noms_fr import ville as nom_francais
 
 COULEURS = ("rouge", "jaune", "bleu", "vert", "violet", "orange")
 SECOURS_COULEURS = ("rouge", "orange", "jaune", "violet")   # sans IA : le sujet en tons chauds, d'une carte à l'autre
@@ -31,7 +32,7 @@ phrases sauf la dernière, qui est la question, doivent être couvertes, dans l'
 - "territoires" : 1 à 4 territoires à colorer, NOMS RECOPIÉS EXACTEMENT de la liste de l'année la plus proche AVANT
   l'année racontée (jamais un nom qui n'y est pas) : {"nom": "...", "couleur": "rouge" (celui dont parle l'histoire) /
   "bleu" (l'adversaire) / "jaune" / "vert" / "violet", "etiquette": "NOM EN FRANÇAIS, 22 signes au plus"} ;
-- "villes" : 0 à 3 villes CITÉES dans le texte ou les sources : {"nom": "...", "lat": .., "lon": ..} ;
+- "villes" : 0 à 3 villes CITÉES dans le texte ou les sources : {"nom": "nom FRANÇAIS, écrit comme dans le texte", "lat": .., "lon": ..} ;
 - "fleches" : 0 à 2 mouvements racontés (conquête, trajet, invasion) : {"de": "nom d'une ville", "vers": "nom d'une ville"} ;
 - "etiquette" : 3 à 5 mots qui résument la carte (« LA PRISE DE PÉKIN »), seulement des mots du texte.
 Rien d'inventé : un territoire, une ville, une flèche, une année doivent venir du texte ou des sources.
@@ -219,6 +220,16 @@ def _dans(nom, textes):
     return len(p) >= 3 and any(p in _plat(t) for t in textes)
 
 
+EN_MER = re.compile(r"\b(?:flottes?|navires?|caravelles?|nefs?|voiliers?|galeres?|leve(?:nt)? l'ancre|met(?:tent)? les voiles|traversee|naviguent?|"
+                    r"oceans?|pacifique|atlantique|cap (?:de |horn|virgenes)|detroit|eaux|la victoria)\b")
+
+
+def en_mer(ph, ks):
+    """(26/12, Magellan : un cheval galopait vers le cap Virgenes, un trait tout droit traversait l'Afrique) le trajet raconté se fait en
+    bateau : sa route n'est pas connue, donc pas de flèche (les vrais trajets connus sont dessinés par « voyage »)."""
+    return any(EN_MER.search(_plat(ph[k].get("ecrit")).replace("’", "'")) for k in ks if k < len(ph))
+
+
 def _ville(v, textes):
     """Une ville citée dans le texte ou les sources ; coordonnées confirmées par GeoNames si possible."""
     if not isinstance(v, dict) or not _dans(v.get("nom"), textes):
@@ -250,7 +261,7 @@ def _ville(v, textes):
         pass
     if lat is None or not (-80 <= lat <= 84 and -180 <= lon <= 180):
         return None
-    out = dict(nom=str(v["nom"]).strip()[:24], lat=round(lat, 3), lon=round(lon, 3))
+    out = dict(nom=nom_francais(v["nom"], textes)[:24], lat=round(lat, 3), lon=round(lon, 3))
     if g and g.get("source") == "ohm":
         out["source"] = "ohm"                        # crédit « OpenHistoricalMap » dans la description
     return out
@@ -302,9 +313,10 @@ def valider(brut, script, sujet=None, articles=(), journal=print):
                               for v in (c.get("villes") or [])[:3]) if v]
         fleches = []
         connues = {_plat(v["nom"]): v for cc in cartes for v in cc["villes"]} | {_plat(v["nom"]): v for v in villes}
-        for f in (c.get("fleches") or [])[:2]:
+        for f in [] if en_mer(ph, ks) else (c.get("fleches") or [])[:2]:
             if isinstance(f, dict):
-                a, b = connues.get(_plat(f.get("de"))), connues.get(_plat(f.get("vers")))
+                fr = lambda x: connues.get(_plat(x)) or connues.get(_plat(nom_francais(x, textes)))   # noqa: E731 — l'IA garde parfois le nom anglais
+                a, b = fr(f.get("de")), fr(f.get("vers"))
                 if a and b and a is not b:
                     fleches.append(dict(de=[a["lat"], a["lon"]], vers=[b["lat"], b["lon"]]))
         etiq = str(c.get("etiquette") or "")

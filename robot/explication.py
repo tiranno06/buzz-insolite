@@ -448,6 +448,8 @@ def raison_refus(pl, script):
         pl["points"] = [x for x in pl.get("points") or [] if _vient_du(x, ici, 0.6)]   # action non dite : retirée, la planche reste
     if forme == "duree" and not MO._nombres(pl.get("valeur")):
         return "durée sans chiffre"
+    if forme == "duree" and pl.get("nom") and not any(_plat(pl["nom"]) in _plat(x) for x in personnes_de(tout)):
+        pl["nom"] = pl["role"] = ""                     # (26/12, Terre) une silhouette nommée « OCÉANS » : l'horloge seule, au milieu
     if forme == "lieu" and pl.get("titre") and not _vient_du(pl["titre"], tout, 0.7):
         return "lieu absent du texte"
     if forme == "contraste":
@@ -527,6 +529,8 @@ def raison_refus(pl, script):
             pl["tampon"] = ""
     if forme == "chronologie":
         pl["etapes"] = [e for e in pl.get("etapes") or [] if _vient_du(e["quoi"], ici, 0.6)]
+        # (26/12, Terre : « AU FIL » puis « ENSUITE ») une étape a un vrai repère, jamais un mot de liaison
+        pl["etapes"] = [e for e in pl["etapes"] if not re.fullmatch(r"au fil(?: d\w*.*)?|ensuite|puis|enfin|alors|apres|avant|d'abord", _plat(e.get("quand")).strip())]
         if len(pl["etapes"]) < 2:
             return "chronologie de moins de 2 étapes"
     if forme == "mot":
@@ -718,8 +722,11 @@ CREUX_MOT = set(("aucun aucune seconde secondes minute minutes heure heures jour
                  "presque legerement probablement progressivement partiellement constamment rapidement lentement "
                  "instantanement soudain soudainement finalement scientifiques modeles experiences chercheurs "
                  "specialistes metre metres kilometre kilometres degre degres premier premiere suivants suivantes "
-                 "debut longtemps bientot ensuite plutot vraiment totalement completement entierement").split())
+                 "chauffe tourne reste restent debut longtemps bientot ensuite plutot vraiment totalement completement entierement").split())
 VERBE_MOT = re.compile(r"(?:ent|ait|aient|ira|iront|isse|issent|ifie|ifient|it|ont|ant|er|ir|ment)$")
+
+
+ADJECTIF_SEUL = {"terrestre", "terrestres", "equatorial", "equatoriale", "equatoriales", "mondial", "mondiale", "polaire", "polaires", "lunaire", "solaire"}
 
 
 def _mot_fort(w):
@@ -742,7 +749,7 @@ def expression_forte(t):
     for a, b in zip(colles, colles[1:]):
         if _mot_fort(a) and _mot_fort(b) and not a[:1].isupper() and not b[:1].isupper():
             return [a, b]
-    seuls = [w for w in ws if _mot_fort(w)]
+    seuls = [w for w in ws if _mot_fort(w) and not verbe_conjugue(w) and _plat(w) not in ADJECTIF_SEUL]   # (26/12) « CHAUFFE », « TERRESTRE »
     return [max(seuls, key=len)] if seuls else []
 
 
@@ -1008,7 +1015,7 @@ def infos_propres(infos, phrase):
     return out
 
 
-NOMBRE_UNITE = re.compile(r"(?<![\d,])-?(?:\d{1,3}(?:[\s\u202f\u00a0]\d{3})+|\d+)(?:[.,]\d+)?\s*(?:%|°\s?C(?![a-zà-ÿ])|°|km[²³]?|m[²³]?\b|kg|t\b|"
+NOMBRE_UNITE = re.compile(r"(?<![\d,])-?(?:\d{1,3}(?:[\s\u202f\u00a0]\d{3})+|\d+)(?:[.,]\d+)?\s*(?:%|°\s?C(?![a-zà-ÿ])|°|km/h|km[²³]?|m/s[²2]?|m[²³]?\b|kg|t\b|"
                           r"millions?|milliards?)?", re.I)
 
 
@@ -1022,6 +1029,8 @@ def planche_chiffre(t):
         if not re.search(r"\d", v) or (re.fullmatch(r"(?:1[0-9]|20)\d{2}", v) and not m.group(0).strip().endswith(("%", "C"))):
             continue                                    # jamais une année
         suite = _morceau(te, m.end(), 4)
+        if re.match(r"(?i)(?:tandis|alors|pendant|lorsque|quand|mais|et|ou|donc|puis|avant|apr[èe]s)\b", suite):
+            suite = ""                                  # (26/12) « 70 °C » + « tandis que l'autre côté » : rien
         info = infos_propres([dict(valeur=v, texte=suite)], te)
         if info:
             if re.search(r"\b(?:chut\w*|baiss\w*|diminu\w*|perd\w*|recul\w*|plong\w*)\s+(?:\w+\s+)?(?:de\s+)?$", te[:m.start()], re.I) \
@@ -1035,11 +1044,22 @@ def planche_chiffre(t):
     return None
 
 
+def _mot_de_secours(t):
+    """(26/12, Terre : « À » en lettres géantes) aucun mot fort : le plus long mot plein de la phrase, jamais son premier petit mot."""
+    ws = [w for w in re.findall(r"[A-Za-zÀ-ÿ-]+", t or "") if _plat(w) not in VIDES and _plat(w) not in PAS_UN_NOM]
+    noms = [w for w in ws if len(w) >= 4 and not verbe_conjugue(w)]
+    for w in sorted(noms or ws, key=len, reverse=True):
+        if montre(dict(forme="mot", mots=[w], sous=""), t):          # un mot que le contrôle « tout ce qui est dit est montré » accepte
+            return w
+    tous = (t or "").split() or ["…"]
+    return tous[0] if len(_plat(tous[0])) >= 3 else max(noms or ws or tous, key=len)
+
+
 def planche_mot(t):
     """Planche sûre : les mots forts de la phrase en très grand, un par un, et un bout de la phrase dessous."""
     noms = personnes_de(t)
     mots = ([noms[0].split()[-1]] if noms else []) or expression_forte(t) \
-        or [w for w in mots_forts(t, 2) if _mot_fort(w) and not verbe_conjugue(w)][:1] or [t.split()[0] if t.split() else "…"]
+        or [w for w in mots_forts(t, 2) if _mot_fort(w) and not verbe_conjugue(w)][:1] or [_mot_de_secours(t)]
     sous = ""
     if mots:
         i = t.find(mots[-1])

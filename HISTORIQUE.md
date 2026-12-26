@@ -2821,3 +2821,11 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   (« déréglerait » : fausse alerte « sans verbe », `chronologie.au_conditionnel`) ; mots géants (« GRAVITATIONNELLE ») au lieu de dessins : règles de
   `schemas.py` élargies, scène « jour » (horloge) et climat instable ; « 1 % » avec un anneau plein ; texte trop court comblé par la gravité de la Lune
   d'aujourd'hui (`controle.hors_du_scenario`). Un tiers « corrigé » en 40 % : les sources disent 40 % de la marée LUNAIRE (consigne de `preuves.py`).
+- Magellan (26/12, 66 s, 49/100, 43 min dont dessin 1 014 s) et « Et si la Terre arrêtait de tourner ? » (26/12, 103 s, 49/100, 47 min). Défauts, corrigés
+  à la source (`tests/test_magellan_terre_26_12.py`) : la vérification a remplacé un fait VRAI par son contraire (« exécute le chef rebelle » → « ne fait pas
+  exécuter », alors que Quesada a été exécuté) parce que les passages n'en parlaient pas ; corrections posées sans point final ; durée estimée sur le champ
+  « voix » de l'IA au lieu du texte lu → 5 phrases ajoutées à un texte déjà assez long ; « +70 °C », « 0,034 m/s² » jugés « retrouvés » (70 et 0 écrits
+  ailleurs) : même unité exigée ; « gyres » devenu « gares » ; « ROYAUME DE SPAIN », « Seville », « San Julian » ; épées pour « affronte les eaux »,
+  Espagne fissurée par une mutinerie, cheval et trait droit pour un trajet en mer ; « À », « CHAUFFE » en géant, silhouette « OCÉANS », Lune barrée pour la
+  force centrifuge ; accents noirs hors du surligneur ; chiffres écrits avec des espaces fines jamais montrés en compteur (`motion._nombres`).
+  Reste : « Séville » le 6 septembre 1522 (les sources disent Sanlúcar), les pages de la Terre qui ne parlent pas d'un arrêt, donc peu de matière sûre.

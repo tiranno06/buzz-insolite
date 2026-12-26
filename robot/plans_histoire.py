@@ -28,6 +28,8 @@ import unicodedata
 
 # ------------------------------------------------------------------ 1. LE CATALOGUE DES PLANS
 # code → nom (site), ce qu'on voit, mots du texte (racines, sans accents), caméra, son, moment, part de la phrase en plongée
+from .cinema import PAS_LA_MER  # noqa: E402
+
 PLANS = {
     "accroche":     dict(nom="Accroche", voit="la charge la plus spectaculaire, droit vers la caméra, puis la caméra s'envole jusqu'à la carte",
                          mots=(), camera="charge", son="galop", moment="jour", part=0.62),
@@ -44,7 +46,7 @@ PLANS = {
                                r"tomb(e|ent) aux mains", r"capitale .{0,20}tombe", r"s'empare(nt)? de (la (ville|cite|capitale))"),
                          camera="orbite", son="siege", moment="soir", part=0.66),
     "bataille":     dict(nom="Bataille", voit="deux armées face à face, la charge, le choc, la caméra qui tremble",
-                         mots=(r"bataille", r"affront", r"ecras(e|ent|ant)", r"aneanti", r"defai", r"vainc", r"vainqu", r"combat", r"massacr",
+                         mots=(r"bataille", r"affront" + PAS_LA_MER, r"ecras(e|ent|ant)", r"aneanti", r"defai", r"vainc", r"vainqu", r"combat", r"massacr",
                                r"extermin", r"guerre contre", r"bat (les|l'|le)", r"repouss", r"mise en deroute"),
                          camera="bataille", son="bataille", moment="jour", part=0.66),
     "soumission":   dict(nom="Soumission", voit="l'armée arrive devant la ville, les portes s'ouvrent, le drapeau change de couleur",

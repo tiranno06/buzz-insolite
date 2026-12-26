@@ -16,6 +16,9 @@ Rien n'est montré sans un lieu connu ni des noms DITS dans la phrase.
 import re
 import unicodedata
 
+# (26/12, Magellan : « la Victoria affronte les eaux portugaises » → deux épées croisées) affronter la mer n'est pas se battre
+PAS_LA_MER = r"(?!\w*\s+(?:les |la |l'|le |des |de |une? )?(?:eaux|mers?|oceans?|vagues|tempetes?|froid|faim|vents|courants))"
+
 INTENTIONS = ("decouverte", "tension", "conquete", "affrontement", "trahison", "transformation", "apogee", "declin",
               "destruction", "revelation")
 
@@ -23,7 +26,7 @@ INTENTIONS = ("decouverte", "tension", "conquete", "affrontement", "trahison", "
 MOTS = (
     ("destruction", r"\b(rase|rasent|detrui|incendi|pill|saccag|ravag|massacr|brul|aneanti|reduit en cendres)"),
     ("trahison", r"\b(trahi|assassin|complot|poignard|empoisonn|se retourne contre|renie|deserte)"),
-    ("affrontement", r"\b(bataille|ecrase|vainc|vainquent|battu|bat |battent|affront|combat|guerre|defait|choc|charge)"),
+    ("affrontement", r"\b(bataille|ecrase|vainc|vainquent|battu|bat |battent|affront" + PAS_LA_MER + r"|combat|guerre|defait|choc|charge)"),
     ("declin", r"\b(declin|decline|recule|s'affaibli|perd |perdent|epuise|fragment|eclate|se divise|s'effondre|chute|tombe)"),
     ("transformation", r"\b(devient|reforme|instaure|proclam|couronn|sacre|succede|prend (le titre|le pouvoir|la tete)|adopte)"),
     ("conquete", r"\b(conquier|conquiert|conquete|envahi|s'empare|annex|soumet|soumis|etend|franchi|deferl|occupe)"),
@@ -171,6 +174,8 @@ def evenement(code, texte, chef, cible, lieu, annee=None):
     if code in ("invasion", "soumission", "chevauchee"):
         ville = _nom_de_ville(texte, lieu, cible)
         return dict(base, type="conquete", ville=ville[:24].upper()) if ville else None
+    if re.search(r"\bmutin", p):                           # (26/12, Magellan : l'Espagne se fissurait) une mutinerie ne brise pas un empire
+        return None
     if code in ("chute", "partage"):
         return dict(base, type="chute")
     return None

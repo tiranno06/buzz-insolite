@@ -212,7 +212,7 @@ def evenement(phrase):
 
 
 # fautes graves pour la RÉÉCRITURE du récit seulement (signalées à l'auteur, jamais bloquantes pour la vidéo)
-POUR_LA_REECRITURE = {"trou_majeur", "fourchette_reduite", "trop_de_reperes", "etat_avant_date", "mesure_fausse"}
+POUR_LA_REECRITURE = {"texte_long", "trou_majeur", "fourchette_reduite", "trop_de_reperes", "etat_avant_date", "mesure_fausse"}
 # (19/12, Yellowstone : « Une seconde plus tard… Au bout d'une heure… Après un jour… Dans une semaine… » — 10 repères de temps
 # inventés pour une chronologie que les sources ne donnent pas) un « Et si » a 6 repères de temps au plus
 REPERES_TEMPS = re.compile(r"\b(une seconde|une minute|une heure|un jour|une semaine|un mois|un an|une d[ée]cennie|un si[èe]cle|"
@@ -394,6 +394,11 @@ def problemes(script, articles=(), format_="histoire"):
                   f"saut de {SQ.ecrire_annee(a)} à {SQ.ecrire_annee(b)} sans rien dire de ce qui "
                   "s'est passé entre les deux (" + " ; ".join(f"{SQ.ecrire_annee(x['annee'])} : {x['nom'][:70]}" for x in sautes)
                   + ") : raconte le plus important, ou ajoute une transition", grave=majeur)
+    from .controle import DUREE_TEXTE_MAX, duree_estimee
+    duree = duree_estimee(ph)
+    if n > 8 and duree > DUREE_TEXTE_MAX:                    # (26/12, Terre : 103 s)
+        faute(n - 2, "texte_long", f"le texte ENTIER dure environ {duree:.0f} s à voix haute, {DUREE_TEXTE_MAX} s au plus : raccourcis les phrases "
+                                   "longues et enlève celles qui répètent une idée")
     for i, p in enumerate(ph[:-1]):                         # (16/12, Rome) « 2 millions d'esclaves » pour « 1 à 2 millions »
         for message in fourchettes(p.get("ecrit"), articles):
             faute(i, "fourchette_reduite", message)

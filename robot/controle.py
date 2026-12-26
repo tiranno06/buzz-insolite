@@ -79,7 +79,15 @@ def _mots(t):
 def _dit(p):
     """(19/12) Texte DIT d'une phrase ; une phrase ajoutée par la réécriture du récit n'a pas encore sa version « voix »
     (KeyError 'voix' : Yellowstone refaite 2 fois pour rien le 19/12) : le texte écrit sert alors d'estimation."""
-    return p.get("voix") or p.get("ecrit") or p.get("texte") or ""
+    # (26/12, « Et si la Terre arrêtait de tourner ? » : 103 s) la voix lit toujours le texte ÉCRIT (voix.preparer) : c'est lui que
+    # l'on compte. Le champ « voix » de l'IA, parfois raccourci, faisait croire à un texte trop court → 5 phrases ajoutées pour rien
+    if p.get("_voix_ia_gardee") and p.get("voix"):
+        return p["voix"]
+    return p.get("ecrit") or p.get("voix") or p.get("texte") or ""
+
+
+DUREE_ASSEZ = 64          # secondes estimées : au-delà, on n'ajoute plus de phrases
+DUREE_TEXTE_MAX = 75      # au-delà, la grande IA doit raccourcir (chronologie, « texte_long »)
 
 
 def duree_estimee(phrases, mots_par_seconde=3.5):      # mesuré sur la vidéo GTA VI du 24/11 (voix Chatterbox)
@@ -374,6 +382,8 @@ def controle_texte_ajout(script, articles, journal=print, strict=True):
     if isinstance(ajouts, dict):
         ajouts = list(ajouts.values())
     for a in ajouts:
+        if duree_estimee(ph) >= DUREE_ASSEZ:               # (26/12, Terre) assez long : le reste n'est pas ajouté
+            break
         if isinstance(a, str):
             a = dict(ecrit=a)
         if isinstance(a, dict) and not str(a.get("voix") or "").strip():

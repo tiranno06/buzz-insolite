@@ -43,6 +43,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 - **Lieux** (`robot/lieux.py`) : la carte zoome sur le lieu du récit et écrit les villes citées (coordonnées Wikipédia, Wikidata, Pleiades ; un pays ou un
   homonyme n'est jamais un point) ; une conquête ou une étendue garde la carte entière. Même année et aucun autre lieu dit : la caméra reste sur place.
   Le nom d'un territoire n'a pas de pastille de ville (`histoire.place_du_nom`). Un combat sans lieu connu n'est pas dessiné sur la carte.
+  Un trajet en mer dont la route n'est pas connue : pas de flèche (`histoire.en_mer`). Noms français : `noms_fr.ville`.
 - **Et si** : le phénomène est DESSINÉ (`robot/schemas.py` + `rendu/schemas.js`), pas des mots géants ; 6 repères de temps au plus.
   Une phrase ajoutée pour la durée raconte une conséquence du scénario (`controle.hors_du_scenario`), jamais une fiche technique.
 - **Grandes scènes** (`robot/spectacle.py` choisit, `robot/rendu/spectacle.js` dessine) : bataille, volcan (4 vues : rouge, jour, pluie de
@@ -62,7 +63,9 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
    le texte entier. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
    `mesures.py` : un chiffre garde ce qu'il MESURE dans les sources ; `chronologie.etats_en_avance` : pas de « colonie » avant sa fondation.
+   `preuves.py` : un fait dont les sources ne parlent pas est signalé (« à relire »), jamais remplacé par son contraire ni retiré.
    Phrase recopiée d'un exemple de la consigne, ou contredite par les sources : retirée (`principal.retirer_les_fausses`).
+   Durée : on compte le texte ÉCRIT (`controle.duree_estimee`) ; ajout de phrases sous 60 s, arrêt à 64 s ; au-delà de 75 s, la grande IA raccourcit.
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
    perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
 5. **Voix** (`voix.py`, `qwen_voix.py` ; secours Chatterbox puis Kokoro) : prononciation (`prononciation.py`, `phonetique.py`,

@@ -428,7 +428,8 @@ const PLANCHES = {
       if (i === n - 1) {                               // le dernier mot : un surligneur jaune passe dessous, le mot devient noir
         cx.font = `900 ${taille}px Poppins`; const L = cx.measureText(m).width, lw = (L + 40) * ease.douce(prog(t, a0 + 0.3, 0.5));
         cx.save(); cx.beginPath(); cx.rect(-L / 2 - 20, -taille, lw, taille * 1.5); cx.clip();
-        cx.fillStyle = JAUNE; cx.fillRect(-L / 2 - 20, -taille * 0.66, L + 40, taille * 0.9);
+        const haut = /[À-ÖØ-Ý]/.test(m) ? 0.88 : 0.66;   // (26/12, Terre : « ÉQUATEUR ») l'accent d'une majuscule tient dans le jaune
+        cx.fillStyle = JAUNE; cx.fillRect(-L / 2 - 20, -taille * haut, L + 40, taille * (haut + 0.24));
         texte(cx, m, 0, taille * 0.12, taille, 900, "#111"); cx.restore();
       }
       cx.restore();

@@ -51,7 +51,8 @@ FORMES = (("Empire", "Empire"), ("Kingdom", "Royaume"), ("Khanate", "Khanat"), (
           ("Confederation", "Confédération"), ("Emirate", "Émirat"), ("dynasty", "Dynastie"), ("Dynasty", "Dynastie"),
           ("Horde", "Horde"), ("Tsardom", "Tsarat"), ("City-States", "Cités-États"), ("Kingdoms", "Royaumes"))
 # lieux qui s'écrivent autrement en français (« Kingdom of Georgia » → « Royaume de Géorgie »)
-LIEUX = {"Georgia": "Géorgie", "England": "Angleterre", "Scotland": "Écosse", "Hungary": "Hongrie", "Poland": "Pologne",
+LIEUX = {"Spain": "Espagne", "Italy": "Italie", "Ireland": "Irlande", "Wales": "Galles", "Romania": "Roumanie", "Greece": "Grèce",
+         "Morocco": "Maroc", "Saxony": "Saxe", "Bavaria": "Bavière", "Prussia": "Prusse", "Leon": "León", "Asturias": "Asturies", "Georgia": "Géorgie", "England": "Angleterre", "Scotland": "Écosse", "Hungary": "Hongrie", "Poland": "Pologne",
          "Bohemia": "Bohême", "Castile": "Castille", "Aragon": "Aragon", "Sicily": "Sicile", "Naples": "Naples",
          "Jerusalem": "Jérusalem", "Armenia": "Arménie", "Cilician Armenia": "Arménie cilicienne", "Delhi": "Delhi",
          "Korea": "Corée", "Vietnam": "Viêt Nam", "Burgundy": "Bourgogne", "Bulgaria": "Bulgarie", "Serbia": "Serbie",
@@ -61,6 +62,32 @@ LIEUX = {"Georgia": "Géorgie", "England": "Angleterre", "Scotland": "Écosse", 
          "Vladimir": "Vladimir", "Moscow": "Moscou", "Galicia": "Galicie", "Croatia": "Croatie", "Venice": "Venise",
          "Genoa": "Gênes", "Florence": "Florence", "Rum": "Roum", "Trebizond": "Trébizonde", "Nicaea": "Nicée"}
 _CACHE = {}
+# (26/12, Magellan : « Seville », « Cape of Good Hope », « Cape Virgenes » sur la carte) villes et caps que l'IA écrit en anglais
+VILLES = {"seville": "Séville", "cape of good hope": "Cap de Bonne-Espérance", "cape horn": "Cap Horn", "strait of magellan": "Détroit de Magellan",
+          "london": "Londres", "venice": "Venise", "genoa": "Gênes", "milan": "Milan", "naples": "Naples", "turin": "Turin", "lisbon": "Lisbonne",
+          "vienna": "Vienne", "warsaw": "Varsovie", "moscow": "Moscou", "athens": "Athènes", "thebes": "Thèbes", "corinth": "Corinthe",
+          "alexandria": "Alexandrie", "cairo": "Le Caire", "jerusalem": "Jérusalem", "damascus": "Damas", "aleppo": "Alep", "antioch": "Antioche",
+          "baghdad": "Bagdad", "mecca": "La Mecque", "medina": "Médine", "beijing": "Pékin", "peking": "Pékin", "samarkand": "Samarcande",
+          "bukhara": "Boukhara", "syracuse": "Syracuse", "pompeii": "Pompéi", "granada": "Grenade", "cordoba": "Cordoue", "barcelona": "Barcelone",
+          "havana": "La Havane", "mexico city": "Mexico", "copenhagen": "Copenhague", "brussels": "Bruxelles", "antwerp": "Anvers",
+          "cologne": "Cologne", "geneva": "Genève", "trebizond": "Trébizonde", "tangier": "Tanger", "algiers": "Alger", "tunis": "Tunis"}
+
+
+def ville(nom, textes=()):
+    """Nom français d'un lieu de la carte : dictionnaire, « Cape X » → « Cap X », « San X » → le « Saint-X » DIT dans le récit."""
+    n = str(nom or "").strip()
+    if n.lower() in VILLES:
+        return VILLES[n.lower()]
+    m = re.match(r"^Cape (?:of )?(.+)$", n)
+    if m:
+        return "Cap " + m.group(1)
+    m = re.match(r"^(?:San|Santa|Santo|St\.?|Saint)[ -]([A-ZÀ-Ý][\w-]{3,})$", n)
+    if m:
+        for t in textes:
+            for dit in re.findall(r"\bSainte?-[A-ZÀ-Ý][\w-]+", str(t or "")):
+                if dit.split("-", 1)[1][:4].lower() == m.group(1)[:4].lower():
+                    return dit
+    return n
 
 
 def par_regles(nom):

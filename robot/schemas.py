@@ -19,7 +19,8 @@ REGLES = [
     ("rotation", "", r"\bcess\w* de (?:freiner|ralentir)|\b(?:allongement|ralentissement|freinage)\b[^.]{0,130}\b(?:stopp|cess|s'arret|interromp)", None),
     ("rotation", "libre", r"\b(?:allongement|ralentissement|freinage)\b[^.]{0,130}\b(?:s'attenu|diminu|faibli|s'affaibl)", None),
     ("jour", "", r"\b(?:duree|longueur) (?:de nos |des |du |d'une? )(?:journees?|jours?)\b|\bnos (?:journees|jours) (?:n'|ne |dur|rest)", None),
-    ("lune", "stop", r"\b(?:attraction|gravitation\w*|gravite|force)\b[^.]{0,90}\b(?:s'arret|cess|disparai|s'annul|s'evanoui|s'etei)", None),
+    ("rotation", "arret", r"\bcentrifuge\b[^.]{0,60}\b(?:disparai|cess|s'annul|s'arret)", None),
+    ("lune", "stop", r"\b(?:attraction|gravitation\w*|gravite|force)\b[^.]{0,90}\b(?:s'arret|cess|disparai|s'annul|s'evanoui|s'etei)", r"\bcentrifuge\b"),
     ("maree", "faible", r"\b(?:marees?|marnages?|vives-eaux|mortes-eaux)\b[^.]{0,100}\b(?:diminu|faible|perd|disparai|rédui|redui|s'affaibl|cess|plus basses?|s'arret)|\b(?:diminu|affaibl|redui)\w*[^.]{0,40}\bmarees?\b", r"\bsoleil\b"),
     ("maree", "soleil", r"\bmarees?\b[^.]{0,40}\bsoleil\b|\bsoleil\b[^.]{0,40}\bmarees?\b", None),
     ("maree", "", r"\bmarees? (?:montent|descendent|hautes?|basses?)\b", None),
@@ -79,7 +80,7 @@ LEGENDES = {
     "foule/baisse": "Une population décimée", "foule/hausse": "Toujours plus nombreux",
 }
 _NEG = re.compile(r"\b(?:ne|aucune?|jamais|pas|sans que|n')\s?(?:\w+\s){0,4}$")
-SUR_PLACE = {"mot", "objet", "chiffres", "lieu", "liste", "bourse", "personne"}      # planches remplacées par une scène
+SUR_PLACE = {"mot", "objet", "chiffres", "lieu", "liste", "bourse", "personne", "duree", "chronologie"}      # planches remplacées par une scène
 
 
 def _plat(t):
