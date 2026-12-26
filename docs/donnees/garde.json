@@ -1,20 +1,8 @@
 {
- "en_attente": [
-  {
-   "inputs": {
-    "sujet": "et_si-5e8fe9e49e",
-    "format": "et_si",
-    "etape": "auto",
-    "origine": "site",
-    "nombre": "1"
-   },
-   "demande_le": "2026-12-26T11:12:46+01:00",
-   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
-  }
- ],
+ "en_attente": [],
  "credits": {
-  "le": "2026-12-26T11:12:46+01:00",
-  "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
+  "le": "2026-12-26T11:40:37+01:00",
+  "resume": "✅ IA disponibles : groq, gemini, mistral ; voient : gemini"
  },
  "creation": {},
  "publication": {},
