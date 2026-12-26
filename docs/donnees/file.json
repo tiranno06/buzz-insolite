@@ -792,8 +792,15 @@
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "nouvelle",
-   "apercu": "donnees/storyboards/20261225-091605-1.json"
+   "statut": "publiee",
+   "apercu": "donnees/storyboards/20261225-091605-1.json",
+   "publiee_le": "2026-12-26T17:47:43+01:00",
+   "buffer": {
+    "id": "6b2fefa408ffecf39e8a63e0",
+    "compte": "curieuseterre",
+    "quand": null,
+    "etiquette_ia": true
+   }
   }
  ]
 }

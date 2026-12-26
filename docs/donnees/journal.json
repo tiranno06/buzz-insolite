@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-26T17:47:43+01:00",
+   "niveau": "info",
+   "texte": "🚀 « Pompéi : le jour où tout bascule » envoyée sur TikTok"
+  },
+  {
    "date": "2026-12-26T14:30:33+01:00",
    "niveau": "attention",
    "texte": "⏸️ Création mise en attente : aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié). Elle partira toute seule après 09:05 le 27/12, quand les IA gratuites auront de nouveau tout leur crédit."
@@ -994,11 +999,6 @@
    "date": "2026-12-12T10:34:33+01:00",
    "niveau": "attention",
    "texte": "⚠️ Une création coupée par GitHub n'a pas pu être relancée : son sujet n'est plus dans l'onglet Sujets (remplacé par une nouvelle recherche). Relance-la depuis l'onglet Sujets."
-  },
-  {
-   "date": "2026-12-12T10:18:35+01:00",
-   "niveau": "info",
-   "texte": "⚙️ Réglages enregistrés."
   }
  ]
 }
