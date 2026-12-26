@@ -10,11 +10,22 @@
    },
    "demande_le": "2026-12-25T21:42:42+01:00",
    "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
+  },
+  {
+   "inputs": {
+    "sujet": "et_si-5e8fe9e49e",
+    "format": "et_si",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-26T10:04:09+01:00",
+   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié) ; aucune IA qui voit les images disponible"
   }
  ],
  "credits": {
-  "le": "2026-12-26T10:01:39+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
+  "le": "2026-12-26T10:04:09+01:00",
+  "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié) ; aucune IA qui voit les images disponible"
  },
  "creation": {},
  "publication": {},
