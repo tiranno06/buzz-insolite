@@ -1,6 +1,183 @@
 {
  "videos": [
   {
+   "id": "20261226-114355-1",
+   "tag": "v-20261226-114355-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-114355-1/buzz-20261226-114355-1.mp4",
+   "titre": "Et si la Terre arrêtait de tourner ?",
+   "accroche": "À l'équateur, le sol file à près de 1 670 km/h, et tu ne sens rien.",
+   "sujet_id": "et_si-5e8fe9e49e",
+   "sujet": "Et si la Terre arrêtait de tourner ?",
+   "description": "Imagine que la rotation de notre planète s’interrompe soudainement. Découvre les conséquences immédiates, les évolutions sur quelques jours, puis les transformations sur des siècles et des millions d’années, le tout basé sur les connaissances scientifiques actuelles.",
+   "question": "Penses-tu que l’humanité pourrait s’adapter à un tel jour de 365 jours ?",
+   "hashtags": [
+    "#etsi",
+    "#science",
+    "#apprendresurtiktok"
+   ],
+   "duree": 103.2,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Rotation de la Terre",
+     "lien": "https://fr.wikipedia.org/wiki/Rotation_de_la_Terre"
+    },
+    {
+     "media": "Wikipédia",
+     "titre": "Force de Coriolis",
+     "lien": "https://fr.wikipedia.org/wiki/Force_de_Coriolis"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Earth's rotation",
+     "lien": "https://en.wikipedia.org/wiki/Earth%27s_rotation"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+   ],
+   "style": "anime",
+   "regles_non_respectees": [
+    "animation « Désertification équatoriale » : mot coupé « equatoriale » (au lieu de « equatoriales »)"
+   ],
+   "format": "et_si",
+   "voix": "qwen-epique",
+   "humeur": "tension",
+   "categorie": "et_si",
+   "texte": [
+    "Et si la Terre arrêtait de tourner ?",
+    "À l'équateur, le sol file à près de 1 670 km/h, et tu ne sens rien.",
+    "En moins d’une seconde, la force centrifuge disparaît, donc la gravité effective augmente d’environ 0,034 m/s² aux anciens équateurs.",
+    "Sans la force de rotation, la déviation des flux d'air générée par l'effet Coriolis cesserait immédiatement.",
+    "Les masses d'air ne subiraient plus cette déviation inertielle caractéristique de la rotation.",
+    "Après quelques minutes, l’atmosphère cesse d’être déviée, les vents cycloniques s’éteignent et l’air se répartit uniformément.",
+    "Au fil des jours, l'absence de mouvement de rotation modifierait profondément la circulation atmosphérique mondiale.",
+    "Dans les heures qui suivent, le côté tourné vers le Soleil chauffe jusqu’à +70 °C tandis que l’autre côté chute à -180 °C.",
+    "Le pendule de Foucault ne décrirait plus de rotation, indiquant l’arrêt du mouvement terrestre.",
+    "Après deux jours, les océans commencent à s’écouler lentement vers les pôles, créant d’immenses calottes d’eau aux anciennes régions polaires.",
+    "En une semaine, l’absence de Coriolis rend les courants marins radiaux, éliminant les gares qui stabilisent le climat actuel.",
+    "Les régions équatoriales se dessèchent, les déserts s’étendent et la biodiversité se concentre autour des zones tempérées.",
+    "Sous l'effet de la plasticité terrestre, la planète s'ajusterait lentement pour retrouver une forme presque sphérique.",
+    "Sur plusieurs siècles, la Terre redevient presque sphérique : le renflement équatorial de 21 km s’efface progressivement.",
+    "Dans un million d’années, l’absence de rotation a permis aux calottes polaires de fusionner, créant un océan global recouvrant 70 % de la surface.",
+    "Les modèles prévoient que la vie survivra uniquement dans les zones d’éclairage permanent, où la photosynthèse reste possible.",
+    "En résumé, un arrêt brutal transformerait la Terre en une planète à jour annuel, avec des climats extrêmes, une géométrie presque parfaite et une biosphère très restreinte.",
+    "Penses-tu que l’humanité pourrait s’adapter à un tel jour de 365 jours ? Dis-le en commentaire !"
+   ],
+   "famille": "science",
+   "essai": false,
+   "cree_le": "2026-12-26T12:27:33+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 22,
+     "refus": 6,
+     "erreurs": 4
+    },
+    "groq": {
+     "appels": 5,
+     "refus": 0,
+     "erreurs": 2,
+     "restant_demandes": "29",
+     "limite_demandes": "100",
+     "restant_mots": "6042"
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 3,
+     "erreurs": 1
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "ovh": {
+     "appels": 3,
+     "refus": 9,
+     "erreurs": 0
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 2618,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "LanguageTool + IA"
+     },
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "texte un peu court (environ 42 s)",
+      "corrige": true,
+      "essais": 2,
+      "solution": "vidéo finie de 103 s"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 29,
+      "gravite": "grave",
+      "probleme": "animation « Désertification équatoriale » : mot coupé « equatoriale » (au lieu de « equatoriales »)",
+      "corrige": false,
+      "essais": 1,
+      "code": "texte_tronque"
+     }
+    ],
+    "sautes": [],
+    "corriges": 2,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "couverture_ms": 103000,
+   "durees": {
+    "articles": 0,
+    "ecriture": 365,
+    "texte": 647,
+    "images": 9,
+    "voix": 660,
+    "avant_dessin": 74,
+    "montage": 310,
+    "controle_final": 138,
+    "regles": 252,
+    "chef": 17,
+    "reparation": 0,
+    "rangement": 133
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "à 38.8 s : « CHAUFFE » passe sous les boutons de TikTok (à droite)",
+    "à 44.7 s : « TERRESTRE » passe sous les boutons de TikTok (à droite)",
+    "à 49.5 s : « Création d'immenses » passe sous les boutons de TikTok (à droite)",
+    "à 49.5 s : « DEUX JOURS » passe sous les boutons de TikTok (à droite)",
+    "à 49.5 s : « Écoulement vers les pôles » sort de l'écran",
+    "à 78.7 s : « CALOTTES » passe sous les boutons de TikTok (à droite)",
+    "à 78.7 s : « POLAIRES » passe sous les boutons de TikTok (à droite)",
+    "à 85.0 s : « Zones d'éclairage permanent » passe sous les boutons de TikTok (à droite)",
+    "écran 16 : le relecteur doute encore (source) — La phrase s'appuie sur une formulation académique (« Les modèles prévoient que ») au lieu d'intégrer directement le fait dans le récit narratif.",
+    "écran 8 : « -180 » — Pour une incise, utilisez un tiret demi-cadratin [1] ou un tiret cadratin [2]. Pour un nombre négatif, utilisez le signe typographique “moins” [3]. (« – 180 » ?) (contrôle à l'essai)"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261226-114355-1.json"
+  },
+  {
    "id": "20261226-111550-1",
    "tag": "v-20261226-111550-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-111550-1/buzz-20261226-111550-1.mp4",
