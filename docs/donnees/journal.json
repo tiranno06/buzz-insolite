@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-26T14:30:33+01:00",
+   "niveau": "attention",
+   "texte": "⏸️ Création mise en attente : aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié). Elle partira toute seule après 09:05 le 27/12, quand les IA gratuites auront de nouveau tout leur crédit."
+  },
+  {
    "date": "2026-12-26T12:27:34+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Et si la Terre arrêtait de tourner ? » (103 s) — à regarder puis cocher « À publier »"
@@ -994,11 +999,6 @@
    "date": "2026-12-12T10:18:35+01:00",
    "niveau": "info",
    "texte": "⚙️ Réglages enregistrés."
-  },
-  {
-   "date": "2026-12-12T10:18:29+01:00",
-   "niveau": "info",
-   "texte": "🔌 Buffer répond. Comptes TikTok reliés : curieuseterre, petitsdramas"
   }
  ]
 }
