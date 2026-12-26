@@ -10,11 +10,22 @@
    },
    "demande_le": "2026-12-26T10:04:09+01:00",
    "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié) ; aucune IA qui voit les images disponible"
+  },
+  {
+   "inputs": {
+    "sujet": "histoire-b4258604ae",
+    "format": "histoire",
+    "etape": "auto",
+    "origine": "site",
+    "nombre": "1"
+   },
+   "demande_le": "2026-12-26T10:48:20+01:00",
+   "raison": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
   }
  ],
  "credits": {
-  "le": "2026-12-26T10:46:26+01:00",
-  "resume": "✅ IA disponibles : groq, gemini, openrouter ; voient : gemini"
+  "le": "2026-12-26T10:48:20+01:00",
+  "resume": "aucune GRANDE IA qui écrit libre (le récit ne pourrait pas être écrit ni vérifié)"
  },
  "creation": {},
  "publication": {},
