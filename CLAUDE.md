@@ -44,6 +44,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   homonyme n'est jamais un point) ; une conquête ou une étendue garde la carte entière. Même année et aucun autre lieu dit : la caméra reste sur place.
   Le nom d'un territoire n'a pas de pastille de ville (`histoire.place_du_nom`). Un combat sans lieu connu n'est pas dessiné sur la carte.
 - **Et si** : le phénomène est DESSINÉ (`robot/schemas.py` + `rendu/schemas.js`), pas des mots géants ; 6 repères de temps au plus.
+  Une phrase ajoutée pour la durée raconte une conséquence du scénario (`controle.hors_du_scenario`), jamais une fiche technique.
 - **Grandes scènes** (`robot/spectacle.py` choisit, `robot/rendu/spectacle.js` dessine) : bataille, volcan (4 vues : rouge, jour, pluie de
   pierres, pin), séisme, galères, fouilles, moulage, océan, ville qui pousse, tunnel du temps (Histoire) ; Lune, Soleil qui s'éteint, descente au fond de l'océan (Et si, 55 % des phrases au plus). Une scène n'est posée QUE si la
   phrase la nomme et si l'époque et le peuple conviennent (pas de fantassins chez les Mongols, pas de voiliers avant 1400, pas de Colisée

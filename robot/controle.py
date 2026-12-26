@@ -349,11 +349,22 @@ def place_ajout(a, ph):
     return max(1, min(len(ph) - 1, k))
 
 
-def controle_texte_ajout(script, articles, journal=print):
+def hors_du_scenario(phrase):
+    """(26/12, Lune : « La gravité à la surface de la Lune est de 1,62 m/s² » au milieu de sa disparition) dans un « Et si… ? », une
+    phrase ajoutée raconte une CONSÉQUENCE : au conditionnel, ou « sans… »."""
+    from .chronologie import au_conditionnel, mots
+    return not (any(au_conditionnel(m) for m in mots(phrase)) or re.search(r"\b(?:sans|si|serait|aurait|seraient|auraient)\b", str(phrase), re.I))
+
+
+def controle_texte_ajout(script, articles, journal=print, strict=True):
     """Ajoute 2 à 4 phrases de faits (pour une vidéo trop courte), sans toucher aux autres."""
     ph = script["phrases"]
     texte = "TEXTE :\n" + "\n".join(f"{k}. {p['ecrit']}" for k, p in enumerate(ph))
     texte += "\n\nÀ CORRIGER :\n- AJOUTER 2 à 4 phrases de faits : la vidéo fait moins d'1 minute"
+    et_si = script.get("format") == "et_si"
+    if et_si:
+        texte += (f"\n- SUJET : {script.get('titre')}. Chaque phrase ajoutée raconte une CONSÉQUENCE de ce scénario, au conditionnel, à sa place dans "
+                  "l'ordre du temps ; jamais une fiche technique (masse, gravité, distance d'aujourd'hui)")
     from .ecrire import _articles_texte                # (15/12, F) chaque section des pages a sa place
     texte += "\n\nARTICLES :\n" + _articles_texte(articles, 12000)
     d, _ = ia.demander_json(CONSIGNE_REECRIRE, texte, temperature=0.5, journal=journal, grand=True)
@@ -367,6 +378,9 @@ def controle_texte_ajout(script, articles, journal=print):
             a = dict(ecrit=a)
         if isinstance(a, dict) and not str(a.get("voix") or "").strip():
             a["voix"] = str(a.get("ecrit") or a.get("texte") or "")   # (20/12, Yellowstone : ajouts sans « voix » = 0 ajouté)
+        if et_si and strict and isinstance(a, dict) and hors_du_scenario(a.get("ecrit") or a.get("voix")):
+            journal(f"  ajout écarté (hors du scénario) : « {str(a.get('ecrit') or a.get('voix'))[:90]} »")
+            continue
         if isinstance(a, dict) and str(a.get("voix") or "").strip() and not phrase_absurde(str(a.get("ecrit") or a["voix"])) \
                 and len(re.findall(r"[A-Za-zÀ-ÿ]{2,}", str(a.get("ecrit") or a["voix"]))) >= 5:
             commun.inserer_phrase(script, place_ajout(a, ph), dict(voix=nombres.dire_les_nombres(str(a["voix"])), ecrit=nombres.en_chiffres(str(a.get("ecrit") or a["voix"])),

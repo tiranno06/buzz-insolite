@@ -34,6 +34,16 @@ def mots(t):
     return re.findall(r"[A-Za-zÀ-ÿ]+", str(t or "").replace("’", "'"))
 
 
+# (26/12, Lune) « déréglerait », « commencerait » : au conditionnel, bien des verbes manquent dans Lexique ; aucun nom ne finit ainsi
+CONDITIONNEL = re.compile(r"(?:er|ir|dr|tr|vr|ur|pr|oir)(?:ait|aient)$")
+PAS_CONDITIONNEL = re.compile(r"(?:trait|souverait)s?$")
+
+
+def au_conditionnel(mot):
+    m = str(mot or "").lower()
+    return len(m) >= 6 and bool(CONDITIONNEL.search(m)) and not PAS_CONDITIONNEL.search(m)
+
+
 def a_un_verbe(phrase):
     """Vrai si la phrase a un verbe CONJUGUÉ (Lexique) ; une forme qui est aussi un nom (« règne », « attaque ») ne compte
     pas quand un déterminant la précède (« sous le règne de… »). Sans dictionnaire : on ne juge pas (vrai)."""
@@ -42,6 +52,8 @@ def a_un_verbe(phrase):
     if not V:
         return True
     ms = [m.lower() for m in mots(phrase)]
+    if any(au_conditionnel(m) for m in ms):
+        return True
     for i, m in enumerate(ms):
         if m in V and (len(m) >= 2 or m == "a"):     # (12/12, r3) « a bâti » : « a » seul est un verbe
             avant = ms[i - 1] if i else ""

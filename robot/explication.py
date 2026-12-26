@@ -374,9 +374,9 @@ def _nettoyer(pl, forme):
 def verbe_conjugue(m):
     """(20/12) « PROJETTE », « DÉTECTE » : forme conjuguée d'un verbe (Lexique) qui n'est pas aussi un nom ou un adjectif."""
     from .phonetique import verbes
-    from .chronologie import _nature
+    from .chronologie import _nature, au_conditionnel
     w = str(m).lower()
-    return w in verbes() and _nature(w) in ("", "VER", "AUX")
+    return au_conditionnel(w) or w in verbes() and _nature(w) in ("", "VER", "AUX")
 
 
 def chiffre_a_montrer(texte):
@@ -1008,7 +1008,7 @@ def infos_propres(infos, phrase):
     return out
 
 
-NOMBRE_UNITE = re.compile(r"(?<![\d,])-?(?:\d{1,3}(?:[\s\u202f\u00a0]\d{3})+|\d+)(?:[.,]\d+)?\s*(?:%|°\s?C|°|km[²³]?|m[²³]?\b|kg|t\b|"
+NOMBRE_UNITE = re.compile(r"(?<![\d,])-?(?:\d{1,3}(?:[\s\u202f\u00a0]\d{3})+|\d+)(?:[.,]\d+)?\s*(?:%|°\s?C(?![a-zà-ÿ])|°|km[²³]?|m[²³]?\b|kg|t\b|"
                           r"millions?|milliards?)?", re.I)
 
 
@@ -1347,7 +1347,8 @@ def realiser(script, articles=None, journal=print):
             rr, fournisseur = ia.demander_json(CONSIGNE, demande, temperature=0.3, max_tokens=3500, journal=lambda *a: None, grand=True)
             r = r or rr
             brut = rr.get("planches") or []
-            journal(f"  🎞️ motion design plein écran : {len(brut)} planche(s) proposée(s) ({fournisseur})")
+            journal(f"  🎞️ motion design plein écran : {len(brut)} planche(s) proposée(s) ({fournisseur})"
+                    + ("" if brut else f" — réponse reçue : {str(rr)[:160]}"))
         except Exception as e:
             journal(f"  🎞️ motion design plein écran : IA indisponible ({str(e)[:60]}), planches d'après le texte")
             break

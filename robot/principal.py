@@ -276,12 +276,12 @@ def verrouiller_texte(script, articles_, format_, journal=print):
             break
         if len(script["phrases"]) == n0 and regles.repetitions(script["phrases"]) == reps:
             break                                        # redite gardée (phrase protégée) : on n'insiste pas
-    for _ in range(3):
+    for essai_ in range(3):
         if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation():
             break
         avant = len(script["phrases"])
         try:
-            controle.controle_texte_ajout(script, articles_, journal)
+            controle.controle_texte_ajout(script, articles_, journal, strict=essai_ < 2)
         except ia.AucuneIA:
             break
         except Exception as e:                           # réponse illisible : nouvel essai au tour suivant

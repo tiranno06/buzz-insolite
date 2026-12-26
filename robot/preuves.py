@@ -33,6 +33,7 @@ CONSIGNE = """Tu es un vérificateur de faits très strict. Pour chaque PHRASE d
   nuancé) ;
 - "absente" : les passages ne parlent pas de ce fait (ni pour, ni contre).
 Une conséquence HYPOTHÉTIQUE d'un « Et si… ? » au conditionnel est « soutenue » si elle s'appuie sur un fait des passages.
+Un pourcentage garde sa BASE : « 40 % de la marée due à la Lune » n'est pas « 40 % de la marée totale » ; la correction dit de quoi.
 Pour "contredite", donne "correction" : la MÊME phrase corrigée d'après les passages, une seule phrase, même longueur,
 tutoiement, sans aucun fait absent des passages.
 Réponds en JSON : {"phrases": [{"n": numéro, "verdict": "soutenue|contredite|absente", "raison": "courte",

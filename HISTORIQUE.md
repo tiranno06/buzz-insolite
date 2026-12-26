@@ -2816,3 +2816,8 @@ L'auteur trouvait les styles trop sages (« plus spectaculaires et qui tiendraie
   à la source (`tests/test_cannes_25_12.py`) : question dite DEUX fois (« est-elle » pas reconnu comme une question) ; l'encerclement, moment clé, pas
   montré ; pastilles « ROME » et « CARTHAGE » en mer (milieu du territoire) ; boucliers de la bataille au Sahara (milieu de la carte) et sur « après la
   défaite » ; « prépare une double enveloppe qui va » coupé ; couverture « CHOC » ; l'accroche choisie par le lecteur perdue à la réécriture.
+- Lune (26/12, 66 s, 90/100, 50 min : IA saturées ; voix sur 3 machines 426 s, dessin 214 s). Défauts, corrigés à la source (`tests/test_lune_26_12.py`) :
+  « 23,44 °C » (« 23,44° commencerait » : le « c » du mot lu comme Celsius, et « OMMENCERAIT » amputé) ; verbes au conditionnel absents de Lexique
+  (« déréglerait » : fausse alerte « sans verbe », `chronologie.au_conditionnel`) ; mots géants (« GRAVITATIONNELLE ») au lieu de dessins : règles de
+  `schemas.py` élargies, scène « jour » (horloge) et climat instable ; « 1 % » avec un anneau plein ; texte trop court comblé par la gravité de la Lune
+  d'aujourd'hui (`controle.hors_du_scenario`). Un tiers « corrigé » en 40 % : les sources disent 40 % de la marée LUNAIRE (consigne de `preuves.py`).
