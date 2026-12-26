@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-26T11:11:25+01:00",
+   "niveau": "info",
+   "texte": "▶️ 2 création(s) en attente lancée(s) (IA disponibles : groq, gemini, openrouter ; voient : gemini)."
+  },
+  {
    "date": "2026-12-26T10:56:04+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova · 2/2 vidéos publiables du 1er coup (100%, objectif 80%)"
