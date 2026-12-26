@@ -77,10 +77,52 @@ def battements(fichier):
 PAUSE_CHAPITRE = 0.4   # (12/12, « trop mou » : 0,7 → 0,4) silence avant un nouveau chapitre d'une vidéo d'histoire / « Et si »
 
 
+# ------------------------------------------------------------------ du relief : un silence, la musique monte, le moment fort tombe
+MOMENT_FORT = re.compile(r"\bpérissent|\bpérit\b|carnage|massacr|\bmeur(?:t|ent)\b|tombe mort|\btuée?s?\b|assassin|empoisonn|\btrahi|poignard|"
+                         r"projette|explos|engloutit|\brecouvre|ensevelit|s['’](?:effondr|éteind|arrêterai|embras)|\bdétrui|\brase(?:nt)?\b|incendi|"
+                         r"anéanti|\bdisparaî|\bécras(?:e|ent)\b|s['’]empare|\bencercl|chaoti|extinction|glaciale?|gèler", re.I)
+SILENCE_FORT = 0.6       # silence juste avant un moment fort
+MUSIQUE_FORTE = 2.2      # la musique monte jusque-là dans ce silence, puis redescend sous la voix
+VOIX_FORTE = 1.15        # la voix appuie un peu (+1,2 dB)
+
+
+def moments_forts(phrases, maxi=2):
+    """(26/12, volume presque plat dans toutes les vidéos) les 2 phrases les plus fortes du récit, éloignées l'une de l'autre ; jamais
+    l'accroche, la promesse, la conclusion ni la question."""
+    notes = []
+    for i, p in enumerate(phrases):
+        if not 3 <= i < len(phrases) - 2 or not p.get("ecrit"):
+            continue
+        e = p["ecrit"]
+        n = len({m.lower()[:6] for m in MOMENT_FORT.findall(e)})
+        if n:                                            # un grand nombre, un superlatif ou le cœur du récit pèsent plus
+            n += bool(re.search(r"\d\s\d{3}|\bmillions?\b|\bmilliards?\b", e)) + bool(re.search(r"sans précédent|jamais|dévasta|mortel|extrême|trente", e, re.I))
+            notes.append((-n, abs(i / len(phrases) - 0.6), i))
+    out = []
+    for _n, _d, i in sorted(notes):
+        if len(out) < maxi and all(abs(i - j) >= 4 for j in out):
+            out.append(i)
+    return sorted(out)
+
+
+def _relief(phrases, debuts):
+    """(volume de la musique, volume de la voix) selon l'instant, en langage ffmpeg ; « » s'il n'y a pas de moment fort."""
+    mus, vx = [], []
+    for i in moments_forts(phrases):
+        d = float(debuts[i])
+        vide = d - float(phrases[i - 1].get("_pause") or 0.1)
+        # monte pendant 1,2 s avant la fin de la phrase d'avant, pleine dans le silence, redescend en 0,9 s sous la voix
+        mus.append(f"{MUSIQUE_FORTE - 1:.2f}*clip(min((t-{vide - 1.2:.2f})/1.4,({d + 0.9:.2f}-t)/0.9),0,1)")
+        f = d + float(phrases[i].get("duree") or 3)
+        vx.append(f"{VOIX_FORTE - 1:.2f}*clip(min((t-{d - 0.1:.2f})/0.1,({f + 0.1:.2f}-t)/0.1),0,1)")
+    return ("1+" + "+".join(mus), "1+" + "+".join(vx)) if mus else ("", "")
+
+
 def caler_pauses(phrases, temps, pause=0.12, mini=0.06, maxi=0.3):   # (12/12, « trop mou » : 0,18 → 0,12)
     """Durée du silence après chaque phrase pour que l'écran suivant commence sur un temps de la musique (entre `mini` et
     `maxi` s de silence ; sinon la pause habituelle). Écrit p["_pause"]."""
     t = 0.0
+    forts = set(moments_forts(phrases))
     for k, p in enumerate(phrases):
         fin = t + p["duree"]
         p["_pause"] = pause
@@ -101,6 +143,10 @@ def caler_pauses(phrases, temps, pause=0.12, mini=0.06, maxi=0.3):   # (12/12, �
                 voulu = max(voulu, pause + plus)
                 lo, hi = voulu - 0.1, voulu + 0.15
                 p["_pause"] = voulu
+        if k + 1 in forts:                               # (26/12) le silence qui précède un moment fort
+            voulu = max(voulu, SILENCE_FORT)
+            lo, hi = voulu - 0.12, voulu + 0.15
+            p["_pause"] = voulu
         if temps:
             bons = [b - fin for b in temps if lo <= b - fin <= hi]
             if bons:
@@ -228,7 +274,10 @@ def mixer(voix, phrases, debuts, total, humeur, sortie, avec_musique=True, forma
     """Fabrique la bande son complète (wav stéréo 44,1 kHz). `effets` = bruitages des reconstitutions 3D
     [{son, t, duree?}] (choc, explosion, débris, feu, sirène : sons/reconstitution, CC0), sous la voix."""
     entrees = ["-i", voix]
-    filtres = ["[0:a]aformat=channel_layouts=stereo,aresample=44100,apad,volume=1.5,asplit=2[vx][cle]"]
+    monte, appuie = _relief(phrases, debuts) if len(debuts or []) == len(phrases) else ("", "")
+    monte = f",volume='{monte}':eval=frame" if monte else ""
+    appuie = f",volume='{appuie}':eval=frame" if appuie else ""
+    filtres = [f"[0:a]aformat=channel_layouts=stereo,aresample=44100,apad,volume=1.5{appuie},asplit=2[vx][cle]"]
     melange = ["[vx]"]
     n = 1
     segments = avec_musique if isinstance(avec_musique, list) and avec_musique else None
@@ -236,13 +285,13 @@ def mixer(voix, phrases, debuts, total, humeur, sortie, avec_musique=True, forma
     if segments:                                   # (18/12, P7) plusieurs ambiances, fondus enchaînés
         e, f = _filtres_musique(segments, n, total)
         entrees += e; filtres += f
-        filtres.append("[mus0][cle]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[mus]")
+        filtres.append(f"[mus0][cle]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400{monte}[mus]")
         melange.append("[mus]"); n += len(segments)
     elif m:
         entrees += ["-stream_loop", "-1", "-i", m]
         filtres.append(f"[{n}:a]aformat=channel_layouts=stereo,aresample=44100,volume=0.10,"
                        f"afade=t=in:d=1.0,afade=t=out:st={max(0, total - 2.0):.2f}:d=2.0[mus0]")
-        filtres.append("[mus0][cle]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[mus]")
+        filtres.append(f"[mus0][cle]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400{monte}[mus]")
         melange.append("[mus]"); n += 1
     if not segments and not m:
         filtres[0] = filtres[0].replace(",asplit=2[vx][cle]", "[vx]")

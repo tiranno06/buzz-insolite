@@ -416,8 +416,8 @@ const PLANCHES = {
   },
   mot(cx, pl, t) {                                     // les mots forts de la phrase, en très grand, un par un
     const mots = (pl.mots || []).slice(0, 3), n = mots.length, zoom = 1 + 0.05 * Math.sin(t * 0.6);
-    if (pl.emoji) { cx.font = `200px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 0, 0.3));
-      cx.fillText(pl.emoji, W / 2, Y - 260 + Math.sin(t * 1.6) * 10); cx.globalAlpha = 1; }
+    if (pl.emoji) { cx.font = `160px ${EMOJI}`; cx.textAlign = "center"; cx.fillStyle = "#fff"; cx.globalAlpha = borne(prog(t, 0, 0.3));
+      cx.fillText(pl.emoji, W / 2, Y - 225 + Math.sin(t * 1.6) * 10); cx.globalAlpha = 1; }
     cx.save(); cx.translate(W / 2, Y); cx.scale(zoom, zoom);
     mots.forEach((m, i) => {
       const a0 = At(pl, `mots.${i}`, 0.2 + i * 0.7); if (t < a0) return;
@@ -439,7 +439,10 @@ const PLANCHES = {
     // 0,5 s avant la fin de sa planche, même s'il est long ou qu'il arrive tard
     if (pl.sous) { const a0 = Math.min(At(pl, "sous", 0.8), Math.max(0, (Number(pl.duree) || 99) - 1.4)), s = String(pl.sous),
       nn = Math.floor(s.length * borne(prog(t, a0, finCompte(pl, a0, Math.max(0.6, s.length * 0.04)))));
-      if (t >= a0) { cx.font = "800 42px Poppins"; lignesDe(cx, s.slice(0, nn).toUpperCase(), W - 200).slice(0, 2).forEach((l, i) => texte(cx, l, W / 2, Y + 300 + i * 50, 42, 800, "rgba(255,255,255,.9)")); } }
+      if (t >= a0) {
+        let c = 42; cx.font = `800 ${c}px Poppins`;          // (26/12, Lune : « …EXTRÊMES À TRÈS LONG ») deux lignes au plus, sans jamais couper la fin
+        while (c > 28 && lignesDe(cx, s.toUpperCase(), W - 200).length > 2) cx.font = `800 ${--c}px Poppins`;
+        lignesDe(cx, s.slice(0, nn).toUpperCase(), W - 200).slice(0, 2).forEach((l, i) => texte(cx, l, W / 2, Y + 300 + i * 50, c, 800, "rgba(255,255,255,.9)")); } }
   },
   question(cx, pl, t) {},
 };
@@ -464,7 +467,7 @@ function voileCalque(cx, t, pl) {
 // le passage d'une planche à l'autre
 const TRANSITIONS = ["glisse", "zoom", "monte", "rideau"];
 export const explication = async (sc, couche) => {
-  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; const cx = cv.getContext("2d");
+  const cv = el("canvas", "", couche); cv.width = W; cv.height = H; cv.dataset.planche = "1"; const cx = cv.getContext("2d");
   const r = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(41);
   const points = Array.from({ length: 110 }, () => [r() * W, r() * H, 1.5 + r() * 4, r()]);
   const planches = sc.planches || [];
@@ -503,6 +506,7 @@ export const explication = async (sc, couche) => {
       const k = 1 + punch + 0.035 * bat + 0.13 * ease.douce(borne(tl / dur)) + (mode === "zoom" ? 0.35 * (1 - ent) + 0.5 * sor : 0);
       const dx = Math.sin(tl * 0.7 + i * 1.7) * 30 + (mode === "glisse" ? (1 - ent) * 160 - sor * 220 : 0);
       const dy = Math.cos(tl * 0.6 + i) * 20 + (mode === "monte" ? (1 - ent) * 160 - sor * 140 : 0);
+      if (pl.serre) { cx.translate(W / 2 + pl.serre.dx, Y); cx.scale(pl.serre.k, pl.serre.k); cx.translate(-W / 2, -Y); }   // (26/12) mesurée trop large : tient à gauche des boutons de TikTok (chevauchements.resserrer)
       cx.translate(W / 2 + dx, Y + dy); cx.scale(k, k); cx.translate(-W / 2, -Y);
       if (pl.forme === "schema") schema(cx, pl, tl);
       else if (PLANCHES[pl.forme]) PLANCHES[pl.forme](cx, pl, tl);

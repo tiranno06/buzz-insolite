@@ -455,6 +455,85 @@ def en_memoire(p, nom_voix, vitesse, memoire):
         json.dump({"duree": p["duree"], "mots": p["mots"], "texte": p["voix"]}, f, ensure_ascii=False)
 
 
+# ------------------------------------------------------------------ même vitesse d'une phrase à l'autre
+ECART, ACCELERE, RALENTI = 0.07, 1.22, 0.82          # écart toléré ; réglage le plus fort, sans abîmer la voix
+
+
+def syllabes(texte):
+    """Syllabes dites (nombres en lettres), « e » muet de fin de mot non compté."""
+    from . import nombres
+    n = 0
+    for m in re.findall(r"[a-zà-ÿœæ]+", nombres.dire_les_nombres(str(texte or "")).lower()):
+        k = len(re.findall(r"[aeiouyàâäéèêëîïôöûüùœæ]+", m))
+        if k > 1 and re.search(r"[^aeiouyéèêàâîôû](?:e|es)$", m):
+            k -= 1
+        n += k
+    return n
+
+
+def temps_parle(wav):
+    """Secondes où la voix parle vraiment (les respirations au milieu de la phrase ne comptent pas)."""
+    import wave
+    import numpy as np
+    with wave.open(wav) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)[::w.getnchannels()]
+        h = max(1, int(w.getframerate() * 0.02))
+    a = a[:len(a) // h * h].reshape(-1, h)
+    if not len(a):
+        return 0.0
+    e = np.sqrt((a ** 2).mean(axis=1)) + 1
+    return float((e > e.max() * 10 ** (-32 / 20)).sum() * 0.02)
+
+
+def facteurs_de_debit(debits, voulu=None):
+    """(26/12 : dans une même vidéo, des phrases allaient de 0,8 à 1,3 fois la vitesse normale) par quel facteur accélérer chaque
+    phrase pour qu'elle rejoigne la vitesse de la vidéo ; 1 = rien à faire. Un petit écart est gardé : la voix reste vivante."""
+    bons = sorted(d for d in debits if d)
+    if not voulu and len(bons) < 5:
+        return [1.0] * len(debits), None
+    voulu = voulu or bons[len(bons) // 2]
+    out = []
+    for d in debits:
+        r = d / voulu if d else 1.0
+        cible = min(1 + ECART, max(1 - ECART, r))
+        out.append(round(min(ACCELERE, max(RALENTI, cible / r)), 3) if abs(cible - r) > 0.01 else 1.0)
+    return out, voulu
+
+
+def regler_debit(phrases, journal=print, memoire=None):
+    """La même vitesse pour toute la vidéo. La vitesse de référence est rangée avec les voix (`memoire`) : une phrase refaite plus
+    tard, seule, est réglée sur les autres. Les voix en mémoire ne sont pas touchées (jamais réglées deux fois)."""
+    import json
+    f = os.path.join(memoire, "debit.txt") if memoire else ""
+    voulu = None
+    if len(phrases) < 8 and f and os.path.exists(f):
+        with open(f, encoding="utf-8") as fh:
+            voulu = float(json.load(fh))
+    debits = []
+    for p in phrases:
+        t, n = temps_parle(p["son"]), syllabes(p.get("ecrit") or p.get("voix"))
+        debits.append(n / t if t > 0.6 and n >= 6 and not p.get("_voix_defaut") else 0)
+    facteurs, voulu = facteurs_de_debit(debits, voulu)
+    if f and voulu and len(phrases) >= 8:
+        os.makedirs(memoire, exist_ok=True)
+        with open(f, "w", encoding="utf-8") as fh:
+            json.dump(round(voulu, 3), fh)
+    n = 0
+    for p, k in zip(phrases, facteurs):
+        if k == 1.0:
+            continue
+        regle = p["son"] + ".debit.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p["son"], "-af", f"atempo={k:.3f}", "-ar", "44100", "-c:a", "pcm_s16le", regle], check=True)
+        os.replace(regle, p["son"])
+        avant, p["duree"] = p["duree"], duree(p["son"])
+        r = p["duree"] / avant if avant else 1.0
+        p["mots"] = [(m[0], round(m[1] * r, 3), round(m[2] * r, 3)) for m in p.get("mots") or []]
+        n += 1
+    if n:
+        journal(f"  🗣️ vitesse de la voix : {n} phrase(s) réglée(s) sur la vitesse des autres")
+    return n
+
+
 def preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, memoire=None):
     """`memoire` : dossier des voix déjà réussies (même texte, même voix) : jamais refaites (demande de l'auteur du 24/11)."""
     # la voix lit le texte ÉCRIT (celui des sous-titres), converti par le robot (nombres accordés, sigles, unités) : la
@@ -475,6 +554,10 @@ def preparer(phrases, nom_voix, vitesse, journal=print, suivi=None, memoire=None
         nom_voix = _preparer(reste, nom_voix, vitesse, journal, suivi)
         for p in reste:
             en_memoire(p, nom_voix, vitesse, memoire)
+    try:
+        regler_debit(phrases, journal, memoire)
+    except Exception as e:                               # une voix pas réglée vaut mieux que pas de voix
+        journal(f"  🗣️ vitesse de la voix non réglée ({str(e)[:80]})")
     return nom_voix
 
 

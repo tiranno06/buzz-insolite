@@ -1227,6 +1227,8 @@ window.charger = async sb => {
     const suivant = SCENES.slice(i + 1).find(x => BASES.has(x.sc.type));
     s.finDecor = suivant ? suivant.sc.debut : DUREE;
   });
+  // (26/12, Terre : légende écrite dans une police de secours) un canvas n'attend pas sa police : toutes sont chargées avant la 1re image
+  await Promise.all([500, 600, 700, 800, 900].map(g => document.fonts.load(`${g} 40px Poppins`, "Éàœ1")));
   await document.fonts.ready;
   emojisDeLaPage(document);                  // (12/12) pictogrammes de la page en 3D (Fluent Emoji)
   const ti = $("#titre");                    // gros titre : jamais plus de 2 lignes (il chevauchait les étiquettes)
@@ -1242,6 +1244,9 @@ window.rendre = t => {
   const aPlacer = [];
   const voileDecor = Math.max(0, ...SCENES.filter(s => !BASES.has(s.sc.type) && !s.sc.sans_voile && !["question", "suite", "calendrier", "motion", "globe"].includes(s.sc.type) && t >= s.sc.debut && t < s.sc.fin + FONDU)
     .map(s => Math.min(prog(t, s.sc.debut, FONDU), 1 - prog(t, s.sc.fin, FONDU))));
+  // (26/12, Cannes : « ROME » écrit à travers « HANNIBAL ») noms de la carte cachés tant qu'une planche est posée dessus
+  document.documentElement.toggleAttribute("data-planche",
+    SCENES.some(s => s.sc.type === "calque" && t >= s.sc.debut + 0.12 && t < s.sc.fin + 0.1));
   SCENES.forEach(({ sc, couche, dessiner, etiqs, finDecor }, i) => {
     const base = BASES.has(sc.type), fin = base ? finDecor : sc.fin, visible = t >= sc.debut - 0.001 && t < fin + FONDU;
     couche.style.display = visible ? "block" : "none";

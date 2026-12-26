@@ -37,8 +37,8 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
 - Phrase 0 = L'ACCROCHE : le fait le plus étonnant du sujet, en 10 mots au plus, phrase COMPLÈTE (sujet + verbe conjugué),
   SANS date (« Un berger de la steppe a bâti le plus grand empire de l'histoire. »). Elle a "temps": 1 et "annee": null.
   Elle doit CHOQUER ou intriguer dès la 1re seconde : un contraste fou, un chiffre énorme, un destin incroyable.
-- Phrase 1 = LA PROMESSE, sans date (« Et tout commence par <un fait vrai de CE sujet>. ») : elle donne envie de
-  rester jusqu'au bout ; "temps": 1, "annee": null.
+- Phrase 1 = LA PROMESSE, sans date : elle donne envie de rester jusqu'au bout. Suis la FAÇON DE RACONTER donnée avec le
+  sujet ; jamais « Et tout commence… » ; "temps": 1, "annee": null.
   (18/12) Cette promesse DOIT être TENUE par la suite du récit (si elle annonce un exilé, on voit cet exilé
   devenir le héros) : une promesse oubliée = faute.
 - BOUCLES DE CURIOSITÉ : toutes les 4 à 5 phrases, une phrase AFFIRMATIVE ouvre une attente (« Mais personne ne voit venir
@@ -47,8 +47,8 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
 - Donne aussi "accroches_possibles" : 3 AUTRES accroches pour la phrase 0 (même règles : 10 mots au plus, sans date,
   phrase complète), chacune avec un angle différent : un CONTRASTE fou, un CHIFFRE énorme, un MYSTÈRE.
 - RYTHME TIKTOK (l'auteur trouvait les vidéos « trop mornes, on s'endort ») : phrases COURTES et percutantes, verbes
-  d'action forts (écrase, rase, fonce, trahit, s'effondre), un rebondissement toutes les 3 phrases (« Mais », « Sauf que »,
-  « Pourtant »), des contrastes, de l'enjeu (qui gagne, qui perd, ce que ça coûte). Jamais de phrase molle ni
+  d'action forts (écrase, rase, fonce, trahit, s'effondre), un rebondissement toutes les 3 phrases : c'est le FAIT qui surprend,
+  pas un petit mot (3 phrases au plus commencent par « Mais », « Alors », « Pourtant » ou « Sauf que »), des contrastes, de l'enjeu (qui gagne, qui perd, ce que ça coûte). Jamais de phrase molle ni
   administrative (« laisse un héritage durable de… »). Le spectateur doit sentir la tension monter jusqu'à l'apogée.
 - Ensuite le récit est STRICTEMENT dans l'ordre du temps : chaque phrase (sauf la question) a "annee" = l'année de ce qu'elle
   raconte (nombre ; négatif avant Jésus-Christ) ; les années ne reculent JAMAIS d'une phrase à la suivante. Dans le TEXTE
@@ -66,7 +66,7 @@ RÈGLES (chacune est vérifiée ensuite, une faute = tout le texte à réécrire
   fourchette reste une fourchette (« entre 1 et 2 millions », jamais « 2 millions »).
 - Les noms en français usuel (Gengis Khan, Kubilaï Khan, Pékin, Samarcande, Bagdad) ; explique en 3 mots qui est une
   personne la première fois (« son petit-fils Kubilaï »).
-- Mots simples, phrases qui s'enchaînent (« Mais », « Alors », « Pourtant »), tutoiement quand tu parles au spectateur.
+- Mots simples, compris à la première écoute par un enfant de 12 ans, phrases qui s'enchaînent, tutoiement quand tu parles au spectateur.
 - 13 à 15 phrases en tout, la dernière = la question qui fait débattre + « Dis-le en commentaire ! » ("temps": 5,
   "annee": null). La question porte sur CE sujet, phrase FRANÇAISE complète (« La chute fut-elle brutale ou lente ? », jamais « brutale
   ou transformation lente ») ; tutoiement partout (accroche, question, description).
@@ -104,7 +104,10 @@ RÈGLES (vérifiées ensuite, une faute = tout le texte à réécrire) :
 - JAMAIS « selon les scientifiques », « d'après les modèles », « selon les experts » : ça ne prouve rien. Si c'est
   important, nomme QUI (« selon l'Institut d'études géologiques des États-Unis ») ; jamais « Wikipédia dit ».
 - Chaque chiffre garde sa portée exacte dans la source (« 1 000 km³ » d'UNE éruption passée n'est pas une prévision).
-- Chaque phrase : un fait, sujet + verbe conjugué, 7 à 20 mots ; chaque idée une seule fois.
+- Chaque phrase : un fait, sujet + verbe conjugué, 7 à 18 mots ; chaque idée une seule fois (un même phénomène n'est expliqué
+  que dans UNE phrase, jamais redit avec d'autres mots).
+- MOTS SIMPLES : un enfant de 12 ans comprend à la première écoute. Jamais un mot de cours (« déviation inertielle », « gravité
+  effective », « énergie cinétique », « plasticité ») ni une unité de physique (m/s²) : dis ce qu'on verrait ou sentirait.
 - 12 à 14 phrases, la dernière = une question au spectateur + « Dis-le en commentaire ! ».
 - TUTOIEMENT partout, y compris dans l'accroche, la question et la description (« Imagine », « Penses-tu », jamais
   « Imaginez », « Pensez-vous ») ; la description parle du sujet, jamais de la vidéo (ni « motion design », ni durée).
@@ -136,7 +139,7 @@ dit la voix, phrase par phrase). Lis-le EN ENTIER, comme si tu regardais la vid�
 l'accroche donne-t-elle envie de rester DÈS LA 1re SECONDE ? y a-t-il de la tension, des rebondissements, du rythme, ou
 est-ce mou, scolaire, ennuyeux (une phrase molle ou administrative = une remarque) ? l'histoire est-elle dans l'ordre, claire, facile à suivre, captivante jusqu'au
 bout ? chaque phrase est-elle juste, complète, utile ? un nom arrive-t-il sans qu'on sache qui c'est ? y a-t-il une redite,
-une phrase cassée, une phrase qui parle des sources ?
+une phrase cassée, une phrase qui parle des sources, un mot trop savant pour un enfant de 12 ans ?
 (18/12) La PROMESSE de la phrase 1 est-elle TENUE par la suite ? S'il y a des « accroches possibles », laquelle te ferait
 le plus rester (0 = celle du texte) ?
 Réponds en JSON : {"note": nombre de 0 à 10, "points_forts": ["..."], "a_ameliorer": [{"phrase": numéro ou null,
@@ -169,6 +172,9 @@ def _entree(sujet, articles, dossier):
         ou = ("la phrase 1, juste après la question" if str(sujet.get("titre") or "").startswith("Et si") else "la phrase 0")
         t += (f"ACCROCHE PRÉPARÉE (à reprendre mot pour mot comme {ou}, sauf si les SOURCES la contredisent) : "
               f"« {sujet['accroche']} »\n")
+    from . import style_recit as SR                   # (26/12) des vidéos qui ne se ressemblent pas
+    facon = SR.consigne(sujet, "et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire")
+    t += facon + "\n" if facon else ""
     if sujet.get("debut") is not None:
         t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
     from . import faits as FT                         # (26/12) les faits d'abord : l'IA écrit avec la liste des faits prouvés
@@ -250,7 +256,7 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
     if dossier:
         d["_dossier"] = dossier
     script = normaliser(_completer(d, format_), sujet, format_, qui, journal)
-    script["_recit"] = {"auteur": qui, "tours": [], "lecture": None}
+    script["_recit"] = {"auteur": qui, "tours": [], "lecture": None, "facon": sujet.get("facon")}
     # (22/12) `normaliser` ne garde que ses propres champs : les autres accroches étaient PERDUES, le lecteur n'en a jamais vu
     script["accroches_possibles"] = [str(a) for a in d.get("accroches_possibles") or [] if str(a).strip()][:3]
     if format_ == "histoire" and sujet.get("accroche") and script["phrases"][0]["ecrit"].rstrip(".!") != sujet["accroche"].rstrip(".!"):
@@ -535,7 +541,7 @@ def ameliorer(script, sujet, articles, format_, journal=print, tours=None, budge
 
 
 def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budget_s=None):
-    from . import chronologie as CH, faits as FT
+    from . import chronologie as CH, faits as FT, style_recit as SR
     import time
     meilleur, meilleur_score, debut = script, None, time.time()
     # (22/12) la marque n'était JAMAIS effacée : après UNE réécriture manquée, le « nouvel essai » de principal.texte_niche ne
@@ -546,7 +552,8 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
             journal(f"  ⏱️ mode rapide : {budget_s // 60} min de relecture atteintes, la meilleure version est gardée")
             break
         _dates(script, sujet, journal)
-        regles = CH.problemes(script, articles, format_) + FT.problemes(script)
+        style = SR.problemes(script)
+        regles = CH.problemes(script, articles, format_) + FT.problemes(script) + style
         qui_verif, faits, lecture = examiner(script, articles, journal)
         script.setdefault("_recit", {})["verifie_par"] = qui_verif
         if lecture and lecture.get("accroche_nouvelle"):
@@ -555,11 +562,13 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         script["_fautes"] = _avec_phrase(script, faits)
         note = (lecture or {}).get("note")
         graves = [p for p in regles if p["grave"]] + [f for f in faits if f["type"] in FAUTES_GRAVES]
-        score = (len(graves), -(note or 0))
+        score = (len(graves), 0.5 * len(style) - (note or 0))
         if meilleur_score is None or score < meilleur_score:
             meilleur, meilleur_score = script, score
         script["_recit"].setdefault("tours", []).append(dict(regles=len(regles), fautes=len(faits), note=note))
-        if not graves and (note is None or note >= NOTE_MIN) and qui_verif:
+        # (26/12) mots savants, idée redite, moule déjà entendu : une réécriture au 1er tour, jamais une boucle
+        a_lisser = tour == 0 and (tours or TOURS) > 1 and (len(style) >= 2 or any(p["code"] == "desaccord" for p in style))
+        if not graves and (note is None or note >= NOTE_MIN) and qui_verif and not a_lisser:
             journal(f"  ✅ récit juste et agréable (tour {tour + 1}, note {note if note is not None else '?'}/10)")
             script["verifie"] = True
             return script
@@ -593,7 +602,7 @@ def _ameliorer(script, sujet, articles, format_, journal=print, tours=None, budg
         script["_recit"].update(verifie_par=relu, lecture=lecture)
         script["_fautes"] = _avec_phrase(script, faits)
     score = (len([p for p in regles if p["grave"]]) + len([f for f in faits if f["type"] in FAUTES_GRAVES]),
-             -(((script.get("_recit") or {}).get("lecture") or {}).get("note") or 0))
+             0.5 * len(SR.problemes(script)) - (((script.get("_recit") or {}).get("lecture") or {}).get("note") or 0))
     if meilleur_score is not None and meilleur_score < score:
         journal("  ↩️ la version précédente était meilleure : elle est gardée")
         script = meilleur

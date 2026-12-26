@@ -33,6 +33,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 ## Ce que l'auteur veut voir dans une vidéo
 - **Tout ce qui est dit est montré** ; une carte change toutes les 6,5 s au plus ; jamais un écran vide ou figé.
 - Accroche forte (10 mots au plus, sans date) qui tient sa promesse ; phrases de 6 à 15 mots, 13 à 15 phrases (« Et si » : 12 à 14) ;
+  **mots compris par un enfant de 12 ans, une idée expliquée une seule fois, et des vidéos qui ne se ressemblent pas** (`style_recit.py` : six
+  façons de raconter à tour de rôle, champ `facon` ; jamais « Et tout commence… » ; 3 chevilles « Mais / Alors / Sauf que » au plus) ;
   tutoiement ; UNE question, à la fin, dans sa propre phrase : « … ? Dis-le en commentaire ! ».
 - Récit dans l'ordre du temps (un siècle dit compte aussi ; l'année d'une comparaison ne compte pas) ; un fait dit une seule fois ; à l'écran,
   les nombres de plusieurs mots en chiffres (`nombres.en_chiffres`) ; jamais « selon Wikipédia » ni « selon les scientifiques ».
@@ -51,8 +53,11 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   phrase la nomme et si l'époque et le peuple conviennent (pas de fantassins chez les Mongols, pas de voiliers avant 1400, pas de Colisée
   avant l'an 80, encerclement seulement s'il est dit) ; jamais deux fois la même caméra ; la bataille du TITRE passe avant les autres ; sous la question, la vidéo revient à sa 1re image. Styles refusés par l'auteur : empire de feu, orage
   rouge, marbre, blocs, chute. Réglages : `video.spectacle`, `video.carte_style` (`espace` par défaut).
-- Textes jamais coupés, ni sous les boutons de TikTok (marge droite de 173 à 190 px), ni l'un sur l'autre.
-- Voix `qwen-epique` (vitesse 0,75 : plus PETIT = plus RAPIDE) ; musique discrète qui suit les chapitres ; ni bruitages « ding » ni woosh.
+- Textes jamais coupés, ni sous les boutons de TikTok (marge droite de 173 à 190 px), ni l'un sur l'autre : planches mesurées avant le dessin
+  et resserrées toutes seules (`chevauchements.resserrer`) ; noms de la carte cachés sous une planche ; un texte affiché est une idée
+  entière, sinon rien (`affichage.finir`). Couverture : une phrase entière et courte (`couverture.titre_couverture`).
+- Voix `qwen-epique` (vitesse 0,75 : plus PETIT = plus RAPIDE) ; même vitesse d'une phrase à l'autre (`voix.regler_debit`) ; musique discrète qui suit les
+  chapitres et monte dans le silence avant les 2 moments forts (`sons.moments_forts`) ; ni bruitages « ding » ni woosh.
 
 ## Comment une vidéo se fabrique (`robot/principal.py`, une étape ratée est refaite seule)
 1. **Sujet** : catalogue `niches.py` (accroches préparées dans `accroches.py`) ; après un changement, lancer `python -m robot.niches`.
@@ -60,11 +65,12 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 2. **Crédits des IA** (`credits.py`) avant de commencer ; sinon la création attend dans `garde.json` (« en_attente ») ; IA épuisées
    pour la journée = reprise après 9 h 05 (heure de Paris), à partir du brouillon gardé 7 jours (`brouillon.py`).
 3. **Articles** (`sources.py`) : pages Wikipédia entières ; `squelette.py` (événements marquants), `dossier.py`, `impact.py`, `inondation.py`.
-   **Les faits d'abord** (`faits.py`) : 12 à 26 faits, chacun avec la phrase EXACTE de la source (retrouvée sans IA, chiffres compris) ; trop
-   peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. **Gemma 4** (`gemma.py`, `gemma.yml`, 3 machines à part, sans clé
+   **Les faits d'abord** (`faits.py`) : 12 à 26 faits, chacun avec la phrase EXACTE de la source (retrouvée sans IA, chiffres compris) ; deux nombres
+   pour la même chose = un seul gardé (`faits.accorder`) ; trop peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. **Gemma 4** (`gemma.py`, `gemma.yml`, 3 machines à part, sans clé
    ni limite) les relève d'abord, ~15 min ; elle n'écrit JAMAIS le récit (pas assez bonne) ; absente ou en retard, les autres IA font tout. L'IA écrit avec cette liste, chaque phrase porte le n° de son fait.
 4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
-   le texte entier. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
+   le texte entier. Le style ne provoque
+   qu'UNE réécriture (`style_recit.problemes`, jamais grave), puis `simplifier`, `sans_redite` et `alleger` finissent. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
    `mesures.py` : un chiffre garde ce qu'il MESURE dans les sources ; `chronologie.etats_en_avance` : pas de « colonie » avant sa fondation.
    `preuves.py` : un fait dont les sources ne parlent pas est signalé (« à relire »), jamais remplacé par son contraire ni retiré ;
    un reproche dont l'extrait cité n'est pas dans les sources est ignoré. Puis `principal.prouver` → `faits.garantir` : une phrase

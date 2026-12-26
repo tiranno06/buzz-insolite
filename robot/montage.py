@@ -140,6 +140,12 @@ def monter_anime(script, dossier, sortie, suivi=None, avant_rendu=None, dessiner
         from . import chevauchements as CH
         from .commun import RACINE as _R
         rel = CH.relever(sb, CH.instants(sb, debuts), os.path.join(dossier, "boites"), _R)
+        for _ in range(2):                                # (26/12) réparé tout de suite, puis mesuré de nouveau
+            n = CH.resserrer(sb, rel)
+            if not n:
+                break
+            print(f"  🔲 {n} planche(s) trop large(s) : réduite(s) pour rester à gauche des boutons de TikTok")
+            rel = CH.relever(sb, CH.instants(sb, debuts), os.path.join(dossier, "boites"), _R)
         script["_chevauchements"] = [dict(d, phrase=CH.phrase_a(d["t"], debuts)) for d in CH.analyser(rel)]
         for d in script["_chevauchements"]:
             print(f"  🔲 {d['detail']} (à {d['t']:.1f} s)")

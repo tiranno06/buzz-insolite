@@ -253,6 +253,62 @@ def juger(faits, journal=print, exclure=(), demander=None):
     return [f for i, f in enumerate(faits) if i not in faux]
 
 
+# (26/12, Magellan : 35, 18 et 5 survivants, tous écrits dans Wikipédia mais qui ne comptent pas les mêmes gens) deux nombres
+# différents pour ce qui sonne pareil : le spectateur croit à une erreur
+SENS = {"survivants": r"\bsurviv|\brescap|\b(?:hommes|marins|personnes|membres)\b.*\b(?:reviennent|rentrent|parviennent|bouclent|regagnent)",
+        "morts": r"\bmort|\bperi|\bmeur|\btue|\bvictime"}
+GENS = r"(?:\s+(?:\w+\s+)?(?:hommes?|marins?|personnes?|membres?|survivants?|rescapes?|morts?|victimes?|legionnaires?|soldats?|habitants?|ames))"
+
+CONSIGNE_ACCORD = """Dans une vidéo, ces paires de faits donnent deux nombres différents. Pour chaque paire : un spectateur qui entend les deux
+croira-t-il à une contradiction (même chose comptée, même moment) ? Réponds en JSON : {"paires": [{"n": numéro, "contradiction": true}]}"""
+
+
+def _compte(fait):
+    """{sens: nombre de personnes} dit par une phrase."""
+    t = plat(fait)
+    t = re.sub(r"\b(" + "|".join(EN_LETTRES) + r")\b(?=" + GENS + ")", lambda m: str(EN_LETTRES[m.group(1)]), t)
+    t = re.sub(r"(?<=\d)[\s.](?=\d{3}\b)", "", t)
+    m = re.search(r"(?<![\d,])(\d+)" + GENS, t)
+    return {s: int(m.group(1)) for s, motif in SENS.items() if re.search(motif, t)} if m else {}
+
+
+def desaccords(faits):
+    """[(a, b, sens)] : deux phrases qui donnent un nombre différent pour la même chose, à la même époque."""
+    out, L = [], [(_compte(f.get("fait")), f.get("annee")) for f in faits]
+    for b in range(len(L)):
+        for a in range(b):
+            for s in L[a][0]:
+                x, y = L[a][0][s], L[b][0].get(s)
+                proches = L[a][1] is None or L[b][1] is None or abs(L[a][1] - L[b][1]) <= 1
+                if s == "morts" and L[a][1] != L[b][1]:
+                    proches = False                       # deux drames différents ont chacun leur bilan
+                if y is not None and x != y and proches:
+                    out.append((a, b, s))
+    return out
+
+
+def accorder(faits, journal=print, demander=None):
+    """Un seul des deux nombres est gardé (le fait le plus important) ; une IA dit si la paire se contredit vraiment."""
+    paires = desaccords(faits)
+    if not paires:
+        return faits
+    try:
+        d, _ = (demander or ia.demander_json)(CONSIGNE_ACCORD, "\n".join(f"{n}. « {faits[a]['fait']} » / « {faits[b]['fait']} »" for n, (a, b, _s) in enumerate(paires)),
+                                              temperature=0.0, max_tokens=600, journal=lambda *a: None, grand=True)
+        non = {int(x["n"]) for x in d.get("paires") or [] if isinstance(x, dict) and x.get("contradiction") is False and str(x.get("n")).isdigit()}
+        paires = [p for n, p in enumerate(paires) if n not in non]
+    except Exception as e:
+        journal(f"  🧱 nombres différents : pas d'avis d'une IA ({str(e)[:50]}), un seul est gardé")
+    retires = set()
+    for a, b, sens in paires:
+        if a in retires or b in retires:
+            continue
+        x = min((a, b), key=lambda k: faits[k].get("importance") or 0)
+        retires.add(x)
+        journal(f"  🧱 deux nombres pour la même chose ({sens}) : « {faits[x]['fait']} » écarté, « {faits[b if x == a else a]['fait']} » gardé")
+    return [f for k, f in enumerate(faits) if k not in retires]
+
+
 def preparer(sujet, articles, format_, journal=print, demander=None):
     """Liste des faits prouvés, numérotés à partir de 1. Lève AucuneIA si aucune IA n'a pu répondre une seule fois."""
     from . import gemma
@@ -298,7 +354,7 @@ def preparer(sujet, articles, format_, journal=print, demander=None):
         garder((d.get("faits") if isinstance(d, dict) else None) or [], qui)
     if not repondu and derniere:
         raise derniere
-    faits = sorted(faits, key=lambda f: -f["importance"])[:MAXIMUM]
+    faits = accorder(sorted(faits, key=lambda f: -f["importance"])[:MAXIMUM], journal, demander)
     if format_ == "histoire":
         faits.sort(key=lambda f: (f["annee"] is None, f["annee"] or 0))
     for n, f in enumerate(faits, 1):

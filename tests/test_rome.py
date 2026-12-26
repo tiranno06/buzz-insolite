@@ -60,7 +60,7 @@ class TestAccroche(unittest.TestCase):
         self.assertEqual(regles.accroche_de_secours("De la cité à l'Empire romain"), "DE LA CITÉ À L'EMPIRE ROMAIN")
         longue = regles.accroche_de_secours("Comment une simple cité italienne a fini par dominer le monde")
         self.assertFalse(longue.endswith((" À", " DE", " LA", " LE")))
-        self.assertLessEqual(len(longue), 30)
+        self.assertLessEqual(len(longue), 45)          # (26/12) 30 signes coupaient « POMPÉI : LE JOUR OÙ TOUT »
 
 
 class TestHorsSujetNiches(unittest.TestCase):

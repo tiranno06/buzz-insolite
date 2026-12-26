@@ -135,7 +135,8 @@ const ESPION = () => {
             [c.left + (T.a * a + T.c * b + T.e) * kx, c.top + (T.b * a + T.d * b + T.f) * ky]);
           const op = parseFloat(getComputedStyle(this.canvas).opacity || "1");
           if (op > 0.3) window.__textes.push({ t: s, x1: Math.min(pts[0][0], pts[1][0]), y1: Math.min(pts[0][1], pts[1][1]),
-            x2: Math.max(pts[0][0], pts[1][0]), y2: Math.max(pts[0][1], pts[1][1]), o: "canvas" });
+            x2: Math.max(pts[0][0], pts[1][0]), y2: Math.max(pts[0][1], pts[1][1]), o: "canvas",
+            ...(this.canvas.dataset.planche ? { p: 1 } : {}) });
         }
       } catch (e) {}
       return orig.call(this, txt, x, y, ...r);

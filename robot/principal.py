@@ -298,7 +298,9 @@ def verrouiller_texte(script, articles_, format_, journal=print):
         journal(f"  🔒 question finale ajoutée comme phrase à elle : « {script['question'][:60]} »")
     # (20/12, Yellowstone r3 : la règle « répétition » a retiré une redite APRÈS la voix → vidéo de 54 s) les redites sont
     # traitées ICI, avant la durée : la phrase redite est réécrite (ou retirée), puis la durée est complétée
-    from . import faits, regles
+    from . import faits, regles, style_recit, texte_niche
+    if not simulation():
+        style_recit.sans_redite(script, articles_, journal)
     for _ in range(3):
         reps = regles.repetitions(script["phrases"])
         if not reps or simulation():
@@ -334,7 +336,14 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     if format_ == "histoire":
         CH.remettre_dans_l_ordre(script, journal)
     CH.alleger_reperes(script, articles_, journal)
+    style_recit.alleger(script, journal)                 # « Alors… Alors… Sauf que… Sauf que… »
     commun.question_a_la_fin(script)
+    for p in script["phrases"][:-1]:                     # (26/12, Magellan : deux phrases sans point) la toute dernière retouche
+        if texte_niche.bien_bornee(p.get("ecrit")) != p.get("ecrit"):
+            p["ecrit"] = texte_niche.bien_bornee(p["ecrit"])
+            p.pop("voix", None)
+    for p in script["phrases"]:
+        p["voix"] = p.get("voix") or controle.nombres.dire_les_nombres(p["ecrit"])
     script["_texte_gele"] = True
 
 
@@ -376,6 +385,9 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
         CH.remettre_dans_l_ordre(script, journal)
     liste_controle.nettoyer(script, articles_, journal)
     from . import texte_niche                           # (17/12) tutoiement, attributions vagues, dates, description
+    from . import style_recit                          # (26/12) mots simples, avant que les preuves relisent tout
+    if not simulation():
+        style_recit.simplifier(script, journal)
     texte_niche.nettoyer(script, journal)
     try:                                                # (19/12) chaque phrase confrontée au passage exact de ses sources
         prouver(script, articles_, journal)
@@ -848,7 +860,7 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="histoire", secours
                 style="anime", regles_non_respectees=E.get("regles", []),
                 format=format_, voix=script.get("voix_utilisee", ""),
                 humeur=script.get("humeur", ""), categorie=format_, texte=[p["ecrit"] for p in script["phrases"]],
-                famille=script.get("famille", ""),
+                famille=script.get("famille", ""), facon=(script.get("_recit") or {}).get("facon"),
                 essai=simulation(), cree_le=iso(), ia_quotas={k: dict(v) for k, v in ia.QUOTAS.items()}, fabrication_s=round(time.time() - E["t0"]), controles=bulletin,
                 reprises=E.get("reprises", 0), couverture_ms=E.get("_couverture_ms") or 800,
                 durees=E.get("durees", {}), refaite=E.get("refaite"), pire=E.get("pire") or [],

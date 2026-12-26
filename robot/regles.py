@@ -585,8 +585,11 @@ def _sans_mot_inconnu(script, i, mots, articles, journal):
 def accroche_de_secours(titre):
     """(15/12, Rome : « DE LA CITÉ À » : les 4 premiers mots du titre, coupés sur « à ») : le titre ENTIER s'il est court,
     sinon coupé au mot entier, sans petit mot qui pend à la fin."""
-    from .affichage import couper_au_mot
-    return couper_au_mot(" ".join(str(titre or "").split()), 30).upper()
+    from .affichage import couper_au_mot, finir
+    t = " ".join(str(titre or "").split())
+    if len(t) > 45 and len(t.split(" : ")[0].split()) >= 3:
+        t = t.split(" : ")[0]                            # « De la cité à l'empire : comment Rome… »
+    return (t if len(t) <= 45 else finir(couper_au_mot(t, 45))).upper()      # (26/12, « POMPÉI : LE JOUR OÙ TOUT »)
 
 
 def _accroche_fautive(accroche, titre=""):

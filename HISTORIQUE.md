@@ -2856,3 +2856,17 @@ Nos récits font ~20 000 signes : chaque appel était perdu. `max_signes=950` da
 demandes plus longues (texte et images), les autres IA passent comme avant. Proposé et pas demandé par l'auteur : retirer Nemotron
 (conditions d'essai de NVIDIA). Écartées pendant la recherche : Kilo, LLM7, Pollinations (clé exigée), AI Horde, gpt-oss-20b et
 Qwen4 sur la machine.
+
+## 26/12 (soir) : dix améliorations choisies par l'auteur après relecture des 5 dernières vidéos
+Mesures de départ, sur les vraies vidéos, et ce qui a été fait (tests : `tests/test_style_26_12.py`) :
+- Textes sous les boutons de TikTok (Terre 14 instants, Lune 9, Cannes 1) : seulement signalés. Chaque planche est mesurée au milieu et à la fin, puis
+  réduite et glissée à gauche. Remesuré : 0. « ROME » écrit à travers « HANNIBAL » : noms de la carte cachés sous une planche. Police de
+  secours sous l'horloge (Terre) : toutes les polices sont chargées avant la 1re image.
+- Couverture « POMPÉI : LE JOUR OÙ TOUT » : le titre était coupé à 30 signes ; Lune : 13 mots. Phrase entière et courte, sinon le titre.
+- Magellan, deux phrases sans point : dernière retouche de la porte 1. « … qui va », « DE FUSIONNER », « Création d'immenses » : `affichage.finir`.
+- 35, 18 et 5 survivants (Magellan), tous dans Wikipédia : une IA dit si deux nombres se contredisent ; sans IA, le plus important est gardé.
+- « Et tout commence… » dans les 3 vidéos d'histoire : c'était écrit dans la consigne. Six façons de raconter, la moins récente d'abord.
+- « déviation inertielle », « plasticité terrestre » ; effet Coriolis expliqué 4 fois de suite (Terre) : `style_recit.difficile`, `idees_redites`.
+- Voix : de 0,86 à 1,28 fois la vitesse normale dans Cannes ; après réglage 0,91 à 1,10 (atempo, 0,82 à 1,22 au plus).
+- Volume presque plat (LRA 1,5 à 1,9) : 0,6 s de silence avant les 2 moments forts, musique 6 à 10 dB plus forte dans ce silence, voix +1,2 dB.
+- Non retenu par l'auteur : écrire deux textes et garder le meilleur (trop de crédit d'IA).

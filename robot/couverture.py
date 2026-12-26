@@ -8,6 +8,7 @@ Les textes restent dans les zones libres de TikTok (ni sous la loupe en haut, ni
 description en bas).
 """
 import os
+import re
 import subprocess
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -44,10 +45,28 @@ def lignes_du_titre(d, texte, largeur, taille_max=150, taille_min=70, lignes_max
     return taille_min, lignes
 
 
+MOTS_MAX = 8
+
+
+def phrase_finie(t):
+    """Le texte se comprend seul : 3 mots au moins, et rien d'attendu après le dernier mot (« LE JOUR OÙ TOUT », « DE LA CITÉ À »)."""
+    from .affichage import finir
+    t = str(t or "").strip()
+    return len(re.findall(r"\w+", t)) >= 3 and finir(t) == t
+
+
 def titre_couverture(script):
-    """(25/12, Cannes : « CHOC » tout seul en couverture) un mot seul ne dit rien du sujet : le titre à la place."""
-    a = str(script.get("accroche") or "").strip()
-    return a if len(a.split()) >= 2 or not script.get("titre") else script["titre"]
+    """(25/12, Cannes : « CHOC » ; 26/12, Pompéi : « POMPÉI : LE JOUR OÙ TOUT », Lune : 13 mots) une phrase ENTIÈRE et courte :
+    l'accroche si elle l'est, sinon le titre, sinon la 1re phrase dite ; à défaut, la plus courte qui se comprend."""
+    ph = script.get("phrases") or []
+    a, t = str(script.get("accroche") or "").strip(), str(script.get("titre") or "").strip()
+    p0 = str(ph[0].get("ecrit") or "").strip().rstrip(".") if ph and isinstance(ph[0], dict) else ""
+    mots = lambda x: [m.lower() for m in re.findall(r"[\w'’-]+", x)]  # noqa: E731
+    coupee = mots(a) and mots(t)[:len(mots(a))] == mots(a) and len(mots(a)) < len(mots(t))      # le début du titre, coupé
+    if script.get("format") == "et_si" and t:
+        return t                                         # « Et si la Lune disparaissait d'un coup ? » : la meilleure promesse
+    choix = [x for x in ([] if coupee else [a]) + [t, p0] if phrase_finie(x)]
+    return next((x for x in choix if len(mots(x)) <= MOTS_MAX), None) or (min(choix, key=len) if choix else t or a)
 
 
 def dessiner(fond, accroche, etiquette, sortie):

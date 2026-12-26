@@ -75,6 +75,42 @@ def analyser(releves):
     return out
 
 
+DROITE, GAUCHE, REDUIT_MIN = 900, 44, 0.62        # place d'une planche : à gauche des boutons ; jamais réduite de plus de 38 %
+CENTRE = 540
+
+
+def _planches(sb):
+    for s in sb.get("scenes") or []:
+        if isinstance(s, dict) and s.get("type") in ("explication", "calque"):
+            for pl in s.get("planches") or []:
+                if isinstance(pl, dict) and isinstance(pl.get("debut"), (int, float)) and isinstance(pl.get("fin"), (int, float)):
+                    d = float(s.get("debut") or 0)
+                    yield pl, d + float(pl["debut"]), d + float(pl["fin"])
+
+
+def resserrer(sb, releves):
+    """(26/12, Terre, Lune, Cannes : 12 textes sous les boutons de TikTok, signalés mais jamais réparés) chaque planche dont un texte
+    dépasse est réduite et glissée vers la gauche, juste ce qu'il faut, d'après les boîtes MESURÉES. Renvoie le nombre de planches."""
+    n = 0
+    for pl, a, b in _planches(sb):
+        bs = [x for r in releves or [] if a + 0.4 <= r["t"] < b for x in r.get("boites") or [] if x.get("p") and not est_dessin(x)]
+        ya, yb = ZONE_BOUTONS[1:]
+        if not any((x["x2"] > DROITE + 7 and x["y2"] > ya and x["y1"] < yb) or x["x2"] > LARGEUR - 20 or x["x1"] < 20 for x in bs):
+            continue
+        x1, x2 = min(x["x1"] for x in bs), max(x["x2"] for x in bs)
+        k = max(REDUIT_MIN, min(1.0, (DROITE - GAUCHE) / max(1.0, x2 - x1)))
+        g, d = CENTRE + k * (x1 - CENTRE), CENTRE + k * (x2 - CENTRE)
+        dx = min(0.0, DROITE - d)
+        if g + dx < GAUCHE:
+            dx = max(dx, GAUCHE - g) if d + GAUCHE - g <= DROITE + 7 else dx
+        avant = pl.get("serre") or dict(k=1.0, dx=0.0)       # 2e tour : par-dessus le premier réglage
+        neuf = dict(k=round(k * avant["k"], 3), dx=round(k * avant["dx"] + dx, 1))
+        if neuf != avant:
+            pl["serre"] = neuf
+            n += 1
+    return n
+
+
 def instants(sb, debuts=None):
     """Instants à contrôler : le milieu de chaque phrase (sinon toutes les 3 s), plus 0,5 s après le début de chaque scène."""
     duree = float(sb.get("duree") or 0)
@@ -87,6 +123,10 @@ def instants(sb, debuts=None):
     for s in sb.get("scenes") or []:
         if isinstance(s, dict) and isinstance(s.get("debut"), (int, float)):
             ts.add(round(float(s["debut"]) + 0.5, 2))
+    for _pl, a, b in _planches(sb):                      # (26/12) la caméra avance : une planche est la plus large à la fin
+        ts |= {round(a + (b - a) * f, 2) for f in (0.5, 0.97) if b - a > 0.6}
+    sorties = [b for _pl, _a, b in _planches(sb)]        # une planche qui s'en va grossit une demi-seconde : on regarde juste après
+    ts = {next((round(b + 0.65, 2) for b in sorties if b < t < b + 0.6), t) for t in ts}
     return sorted(t for t in ts if 0 < t < duree)
 
 

@@ -12,7 +12,7 @@ import re
 # textes AFFICHÉS (les autres clés sont techniques : id, objet, type, forme, faire, decor, emoji…)
 VISIBLES = {"texte", "auteur", "titre", "nom", "role", "valeur", "unite", "quoi", "mot_bloque", "tampon", "entete", "avant",
             "apres", "lieu_date", "source", "mention", "conclusion", "chapitre", "grand", "petit", "quand", "heure", "variation",
-            "citation", "legende", "viseur", "mention_source", "etiquette", "jour", "mois", "annee", "fait", "etape"}
+            "citation", "legende", "sous", "viseur", "mention_source", "etiquette", "jour", "mois", "annee", "fait", "etape"}
 LISTES = {"etiquettes", "points", "titres"}
 NARRATEUR = re.compile(r"^(?:narrat(?:eur|rice)|voix[\s_-]*off|voice[\s_-]*over|narrator|presentat(?:eur|rice)|journaliste?)$", re.I)
 PETITS_MOTS = r"(?:de|du|des|d'|d’|la|le|les|l'|l’|à|au|aux|et|en|ou|par|pour|sur|sous|après|avant|avec|dans|vers|un|une|ce|ces|son|sa|ses|leur)"
@@ -62,6 +62,40 @@ def _reparer_coupe(t):
     return u
 
 
+# (26/12, Cannes : « prépare une double enveloppe qui va », Pompéi : « LE JOUR OÙ TOUT ») mots après lesquels on attend une suite
+PENDANTS = re.compile(r"(?:\s+|^)(?:de|du|des|d['’]|la|le|les|l['’]|à|au|aux|et|en|ou|où|par|pour|sur|sous|avant|avec|dans|vers|un|une|ce|cet|"
+                      r"cette|ces|son|sa|ses|leurs?|que|qu['’]|qui|dont|sans|entre|chez|contre|tandis|pendant|afin|lorsque|quand|si|ni|mais|car|puis|comme|parmi|jusqu['’]?(?:à|au|aux)?|"
+                      r"va|vont|allait|est|sont|était|étaient|a|ont|avait|avaient|peut|peuvent|doit|doivent|pourrait|pourraient|devrait|"
+                      r"fait|font|devient|deviennent|veut|veulent|se|s['’]|ne|n['’]|(?<=où )tout|très|plus de|environ)$", re.I)
+GARDE = re.compile(r"\b(?:(?:il y en|il|elle|on|ça|n['’]y) (?:y )?(?:a|va|est|fait|peut|doit|veut)|en fait|tout à fait|c['’]est fait)$", re.I)
+
+
+ADJECTIF_SEUL = re.compile(r"\s+(?:(?:d['’]|de\s+)\s*(?:immenses|énormes|grande?s|petite?s|nouveaux|nouvelles|vastes|longue?s|gros(?:ses)?|premiers|premières|"
+                           r"nombreux|nombreuses|anciens|anciennes)|à\s+(?:très\s+)?(?:long|court|grand))$", re.I)
+# « de fusionner », « de 21 km s'efface » : la fin d'une phrase dont le début n'est pas écrit
+SANS_DEBUT = re.compile(r"^(?:(?:de\s+|d['’])[a-zà-ÿ]{3,}(?:(?<!i)er|ir)\b|(?:de|du|des)\s+\d)", re.I)
+
+
+def finir(t):
+    """Un texte affiché est une idée ENTIÈRE : ce qui attend une suite est retiré (« … qui va » → « … »)."""
+    u = str(t or "").rstrip()
+    if re.search(r"[.!?»\")]$", u):
+        return u
+    for _ in range(6):
+        if GARDE.search(u):
+            break
+        v = PENDANTS.sub("", u).rstrip(" ,;:–—-")
+        v = ADJECTIF_SEUL.sub("", v)                      # « Création d'immenses » (… quoi ?), « à très long »
+        if v == u or not v:
+            break
+        u = v
+    return u
+
+
+# clés dont le texte est écrit d'un bloc à l'écran (un mot seul, un nom, un chiffre ne sont jamais raccourcis)
+ENTIERS = {"role", "sous", "petit", "quoi", "conclusion", "texte", "legende", "fait"}
+
+
 def _texte(cle, v):
     v = sans_identifiant(v)
     if isinstance(v, str):                              # (06/12, Nvidia r9 : « WASHINGTON · 1 DÉCEMBRE ») toujours « 1er »
@@ -69,6 +103,10 @@ def _texte(cle, v):
                    r"1er \1", v, flags=re.I)
     if cle in LONGUEURS:
         v = couper_au_mot(v, LONGUEURS[cle])
+    if cle in ENTIERS and isinstance(v, str) and (len(v.split()) >= 3 or SANS_DEBUT.match(v) or ADJECTIF_SEUL.search(v)):
+        court = finir(v)
+        # un seul mot qui reste, ou une fin de phrase sans son début, ne veut rien dire : rien
+        v = "" if SANS_DEBUT.match(court) or (court != v and len(court.split()) < 2) else court
     return _reparer_coupe(v) if cle in ("titre", "texte", "nom", "role", "quoi", "conclusion") else v
 
 
