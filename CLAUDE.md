@@ -103,6 +103,7 @@ panne : nouvel essai 1 h après (2 fois). Ne jamais ajouter d'étape qui attend 
 
 ## IA gratuites (`robot/ia.py`)
 - Liste officielle des modèles lue à chaque passage ; grands modèles (`GRANDS`) pour écrire et vérifier ; vérificateur ≠ auteur.
+- OVH (sans clé) refuse plus de 1 000 signes, consigne comprise : il ne reçoit que les demandes très courtes (`max_signes`, `ia.assez_court`).
 - Fournisseur saturé à la minute : on passe au suivant puis on revient ; limite du jour : modèle mis de côté ; ne jamais
   confondre les deux (messages « billing » de Groq et Gemini). Jamais de modèle « aiguilleur » ni de modèle qui ne sait
   pas écrire (`ia.aiguilleur`).

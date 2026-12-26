@@ -45,6 +45,35 @@ class TestOvhSambanova(unittest.TestCase):
         self.assertNotIn("sambanova", ia._SAUTES)                      # gemma-4-31B-it reste essayable
         ia._MORTS.discard(("sambanova", "gpt-oss-120b")); ia.JOUR_VU.discard("sambanova")
 
+    def _qui_repond(self, demande, consigne, texte, *plus):
+        """Les fournisseurs appelés pour une demande : Groq est saturé, OVH répond."""
+        appels = []
+
+        def appel(fourn, *a, **k):
+            appels.append(fourn)
+            if fourn == "ovh":
+                return '{"ok": true}'
+            raise ValueError("réponse sans JSON")
+        with mock.patch.object(ia, "a_cle", lambda f: f in ("groq", "ovh")), \
+             mock.patch.object(ia, "_SAUTES", set()), mock.patch.object(ia, "_MORTS", set()), \
+             mock.patch.object(ia, "modeles", lambda f, vision=False: ("m",)), \
+             mock.patch.object(ia, "_image_b64", lambda c: "x" * 5000), \
+             mock.patch.object(ia, "_appel", appel):
+            try:
+                demande(consigne, texte, *plus, journal=lambda *a: None)
+            except ia.AucuneIA:
+                pass
+        return appels
+
+    def test_ovh_seulement_les_demandes_tres_courtes(self):
+        """(26/12) sans clé, OVH refuse plus de 1 000 signes, consigne comprise (vu : 1 320 refusés, 820 acceptés)."""
+        self.assertIn("ovh", self._qui_repond(ia.demander_json, "Réponds en JSON.", "Une question courte."))
+        self.assertIn("groq", self._qui_repond(ia.demander_json, "Réponds en JSON.", "mot " * 300))
+        self.assertNotIn("ovh", self._qui_repond(ia.demander_json, "Réponds en JSON.", "mot " * 300))
+        self.assertNotIn("ovh", self._qui_repond(ia.demander_json, "c" * 600, "t" * 600))     # la consigne compte
+        self.assertIn("ovh", self._qui_repond(ia.regarder_json, "Réponds en JSON.", "Que vois-tu ?", ["a.jpg"]))
+        self.assertNotIn("ovh", self._qui_repond(ia.regarder_json, "c" * 1100, "Que vois-tu ?", ["a.jpg"]))
+
     def test_grand_modele_moe(self):
         self.assertIsNone(ia.PETIT_TEXTE.search("Qwen3.5-397B-A17B"))
         self.assertIsNotNone(ia.PETIT_TEXTE.search("qwen3-vl-30b-a3b"))

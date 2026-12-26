@@ -2848,3 +2848,11 @@ pas assez bon (« le premier homme accompli »), elle ne fait que relever les fa
 sur 3 machines (`gemma.yml`) ; chaque fait passe par `faits._valable` puis par la 2e IA. Modèle figé, empreinte SHA-256 vérifiée,
 12,7 Go téléchargés à chaque fois (trop gros pour la réserve de GitHub). Essai à la main : tâche « Faits relevés par Gemma 4 »,
 etiquette « essai » (`tests/donnees/gemma_essai.json`).
+
+## OVH limité aux demandes très courtes (26/12, demande de l'auteur)
+Constat en cherchant de nouvelles IA sans clé : OVH, appelé sans clé, refuse maintenant plus de 1 000 signes, consigne comprise
+(« Prompt too long, max size allowed for unauthenticated users is 1000 characters » ; essai réel : 1 320 refusés, 820 acceptés).
+Nos récits font ~20 000 signes : chaque appel était perdu. `max_signes=950` dans la fiche d'OVH, `ia.assez_court` l'écarte des
+demandes plus longues (texte et images), les autres IA passent comme avant. Proposé et pas demandé par l'auteur : retirer Nemotron
+(conditions d'essai de NVIDIA). Écartées pendant la recherche : Kilo, LLM7, Pollinations (clé exigée), AI Horde, gpt-oss-20b et
+Qwen4 sur la machine.

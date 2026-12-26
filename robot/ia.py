@@ -41,7 +41,9 @@ FOURNISSEURS = {
     # appelé SANS CLÉ, c'est gratuit (2 demandes par minute et par modèle, par adresse de machine). AVEC une clé, chaque mot
     # est FACTURÉ au projet Public Cloud (prix lus dans sa liste de modèles) : le robot n'envoie donc JAMAIS de clé à OVH.
     # Petit secours seulement : il ne compte pas pour « au moins 2 IA » ni pour « IA épuisées » (`secours_seulement`).
-    "ovh": dict(cle=None, sans_cle=True, secours_seulement=True,
+    # (26/12) OVH refuse maintenant, sans clé, plus de 1 000 signes en tout, consigne comprise (« Prompt too long, max size
+    # allowed for unauthenticated users is 1000 characters ») : il ne reçoit que les demandes très courtes (`max_signes`).
+    "ovh": dict(cle=None, sans_cle=True, secours_seulement=True, max_signes=950,
                 url="https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
                 modeles=("gpt-oss-120b", "Qwen3.5-397B-A17B", "DeepSeek-V4.1-Flash-1017", "Qwen3.8-27B",
                          "Meta-Llama-3_3-70B-Instruct", "Mistral-Small-3.2-24B-Instruct-2506", "gemma-4-26b-a4b")),
@@ -190,6 +192,21 @@ def entetes(fourn):
     if not F.get("sans_cle"):
         h["Authorization"] = f"Bearer {os.environ[F['cle']]}"
     return h
+
+
+def signes(messages):
+    """Nombre de signes d'une demande : consigne + texte (les images ne comptent pas)."""
+    total = 0
+    for m in messages:
+        c = m.get("content") or ""
+        total += len(c) if isinstance(c, str) else sum(len(x.get("text") or "") for x in c)
+    return total
+
+
+def assez_court(essais, messages):
+    """(26/12) Les essais (fournisseur, modèle) sans les fournisseurs qui refusent une demande aussi longue (`max_signes`)."""
+    n = signes(messages)
+    return [(f, m) for f, m in essais if n <= FOURNISSEURS.get(f, {}).get("max_signes", n)]
 
 
 def disponibles():
@@ -434,7 +451,7 @@ def demander_json(consigne, texte, temperature=0.7, max_tokens=4000, exclure=(),
     messages = [{"role": "system", "content": consigne + date_du_jour() + CONTEXTE}, {"role": "user", "content": texte}]
     derniere = ("aucun modèle libre en ce moment (limites atteintes, modèles écartés pour ce passage, ou clés absentes : "
                 "MISTRAL_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY)")
-    essais = ordre_des_essais(exclure, grand, seulement_grands)
+    essais = assez_court(ordre_des_essais(exclure, grand, seulement_grands), messages)
     # (16/12, vidéo de Rome : 1 h 41 dans l'étape « texte », chaque appel raté essayant tous les modèles, 180 s chacun) :
     # une question n'a droit qu'à DELAI_QUESTION secondes en tout, et jamais au-delà de l'échéance posée par l'appelant
     fin = time.time() + (delai if delai else DELAI_QUESTION)
@@ -631,6 +648,7 @@ def regarder_json(consigne, texte, images, journal=print, exclure=(), delai=None
     derniere = "aucune IA qui voit les images (GEMINI_API_KEY, MISTRAL_API_KEY, GROQ_API_KEY)"
     essais = [(f, m) for f in VISION_ORDRE if a_cle(f) and f not in exclure and f not in _SAUTES
               for m in modeles(f, vision=True)]
+    essais = assez_court(essais, messages)
     if grand:                                              # grands modèles d'abord, quel que soit le fournisseur
         essais.sort(key=lambda x: petit_modele(x[1]))
     for fourn, modele in essais:
