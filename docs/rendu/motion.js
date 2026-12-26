@@ -288,7 +288,8 @@ function chiffres(cx, sc, t, Y) {
     cx.save(); cx.globalAlpha = p;
     cx.lineWidth = 22; cx.strokeStyle = "rgba(255,255,255,.10)"; cx.beginPath(); cx.arc(W / 2, Y, r, 0, 7); cx.stroke();
     cx.strokeStyle = JAUNE; cx.lineCap = "round"; cx.beginPath();
-    cx.arc(W / 2, Y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * ease.douce(prog(t, a1 + 0.1, 1.2))); cx.stroke();
+    const pc = String(inf.valeur).match(/^(\d+(?:[.,]\d+)?)\s*%/), part = pc ? Math.max(0.01, Math.min(1, parseFloat(pc[1].replace(",", ".")) / 100)) : 1;   // (26/12) « 1 % » : 1 % de l'anneau
+    cx.arc(W / 2, Y, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * part * ease.douce(prog(t, a1 + 0.1, 1.2))); cx.stroke();
     const v = compte(inf.valeur, ease.sortie(prog(t, a1 + 0.1, finC(sc, a1 + 0.1, 1.0)))), m = String(v).match(/^(\d+(?:[\s\u00a0\u202f]\d{3})*(?:[.,]\d+)?|\S+)\s*(.*)$/) || [0, v, ""];   // (17/12) « 1 000 km³ » entier
     cx.textAlign = "center"; cx.textBaseline = "alphabetic"; cx.fillStyle = "#fff";
     cx.font = "900 150px Poppins"; const tg = Math.min(150, Math.floor(150 * 380 / Math.max(1, cx.measureText(m[1]).width)));

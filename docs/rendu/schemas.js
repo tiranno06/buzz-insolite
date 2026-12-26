@@ -258,8 +258,21 @@ const S = {
     terre(cx, 730, 880, 175, -10 - t * 8, { nuit: 0.8 * k, soleilX: -0.8 });
     if (e !== "eteint") { const r = hasard(5); for (let i = 0; i < 80; i++) { const b = 2.35 + r() * 2.0, d = 215 + r() * 60; cx.fillStyle = gris(108 + r() * 45, 0.5 * k); cercle(cx, 730 + Math.cos(b + Math.sin(t * 0.4) * 0.1) * d, 880 + Math.sin(b) * d, 20 + r() * 26); cx.fill(); } }
   },
+  jour(cx, t) {                                            // une journée : le Soleil passe, la nuit tombe, l'aiguille fait le tour
+    const a = t * 1.5 - 1.1, j = borne(0.5 + 1.6 * Math.cos(a)), sx = CX + Math.sin(a) * 400, sy = 860 - Math.cos(a) * 300;
+    cadre(cx, () => {
+      ciel(cx, mel([8, 12, 34], [60, 140, 215], j), mel([24, 26, 58], [190, 225, 245], j));
+      cx.fillStyle = `rgba(255,255,255,${0.8 * (1 - j)})`; const r = hasard(12); for (let i = 0; i < 60; i++) cx.fillRect(80 + r() * 880, 490 + r() * 330, 4, 4);
+      if (sy < 960) { halo(cx, sx, sy, 170, "255,215,90", 0.7); cx.fillStyle = "#ffd94d"; cercle(cx, sx, sy, 52); cx.fill(); }
+      cx.fillStyle = mel([14, 26, 30], [70, 122, 74], j); cx.fillRect(70, 890, 900, 220);
+      immeubles(cx, 900, () => 1 - j, t, 5, 60, 150);
+    });
+    const y = 760, R = 150; cx.fillStyle = "rgba(8,14,30,.82)"; cx.strokeStyle = "#fff"; cx.lineWidth = 10; cercle(cx, CX, y, R); cx.fill(); cx.stroke();
+    for (let i = 0; i < 24; i++) { const b = i / 24 * TAU, l = i % 6 ? 12 : 26; cx.strokeStyle = "#fff"; cx.lineWidth = i % 6 ? 4 : 8; cx.beginPath(); cx.moveTo(CX + Math.sin(b) * (R - 14), y - Math.cos(b) * (R - 14)); cx.lineTo(CX + Math.sin(b) * (R - 14 - l), y - Math.cos(b) * (R - 14 - l)); cx.stroke(); }
+    const b = a + Math.PI; cx.strokeStyle = JAUNE; cx.lineWidth = 12; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(CX, y); cx.lineTo(CX + Math.sin(b) * 100, y - Math.cos(b) * 100); cx.stroke(); cx.fillStyle = JAUNE; cercle(cx, CX, y, 15); cx.fill();
+  },
   thermo(cx, t, p, e) {
-    const bas = e === "baisse", k = ease.douce(prog(t, 0.4, 2)), n = bas ? mix(0.78, 0.14, k) : mix(0.3, 0.92, k), x = 330, y0 = 520, y1 = 960;
+    const fou = e === "deregle", bas = e === "baisse" || (fou && Math.cos(t * 1.7) < 0), k = ease.douce(prog(t, 0.4, fou ? 0.6 : 2)), n = fou ? 0.53 + 0.38 * k * Math.sin(t * 1.7) : bas ? mix(0.78, 0.14, k) : mix(0.3, 0.92, k), x = 330, y0 = 520, y1 = 960;
     halo(cx, x, 800, 430, bas ? "90,180,255" : "255,90,60", 0.35);
     cx.fillStyle = "rgba(255,255,255,.16)"; cx.strokeStyle = "#fff"; cx.lineWidth = 9; cx.beginPath(); cx.roundRect(x - 46, y0 - 24, 92, y1 - y0 + 60, 46); cx.fill(); cx.stroke(); cercle(cx, x, y1 + 52, 82); cx.fill(); cx.stroke();
     const c = mel([80, 180, 255], [255, 70, 50], n), h = mix(y1, y0, n); cx.fillStyle = c; cx.beginPath(); cx.roundRect(x - 27, h, 54, y1 - h + 60, 27); cx.fill(); cercle(cx, x, y1 + 52, 62); cx.fill();
