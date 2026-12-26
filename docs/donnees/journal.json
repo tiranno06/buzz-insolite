@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-26T10:56:04+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova · 2/2 vidéos publiables du 1er coup (100%, objectif 80%)"
+  },
+  {
    "date": "2026-12-26T10:53:01+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Et si la Lune disparaissait d'un coup ? » (66 s) — à regarder puis cocher « À publier »"
