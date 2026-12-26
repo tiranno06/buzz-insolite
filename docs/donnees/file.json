@@ -1,6 +1,167 @@
 {
  "videos": [
   {
+   "id": "20261226-111550-1",
+   "tag": "v-20261226-111550-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-111550-1/buzz-20261226-111550-1.mp4",
+   "titre": "Le premier tour du monde de Magellan",
+   "accroche": "CINQ NAVIRES PARTENT, UN SEUL REVIENT",
+   "sujet_id": "histoire-b4258604ae",
+   "sujet": "Magellan : le premier tour du monde",
+   "description": "🚢 Une expédition épique qui a prouvé que la Terre est ronde et que les océans se touchent.",
+   "question": "Connaissais-tu l’histoire d’Enrique et d’Elcano ?",
+   "hashtags": [
+    "#magellan",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 66.3,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Fernand de Magellan",
+     "lien": "https://fr.wikipedia.org/wiki/Fernand_de_Magellan"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Magellan expedition",
+     "lien": "https://en.wikipedia.org/wiki/Magellan_expedition"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)"
+   ],
+   "style": "anime",
+   "regles_non_respectees": [
+    "écran 5 : phrase sans majuscule au début ou sans point à la fin",
+    "écran 6 : phrase sans majuscule au début ou sans point à la fin"
+   ],
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "humeur": "tension",
+   "categorie": "histoire",
+   "texte": [
+    "Cinq navires partent, un seul fera le tour du monde.",
+    "Et tout commence par la volonté de l’Espagne de contourner le monopole portugais du traité de Tordesillas.",
+    "Le 10 août 1519, la flotte lève l’ancre de Séville sous le commandement de Fernand de Magellan.",
+    "Mais la mutinerie éclate à Saint-Julien, où les marins menacent de se retourner contre le capitaine.",
+    "Magellan ne fait pas exécuter le chef rebelle, mais il réprime la mutinerie et maintient l’ordre, forçant l’équipage à poursuivre",
+    "Le 21 octobre 1520, la flotte aperçoit le cap Virgenes, marquant le début de la découverte du détroit de Magellan",
+    "Puis la traversée du Pacifique débute, 98 jours de famine et de scorbut déciment l’équipage.",
+    "Mais le 27 avril 1521, Magellan tombe mort au combat contre Lapu-Lapu aux Philippines.",
+    "Alors Juan Sebastián Elcano prend le commandement et ordonne le départ de la Victoria le 21 décembre 1521.",
+    "Sauf que la Victoria affronte les eaux portugaises du cap de Bonne-Espérance sans escale, un risque mortel.",
+    "Enfin le 6 septembre 1522, la Victoria rentre à Séville, seule à avoir bouclé le cercle complet.",
+    "Pourtant l’esclave Enrique aurait peut-être déjà fait le tour avant les Européens, un mystère qui intrigue les historiens.",
+    "Connaissais-tu l’histoire d’Enrique et d’Elcano ? Dis-le en commentaire !"
+   ],
+   "famille": "histoire",
+   "essai": false,
+   "cree_le": "2026-12-26T11:54:22+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 6,
+     "refus": 4,
+     "erreurs": 7
+    },
+    "groq": {
+     "appels": 3,
+     "refus": 5,
+     "erreurs": 2,
+     "restant_demandes": "37",
+     "limite_demandes": "100",
+     "restant_mots": "8000"
+    },
+    "openrouter": {
+     "appels": 0,
+     "refus": 8,
+     "erreurs": 1
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 2
+    },
+    "ovh": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 1,
+     "erreurs": 0,
+     "restant_minute": "0"
+    }
+   },
+   "fabrication_s": 2312,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (gemini:gemini-3.6-flash) : 9.0/10",
+      "corrige": true,
+      "essais": 1,
+      "solution": "texte entier réécrit par la grande IA"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 17,
+      "gravite": "grave",
+      "probleme": "écran 5 : phrase sans majuscule au début ou sans point à la fin",
+      "corrige": false,
+      "essais": 1,
+      "code": "phrase_mal_bornee"
+     },
+     {
+      "niveau": "regles",
+      "ecran": 18,
+      "gravite": "grave",
+      "probleme": "écran 6 : phrase sans majuscule au début ou sans point à la fin",
+      "corrige": false,
+      "essais": 1,
+      "code": "phrase_mal_bornee"
+     }
+    ],
+    "sautes": [],
+    "corriges": 1,
+    "restants": 2,
+    "graves_restants": 2
+   },
+   "reprises": 0,
+   "couverture_ms": 66100,
+   "durees": {
+    "articles": 1,
+    "ecriture": 400,
+    "texte": 86,
+    "images": 113,
+    "voix": 289,
+    "avant_dessin": 6,
+    "montage": 1088,
+    "controle_final": 100,
+    "regles": 189,
+    "chef": 15,
+    "reparation": 0,
+    "rangement": 115
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261226-111550-1.json"
+  },
+  {
    "id": "20261226-100530-1",
    "tag": "v-20261226-100530-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-100530-1/buzz-20261226-100530-1.mp4",
