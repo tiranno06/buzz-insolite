@@ -32,7 +32,10 @@ ASSEZ_TEXTE = 3                            # (22/12, n° 8) au-delà, les autres
 
 
 ATTENTE_REPONSE = 30                       # secondes pour une question de deux mots
-MUETS_MAX = 2                              # deux modèles muets : le fournisseur est en panne, on passe au suivant
+MUETS_MAX = 2                              # deux modèles muets : le fournisseur est en panne, on passe au suivant ; mais
+#                                            (27/12, Magellan) ses GRANDS modèles sont tous essayés : les deux premiers de Gemini
+#                                            étaient muets et gemini-3.6-flash, libre la veille dans le même cas, n'était jamais essayé
+REFUS_GRANDS = {}                          # « gemini:gemini-3.8-flash » → raison, écrit au journal quand aucune grande IA n'est libre
 
 
 def _essayer(fourn, modeles, contenu):
@@ -40,6 +43,8 @@ def _essayer(fourn, modeles, contenu):
     dépassait les 10 min permises et la création était coupée sans rien dire.)"""
     derniere, muets = "aucun modèle", 0
     for modele in [m for m in modeles if (fourn, m) not in ia._MORTS][:5]:
+        if muets >= MUETS_MAX and not _grand(fourn, modele):
+            break
         try:
             ia._appel(fourn, modele, [{"role": "user", "content": contenu}], 0, 20, timeout=ATTENTE_REPONSE)
             return True, modele
@@ -47,8 +52,8 @@ def _essayer(fourn, modeles, contenu):
             derniere = _raison(e)
             if isinstance(e, TimeoutError) or "timed out" in str(e).lower():
                 derniere, muets = f"ne répond pas ({ATTENTE_REPONSE} s)", muets + 1
-                if muets >= MUETS_MAX:
-                    break
+            if _grand(fourn, modele):
+                REFUS_GRANDS[f"{fourn}:{modele}"] = derniere
     return False, derniere
 
 
@@ -109,6 +114,7 @@ def en_fabrication(avant=None):
 def verifier(nombre=1, deja_en_cours=None, journal=print):
     """(ok, résumé, détail par IA). ok = assez d'IA disponibles et au moins une place libre (voir `places`)."""
     texte, vision = {}, {}
+    REFUS_GRANDS.clear()
     for f in ia.ORDRE:
         if ia.secours_seulement(f):          # (18/12) OVH, SambaNova : petits secours, jamais comptés ni essayés ici
             continue
@@ -145,6 +151,10 @@ def verifier(nombre=1, deja_en_cours=None, journal=print):
     for f, d in detail.items():
         if not d["ecrit"]:
             journal(f"    {f} : {d['raison']}")
+    if ecrivent and not any(_grand(f, texte[f][1]) for f in ecrivent):
+        journal("    ont répondu : " + ", ".join(f"{f}:{texte[f][1]}" for f in ecrivent))
+        for m, raison in REFUS_GRANDS.items():
+            journal(f"    grande IA {m} : {raison}")
     return not raisons, resume, detail
 
 

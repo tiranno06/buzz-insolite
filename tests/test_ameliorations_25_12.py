@@ -185,6 +185,16 @@ class TestVitesse(unittest.TestCase):                    # n° 21
             self.assertEqual(credits._essayer("groq", ["a", "b", "c", "d"], "?"), (False, "ne répond pas (30 s)"))
         self.assertEqual(vus, [30, 30])
 
+    def test_gemini_en_partie_muet(self):                # (27/12) Magellan attendait : le 4e grand modèle n'était pas essayé
+        from robot import credits
+
+        def appel(f, m, msgs, t, n, timeout=180):
+            if m != "gemini-3.6-flash":
+                raise TimeoutError("timed out")
+        with mock.patch.object(credits.ia, "_appel", appel), \
+             mock.patch.object(credits.ia, "modeles", lambda f, vision=False: credits.ia.FOURNISSEURS[f]["modeles"]):
+            self.assertEqual(credits._essai_texte("gemini"), (True, "gemini-3.6-flash"))
+
     def test_travail_partage(self):
         sb = dict(scenes=[dict(type="carte", espace="espace", debut=0, fin=60), dict(type="spectacle", style="volcan", debut=0, fin=20)])
         b = realisateur.partager(sb, 1800, 6)

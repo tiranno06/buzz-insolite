@@ -2870,3 +2870,8 @@ Mesures de départ, sur les vraies vidéos, et ce qui a été fait (tests : `tes
 - Voix : de 0,86 à 1,28 fois la vitesse normale dans Cannes ; après réglage 0,91 à 1,10 (atempo, 0,82 à 1,22 au plus).
 - Volume presque plat (LRA 1,5 à 1,9) : 0,6 s de silence avant les 2 moments forts, musique 6 à 10 dB plus forte dans ce silence, voix +1,2 dB.
 - Non retenu par l'auteur : écrire deux textes et garder le meilleur (trop de crédit d'IA).
+
+## 27/12 : Magellan attendait alors que des IA pouvaient être libres
+À 9 h 05 Gemini ne répondait pas ; la vérification abandonnait après deux modèles muets, sans essayer `gemini-3.6-flash` (qui avait servi la
+veille quand les autres étaient saturés). Tous les GRANDS modèles sont maintenant essayés, et le journal de la garde dit pourquoi
+chacun est écarté (`credits.REFUS_GRANDS`).
