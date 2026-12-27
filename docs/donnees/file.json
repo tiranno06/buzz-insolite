@@ -802,11 +802,11 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 264,
-    "jaime": 6,
+    "vues": 302,
+    "jaime": 7,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-26T22:58:39+01:00"
+    "maj": "2026-12-27T01:59:33+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@curieuseterre/video/7723655468345724193",
    "stats_hist": [
@@ -821,6 +821,10 @@
     [
      "2026-12-26T22:58:39+01:00",
      264
+    ],
+    [
+     "2026-12-27T01:59:33+01:00",
+     302
     ]
    ]
   }
