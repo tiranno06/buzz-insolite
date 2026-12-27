@@ -1,6 +1,152 @@
 {
  "videos": [
   {
+   "id": "20261227-104305-1",
+   "tag": "v-20261227-104305-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261227-104305-1/buzz-20261227-104305-1.mp4",
+   "titre": "Magellan et le tour du monde",
+   "accroche": "LE PREMIER TOUR DU MONDE",
+   "sujet_id": "histoire-b4258604ae",
+   "sujet": "Magellan : le premier tour du monde",
+   "description": "Découvre l'incroyable odyssée de Magellan et d'Elcano à travers les océans. Une aventure tragique qui a changé notre vision de la Terre ! 🌊⛵",
+   "question": "Cet exploit valait-il le sacrifice de tant d'hommes ?",
+   "hashtags": [
+    "#magellan",
+    "#histoire",
+    "#carte",
+    "#apprendresurtiktok"
+   ],
+   "duree": 71.0,
+   "sources": [
+    {
+     "media": "Wikipédia",
+     "titre": "Fernand de Magellan",
+     "lien": "https://fr.wikipedia.org/wiki/Fernand_de_Magellan"
+    },
+    {
+     "media": "Wikipedia (en)",
+     "titre": "Magellan expedition",
+     "lien": "https://en.wikipedia.org/wiki/Magellan_expedition"
+    }
+   ],
+   "verification": null,
+   "verifie": true,
+   "credits": [
+    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
+    "Fond : Natural Earth",
+    "Relief : AWS Terrain Tiles",
+    "Portraits : Wikimedia Commons (domaine public)",
+    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+   ],
+   "style": "anime",
+   "regles_non_respectees": [],
+   "format": "histoire",
+   "voix": "qwen-epique",
+   "humeur": "epique",
+   "categorie": "histoire",
+   "texte": [
+    "Cinq navires partent, un seul fera le tour du monde.",
+    "Christophe Colomb découvre des îles inconnues et lance la course aux territoires.",
+    "Le 25 mars 1505, Magellan quitte Lisbonne à bord d'une grande armada.",
+    "En 1518, il présente un projet audacieux au roi Charles Ier d'Espagne.",
+    "Le souverain nomme Magellan capitaine pour trouver les célèbres îles aux Épices.",
+    "Le 20 septembre, cinq navires quittent l'Espagne avec 237 hommes.",
+    "La flotte fait voile vers le sud pour contourner le continent américain.",
+    "Sauf que plusieurs capitaines préparent secrètement une rébellion contre le commandant.",
+    "Le 31 mars 1520, les navires trouvent refuge dans le port de San Julián.",
+    "Le 1er avril, des équipages déclenchent une mutinerie dans le sud.",
+    "En octobre 1520, la flotte découvre enfin le passage vers l'ouest, le détroit de Magellan.",
+    "En mars 1521, les navires atteignent l'archipel des Philippines après la traversée du Pacifique.",
+    "En avril 1521, Magellan meurt lors d'un combat aux îles Philippines.",
+    "Vingt marins meurent encore de faim durant la difficile traversée de retour.",
+    "Le 6 septembre 1522, le capitaine Elcano ramène enfin le navire Victoria.",
+    "Seul le Victoria revient en Espagne.",
+    "Seuls 18 survivants réussissent cet exploit maritime sans précédent dans l'histoire.",
+    "Cet exploit valait-il le sacrifice de tant d'hommes ? Dis-le en commentaire !"
+   ],
+   "famille": "histoire",
+   "facon": "contraste",
+   "essai": false,
+   "cree_le": "2026-12-27T11:51:30+01:00",
+   "ia_quotas": {
+    "gemini": {
+     "appels": 8,
+     "refus": 3,
+     "erreurs": 9
+    },
+    "groq": {
+     "appels": 10,
+     "refus": 1,
+     "erreurs": 1,
+     "restant_demandes": "88",
+     "limite_demandes": "100",
+     "restant_mots": "5803"
+    }
+   },
+   "fabrication_s": 4106,
+   "controles": {
+    "note": 49,
+    "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "lecteur (groq:openai/gpt-oss-120b) : 8.0/10",
+      "corrige": true,
+      "essais": 1,
+      "solution": ""
+     },
+     {
+      "niveau": "video",
+      "ecran": "redacteur_en_chef",
+      "gravite": "grave",
+      "probleme": "Rédacteur en chef : L'année affichée en gros sur l'image 1 est 1594, ce qui est incohérent avec la période traitée (1505",
+      "corrige": false,
+      "essais": 1,
+      "details": [
+       {
+        "phrase": 1,
+        "nature": "image",
+        "explication": "L'année affichée en gros sur l'image 1 est 1594, ce qui est incohérent avec la période traitée (1505–1522) et les découvertes de Christophe Colomb."
+       }
+      ]
+     }
+    ],
+    "sautes": [],
+    "corriges": 1,
+    "restants": 1,
+    "graves_restants": 1
+   },
+   "reprises": 0,
+   "couverture_ms": 70832,
+   "durees": {
+    "articles": 1,
+    "ecriture": 1883,
+    "texte": 451,
+    "images": 101,
+    "voix": 413,
+    "avant_dessin": 72,
+    "montage": 699,
+    "controle_final": 105,
+    "regles": 60,
+    "chef": 294,
+    "reparation": 0,
+    "rangement": 106
+   },
+   "refaite": null,
+   "pire": [],
+   "avis": [
+    "écran 11 : pas retrouvé dans les sources (à relire) : « En mars 1521, les navires atteignent l'archipel des Philippines après la traversée du Paci »",
+    "écran 12 : pas retrouvé dans les sources (à relire) : « En octobre 1520, la flotte découvre enfin le passage vers l'ouest, le détroit de Magellan. »",
+    "écran 13 : « Philippines » — S’il s’agit d’un adjectif, ne mettez pas de majuscule. (« philippines » ?) (contrôle à l'essai)",
+    "écran 7 : pas retrouvé dans les sources (à relire) : « La flotte fait voile vers le sud pour contourner le continent américain. »"
+   ],
+   "protections": [],
+   "fausses_alertes": [],
+   "statut": "a_verifier",
+   "apercu": "donnees/storyboards/20261227-104305-1.json"
+  },
+  {
    "id": "20261226-114355-1",
    "tag": "v-20261226-114355-1",
    "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-114355-1/buzz-20261226-114355-1.mp4",
@@ -176,167 +322,6 @@
    "fausses_alertes": [],
    "statut": "a_verifier",
    "apercu": "donnees/storyboards/20261226-114355-1.json"
-  },
-  {
-   "id": "20261226-111550-1",
-   "tag": "v-20261226-111550-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261226-111550-1/buzz-20261226-111550-1.mp4",
-   "titre": "Le premier tour du monde de Magellan",
-   "accroche": "CINQ NAVIRES PARTENT, UN SEUL REVIENT",
-   "sujet_id": "histoire-b4258604ae",
-   "sujet": "Magellan : le premier tour du monde",
-   "description": "🚢 Une expédition épique qui a prouvé que la Terre est ronde et que les océans se touchent.",
-   "question": "Connaissais-tu l’histoire d’Enrique et d’Elcano ?",
-   "hashtags": [
-    "#magellan",
-    "#histoire",
-    "#carte",
-    "#apprendresurtiktok"
-   ],
-   "duree": 66.3,
-   "sources": [
-    {
-     "media": "Wikipédia",
-     "titre": "Fernand de Magellan",
-     "lien": "https://fr.wikipedia.org/wiki/Fernand_de_Magellan"
-    },
-    {
-     "media": "Wikipedia (en)",
-     "titre": "Magellan expedition",
-     "lien": "https://en.wikipedia.org/wiki/Magellan_expedition"
-    }
-   ],
-   "verification": null,
-   "verifie": true,
-   "credits": [
-    "Frontières : Cliopatria (Seshat, CC BY 4.0)",
-    "Fond : Natural Earth",
-    "Relief : AWS Terrain Tiles",
-    "Portraits : Wikimedia Commons (domaine public)"
-   ],
-   "style": "anime",
-   "regles_non_respectees": [
-    "écran 5 : phrase sans majuscule au début ou sans point à la fin",
-    "écran 6 : phrase sans majuscule au début ou sans point à la fin"
-   ],
-   "format": "histoire",
-   "voix": "qwen-epique",
-   "humeur": "tension",
-   "categorie": "histoire",
-   "texte": [
-    "Cinq navires partent, un seul fera le tour du monde.",
-    "Et tout commence par la volonté de l’Espagne de contourner le monopole portugais du traité de Tordesillas.",
-    "Le 10 août 1519, la flotte lève l’ancre de Séville sous le commandement de Fernand de Magellan.",
-    "Mais la mutinerie éclate à Saint-Julien, où les marins menacent de se retourner contre le capitaine.",
-    "Magellan ne fait pas exécuter le chef rebelle, mais il réprime la mutinerie et maintient l’ordre, forçant l’équipage à poursuivre",
-    "Le 21 octobre 1520, la flotte aperçoit le cap Virgenes, marquant le début de la découverte du détroit de Magellan",
-    "Puis la traversée du Pacifique débute, 98 jours de famine et de scorbut déciment l’équipage.",
-    "Mais le 27 avril 1521, Magellan tombe mort au combat contre Lapu-Lapu aux Philippines.",
-    "Alors Juan Sebastián Elcano prend le commandement et ordonne le départ de la Victoria le 21 décembre 1521.",
-    "Sauf que la Victoria affronte les eaux portugaises du cap de Bonne-Espérance sans escale, un risque mortel.",
-    "Enfin le 6 septembre 1522, la Victoria rentre à Séville, seule à avoir bouclé le cercle complet.",
-    "Pourtant l’esclave Enrique aurait peut-être déjà fait le tour avant les Européens, un mystère qui intrigue les historiens.",
-    "Connaissais-tu l’histoire d’Enrique et d’Elcano ? Dis-le en commentaire !"
-   ],
-   "famille": "histoire",
-   "essai": false,
-   "cree_le": "2026-12-26T11:54:22+01:00",
-   "ia_quotas": {
-    "gemini": {
-     "appels": 6,
-     "refus": 4,
-     "erreurs": 7
-    },
-    "groq": {
-     "appels": 3,
-     "refus": 5,
-     "erreurs": 2,
-     "restant_demandes": "37",
-     "limite_demandes": "100",
-     "restant_mots": "8000"
-    },
-    "openrouter": {
-     "appels": 0,
-     "refus": 8,
-     "erreurs": 1
-    },
-    "sambanova": {
-     "appels": 0,
-     "refus": 0,
-     "erreurs": 2
-    },
-    "ovh": {
-     "appels": 0,
-     "refus": 1,
-     "erreurs": 0
-    },
-    "mistral": {
-     "appels": 0,
-     "refus": 1,
-     "erreurs": 0,
-     "restant_minute": "0"
-    }
-   },
-   "fabrication_s": 2312,
-   "controles": {
-    "note": 49,
-    "lignes": [
-     {
-      "niveau": "texte",
-      "ecran": null,
-      "gravite": "moyen",
-      "probleme": "lecteur (gemini:gemini-3.6-flash) : 9.0/10",
-      "corrige": true,
-      "essais": 1,
-      "solution": "texte entier réécrit par la grande IA"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 17,
-      "gravite": "grave",
-      "probleme": "écran 5 : phrase sans majuscule au début ou sans point à la fin",
-      "corrige": false,
-      "essais": 1,
-      "code": "phrase_mal_bornee"
-     },
-     {
-      "niveau": "regles",
-      "ecran": 18,
-      "gravite": "grave",
-      "probleme": "écran 6 : phrase sans majuscule au début ou sans point à la fin",
-      "corrige": false,
-      "essais": 1,
-      "code": "phrase_mal_bornee"
-     }
-    ],
-    "sautes": [],
-    "corriges": 1,
-    "restants": 2,
-    "graves_restants": 2
-   },
-   "reprises": 0,
-   "couverture_ms": 66100,
-   "durees": {
-    "articles": 1,
-    "ecriture": 400,
-    "texte": 86,
-    "images": 113,
-    "voix": 289,
-    "avant_dessin": 6,
-    "montage": 1088,
-    "controle_final": 100,
-    "regles": 189,
-    "chef": 15,
-    "reparation": 0,
-    "rangement": 115
-   },
-   "refaite": null,
-   "pire": [],
-   "avis": [],
-   "protections": [],
-   "fausses_alertes": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261226-111550-1.json"
   },
   {
    "id": "20261226-100530-1",

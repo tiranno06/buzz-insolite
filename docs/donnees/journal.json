@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-27T11:51:32+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Magellan et le tour du monde » (71 s) — à regarder puis cocher « À publier »"
+  },
+  {
+   "date": "2026-12-27T11:51:32+01:00",
+   "niveau": "info",
+   "texte": "🧹 « Magellan et le tour du monde » remplace 1 ancienne(s) vidéo(s) du même sujet : 20261226-111550-1"
+  },
+  {
    "date": "2026-12-27T11:16:07+01:00",
    "niveau": "attention",
    "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova · 3/5 vidéos publiables du 1er coup (60%, objectif 80%)"
@@ -989,16 +999,6 @@
    "date": "2026-12-12T18:37:52+01:00",
    "niveau": "attention",
    "texte": "🔁 « Comment les Mongols ont conquis le plus grand empire de l'histoire » : étape ratée (bad escape \\o at position 12) — reprise 3/4 à cette étape"
-  },
-  {
-   "date": "2026-12-12T18:33:42+01:00",
-   "niveau": "attention",
-   "texte": "🔁 « Comment les Mongols ont conquis le plus grand empire de l'histoire » : étape ratée (bad escape \\o at position 12) — reprise 2/4 à cette étape"
-  },
-  {
-   "date": "2026-12-12T17:58:59+01:00",
-   "niveau": "erreur",
-   "texte": "❌ « histoire » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
   }
  ]
 }
