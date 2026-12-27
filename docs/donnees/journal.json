@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-27T11:16:07+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : sambanova · 3/5 vidéos publiables du 1er coup (60%, objectif 80%)"
+  },
+  {
    "date": "2026-12-27T10:38:24+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : groq, openrouter, mistral ; voient : openrouter)."
@@ -994,11 +999,6 @@
    "date": "2026-12-12T17:58:59+01:00",
    "niveau": "erreur",
    "texte": "❌ « histoire » : la machine de GitHub s'est encore arrêtée en route (3e fois). Plus de reprise automatique : relance-la à la main si tu veux."
-  },
-  {
-   "date": "2026-12-12T17:21:50+01:00",
-   "niveau": "info",
-   "texte": "🧪 Essai de la nuit : tout fonctionne"
   }
  ]
 }

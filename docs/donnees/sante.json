@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26T10:56:02+01:00",
+ "maj": "2026-12-27T11:16:05+01:00",
  "ia": [
   {
    "nom": "groq",
@@ -70,44 +70,44 @@
   "detail": "curieuseterre, petitsdramas"
  },
  "durees": {
-  "ecriture": 253,
-  "montage": 565,
-  "voix": 518,
-  "rangement": 136,
-  "images": 32,
-  "texte": 697,
-  "controle_final": 114,
-  "avant_dessin": 6,
+  "texte": 624,
+  "rangement": 126,
   "reparation": 0,
+  "controle_final": 115,
+  "regles": 181,
+  "montage": 591,
+  "voix": 493,
   "articles": 0,
-  "regles": 136,
-  "chef": 25,
-  "total": 2473
+  "images": 57,
+  "ecriture": 353,
+  "avant_dessin": 21,
+  "chef": 19,
+  "total": 2545
  },
  "creations_24h": {
-  "reussies": 19,
+  "reussies": 2,
   "ratees": 0,
-  "en_cours": 0
+  "en_cours": 1
  },
  "quotas": {
   "groq": {
-   "appels": 5,
-   "refus": 0,
-   "erreurs": 2,
-   "restant_demandes": "41",
+   "appels": 8,
+   "refus": 5,
+   "erreurs": 4,
+   "restant_demandes": "89",
    "limite_demandes": "100",
    "restant_mots": "7619",
-   "sature": false
-  },
-  "gemini": {
-   "appels": 7,
-   "refus": 6,
-   "erreurs": 7,
    "sature": true
   },
+  "gemini": {
+   "appels": 28,
+   "refus": 10,
+   "erreurs": 11,
+   "sature": false
+  },
   "openrouter": {
-   "appels": 1,
-   "refus": 17,
+   "appels": 0,
+   "refus": 11,
    "erreurs": 2,
    "sature": true
   },
@@ -132,29 +132,29 @@
   "sambanova": {
    "appels": 0,
    "refus": 0,
-   "erreurs": 1,
+   "erreurs": 3,
    "sature": false
   },
   "ovh": {
-   "appels": 2,
-   "refus": 7,
+   "appels": 3,
+   "refus": 10,
    "erreurs": 0,
    "sature": true
   },
   "mistral": {
    "appels": 0,
-   "refus": 4,
+   "refus": 2,
    "erreurs": 0,
    "restant_minute": "1",
    "sature": true
   }
  },
  "premier_coup": {
-  "videos": 2,
-  "bonnes": 2,
-  "part": 1.0,
+  "videos": 5,
+  "bonnes": 3,
+  "part": 0.6,
   "objectif": 0.8,
-  "texte": "2/2 vidéos publiables du 1er coup (100%, objectif 80%)"
+  "texte": "3/5 vidéos publiables du 1er coup (60%, objectif 80%)"
  },
  "reparations": [
   {
@@ -298,67 +298,6 @@
    "le": "2026-11-25T20:27:28+01:00"
   }
  ],
- "resume": "⚠️ En panne : sambanova · 2/2 vidéos publiables du 1er coup (100%, objectif 80%)",
- "controles_en_avis": {},
- "essai_nuit": {
-  "le": "2026-12-27T09:13:03+01:00",
-  "resultats": [
-   {
-    "nom": "Tests du code (montage compris)",
-    "ok": true,
-    "detail": "ok",
-    "duree_s": 841.3
-   },
-   {
-    "nom": "Voix d'homme (Qwen3, par défaut)",
-    "ok": true,
-    "detail": "2.6 s de voix",
-    "duree_s": 26.2
-   },
-   {
-    "nom": "Voix d'homme de secours (Chatterbox)",
-    "ok": true,
-    "detail": "3.6 s de voix",
-    "duree_s": 46.5
-   },
-   {
-    "nom": "Calage des mots (Whisper)",
-    "ok": true,
-    "detail": "7 mots entendus",
-    "duree_s": 0.2
-   },
-   {
-    "nom": "Sources des niches (Wikipédia, frontières de l'époque)",
-    "ok": true,
-    "detail": "Wikipédia lue ; 128 territoires sur la carte de 1279",
-    "duree_s": 1.5
-   },
-   {
-    "nom": "Orthographe (LanguageTool)",
-    "ok": true,
-    "detail": "1 faute(s) vue(s)",
-    "duree_s": 0.7
-   },
-   {
-    "nom": "IA qui écrit",
-    "ok": true,
-    "detail": "groq:qwen/qwen3.8-27b",
-    "duree_s": 1.4
-   },
-   {
-    "nom": "IA qui voit",
-    "ok": true,
-    "detail": "gemini:gemini-4-hydrogen",
-    "duree_s": 348.1
-   },
-   {
-    "nom": "Juge des vidéos (vidéo piège)",
-    "ok": true,
-    "detail": "défaut vu",
-    "duree_s": 39.8
-   }
-  ],
-  "ok": true,
-  "juge_video_fiable": true
- }
+ "resume": "⚠️ En panne : sambanova · 3/5 vidéos publiables du 1er coup (60%, objectif 80%)",
+ "controles_en_avis": {}
 }
