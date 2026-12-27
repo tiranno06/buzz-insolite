@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-27T12:42:37+01:00",
+   "niveau": "info",
+   "texte": "🚀 « Et si la Lune disparaissait d'un coup ? » envoyée sur TikTok"
+  },
+  {
    "date": "2026-12-27T11:51:32+01:00",
    "niveau": "info",
    "texte": "🎬 Nouvelle vidéo « Magellan et le tour du monde » (71 s) — à regarder puis cocher « À publier »"
@@ -994,11 +999,6 @@
    "date": "2026-12-12T18:42:03+01:00",
    "niveau": "attention",
    "texte": "🔁 « Comment les Mongols ont conquis le plus grand empire de l'histoire » : étape ratée (bad escape \\o at position 12) — reprise 4/4 à cette étape en mode secours"
-  },
-  {
-   "date": "2026-12-12T18:37:52+01:00",
-   "niveau": "attention",
-   "texte": "🔁 « Comment les Mongols ont conquis le plus grand empire de l'histoire » : étape ratée (bad escape \\o at position 12) — reprise 3/4 à cette étape"
   }
  ]
 }
