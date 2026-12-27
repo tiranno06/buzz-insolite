@@ -1,22 +1,22 @@
 {
  "videos": [
   {
-   "id": "20261227-104305-1",
-   "tag": "v-20261227-104305-1",
-   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261227-104305-1/buzz-20261227-104305-1.mp4",
-   "titre": "Magellan et le tour du monde",
-   "accroche": "LE PREMIER TOUR DU MONDE",
+   "id": "20261227-142651-1",
+   "tag": "v-20261227-142651-1",
+   "url": "https://github.com/tiranno06/buzz-insolite/releases/download/v-20261227-142651-1/buzz-20261227-142651-1.mp4",
+   "titre": "Magellan, le premier tour du monde",
+   "accroche": "TOUR DU MONDE",
    "sujet_id": "histoire-b4258604ae",
    "sujet": "Magellan : le premier tour du monde",
-   "description": "Découvre l'incroyable odyssée de Magellan et d'Elcano à travers les océans. Une aventure tragique qui a changé notre vision de la Terre ! 🌊⛵",
-   "question": "Cet exploit valait-il le sacrifice de tant d'hommes ?",
+   "description": "Découvre comment un petit équipage a défié les océans 🌍",
+   "question": "Penses-tu que ce périple aurait pu réussir sans la mutinerie ?",
    "hashtags": [
     "#magellan",
     "#histoire",
     "#carte",
     "#apprendresurtiktok"
    ],
-   "duree": 71.0,
+   "duree": 71.9,
    "sources": [
     {
      "media": "Wikipédia",
@@ -35,58 +35,81 @@
     "Frontières : Cliopatria (Seshat, CC BY 4.0)",
     "Fond : Natural Earth",
     "Relief : AWS Terrain Tiles",
-    "Portraits : Wikimedia Commons (domaine public)",
-    "Emojis animés : Noto Emoji Animation de Google (CC BY 4.0)"
+    "Portraits : Wikimedia Commons (domaine public)"
    ],
    "style": "anime",
    "regles_non_respectees": [],
    "format": "histoire",
    "voix": "qwen-epique",
-   "humeur": "epique",
+   "humeur": "tension",
    "categorie": "histoire",
    "texte": [
-    "Cinq navires partent, un seul fera le tour du monde.",
-    "Christophe Colomb découvre des îles inconnues et lance la course aux territoires.",
-    "Le 25 mars 1505, Magellan quitte Lisbonne à bord d'une grande armada.",
-    "En 1518, il présente un projet audacieux au roi Charles Ier d'Espagne.",
-    "Le souverain nomme Magellan capitaine pour trouver les célèbres îles aux Épices.",
-    "Le 20 septembre, cinq navires quittent l'Espagne avec 237 hommes.",
-    "La flotte fait voile vers le sud pour contourner le continent américain.",
-    "Sauf que plusieurs capitaines préparent secrètement une rébellion contre le commandant.",
-    "Le 31 mars 1520, les navires trouvent refuge dans le port de San Julián.",
-    "Le 1er avril, des équipages déclenchent une mutinerie dans le sud.",
-    "En octobre 1520, la flotte découvre enfin le passage vers l'ouest, le détroit de Magellan.",
-    "En mars 1521, les navires atteignent l'archipel des Philippines après la traversée du Pacifique.",
-    "En avril 1521, Magellan meurt lors d'un combat aux îles Philippines.",
-    "Vingt marins meurent encore de faim durant la difficile traversée de retour.",
-    "Le 6 septembre 1522, le capitaine Elcano ramène enfin le navire Victoria.",
-    "Seul le Victoria revient en Espagne.",
-    "Seuls 18 survivants réussissent cet exploit maritime sans précédent dans l'histoire.",
-    "Cet exploit valait-il le sacrifice de tant d'hommes ? Dis-le en commentaire !"
+    "Deux cent trente-sept hommes partent, seuls dix-huit reviennent.",
+    "Tu vas voir comment un équipage survit aux mutineries, aux mers et à la mort.",
+    "En 1492, Christophe Colomb découvre les îles des Caraïbes.",
+    "En 1505, Magellan quitte Lisbonne avec vingt navires et 1 500 hommes.",
+    "En 1514, il implore le roi Manuel Ier de financer les Moluques.",
+    "En 1518, il présente son projet et le 22 mars Charles le nomme capitaine.",
+    "En 1519, Charles accepte le projet de Magellan.",
+    "Le 20 septembre 1519, flotte quitte Sanlúcar avec cinq navires et 237 hommes.",
+    "Fin décembre 1519, ils voguent vers le sud pour contourner l’Amérique du Sud.",
+    "Le 26 septembre, la flotte s'arrête à Tenerife pour prendre des provisions.",
+    "Le 31 mars 1520, ils trouvent refuge au port de San Julián.",
+    "Alors, une mutinerie éclate le 1er avril, précédée d’un avertissement de Diogo Barbosa.",
+    "Mais en avril 1521, Magellan meurt au combat sur l’île de Mactan.",
+    "En juillet 1522, vingt membres de l'équipage meurent de faim.",
+    "En 1522, seuls 18 hommes reviennent à bord de la Victoria, ramené par Elcano.",
+    "Ainsi, 35 hommes complètent le tour du monde, prouvant que le globe peut être contourné.",
+    "Penses-tu que ce périple aurait pu réussir sans la mutinerie ? Dis-le en commentaire !"
    ],
    "famille": "histoire",
-   "facon": "contraste",
+   "facon": "chiffre",
    "essai": false,
-   "cree_le": "2026-12-27T11:51:30+01:00",
+   "cree_le": "2026-12-27T15:36:57+01:00",
    "ia_quotas": {
     "gemini": {
-     "appels": 8,
-     "refus": 3,
-     "erreurs": 9
+     "appels": 12,
+     "refus": 6,
+     "erreurs": 4
     },
     "groq": {
-     "appels": 10,
+     "appels": 9,
      "refus": 1,
-     "erreurs": 1,
-     "restant_demandes": "88",
+     "erreurs": 5,
+     "restant_demandes": "98",
      "limite_demandes": "100",
-     "restant_mots": "5803"
+     "restant_mots": "7495"
+    },
+    "openrouter": {
+     "appels": 5,
+     "refus": 45,
+     "erreurs": 6
+    },
+    "sambanova": {
+     "appels": 0,
+     "refus": 0,
+     "erreurs": 1
+    },
+    "mistral": {
+     "appels": 0,
+     "refus": 40,
+     "erreurs": 0,
+     "restant_minute": "0"
     }
    },
-   "fabrication_s": 4106,
+   "fabrication_s": 4206,
    "controles": {
-    "note": 49,
+    "note": 100,
     "lignes": [
+     {
+      "niveau": "texte",
+      "ecran": null,
+      "gravite": "moyen",
+      "probleme": "1 faute(s) d'orthographe ou de grammaire corrigée(s)",
+      "corrige": true,
+      "essais": 1,
+      "solution": "LanguageTool + IA"
+     },
      {
       "niveau": "texte",
       "ecran": null,
@@ -94,57 +117,41 @@
       "probleme": "lecteur (groq:openai/gpt-oss-120b) : 8.0/10",
       "corrige": true,
       "essais": 1,
-      "solution": ""
-     },
-     {
-      "niveau": "video",
-      "ecran": "redacteur_en_chef",
-      "gravite": "grave",
-      "probleme": "Rédacteur en chef : L'année affichée en gros sur l'image 1 est 1594, ce qui est incohérent avec la période traitée (1505",
-      "corrige": false,
-      "essais": 1,
-      "details": [
-       {
-        "phrase": 1,
-        "nature": "image",
-        "explication": "L'année affichée en gros sur l'image 1 est 1594, ce qui est incohérent avec la période traitée (1505–1522) et les découvertes de Christophe Colomb."
-       }
-      ]
+      "solution": "texte entier réécrit par la grande IA"
      }
     ],
     "sautes": [],
-    "corriges": 1,
-    "restants": 1,
-    "graves_restants": 1
+    "corriges": 2,
+    "restants": 0,
+    "graves_restants": 0
    },
    "reprises": 0,
-   "couverture_ms": 70832,
+   "couverture_ms": 71733,
    "durees": {
-    "articles": 1,
-    "ecriture": 1883,
-    "texte": 451,
-    "images": 101,
-    "voix": 413,
-    "avant_dessin": 72,
-    "montage": 699,
-    "controle_final": 105,
-    "regles": 60,
-    "chef": 294,
+    "articles": 3,
+    "ecriture": 1433,
+    "texte": 1197,
+    "images": 11,
+    "voix": 491,
+    "avant_dessin": 9,
+    "montage": 692,
+    "controle_final": 137,
+    "regles": 64,
+    "chef": 17,
     "reparation": 0,
-    "rangement": 106
+    "rangement": 142
    },
    "refaite": null,
    "pire": [],
    "avis": [
-    "écran 11 : pas retrouvé dans les sources (à relire) : « En mars 1521, les navires atteignent l'archipel des Philippines après la traversée du Paci »",
-    "écran 12 : pas retrouvé dans les sources (à relire) : « En octobre 1520, la flotte découvre enfin le passage vers l'ouest, le détroit de Magellan. »",
-    "écran 13 : « Philippines » — S’il s’agit d’un adjectif, ne mettez pas de majuscule. (« philippines » ?) (contrôle à l'essai)",
-    "écran 7 : pas retrouvé dans les sources (à relire) : « La flotte fait voile vers le sud pour contourner le continent américain. »"
+    "écran 11 : pas retrouvé dans les sources (à relire) : « En juillet 1522, vingt membres de l'équipage meurent de faim. »",
+    "écran 2 : pas retrouvé dans les sources (à relire) : « Tu vas voir comment un équipage survit aux mutineries, aux mers et à la mort. »",
+    "écran 4 : « 1 500 » — Grands nombres : utilisez des espaces insécables. (« 1 500 » ?) (contrôle à l'essai)"
    ],
    "protections": [],
    "fausses_alertes": [],
-   "statut": "a_verifier",
-   "apercu": "donnees/storyboards/20261227-104305-1.json"
+   "statut": "nouvelle",
+   "apercu": "donnees/storyboards/20261227-142651-1.json"
   },
   {
    "id": "20261226-114355-1",

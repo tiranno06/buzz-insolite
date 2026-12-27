@@ -1,6 +1,16 @@
 {
  "evenements": [
   {
+   "date": "2026-12-27T15:36:58+01:00",
+   "niveau": "info",
+   "texte": "🎬 Nouvelle vidéo « Magellan, le premier tour du monde » (72 s) — à regarder puis cocher « À publier »"
+  },
+  {
+   "date": "2026-12-27T15:36:58+01:00",
+   "niveau": "info",
+   "texte": "🧹 « Magellan, le premier tour du monde » remplace 1 ancienne(s) vidéo(s) du même sujet : 20261227-104305-1"
+  },
+  {
    "date": "2026-12-27T12:42:37+01:00",
    "niveau": "info",
    "texte": "🚀 « Et si la Lune disparaissait d'un coup ? » envoyée sur TikTok"
@@ -989,16 +999,6 @@
    "date": "2026-12-12T18:46:37+01:00",
    "niveau": "erreur",
    "texte": "❌ « histoire » : la machine de GitHub s'est encore arrêtée en route (4e fois). Plus de reprise automatique : relance-la à la main si tu veux."
-  },
-  {
-   "date": "2026-12-12T18:46:15+01:00",
-   "niveau": "erreur",
-   "texte": "❌ « Comment les Mongols ont conquis le plus grand empire de l'histoire » : vidéo impossible après 4 tentatives (sujet suivant)"
-  },
-  {
-   "date": "2026-12-12T18:42:03+01:00",
-   "niveau": "attention",
-   "texte": "🔁 « Comment les Mongols ont conquis le plus grand empire de l'histoire » : étape ratée (bad escape \\o at position 12) — reprise 4/4 à cette étape en mode secours"
   }
  ]
 }
