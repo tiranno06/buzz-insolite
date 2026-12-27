@@ -481,7 +481,21 @@
     "compte": "curieuseterre",
     "quand": null,
     "etiquette_ia": true
-   }
+   },
+   "stats": {
+    "vues": 57,
+    "jaime": 1,
+    "commentaires": 0,
+    "partages": 0,
+    "maj": "2026-12-27T12:57:32+01:00"
+   },
+   "lien_tiktok": "https://www.tiktok.com/@curieuseterre/video/7723947885485690151",
+   "stats_hist": [
+    [
+     "2026-12-27T12:57:32+01:00",
+     57
+    ]
+   ]
   },
   {
    "id": "20261225-164327-1",
@@ -794,11 +808,11 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 404,
-    "jaime": 9,
+    "vues": 518,
+    "jaime": 12,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-27T09:56:48+01:00"
+    "maj": "2026-12-27T12:57:32+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@curieuseterre/video/7723655468345724193",
    "stats_hist": [
@@ -829,6 +843,10 @@
     [
      "2026-12-27T09:56:48+01:00",
      404
+    ],
+    [
+     "2026-12-27T12:57:32+01:00",
+     518
     ]
    ]
   }
