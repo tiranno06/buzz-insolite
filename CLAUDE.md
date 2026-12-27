@@ -39,7 +39,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
 - Récit dans l'ordre du temps (un siècle dit compte aussi ; l'année d'une comparaison ne compte pas) ; un fait dit une seule fois ; à l'écran,
   les nombres de plusieurs mots en chiffres (`nombres.en_chiffres`) ; jamais « selon Wikipédia » ni « selon les scientifiques ».
 - **Histoire** : la carte est « la nuit vue de l'espace » (vraies frontières, vrai relief), ou « le duel » pour une guerre ; planches de
-  motion design par-dessus ; grandes scènes plein écran quand la phrase les nomme (voir plus bas) ; noms en français ; année affichée = année dite ;
+  motion design par-dessus ; grandes scènes plein écran quand la phrase les nomme (voir plus bas) ; noms en français ; année affichée = année dite,
+  même si la phrase change après les images (`plans_histoire.accorder_annees`) ;
   carte jamais en avance ni en retard sur le récit ; une planche sur deux phrases au plus ; rien de deviné : si la phrase ne donne
   rien de sûr à écrire, pas de planche. Pas d'habits, d'objets ni de couronnes d'une autre époque ou d'un autre peuple.
 - **Lieux** (`robot/lieux.py`) : la carte zoome sur le lieu du récit et écrit les villes citées (coordonnées Wikipédia, Wikidata, Pleiades ; un pays ou un

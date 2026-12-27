@@ -120,5 +120,36 @@ class TestJugeEtAjout(unittest.TestCase):
         self.assertEqual([p["ecrit"] for p in s["phrases"]][2], "Neuf.")
 
 
+class TestAnneeApresImages(unittest.TestCase):
+    """« Refaire » de Magellan : une phrase remplacée après les images restait sous l'année de l'ancienne (1505 pour 1492)."""
+    def _script(self, colomb):
+        ph = ["Cinq navires partent, un seul fera le tour du monde.", colomb, "Le 25 mars 1505, Magellan quitte Lisbonne à bord d'une grande armada.",
+              "En 1518, il présente un projet audacieux au roi Charles Ier d'Espagne.",
+              "Le souverain nomme Magellan capitaine pour trouver les célèbres îles aux Épices.",
+              "Le 20 septembre, cinq navires quittent l'Espagne avec 237 hommes.",
+              "Cet exploit valait-il le sacrifice de tant d'hommes ? Dis-le en commentaire !"]
+        chrono = [dict(phrase=1, heure="1505"), dict(phrase=3, fin_phrase=4, f=0.0, heure="1507"), dict(phrase=3, fin_phrase=4, f=0.3, heure="1518"),
+                  dict(phrase=4, heure="1519")]
+        frise = dict(debut=1505, fin=1522, debut_txt="1505", fin_txt="1522", marques=[dict(annee=1505, phrase=2), dict(annee=1519, phrase=5)])
+        return dict(phrases=[dict(ecrit=t) for t in ph], animation=dict(style="histoire", chrono=chrono, frise=frise, lieu_date="EUROPE · 1505 – 1522"))
+
+    def test_annee_suivie(self):
+        s = self._script("Christophe Colomb découvre des îles des Caraïbes en octobre 1492.")
+        a = s["animation"]
+        self.assertEqual(len(regles.frise_et_horloge(s)), 2)
+        self.assertEqual(plans_histoire.accorder_annees(a, s), [1, 2])
+        self.assertEqual(regles.frise_et_horloge(s), [])
+        self.assertEqual([c["heure"] for c in a["chrono"]], ["1492", "1505", "1507", "1518", "1519"])    # 1519 (deviné) est gardé
+        self.assertEqual(a["lieu_date"], "EUROPE · 1492 – 1522")
+        self.assertEqual([m["annee"] for m in a["frise"]["marques"]], [1492, 1505, 1519])
+        self.assertEqual(plans_histoire.accorder_annees(a, s), [])
+
+    def test_rien_ne_bouge_sans_changement(self):
+        s = self._script("Christophe Colomb découvre des îles inconnues et lance la course aux territoires.")
+        avant = json.dumps(s, sort_keys=True)
+        self.assertEqual(plans_histoire.accorder_annees(s["animation"], s), [])
+        self.assertEqual(json.dumps(s, sort_keys=True), avant)
+
+
 if __name__ == "__main__":
     unittest.main()

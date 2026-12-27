@@ -163,6 +163,12 @@ def pour_rendu(anim, script, debuts, mots, total, mention_source=""):
         script["_storyboard_restant"] = VS.reparer(anim, script, print)
     except Exception as e:
         print(f"  ⚠️ story-board non contrôlé : {e}")
+    try:                                               # (27/12) phrase datée changée après les images : horloge et frise justes
+        from . import plans_histoire as PH
+        for k in PH.accorder_annees(anim, script):
+            print(f"  🕰️ phrase {k + 1} : l'année affichée suit maintenant l'année dite")
+    except Exception as e:
+        print(f"  ⚠️ années affichées non revues : {e}")
     scenes = []
     for k, sc in enumerate(anim["scenes"]):
         a = debuts[sc["phrases"][0]]

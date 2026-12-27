@@ -2890,3 +2890,10 @@ posée maintenant sans ce mode et avec 300 mots-machine.
 - Voilier de plaisance et ferry pour des navires de 1520 : plus de planche de bateau, la scène d'océan ou la carte suffit.
 - « CINQ NAVIRES, COURSE », « RETOUR DU VICTORIA, SEULS », « meurt lors d'un combat aux îles » : une idée entière ou rien.
 - Boucliers de combat à Séville pour une révolte seulement « préparée » en mer ; « Seul le Victoria revient » ajouté juste après la même idée.
+
+## 27/12 : « Refaire » de Magellan rejeté, l'année de Colomb était celle de l'ancienne phrase
+La phrase 2 a été remplacée par un fait prouvé (« … des îles des Caraïbes en octobre 1492 ») alors que les images étaient déjà faites :
+l'horloge restait sur 1505 et la frise sur « 1505 – 1522 ». Aucune réparation ne savait corriger cela, la vidéo a été redessinée deux fois
+(2 h 30) puis rejetée. `plans_histoire.accorder_annees` remet l'horloge et la frise d'accord avec les phrases datées avant chaque
+montage, sans IA. Les années devinées ailleurs ne bougent pas (tout recalculer remettait le départ de 1519 en 1518). Limite : les
+frontières de la carte restent celles de l'ancienne année pour cette phrase.

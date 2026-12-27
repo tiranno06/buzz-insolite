@@ -1434,6 +1434,57 @@ def _corriger_chrono(anim, annees, phrases=None):
     anim["chrono"] = out
 
 
+def accorder_annees(anim, script):
+    """(27/12, Magellan refait : « Christophe Colomb découvre des îles des Caraïbes en octobre 1492 » posé APRÈS les images,
+    sous l'année 1505 et la frise « 1505 – 1522 ») une phrase changée après les images garde l'horloge et la frise justes.
+    Seules les phrases DATÉES mal servies bougent : une année devinée ailleurs (« Le 20 septembre » sous 1519) est gardée.
+    Renvoie les phrases corrigées."""
+    from .histoire import annees_dites, annees_effectives, nom_annee
+    if not isinstance(anim, dict) or anim.get("style") != "histoire" or not anim.get("chrono"):
+        return []
+    ph = script.get("phrases") or []
+    dites = {}
+    for k, p in enumerate(ph[1:-1], 1):
+        a, b = annees_dites(p.get("ecrit"))[:1], annees_effectives(p.get("ecrit"))[:1]
+        if a and a == b and isinstance(a[0], int):
+            dites[k] = a[0]
+    chrono = [dict(c) for c in anim["chrono"] if isinstance(c, dict)]
+    def couvre(c, k):
+        d, f = c.get("phrase"), c.get("fin_phrase")
+        return isinstance(d, int) and (d <= k <= f if isinstance(f, int) else d == k)
+    corrigees, affichee = [], None
+    for k in range(len(ph)):
+        ici = [c for c in chrono if couvre(c, k)]
+        if k in dites:
+            an = nom_annee(dites[k])
+            if an not in ([str(c.get("heure")) for c in ici] if ici else [affichee]):
+                modele = (ici or [c for c in chrono if isinstance(c.get("phrase"), int) and c["phrase"] < k][-1:] or chrono[:1])[0]
+                garde = []
+                for c in chrono:                     # un défilement qui passe sur la phrase s'arrête avant elle
+                    if not couvre(c, k):
+                        garde.append(c)
+                    elif isinstance(c.get("fin_phrase"), int) and c["phrase"] < k and c is ici[-1]:
+                        garde.append({x: v for x, v in c.items() if x not in ("fin_phrase", "f")})
+                ici = [dict(phrase=k, heure=an, chapitre=modele.get("chapitre", ""), groupe=modele.get("groupe") or an)]
+                chrono = sorted(garde + ici, key=lambda c: (c.get("phrase") if isinstance(c.get("phrase"), int) else 10 ** 6, c.get("f") or 0))
+                corrigees.append(k)
+        if ici:
+            affichee = str(ici[-1].get("heure"))
+    if corrigees:
+        anim["chrono"] = chrono
+    fr = anim.get("frise")
+    if isinstance(fr, dict) and isinstance(fr.get("debut"), int) and isinstance(fr.get("fin"), int) and dites:
+        marques = [m for m in fr.get("marques") or [] if m.get("phrase") not in corrigees]
+        marques += [dict(annee=dites[k], phrase=k) for k in corrigees]
+        d, f = min(fr["debut"], *dites.values()), max(fr["fin"], *dites.values())
+        if corrigees or (d, f) != (fr["debut"], fr["fin"]):
+            avant = f"{fr.get('debut_txt')} – {fr.get('fin_txt')}"
+            anim["frise"] = dict(fr, debut=d, fin=f, debut_txt=nom_annee(d), fin_txt=nom_annee(f),
+                                 marques=sorted(marques, key=lambda m: m.get("phrase") if isinstance(m.get("phrase"), int) else 10 ** 6))
+            anim["lieu_date"] = str(anim.get("lieu_date") or "").replace(avant, f"{nom_annee(d)} – {nom_annee(f)}")
+    return corrigees
+
+
 # ------------------------------------------------------------------ 4. LE STORY-BOARD LISIBLE (site)
 def resume(anim, script):
     """Une ligne par phrase : texte, plan, ce qu'on voit, lieu, remarque de l'auteur."""
