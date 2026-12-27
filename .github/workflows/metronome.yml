@@ -1,7 +1,7 @@
 name: Métronome (réveils sûrs)
 
 # GitHub saute la plupart des réveils programmés : le métronome tourne en continu (gratuit : dépôt public) et LANCE lui-même la
-# garde toutes les 15 min et les statistiques toutes les 3 h. Il se relance seul avant la limite de 6 h des tâches GitHub. Les réveils
+# garde toutes les 15 min les statistiques toutes les 3 h et la réserve de textes toutes les 2 h. Il se relance seul avant la limite de 6 h des tâches GitHub. Les réveils
 # programmés des autres tâches restent en secours.
 on:
   workflow_dispatch:
@@ -35,6 +35,7 @@ jobs:
           while [ "$(date +%s)" -lt "$fin" ]; do
             [ "$(age_min garde.yml)" -ge 14 ] && lancer garde.yml
             [ "$(age_min stats.yml)" -ge 178 ] && lancer stats.yml
+            [ "$(age_min textes.yml)" -ge 118 ] && lancer textes.yml
             sleep 300
           done
       - name: Se relancer pour la suite

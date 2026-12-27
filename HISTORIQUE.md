@@ -2911,3 +2911,10 @@ Aucun défaut signalé, et pourtant :
 - 18 puis 35 survivants : « Trente-cinq » était lu 5 et « Dix-huit » 8 par `faits._compte`.
 - « 1 500 » coupé en deux lignes (`voix.mots_affiches`) ; San Julián absent de la carte (« Puerto San Julián ») ; le même navire 5 fois
   (4 au plus) ; chapitre « Petition » sans accent.
+
+## 27/12 (soir) : le plan fixé par le robot, la porte et la réserve de textes
+L'auteur : « Pourquoi à chaque fois il y a de nouveaux problèmes qui se présentent ? » Constat : l'IA choisissait elle-même quoi raconter, donc
+chaque texte avait ses fautes à lui ; chaque défaut n'était découvert qu'après une vidéo entière ; et la note 100/100 voulait dire « aucun
+défaut connu », pas « bon texte ». Les 5 points acceptés : plan fixé par le robot (`plan.py`), textes préparés à l'avance et porte à 8/10 par une
+autre IA (`textes.py`, `textes.yml`), essai sur 10 sujets en texte seul, aucune nouveauté avant 9 bons textes sur 10 du premier coup.
+Essai du plan sur le texte de Magellan : « 22 » et « Diogo Barbosa », absents de leur fait, repérés aussitôt.

@@ -84,6 +84,12 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    Durée : on compte le texte ÉCRIT (`controle.duree_estimee`) ; ajout de phrases sous 60 s, arrêt à 64 s ; au-delà de 75 s, la grande IA raccourcit.
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
    perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
+   **Le plan** (`plan.py`) : le robot choisit 8 à 12 faits prouvés et leur ordre (Histoire : par date, sans IA) ; l'IA écrit UNE phrase par case ; `imposer`
+   compare chaque phrase à son fait (chiffre, nom, année), fait réécrire les fautives, sinon met la phrase du fait.
+   **La porte du texte** (`textes.py`) : le texte FINI est noté par une autre IA que l'auteur ; sous 8/10 ou avec une faute grave, il est corrigé puis rejugé,
+   ensuite réécrit de zéro ; **aucune voix ni image sans texte accepté**. **La réserve** : `textes.yml` (toutes les 2 h, jamais pendant une vidéo) garde
+   10 textes d'avance dans `docs/donnees/textes/` ; `premier_coup` mesure la qualité (`textes.bilan`).
+   Tant que 9 textes sur 10 ne sont pas bons du premier coup (relus aussi à la main), aucune nouveauté et pas de vidéo complète lancée par Claude.
 5. **Voix** (`voix.py`, `qwen_voix.py` ; secours Chatterbox puis Kokoro) : prononciation (`prononciation.py`, `phonetique.py`,
    `romanisations.py`, dictionnaires d'abord), réécoute par Whisper, 3 prises au plus, jamais refaite après le dessin ;
    phrases réparties sur 3 machines (`voix.yml`, `voix_morceau.py`), et tout est dit ici si elles ne répondent pas.
@@ -134,7 +140,7 @@ Dictionnaires et bibliothèques de dessins : Releases « dictionnaires » et « 
 - Site : `docs/index.html` (GitHub Pages, une seule page, téléphone d'abord). Onglets : Sujets, Vidéos, Créer, Plus. Les boutons
   lancent `commande.yml` (`robot/commande.py`) ou `creer.yml`. Un réglage ajouté au site doit aussi l'être dans `commande.appliquer_reglages`.
 - L'aperçu animé (`docs/apercu.html`, `docs/rendu/`) est recopié par `apercu.yml` : ne pas modifier `docs/rendu/` à la main.
-- Tâches : `creer`, `rendu`, `voix`, `gemma`, `garde` (15 min), `metronome` (relance les autres, GitHub saute des horaires), `stats`, `sante` et `essai` (nuit),
+- Tâches : `creer`, `rendu`, `voix`, `gemma`, `textes`, `garde` (15 min), `metronome` (relance les autres, GitHub saute des horaires), `stats`, `sante` et `essai` (nuit),
   `tests`, `secrets` (gitleaks), `commande`, `apercu`, et à la main `musiques`, `voix-essai`.
 - Buffer est appelé UNE fois, AVANT `depot.enregistrer` (qui peut se répéter) : sinon double publication.
 - Cartes « 3d » et « maquettes » (`video.histoire_rendu`) : gardées en réserve à la demande de l'auteur, `planches` est le style en service.

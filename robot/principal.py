@@ -92,6 +92,7 @@ def avec_ia(fonction, journal, attente_max_min=None):
             time.sleep(300)
 
 
+MESSAGE_TEXTE_REFUSE = "Texte pas encore assez bon : rien n'est dessiné, il sera réécrit tout seul"
 REPRISES_IA_MAX = 14        # (26/12) une création arrêtée faute d'IA repart toute seule (avant : 2 fois, puis l'auteur devait la relancer)
 
 
@@ -486,31 +487,34 @@ def fabriquer(sujet, R, n=1, total=1, journal=print, format_="histoire", secours
         if simulation():
             E["script"] = script_simulation(sujet)
             return
-        from . import brouillon                               # (22/12) récit déjà écrit avant un arrêt faute d'IA : repris
-        ancien = brouillon.reprendre(sujet, format_, journal)
-        if ancien:
-            E["script"], E["dossier_sujet"] = ancien["script"], ancien.get("dossier") or {}
-            E["script"]["_dossier"] = E["dossier_sujet"]
-            relever_les_faits(sujet, E["articles"], format_, E["dossier_sujet"], journal)
+        from . import brouillon, dossier as DS, textes          # (27/12) texte déjà prêt et noté dans la réserve : rien à écrire
+        reserve = textes.pret(sujet, format_)
+        if reserve:
+            E["script"], E["dossier_sujet"], E["texte_pret"] = reserve["script"], reserve.get("dossier") or {}, True
+            journal(f"  📚 texte de la réserve : {reserve['note']}/10 par {reserve['par']}")
             return
-        from . import dossier as DS                           # (04/12, vidéo Nvidia) dossier du sujet AVANT l'écriture
-        if "dossier_sujet" not in E:
-            E["dossier_sujet"] = DS.preparer(sujet, E["articles"], journal)
+        ancien = brouillon.reprendre(sujet, format_, journal)   # (22/12) récit déjà écrit avant un arrêt faute d'IA : repris
+        E["script"] = ancien["script"] if ancien else None
+        E["dossier_sujet"] = (ancien or {}).get("dossier") or (textes.lire(sujet.get("id")) or {}).get("dossier") \
+            or E.get("dossier_sujet") or DS.preparer(sujet, E["articles"], journal)
+        if E["script"]:
+            E["script"]["_dossier"] = E["dossier_sujet"]
         relever_les_faits(sujet, E["articles"], format_, E["dossier_sujet"], journal)      # (26/12) les faits prouvés D'ABORD
-        from . import recit                                   # UNE grande IA écrit toute l'histoire, d'un coup
-        E["script"] = avec_ia(lambda: recit.ecrire(sujet, E["articles"], format_, E.get("dossier_sujet"), journal), journal)
     etape("ecriture", 12, ecriture)
 
     def texte():
-        if simulation():
+        if simulation() or E.get("texte_pret"):
             return
-        script, articles_ = E["script"], E["articles"]
-        try:
-            E["script"] = texte_niche(script, sujet, articles_, script.get("format") or format_, B, journal)
+        from . import brouillon, textes
+        try:                                                  # (27/12) la porte : pas de bon texte = aucune voix, aucune image
+            E["script"], _, _ = textes.ecrire(sujet, E["articles"], format_, B, journal,
+                                                 E.get("dossier_sujet") or (E["script"] or {}).get("_dossier"), E["script"])
+        except textes.TexteRefuse as e:
+            textes.ranger(sujet, format_, e.script, e.jugement, e.dossier, journal)
+            depot.enregistrer(lambda: brouillon.oublier(sujet), "Brouillon refusé retiré")
+            raise IAEpuisees(str(e)) from e
         except IAEpuisees as e:
-            from . import brouillon
-            brouillon.garder(sujet, script.get("format") or format_, getattr(e, "script", None) or script,
-                             E.get("dossier_sujet"), journal)
+            brouillon.garder(sujet, format_, getattr(e, "script", None), E.get("dossier_sujet"), journal)
             raise
     etape("texte", 22, texte)
     script = E["script"]
@@ -938,8 +942,10 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="histoire", at
                 break
             except IAEpuisees as e:
                 IA_EPUISEES.append(s.get("id"))
-                avancement.finir(False, message_ia())
-                noter(f"⏸️ « {s['titre']} » : {message_ia()} ({str(e)[:100]})", "attention")
+                from . import textes
+                pourquoi = MESSAGE_TEXTE_REFUSE if isinstance(e.__cause__, textes.TexteRefuse) and reprises_ia() < REPRISES_IA_MAX else message_ia()
+                avancement.finir(False, pourquoi)
+                noter(f"⏸️ « {s['titre']} » : {pourquoi} ({str(e)[:100]})", "attention")
                 return faites
             except Exception as e:
                 traceback.print_exc()
@@ -972,8 +978,9 @@ def creer(nombre=1, sujet_id="", libre="", journal=print, format_="histoire", at
                       + ", ".join(str(x.get("id")) for x in vieilles))
             file["videos"].insert(0, v)
             ranger_apercu(v, file)
-            from . import brouillon
+            from . import brouillon, textes
             brouillon.oublier(s)
+            textes.oublier(s)
             ecrire_donnees("file.json", file)
             noter(f"🎬 Nouvelle vidéo « {v['titre']} » ({v['duree']:.0f} s)"
                   + (" — à publier automatiquement" if v["statut"] == "a_publier" else " — à regarder puis cocher « À publier »"))

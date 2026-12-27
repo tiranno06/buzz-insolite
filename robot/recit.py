@@ -178,13 +178,16 @@ def _entree(sujet, articles, dossier):
     if sujet.get("debut") is not None:
         t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
     from . import faits as FT                         # (26/12) les faits d'abord : l'IA écrit avec la liste des faits prouvés
-    prouves = FT.de(dossier)
+    prouves, dossier_entier = FT.de(dossier), dossier
     if len(prouves) >= FT.MINIMUM:                    # le dossier résumé par une IA n'est pas prouvé : seulement qui est qui et les mots
         dossier = {k: v for k, v in dossier.items() if k in ("essentiel", "personnes", "termes")}
     if dossier:
         t += "\n" + D.texte_pour_ia(dossier) + "\n"
     if prouves:
         t += "\n" + FT.consigne_ecriture("et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire") + "\n"
+    from . import plan as PL                          # (27/12) le robot décide du plan, l'IA écrit une phrase par case
+    impose = PL.consigne(dossier_entier, "et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire")
+    t += "\n" + impose + "\n" if impose else ""
     if len(prouves) >= FT.MINIMUM:
         return t + f"\nSOURCES :\nFAITS PROUVÉS :\n{FT.bloc(prouves)}"
     from . import squelette as SQ                     # (15/12, E) événements marquants datés : pas de grand saut muet
@@ -266,6 +269,8 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
     if script["_squelette"]:
         journal(f"  🦴 squelette : {len(script['_squelette'])} événement(s) marquant(s), dont "
                 f"{sum(1 for x in script['_squelette'] if x.get('majeur'))} majeur(s)")
+    from . import plan as PL
+    PL.imposer(script, journal)
     journal(f"  ✍️ récit écrit d'un seul tenant par {qui} (plan : {' · '.join(script['chapitres'])})")
     return script
 
@@ -475,7 +480,7 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
         remarques = remarques + [dict(phrase="(texte)", texte=f"remarque de l'auteur (à respecter) : {dite}")]
     texte = (_entree(sujet, articles, script.get("_dossier")) + "\n\nTA VERSION PRÉCÉDENTE :\n" +
              json.dumps({"titre": script.get("titre"), "chapitres": script.get("chapitres"),
-                         "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne", "fait") if k != "fait" or p.get(k)}
+                         "phrases": [{k: p.get(k) for k in ("ecrit", "temps", "annee", "lieu", "personne", "fait", "case") if k not in ("fait", "case") or p.get(k) is not None}
                                      for p in script["phrases"]]}, ensure_ascii=False) +
              "\n\nREMARQUES :\n" + "\n".join(f"- phrase {r.get('phrase')} : {r.get('texte')}" for r in remarques))
     # (12/12, Mongols r2 : un modèle a répondu un JSON illisible et toute la réécriture était perdue) : 3 essais, en
@@ -515,6 +520,8 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
     nouveau["_recit"] = {k: v for k, v in (script.get("_recit") or {}).items() if k not in ("verifie_par", "lecture")}
     if script.get("_squelette"):
         nouveau["_squelette"] = script["_squelette"]
+    from . import plan as PL
+    PL.imposer(nouveau, journal)
     journal(f"  ✍️ texte entier réécrit par {qui} ({len(remarques)} remarque(s) prises en compte)")
     return nouveau
 

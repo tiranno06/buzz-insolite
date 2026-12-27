@@ -1,0 +1,156 @@
+"""(27/12) Le robot fixe le plan, l'IA écrit une phrase par case ; un texte n'est accepté qu'avec 8/10 d'une autre IA."""
+import copy
+import os
+import tempfile
+import unittest
+from unittest import mock
+
+from robot import ia, plan, textes
+
+MUET = lambda *a, **k: None  # noqa: E731
+
+
+def fait(n, annee, texte, importance=2):
+    return dict(n=n, annee=annee, fait=texte, contexte=texte, importance=importance, lieu="")
+
+
+# vrais faits de la vidéo de Magellan (27/12)
+FAITS = [
+    fait(1, 1505, "Magellan quitte Lisbonne avec une armada de vingt navires et 1 500 hommes."),
+    fait(2, 1514, "Magellan demande au roi Manuel Ier de financer une expédition vers les Moluques dès 1514."),
+    fait(3, 1518, "Magellan présente un projet d'expédition au roi Charles Ier en 1518."),
+    fait(4, 1519, "L'expédition de Magellan quitte Sanlúcar de Barrameda le 20 septembre 1519.", 3),
+    fait(5, 1519, "La flotte de Magellan atteint Tenerife le 26 septembre 1519."),
+    fait(6, 1520, "La flotte de Magellan trouve refuge dans le port de San Julián le 31 mars 1520."),
+    fait(7, 1520, "Des équipages déclenchent la mutinerie de Pâques le 1er avril 1520.", 3),
+    fait(8, 1520, "La flotte entre dans le détroit le 21 octobre 1520.", 3),
+    fait(9, 1521, "Fernand de Magellan meurt au combat sur l'île de Mactan en avril 1521.", 3),
+    fait(10, 1522, "Juan Sebastián Elcano ramène le navire Victoria en Espagne le 6 septembre 1522.", 3),
+]
+
+
+def script_de(phrases, dossier):
+    ph = [dict(ecrit="Cinq navires partent, un seul revient.", voix="", case=0)]
+    ph += [dict(ecrit=e, voix=e, case=k) for k, e in phrases]
+    ph += [dict(ecrit="Aurais-tu embarqué ? Dis-le en commentaire !", voix="")]
+    return dict(titre="Magellan", format="histoire", phrases=ph, _dossier=dossier, _recit={"auteur": "groq:gros"})
+
+
+class Plan(unittest.TestCase):
+    def setUp(self):
+        self.d = dict(faits=copy.deepcopy(FAITS))
+        plan.construire(dict(titre="Magellan"), self.d, "histoire", MUET)
+        self.L = plan.faits_du_plan(self.d)
+
+    def test_dans_l_ordre_avec_les_etapes(self):
+        self.assertEqual([f["annee"] for f in self.L], sorted(f["annee"] for f in self.L))
+        self.assertIn(8, self.d["plan"])                          # le détroit, oublié par l'IA dans la vraie vidéo
+        self.assertLess(self.d["plan"].index(4), self.d["plan"].index(5))      # 20 puis 26 septembre
+        self.assertIn("exactement", plan.consigne(self.d, "histoire"))
+
+    def test_trop_peu_de_faits(self):
+        d = dict(faits=FAITS[:4])
+        self.assertEqual(plan.construire({}, d, "histoire", MUET), [])
+        self.assertEqual(plan.consigne(d, "histoire"), "")
+
+    def test_impose(self):
+        bonnes = {k: f["fait"] for k, f in enumerate(self.L, 2)}
+        k = self.d["plan"].index(8) + 2
+        mal = [(j, e) for j, e in bonnes.items() if j != k]       # le détroit manque
+        j = self.d["plan"].index(9) + 2
+        mal = [(c, "Magellan meurt à Mactan en 1525." if c == j else e) for c, e in mal]    # mauvaise année
+        s = script_de(list(reversed(mal)), self.d)                # et tout est dans le désordre
+        demandes = []
+
+        def demander(consigne, texte, **kw):
+            demandes.append(texte)
+            return dict(phrases=[dict(case=k, ecrit="La flotte se glisse dans le détroit le 21 octobre 1520."),
+                                 dict(case=j, ecrit="Magellan meurt au combat à Mactan avec 400 hommes.")]), "x:y"
+        self.assertEqual(plan.imposer(s, MUET, demander), 1)      # 400 inventé : la phrase du fait est mise
+        self.assertEqual(len(demandes), plan.ESSAIS)
+        dits = [p["ecrit"] for p in s["phrases"][1:-1]]
+        self.assertEqual([p["annee"] for p in s["phrases"][1:-1]], [f["annee"] for f in self.L])
+        self.assertIn("La flotte se glisse dans le détroit le 21 octobre 1520.", dits)
+        self.assertIn(FAITS[8]["fait"], dits)
+
+    def test_defauts(self):
+        f = FAITS[3]
+        self.assertEqual(plan.defaut("Le 20 septembre 1519, l'expédition quitte enfin Sanlúcar.", f), "")
+        self.assertTrue(plan.defaut("Le 20 septembre 1519, l'expédition quitte Sanlúcar avec 237 hommes.", f))
+        self.assertTrue(plan.defaut("Le départ de Sanlúcar.", f))
+
+
+class Porte(unittest.TestCase):
+    def setUp(self):
+        d = dict(faits=copy.deepcopy(FAITS))
+        plan.construire({}, d, "histoire", MUET)
+        self.s = script_de([(k, f["fait"]) for k, f in enumerate(plan.faits_du_plan(d), 2)], d)
+        plan.imposer(self.s, MUET)
+        p = mock.patch("robot.chronologie.problemes", return_value=[])
+        p.start(); self.addCleanup(p.stop)
+
+    def juger(self, *avis):
+        avis = list(avis)
+        return textes.juger(self.s, [], "histoire", MUET, lambda *a: avis.pop(0))
+
+    def test_accepte_et_refuse(self):
+        self.assertTrue(self.juger(("a:b", [], dict(note=8, remarques=[])))["ok"])
+        self.assertFalse(self.juger(("a:b", [], dict(note=7.5, remarques=[])))["ok"])
+
+    def test_personne_pour_noter(self):
+        with self.assertRaises(ia.AucuneIA):
+            self.juger((None, [], None))
+
+    def test_phrase_corrigee_puis_rejugee(self):
+        self.s["phrases"][3]["ecrit"] = "Magellan convainc le roi en 1518."
+        i = 3
+        f = plan.FT.numeros(self.s["phrases"][i])[0]
+        attendu = next(x["fait"] for x in FAITS if x["n"] == f)
+        faux = dict(phrase=i, type="faux", explication="pas dans la source", piste="")
+        with mock.patch.object(ia, "demander_json", side_effect=ia.AucuneIA("saturées")):
+            j = self.juger(("a:b", [faux], dict(note=6, remarques=[])), ("a:b", [], dict(note=9, remarques=[])))
+        self.assertTrue(j["ok"])
+        self.assertEqual(j["premiere_note"], 6)
+        self.assertEqual(self.s["phrases"][i]["ecrit"], attendu)
+
+    def test_fait_exact_jamais_dit_faux(self):
+        faux = dict(phrase=2, type="faux", explication="je ne le retrouve pas", piste="")
+        self.assertTrue(self.juger(("a:b", [faux], dict(note=8, remarques=[])))["ok"])
+
+
+class Reserve(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        p = mock.patch.object(textes, "DOSSIER", os.path.join(t.name, "textes")); p.start(); self.addCleanup(p.stop)
+
+    def test_premier_coup_garde_la_verite(self):
+        s, x = dict(id="histoire-1", titre="Essai"), dict(phrases=[dict(ecrit="Un.")])
+        textes.ranger(s, "histoire", x, dict(ok=False, note=5, premiere_note=4, premier_coup=False, ecritures=2), {}, MUET)
+        self.assertIsNone(textes.pret(s, "histoire"))
+        textes.ranger(s, "histoire", x, dict(ok=True, note=9, premiere_note=9, premier_coup=True, ecritures=1), {}, MUET)
+        d = textes.pret(s, "histoire")
+        self.assertEqual((d["premier_coup"], d["premiere_note"], d["essais"]), (False, 4, 3))
+        self.assertEqual(textes.bilan(), dict(prets=1, juges=1, premier_coup=0))
+        textes.oublier(s)
+        self.assertIsNone(textes.pret(s, "histoire"))
+
+    def test_dix_sujets_des_deux_themes(self):
+        L = textes.a_preparer()
+        self.assertEqual(len(L), textes.RESERVE)
+        self.assertEqual({f for _, f in L}, {"histoire", "et_si"})
+
+    def test_refus_reecrit_de_zero(self):
+        from robot import principal, recit
+        ecrits, notes = [], [dict(ok=False, note=5, premiere_note=5), dict(ok=True, note=8, premiere_note=8)]
+        with mock.patch.object(principal, "relever_les_faits"), mock.patch.object(principal, "texte_niche", side_effect=lambda s, *a: s), \
+                mock.patch.object(recit, "ecrire", side_effect=lambda *a: ecrits.append(1) or dict(phrases=[])), \
+                mock.patch.object(textes, "juger", side_effect=lambda *a: notes.pop(0)):
+            _, j, _ = textes.ecrire({}, [], "histoire", None, MUET, dict(faits=[]))
+            self.assertEqual((len(ecrits), j["ok"], j["premier_coup"], j["premiere_note"]), (2, True, False, 5))
+            notes[:] = [dict(ok=False, note=5, premiere_note=5), dict(ok=False, note=7, premiere_note=7)]
+            with self.assertRaises(textes.TexteRefuse):
+                textes.ecrire({}, [], "histoire", None, MUET, dict(faits=[]))
+
+
+if __name__ == "__main__":
+    unittest.main()

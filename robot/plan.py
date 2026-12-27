@@ -1,0 +1,271 @@
+"""(27/12, l'auteur : « pourquoi à chaque fois il y a de nouveaux problèmes ? ») LE ROBOT DÉCIDE DU PLAN, L'IA ÉCRIT SEULEMENT LES PHRASES.
+
+Avant, l'IA choisissait elle-même quoi raconter et dans quel ordre : elle oubliait le détroit de Magellan, mélangeait les dates, donnait
+18 puis 35 survivants ; chaque vidéo avait ses fautes à elle. Ici le robot choisit, d'après les faits PROUVÉS (`faits.py`), une liste de cases :
+l'accroche, la 2e phrase, 10 à 12 faits dans l'ordre, la question. L'IA écrit une phrase par case ; `imposer` vérifie chaque phrase contre
+SON fait (chiffres, noms, année), fait réécrire les seules phrases fautives, et remet lui-même la phrase du fait si l'IA échoue."""
+import re
+
+from . import faits as FT, ia
+
+CASES = 12                  # faits racontés (avec l'accroche, la 2e phrase et la question : 15 phrases, 60 à 72 s)
+CASES_MINI = 8              # en dessous, pas de plan : l'écriture libre d'avant
+ESSAIS = 2                  # demandes à l'IA pour les seules phrases fautives
+
+CONSIGNE_ORDRE = """Tu prépares le PLAN d'une vidéo « Et si… ? » d'une minute. On te donne des faits prouvés, numérotés. Choisis de 10 à 12 faits
+et range-les pour qu'un enfant de 12 ans suive sans effort : d'abord ce que le phénomène fait aujourd'hui, puis ce qui change tout de suite, puis
+peu à peu, puis bien plus tard. Chaque fait doit aider à répondre à la question du titre ; jamais deux faits qui disent la même idée ; laisse les
+fiches techniques et l'histoire des découvertes. Réponds en JSON : {"ordre": [numéros des faits, dans l'ordre du récit]}"""
+
+CONSIGNE_PHRASES = """Tu corriges QUELQUES phrases d'une vidéo TikTok en français. Pour chaque case demandée, écris UNE phrase qui raconte SON fait et
+rien d'autre : 6 à 16 mots, sujet et verbe conjugué, mots simples, présent de narration (conditionnel pour une conséquence imaginée). Aucun
+chiffre, nom ou date qui ne soit pas dans le fait. Elle s'enchaîne avec la phrase d'avant et celle d'après, sans les répéter.
+Réponds en JSON : {"phrases": [{"case": numéro, "ecrit": "la phrase"}]}"""
+
+
+# ------------------------------------------------------------------ 1. choisir les faits et leur ordre, sans IA pour l'Histoire
+def _meme_evenement(f, g):
+    from .chronologie import jour_de
+    if FT.redite(f["fait"], [g["fait"]], 0.6):
+        return True
+    if f.get("annee") is not None and f["annee"] == g.get("annee"):
+        a, b = jour_de(f["fait"]), jour_de(g["fait"])
+        if a and a == b and re.search(r"\d", f["fait"]) and len(FT._racines(f["fait"]) & FT._racines(g["fait"])) >= 3:
+            return True
+    return bool(set(FT._compte(f["fait"])) & set(FT._compte(g["fait"])))            # deux bilans (18 puis 35 survivants) : un seul
+
+
+def _choisir(faits, combien, sujet=""):
+    """Les étapes clés d'abord, puis les faits importants, sans redire un événement ni s'attarder sur une seule année."""
+    pris, reste = [], sorted(faits, key=lambda f: ("etape" not in f, -f["importance"], f["n"]))
+    while reste and len(pris) < combien:
+        def valeur(f):
+            memes = sum(1 for g in pris if g.get("annee") is not None and g.get("annee") == f.get("annee"))
+            return (("etape" in f) * 100 + f["importance"] - 2 * memes, -f["n"])
+        f = max(reste, key=valeur)
+        reste.remove(f)
+        if not any(_meme_evenement(f, g) for g in pris):
+            pris.append(f)
+    return pris
+
+
+def _ordre_et_si(faits, sujet, journal, demander=None):
+    connus = {f["n"]: f for f in faits}
+    try:
+        d, qui = (demander or ia.demander_json)(CONSIGNE_ORDRE, f"TITRE : {sujet.get('titre')}\n\nFAITS :\n" + "\n".join(f"F{f['n']}. {f['fait']}" for f in faits),
+                                                temperature=0.2, max_tokens=1500, journal=lambda *a: None, grand=True, seulement_grands=True)
+        ordre = [int(re.sub(r"\D", "", str(n)) or 0) for n in d.get("ordre") or []]
+    except (ia.AucuneIA, AttributeError):
+        ordre = []
+    out = []
+    for n in dict.fromkeys(ordre):
+        if n in connus and not any(_meme_evenement(connus[n], g) for g in out):
+            out.append(connus[n])
+    if len(out) >= CASES_MINI:
+        return out[:CASES]
+    journal("  🗒️ plan : pas d'ordre donné par une IA, les faits les plus importants sont gardés")
+    return sorted(_choisir(faits, CASES), key=lambda f: f["n"])
+
+
+def construire(sujet, dossier, format_, journal=print, demander=None):
+    """Range `dossier["plan"]` = numéros des faits à raconter, dans l'ordre ; [] si les faits sont trop peu nombreux."""
+    from .chronologie import jour_de
+    L = FT.de(dossier)
+    if format_ == "histoire":
+        dates = [f for f in L if f.get("annee") is not None]
+        pris = _choisir(dates, CASES)
+        pris.sort(key=lambda f: (f["annee"], jour_de(f["fait"]) or 0, f["n"]))
+    else:
+        pris = _ordre_et_si(L, sujet, journal, demander) if len(L) >= CASES_MINI else []
+    if len(pris) < CASES_MINI:
+        pris = []
+    dossier["plan"] = [f["n"] for f in pris]
+    journal(f"  🗒️ plan fixé par le robot : {len(pris)} étapes" + (" (trop peu de faits : écriture libre)" if not pris else ""))
+    for k, f in enumerate(pris, 2):
+        journal(f"     {k}. {f.get('annee') or ''} {f['fait']}".rstrip())
+    return dossier["plan"]
+
+
+def faits_du_plan(dossier):
+    connus = {f["n"]: f for f in FT.de(dossier)}
+    return [connus[n] for n in (dossier or {}).get("plan") or [] if n in connus]
+
+
+def temps_de(k, combien):
+    """Le chapitre (1 à 5) de la case k sur `combien` faits."""
+    return min(5, 1 + (5 * k) // max(1, combien))
+
+
+# ------------------------------------------------------------------ 2. ce qui est demandé à l'IA
+def consigne(dossier, format_):
+    L = faits_du_plan(dossier)
+    if not L:
+        return ""
+    fin = len(L) + 2
+    t = [f"PLAN IMPOSÉ PAR LE ROBOT (il passe avant tout autre plan) : exactement {fin + 1} phrases, UNE par case, dans cet ordre. Chaque phrase a le champ "
+         "\"case\" (son numéro). N'ajoute, ne retire, ne déplace AUCUNE case ; chaque phrase raconte SON fait, sans les chiffres, noms ou dates d'une autre case.",
+         "case 0 : " + ("l'accroche" if format_ == "histoire" else "la question du titre, mot pour mot"),
+         "case 1 : " + ("la 2e phrase, sans date (voir la FAÇON DE RACONTER) : elle annonce une chose que les cases suivantes racontent vraiment"
+                        if format_ == "histoire" else "le choc : l'accroche préparée, ou un fait vrai et étonnant de la liste")]
+    for k, f in enumerate(L, 2):
+        date = f" (année {f['annee']})" if f.get("annee") is not None else ""
+        t.append(f"case {k}{date} [temps {temps_de(k - 2, len(L))}] : F{f['n']} « {f['fait']} »")
+    t.append(f"case {fin} : la question au spectateur + « Dis-le en commentaire ! »")
+    t.append("Donne vie à chaque fait (verbe fort, enjeu, lien avec la phrase d'avant) au lieu de le recopier. La date n'est dite que si elle change ou si le "
+             "jour compte ; un personnage est présenté en 3 mots la première fois.")
+    return "\n".join(t)
+
+
+# ------------------------------------------------------------------ 3. chaque phrase contre son fait
+def defaut(ecrit, fait, format_="histoire"):
+    """Pourquoi cette phrase ne convient pas à sa case, ou « »."""
+    from . import chronologie as CH
+    from .histoire import annees_dites
+    e = str(ecrit or "").strip()
+    mots = len(re.sub(r"(?<=\d)\s(?=\d)", "", e).split())
+    if mots < 4 or not CH.a_un_verbe(e):
+        return "phrase incomplète (il faut un sujet et un verbe conjugué)"
+    if mots > 22:
+        return f"{mots} mots : trop long, 16 au plus"
+    if "?" in e:
+        return "pas de question au milieu du récit"
+    if len(re.findall(r"[.!](?:\s|$)", re.sub(r"J\.-C\.", "JC", e))) > 1:
+        return "plusieurs phrases dans une case"
+    if CH.collee(e):
+        return "deux phrases collées"
+    an = fait.get("annee")
+    source = f"{fait['fait']} {fait['contexte']} {abs(an) if an is not None else ''}"
+    dites = annees_dites(e)
+    if an is not None and dites and an not in dites:
+        return f"mauvaise année : ce fait se passe en {an}"
+    manque = FT.nombres_absents(e, source) + FT.noms_absents(e, [], source)
+    if manque:
+        return f"« {', '.join(manque[:3])} » n'est pas dans ce fait"
+    if len(FT._racines(FT.MEMES_SENS(e)) & FT._racines(FT.MEMES_SENS(source))) < 2:
+        return "la phrase ne raconte pas ce fait"
+    return ""
+
+
+def _par_case(phrases, L):
+    """{case: phrase} : par le champ « case », sinon par le numéro du fait."""
+    out, n = {}, len(L) + 2
+    for p in phrases[1:-1]:
+        k = re.sub(r"\D", "", str(p.get("case") if p.get("case") is not None else ""))
+        k = int(k) if k else next((j for j, f in enumerate(L, 2) if f["n"] in FT.numeros(p)), None)
+        if k is not None and 1 <= k < n and k not in out:
+            out[k] = p
+    return out
+
+
+def _demander_phrases(script, manque, L, cases, journal, demander=None):
+    """Une seule question pour toutes les cases fautives : {case: phrase}."""
+    ordre = [cases.get(k, {}).get("ecrit") or L[k - 2]["fait"] for k in range(2, len(L) + 2)]
+    t = f"TITRE : {script.get('titre')}\n\nTEXTE ACTUEL :\n" + "\n".join(f"case {k}. {e}" for k, e in enumerate(ordre, 2)) + "\n\nCASES À ÉCRIRE :\n"
+    for k, raison in sorted(manque.items()):
+        f = L[k - 2]
+        t += f"- case {k} ({raison}) ; année {f.get('annee') if f.get('annee') is not None else '—'} ; FAIT : {f['fait']}\n  SOURCE : {f['contexte'][:500]}\n"
+    try:
+        d, _ = (demander or ia.demander_json)(CONSIGNE_PHRASES, t, temperature=0.4, max_tokens=2500, journal=lambda *a: None, grand=True, seulement_grands=True)
+        return {int(p["case"]): re.sub(r"\s+", " ", str(p.get("ecrit") or "")).strip() for p in d.get("phrases") or []
+                if isinstance(p, dict) and str(p.get("case")).isdigit()}
+    except ia.AucuneIA:
+        return {}
+
+
+def _juste_au_bord(e, genre, script):
+    """Une nouvelle accroche, 2e phrase ou question : courte, complète, sans chiffre ni nom étranger aux faits."""
+    from . import chronologie as CH
+    from .histoire import annees_dites
+    n, connu = len(e.split()), " ".join(f"{f['fait']} {f['contexte']}" for f in FT.de(script.get("_dossier"))) + f" {script.get('titre')}"
+    if FT.nombres_absents(e, connu) or FT.noms_absents(e, [], connu):
+        return False
+    if genre == "question":
+        return e.count("?") == 1 and e.rstrip().endswith("Dis-le en commentaire !") and n <= 24
+    return CH.a_un_verbe(e) and "?" not in e and not annees_dites(e) and 4 <= n <= (10 if genre == "accroche" else 16)
+
+
+BORDS = {"accroche": "l'ACCROCHE : 10 mots au plus, sans date, le fait le plus étonnant",
+         "promesse": "la 2e PHRASE : 16 mots au plus, sans date, elle annonce ce que la suite raconte vraiment",
+         "question": "la QUESTION finale : une seule question, sur CE sujet, qui donne envie de répondre, puis « Dis-le en commentaire ! »"}
+
+
+def corriger(script, reproches, journal=print, demander=None):
+    """(porte du texte) Réécrit SUR PLACE les seules phrases critiquées, chacune d'après son fait. `reproches` = {n° de phrase: (grave, raison)}.
+    Une phrase gravement critiquée que l'IA ne sait pas corriger devient la phrase de son fait. Renvoie le nombre de phrases changées."""
+    from . import nombres
+    ph, connus = script.get("phrases") or [], {f["n"]: f for f in FT.de(script.get("_dossier"))}
+    fmt, taches = script.get("format"), {}
+    for i, (grave, raison) in reproches.items():
+        if not 0 <= i < len(ph) or (i == 0 and fmt == "et_si"):       # la question du titre ne change jamais
+            continue
+        f = next((connus[n] for n in FT.numeros(ph[i]) if n in connus), None)
+        genre = "question" if i == len(ph) - 1 else "accroche" if i == 0 else "promesse" if i == 1 and not f else ""
+        if f or genre:
+            taches[i] = (grave, raison, None if genre else f, genre)
+    if not taches:
+        return 0
+    t = f"TITRE : {script.get('titre')}\n\nTEXTE ACTUEL :\n" + "\n".join(f"case {k}. {p.get('ecrit')}" for k, p in enumerate(ph)) + "\n\nCASES À RÉÉCRIRE :\n"
+    for i, (_, raison, f, genre) in sorted(taches.items()):
+        t += f"- case {i}, reproche : {raison[:240]}\n  " + (f"FAIT : {f['fait']}\n  SOURCE : {f['contexte'][:500]}\n" if f else BORDS[genre] + "\n")
+    try:
+        d, _ = (demander or ia.demander_json)(CONSIGNE_PHRASES, t, temperature=0.4, max_tokens=2500, journal=lambda *a: None, grand=True, seulement_grands=True)
+        neuves = {int(p["case"]): re.sub(r"\s+", " ", str(p.get("ecrit") or "")).strip() for p in d.get("phrases") or []
+                  if isinstance(p, dict) and str(p.get("case")).isdigit()}
+    except ia.AucuneIA:
+        neuves = {}
+    n = 0
+    for i, (grave, raison, f, genre) in taches.items():
+        e = neuves.get(i) or ""
+        bon = bool(e) and e != ph[i].get("ecrit") and (_juste_au_bord(e, genre, script) if genre else not defaut(e, f, fmt))
+        if not bon and grave and f and ph[i].get("ecrit") != f["fait"]:
+            e, bon = f["fait"], True
+        if bon:
+            journal(f"  🗒️ phrase {i + 1} corrigée ({raison[:70]}) : « {ph[i].get('ecrit')} » → « {e} »")
+            ph[i].update(ecrit=e, voix=nombres.dire_les_nombres(e), ecran="")
+            if genre == "question":
+                script["question"] = e.replace("Dis-le en commentaire !", "").strip()
+            n += 1
+    return n
+
+
+def imposer(script, journal=print, demander=None):
+    """Remet le texte de l'IA dans les cases du plan.
+    Renvoie le nombre de phrases que le robot a dû écrire lui-même (la phrase du fait, mot pour mot)."""
+    from . import nombres
+    L, ph = faits_du_plan(script.get("_dossier")), script.get("phrases") or []
+    if not L or len(ph) < 3:
+        return 0
+    cases, manque = _par_case(ph, L), {}
+    for k, f in enumerate(L, 2):
+        p = cases.get(k)
+        raison = "phrase absente" if p is None else defaut(p.get("ecrit"), f, script.get("format"))
+        if raison:
+            manque[k] = raison
+    for _ in range(ESSAIS):
+        if not manque:
+            break
+        for k, e in _demander_phrases(script, manque, L, cases, journal, demander).items():
+            if k in manque and e and not (r := defaut(e, L[k - 2], script.get("format"))):
+                journal(f"  🗒️ case {k} réécrite ({manque.pop(k)[:70]}) : « {e} »")
+                cases[k] = dict(cases.get(k) or {}, ecrit=e, voix=nombres.dire_les_nombres(e))
+            elif k in manque and e:
+                manque[k] = r
+    robot = 0
+    for k, raison in manque.items():
+        e = L[k - 2]["fait"]
+        cases[k] = dict(cases.get(k) or {}, ecrit=e, voix=nombres.dire_les_nombres(e))
+        journal(f"  🗒️ case {k} ({raison[:70]}) : la phrase du fait est mise telle quelle")
+        robot += 1
+    corps = []
+    for k, f in enumerate(L, 2):
+        p = cases[k]
+        p.update(case=k, fait=[f["n"]], annee=f.get("annee") if script.get("format") == "histoire" else None, temps=temps_de(k - 2, len(L)))
+        p["lieu"] = p.get("lieu") or f.get("lieu") or ""
+        for c in ("ecran", "entite", "personne"):
+            p.setdefault(c, "")
+        p.setdefault("image", ph[0].get("image", ""))
+        corps.append(p)
+    ph[0].update(case=0)
+    deux = [cases[1]] if 1 in cases else []
+    script["phrases"] = [ph[0]] + deux + corps + [ph[-1]]
+    return robot
