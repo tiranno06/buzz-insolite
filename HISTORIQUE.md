@@ -2875,3 +2875,6 @@ Mesures de départ, sur les vraies vidéos, et ce qui a été fait (tests : `tes
 À 9 h 05 Gemini ne répondait pas ; la vérification abandonnait après deux modèles muets, sans essayer `gemini-3.6-flash` (qui avait servi la
 veille quand les autres étaient saturés). Tous les GRANDS modèles sont maintenant essayés, et le journal de la garde dit pourquoi
 chacun est écarté (`credits.REFUS_GRANDS`).
+Ce journal a montré la vraie cause au passage suivant : `gpt-oss-120b` de Groq était LIBRE. La question d'essai (20 mots-machine, « mode
+JSON ») était trop courte pour une IA qui réfléchit avant de répondre : « Failed to validate JSON », compté comme un refus. Question
+posée maintenant sans ce mode et avec 300 mots-machine.

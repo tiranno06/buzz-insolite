@@ -32,6 +32,7 @@ ASSEZ_TEXTE = 3                            # (22/12, n° 8) au-delà, les autres
 
 
 ATTENTE_REPONSE = 30                       # secondes pour une question de deux mots
+PLACE_ESSAI = 300                          # place de la réponse d'essai, réflexion comprise
 MUETS_MAX = 2                              # deux modèles muets : le fournisseur est en panne, on passe au suivant ; mais
 #                                            (27/12, Magellan) ses GRANDS modèles sont tous essayés : les deux premiers de Gemini
 #                                            étaient muets et gemini-3.6-flash, libre la veille dans le même cas, n'était jamais essayé
@@ -46,7 +47,9 @@ def _essayer(fourn, modeles, contenu):
         if muets >= MUETS_MAX and not _grand(fourn, modele):
             break
         try:
-            ia._appel(fourn, modele, [{"role": "user", "content": contenu}], 0, 20, timeout=ATTENTE_REPONSE)
+            # (27/12, Magellan) 20 mots-machine avec le « mode JSON » : gpt-oss réfléchissait dans cette place, Groq répondait
+            # « Failed to validate JSON » et la seule grande IA libre passait pour occupée. On veut juste savoir si elle répond.
+            ia._appel(fourn, modele, [{"role": "user", "content": contenu}], 0, PLACE_ESSAI, timeout=ATTENTE_REPONSE, json_libre=True)
             return True, modele
         except Exception as e:
             derniere = _raison(e)

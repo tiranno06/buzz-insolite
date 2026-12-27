@@ -178,17 +178,36 @@ class TestVitesse(unittest.TestCase):                    # n° 21
         from robot import credits
         vus = []
 
-        def muette(f, m, msgs, t, n, timeout=180):
+        def muette(f, m, msgs, t, n, timeout=180, json_libre=False):
             vus.append(timeout)
             raise TimeoutError("The read operation timed out")
         with mock.patch.object(credits.ia, "_appel", muette):
             self.assertEqual(credits._essayer("groq", ["a", "b", "c", "d"], "?"), (False, "ne répond pas (30 s)"))
         self.assertEqual(vus, [30, 30])
 
+    def test_grande_ia_de_groq_libre(self):              # (27/12) refusée à tort : place trop courte et mode JSON
+        from robot import credits
+        vus = []
+
+        class Reponse:
+            headers = {}
+            __enter__ = lambda s: s
+            __exit__ = lambda s, *a: False
+            read = lambda s: b'{"choices": [{"message": {"content": "{}"}}]}'
+
+        def ouvrir(req, timeout=0):
+            vus.append(json.loads(req.data))
+            return Reponse()
+        with mock.patch.object(credits.ia.urllib.request, "urlopen", ouvrir), mock.patch.object(credits.ia, "entetes", lambda f: {}):
+            self.assertTrue(credits._essayer("groq", ["openai/gpt-oss-120b"], "?")[0])
+        self.assertNotIn("response_format", vus[0])
+        self.assertGreaterEqual(vus[0]["max_tokens"], 200)
+        self.assertEqual(vus[0]["reasoning_effort"], "low")
+
     def test_gemini_en_partie_muet(self):                # (27/12) Magellan attendait : le 4e grand modèle n'était pas essayé
         from robot import credits
 
-        def appel(f, m, msgs, t, n, timeout=180):
+        def appel(f, m, msgs, t, n, timeout=180, json_libre=False):
             if m != "gemini-3.6-flash":
                 raise TimeoutError("timed out")
         with mock.patch.object(credits.ia, "_appel", appel), \
