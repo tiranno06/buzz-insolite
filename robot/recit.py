@@ -150,6 +150,10 @@ TEXTE À RÉÉCRIRE : voici ta version précédente et TOUTES les remarques des 
 ENTIER (même JSON complet) en corrigeant chaque remarque, sans perdre ce qui était bon, en gardant le plan en 5 temps et
 l'ordre du temps. Une remarque qui contredit les sources est ignorée : les sources font foi."""
 
+PLAN_REMPLACE = (("- 13 à 15 phrases en tout, la dernière", "- Autant de phrases que de cases dans le PLAN IMPOSÉ, la dernière"),
+                 ("- 12 à 14 phrases, la dernière", "- Autant de phrases que de cases dans le PLAN IMPOSÉ, la dernière"),
+                 ("- Commence souvent par la date ou un repère (« En 1206, », « Huit ans plus tard, ») et dis OÙ", "- Dis OÙ"),
+                 ("vidéo TikTok de 70 à 85 secondes", "vidéo TikTok d'un peu plus d'une minute"))
 NOTE_MIN = 8
 TOURS = 3
 TOURS_RAPIDE = 2            # (13/12, mode rapide) 2 tours de relecture au plus
@@ -161,7 +165,13 @@ def _sources(articles, total=30000):
     return _articles_texte(articles, total)
 
 
-def consigne(format_):
+def consigne(format_, dossier=None):
+    """(27/12, Mongols 3 : « 13 à 15 phrases » ET « exactement 18 » dans la même demande, l'IA a refusé d'écrire) avec un plan, une seule règle."""
+    if (dossier or {}).get("plan"):
+        t = consigne(format_)
+        for avant, apres in PLAN_REMPLACE:
+            t = t.replace(avant, apres)
+        return t
     return CONSIGNE_HISTOIRE if format_ == "histoire" else CONSIGNE_ET_SI
 
 
@@ -249,7 +259,7 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
     # vide ou trop courte = nouvel essai en écartant ce modèle seulement (3 essais au plus)
     exclure = []
     for essai in range(3):
-        d, qui = ia.demander_json(consigne(format_), _entree(sujet, articles, dossier), temperature=0.6, max_tokens=9000,
+        d, qui = ia.demander_json(consigne(format_, dossier), _entree(sujet, articles, dossier), temperature=0.6, max_tokens=9000,
                                   journal=journal, grand=True, seulement_grands=True, exclure=tuple(exclure))
         if len([p for p in (d.get("phrases") or []) if isinstance(p, dict) and str(p.get("texte") or p.get("ecrit") or p.get("voix") or "").strip()]) >= 5:
             break
@@ -498,7 +508,7 @@ def reecrire(script, sujet, articles, remarques, format_, journal=print):
         if _ia.ECHEANCE:
             _ia.ECHEANCE = max(_ia.ECHEANCE, time.time() + ESSAI_REECRITURE_S)
         try:
-            d, qui = ia.demander_json(consigne(format_) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=12000,
+            d, qui = ia.demander_json(consigne(format_, script.get("_dossier")) + CONSIGNE_REECRIRE, texte, temperature=0.4, max_tokens=12000,
                                       journal=journal, grand=True, seulement_grands=True, exclure=tuple(exclure))
             d["famille"] = script.get("famille")
             if script.get("_dossier"):

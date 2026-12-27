@@ -2928,3 +2928,7 @@ pour un seul texte. Corrigé dans `faits._valable`, `plan.py`, `principal.texte_
 1227) ; surtout, les anciennes réparations abîmaient un texte conforme à son plan : accroche préparée remplacée par « Tu vas voir l'empire contigu »,
 phrase devenue « ... », « En 1205 » inventé, division en quatre rajoutée. Elles sont sautées quand il y a un plan. Quinze phrases « En 12xx, … »
 d'affilée et des queues de phrase inventées (« , ouvrant le Nord ») : `sans_date`, `nettoyer`. OpenRouter a une limite du JOUR pour ses modèles gratuits.
+
+**3e essai (Mongols, aucun texte)** : gpt-oss a refusé d'écrire (« I can't complete the request ») ; la demande se contredisait (« 13 à 15 phrases » dans la
+consigne, « exactement 18 » dans le plan) : `recit.PLAN_REMPLACE`. Son refus, cité dans l'erreur 400, était pris pour « modèle supprimé » : plus
+jamais rappelé du passage (`ia._mort` ignore `failed_generation`).

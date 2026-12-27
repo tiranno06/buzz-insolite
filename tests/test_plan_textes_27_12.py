@@ -92,6 +92,24 @@ class Mongols(unittest.TestCase):
         self.assertEqual(raison, "")
         self.assertIsNone(f["annee"])
 
+    def test_troisieme_essai(self):
+        """L'IA refusait une demande contradictoire, puis était écartée pour tout le passage."""
+        from robot import faits, recit
+        for fmt in ("histoire", "et_si"):
+            t = recit.consigne(fmt, dict(plan=[1]))
+            self.assertNotRegex(t, r"1[23] à 1[45] phrases")
+            self.assertIn("PLAN IMPOSÉ", t)
+        corps = '{"error": {"message": "Failed to generate JSON.", "failed_generation": "model does not exist, not found, billing"}}'
+        with mock.patch.object(ia, "_MORTS", set()), mock.patch.object(ia, "_SAUTES", set()):
+            ia._mort("groq", "gros", 400, corps)
+            self.assertEqual((ia._MORTS, ia._SAUTES), (set(), set()))
+        t = "L'empire est fondé et dirigé au début du XIIIe siècle par Gengis Khan."
+        page = [dict(titre="M", media="W", texte="Il meurt en 1227 pendant une campagne. " + t)]
+        self.assertIsNone(faits._valable(dict(fait="Gengis Khan fonde l'empire au début du XIIIe siècle.", preuve=t, annee=1227), page)[0]["annee"])
+        a = fait(4, 1206, "Temüjin prend le titre de Gengis Khan en 1206.")
+        b = fait(5, 1206, "Une assemblée nomme Gengis Khan comme khan universel en 1206.")
+        self.assertTrue(plan._meme_evenement(a, b, self.T))
+
     def test_annee_absente_de_la_source(self):
         from robot import faits
         t = "Ögedeï succède à son père comme khan de l'empire mongol."

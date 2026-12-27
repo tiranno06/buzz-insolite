@@ -122,6 +122,8 @@ def _mort(fourn, modele, code, corps):
         RAISONS[fourn if code in (401, 402, 403) else f"{fourn}:{modele}"] = f"{code} {corps[:160]}"
     if _trop_long(code, bas0):
         return
+    if "failed_generation" in bas0:                      # (27/12) la réponse RATÉE du modèle est citée dans l'erreur : ses mots (« not available »…)
+        return                                           # ne disent rien du modèle lui-même, qui était écarté pour tout le passage
     if code in (400, 404) and any(m in corps.lower() for m in RETIRE):
         _MORTS.add((fourn, modele))
     bas = corps.lower()

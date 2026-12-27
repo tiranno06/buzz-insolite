@@ -291,7 +291,9 @@ def _valable(x, articles):
         imp = 5
     from .histoire import siecle_dit                     # (27/12, Mongols) « au début du XIIIe siècle » n'est pas l'an 1200
     # (27/12, Mongols 2) « Ögedeï succède à son père » rangé en 1241, l'année de sa mort : une année absente de la phrase de la source est devinée
-    if annee is not None and not re.search(rf"(?<!\d){abs(annee)}(?!\d)", f"{fait} {preuve}") \
+    if siecle_dit(fait) and str(abs(annee or 0)) not in fait:
+        annee = None
+    elif annee is not None and not re.search(rf"(?<!\d){abs(annee)}(?!\d)", f"{fait} {preuve}") \
             and annee_du_recit(contexte, preuve) != abs(annee):
         annee = None
     if annee is None and not siecle_dit(fait):

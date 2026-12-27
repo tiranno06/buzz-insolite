@@ -24,6 +24,9 @@ Réponds en JSON : {"phrases": [{"case": numéro, "ecrit": "la phrase"}]}"""
 
 
 # ------------------------------------------------------------------ 1. choisir les faits et leur ordre, sans IA pour l'Histoire
+ACCESSION = re.compile(r"\b(?:titre de|nomme|proclame|elu|couronne|sacre|devient (?:khan|roi|reine|empereur|sultan|pape|calife|consul)|accede au|monte sur le trone)")
+
+
 def _meme_evenement(f, g, titre=""):
     from .chronologie import jour_de
     if FT.redite(f["fait"], [g["fait"]], 0.6):
@@ -32,6 +35,8 @@ def _meme_evenement(f, g, titre=""):
     if len(a & b) >= 2 and len(a & b) / min(len(a), len(b)) >= 0.6:
         return True
     if f.get("annee") is not None and f["annee"] == g.get("annee"):
+        if a & b and all(ACCESSION.search(FT.plat(x["fait"])) for x in (f, g)):       # « prend le titre » et « est nommé khan », en 1206
+            return True
         a, b = jour_de(f["fait"]), jour_de(g["fait"])
         if a and a == b and re.search(r"\d", f["fait"]) and len(FT._racines(f["fait"]) & FT._racines(g["fait"])) >= 3:
             return True
