@@ -92,6 +92,36 @@ class Mongols(unittest.TestCase):
         self.assertEqual(raison, "")
         self.assertIsNone(f["annee"])
 
+    def test_annee_absente_de_la_source(self):
+        from robot import faits
+        t = "Ögedeï succède à son père comme khan de l'empire mongol."
+        art = [dict(titre="Mongols", media="Wikipédia", texte=t + " Il règne de 1227 à 1241.")]
+        self.assertIsNone(faits._valable(dict(fait=t, preuve=t, annee=1241), art)[0]["annee"])
+        t = "La superficie de l'empire en 1272 est estimée à environ 23,5 millions de km2."
+        f = faits._valable(dict(fait="L'empire atteint 23,5 millions de km2 en 1272.", preuve=t, annee=1272), [dict(titre="E", media="W", texte=t)])[0]
+        self.assertEqual(f["fait"], "L'empire atteint environ 23,5 millions de km2 en 1272.")
+
+    def test_nettoyer(self):
+        f = fait(5, 1215, "Les Mongols prennent Zhongdu, capitale des Jin, en 1215.")
+        e = "En 1215, les Mongols s'emparent de Zhongdu, ouvrant le Nord."
+        self.assertEqual(plan.nettoyer(e, 3, f, "histoire"), "Les Mongols s'emparent de Zhongdu.")
+        self.assertEqual(plan.nettoyer(e, 4, f, "histoire"), "En 1215, les Mongols s'emparent de Zhongdu.")
+
+    def test_retouche_annulee(self):
+        d = dict(faits=copy.deepcopy(FAITS), personnes=[])
+        plan.construire(dict(accroche="Cinq navires partent, un seul fera le tour du monde."), d, "histoire", MUET)
+        s = script_de([(k, f["fait"]) for k, f in enumerate(plan.faits_du_plan(d), 2)], d)
+        plan.imposer(s, MUET)
+        self.assertEqual(s["phrases"][0]["ecrit"], "Cinq navires partent, un seul fera le tour du monde.")
+        avant = s["phrases"][4]["ecrit"]
+        s["phrases"][4]["ecrit"] = "..."
+        plan.retablir(s, MUET)
+        self.assertEqual(s["phrases"][4]["ecrit"], avant)
+
+    def test_fait_ecarte(self):
+        d = dict(faits=copy.deepcopy(FAITS), ecartes=[5])
+        self.assertNotIn(5, plan.construire({}, d, "histoire", MUET))
+
     def test_meme_evenement_a_deux_dates(self):
         a = fait(16, 1260, "L'Empire Mongol se divise en quatre régions en 1260.")
         b = fait(24, 1294, "L'empire se divise en quatre khanats différents à la mort de Kublai Khan en 1294.")
@@ -170,6 +200,14 @@ class Reserve(unittest.TestCase):
         L = textes.a_preparer()
         self.assertEqual(len(L), textes.RESERVE)
         self.assertEqual({f for _, f in L}, {"histoire", "et_si"})
+
+    def test_texte_fini_note_en_premier(self):
+        from robot import niches
+        a, b = niches.tous("histoire")[-2:]
+        textes.ranger(a, "histoire", dict(phrases=[], _texte_gele=True), None, {}, MUET, attente="pas de juge")
+        textes.ranger(b, "histoire", dict(phrases=[]), None, {}, MUET, attente="pas d'IA")
+        L = [s["id"] for s, _ in textes.a_preparer()]
+        self.assertEqual((L[0], L[-1], len(L)), (a["id"], b["id"], textes.RESERVE))
 
     def test_refus_reecrit_de_zero(self):
         from robot import principal, recit

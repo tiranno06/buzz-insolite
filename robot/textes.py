@@ -106,6 +106,9 @@ def juger(script, articles, format_, journal=print, demander=None):
         journal(f"  🚪 porte du texte : {note}/10 par {qui}, {len(graves) + len(regles)} faute(s) grave(s) → {'accepté' if ok else 'refusé'}")
         for r in [] if ok else reproches[:8]:
             journal(f"     - {r[:200]}")
+        # un fait critiqué pour sa place ou sa vérité ne se corrige pas avec d'autres mots : le prochain texte s'en passe
+        jugement["ecarter"] = sorted({n for f in graves if f["type"] in ("ordre", "redite", "faux") and (i := _phrase(f, len(ph))) is not None
+                                      for n in plan.FT.numeros(ph[i])})
         script.setdefault("_recit", {}).update(lecture=lecture, verifie_par=qui)
         script["verifie"] = ok
         if ok or essai == JUGEMENTS - 1:
@@ -159,6 +162,9 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
             dernier = (script, jugement)
         journal(f"  🚪 texte {n}/{combien} refusé ({jugement['note']}/10) : " + ("réécrit de zéro, rien n'est dessiné" if n < combien else "le sujet sera repris plus tard"))
         script = None
+        if jugement.get("ecarter") and dossier.get("plan"):
+            dossier["ecartes"] = sorted(set(dossier.get("ecartes") or []) | set(jugement["ecarter"]))
+            plan.construire(sujet, dossier, format_, journal)
     dernier[1]["ecritures"] = combien
     dernier[1]["premier_coup"] = False
     e = TexteRefuse(f"texte refusé {combien} fois ({dernier[1]['note']}/10 au mieux)")
@@ -173,7 +179,7 @@ def bilan():
 
 
 def a_preparer():
-    """Les sujets à écrire : ceux déjà commencés, le plus ancien d'abord ; de nouveaux sujets seulement si la réserve n'est pas complète."""
+    """Les sujets à écrire : les textes finis qui attendent leur note, puis de nouveaux sujets seulement si la réserve n'est pas complète, puis les refusés."""
     from . import niches
     connus = {d["id"]: d for d in tous()}
     commences = sorted((d for d in connus.values() if d["statut"] != "pret"), key=lambda d: d.get("le_s") or 0)
@@ -181,7 +187,8 @@ def a_preparer():
     faits = niches.deja_faits()
     listes = [[(s, f) for s in niches.prochains(f, 40, connus) if s["id"] not in faits] for f in niches.NICHES]
     neufs = [x for paire in zip(*listes) for x in paire]                     # une histoire, un « Et si », une histoire…
-    return [x for x in neufs[:max(0, RESERVE - len(connus))]] + [x for x in out if x[0]]
+    finis = [x for x, d in zip(out, commences) if d["statut"] == "attente_ia" and (d.get("script") or {}).get("_texte_gele")]     # il ne manque que leur note
+    return [x for x in finis if x[0]] + neufs[:max(0, RESERVE - len(connus))] + [x for x in out if x[0] and x not in finis]
 
 
 def passage(minutes, journal=print, seulement=None):
@@ -197,10 +204,11 @@ def passage(minutes, journal=print, seulement=None):
         journal(f"▶ Texte : {sujet['titre']}")
         ia.CONTEXTE = niches.contexte(format_)
         avant = lire(sujet["id"]) or {}
+        fini = bool((avant.get("script") or {}).get("_texte_gele"))
         dossier = avant.get("dossier") or None
         try:
             articles = niches.articles(sujet, journal)
-            script, jugement, dossier = ecrire(sujet, articles, format_, None, journal, dossier, avant.get("script"), ATTENTE_MIN)
+            script, jugement, dossier = ecrire(sujet, articles, format_, None, journal, dossier, avant.get("script"), 0 if fini else ATTENTE_MIN)
             ranger(sujet, format_, script, jugement, dossier, journal)
             prets += 1
         except TexteRefuse as e:
@@ -208,7 +216,8 @@ def passage(minutes, journal=print, seulement=None):
         except P.IAEpuisees as e:
             journal(f"⏸️ IA gratuites épuisées ({str(e)[:120]}) : la suite au prochain passage")
             ranger(sujet, format_, getattr(e, "script", None), None, getattr(e, "dossier", dossier), journal, attente=str(e)[:200] or "IA épuisées")
-            break
+            if not fini:                                 # un texte fini sans juge libre : on écrit le suivant en attendant
+                break
         except Exception as e:                           # un sujet qui plante ne bloque pas les autres
             import traceback
             traceback.print_exc()

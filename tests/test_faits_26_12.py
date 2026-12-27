@@ -74,7 +74,9 @@ class TestReleve(unittest.TestCase):
             out = F.preparer(SUJET, articles, "histoire", MUET, repond)
         self.assertEqual(len(articles), 2)
         self.assertEqual(len(out), 6)
-        self.assertEqual([f["annee"] for f in out], sorted(f["annee"] for f in out))
+        dates = [f["annee"] for f in out]                # (27/12) « 1521 », absent de cette autre page, était deviné : fait gardé sans date, à la fin
+        self.assertIsNone(dates[-1])
+        self.assertEqual(dates[:-1], sorted(dates[:-1]))
 
     def test_aucune_ia_attend_au_lieu_d_inventer(self):
         with mock.patch.object(F, "elargir"), self.assertRaises(ia.AucuneIA):

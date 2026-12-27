@@ -74,8 +74,11 @@ def construire(sujet, dossier, format_, journal=print, demander=None):
     """Range `dossier["plan"]` = numéros des faits à raconter, dans l'ordre ; [] si les faits sont trop peu nombreux."""
     from .chronologie import jour_de
     L = FT.de(dossier)
+    if format_ != "histoire":
+        L = [f for f in L if f["n"] not in (dossier.get("ecartes") or [])]
     if format_ == "histoire":
         dates = [f for f in L if f.get("annee") is not None]
+        dates = [f for f in dates if f["n"] not in (dossier.get("ecartes") or [])]
         pris = _choisir(dates, CASES["histoire"], sujet.get("titre") or "")
         pris.sort(key=lambda f: (f["annee"], jour_de(f["fait"]) or 0, f["n"]))
     else:
@@ -83,6 +86,7 @@ def construire(sujet, dossier, format_, journal=print, demander=None):
     if len(pris) < CASES_MINI:
         pris = []
     dossier["plan"] = [f["n"] for f in pris]
+    dossier["accroche"] = str(sujet.get("accroche") or "").strip()
     journal(f"  🗒️ plan fixé par le robot : {len(pris)} étapes" + (" (trop peu de faits : écriture libre)" if not pris else ""))
     for k, f in enumerate(pris, 2):
         journal(f"     {k}. {f.get('annee') or ''} {f['fait']}".rstrip())
@@ -110,19 +114,59 @@ def consigne(dossier, format_):
          "case 0 : " + ("l'accroche" if format_ == "histoire" else "la question du titre, mot pour mot"),
          "case 1 : " + ("la 2e phrase, sans date (voir la FAÇON DE RACONTER) : elle annonce une chose que les cases suivantes racontent vraiment"
                         if format_ == "histoire" else "le choc : l'accroche préparée, ou un fait vrai et étonnant de la liste")]
+    if dossier.get("accroche"):
+        t[1 if format_ == "histoire" else 2] = f"case {0 if format_ == 'histoire' else 1} : mot pour mot « {dossier['accroche']} »"
     gens, vus = [x for x in dossier.get("personnes") or [] if isinstance(x, dict) and x.get("nom") and x.get("qui")], set()
     for k, f in enumerate(L, 2):
         date = f" (année {f['annee']})" if f.get("annee") is not None else ""
         t.append(f"case {k}{date} [temps {temps_de(k - 2, len(L))}] : F{f['n']} « {f['fait']} »")
+        if format_ == "histoire" and sans_date(k, f):
+            t[-1] += " — SANS dire l'année (elle s'affiche à l'écran) : commence par le héros ou l'action"
         for x in gens:                                   # (27/12, « Kublai tombe du ciel », « Ögedeï jamais présenté »)
             nom = FT.plat(x["nom"].split()[0])
             if nom not in vus and re.search(rf"\b{re.escape(nom)}", FT.plat(f["fait"])):
                 vus.add(nom)
                 t[-1] += f" — 1re fois que {x['nom']} apparaît, dis en 3 mots qui c'est ({re.sub(r'[^\w\s,.’()-]', ' ', x['qui']).strip()})"
     t.append(f"case {fin} : la question au spectateur + « Dis-le en commentaire ! »")
-    t.append("Donne vie à chaque fait (verbe fort, enjeu, lien avec la phrase d'avant) au lieu de le recopier. La date n'est dite que si elle change ou si le "
+    t.append("Donne vie à chaque fait (verbe fort, enjeu, lien avec la phrase d'avant) au lieu de le recopier. N'ajoute "
+             "jamais une conséquence qui n'est pas dans le fait, ni une queue de phrase (« , bouleversant le monde », « , ouvrant le Nord »). La date n'est dite que si elle change ou si le "
              "jour compte ; un personnage est présenté en 3 mots la première fois.")
     return "\n".join(t)
+
+
+def sans_date(k, f):
+    """Une case sur deux ne dit pas l'année : quinze phrases « En 1206, … En 1209, … » endorment. Une date complète est toujours dite."""
+    from .chronologie import jour_de
+    return k % 2 == 1 and not jour_de(f["fait"])
+
+
+QUEUE = re.compile(r",\s+(?:en\s+)?(?!pendant|avant|devant|durant|cependant|maintenant|autant|pourtant)[a-zà-ÿ]{3,}ant\b[^,.!]*(?=[.!]$)")
+
+
+def nettoyer(e, k, f, format_):
+    """Sans IA : la queue de phrase inventée et l'année de trop sont retirées."""
+    from . import chronologie as CH
+    e = re.sub(r"\s+", " ", str(e or "")).strip()
+    m = QUEUE.search(e)
+    if m and not re.search(rf"\b{re.escape(re.search(r'[a-zà-ÿ]{3,}ant', m.group(0)).group(0))}", f["fait"]):
+        court = e[:m.start()] + e[m.end():]
+        e = court if CH.a_un_verbe(court) else e
+    if format_ == "histoire" and sans_date(k, f):
+        court = re.sub(r"^(?:Mais |Et )?[Ee]n (?:l'an )?\d{3,4}(?: av\. J\.-C\.)?, ", "", e)
+        if len(court.split()) >= 5:
+            e = court[0].upper() + court[1:]
+    return e
+
+
+def retablir(script, journal=print):
+    """Après toutes les retouches : une phrase du plan qui ne correspond plus à son fait reprend sa version vérifiée."""
+    from . import nombres
+    connus = {f["n"]: f for f in faits_du_plan(script.get("_dossier"))}
+    for p in (script.get("phrases") or [])[1:-1]:
+        f = next((connus[n] for n in FT.numeros(p) if n in connus), None)
+        if f and p.get("sure") and p.get("ecrit") != p["sure"] and (r := defaut(p.get("ecrit"), f, script.get("format"))):
+            journal(f"  🗒️ retouche annulée ({r[:60]}) : « {p.get('ecrit')} » → « {p['sure']} »")
+            p.update(ecrit=p["sure"], voix=nombres.dire_les_nombres(p["sure"]))
 
 
 # ------------------------------------------------------------------ 3. chaque phrase contre son fait
@@ -212,9 +256,10 @@ def corriger(script, reproches, journal=print, demander=None):
     Une phrase gravement critiquée que l'IA ne sait pas corriger devient la phrase de son fait. Renvoie le nombre de phrases changées."""
     from . import nombres
     ph, connus = script.get("phrases") or [], {f["n"]: f for f in FT.de(script.get("_dossier"))}
-    fmt, taches = script.get("format"), {}
+    fmt, taches, accroche = script.get("format"), {}, (script.get("_dossier") or {}).get("accroche") or None
     for i, (grave, raison) in reproches.items():
-        if not 0 <= i < len(ph) or (i == 0 and fmt == "et_si"):       # la question du titre ne change jamais
+        if not 0 <= i < len(ph) or (i == 0 and fmt == "et_si") or (
+                ph[i].get("ecrit") == accroche and not grave):       # ni la question du titre ni l'accroche préparée ne changent pour un goût
             continue
         f = next((connus[n] for n in FT.numeros(ph[i]) if n in connus), None)
         if not f and 1 < i < len(ph) - 1:
@@ -243,7 +288,7 @@ def corriger(script, reproches, journal=print, demander=None):
             journal(f"  🗒️ phrase {i + 1} corrigée ({raison[:70]}) : « {ph[i].get('ecrit')} » → « {e} »")
             ph[i].update(ecrit=e, voix=nombres.dire_les_nombres(e), ecran="")
             if f:
-                ph[i]["fait"] = [f["n"]]
+                ph[i].update(fait=[f["n"]], sure=e)
             if genre == "question":
                 script["question"] = e.replace("Dis-le en commentaire !", "").strip()
             n += 1
@@ -257,16 +302,22 @@ def imposer(script, journal=print, demander=None):
     L, ph = faits_du_plan(script.get("_dossier")), script.get("phrases") or []
     if not L or len(ph) < 3:
         return 0
+    fmt = script.get("format")
     cases, manque = _par_case(ph, L), {}
     for k, f in enumerate(L, 2):
         p = cases.get(k)
         raison = "phrase absente" if p is None else defaut(p.get("ecrit"), f, script.get("format"))
         if raison:
             manque[k] = raison
+        if p is not None:
+            propre = nettoyer(p.get("ecrit"), k, f, fmt)
+            if propre != p.get("ecrit"):
+                p.update(ecrit=propre, voix=nombres.dire_les_nombres(propre))
     for _ in range(ESSAIS):
         if not manque:
             break
         for k, e in _demander_phrases(script, manque, L, cases, journal, demander).items():
+            e = nettoyer(e, k, L[k - 2], fmt) if k in manque and e else e
             if k in manque and e and not (r := defaut(e, L[k - 2], script.get("format"))):
                 journal(f"  🗒️ case {k} réécrite ({manque.pop(k)[:70]}) : « {e} »")
                 cases[k] = dict(cases.get(k) or {}, ecrit=e, voix=nombres.dire_les_nombres(e))
@@ -281,7 +332,7 @@ def imposer(script, journal=print, demander=None):
     corps = []
     for k, f in enumerate(L, 2):
         p = cases[k]
-        p.update(case=k, fait=[f["n"]], annee=f.get("annee") if script.get("format") == "histoire" else None, temps=temps_de(k - 2, len(L)))
+        p.update(case=k, fait=[f["n"]], sure=p["ecrit"], annee=f.get("annee") if script.get("format") == "histoire" else None, temps=temps_de(k - 2, len(L)))
         p["lieu"] = p.get("lieu") or f.get("lieu") or ""
         for c in ("ecran", "entite", "personne"):
             p.setdefault(c, "")
@@ -289,5 +340,11 @@ def imposer(script, journal=print, demander=None):
         corps.append(p)
     ph[0].update(case=0)
     deux = [cases[1]] if 1 in cases else []
+    accroche = (script.get("_dossier") or {}).get("accroche")
+    if accroche:                                         # l'accroche préparée du sujet, jamais réécrite par une IA
+        if fmt == "histoire":
+            ph[0].update(ecrit=accroche, voix=nombres.dire_les_nombres(accroche))
+        else:
+            deux = [dict(deux[0] if deux else dict(ph[0], case=1, temps=1), ecrit=accroche, voix=nombres.dire_les_nombres(accroche))]
     script["phrases"] = [ph[0]] + deux + corps + [ph[-1]]
     return robot

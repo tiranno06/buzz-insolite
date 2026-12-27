@@ -2923,3 +2923,8 @@ Essai du plan sur le texte de Magellan : « 22 » et « Diogo Barbosa », absent
 comme l'an 1200 puis 1250 (fondation racontée après 1241) ; « se divise en quatre » en 1260 et en 1294 ; quatre phrases ajoutées hors du plan pour
 atteindre 60 s, sans numéro de fait, donc jamais corrigées (« pour en faire sa capitale ») ; Ögedeï et Kublai jamais présentés ; cinq relectures
 pour un seul texte. Corrigé dans `faits._valable`, `plan.py`, `principal.texte_niche`.
+
+**2e essai (Mongols, 6, 6 puis 7/10, refusé)** : l'ordre et les redites venaient de deux années DEVINÉES (« Ögedeï succède à son père » en 1241, fondation en
+1227) ; surtout, les anciennes réparations abîmaient un texte conforme à son plan : accroche préparée remplacée par « Tu vas voir l'empire contigu »,
+phrase devenue « ... », « En 1205 » inventé, division en quatre rajoutée. Elles sont sautées quand il y a un plan. Quinze phrases « En 12xx, … »
+d'affilée et des queues de phrase inventées (« , ouvrant le Nord ») : `sans_date`, `nettoyer`. OpenRouter a une limite du JOUR pour ses modèles gratuits.

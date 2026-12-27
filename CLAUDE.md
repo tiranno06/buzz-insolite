@@ -84,8 +84,10 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    Durée : on compte le texte ÉCRIT (`controle.duree_estimee`) ; ajout de phrases sous 60 s, arrêt à 64 s ; au-delà de 75 s, la grande IA raccourcit.
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
    perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
-   **Le plan** (`plan.py`) : le robot choisit 8 à 15 faits prouvés (12 pour « Et si ») et leur ordre (Histoire : par date, sans IA ; jamais une date devinée d'un siècle) ; l'IA écrit UNE phrase par case ; `imposer`
+   **Le plan** (`plan.py`) : le robot choisit 8 à 15 faits prouvés (12 pour « Et si ») et leur ordre (Histoire : par date, sans IA ; jamais une année absente de la source) ; l'IA écrit UNE phrase par case ; `imposer`
    compare chaque phrase à son fait (chiffre, nom, année), fait réécrire les fautives, sinon met la phrase du fait.
+   L'accroche préparée est posée mot pour mot ; une case sur deux ne dit pas l'année. Avec un plan, `prouver`, Wikidata et les ajouts par IA sont SAUTÉS (ils
+   abîmaient des phrases justes) et `retablir` annule une retouche qui trahit le fait. Un fait critiqué par la porte est écarté du plan suivant (`ecartes`).
    **La porte du texte** (`textes.py`) : le texte FINI est noté par une autre IA que l'auteur ; sous 8/10 ou avec une faute grave, il est corrigé puis rejugé,
    ensuite réécrit de zéro (avec un plan, c'est la SEULE relecture : `recit.ameliorer` est sauté) ; **aucune voix ni image sans texte accepté**. **La réserve** : `textes.yml` (toutes les 2 h, jamais pendant une vidéo) garde
    10 textes d'avance dans `docs/donnees/textes/` ; `premier_coup` mesure la qualité (`textes.bilan`).

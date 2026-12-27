@@ -257,6 +257,13 @@ def choisir(faits, maximum):
     return (pris + trop)[:maximum]
 
 
+def annee_du_recit(contexte, preuve):
+    """L'année dont parle une phrase sans date : la dernière citée AVANT elle, ou la seule de tout le passage ; None si rien n'est sûr."""
+    ans = lambda t: [int(a) for a in re.findall(r"(?<![\d.,])(?<!\d )1?\d{3}(?!\d| \d{3}|[.,]\d)|(?<!\d)20\d\d(?!\d)", t)]  # noqa: E731
+    avant, tout = ans(contexte.split(preuve)[0]) if preuve in contexte else [], ans(contexte)
+    return avant[-1] if avant else tout[0] if len(set(tout)) == 1 else None
+
+
 def _valable(x, articles):
     """Le fait mis au propre avec sa vraie preuve, ou (None, raison)."""
     from . import chronologie as CH
@@ -283,10 +290,16 @@ def _valable(x, articles):
     except (TypeError, ValueError):
         imp = 5
     from .histoire import siecle_dit                     # (27/12, Mongols) « au début du XIIIe siècle » n'est pas l'an 1200
-    if annee is not None and siecle_dit(fait) and str(abs(annee)) not in fait:
+    # (27/12, Mongols 2) « Ögedeï succède à son père » rangé en 1241, l'année de sa mort : une année absente de la phrase de la source est devinée
+    if annee is not None and not re.search(rf"(?<!\d){abs(annee)}(?!\d)", f"{fait} {preuve}") \
+            and annee_du_recit(contexte, preuve) != abs(annee):
         annee = None
-    elif annee is None:
+    if annee is None and not siecle_dit(fait):
         annee = annee_du_jour(fait, contexte, art.get("texte") or "")
+    # « estimé à environ 23,5 millions » : le fait ne présente pas une estimation comme une mesure
+    m = re.search(r"(?:environ|estimée?s?|près de|approximately|about|around|estimated)\D{0,25}(\d[\d  \u202f.,]*\d|\d)", preuve, re.I)
+    if m and not re.search(r"\b(?:environ|près|presque|vers|estim)", fait, re.I) and not re.fullmatch(r"1\d{3}|20\d\d", m.group(1)):
+        fait = re.sub(rf"(?<![\d,.]){re.escape(m.group(1))}(?!\d)", "environ " + m.group(1), fait, count=1)
     return dict(fait=fait, preuve=preuve[:500], contexte=contexte[:1500], page=art.get("titre") or "", annee=annee,
                 lieu=str(x.get("lieu") or "").strip()[:60], importance=imp), ""
 
@@ -744,7 +757,10 @@ def allonger(script, duree, voulue, journal=print):
     n = 0
     while duree(script["phrases"]) < voulue and n < 5:
         ph = script["phrases"]
-        L = [f for f in libres(script) if script.get("format") != "histoire" or f["annee"] is not None]
+        from . import plan as PL                         # jamais un événement que le plan a écarté comme une redite
+        dits = PL.faits_du_plan(script.get("_dossier"))
+        L = [f for f in libres(script) if not any(PL._meme_evenement(f, g, script.get("titre") or "") for g in dits)
+             and (script.get("format") != "histoire" or f["annee"] is not None)]
         if not L:
             break
         f = L[0]

@@ -315,10 +315,11 @@ def verrouiller_texte(script, articles_, format_, journal=print):
             break
         if len(script["phrases"]) == n0 and regles.repetitions(script["phrases"]) == reps:
             break                                        # redite gardée (phrase protégée) : on n'insiste pas
-    if not simulation():                                 # (27/12) d'abord les étapes clés oubliées, à leur date
+    planifie = bool((script.get("_dossier") or {}).get("plan"))
+    if not simulation() and not planifie:                # (27/12) d'abord les étapes clés oubliées, à leur date
         faits.ajouter_les_etapes(script, controle.duree_estimee, DUREE_TEXTE_MIN + 8, journal)
     for essai_ in range(3):
-        if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation():
+        if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation() or planifie:
             break
         avant = len(script["phrases"])
         try:
@@ -348,6 +349,9 @@ def verrouiller_texte(script, articles_, format_, journal=print):
                 p["annee"] = next((prouves[n] for n in faits.numeros(p) if prouves.get(n) is not None), None)
         CH.remettre_dans_l_ordre(script, journal)
     CH.alleger_reperes(script, articles_, journal)
+    if planifie:
+        from . import plan
+        plan.retablir(script, journal)
     style_recit.alleger(script, journal)                 # « Alors… Alors… Sauf que… Sauf que… »
     commun.question_a_la_fin(script)
     for p in script["phrases"][:-1]:                     # (26/12, Magellan : deux phrases sans point) la toute dernière retouche
@@ -370,8 +374,6 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     # (27/12, Mongols : deux relectures ici, puis trois à la porte du texte ; toutes les IA vidées pour un seul sujet) un texte écrit
     # case par case d'après le plan est jugé et corrigé une seule fois, FINI, par `textes.juger`
     planifie = bool((script.get("_dossier") or {}).get("plan"))
-    if planifie:
-        recit._dates(script, sujet, journal)
     script = script if planifie else recit.ameliorer(script, sujet, articles_, format_, journal,
                              tours=recit.TOURS_RAPIDE if rapide else None, budget_s=recit.BUDGET_RAPIDE_S if rapide else None)
     if not simulation() and not planifie and not recit.complet(script):
@@ -388,7 +390,8 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
         except IAEpuisees as e:
             e.script = script                               # (22/12) la meilleure version, gardée en brouillon
             raise
-    wikidata.corriger(script, journal)
+    if not planifie:                                     # (« vers 1155 ou 1162 » devenait « 1162 ») les faits du plan sont déjà prouvés
+        wikidata.corriger(script, journal)
     CH.retirer_meta(script, journal)
     CH.ajouter_article(script, journal)
     coherence.sans_markdown(script, journal)
@@ -407,7 +410,10 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
         style_recit.simplifier(script, journal)
     texte_niche.nettoyer(script, journal)
     try:                                                # (19/12) chaque phrase confrontée au passage exact de ses sources
-        prouver(script, articles_, journal)
+        # (27/12, Mongols 2) avec un plan, ces réparations abîmaient des phrases déjà conformes à leur fait (accroche remplacée,
+        # phrase devenue « ... », « En 1205 » inventé) : la porte du texte confronte tout aux sources, une seule fois
+        if not planifie:
+            prouver(script, articles_, journal)
         retirer_les_fausses(script, articles_, journal)
     except Exception as e:
         journal(f"  (preuves impossibles : {str(e)[:80]})")
