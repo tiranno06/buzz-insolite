@@ -43,7 +43,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   carte jamais en avance ni en retard sur le récit ; une planche sur deux phrases au plus ; rien de deviné : si la phrase ne donne
   rien de sûr à écrire, pas de planche. Pas d'habits, d'objets ni de couronnes d'une autre époque ou d'un autre peuple.
 - **Lieux** (`robot/lieux.py`) : la carte zoome sur le lieu du récit et écrit les villes citées (coordonnées Wikipédia, Wikidata, Pleiades ; un pays ou un
-  homonyme n'est jamais un point) ; une conquête ou une étendue garde la carte entière. Même année et aucun autre lieu dit : la caméra reste sur place.
+  homonyme n'est jamais un point ; une place donnée par l'IA seule est vérifiée sur Wikipédia, sinon pas écrite ; un lieu hors du cadre non plus) ; une conquête ou une étendue garde la carte entière. Même année et aucun autre lieu dit : la caméra reste sur place.
   Le nom d'un territoire n'a pas de pastille de ville (`histoire.place_du_nom`). Un combat sans lieu connu n'est pas dessiné sur la carte.
   Un trajet en mer dont la route n'est pas connue : pas de flèche (`histoire.en_mer`). Noms français : `noms_fr.ville`.
 - **Et si** : le phénomène est DESSINÉ (`robot/schemas.py` + `rendu/schemas.js`), pas des mots géants ; 6 repères de temps au plus.
@@ -55,7 +55,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   rouge, marbre, blocs, chute. Réglages : `video.spectacle`, `video.carte_style` (`espace` par défaut).
 - Textes jamais coupés, ni sous les boutons de TikTok (marge droite de 173 à 190 px), ni l'un sur l'autre : planches mesurées avant le dessin
   et resserrées toutes seules (`chevauchements.resserrer`) ; noms de la carte cachés sous une planche ; un texte affiché est une idée
-  entière, sinon rien (`affichage.finir`). Couverture : une phrase entière et courte (`couverture.titre_couverture`).
+  entière, sinon rien (`affichage.finir`). Couverture : une phrase entière et courte (`couverture.titre_couverture`) sur la grande scène de l'accroche,
+  jamais sur le tunnel du temps, dont les années qui défilent sont normales (`equipe.annee_du_tunnel`).
 - Voix `qwen-epique` (vitesse 0,75 : plus PETIT = plus RAPIDE) ; même vitesse d'une phrase à l'autre (`voix.regler_debit`) ; musique discrète qui suit les
   chapitres et monte dans le silence avant les 2 moments forts (`sons.moments_forts`) ; ni bruitages « ding » ni woosh.
 

@@ -156,6 +156,9 @@ def instant_fort(sb):
     acc = next((s for s in scenes if s.get("type") == "3d" and s.get("accroche")), None)
     if acc:
         return min(acc["fin"] - 0.2, acc["debut"] + INSTANT_FORT_S)
+    grande = next((s for s in scenes if s.get("type") == "spectacle" and s.get("style") != "temps" and s.get("debut", 0) < 0.05), None)
+    if grande and any(s.get("type") == "carte" for s in scenes):
+        return min(grande["fin"] - 0.2, grande["debut"] + INSTANT_FORT_S)      # la grande scène de l'accroche (navires, bataille, volcan)
     s3d = next((s for s in scenes if s.get("type") == "3d"), None)
     if s3d:
         return min(s3d["fin"] - 0.2, s3d["debut"] + 2.5)
@@ -164,7 +167,8 @@ def instant_fort(sb):
     if cartes:
         # (18/12, vidéo d'essai des Mongols : la couverture tombait sur la planche « 4 ÉTATS », « LE PLUS GRAND EMPIRE » écrit
         # par-dessus) : jamais pendant une planche de motion design posée sur la carte (scène « calque »), ni la question
-        caches = [(s.get("debut", 0), s.get("fin", 0)) for s in scenes if s.get("type") in ("calque", "question", "globe")]
+        caches = [(s.get("debut", 0), s.get("fin", 0)) for s in scenes if s.get("type") in ("calque", "question", "globe")
+                  or s.get("style") == "temps"]           # (27/12, Magellan : « 1978 » du tunnel du temps sous le titre)
 
         def libre(t):
             return not any(a - 0.2 <= t <= b + 0.2 for a, b in caches)

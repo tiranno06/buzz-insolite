@@ -155,6 +155,8 @@ def evenement(code, texte, chef, cible, lieu, annee=None):
     base = dict(lat=round(lieu["lat"], 3), lon=round(lieu["lon"], 3))
     if code == "bataille" and re.search(r"\bapres (la|cette|sa|leur|une) \w*\s?(defaite|bataille|victoire|deroute)\b", p):
         return None                                       # (25/12, Cannes) la suite d'une bataille n'est pas une bataille
+    if re.search(r"\bprepar\w+ (?:\w+ )?(?:une? |la |le |leur )?(?:rebellion|revolte|mutinerie|complot|attaque|bataille|guerre)|\bcomplot", p):
+        return None                                       # (27/12, Magellan) une révolte qui se prépare n'est pas encore un combat
     if code in ("bataille", "revolte") or (code == "invasion" and re.search(r"\b(bataille|affront|ecrase|bat )", p)):
         lieu_nom = plat((lieu or {}).get("nom") or "")
         adverse = cible if cible and plat(cible) != lieu_nom else ""      # un lieu n'est jamais un camp

@@ -273,7 +273,8 @@ def nom_en_francais(mot, texte=""):
     asie = romanisations.transcrire(mot, texte, connu=bool(cmu_phonemes(mot) or mot_courant(mot)))
     if asie:
         return asie
-    en = anglais_vers_francais(mot)
+    # (27/12, Magellan : « Julián » lu à l'anglaise, « Dju-liènne ») une lettre qui n'existe pas en anglais : jamais le dictionnaire anglais
+    en = "" if re.search(r"[áíóúñãõçşğłćčšžřě]", mot, re.I) else anglais_vers_francais(mot)
     if en:
         return en
     api = _cherche(complet("en"), mot, exact=True)
@@ -282,8 +283,17 @@ def nom_en_francais(mot, texte=""):
         return ipa_vers_francais(api)
     trouve = noms_monde().get(plat(mot))                # (06/12) noms de TOUTES les langues (Wiktionnaires FR + EN entiers)
     if trouve:
-        return ipa_monde_vers_ecrit(trouve[1])
+        return ipa_monde_vers_ecrit(trouve[1], trouve[0])
     return ""
+
+
+def groupe_du_monde(groupe):
+    """(27/12, « San Julián → damara Dju-liènne ») un nom de plusieurs mots connu en entier se dit d'un bloc ; « » sinon."""
+    t = noms_monde().get(plat(groupe)) if " " in groupe else None
+    if not t:
+        return ""
+    sons = re.sub(r"\s+", " ", t[1]).strip().split(" ")
+    return " ".join(ipa_monde_vers_ecrit(x, t[0]) for x in sons) if len(sons) == len(groupe.split()) else ""
 
 
 # ------------------------------------------------------------------ (06/12) noms du MONDE ENTIER
@@ -331,13 +341,15 @@ _MONDE_VERS_FR = [("t͡ʃ", "ʃ"), ("d͡ʒ", "dʒ"), ("t͡s", "ts"), ("d͡z", "d
                   ("θ", "s"), ("ð", "z"), ("ç", "ʃ"), ("ʝ", "j"), ("c", "k"), ("q", "k"), ("ɰ", ""), ("ʍ", "w"), ("ɬ", "l")]
 
 
-def ipa_monde_vers_ecrit(api):
+def ipa_monde_vers_ecrit(api, langue=""):
     """Prononciation d'une langue étrangère (alphabet phonétique) → écriture qu'une voix FRANÇAISE lit correctement."""
     import unicodedata
     api = re.split(r"[,~/]", api)[0]
     api = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹˥˦˧˨˩()\[\]\-]", "", api)               # tons, parenthèses
     api = "".join(c for c in unicodedata.normalize("NFD", api)
                   if not unicodedata.category(c) == "Mn" or c in "\u0303\u0361")   # accents phonétiques retirés (nasale gardée)
+    if langue == "es":                                   # la « jota » se dit comme un r français, « ŋ » de liaison comme un n
+        api = api.replace("x", "ʁ").replace("χ", "ʁ").replace("h", "ʁ").replace("ŋ", "n")
     for a, b in _MONDE_VERS_FR:
         api = api.replace(a, b)
     api = api.replace("\u0361", "")

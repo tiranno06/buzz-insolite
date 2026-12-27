@@ -282,6 +282,10 @@ def nom_par_dictionnaire(groupe, secours=False, texte=""):
     from . import phonetique
     if groupe in phonetique.monde():
         return phonetique.monde()[groupe]
+    if not all(phonetique.api_fr(w) or phonetique.mot_courant(w) for w in groupe.split()):
+        entier = phonetique.groupe_du_monde(groupe)
+        if entier:
+            return entier
     out = []
     for w in groupe.split():
         if phonetique.mot_courant(w) and not phonetique.cmu_phonemes(w) or w in phonetique.monde():

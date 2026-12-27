@@ -29,6 +29,13 @@ LOIN = 28.0                    # degrés entre un lieu et la région du récit, 
 PRES = 4.0                     # un sujet est « local » si tous ses lieux tiennent à moins de 4° de sa ville
 MAXI = 4                       # noms par carte
 _CACHE = {}
+# (27/12, Magellan : « Philippines » écrit comme une ville, car sa page dit « repère » et non « pays ») jamais une pastille de ville
+PAYS_DITS = {plat(x) for x in """Philippines France Espagne Portugal Italie Allemagne Angleterre Royaume-Uni Irlande Belgique Pays-Bas Suisse Autriche
+Hongrie Pologne Russie Ukraine Roumanie Bulgarie Grèce Turquie Serbie Croatie Suède Norvège Danemark Finlande Islande Maroc Algérie Tunisie Libye Égypte
+Soudan Éthiopie Kenya Nigeria Mali Sénégal Congo Angola Mozambique Madagascar Syrie Liban Israël Jordanie Irak Iran Perse Afghanistan Pakistan Inde Chine
+Mongolie Corée Japon Vietnam Cambodge Laos Thaïlande Birmanie Malaisie Indonésie Australie Canada États-Unis Mexique Cuba Haïti Guatemala Colombie Venezuela
+Pérou Bolivie Chili Argentine Uruguay Paraguay Brésil Équateur Arabie Yémen Oman Arménie Géorgie Kazakhstan Ouzbékistan Moluques Antilles Caraïbes""".split()}
+PASSAGE = re.compile(r"^(?:detroit|cap|baie|golfe|port|col|isthme)\b")    # un passage précis, même si sa page le classe « étendue d'eau »
 
 
 def noms(phrase):
@@ -76,7 +83,8 @@ def _wikipedia(liste, lire=None):
                 t = vers.get(t, t)
             p = pages.get(t) or {}
             c = (p.get("coordinates") or [None])[0]
-            bon = c and "pageprops" not in p and c.get("globe", "earth") == "earth" and c.get("type") not in TROP_GRAND
+            petit = PASSAGE.match(plat(n)) and float((c or {}).get("dim") or 0) <= 300000
+            bon = c and "pageprops" not in p and c.get("globe", "earth") == "earth" and (c.get("type") not in TROP_GRAND or petit)
             # une très grande zone sans nature dite n'est pas un point (mais « Herculanum : ruines, 1 000 km » est une faute de la page)
             # la redirection doit parler du même nom (« Sylla » → autre chose)
             bon = bon and plat(n)[:4] in plat(t) and (c.get("type") or float(c.get("dim") or 0) < 200000)
@@ -155,6 +163,37 @@ def _proches(lieux):
     return {n: v for n, v in lieux.items() if sum(_ecart(v, w) <= LOIN for m, w in lieux.items() if m != n) >= (len(lieux) - 1) / 3}
 
 
+def _verifier_places_ia(cartes, script, lieux, journal, lire=None):
+    """(27/12, Magellan : San Julián posé 400 km trop au sud) une place que seule l'IA donnait est prise sur Wikipédia (par le nom complet que
+    la phrase connaît, « Puerto San Julián ») ; Wikipédia ne la connaît pas : elle n'est pas écrite. Un pays n'est jamais une ville."""
+    douteux = {v["nom"] for c in cartes for v in c.get("villes") or [] if v.get("_ia")}
+    noms_ = {n: n for n in douteux | {n for p in script.get("phrases") or [] for n in noms(str(p.get("ecrit") or ""))} if n not in lieux}
+    for n in list(noms_):
+        for p in script.get("phrases") or []:
+            e = str(p.get("entite") or "")
+            if e != n and re.search(rf"\b{re.escape(plat(n))}$", plat(e)) and PASSAGE.match(plat(e).replace("puerto", "port")) and n in str(p.get("ecrit") or ""):
+                noms_[n] = e
+    try:
+        wiki = _wikipedia(list(dict.fromkeys(e for n, e in noms_.items() if n in douteux or e != n)), lire)
+    except Exception:
+        return                                       # Wikipédia muet : on garde ce qu'on a
+    for n, e in noms_.items():
+        if e != n and wiki.get(e):
+            lieux[n] = dict(nom=n[:24], lat=wiki[e][0], lon=wiki[e][1])
+    for c in cartes:
+        garde = []
+        for v in c.get("villes") or []:
+            if v.get("_ia") and plat(v["nom"]) not in PAYS_DITS:
+                sur = lieux.get(v["nom"]) or (dict(lat=wiki[v["nom"]][0], lon=wiki[v["nom"]][1]) if wiki.get(v["nom"]) else None)
+                if not sur:
+                    journal(f"  📍 « {v['nom']} » : place inconnue de Wikipédia, pas écrite")
+                    continue
+                v = dict(nom=v["nom"], lat=sur["lat"], lon=sur["lon"])
+            if plat(v["nom"]) not in PAYS_DITS:
+                garde.append(v)
+        c["villes"] = garde
+
+
 def poser(cartes, script, sujet=None, journal=print, lire=None):
     """Écrit les lieux nommés sur les cartes et règle leur cadre (`_zoom`). Renvoie le nombre de lieux écrits."""
     ph = [str(p.get("ecrit") or "") for p in script.get("phrases") or []]
@@ -163,6 +202,7 @@ def poser(cartes, script, sujet=None, journal=print, lire=None):
         for k in c["phrases"]:
             annees[k] = c.get("annee")
     lieux = _proches(trouver(ph[:-1], annees[:-1], journal, lire))
+    _verifier_places_ia(cartes, script, lieux, journal, lire)
     titre = plat(f"{(sujet or {}).get('titre') or ''} {script.get('sujet_titre') or ''}")
     foyer = next((v for n, v in lieux.items() if re.search(rf"\b{re.escape(plat(n))}\b", titre)), None)
     dits = [v for k, p in enumerate(ph[:-1]) for n, v in lieux.items() if n in noms(p)]
@@ -181,7 +221,7 @@ def poser(cartes, script, sujet=None, journal=print, lire=None):
         c["villes"] = list(c.get("villes") or [])
         deja = {plat(v["nom"]) for v in c.get("villes") or []}
         for v in ici:
-            if plat(v["nom"]) not in deja and len(c["villes"]) < MAXI:
+            if plat(v["nom"]) not in deja and plat(v["nom"]) not in PAYS_DITS and len(c["villes"]) < MAXI:
                 deja.add(plat(v["nom"]))
                 c["villes"].append(dict(v))
                 nb += 1
@@ -199,7 +239,7 @@ def poser(cartes, script, sujet=None, journal=print, lire=None):
             # le récit est toujours au même endroit, la caméra y reste et s'approche encore un peu
             ici = cartes[i - 1]["_sur"]
             c["_zoom"] = _boite(ici, 16.0 if cartes[i - 1]["_zoom"][2] - cartes[i - 1]["_zoom"][0] < 15 else 11.0)
-            c["villes"] += [dict(v) for v in ici if plat(v["nom"]) not in deja]
+            c["villes"] += [dict(v) for v in ici if plat(v["nom"]) not in deja and plat(v["nom"]) not in PAYS_DITS]
         if c.get("_zoom") and ici:
             c["_sur"] = ici
     if nb:

@@ -1001,7 +1001,7 @@ def mettre_en_scene(anim, script, journal=print, sujet=None, relief_reel=None):
 # peuple, ni bâtiment). Jamais sur l'accroche ni sur la question, jamais deux phrases de suite, jamais sur la phrase dont
 # le chiffre s'affiche déjà sur la carte (compteur).
 EMOJI_PLAN = {"bataille": "⚔️", "siege": "🏰", "invasion": "🏹", "chevauchee": "🐎", "soumission": "🛡️", "traversee": "🧭",
-              "flotte": "⛵", "commerce": "🐫", "revolte": "🔥", "epidemie": "☠️", "traite": "📜", "partage": "💔",
+              "flotte": "", "commerce": "🐫", "revolte": "🔥", "epidemie": "☠️", "traite": "📜", "partage": "💔",
               "chute": "💥", "apogee": "🗺️", "fondation": "🧱", "rassemblement": "🚩"}
 PERSONNE_PLAN = {"couronnement": "👑", "mort": "🕯️", "enfance": "", "fondation": "🧱"}
 NOMBRE_NOM = re.compile(r"\b(\d[\d\s.]*|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|vingt|cent|mille)\s+"
@@ -1150,6 +1150,9 @@ def role_entier(action, n=40):
     court = sans_mot_qui_pend(EX._court(action, n))
     if len(court) >= len(str(action or "").strip(" .,;:!")):
         return court
+    suite = str(action).strip()[len(court):].lstrip()
+    if suite[:1].isupper():                          # (27/12, « meurt lors d'un combat aux îles » [Philippines]) le nom propre est coupé
+        court = re.sub(r"\s+(?:à|aux?|en|dans|sur|vers|de|du|des|d['’])\s*(?:(?!\b(?:à|aux?|en|dans|sur|vers|de|du|des)\b).)*$", "", court) or court
     return sans_mot_qui_pend(re.split(r"\s+(?:qui|que|dont|où|tandis|pendant|afin|pour|avant|après|en \w+ant)\b|\s*[,;:]", court)[0]) or court
 
 
@@ -1199,6 +1202,8 @@ def planche_de(k, texte, code, annee, chef, cible, peuple=None):
     # n'écrit que l'année DITE dans sa phrase
     an = nom_annee(annee) if isinstance(annee, int) and annee in annees_dites(texte) else ""
     nb = nombre_dit(texte)
+    if code == "flotte" and not nb:                  # (27/12, Magellan) voilier de plaisance et ferry en 1520 : la carte ou l'océan suffit
+        return None
     action = _apres(texte, chef)
     if re.match(r"(?:de|du|des|d['’]|à|au|aux|et|ou|par|en)\b", action or "", re.I):
         action = ""                                  # (17/12) « DE BRENNUS PILLENT », « DU CAP BON ÉCHOUE » : morceau coupé

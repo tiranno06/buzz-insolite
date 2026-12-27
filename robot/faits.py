@@ -581,6 +581,21 @@ def allonger(script, duree, voulue, journal=print):
     return n
 
 
+def sans_ajout_redit(script, duree, voulue, journal=print):
+    """(27/12, Magellan : « Seul le Victoria revient en Espagne. » juste après « Elcano ramène enfin le navire Victoria ») une phrase ajoutée
+    pour la durée dont tous les faits sont déjà racontés est retirée, si la vidéo reste assez longue."""
+    from . import commun
+    n = 0
+    for i in range(len(script["phrases"]) - 2, 0, -1):
+        ph = script["phrases"]
+        a = numeros(ph[i]) if ph[i].get("ajout") else []
+        if a and all(any(x in numeros(q) for j, q in enumerate(ph) if j != i) for x in a) and duree(ph[:i] + ph[i + 1:]) >= voulue:
+            journal(f"  ✂️ phrase ajoutée déjà dite, retirée : « {ph[i]['ecrit']} »")
+            commun.retirer_phrase(script, i)
+            n += 1
+    return n
+
+
 def pour_ajout(script):
     """Les faits pas encore dits, présentés comme un article (pour l'IA qui allonge un texte trop court)."""
     L = libres(script)

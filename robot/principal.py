@@ -328,6 +328,7 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     if any(p.get("ajout") for p in script["phrases"]) and not simulation():
         prouver(script, articles_, journal)              # (24/12, Pompéi 3) une phrase ajoutée est vérifiée comme les autres
         retirer_les_fausses(script, articles_, journal)
+        faits.sans_ajout_redit(script, controle.duree_estimee, DUREE_TEXTE_MIN, journal)
         for p in script["phrases"]:
             p["voix"] = p.get("voix") or controle.nombres.dire_les_nombres(p["ecrit"])
     if not simulation():                                 # (26/12) toujours trop court : des faits prouvés sont ajoutés sans IA

@@ -31,6 +31,9 @@ VIDÉO D'HISTOIRE EN CARTES : l'ANNÉE affichée en gros doit être celle dont p
 un territoire écrit en ANGLAIS (« MONGOL EMPIRE ») = défaut GRAVE « image » ; les années racontées doivent avancer dans l'ordre
 (une phrase qui revient en arrière sans le dire = GRAVE « texte ») ; une phrase qui parle de ses sources (« Wikipédia
 rappelle ») = GRAVE « texte ». Des frontières approximatives sont NORMALES."""
+CONSIGNE_CHEF += """
+Le « TUNNEL DU TEMPS » (rayons violets, grande année au centre) fait défiler les années de 2026 jusqu'au début du récit : une année
+quelconque y est NORMALE, ce n'est jamais un défaut."""
 # (06/12) règles de déontologie : un manquement net (détail inventé, vie privée, image prise pour une vraie) = défaut « texte »
 CONSIGNE_CHEF += "\n" + _texte_deontologie()
 
@@ -136,6 +139,25 @@ def confirmer(script, d, articles, journal=print):
     return bool(reel) if isinstance(reel, bool) else None
 
 
+def tunnel(script):
+    """(début, fin) du tunnel du temps dans la vidéo, ou None."""
+    s = next((s for s in (script.get("_storyboard") or {}).get("scenes") or [] if s.get("style") == "temps"), None)
+    return (float(s["debut"]), float(s["fin"]), int(s.get("arrivee") or 0)) if s else None
+
+
+def annee_du_tunnel(script, defaut, debuts):
+    """(27/12, Magellan : « l'année affichée est 1594 » → une heure de fabrication refaite pour rien) le défaut ne parle que d'une année que
+    le tunnel fait défiler, pendant la phrase où il passe : ce n'est pas un défaut."""
+    tn = tunnel(script)
+    k, dit = defaut.get("phrase"), str(defaut.get("explication") or "")
+    if not tn or defaut.get("nature") == "texte" or not re.search(r"ann[ée]e", dit, re.I):
+        return False
+    pendant = max([i for i, a in enumerate(debuts) if a <= tn[0]] or [0])
+    textes = " ".join(str(p.get("ecrit")) for p in script["phrases"])
+    affichees = [int(a) for a in re.findall(r"\b\d{3,4}\b", dit) if a not in textes]
+    return bool(affichees) and all(tn[2] <= a <= 2026 for a in affichees[:1]) and (not isinstance(k, int) or abs(k - pendant) <= 1)
+
+
 def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None):
     """Agent 7 : dernier avis sur la vidéo finie. Défaut grave = problème grave au bulletin (« à vérifier »)."""
     try:
@@ -154,6 +176,9 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None)
     images, pendant = [], []                               # pendant[j] = n° de la phrase dite sur l'image j
     for k in range(6):
         t = duree * (k + 0.5) / 6
+        tn = tunnel(script)
+        if tn and tn[0] <= t < tn[1] + 0.3:                # jamais une image prise dans le tunnel du temps : juste après
+            t = min(duree - 0.1, tn[1] + 0.5)
         img = os.path.join(dossier, f"chef{k}.jpg")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", fichier, "-frames:v", "1",
                         "-vf", "scale=480:-2", "-q:v", "5", img], check=False)
@@ -201,6 +226,10 @@ def redacteur_en_chef(fichier, script, dossier, B, journal=print, articles=None)
     for x in d.get("defauts") or []:                       # « la cinquième image » : sa phrase est retrouvée
         if isinstance(x, dict) and not isinstance(x.get("phrase"), int) and x.get("_image") and x["_image"] <= len(pendant):
             x["phrase"] = pendant[x["_image"] - 1]
+    for x in d.get("defauts") or []:
+        if isinstance(x, dict) and x.get("gravite") == "grave" and annee_du_tunnel(script, x, debuts):
+            journal(f"  🧑‍💼 fausse alerte (année du tunnel du temps) : {str(x.get('explication'))[:100]}")
+            x["gravite"] = "mineur"
     graves = [x for x in d.get("defauts") or [] if isinstance(x, dict) and x.get("gravite") == "grave"]
     # (Nvidia r4 du 05/12) un défaut GRAVE n'est accepté que d'un GRAND modèle : un petit modèle qui en trouve un est
     # contredit par un 2e regard (autre fournisseur, grands modèles d'abord) ; sans 2e regard, ses défauts restent mineurs

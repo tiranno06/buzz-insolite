@@ -49,11 +49,32 @@ def _texte_articles(articles):
     return " ".join(f"{a.get('titre', '')} {a.get('resume', '')} {a.get('texte', '')}" for a in articles or []).lower()
 
 
+MOIS_EN = dict(zip("janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+                   "january february march april may june july august september october november december".split()))
+
+
+def date_dans(date, articles_bas):
+    """(27/12, Magellan : « 20 septembre 1519 » jugé absent, alors que Wikipédia écrit « le 10 août 1519, mais doit attendre le 20 septembre »
+    et la page anglaise « 20 September 1519 ») la date est écrite telle quelle, en anglais, ou jour et mois avec l'année tout près."""
+    if date.lower() in articles_bas:
+        return True
+    j, mois, an = date.lower().split()
+    n, en = re.sub(r"\D", "", j), MOIS_EN.get(mois.replace("aout", "août").replace("fevrier", "février").replace("decembre", "décembre"), mois)
+    if re.search(rf"\b{n}(?:st|nd|rd|th)? {en},? {an}\b|\b{en} {n}(?:st|nd|rd|th)?,? {an}\b", articles_bas):
+        return True
+    # sans année à côté du jour : la dernière année écrite AVANT doit être la bonne (sinon c'est peut-être une autre année)
+    for m in re.finditer(rf"(?<!\d){n}(?:er)? {mois}\b(?! \d{{3,4}}\b)|(?<!\d){n} {en}\b(?!,? \d{{3,4}}\b)|\b{en} {n}\b(?!,? \d{{3,4}}\b)", articles_bas):
+        annees = re.findall(r"(?<!\d)1\d{3}(?!\d)|(?<!\d)20\d{2}(?!\d)", articles_bas[max(0, m.start() - 600):m.start()])
+        if annees and annees[-1] == an:
+            return True
+    return False
+
+
 def dates_douteuses(phrase, articles_bas):
     """Dates complètes (« 18 janvier 2025 ») et années (« 2025 ») de la phrase qui n'apparaissent dans AUCUN article."""
     out = []
     for d in re.findall(rf"\b\d{{1,2}}(?:er)? (?:{MOIS}) \d{{4}}\b", phrase, re.I):
-        if d.lower() not in articles_bas:
+        if not date_dans(d, articles_bas):
             out.append(d)
     for an in re.findall(r"\b(?:19|20)\d{2}\b", phrase):
         if an not in articles_bas and not any(an in d for d in out):

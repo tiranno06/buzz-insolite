@@ -2878,3 +2878,15 @@ chacun est écarté (`credits.REFUS_GRANDS`).
 Ce journal a montré la vraie cause au passage suivant : `gpt-oss-120b` de Groq était LIBRE. La question d'essai (20 mots-machine, « mode
 JSON ») était trop courte pour une IA qui réfléchit avant de répondre : « Failed to validate JSON », compté comme un refus. Question
 posée maintenant sans ce mode et avec 300 mots-machine.
+
+## 27/12 : la nouvelle vidéo de Magellan (49/100), chaque défaut corrigé à la source (`tests/test_magellan_27_12.py`)
+- Fausse alerte grave : le juge a vu « 1594 » (une année qui défile dans le tunnel du temps) et la vidéo a été refaite pour rien. La consigne
+  l'explique, aucune image n'est prise dans le tunnel, et `equipe.annee_du_tunnel` écarte ce reproche.
+- Couverture : « 1978 » du tunnel sous le titre. Elle montre maintenant la grande scène de l'accroche (les navires).
+- « 20 septembre 1519 » et « 1er avril 1520 » perdaient leur année : ces dates étaient dans les sources, en anglais ou avec l'année un peu
+  avant (`regles.date_dans`).
+- « San Julián → damara Dju-liènne » : « San » était pris pour une langue d'Afrique, « Julián » lu à l'anglaise. Le nom entier est cherché d'abord.
+- San Julián 400 km trop au sud (place inventée par l'IA), « Philippines » écrit comme une ville, « Détroit de Magellan » au bord des Philippines.
+- Voilier de plaisance et ferry pour des navires de 1520 : plus de planche de bateau, la scène d'océan ou la carte suffit.
+- « CINQ NAVIRES, COURSE », « RETOUR DU VICTORIA, SEULS », « meurt lors d'un combat aux îles » : une idée entière ou rien.
+- Boucliers de combat à Séville pour une révolte seulement « préparée » en mer ; « Seul le Victoria revient » ajouté juste après la même idée.

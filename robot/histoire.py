@@ -262,6 +262,8 @@ def _ville(v, textes):
     if lat is None or not (-80 <= lat <= 84 and -180 <= lon <= 180):
         return None
     out = dict(nom=nom_francais(v["nom"], textes)[:24], lat=round(lat, 3), lon=round(lon, 3))
+    if not g:
+        out["_ia"] = True                            # (27/12) place donnée par l'IA seule : vérifiée par lieux.poser
     if g and g.get("source") == "ohm":
         out["source"] = "ohm"                        # crédit « OpenHistoricalMap » dans la description
     return out
@@ -271,6 +273,17 @@ def _court(t, n=26):
     from .affichage import couper_au_mot
     from .phonetique import avec_accents                  # (16/12, Rome) « L'APOGEE » → « L'APOGÉE »
     return couper_au_mot(avec_accents(re.sub(r"\s+", " ", str(t or "")).strip()).upper(), n)
+
+
+def etiquette_entiere(t, n=26):
+    """(27/12, Magellan : « CINQ NAVIRES, COURSE », « RETOUR DU VICTORIA, SEULS ») trop longue : la 1re idée entière, jamais un bout de la 2e."""
+    from .affichage import finir
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    morceaux = re.split(r"\s*[,;:·]\s*", t)
+    if len(morceaux) > 1 and len(morceaux[-1].split()) < 2 or len(t) > n:
+        t = morceaux[0]
+    court = _court(t, n)
+    return court if len(court) >= len(t) else finir(court)
 
 
 def valider(brut, script, sujet=None, articles=(), journal=print):
@@ -325,7 +338,7 @@ def valider(brut, script, sujet=None, articles=(), journal=print):
             etiq = ""                                     # étiquette avec des mots inventés : retirée
         prises |= set(ks)
         cartes.append(dict(phrases=ks, annee=annee, carte=carte, territoires=terr, villes=villes, fleches=fleches,
-                           etiquette=_court(etiq, 26)))
+                           etiquette=etiquette_entiere(etiq)))
     cartes.sort(key=lambda c: c["phrases"][0])
     return cartes
 
@@ -775,6 +788,15 @@ def phrase_de_l_etiquette(etiq, ks, ph):
     return best
 
 
+def dans_le_cadre(villes, cadre):
+    """(27/12, Magellan : « Détroit de Magellan » écrit au bord de la carte des Philippines) un lieu hors du cadre n'est pas écrit."""
+    if not cadre:
+        return villes
+    x0, y0, x1, y1 = cadre
+    dx, dy = (x1 - x0) * 0.25, (y1 - y0)             # l'écran est plus haut que large : il montre plus au nord et au sud
+    return [v for v in villes if x0 - dx <= v["lon"] <= x1 + dx and y0 - dy <= v["lat"] <= y1 + dy]
+
+
 def sans_doublon_de_nom(formes, points):
     """(16/12, vidéo de Rome : « Rome » (la ville) et « ROME » (le territoire) l'un sous l'autre) un territoire qui porte
     le nom d'une ville affichée perd son étiquette."""
@@ -859,7 +881,7 @@ def storyboard(cartes, script, titre="", zone="", source="", sujet=None):
                     f["etiquette"] = ""
         sc = dict(type="carte", phrases=c["phrases"], histoire=True, annee=c["annee"], annee_carte=c["carte"],
                   formes=formes, formes_avant=[dict(geometry=f["geometry"], couleur=f["couleur"]) for f in avant],
-                  points=[dict(v) for v in c["villes"]], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
+                  points=[{x: y for x, y in v.items() if x != "_ia"} for v in dans_le_cadre(c["villes"], c.get("_zoom"))], fleches=[dict(f, a=1.0 + 0.4 * j, duree=1.8, cavalier=not isinstance(c["annee"], int) or c["annee"] < 1870) for j, f in enumerate(c["fleches"])],
                   frontieres_actuelles=False, plan=False, cadrer_zones=True, satellite=style not in ("parchemin", "espace"),
                   parchemin=style == "parchemin", nuit=False, inclinaison=0 if espace else 16, **({"espace": espace} if espace else {}),
                   fond_carte="relief" if style == "relief" else "satellite",
