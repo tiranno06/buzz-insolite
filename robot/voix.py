@@ -796,6 +796,8 @@ def mots_affiches(texte):
     for m in texte.replace(" m²", " m²").split():
         if out and not norm(m):
             out[-1] += " " + m
+        elif out and re.fullmatch(r"\d{3}[.,]?", m) and re.fullmatch(r"\d{1,3}(?:\u00a0\d{3})*", out[-1]):
+            out[-1] += "\u00a0" + m                      # (27/12) « 1 500 » coupé en deux lignes : un seul mot
         else:
             out.append(m)
     return out

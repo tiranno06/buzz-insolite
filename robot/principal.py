@@ -262,7 +262,7 @@ def relever_les_faits(sujet, articles_, format_, dossier, journal=print):
     """(26/12) Range dans le dossier la liste des faits prouvés (robot/faits.py). Aucune IA libre : la création attend et repart."""
     from . import faits
     if len(faits.de(dossier)) < faits.MINIMUM:
-        dossier["faits"] = avec_ia(lambda: faits.preparer(sujet, articles_, format_, journal), journal)
+        dossier["faits"] = avec_ia(lambda: faits.preparer(sujet, articles_, format_, journal, dossier=dossier), journal)
     return dossier["faits"]
 
 
@@ -288,7 +288,7 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     - la question est une phrase à elle, la dernière (Rome empire : la question n'était qu'une carte posée sur un fait) ;
     - la vidéo dure 61 s au moins à l'estimation : sinon des faits des sources sont ajoutés MAINTENANT (avant, ils étaient
       ajoutés après le dessin et décalaient toutes les images d'une phrase)."""
-    from . import chronologie as CH
+    from . import chronologie as CH, recit
     from .phonetique import avec_accents
     for champ in ("accroche", "titre"):                 # (20/12, Chute de Rome : « EFFONDREMENT D'UN EMPIRE GEANT »)
         if script.get(champ):
@@ -314,6 +314,8 @@ def verrouiller_texte(script, articles_, format_, journal=print):
             break
         if len(script["phrases"]) == n0 and regles.repetitions(script["phrases"]) == reps:
             break                                        # redite gardée (phrase protégée) : on n'insiste pas
+    if not simulation():                                 # (27/12) d'abord les étapes clés oubliées, à leur date
+        faits.ajouter_les_etapes(script, controle.duree_estimee, DUREE_TEXTE_MIN + 8, journal)
     for essai_ in range(3):
         if controle.duree_estimee(script["phrases"]) >= DUREE_TEXTE_MIN or simulation():
             break
@@ -334,7 +336,15 @@ def verrouiller_texte(script, articles_, format_, journal=print):
     if not simulation():                                 # (26/12) toujours trop court : des faits prouvés sont ajoutés sans IA
         faits.allonger(script, controle.duree_estimee, DUREE_TEXTE_MIN, journal)
     noms_accentues(script, articles_)                    # les phrases ajoutées aussi
+    CH.ajouter_articles_oublies(script, journal)
+    if script.get("chapitres"):                          # (27/12) « Petition » sous l'horloge
+        script["chapitres"] = [avec_accents(c) for c in script["chapitres"]]
     if format_ == "histoire":
+        faits.rattacher(script)
+        prouves = {f["n"]: f.get("annee") for f in faits.de(script.get("_dossier"))}
+        for p in script["phrases"][1:-1]:                # « Le 26 septembre » sans année : celle de son fait
+            if p.get("ajout") and recit.annee_de(p) is None:
+                p["annee"] = next((prouves[n] for n in faits.numeros(p) if prouves.get(n) is not None), None)
         CH.remettre_dans_l_ordre(script, journal)
     CH.alleger_reperes(script, articles_, journal)
     style_recit.alleger(script, journal)                 # « Alors… Alors… Sauf que… Sauf que… »

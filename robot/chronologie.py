@@ -157,6 +157,37 @@ def _nature(mot):
     return _NATURES.get(mot) or ""
 
 
+def article_oublie(phrase):
+    """(27/12, Magellan : « Le 20 septembre 1519, flotte quitte Sanlúcar ») nom commun sans article juste après la date → la phrase
+    réparée, sinon « ». Prudent : seulement un nom suivi d'un verbe, jamais « En 1520, personne ne… » ni une apposition."""
+    from .phonetique import charger, genre
+    charger()
+    m = re.match(r"((?:En|Le|Vers|Fin|Début|Dès|Au|À|Après|Pendant|Depuis)\b[^,]{2,45},\s+)([a-zà-ÿ]{4,})\s+([a-zà-ÿ]+)\b(.*)$", str(phrase or ""))
+    if not m:
+        return ""
+    debut, mot, suivant, reste = m.groups()
+    if mot in DETERMINANTS or mot in PRONOMS_SUJETS or _plat(mot) in SANS_ARTICLE | {"personne", "rien", "place", "seul", "seuls", "seule", "seules"} \
+            or _nature(mot) != "NOM" or suivant in ("et", "ou", "de", "du", "des", "en", "à") or re.search(r",\s*(il|elle|ils|elles|on)\b", reste):
+        return ""
+    if not a_un_verbe(f"Le {mot} {suivant}."):
+        return ""
+    pluriel = mot.endswith(("s", "x")) and mot not in ("fils", "pays", "corps", "temps")
+    art = "les " if pluriel else "l'" if _plat(mot)[0] in "aeiouy" else "la " if genre(mot) == "f" else "le "
+    return f"{debut}{art}{mot} {suivant}{reste}"
+
+
+def ajouter_articles_oublies(script, journal=print):
+    from . import nombres
+    n = 0
+    for p in (script.get("phrases") or [])[:-1]:
+        nouveau = article_oublie(p.get("ecrit"))
+        if nouveau:
+            journal(f"  📏 article oublié : « {p['ecrit'][:60]} » → « {nouveau[:60]} »")
+            p.update(ecrit=nouveau, voix=nombres.dire_les_nombres(nouveau))
+            n += 1
+    return n
+
+
 def ajouter_article(script, journal=print):
     """Ajoute l'article oublié au début de l'accroche (« Berger de la steppe… » → « Un berger de la steppe… »)."""
     from . import nombres
@@ -423,6 +454,17 @@ def problemes(script, articles=(), format_="histoire"):
     return propre
 
 
+def jour_de(texte):
+    """« 26 septembre » → 926, « Fin décembre » → 1228, « En avril » → 415 ; None si aucun mois n'est dit."""
+    m = re.search(r"(?:\b(\d{1,2})(?:er)?\s+|\b(debut|fin)\s+)?\b(" + "|".join(MOIS_ORDRE) + r")\b", _plat(texte))
+    if not m:
+        return None
+    return 100 * (MOIS_ORDRE.index(m.group(3)) + 1) + (int(m.group(1)) if m.group(1) else {"debut": 3, "fin": 28}.get(m.group(2), 15))
+
+
+MOIS_ORDRE = "janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre".split()
+
+
 def remettre_dans_l_ordre(script, journal=print):
     """Dernier recours sans IA : les phrases (sauf l'accroche et la question) triées par année, en gardant l'ordre du texte
     à année égale ; une phrase sans année suit la phrase d'avant. Renvoie le nombre de phrases déplacées."""
@@ -447,6 +489,12 @@ def remettre_dans_l_ordre(script, journal=print):
             blocs[-1][2].append(ph[i])
     blocs = sorted(blocs + seuls, key=lambda b: b[1])
     tri = sorted(blocs, key=lambda b: (b[0], b[1]))
+    # (27/12, Magellan : Tenerife « le 26 septembre » raconté après « Fin décembre 1519 ») dans une même année, les phrases qui
+    # disent leur mois se rangent entre elles ; celles qui ne le disent pas gardent leur place
+    for an in {b[0] for b in tri}:
+        places = [k for k, b in enumerate(tri) if b[0] == an and jour_de(b[2][0].get("ecrit"))]
+        for k, b in zip(places, sorted((tri[k] for k in places), key=lambda b: (jour_de(b[2][0].get("ecrit")), b[1]))):
+            tri[k] = b
     if [p for b in tri for p in b[2]] == ph[1:-1]:
         return 0
     script["phrases"] = [ph[0]] + [p for b in tri for p in b[2]] + [ph[-1]]

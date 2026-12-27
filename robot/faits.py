@@ -9,6 +9,7 @@ Avant : l'IA écrivait d'après des pages entières, on vérifiait APRÈS, et el
 2. L'IA écrit avec cette liste seulement et note le n° du fait de chaque phrase (`fait`).
 3. `garantir` : une phrase sans preuve est remplacée par un fait prouvé : l'IA la réécrit d'après un fait pas encore dit ; si elle
    échoue, le robot met lui-même la phrase du fait. La vidéo continue toujours."""
+import math
 import re
 
 from . import ia
@@ -171,6 +172,91 @@ def portion(sujet, articles, prises, place=PLACE):
 
 
 # ------------------------------------------------------------------ 1. relever les faits
+def annee_du_jour(fait, contexte, texte):
+    """(27/12, Magellan : « La flotte s'arrête à Tenerife le 26 septembre » sans année, raconté après décembre 1519) l'année d'un fait qui ne
+    donne que le jour : celle écrite à côté du jour, ou la dernière écrite avant lui dans la page. None si ce n'est pas sûr."""
+    from .regles import MOIS_EN
+    m = re.search(r"\b(\d{1,2})(?:er)? (" + "|".join(MOIS_EN) + r")\b(?! \d{3,4})", str(fait).lower())
+    if not m or re.search(r"\b1\d{3}\b|\b20\d{2}\b", str(fait)):
+        return None
+    page, ctx = str(texte).lower(), str(contexte).lower()[:80]
+    debut = max(0, page.find(ctx)) if ctx else 0
+    en = MOIS_EN[m.group(2)]
+    lu = re.search(rf"(?<!\d){m.group(1)}(?:er|st|nd|rd|th)? (?:{m.group(2)}|{en})\b,? ?(\d{{4}})?|\b{en} {m.group(1)}\b,? ?(\d{{4}})?", page[debut:debut + 1700])
+    if not lu:
+        return None
+    if lu.group(1) or lu.group(2):
+        return int(lu.group(1) or lu.group(2))
+    fin = debut + lu.start()
+    avant = re.findall(r"(?<!\d)(?:1\d{3}|20\d{2})(?!\d)", page[max(0, fin - 600):fin])
+    return int(avant[-1]) if avant else None
+
+
+def etapes(dossier):
+    """Les étapes que le récit ne peut pas sauter : [(année ou None, phrase)], d'après la chronologie du dossier et ses points forts."""
+    from .histoire import annees_dites
+    out = []
+    for c in (dossier or {}).get("chronologie") or []:
+        if isinstance(c, dict) and str(c.get("fait") or "").strip():
+            out.append(((annees_dites(str(c.get("quand") or "")) or [None])[0], str(c["fait"])))
+    for p in (dossier or {}).get("points") or []:
+        if isinstance(p, dict) and str(p.get("importance") or "").isdigit() and int(p["importance"]) >= 9:
+            out.append((None, str(p.get("fait") or "")))
+    return out[:12]
+
+
+def _raconte(fait, annee, etape, sujet=""):
+    """Ce fait raconte-t-il cette étape ? (même année si elles sont connues, et un mot fort en commun, autre que ceux du sujet)"""
+    an, texte = etape
+    if an is not None and annee is not None and an != annee:
+        return False
+    a, b = (_racines(MEMES_SENS(x)) for x in (texte, fait))
+    a = a - _racines(sujet) - COMMUNS_ETAPE
+    return bool(a) and len(a & b) >= max(1, math.ceil(len(a) * 0.4))
+
+
+def MEMES_SENS(t):
+    """« meurt », « est tué » = mort ; « quitte », « lève l'ancre » = départ ; « ramène », « revient » = retour."""
+    t = plat(t)
+    for motif, mot in ((r"\bmeur\w*|\btuee?s?\b", "mort"), (r"\bquitt\w*|\bpart(?:ent|it)?\b|\bleve l.ancre", "depart"),
+                       (r"\brevien\w*|\bramen\w*|\brentr\w*", "retour"), (r"\bfranchi\w*|\btravers\w*", "traversee")):
+        t = re.sub(motif, mot, t)
+    return t
+
+
+COMMUNS_ETAPE = {"exped", "flott", "voyag", "navir", "premi", "monde", "histo", "decou", "attei", "arriv", "trouv", "reali", "equip", "homme"}
+
+
+def marquer_les_etapes(faits, dossier, sujet=""):
+    """Pose « etape » (numéro) sur le meilleur fait de chaque étape ; renvoie les étapes que rien ne raconte."""
+    manque = []
+    for n, e in enumerate(etapes(dossier)):
+        L = [f for f in faits if _raconte(f["fait"], f.get("annee"), e, sujet)]
+        if not L:
+            manque.append(e)
+        elif not any("etape" in f for f in L):
+            f = max(L, key=lambda f: (f["importance"], -len(f["fait"])))
+            f["etape"] = n
+            if f.get("annee") is None:                    # sa place dans le récit
+                f["annee"] = e[0]
+    return manque
+
+
+def choisir(faits, maximum):
+    """(27/12, Magellan : 6 faits sur 26 pour le même retour de 1522, aucun sur le détroit ni le Pacifique) les étapes clés d'abord, puis
+    les plus importants, avec 5 faits au plus pour une même année tant qu'il y a autre chose à raconter."""
+    ordre = sorted(faits, key=lambda f: ("etape" not in f, -f["importance"]))
+    pris, trop, par_an = [], [], {}
+    for f in ordre:
+        a = f.get("annee")
+        if a is not None and par_an.get(a, 0) >= 5 and "etape" not in f:
+            trop.append(f)
+            continue
+        par_an[a] = par_an.get(a, 0) + 1
+        pris.append(f)
+    return (pris + trop)[:maximum]
+
+
 def _valable(x, articles):
     """Le fait mis au propre avec sa vraie preuve, ou (None, raison)."""
     from . import chronologie as CH
@@ -196,6 +282,8 @@ def _valable(x, articles):
         imp = max(1, min(10, int(float(x.get("importance") or 5))))
     except (TypeError, ValueError):
         imp = 5
+    if annee is None:
+        annee = annee_du_jour(fait, contexte, art.get("texte") or "")
     return dict(fait=fait, preuve=preuve[:500], contexte=contexte[:1500], page=art.get("titre") or "", annee=annee,
                 lieu=str(x.get("lieu") or "").strip()[:60], importance=imp), ""
 
@@ -255,7 +343,7 @@ def juger(faits, journal=print, exclure=(), demander=None):
 
 # (26/12, Magellan : 35, 18 et 5 survivants, tous écrits dans Wikipédia mais qui ne comptent pas les mêmes gens) deux nombres
 # différents pour ce qui sonne pareil : le spectateur croit à une erreur
-SENS = {"survivants": r"\bsurviv|\brescap|\b(?:hommes|marins|personnes|membres)\b.*\b(?:reviennent|rentrent|parviennent|bouclent|regagnent)",
+SENS = {"survivants": r"\bsurviv|\brescap|\b(?:hommes|marins|personnes|membres)\b.*\b(?:reviennent|rentrent|parviennent|bouclent|regagnent|terminent|completent)",
         "morts": r"\bmort|\bperi|\bmeur|\btue|\bvictime"}
 GENS = r"(?:\s+(?:\w+\s+)?(?:hommes?|marins?|personnes?|membres?|survivants?|rescapes?|morts?|victimes?|legionnaires?|soldats?|habitants?|ames))"
 
@@ -265,8 +353,9 @@ croira-t-il à une contradiction (même chose comptée, même moment) ? Réponds
 
 def _compte(fait):
     """{sens: nombre de personnes} dit par une phrase."""
-    t = plat(fait)
-    t = re.sub(r"\b(" + "|".join(EN_LETTRES) + r")\b(?=" + GENS + ")", lambda m: str(EN_LETTRES[m.group(1)]), t)
+    from .nombres import en_chiffres
+    t = plat(en_chiffres(str(fait)))                      # (27/12) « Trente-cinq hommes » était lu 5, « Dix-huit survivants » 8
+    t = re.sub(r"(?<![-\w])(" + "|".join(EN_LETTRES) + r")\b(?=" + GENS + ")", lambda m: str(EN_LETTRES[m.group(1)]), t)
     t = re.sub(r"(?<=\d)[\s.](?=\d{3}\b)", "", t)
     m = re.search(r"(?<![\d,])(\d+)" + GENS, t)
     return {s: int(m.group(1)) for s, motif in SENS.items() if re.search(motif, t)} if m else {}
@@ -309,7 +398,26 @@ def accorder(faits, journal=print, demander=None):
     return [f for k, f in enumerate(faits) if k not in retires]
 
 
-def preparer(sujet, articles, format_, journal=print, demander=None):
+def passages_de(etapes_, articles, place=9000):
+    """Les passages des sources qui parlent de ces étapes (pour une question ciblée à l'IA)."""
+    notes = []
+    for a in articles or []:
+        ph = _phrases(a.get("texte"))
+        for i, p in enumerate(ph):
+            r = _racines(MEMES_SENS(p))
+            note = max((len(r & (_racines(MEMES_SENS(t)) - COMMUNS_ETAPE)) + (1 if an is not None and str(an) in p else 0) for an, t in etapes_), default=0)
+            if note >= 2:
+                notes.append((note, " ".join(ph[max(0, i - 1):i + 2]), a.get("titre") or ""))
+    out, n = [], 0
+    for _, p, titre in sorted(notes, key=lambda x: -x[0]):
+        if n + len(p) > place:
+            break
+        out.append(f"[{titre}] {p}")
+        n += len(p)
+    return "\n\n".join(dict.fromkeys(out))
+
+
+def preparer(sujet, articles, format_, journal=print, demander=None, dossier=None):
     """Liste des faits prouvés, numérotés à partir de 1. Lève AucuneIA si aucune IA n'a pu répondre une seule fois."""
     from . import gemma
     faits, prises, elargi, repondu, derniere, tour = [], set(), False, False, None, 0
@@ -354,7 +462,22 @@ def preparer(sujet, articles, format_, journal=print, demander=None):
         garder((d.get("faits") if isinstance(d, dict) else None) or [], qui)
     if not repondu and derniere:
         raise derniere
-    faits = accorder(sorted(faits, key=lambda f: -f["importance"])[:MAXIMUM], journal, demander)
+    titre = str(sujet.get("titre") or "")
+    if format_ == "histoire" and etapes(dossier):
+        manque = marquer_les_etapes(faits, dossier, titre)
+        bloc_ = passages_de(manque, articles) if manque else ""
+        if bloc_:
+            try:
+                d, qui = (demander or ia.demander_json)(CONSIGNE, f"SUJET : {titre}\nIL MANQUE UN FAIT POUR CHACUNE DE CES ÉTAPES (un fait daté par étape, rien d'autre) :\n"
+                                                        + "\n".join(f"- {an or ''} {t}" for an, t in manque) + "\nARTICLES :\n" + bloc_, temperature=0.1, max_tokens=3000,
+                                                        journal=lambda *a: None, grand=True, seulement_grands=True)
+                garder((d.get("faits") if isinstance(d, dict) else None) or [], qui)
+                manque = marquer_les_etapes(faits, dossier, titre)
+            except ia.AucuneIA:
+                pass
+        if manque:
+            journal("  🧱 étape(s) sans fait prouvé : " + " ; ".join(t[:60] for _, t in manque))
+    faits = accorder(choisir(faits, MAXIMUM), journal, demander)
     if format_ == "histoire":
         faits.sort(key=lambda f: (f["annee"] is None, f["annee"] or 0))
     for n, f in enumerate(faits, 1):
@@ -435,7 +558,63 @@ def problemes(script):
         if manque:
             out.append(dict(phrase=i, code="hors_du_fait", grave=True,
                             texte=f"« {', '.join(manque[:3])} » n'est pas dans le fait F{ns[0]} : « {faits[ns[0]]['fait']} »"))
+    for f in etapes_absentes(script)[:4]:                 # (27/12) une étape clé sautée : le récit entier est réécrit avec elle
+        i = max(1, min(place_de(script, f), len(ph) - 2))
+        out.append(dict(phrase=i, code="etape_absente", grave=True, texte=f"le récit saute une étape importante, raconte-la à sa place : F{f['n']} « {f['fait']} »"))
     return out
+
+
+def etapes_absentes(script):
+    """Les faits « étape » que le récit ne raconte pas (Magellan : ni le détroit, ni le Pacifique)."""
+    L = [f for f in de(script.get("_dossier")) if "etape" in f]
+    if script.get("format") != "histoire" or not L:
+        return []
+    E, sujet = etapes(script.get("_dossier")), str(script.get("sujet_titre") or script.get("titre") or "")
+    ph = (script.get("phrases") or [])[1:-1]
+    out = []
+    for f in L:
+        e = E[f["etape"]] if f["etape"] < len(E) else (f.get("annee"), f["fait"])
+        dit = any(f["n"] in numeros(p) or _raconte(p.get("ecrit"), None, e, sujet) for p in ph)
+        if not dit and not redite(f["fait"], [p.get("ecrit") for p in ph]):
+            out.append(f)
+    return out
+
+
+def place_de(script, f):
+    """La place d'un fait dans l'ordre du temps (année, puis mois et jour quand ils sont dits)."""
+    from .chronologie import jour_de
+    from .recit import annee_de
+    ph = script["phrases"]
+    if script.get("format") != "histoire" or f.get("annee") is None:
+        return len(ph) - 1
+    moi, k = jour_de(f["fait"]), len(ph) - 1
+    for j in range(2, len(ph) - 1):
+        a, jour = annee_de(ph[j]), jour_de(ph[j].get("ecrit"))
+        if a is not None and (a > f["annee"] or (a == f["annee"] and moi and jour and jour > moi)):
+            k = j
+            break
+    return k
+
+
+def _inserer(script, k, f):
+    from . import commun, controle
+    ph = script["phrases"]
+    commun.inserer_phrase(script, k, dict(ecrit=f["fait"], voix=controle.nombres.dire_les_nombres(f["fait"]), ecran="", image=ph[0].get("image", ""),
+                                          entite="", lieu=f.get("lieu") or "", personne="", annee=f["annee"], temps=ph[k - 1].get("temps") or 1,
+                                          fait=[f["n"]], ajout=True))
+
+
+def ajouter_les_etapes(script, duree, maxi, journal=print):
+    """(27/12, Magellan : trop court, complété par une escale à Tenerife alors que le détroit manquait) sans IA : les étapes clés absentes
+    entrent dans le récit, à leur date, tant que la vidéo ne devient pas trop longue."""
+    n = 0
+    for f in etapes_absentes(script):
+        if f.get("annee") is None or n >= 4 or duree(script["phrases"] + [dict(ecrit=f["fait"], voix=f["fait"])]) > maxi:
+            continue
+        _inserer(script, place_de(script, f), f)
+        journal(f"  🧱 étape importante oubliée, ajoutée : « {f['fait']} »")
+        n += 1
+    return n
 
 
 def libres(script, i=None):
@@ -559,8 +738,6 @@ def garantir(script, articles, journal=print, demander=None):
 
 def allonger(script, duree, voulue, journal=print):
     """Texte encore trop court après les essais avec l'IA : des faits prouvés sont insérés à leur place, sans IA."""
-    from . import commun, controle
-    from .recit import annee_de
     n = 0
     while duree(script["phrases"]) < voulue and n < 5:
         ph = script["phrases"]
@@ -568,14 +745,10 @@ def allonger(script, duree, voulue, journal=print):
         if not L:
             break
         f = L[0]
-        k = len(ph) - 1
-        if script.get("format") == "histoire":
-            k = next((j for j in range(2, len(ph) - 1) if (annee_de(ph[j]) if annee_de(ph[j]) is not None else -10**6) > f["annee"]), len(ph) - 1)
-        elif len(ph) > 4:
+        k = place_de(script, f)
+        if script.get("format") != "histoire" and len(ph) > 4:
             k = max(2, min(len(ph) - 1, max(range(1, len(ph) - 1), key=lambda j: len(_racines(ph[j]["ecrit"]) & _racines(f["fait"]))) + 1))
-        temps = ph[k - 1].get("temps") or 1
-        commun.inserer_phrase(script, k, dict(ecrit=f["fait"], voix=controle.nombres.dire_les_nombres(f["fait"]), ecran="", image=ph[0].get("image", ""),
-                                              entite="", lieu=f.get("lieu") or "", personne="", annee=f["annee"], temps=temps, fait=[f["n"]], ajout=True))
+        _inserer(script, k, f)
         journal(f"  🧱 fait prouvé ajouté : « {f['fait']} »")
         n += 1
     return n

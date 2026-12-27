@@ -15,7 +15,7 @@ from .cinema import PAS_LA_MER, plat
 from .histoire import annees_dites
 
 PART_ET_SI = 0.55              # part des phrases d'un « Et si » en grande scène (les autres : schémas)
-MAXI = {"bataille": 2, "volcan": 6, "ocean": 5, "ville": 4, "seisme": 1, "galeres": 2, "fouilles": 2, "moulage": 1}
+MAXI = {"bataille": 2, "volcan": 6, "ocean": 4, "ville": 4, "seisme": 1, "galeres": 2, "fouilles": 2, "moulage": 1}
 CAMPS = {"rouge": "#d8301f", "bleu": "#1c5fd0", "jaune": "#e0a010", "vert": "#2f9a4a", "violet": "#8a3fd0", "orange": "#e8701a"}
 TUNNEL_S = 2.8                 # durée du tunnel du temps, à la fin de la phrase d'introduction
 REPERES_TUNNEL = (1969, 1889, 80, -2560)   # Lune, tour Eiffel, Colisée, pyramides (dessinés par spectacle.js)

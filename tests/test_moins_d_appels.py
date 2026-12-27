@@ -23,7 +23,7 @@ class TestUneSeuleQuestion(unittest.TestCase):
                     "a_ameliorer": [], "promesse_tenue": True}, "gemini:gemini-3.8-flash"
         with mock.patch.object(ia, "demander_json", rep):
             qui, faits, lecture = recit.examiner(_texte(), [], lambda *a: None)
-        self.assertEqual(appels, [("groq",)])                      # une question, posée à un AUTRE que l'auteur
+        self.assertEqual([x[0] for x in appels], ["groq"])                      # une question, posée à un AUTRE que l'auteur
         self.assertEqual((qui, len(faits), lecture["note"]), ("gemini:gemini-3.8-flash", 1, 8.5))
 
     def test_reponse_incomplete_deux_questions(self):

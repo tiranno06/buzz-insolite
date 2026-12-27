@@ -2897,3 +2897,17 @@ l'horloge restait sur 1505 et la frise sur « 1505 – 1522 ». Aucune réparati
 (2 h 30) puis rejetée. `plans_histoire.accorder_annees` remet l'horloge et la frise d'accord avec les phrases datées avant chaque
 montage, sans IA. Les années devinées ailleurs ne bougent pas (tout recalculer remettait le départ de 1519 en 1518). Limite : les
 frontières de la carte restent celles de l'ancienne année pour cette phrase.
+
+## 27/12 : 2e Magellan du jour, 100/100 avec un mauvais texte (`tests/test_magellan_100_27_12.py`)
+Aucun défaut signalé, et pourtant :
+- **le texte a été relu par l'IA qui l'avait écrit** : Gemini avait donné 4/10 au premier jet ; à la réécriture, toutes les autres étaient
+  saturées, gpt-oss s'est donné 8/10 et 0 faute. `recit.sans_l_auteur` : jamais le même modèle, même chez un autre fournisseur ;
+  personne d'autre = la création attend (chemin déjà prévu par `recit.complet`).
+- **ni détroit ni Pacifique** : sur 26 faits, 6 racontaient le retour de 1522 et aucun la découverte du détroit, pourtant dans la chronologie
+  du dossier. Étapes clés (`faits.etapes`), question ciblée, règle `etape_absente`, ajout à sa date sans IA.
+- « Le 26 septembre » (Tenerife) après « Fin décembre 1519 » : l'année du fait est retrouvée dans la page (`faits.annee_du_jour`) et les
+  phrases d'une même année se rangent par mois (`chronologie.jour_de`).
+- « flotte quitte Sanlúcar » : `chronologie.article_oublie`.
+- 18 puis 35 survivants : « Trente-cinq » était lu 5 et « Dix-huit » 8 par `faits._compte`.
+- « 1 500 » coupé en deux lignes (`voix.mots_affiches`) ; San Julián absent de la carte (« Puerto San Julián ») ; le même navire 5 fois
+  (4 au plus) ; chapitre « Petition » sans accent.

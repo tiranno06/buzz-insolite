@@ -270,27 +270,37 @@ def ecrire(sujet, articles, format_, dossier=None, journal=print):
     return script
 
 
+def sans_l_auteur(script):
+    """(27/12, Magellan : les autres IA saturées, gpt-oss a relu et noté 8/10 SON propre texte, plein de fautes) ce qu'il faut écarter
+    pour que l'auteur ne se relise jamais : son modèle, chez tous les fournisseurs. Un autre modèle du même fournisseur convient."""
+    qui = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or "")
+    if ":" not in qui:
+        return ()
+    base = lambda m: re.sub(r":free$", "", str(m)).rsplit("/", 1)[-1].lower()  # noqa: E731
+    memes = {f"{f}:{m}" for f in ia.disponibles() for m in ia.modeles(f) if base(m) == base(qui.split(":", 1)[1])}
+    return tuple(sorted(memes | {qui}))
+
+
 def relire(script, articles, journal=print):
     """Vérificateur d'un AUTRE fournisseur : liste des fautes (jamais de réécriture)."""
     fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
+    autres = sans_l_auteur(script)
     try:
         d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
-                                  temperature=0.1, max_tokens=3000, exclure=(fourn,), journal=lambda *a: None, grand=True,
+                                  temperature=0.1, max_tokens=3000, exclure=(fourn, *autres), journal=lambda *a: None, grand=True,
                                   seulement_grands=True)
     except ia.AucuneIA:
-        try:                                         # aucun autre fournisseur : le même, mais un grand modèle
-            d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
-                                      temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True, seulement_grands=True)
-        except ia.AucuneIA:
-            # (17/12, Lune, Alexandre, Chute de Rome : texte accepté SANS aucune vérification des faits — Gemini saturée,
-            # deux vidéos en même temps) : dernier essai avec tous les modèles (les grands d'abord) ; sinon le texte est
-            # marqué « non vérifié » (règle texte_non_verifie : jamais publié sans l'auteur)
+        d = None
+        for grands in (True, False):                 # aucun autre fournisseur : un autre modèle, jamais l'auteur lui-même
             try:
                 d, qui = ia.demander_json(CONSIGNE_RELIRE, f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}",
-                                          temperature=0.1, max_tokens=3000, journal=lambda *a: None, grand=True)
+                                          temperature=0.1, max_tokens=3000, exclure=autres, journal=lambda *a: None, grand=True, seulement_grands=grands)
+                break
             except ia.AucuneIA:
-                journal("  🔎 vérification des faits impossible (aucune IA libre) : le texte sera marqué « non vérifié »")
-                return None, []
+                continue
+        if d is None:                                # (17/12) texte marqué « non vérifié » : principal.texte_niche attend une IA libre
+            journal("  🔎 vérification des faits impossible (aucune IA libre autre que l'auteur) : nouvel essai plus tard")
+            return None, []
     return qui, _fautes_de(d, qui, journal)
 
 
@@ -345,7 +355,7 @@ def lire(script, journal=print):
     alts = accroches_possibles(script)
     entree = _texte_numerote(script) + _texte_accroches(script, alts)
     try:
-        d, qui = ia.demander_json(CONSIGNE_LECTEUR, entree, temperature=0.2, max_tokens=2000,
+        d, qui = ia.demander_json(CONSIGNE_LECTEUR, entree, temperature=0.2, max_tokens=2000, exclure=sans_l_auteur(script),
                                   journal=lambda *a: None, grand=True, seulement_grands=True)
     except ia.AucuneIA:
         journal(f"  📖 lecteur indisponible (aucune grande IA libre : {ia.etat()[:400]})")
@@ -419,7 +429,8 @@ def examiner(script, articles, journal=print):
     alts = accroches_possibles(script)
     demande = f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _texte_accroches(script, alts)
     aveugles = []
-    for exclure in ((fourn,), (fourn,), ()):
+    memes = sans_l_auteur(script)
+    for exclure in ((fourn, *memes), (fourn, *memes), memes):
         try:
             d, qui = ia.demander_json(CONSIGNE_EXAMEN, demande, temperature=0.1, max_tokens=4000, exclure=exclure + tuple(aveugles),
                                       journal=lambda *a: None, grand=True, seulement_grands=True)

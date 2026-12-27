@@ -173,6 +173,9 @@ def _verifier_places_ia(cartes, script, lieux, journal, lire=None):
             e = str(p.get("entite") or "")
             if e != n and re.search(rf"\b{re.escape(plat(n))}$", plat(e)) and PASSAGE.match(plat(e).replace("puerto", "port")) and n in str(p.get("ecrit") or ""):
                 noms_[n] = e
+            # (27/12) « au port de San Julián » : la page s'appelle « Puerto San Julián »
+            if noms_[n] == n and re.search(rf"\bport (?:de |d')?{re.escape(plat(n))}\b", plat(str(p.get("ecrit") or ""))):
+                noms_[n] = f"Puerto {n}"
     try:
         wiki = _wikipedia(list(dict.fromkeys(e for n, e in noms_.items() if n in douteux or e != n)), lire)
     except Exception:

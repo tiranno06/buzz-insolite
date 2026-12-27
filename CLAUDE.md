@@ -36,7 +36,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
   **mots compris par un enfant de 12 ans, une idée expliquée une seule fois, et des vidéos qui ne se ressemblent pas** (`style_recit.py` : six
   façons de raconter à tour de rôle, champ `facon` ; jamais « Et tout commence… » ; 3 chevilles « Mais / Alors / Sauf que » au plus) ;
   tutoiement ; UNE question, à la fin, dans sa propre phrase : « … ? Dis-le en commentaire ! ».
-- Récit dans l'ordre du temps (un siècle dit compte aussi ; l'année d'une comparaison ne compte pas) ; un fait dit une seule fois ; à l'écran,
+- Récit dans l'ordre du temps (un siècle dit compte aussi ; l'année d'une comparaison ne compte pas) ; un fait dit une seule fois ; dans une même année, l'ordre des mois ; à l'écran,
   les nombres de plusieurs mots en chiffres (`nombres.en_chiffres`) ; jamais « selon Wikipédia » ni « selon les scientifiques ».
 - **Histoire** : la carte est « la nuit vue de l'espace » (vraies frontières, vrai relief), ou « le duel » pour une guerre ; planches de
   motion design par-dessus ; grandes scènes plein écran quand la phrase les nomme (voir plus bas) ; noms en français ; année affichée = année dite,
@@ -68,9 +68,12 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    pour la journée = reprise après 9 h 05 (heure de Paris), à partir du brouillon gardé 7 jours (`brouillon.py`).
 3. **Articles** (`sources.py`) : pages Wikipédia entières ; `squelette.py` (événements marquants), `dossier.py`, `impact.py`, `inondation.py`.
    **Les faits d'abord** (`faits.py`) : 12 à 26 faits, chacun avec la phrase EXACTE de la source (retrouvée sans IA, chiffres compris) ; deux nombres
-   pour la même chose = un seul gardé (`faits.accorder`) ; trop peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. **Gemma 4** (`gemma.py`, `gemma.yml`, 3 machines à part, sans clé
+   pour la même chose = un seul gardé (`faits.accorder`) ; trop peu de faits = d'autres passages, puis d'autres pages Wikipédia sont lues. Les **étapes clés** du sujet
+   (`faits.etapes`, chronologie du dossier) ont chacune leur fait, cherché exprès s'il manque ; le récit qui en saute une est réécrit, sinon
+   le robot l'ajoute à sa date (`faits.ajouter_les_etapes`) ; 5 faits au plus pour une même année. **Gemma 4** (`gemma.py`, `gemma.yml`, 3 machines à part, sans clé
    ni limite) les relève d'abord, ~15 min ; elle n'écrit JAMAIS le récit (pas assez bonne) ; absente ou en retard, les autres IA font tout. L'IA écrit avec cette liste, chaque phrase porte le n° de son fait.
-4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note ; la grande IA réécrit
+4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note (à défaut un autre
+   modèle, JAMAIS l'auteur lui-même, `recit.sans_l_auteur` : sinon la création attend) ; la grande IA réécrit
    le texte entier. Le style ne provoque
    qu'UNE réécriture (`style_recit.problemes`, jamais grave), puis `simplifier`, `sans_redite` et `alleger` finissent. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
    `mesures.py` : un chiffre garde ce qu'il MESURE dans les sources ; `chronologie.etats_en_avance` : pas de « colonie » avant sa fondation.
