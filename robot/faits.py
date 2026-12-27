@@ -282,7 +282,10 @@ def _valable(x, articles):
         imp = max(1, min(10, int(float(x.get("importance") or 5))))
     except (TypeError, ValueError):
         imp = 5
-    if annee is None:
+    from .histoire import siecle_dit                     # (27/12, Mongols) « au début du XIIIe siècle » n'est pas l'an 1200
+    if annee is not None and siecle_dit(fait) and str(abs(annee)) not in fait:
+        annee = None
+    elif annee is None:
         annee = annee_du_jour(fait, contexte, art.get("texte") or "")
     return dict(fait=fait, preuve=preuve[:500], contexte=contexte[:1500], page=art.get("titre") or "", annee=annee,
                 lieu=str(x.get("lieu") or "").strip()[:60], importance=imp), ""

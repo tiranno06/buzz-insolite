@@ -367,9 +367,14 @@ def texte_niche(script, sujet, articles_, format_, B, journal=print):
     qui l'a écrit, lu par un lecteur ; puis seulement des retouches sûres sans IA ; une faute qui reste = grave."""
     from . import chronologie as CH, coherence, liste_controle, recit, wikidata
     rapide = mode_rapide()
-    script = recit.ameliorer(script, sujet, articles_, format_, journal,
+    # (27/12, Mongols : deux relectures ici, puis trois à la porte du texte ; toutes les IA vidées pour un seul sujet) un texte écrit
+    # case par case d'après le plan est jugé et corrigé une seule fois, FINI, par `textes.juger`
+    planifie = bool((script.get("_dossier") or {}).get("plan"))
+    if planifie:
+        recit._dates(script, sujet, journal)
+    script = script if planifie else recit.ameliorer(script, sujet, articles_, format_, journal,
                              tours=recit.TOURS_RAPIDE if rapide else None, budget_s=recit.BUDGET_RAPIDE_S if rapide else None)
-    if not simulation() and not recit.complet(script):
+    if not simulation() and not planifie and not recit.complet(script):
         # (20/12, porte 1) jamais un récit que personne n'a lu ni corrigé : on attend une grande IA (15 min au plus), sinon la
         # création repart après la remise à zéro des IA (IAEpuisees → 9 h 05), au lieu d'un texte bancal fabriqué quand même
         journal("  🔒 récit pas encore vérifié, lu et corrigé par les grandes IA : nouvel essai")

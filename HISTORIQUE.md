@@ -2918,3 +2918,8 @@ chaque texte avait ses fautes à lui ; chaque défaut n'était découvert qu'apr
 défaut connu », pas « bon texte ». Les 5 points acceptés : plan fixé par le robot (`plan.py`), textes préparés à l'avance et porte à 8/10 par une
 autre IA (`textes.py`, `textes.yml`), essai sur 10 sujets en texte seul, aucune nouveauté avant 9 bons textes sur 10 du premier coup.
 Essai du plan sur le texte de Magellan : « 22 » et « Diogo Barbosa », absents de leur fait, repérés aussitôt.
+
+**1er essai de la réserve (Mongols, refusé à 7/10 par une autre IA, puis plus aucune IA libre ; rien de dessiné)** : « début du XIIIe siècle » compté
+comme l'an 1200 puis 1250 (fondation racontée après 1241) ; « se divise en quatre » en 1260 et en 1294 ; quatre phrases ajoutées hors du plan pour
+atteindre 60 s, sans numéro de fait, donc jamais corrigées (« pour en faire sa capitale ») ; Ögedeï et Kublai jamais présentés ; cinq relectures
+pour un seul texte. Corrigé dans `faits._valable`, `plan.py`, `principal.texte_niche`.

@@ -19,6 +19,7 @@ DOSSIER = os.path.join(DONNEES, "textes")
 RESERVE = 10                 # textes d'avance
 ECRITURES = 2                # textes entiers écrits dans un même passage pour un sujet
 JUGEMENTS = 3                # notes demandées pour un même texte (deux corrections au plus)
+ATTENTE_MIN = 60             # la réserve n'est pas pressée : elle attend un juge plus longtemps qu'une vidéo
 AGE_MAX_S = 60 * 86400
 
 
@@ -106,6 +107,7 @@ def juger(script, articles, format_, journal=print, demander=None):
         for r in [] if ok else reproches[:8]:
             journal(f"     - {r[:200]}")
         script.setdefault("_recit", {}).update(lecture=lecture, verifie_par=qui)
+        script["verifie"] = ok
         if ok or essai == JUGEMENTS - 1:
             break
         a_faire = {}
@@ -125,7 +127,7 @@ class TexteRefuse(Exception):
     """Aucun des textes écrits n'est assez bon : rien n'est dessiné, le sujet sera réécrit plus tard."""
 
 
-def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premier=None):
+def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premier=None, attente=None):
     """(script, jugement, dossier). `premier` = récit déjà commencé (brouillon). Une IA épuisée lève IAEpuisees (dossier dans `.dossier`)."""
     from . import dossier as DS, plan, principal as P, recit
     dossier, dernier = dossier if dossier is not None else DS.preparer(sujet, articles, journal), None
@@ -140,8 +142,9 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
             if script is None:
                 script = P.avec_ia(lambda: recit.ecrire(sujet, articles, format_, dossier, journal), journal)
             bulletin = controle.Bulletin()
-            script = P.texte_niche(script, sujet, articles, format_, bulletin, journal)
-            jugement = P.avec_ia(lambda s=script: juger(s, articles, format_, journal), journal)
+            if not script.get("_texte_gele"):            # texte déjà fini, arrêté faute de juge : il est seulement noté
+                script = P.texte_niche(script, sujet, articles, format_, bulletin, journal)
+            jugement = P.avec_ia(lambda s=script: juger(s, articles, format_, journal), journal, attente)
         except P.IAEpuisees as e:
             e.script, e.dossier = getattr(e, "script", None) or script, dossier
             raise
@@ -197,7 +200,7 @@ def passage(minutes, journal=print, seulement=None):
         dossier = avant.get("dossier") or None
         try:
             articles = niches.articles(sujet, journal)
-            script, jugement, dossier = ecrire(sujet, articles, format_, None, journal, dossier, avant.get("script"))
+            script, jugement, dossier = ecrire(sujet, articles, format_, None, journal, dossier, avant.get("script"), ATTENTE_MIN)
             ranger(sujet, format_, script, jugement, dossier, journal)
             prets += 1
         except TexteRefuse as e:

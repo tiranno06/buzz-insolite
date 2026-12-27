@@ -80,6 +80,38 @@ class Plan(unittest.TestCase):
         self.assertTrue(plan.defaut("Le départ de Sanlúcar.", f))
 
 
+class Mongols(unittest.TestCase):
+    """Vrais défauts du 1er texte de la réserve."""
+    T = "Comment les Mongols ont conquis le plus grand empire de l'histoire"
+
+    def test_siecle_pas_une_annee(self):
+        from robot import faits
+        t = "Gengis Khan fonde l'Empire mongol au début du XIIIe siècle dans la steppe."
+        art = [dict(titre="Empire mongol", media="Wikipédia", texte=t)]
+        f, raison = faits._valable(dict(fait=t, preuve=t, annee=1200), art)
+        self.assertEqual(raison, "")
+        self.assertIsNone(f["annee"])
+
+    def test_meme_evenement_a_deux_dates(self):
+        a = fait(16, 1260, "L'Empire Mongol se divise en quatre régions en 1260.")
+        b = fait(24, 1294, "L'empire se divise en quatre khanats différents à la mort de Kublai Khan en 1294.")
+        self.assertTrue(plan._meme_evenement(a, b, self.T))
+        self.assertFalse(plan._meme_evenement(FAITS[6], FAITS[7], "Magellan"))
+
+    def test_phrase_ajoutee_corrigee(self):
+        f = fait(3, 1203, "Gengis Khan prend la ville de Karakorum en 1203.")
+        faux = "En 1203, il s'empare de Karakorum pour en faire sa capitale."
+        s = script_de([(None, "Temüjin est chassé."), (None, faux)], dict(faits=[f]))
+        with mock.patch.object(ia, "demander_json", side_effect=ia.AucuneIA("saturées")):
+            plan.corriger(s, {2: (True, "invente : sa capitale")}, MUET)
+        self.assertEqual(s["phrases"][2]["ecrit"], f["fait"])
+
+    def test_personnages_presentes_une_fois(self):
+        d = dict(faits=copy.deepcopy(FAITS), personnes=[dict(nom="Juan Sebastián Elcano", qui="marin basque 🧭")])
+        plan.construire({}, d, "histoire", MUET)
+        self.assertEqual(plan.consigne(d, "histoire").count("marin basque"), 1)
+
+
 class Porte(unittest.TestCase):
     def setUp(self):
         d = dict(faits=copy.deepcopy(FAITS))

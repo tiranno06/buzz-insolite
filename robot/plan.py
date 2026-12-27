@@ -8,7 +8,7 @@ import re
 
 from . import faits as FT, ia
 
-CASES = 12                  # faits racontés (avec l'accroche, la 2e phrase et la question : 15 phrases, 60 à 72 s)
+CASES = {"histoire": 15, "et_si": 12}      # faits racontés (27/12, Mongols : 12 phrases courtes ne font pas 60 s, 4 étaient ajoutées hors du plan)
 CASES_MINI = 8              # en dessous, pas de plan : l'écriture libre d'avant
 ESSAIS = 2                  # demandes à l'IA pour les seules phrases fautives
 
@@ -24,9 +24,12 @@ Réponds en JSON : {"phrases": [{"case": numéro, "ecrit": "la phrase"}]}"""
 
 
 # ------------------------------------------------------------------ 1. choisir les faits et leur ordre, sans IA pour l'Histoire
-def _meme_evenement(f, g):
+def _meme_evenement(f, g, titre=""):
     from .chronologie import jour_de
     if FT.redite(f["fait"], [g["fait"]], 0.6):
+        return True
+    a, b = (FT._racines(re.sub(r"\d+", "", x["fait"])) - FT._racines(titre) for x in (f, g))     # « se divise en quatre » en 1260, puis en 1294
+    if len(a & b) >= 2 and len(a & b) / min(len(a), len(b)) >= 0.6:
         return True
     if f.get("annee") is not None and f["annee"] == g.get("annee"):
         a, b = jour_de(f["fait"]), jour_de(g["fait"])
@@ -44,7 +47,7 @@ def _choisir(faits, combien, sujet=""):
             return (("etape" in f) * 100 + f["importance"] - 2 * memes, -f["n"])
         f = max(reste, key=valeur)
         reste.remove(f)
-        if not any(_meme_evenement(f, g) for g in pris):
+        if not any(_meme_evenement(f, g, sujet) for g in pris):
             pris.append(f)
     return pris
 
@@ -59,12 +62,12 @@ def _ordre_et_si(faits, sujet, journal, demander=None):
         ordre = []
     out = []
     for n in dict.fromkeys(ordre):
-        if n in connus and not any(_meme_evenement(connus[n], g) for g in out):
+        if n in connus and not any(_meme_evenement(connus[n], g, sujet.get("titre") or "") for g in out):
             out.append(connus[n])
     if len(out) >= CASES_MINI:
-        return out[:CASES]
+        return out[:CASES["et_si"]]
     journal("  🗒️ plan : pas d'ordre donné par une IA, les faits les plus importants sont gardés")
-    return sorted(_choisir(faits, CASES), key=lambda f: f["n"])
+    return sorted(_choisir(faits, CASES["et_si"], sujet.get("titre") or ""), key=lambda f: f["n"])
 
 
 def construire(sujet, dossier, format_, journal=print, demander=None):
@@ -73,7 +76,7 @@ def construire(sujet, dossier, format_, journal=print, demander=None):
     L = FT.de(dossier)
     if format_ == "histoire":
         dates = [f for f in L if f.get("annee") is not None]
-        pris = _choisir(dates, CASES)
+        pris = _choisir(dates, CASES["histoire"], sujet.get("titre") or "")
         pris.sort(key=lambda f: (f["annee"], jour_de(f["fait"]) or 0, f["n"]))
     else:
         pris = _ordre_et_si(L, sujet, journal, demander) if len(L) >= CASES_MINI else []
@@ -107,9 +110,15 @@ def consigne(dossier, format_):
          "case 0 : " + ("l'accroche" if format_ == "histoire" else "la question du titre, mot pour mot"),
          "case 1 : " + ("la 2e phrase, sans date (voir la FAÇON DE RACONTER) : elle annonce une chose que les cases suivantes racontent vraiment"
                         if format_ == "histoire" else "le choc : l'accroche préparée, ou un fait vrai et étonnant de la liste")]
+    gens, vus = [x for x in dossier.get("personnes") or [] if isinstance(x, dict) and x.get("nom") and x.get("qui")], set()
     for k, f in enumerate(L, 2):
         date = f" (année {f['annee']})" if f.get("annee") is not None else ""
         t.append(f"case {k}{date} [temps {temps_de(k - 2, len(L))}] : F{f['n']} « {f['fait']} »")
+        for x in gens:                                   # (27/12, « Kublai tombe du ciel », « Ögedeï jamais présenté »)
+            nom = FT.plat(x["nom"].split()[0])
+            if nom not in vus and re.search(rf"\b{re.escape(nom)}", FT.plat(f["fait"])):
+                vus.add(nom)
+                t[-1] += f" — 1re fois que {x['nom']} apparaît, dis en 3 mots qui c'est ({re.sub(r'[^\w\s,.’()-]', ' ', x['qui']).strip()})"
     t.append(f"case {fin} : la question au spectateur + « Dis-le en commentaire ! »")
     t.append("Donne vie à chaque fait (verbe fort, enjeu, lien avec la phrase d'avant) au lieu de le recopier. La date n'est dite que si elle change ou si le "
              "jour compte ; un personnage est présenté en 3 mots la première fois.")
@@ -189,6 +198,15 @@ BORDS = {"accroche": "l'ACCROCHE : 10 mots au plus, sans date, le fait le plus �
          "question": "la QUESTION finale : une seule question, sur CE sujet, qui donne envie de répondre, puis « Dis-le en commentaire ! »"}
 
 
+def _fait_proche(p, faits):
+    """Le fait dont une phrase ajoutée sans numéro parle sûrement (même année et un mot commun, ou deux mots communs)."""
+    from .histoire import annees_dites
+    a, ans = FT._racines(p.get("ecrit")), annees_dites(p.get("ecrit"))
+    notes = [(len(a & FT._racines(f["fait"])) + 2 * (f.get("annee") in ans), f["n"], f) for f in faits]
+    note, _, f = max(notes, key=lambda x: (x[0], -x[1])) if notes else (0, 0, None)
+    return f if note >= 3 else None
+
+
 def corriger(script, reproches, journal=print, demander=None):
     """(porte du texte) Réécrit SUR PLACE les seules phrases critiquées, chacune d'après son fait. `reproches` = {n° de phrase: (grave, raison)}.
     Une phrase gravement critiquée que l'IA ne sait pas corriger devient la phrase de son fait. Renvoie le nombre de phrases changées."""
@@ -199,6 +217,8 @@ def corriger(script, reproches, journal=print, demander=None):
         if not 0 <= i < len(ph) or (i == 0 and fmt == "et_si"):       # la question du titre ne change jamais
             continue
         f = next((connus[n] for n in FT.numeros(ph[i]) if n in connus), None)
+        if not f and 1 < i < len(ph) - 1:
+            f = _fait_proche(ph[i], list(connus.values()))
         genre = "question" if i == len(ph) - 1 else "accroche" if i == 0 else "promesse" if i == 1 and not f else ""
         if f or genre:
             taches[i] = (grave, raison, None if genre else f, genre)
@@ -222,6 +242,8 @@ def corriger(script, reproches, journal=print, demander=None):
         if bon:
             journal(f"  🗒️ phrase {i + 1} corrigée ({raison[:70]}) : « {ph[i].get('ecrit')} » → « {e} »")
             ph[i].update(ecrit=e, voix=nombres.dire_les_nombres(e), ecran="")
+            if f:
+                ph[i]["fait"] = [f["n"]]
             if genre == "question":
                 script["question"] = e.replace("Dis-le en commentaire !", "").strip()
             n += 1
