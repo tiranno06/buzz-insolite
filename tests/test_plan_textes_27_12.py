@@ -216,7 +216,7 @@ class Reserve(unittest.TestCase):
 
     def test_dix_sujets_des_deux_themes(self):
         L = textes.a_preparer()
-        self.assertEqual(len(L), textes.RESERVE)
+        self.assertEqual(len(L), textes.COMMENCES)                # (28/12) jamais dix dossiers ouverts à la fois
         self.assertEqual({f for _, f in L}, {"histoire", "et_si"})
 
     def test_texte_fini_note_en_premier(self):
@@ -225,7 +225,7 @@ class Reserve(unittest.TestCase):
         textes.ranger(a, "histoire", dict(phrases=[], _texte_gele=True), None, {}, MUET, attente="pas de juge")
         textes.ranger(b, "histoire", dict(phrases=[]), None, {}, MUET, attente="pas d'IA")
         L = [s["id"] for s, _ in textes.a_preparer()]
-        self.assertEqual((L[0], L[-1], len(L)), (a["id"], b["id"], textes.RESERVE))
+        self.assertEqual((L[0], L[-1], len(L)), (a["id"], b["id"], textes.COMMENCES))
 
     def test_refus_reecrit_de_zero(self):
         from robot import principal, recit
@@ -238,6 +238,78 @@ class Reserve(unittest.TestCase):
             notes[:] = [dict(ok=False, note=5, premiere_note=5), dict(ok=False, note=7, premiere_note=7)]
             with self.assertRaises(textes.TexteRefuse):
                 textes.ecrire({}, [], "histoire", None, MUET, dict(faits=[]))
+
+    def test_mauvaise_note_jamais_oubliee(self):
+        """Vikings, nuit du 27/12 : noté 6/10, puis plus d'IA ; le bilan disait « 0 sujet jugé »."""
+        from robot import principal, recit
+        s = dict(id="vik", titre="Vikings")
+
+        def juger(*a):
+            if not notes:
+                raise ia.AucuneIA("plus personne")
+            return notes.pop(0)
+        notes = [dict(ok=False, note=6, premiere_note=6)]
+        with mock.patch.object(principal, "relever_les_faits"), mock.patch.object(principal, "texte_niche", side_effect=lambda s, *a: s), \
+                mock.patch.object(recit, "ecrire", side_effect=lambda *a: dict(phrases=[])), mock.patch.object(textes, "juger", side_effect=juger):
+            with self.assertRaises(principal.IAEpuisees) as c:
+                textes.ecrire(s, [], "histoire", None, MUET, dict(faits=[]), None, 0)
+        textes.ranger(s, "histoire", c.exception.script, c.exception.jugement, {}, MUET, attente="plus d'IA")
+        self.assertEqual(textes.bilan(), dict(prets=0, juges=1, premier_coup=0))
+        self.assertEqual((textes.lire("vik")["premiere_note"], textes.lire("vik")["statut"]), (6, "attente_ia"))
+
+    def test_personne_pour_noter(self):
+        from robot import recit
+        with mock.patch.object(ia, "demander_json", side_effect=ia.AucuneIA("x")) as d:
+            self.assertEqual(recit.examiner(dict(phrases=[], titre="x"), [], MUET, porte=True), (None, [], None))
+            self.assertEqual(d.call_count, 3)
+
+
+class Vikings(unittest.TestCase):
+    """Vrais faits du 28/12 : les 8 notes données (4 à 7/10) venaient surtout du choix des faits."""
+
+    def setUp(self):
+        import json
+        with open(os.path.join(os.path.dirname(__file__), "donnees", "vikings_faits_28_12.json"), encoding="utf-8") as f:
+            self.v = json.load(f)
+        self.d = dict(faits=self.v["faits"])
+        self.f = {x["n"]: x for x in self.v["faits"]}
+
+    def test_hors_recit(self):
+        self.assertEqual([plan.hors_recit(self.f[n]) for n in (1, 2, 4)], ["hypothèse", "période trop longue", "parle des historiens"])
+        for n in (3, 5, 13, 16, 18, 19, 22, 24):
+            self.assertEqual(plan.hors_recit(self.f[n]), "", self.f[n]["fait"])
+
+    def test_la_promesse_est_racontee(self):
+        demandes = []
+
+        def demander(c, t, **k):
+            demandes.append(t)
+            return dict(ordre=[3, 5, 7, 1, 9, 10, 13, 14, 15, 16, 19, 18, 24, 22]), "x:y"
+        plan.construire(self.v, self.d, "histoire", MUET, demander)
+        P = self.d["plan"]
+        self.assertIn("bien avant Christophe Colomb", demandes[0])
+        self.assertIn(24, P)                                     # Leif Erikson atteint l'Amérique : prouvé, mais sans date
+        self.assertLess(P.index(19), P.index(24))                # après le départ de son père
+        self.assertLess(P.index(19), P.index(18))                # « entre 980 et 1020 » ne passe pas avant 982
+        self.assertNotIn(1, P)
+        self.assertEqual(len({3, 5, 6} & set(P)), 1)             # Lindisfarne une seule fois
+
+    def test_sans_ia_la_reserve_attend(self):
+        def personne(*a, **k):
+            raise ia.AucuneIA("x")
+        with self.assertRaises(ia.AucuneIA):
+            plan.construire(self.v, self.d, "histoire", MUET, personne, exiger=True)
+        self.assertNotIn("plan", self.d)
+        self.assertGreaterEqual(len(plan.construire(self.v, self.d, "histoire", MUET, personne)), plan.CASES_MINI)
+
+    def test_phrases(self):
+        self.assertEqual(plan.nettoyer("Sauf que L'Anse aux Meadows est occupée entre 980 et 1020.", 2, self.f[18], "histoire"),
+                         "L'Anse aux Meadows est occupée entre 980 et 1020.")
+        self.assertIn("hypothèse", plan.defaut("Les Vikings s'installent aux Açores entre 700 et 850.", self.f[1]))
+        self.assertTrue(plan.ANNONCE.match("La suite montre les voyages vikings."))
+        from robot import style_recit
+        t = style_recit.consigne(dict(id="v", facon="personnage"), "histoire", [1, 2])
+        self.assertNotIn("on suit ensuite ses choix", t)
 
 
 if __name__ == "__main__":

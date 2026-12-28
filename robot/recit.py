@@ -183,7 +183,7 @@ def _entree(sujet, articles, dossier):
         t += (f"ACCROCHE PRÉPARÉE (à reprendre mot pour mot comme {ou}, sauf si les SOURCES la contredisent) : "
               f"« {sujet['accroche']} »\n")
     from . import style_recit as SR                   # (26/12) des vidéos qui ne se ressemblent pas
-    facon = SR.consigne(sujet, "et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire")
+    facon = SR.consigne(sujet, "et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire", (dossier or {}).get("plan"))
     t += facon + "\n" if facon else ""
     if sujet.get("debut") is not None:
         t += f"PÉRIODE : {sujet.get('debut')} → {sujet.get('fin')}\n"
@@ -436,7 +436,7 @@ RÉPONSE : un seul objet JSON avec TOUTES les clés des deux lectures : {"proble
 "a_ameliorer": [...], "promesse_tenue": ..., "accroche_choisie": ...}"""
 
 
-def examiner(script, articles, journal=print):
+def examiner(script, articles, journal=print, porte=False):
     """(22/12, n° 8 : moins d'appels aux IA) Le vérificateur ET le lecteur en UNE seule question (avant : deux, qui renvoyaient
     deux fois le même texte). Une grande IA d'un autre fournisseur que l'auteur d'abord. Renvoie (qui, fautes, lecture) ;
     réponse sans note ou aucune IA = les deux questions séparées, comme avant."""
@@ -459,6 +459,9 @@ def examiner(script, articles, journal=print):
         if lecture and lecture.get("note") is not None and isinstance(d.get("problemes"), list):
             return qui, _fautes_de(d, qui, journal), lecture
         break                                        # réponse incomplète : les deux questions séparées
+    else:
+        if porte:                                    # (28/12) personne pour noter : ne pas dépenser 4 autres demandes à chaque essai
+            return None, [], None
     qui, faits = relire(script, articles, journal)
     return qui, faits, lire(script, journal)
 

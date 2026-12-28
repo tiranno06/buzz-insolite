@@ -762,7 +762,7 @@ def allonger(script, duree, voulue, journal=print):
         from . import plan as PL                         # jamais un événement que le plan a écarté comme une redite
         dits = PL.faits_du_plan(script.get("_dossier"))
         L = [f for f in libres(script) if not any(PL._meme_evenement(f, g, script.get("titre") or "") for g in dits)
-             and (script.get("format") != "histoire" or f["annee"] is not None)]
+             and (script.get("format") != "histoire" or f["annee"] is not None and not PL.hors_recit(f))]
         if not L:
             break
         f = L[0]

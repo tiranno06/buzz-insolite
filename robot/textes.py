@@ -17,6 +17,7 @@ from .commun import DONNEES, iso
 
 DOSSIER = os.path.join(DONNEES, "textes")
 RESERVE = 10                 # textes d'avance
+COMMENCES = 3                # (28/12) sujets commencés en même temps : 8 dossiers ouverts la 1re nuit, plus une IA libre pour finir un seul texte
 ECRITURES = 2                # textes entiers écrits dans un même passage pour un sujet
 JUGEMENTS = 3                # notes demandées pour un même texte (deux corrections au plus)
 ATTENTE_MIN = 60             # la réserve n'est pas pressée : elle attend un juge plus longtemps qu'une vidéo
@@ -84,9 +85,9 @@ def _phrase(x, n):
 def juger(script, articles, format_, journal=print, demander=None):
     """Note finale par une autre IA que l'auteur. Lève AucuneIA si personne ne peut juger : jamais un texte non jugé."""
     from . import chronologie as CH, plan, recit
-    premiere, jugement = None, None
+    jugement = None
     for essai in range(JUGEMENTS):
-        qui, fautes, lecture = (demander or recit.examiner)(script, articles, journal)
+        qui, fautes, lecture = demander(script, articles, journal) if demander else recit.examiner(script, articles, journal, porte=True)
         note = (lecture or {}).get("note")
         if not qui or note is None:
             raise ia.AucuneIA("aucune autre IA libre pour noter le texte fini")
@@ -100,8 +101,7 @@ def juger(script, articles, format_, journal=print, demander=None):
         reproches = ([f"phrase {f['phrase']} : {f['type']}, {f['explication']}" for f in graves] + [f"phrase {f['phrase']} : {f['texte']}" for f in regles]
                      + [f"phrase {r['phrase']} : {r['remarque']}" for r in remarques])
         ok = note >= recit.NOTE_MIN and not graves and not regles
-        if premiere is None:
-            premiere = note
+        premiere = script.setdefault("_premiere_note", note)     # gardée si les IA s'arrêtent entre deux corrections
         jugement = dict(ok=ok, note=note, par=qui, reproches=reproches[:14], premiere_note=premiere)
         journal(f"  🚪 porte du texte : {note}/10 par {qui}, {len(graves) + len(regles)} faute(s) grave(s) → {'accepté' if ok else 'refusé'}")
         for r in [] if ok else reproches[:8]:
@@ -135,8 +135,17 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
     from . import dossier as DS, plan, principal as P, recit
     dossier, dernier = dossier if dossier is not None else DS.preparer(sujet, articles, journal), None
     P.relever_les_faits(sujet, articles, format_, dossier, journal)
-    if "plan" not in dossier and premier is None:        # un récit déjà commencé sans plan (vidéo refaite) n'est pas redécoupé
-        plan.construire(sujet, dossier, format_, journal)
+    if premier is not None and dossier.get("plan") and dossier.get("plan_v") != plan.VERSION:
+        premier = None                                   # écrit d'après un plan d'avant : réécrit avec les mêmes faits prouvés
+    def planifier():
+        try:
+            P.avec_ia(lambda: plan.construire(sujet, dossier, format_, journal, exiger=True), journal)
+        except P.IAEpuisees as e:
+            e.dossier = dossier
+            raise
+    if dossier.get("plan_v") != plan.VERSION and premier is None:        # un récit déjà commencé sans plan (vidéo refaite) n'est pas redécoupé
+        dossier.pop("ecartes", None)
+        planifier()
     script = premier
     # vidéo refaite avec une remarque de l'auteur : un texte neuf l'oublierait, le sujet attend donc une meilleure correction
     combien = 1 if ((premier or {}).get("_recit") or {}).get("remarque_auteur") else ECRITURES
@@ -150,6 +159,9 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
             jugement = P.avec_ia(lambda s=script: juger(s, articles, format_, journal), journal, attente)
         except P.IAEpuisees as e:
             e.script, e.dossier = getattr(e, "script", None) or script, dossier
+            note = dernier[1]["premiere_note"] if dernier else (script or {}).get("_premiere_note")
+            if note is not None:                         # (28/12, Vikings : 6/10 puis « jamais noté ») une mauvaise note n'est jamais oubliée
+                e.jugement = dict(ok=False, ecritures=n - 1, premiere_note=note, premier_coup=False if dernier else None)
             raise
         jugement.update(ecritures=n, premier_coup=jugement["ok"] and n == 1)
         if dernier:
@@ -164,7 +176,11 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
         script = None
         if jugement.get("ecarter") and dossier.get("plan"):
             dossier["ecartes"] = sorted(set(dossier.get("ecartes") or []) | set(jugement["ecarter"]))
-            plan.construire(sujet, dossier, format_, journal)
+            try:
+                planifier()
+            except P.IAEpuisees as e:
+                e.jugement = dict(dernier[1], ecritures=n, premier_coup=False)
+                raise
     dernier[1]["ecritures"] = combien
     dernier[1]["premier_coup"] = False
     e = TexteRefuse(f"texte refusé {combien} fois ({dernier[1]['note']}/10 au mieux)")
@@ -188,7 +204,7 @@ def a_preparer():
     listes = [[(s, f) for s in niches.prochains(f, 40, connus) if s["id"] not in faits] for f in niches.NICHES]
     neufs = [x for paire in zip(*listes) for x in paire]                     # une histoire, un « Et si », une histoire…
     finis = [x for x, d in zip(out, commences) if d["statut"] == "attente_ia" and (d.get("script") or {}).get("_texte_gele")]     # il ne manque que leur note
-    return [x for x in finis if x[0]] + neufs[:max(0, RESERVE - len(connus))] + [x for x in out if x[0] and x not in finis]
+    return [x for x in finis if x[0]] + neufs[:max(0, min(RESERVE - len(connus), COMMENCES - sum(1 for d in commences if d["statut"] == "attente_ia")))] + [x for x in out if x[0] and x not in finis]
 
 
 def passage(minutes, journal=print, seulement=None):
@@ -215,7 +231,7 @@ def passage(minutes, journal=print, seulement=None):
             ranger(sujet, format_, e.script, e.jugement, e.dossier, journal)
         except P.IAEpuisees as e:
             journal(f"⏸️ IA gratuites épuisées ({str(e)[:120]}) : la suite au prochain passage")
-            ranger(sujet, format_, getattr(e, "script", None), None, getattr(e, "dossier", dossier), journal, attente=str(e)[:200] or "IA épuisées")
+            ranger(sujet, format_, getattr(e, "script", None), getattr(e, "jugement", None), getattr(e, "dossier", dossier), journal, attente=str(e)[:200] or "IA épuisées")
             if not fini:                                 # un texte fini sans juge libre : on écrit le suivant en attendant
                 break
         except Exception as e:                           # un sujet qui plante ne bloque pas les autres

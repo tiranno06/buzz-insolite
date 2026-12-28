@@ -51,10 +51,12 @@ def debuts_deja_dits(recentes=None):
     return out
 
 
-def consigne(sujet, format_):
-    """Ce qui est ajouté à la demande d'écriture."""
+def consigne(sujet, format_, plan=None):
+    """Ce qui est ajouté à la demande d'écriture. `plan` = les faits imposés : on ne promet pas de suivre quelqu'un qui n'y passe qu'une fois."""
     if not sujet.get("facon"):
         sujet["facon"] = choisir_facon(sujet)
+    if plan and sujet["facon"] in ("personnage", "enquete", "scene"):       # (28/12, Vikings : « Tu vas suivre Erik le Rouge », cité une seule fois)
+        sujet["facon"] = "enjeu" if sujet["facon"] == "personnage" else "contraste"
     if format_ != "histoire":                            # « Et si » : la 2e phrase est l'accroche préparée du sujet
         return ""
     t = f"FAÇON DE RACONTER CETTE VIDÉO : {FACONS[sujet['facon']]}\nJamais « Et tout commence… ». "
