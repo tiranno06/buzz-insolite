@@ -10,6 +10,7 @@ from . import faits as FT, ia
 
 CASES = {"histoire": 15, "et_si": 12}      # faits racontés (27/12, Mongols : 12 phrases courtes ne font pas 60 s, 4 étaient ajoutées hors du plan)
 CASES_MINI = 8              # en dessous, pas de plan : l'écriture libre d'avant
+MANQUE_MAX = 3              # phrases du robot admises quand plus aucune IA ne répond
 ESSAIS = 2                  # demandes à l'IA pour les seules phrases fautives
 
 CONSIGNE_ORDRE = """Tu prépares le PLAN d'une vidéo « Et si… ? » d'une minute. On te donne des faits prouvés, numérotés. Choisis de 10 à 12 faits
@@ -18,7 +19,7 @@ peu à peu, puis bien plus tard. Chaque fait doit aider à répondre à la quest
 fiches techniques et l'histoire des découvertes. Réponds en JSON : {"ordre": [numéros des faits, dans l'ordre du récit]}"""
 
 CONSIGNE_CHOIX = """Tu prépares le PLAN d'une vidéo TikTok d'histoire d'une minute. On te donne le TITRE, l'ACCROCHE (la première phrase, déjà
-écrite) et des faits prouvés, numérotés. Choisis de 13 à 15 faits qui, mis bout à bout, racontent UNE histoire et non une liste de dates : chaque
+écrite) et des faits prouvés, numérotés. Choisis 15 faits (14 au moins si la liste le permet) qui, mis bout à bout, racontent UNE histoire et non une liste de dates : chaque
 fait en amène un autre (de là ils repartent, pour se venger, avec cet or…). Ce que l'ACCROCHE promet DOIT être raconté : prends le fait qui le
 montre, avec le nom de celui qui l'a fait. Garde les étapes sans lesquelles l'histoire ne se comprend pas, le moment le plus fort et la fin. Jamais
 deux faits sur le même événement ; laisse les détails sans suite. Range-les dans l'ordre du temps ; un fait sans date va juste après celui qu'il
@@ -42,7 +43,8 @@ def _meme_evenement(f, g, titre=""):
     if len(a & b) >= 2 and len(a & b) / min(len(a), len(b)) >= 0.6:
         return True
     if f.get("annee") is not None and f["annee"] == g.get("annee"):
-        if a & b and all(ACCESSION.search(FT.plat(x["fait"])) for x in (f, g)):       # « prend le titre » et « est nommé khan », en 1206
+        # (28/12, Napoléon) proclamé en mai puis sacré en décembre 1804 : la règle du récit refuse le second, le plan n'en garde qu'un
+        if (a & b or _noms("x " + f["fait"]) & _noms("x " + g["fait"])) and all(ACCESSION.search(FT.plat(x["fait"])) for x in (f, g)):       # « prend le titre » et « est nommé khan », en 1206
             return True
         # (28/12, Vikings) « l'invasion de l'abbaye de Lindisfarne » et « des païens pillent l'église de Lindisfarne », en 793
         if (_noms(f["fait"]) & _noms(g["fait"])) - _noms("x " + titre):
@@ -97,8 +99,32 @@ def _choix_histoire(faits, sujet, demander=None):
             groupes[-1].append(f)
         else:
             pris.pop()                                   # rien avant lui : sa place n'est pas connue
-    groupes.sort(key=lambda g: (g[0]["annee"], jour_de(g[0]["fait"]) or 0))
+    for f in completer(faits, pris, sujet.get("titre") or ""):
+        pris.append(f)
+        groupes.append([f])
+    groupes.sort(key=lambda g: g[0]["annee"])            # même année : l'ordre donné par l'IA, sauf quand les deux jours sont connus
+    for _ in groupes:
+        for i in range(len(groupes) - 1):
+            a, b = groupes[i][0], groupes[i + 1][0]
+            if a["annee"] == b["annee"] and (jour_de(a["fait"]) or 0) > (jour_de(b["fait"]) or 999999):
+                groupes[i], groupes[i + 1] = groupes[i + 1], groupes[i]
     return [f for g in groupes for f in g]
+
+
+ASSEZ = 14                  # (28/12) moins de cases = moins d'une minute : le robot ajoutait des phrases brutes après l'écriture
+
+
+def completer(faits, pris, titre="", combien=ASSEZ):
+    """Les faits à ajouter pour arriver à `combien`, à une place SÛRE : une année que personne d'autre n'a (Cent-Jours et Waterloo, 1815 : lequel d'abord ?)."""
+    out = []
+    for f in sorted(faits, key=lambda f: ("etape" not in f, -f["importance"], f["n"])):
+        if len(pris) + len(out) >= combien:
+            break
+        if f.get("annee") is None or f in pris or hors_recit(f) or PERIODE.search(f["fait"]) or any(
+                g.get("annee") == f["annee"] or _meme_evenement(f, g, titre) for g in pris + out):
+            continue
+        out.append(f)
+    return out
 
 
 def _choisir(faits, combien, sujet=""):
@@ -133,7 +159,7 @@ def _ordre_et_si(faits, sujet, journal, demander=None):
     return sorted(_choisir(faits, CASES["et_si"], sujet.get("titre") or ""), key=lambda f: f["n"])
 
 
-VERSION = 2                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
+VERSION = 3                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
 
 
 def construire(sujet, dossier, format_, journal=print, demander=None, exiger=False):
@@ -191,6 +217,7 @@ def consigne(dossier, format_):
          "\"case\" (son numéro). N'ajoute, ne retire, ne déplace AUCUNE case ; chaque phrase raconte SON fait, sans les chiffres, noms ou dates d'une autre case.",
          "case 0 : " + ("l'accroche" if format_ == "histoire" else "la question du titre, mot pour mot"),
          "case 1 : " + ("la 2e phrase, sans date (voir la FAÇON DE RACONTER) : elle pose l'enjeu ou la situation de départ avec ce que disent les cases 2 à 4. "
+                        "Seulement ce que ces faits disent : aucune généralité sur l'époque, le pouvoir ou les autres pays. "
                         "Jamais une annonce (« Tu vas découvrir », « La suite montre »), ni un rêve ou un sentiment prêté à quelqu'un"
                         if format_ == "histoire" else "le choc : l'accroche préparée, ou un fait vrai et étonnant de la liste")]
     if dossier.get("accroche"):
@@ -210,7 +237,8 @@ def consigne(dossier, format_):
     t.append("Donne vie à chaque fait (verbe fort, enjeu, lien avec la phrase d'avant) au lieu de le recopier. N'ajoute "
              "jamais une conséquence qui n'est pas dans le fait, ni une queue de phrase (« , bouleversant le monde », « , ouvrant le Nord »). La date n'est dite que si elle change ou si le "
              "jour compte. « Pourtant », « Sauf que », « Alors » seulement si la phrase d'avant le justifie ; jamais « ils » pour un peuple qui n'est pas dans "
-             "la phrase d'avant ; un fait donné comme une hypothèse reste une hypothèse ; un personnage est présenté en 3 mots la première fois.")
+             "la phrase d'avant ; n'exagère pas un verbe (naviguer n'est pas dominer) ; "
+             "un fait donné comme une hypothèse reste une hypothèse ; un personnage est présenté en 3 mots la première fois.")
     return "\n".join(t)
 
 
@@ -234,6 +262,14 @@ def nettoyer(e, k, f, format_):
     if m and not re.search(rf"\b{re.escape(re.search(r'[a-zà-ÿ]{3,}ant', m.group(0)).group(0))}", f["fait"]):
         court = e[:m.start()] + e[m.end():]
         e = court if CH.a_un_verbe(court) else e
+    # (28/12, Vikings) « Strongbow s'empare de Dublin et achève leur ère » : la 2e moitié n'est pas dans la source
+    m = re.search(r"\s+et\s+(?=[^,]*$)", e)
+    if m and format_ == "histoire":
+        debut, suite = e[:m.start()] + ".", e[m.end():]
+        source = FT._racines(FT.MEMES_SENS(f"{f['fait']} {f.get('contexte') or ''}"))
+        if CH.a_un_verbe(debut) and CH.a_un_verbe(suite) and re.match(r"(?:s['’]|se |y |en |l['’]|le |la |les )?[a-zà-ÿ]+(?:e|ent|t|d|s)\b", suite) \
+                and not FT._racines(FT.MEMES_SENS(suite)) & source and len(debut.split()) >= 5:
+            e = debut
     if format_ == "histoire" and sans_date(k, f):
         court = re.sub(r"^(?:Mais |Et )?[Ee]n (?:l'an )?\d{3,4}(?: av\. J\.-C\.)?, ", "", e)
         if len(court.split()) >= 5:
@@ -307,6 +343,8 @@ def _demander_phrases(script, manque, L, cases, journal, demander=None):
         return {int(p["case"]): re.sub(r"\s+", " ", str(p.get("ecrit") or "")).strip() for p in d.get("phrases") or []
                 if isinstance(p, dict) and str(p.get("case")).isdigit()}
     except ia.AucuneIA:
+        if len(manque) > MANQUE_MAX:                     # (28/12, Napoléon) 7 phrases brutes d'affilée ne font pas un récit : on attend une IA
+            raise
         return {}
 
 
@@ -343,8 +381,7 @@ def corriger(script, reproches, journal=print, demander=None):
     ph, connus = script.get("phrases") or [], {f["n"]: f for f in FT.de(script.get("_dossier"))}
     fmt, taches, accroche = script.get("format"), {}, (script.get("_dossier") or {}).get("accroche") or None
     for i, (grave, raison) in reproches.items():
-        if not 0 <= i < len(ph) or (i == 0 and fmt == "et_si") or (
-                ph[i].get("ecrit") == accroche and not grave):       # ni la question du titre ni l'accroche préparée ne changent pour un goût
+        if not 0 <= i < len(ph) or (i == 0 and fmt == "et_si") or ph[i].get("ecrit") == accroche:      # ni la question du titre ni l'accroche préparée ne changent
             continue
         f = next((connus[n] for n in FT.numeros(ph[i]) if n in connus), None)
         if not f and 1 < i < len(ph) - 1:
@@ -378,6 +415,15 @@ def corriger(script, reproches, journal=print, demander=None):
                 script["question"] = e.replace("Dis-le en commentaire !", "").strip()
             n += 1
     return n
+
+
+def nommer(e, f, avant=None):
+    """(28/12, Vikings) Après « des colons norvégiens s'installent en Islande », « ils fondent deux États » parle des mauvaises personnes :
+    le peuple du fait est nommé, sauf si le fait d'avant avait déjà le même sujet."""
+    m = re.match(r"(Les [A-ZÀ-Ý][\wà-ÿ-]+)\s", f["fait"])
+    if not m or (avant and avant["fait"].startswith(m.group(1))) or m.group(1)[4:] in e:
+        return e
+    return re.sub(r"(^|, )([Ii]ls|[Ee]lles)(?= )", lambda x: x.group(1) + (m.group(1) if x.group(2)[0].isupper() else "les" + m.group(1)[3:]), e, count=1)
 
 
 ANNONCE = re.compile(r"\s*(?:la suite|la vidéo|cette vidéo|voici|découvre|tu vas (?:voir|découvrir|suivre|comprendre|apprendre))\b", re.I)
@@ -420,6 +466,9 @@ def imposer(script, journal=print, demander=None):
     corps = []
     for k, f in enumerate(L, 2):
         p = cases[k]
+        propre = nommer(p["ecrit"], f, L[k - 3] if k > 2 else None) if fmt == "histoire" else p["ecrit"]
+        if propre != p["ecrit"]:
+            p.update(ecrit=propre, voix=nombres.dire_les_nombres(propre))
         p.update(case=k, fait=[f["n"]], sure=p["ecrit"], annee=f.get("annee") if script.get("format") == "histoire" else None, temps=temps_de(k - 2, len(L)))
         p["lieu"] = p.get("lieu") or f.get("lieu") or ""
         for c in ("ecran", "entite", "personne"):

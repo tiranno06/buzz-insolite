@@ -2939,3 +2939,8 @@ les faits datés ; Lindisfarne raconté deux fois ; l'hypothèse des Açores don
 `plan._choix_histoire`, `hors_recit`, `_meme_evenement`. Aussi : « Tu vas suivre Erik le Rouge » (cité une fois), « Sauf que » et « Pourtant » sans raison ; une
 mauvaise note oubliée quand les IA s'arrêtaient (le bilan disait « 0 jugé ») ; 8 dossiers commencés à la fois, plus d'IA pour en finir un ; un essai sans juge
 dépensait 5 demandes au lieu de 3.
+
+**28/12 au soir** : 1er texte accepté par la porte (Vikings, 8/10 du premier jet avec le nouveau plan), mais refusé à la relecture à la main : « ils fondent [la Russie] » après
+les colons d'Islande, « et achève leur ère » absent des sources (`plan.nommer`, `plan.nettoyer`). Napoléon 7 puis 5/10 : plan trop court complété APRÈS l'écriture
+par des phrases brutes, Cent-Jours après Waterloo (`plan.completer`, avant l'écriture, seulement à une place sûre) ; proclamation et sacre ; 7 phrases brutes faute d'IA ;
+phrase d'ambiance inventée (retirée) ; accroche préparée réécrite par l'IA. La demande de note ne contient plus que les faits : 30 000 signes au plus avant, 12 000 après.

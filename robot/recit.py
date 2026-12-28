@@ -199,7 +199,8 @@ def _entree(sujet, articles, dossier):
     impose = PL.consigne(dossier_entier, "et_si" if str(sujet.get("titre") or "").startswith("Et si") else "histoire")
     t += "\n" + impose + "\n" if impose else ""
     if len(prouves) >= FT.MINIMUM:
-        return t + f"\nSOURCES :\nFAITS PROUVÉS :\n{FT.bloc(prouves)}"
+        # (28/12, Napoléon : « Confédération du Rhin », « Louis XVIII » dans les mauvaises cases) avec un plan, l'IA ne voit que SES faits
+        return t + f"\nSOURCES :\nFAITS PROUVÉS :\n{FT.bloc(PL.faits_du_plan(dossier_entier) or prouves)}"
     from . import squelette as SQ                     # (15/12, E) événements marquants datés : pas de grand saut muet
     sq = SQ.texte_pour_ia(SQ.squelette(sujet, articles, dossier=dossier))
     if sq:
@@ -211,6 +212,9 @@ def _sources_du_texte(script, articles):
     """Les sources pour vérifier CE texte : les faits prouvés d'abord (avec leur phrase exacte), puis les pages."""
     from . import faits as FT
     prouves = FT.de(script.get("_dossier"))
+    if (script.get("_dossier") or {}).get("plan"):       # (28/12) chaque phrase vient d'un fait : 24 000 signes de pages épuisaient les juges
+        return "FAITS PROUVÉS (phrases exactes des sources, avec ce qui les entoure) :\n" + "\n".join(
+            FT.bloc([f]) + (f"\n   autour : {(f.get('contexte') or '')[:400]}" if f["n"] in script["_dossier"]["plan"] else "") for f in prouves)
     return (f"FAITS PROUVÉS (phrases exactes des sources) :\n{FT.bloc(prouves)}\n\n" if prouves else "") + _sources(articles, 24000 if prouves else 30000)
 
 

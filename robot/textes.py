@@ -93,8 +93,10 @@ def juger(script, articles, format_, journal=print, demander=None):
             raise ia.AucuneIA("aucune autre IA libre pour noter le texte fini")
         ph = script["phrases"]
         faits_ = {p["fait"] for p in (script.get("_dossier") or {}).get("faits") or [] if isinstance(p, dict) and p.get("fait")}
+        accroche = (script.get("_dossier") or {}).get("accroche") or None      # préparée et relue d'avance (« un officier corse inconnu »)
         # la phrase exacte d'un fait prouvé (retrouvée mot pour mot dans la source) ne peut pas être « fausse » ni « inventée »
         graves = [f for f in fautes if f.get("type") in recit.FAUTES_GRAVES
+                  and not (f["type"] == "invente" and _phrase(f, len(ph)) is not None and ph[_phrase(f, len(ph))]["ecrit"] == accroche)
                   and not (f["type"] in ("faux", "invente") and (i := _phrase(f, len(ph))) is not None and ph[i]["ecrit"] in faits_)]
         regles = [f for f in CH.problemes(script, articles, format_) if f["grave"] and f["code"] not in CH.POUR_LA_REECRITURE]
         remarques = (lecture or {}).get("remarques") or []
@@ -119,7 +121,14 @@ def juger(script, articles, format_, journal=print, demander=None):
                 i = _phrase(x, len(ph))
                 if i is not None:
                     a_faire[i] = (grave, str(x.get("remarque") or x.get("texte") or f"{x.get('type')} : {x.get('explication')} {x.get('piste') or ''}"))
-        if not plan.corriger(script, a_faire, journal):
+        retiree = False
+        if any(f["type"] in ("faux", "invente") and _phrase(f, len(ph)) == 1 for f in graves) and ph[1].get("case") == 1 and format_ == "histoire":
+            from . import protection                     # (28/12) la phrase d'ambiance n'est tirée d'aucun fait : fausse, elle s'en va
+            dite = ph[1]["ecrit"]
+            if protection.retirer(script, 1, "invente", a_faire.get(1, (True, ""))[1], articles, journal):
+                journal(f"  ✂️ phrase d'ambiance fausse, retirée : « {dite} »")
+                a_faire, retiree = {i - 1 if i > 1 else i: x for i, x in a_faire.items() if i != 1}, True
+        if not plan.corriger(script, a_faire, journal) and not retiree:
             break                                        # rien n'a changé : inutile de redemander une note
     script["_porte"] = jugement
     return jugement

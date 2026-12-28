@@ -311,6 +311,69 @@ class Vikings(unittest.TestCase):
         t = style_recit.consigne(dict(id="v", facon="personnage"), "histoire", [1, 2])
         self.assertNotIn("on suit ensuite ses choix", t)
 
+    def test_texte_accepte_mais_faux(self):
+        """Noté 8/10 le 28/12, mais deux phrases trompaient le spectateur."""
+        self.assertEqual(plan.nettoyer("En 1171, Strongbow s'empare de la ville viking de Dublin et achève leur ère.", 14, self.f[23], "histoire"),
+                         "En 1171, Strongbow s'empare de la ville viking de Dublin.")
+        juste = "Le 8 juin 793, des hommes païens pillent et désacralisent l'église de Lindisfarne."
+        self.assertEqual(plan.nettoyer(juste, 2, self.f[5], "histoire"), juste)
+        self.assertEqual(plan.nommer("Vers l'an 900, ils fondent deux États dont l'union forme la Russie.", self.f[15], self.f[13]),
+                         "Vers l'an 900, les Vikings fondent deux États dont l'union forme la Russie.")
+        self.assertEqual(plan.nommer("Ils fondent deux États.", self.f[15], self.f[20]), "Ils fondent deux États.")
+
+
+class Napoleon(unittest.TestCase):
+    """Noté 7 puis 5/10 le 28/12 : Cent-Jours après Waterloo, sacre dit deux fois, phrases brutes ajoutées après l'écriture."""
+
+    def setUp(self):
+        import json
+        with open(os.path.join(os.path.dirname(__file__), "donnees", "napoleon_faits_28_12.json"), encoding="utf-8") as f:
+            self.v = json.load(f)
+        self.d, self.f = dict(faits=self.v["faits"]), {x["n"]: x for x in self.v["faits"]}
+
+    def _plan(self, ordre):
+        return plan.construire(self.v, self.d, "histoire", MUET, lambda *a, **k: (dict(ordre=ordre), "x:y"))
+
+    def test_ordre_et_sacre(self):
+        P = self._plan([2, 3, 4, 6, 8, 9, 12, 13, 14, 16, 21, 15, 17, 20, 18])
+        self.assertLess(P.index(20), P.index(18))                # les Cent-Jours avant Waterloo : l'ordre de l'IA dans la même année
+        self.assertEqual(len({3, 4, 5} & set(P)), 1)
+
+    def test_completer_a_une_place_sure(self):
+        P = self._plan([2, 3, 6, 11, 12, 13, 16, 21, 15, 17, 18])
+        self.assertIn(14, P)                                     # 1811 : personne d'autre cette année-là
+        self.assertNotIn(20, P)                                  # 1815 est déjà pris par Waterloo
+        self.assertNotIn(7, P)                                   # « entre 1805 et 1815 »
+        ans = [self.f[n]["annee"] for n in P if self.f[n]["annee"] is not None]
+        self.assertEqual(ans, sorted(ans))
+
+    def test_sept_phrases_manquantes_attendent_une_ia(self):
+        self._plan([2, 3, 6, 8, 12, 13, 14, 15, 17, 18])
+
+        def personne(*a, **k):
+            raise ia.AucuneIA("x")
+        with self.assertRaises(ia.AucuneIA):
+            plan.imposer(script_de([(2, "Il devient Consul.")], self.d), MUET, personne)
+
+    def test_phrase_d_ambiance_fausse_retiree(self):
+        self._plan([2, 3, 6, 8, 12, 13, 14, 15, 17, 18])
+        L = plan.faits_du_plan(self.d)
+        s = script_de([(1, "Les grandes monarchies règnent en maîtres absolus sur tout le continent.")] + [(k, f["fait"]) for k, f in enumerate(L, 2)], self.d)
+        s["phrases"][0]["ecrit"] = self.v["accroche"]
+        for p, f in zip(s["phrases"][2:-1], L):
+            p.update(fait=[f["n"]], annee=f["annee"])
+        tours = []
+
+        def juge(script, articles, journal):
+            tours.append([p["ecrit"] for p in script["phrases"]])
+            if len(tours) == 1:
+                return "a:b", [dict(phrase=0, type="invente", explication="inconnu"), dict(phrase=1, type="faux", explication="non")], dict(note=7, remarques=[])
+            return "a:b", [dict(phrase=0, type="invente", explication="inconnu")], dict(note=8, remarques=[])
+        j = textes.juger(s, [], "histoire", MUET, juge)
+        self.assertEqual(tours[1][0], self.v["accroche"])        # l'accroche préparée n'est jamais réécrite
+        self.assertNotIn("monarchies", " ".join(tours[1]))
+        self.assertTrue(j["ok"], j)
+
 
 if __name__ == "__main__":
     unittest.main()

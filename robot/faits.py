@@ -765,6 +765,9 @@ def allonger(script, duree, voulue, journal=print):
              and (script.get("format") != "histoire" or f["annee"] is not None and not PL.hors_recit(f))]
         if not L:
             break
+        if script.get("format") == "histoire" and dits:  # (28/12, Napoléon : les Cent-Jours après Waterloo) d'abord ceux dont la place est sûre
+            ajoutes = {n for p in ph if p.get("ajout") for n in numeros(p)}
+            L = PL.completer(L, dits + [g for g in de(script.get("_dossier")) if g["n"] in ajoutes], script.get("titre") or "", 99) or L
         f = L[0]
         k = place_de(script, f)
         if script.get("format") != "histoire" and len(ph) > 4:
