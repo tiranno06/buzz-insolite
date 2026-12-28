@@ -490,11 +490,11 @@
     "etiquette_ia": true
    },
    "stats": {
-    "vues": 219,
+    "vues": 220,
     "jaime": 9,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-28T12:45:12+01:00"
+    "maj": "2026-12-28T15:48:13+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@curieuseterre/video/7723947885485690151",
    "stats_hist": [
@@ -541,6 +541,10 @@
     [
      "2026-12-28T12:45:12+01:00",
      219
+    ],
+    [
+     "2026-12-28T15:48:13+01:00",
+     220
     ]
    ]
   },
@@ -859,7 +863,7 @@
     "jaime": 18,
     "commentaires": 0,
     "partages": 0,
-    "maj": "2026-12-28T12:45:12+01:00"
+    "maj": "2026-12-28T15:48:13+01:00"
    },
    "lien_tiktok": "https://www.tiktok.com/@curieuseterre/video/7723655468345724193",
    "stats_hist": [
@@ -933,6 +937,10 @@
     ],
     [
      "2026-12-28T12:45:12+01:00",
+     761
+    ],
+    [
+     "2026-12-28T15:48:13+01:00",
      761
     ]
    ]
