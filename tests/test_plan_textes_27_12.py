@@ -375,5 +375,50 @@ class Napoleon(unittest.TestCase):
         self.assertTrue(j["ok"], j)
 
 
+class Tamerlan(unittest.TestCase):
+    """Notés 8/10 le 29/12, mais des dates fausses étaient données au juge comme prouvées."""
+
+    @staticmethod
+    def _de(nom):
+        import json
+        with open(os.path.join(os.path.dirname(__file__), "donnees", f"{nom}_faits_29_12.json"), encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_annee_d_une_etape_voisine(self):
+        from robot import faits
+        v = self._de("tamerlan")
+        f = next(x for x in v["faits"] if x["n"] == 14)          # « Shahrukh rétablit l'unité » : 1447 est l'année de sa mort
+        self.assertFalse(faits.annee_ecrite(f))
+        self.assertTrue(faits.annee_ecrite(next(x for x in v["faits"] if x["n"] == 6)))
+        self.assertFalse(faits.annee_ecrite(dict(fait="L'empire est au plus grand.", preuve="At its greatest extent in the late 1700s", contexte="", annee=1700)))
+        g = {k: x for k, x in f.items() if k not in ("annee", "etape")} | dict(annee=None)
+        faits.marquer_les_etapes([g], dict(v, faits=[]), v["titre"])
+        self.assertIsNone(g["annee"])
+
+    def test_plan(self):
+        v = self._de("tamerlan")
+        d = dict(faits=v["faits"])
+        ordre = [x["n"] for x in v["faits"]]
+        plan.construire(v, d, "histoire", MUET, lambda *a, **k: (dict(ordre=ordre), "x:y"))
+        self.assertNotIn(17, d["plan"])                          # d'un à dix-sept millions de morts
+        L = plan.faits_du_plan(d)
+        self.assertNotIn("Timur ", " ".join(f["fait"] for f in L))
+        self.assertNotIn("Genghis", " ".join(f["fait"] for f in L))
+        self.assertTrue(all(f["annee"] != 1447 for f in L))
+        self.assertTrue(plan.defaut("L'armée prussienne perd 43 000 hommes à Iéna.", fait(8, 1806, "L'armée prussienne perd environ 43 000 hommes à Iéna.")))
+
+    def test_ecartes_ne_vident_pas_le_plan(self):
+        v = self._de("reconquista")
+        d = dict(faits=v["faits"][:16], ecartes=v["ecartes"])
+        P = plan.construire(v, d, "histoire", MUET, lambda *a, **k: (dict(ordre=[]), "x:y"))
+        self.assertGreaterEqual(len(P), plan.CASES_MINI)
+
+    def test_juge_contre_la_source(self):
+        f = dict(fait(9, 1806, "Napoléon instaure le Blocus continental par des décrets à Berlin."), preuve="À Berlin, Napoléon promulgue une série de décrets.")
+        s = dict(_dossier=dict(faits=[f]))
+        self.assertTrue(textes._tout_est_dans_le_fait(dict(ecrit="À Berlin, Napoléon instaure le Blocus continental par des décrets.", fait=[9]), s))
+        self.assertFalse(textes._tout_est_dans_le_fait(dict(ecrit="À Berlin, Napoléon ruine les Anglais par le Blocus continental.", fait=[9]), s))
+
+
 if __name__ == "__main__":
     unittest.main()

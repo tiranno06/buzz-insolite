@@ -82,6 +82,15 @@ def _phrase(x, n):
     return int(s) if s.isdigit() and int(s) < n else None
 
 
+def _tout_est_dans_le_fait(p, script):
+    """(29/12, Napoléon : « le Blocus n'a pas été décrété à Berlin », dit de mémoire par le juge contre la source) chaque mot fort de la phrase
+    est dans son fait ou dans la phrase exacte de la source : le reproche « faux » ne bloque pas."""
+    from . import faits as FT
+    L = [f for f in FT.de(script.get("_dossier")) if f["n"] in FT.numeros(p)]
+    mots = FT._racines(FT.MEMES_SENS(p.get("ecrit")))
+    return bool(L and mots) and mots <= FT._racines(FT.MEMES_SENS(" ".join(f"{f['fait']} {f.get('preuve') or ''}" for f in L)))
+
+
 def juger(script, articles, format_, journal=print, demander=None):
     """Note finale par une autre IA que l'auteur. Lève AucuneIA si personne ne peut juger : jamais un texte non jugé."""
     from . import chronologie as CH, plan, recit
@@ -96,8 +105,8 @@ def juger(script, articles, format_, journal=print, demander=None):
         accroche = (script.get("_dossier") or {}).get("accroche") or None      # préparée et relue d'avance (« un officier corse inconnu »)
         # la phrase exacte d'un fait prouvé (retrouvée mot pour mot dans la source) ne peut pas être « fausse » ni « inventée »
         graves = [f for f in fautes if f.get("type") in recit.FAUTES_GRAVES
-                  and not (f["type"] == "invente" and _phrase(f, len(ph)) is not None and ph[_phrase(f, len(ph))]["ecrit"] == accroche)
-                  and not (f["type"] in ("faux", "invente") and (i := _phrase(f, len(ph))) is not None and ph[i]["ecrit"] in faits_)]
+                  and not (f["type"] in ("faux", "invente") and _phrase(f, len(ph)) is not None and ph[_phrase(f, len(ph))]["ecrit"] == accroche)
+                  and not (f["type"] in ("faux", "invente") and (i := _phrase(f, len(ph))) is not None and (ph[i]["ecrit"] in faits_ or _tout_est_dans_le_fait(ph[i], script)))]
         regles = [f for f in CH.problemes(script, articles, format_) if f["grave"] and f["code"] not in CH.POUR_LA_REECRITURE]
         remarques = (lecture or {}).get("remarques") or []
         reproches = ([f"phrase {f['phrase']} : {f['type']}, {f['explication']}" for f in graves] + [f"phrase {f['phrase']} : {f['texte']}" for f in regles]

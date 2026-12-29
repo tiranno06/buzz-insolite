@@ -8,7 +8,7 @@ import re
 
 from . import faits as FT, ia
 
-CASES = {"histoire": 15, "et_si": 12}      # faits racontés (27/12, Mongols : 12 phrases courtes ne font pas 60 s, 4 étaient ajoutées hors du plan)
+CASES = {"histoire": 16, "et_si": 12}      # faits racontés (27/12, Mongols : 12 phrases courtes ne font pas 60 s, 4 étaient ajoutées hors du plan)
 CASES_MINI = 8              # en dessous, pas de plan : l'écriture libre d'avant
 MANQUE_MAX = 3              # phrases du robot admises quand plus aucune IA ne répond
 ESSAIS = 2                  # demandes à l'IA pour les seules phrases fautives
@@ -19,10 +19,11 @@ peu à peu, puis bien plus tard. Chaque fait doit aider à répondre à la quest
 fiches techniques et l'histoire des découvertes. Réponds en JSON : {"ordre": [numéros des faits, dans l'ordre du récit]}"""
 
 CONSIGNE_CHOIX = """Tu prépares le PLAN d'une vidéo TikTok d'histoire d'une minute. On te donne le TITRE, l'ACCROCHE (la première phrase, déjà
-écrite) et des faits prouvés, numérotés. Choisis 15 faits (14 au moins si la liste le permet) qui, mis bout à bout, racontent UNE histoire et non une liste de dates : chaque
+écrite) et des faits prouvés, numérotés. Choisis 16 faits (15 au moins si la liste le permet) qui, mis bout à bout, racontent UNE histoire et non une liste de dates : chaque
 fait en amène un autre (de là ils repartent, pour se venger, avec cet or…). Ce que l'ACCROCHE promet DOIT être raconté : prends le fait qui le
 montre, avec le nom de celui qui l'a fait. Garde les étapes sans lesquelles l'histoire ne se comprend pas, le moment le plus fort et la fin. Jamais
-deux faits sur le même événement ; laisse les détails sans suite. Range-les dans l'ordre du temps ; un fait sans date va juste après celui qu'il
+deux faits sur le même événement ; laisse les détails sans suite et ce
+qu'un enfant de 12 ans ne comprendrait pas (une bulle du pape, une clause de traité). Range-les dans l'ordre du temps ; un fait sans date va juste après celui qu'il
 suit. Réponds en JSON : {"ordre": [numéros des faits]}"""
 
 CONSIGNE_PHRASES = """Tu corriges QUELQUES phrases d'une vidéo TikTok en français. Pour chaque case demandée, écris UNE phrase qui raconte SON fait et
@@ -65,12 +66,20 @@ DOUTE = re.compile(r"\baura(?:it|ient) pu\b|\b(?:could|might|may) have\b|\bsugge
 DES_HISTORIENS = re.compile(r"historiograph|\bhistoriens?\b|\bchercheurs?\b|\barchéologues?\b", re.I)
 PERIODE = re.compile(r"(?:entre|de) (\d{3,4}) (?:et|à|jusqu'en) (\d{3,4})", re.I)
 LONGUE_PERIODE = 60
+# (29/12, Tamerlan) « de un à dix-sept millions » de morts devenu « dix-sept millions » : l'estimation la plus haute n'est pas un fait
+ESTIME = re.compile(r"\bestimat|\bestim[ée]|jusqu['’]à|\bup to\b|\bas many as\b", re.I)
+PRUDENT = re.compile(r"\benviron\b|\bprès de\b|\bpresque\b|jusqu['’]à|\bestim|\bentre\b|\bplus de\b|\bau moins\b", re.I)
+QUANTITE = re.compile(r"\b(?:millions?|milliers?|mille)\b|\d[\d \u202f\xa0]{4,}|\d+ ?%", re.I)
+# un même personnage n'a qu'un nom dans la vidéo (la page anglaise dit Timur, la française Tamerlan)
+UN_SEUL_NOM = ((r"Genghis Khan", "Gengis Khan"), (r"Timur(?: Lang| Leng)?", "Tamerlan"), (r"Octavian", "Octave"))
 
 
 def hors_recit(f):
     """Pourquoi ce fait n'est pas un événement d'histoire (hypothèse, avis d'historiens, période de plusieurs siècles), ou « »."""
     if DOUTE.search(f"{f['fait']} {f.get('preuve') or ''}"):
         return "hypothèse"
+    if QUANTITE.search(f["fait"]) and ESTIME.search(f.get("preuve") or "") and not PRUDENT.search(f["fait"]):
+        return "estimation donnée comme sûre"
     if DES_HISTORIENS.search(f["fait"]):
         return "parle des historiens"
     ans = [int(x) for x in re.findall(r"(?<!\d)\d{3,4}(?!\d| (?:hommes|navires|km|morts|ans))", f["fait"])]
@@ -111,7 +120,7 @@ def _choix_histoire(faits, sujet, demander=None):
     return [f for g in groupes for f in g]
 
 
-ASSEZ = 14                  # (28/12) moins de cases = moins d'une minute : le robot ajoutait des phrases brutes après l'écriture
+ASSEZ = 15                  # (28/12) moins de cases = moins d'une minute : le robot ajoutait des phrases brutes après l'écriture
 
 
 def completer(faits, pris, titre="", combien=ASSEZ):
@@ -159,7 +168,7 @@ def _ordre_et_si(faits, sujet, journal, demander=None):
     return sorted(_choisir(faits, CASES["et_si"], sujet.get("titre") or ""), key=lambda f: f["n"])
 
 
-VERSION = 3                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
+VERSION = 4                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
 
 
 def construire(sujet, dossier, format_, journal=print, demander=None, exiger=False):
@@ -170,7 +179,15 @@ def construire(sujet, dossier, format_, journal=print, demander=None, exiger=Fal
     if format_ != "histoire":
         L = [f for f in L if f["n"] not in (dossier.get("ecartes") or [])]
     if format_ == "histoire":
+        tous = L
         L = [f for f in L if f["n"] not in (dossier.get("ecartes") or []) and not hors_recit(f)]
+        for f in tous:                                   # aussi pour les faits rangés avant le 29/12
+            for ancien, nom in UN_SEUL_NOM:
+                f["fait"] = re.sub(rf"\b{ancien}\b", nom, f["fait"])
+            if 1516 <= (f.get("annee") or 0) <= 1558:
+                f["fait"] = re.sub(r"\bCharles V\b", "Charles Quint", f["fait"])
+            if f.get("annee") is not None and not FT.annee_ecrite(f):
+                f["annee"] = None
         for f in L:                                      # « occupé entre 980 et 1020 » se raconte après un départ de 982
             m = PERIODE.search(f["fait"])
             if m and f.get("annee") == int(m.group(1)) < int(m.group(2)):
@@ -188,6 +205,9 @@ def construire(sujet, dossier, format_, journal=print, demander=None, exiger=Fal
     else:
         pris = _ordre_et_si(L, sujet, journal, demander) if len(L) >= CASES_MINI else []
     if len(pris) < CASES_MINI:
+        if format_ == "histoire" and dossier.get("ecartes"):       # (29/12, Reconquista) à force d'écarter, plus de plan du tout : écriture libre, bien pire
+            dossier["ecartes"] = []
+            return construire(sujet, dossier, format_, journal, demander, exiger)
         pris = []
     dossier["plan"], dossier["plan_v"] = [f["n"] for f in pris], VERSION
     dossier["accroche"] = str(sujet.get("accroche") or "").strip()
@@ -307,6 +327,8 @@ def defaut(ecrit, fait, format_="histoire"):
         return "deux phrases collées"
     if DOUTE.search(fait["fait"]) and not re.search(r"\b\w+rai(?:t|ent)\b|peut-être|sans doute|probablement|possible", e):
         return "ce fait est une hypothèse : garde « aurait » ou « peut-être »"
+    if PRUDENT.search(fait["fait"]) and QUANTITE.search(fait["fait"]) and QUANTITE.search(e) and not PRUDENT.search(e):
+        return "le nombre est une estimation : garde « environ » ou « jusqu'à »"
     an = fait.get("annee")
     source = f"{fait['fait']} {fait['contexte']} {abs(an) if an is not None else ''}"
     dites = annees_dites(e)

@@ -237,7 +237,9 @@ def marquer_les_etapes(faits, dossier, sujet=""):
         elif not any("etape" in f for f in L):
             f = max(L, key=lambda f: (f["importance"], -len(f["fait"])))
             f["etape"] = n
-            if f.get("annee") is None:                    # sa place dans le récit
+            # (29/12, Tamerlan) « Shahrukh rétablit l'unité », sans date, recevait 1447, l'année de sa MORT : l'étape vient du résumé d'une IA,
+            # son année n'est prise que si elle est écrite autour du fait. Sinon le fait reste sans date (`plan` le range après celui qu'il suit)
+            if f.get("annee") is None and annee_ecrite(dict(f, annee=e[0])):
                 f["annee"] = e[0]
     return manque
 
@@ -262,6 +264,15 @@ def annee_du_recit(contexte, preuve):
     ans = lambda t: [int(a) for a in re.findall(r"(?<![\d.,])(?<!\d )1?\d{3}(?!\d| \d{3}|[.,]\d)|(?<!\d)20\d\d(?!\d)", t)]  # noqa: E731
     avant, tout = ans(contexte.split(preuve)[0]) if preuve in contexte else [], ans(contexte)
     return avant[-1] if avant else tout[0] if len(set(tout)) == 1 else None
+
+
+def annee_ecrite(f):
+    """L'année du fait est-elle écrite dans la source, comme une ANNÉE (« late 1700s » n'est pas 1700) ? Un jour précis a sa propre recherche."""
+    from .chronologie import jour_de
+    if f.get("annee") is None:
+        return False
+    return bool(re.search(rf"(?<![\d.,]){abs(f['annee'])}(?!\d|['’]?s\b)", f"{f['fait']} {f.get('preuve') or ''} {f.get('contexte') or ''}")
+                or jour_de(f["fait"]))
 
 
 def _valable(x, articles):
@@ -298,6 +309,8 @@ def _valable(x, articles):
         annee = None
     if annee is None and not siecle_dit(fait):
         annee = annee_du_jour(fait, contexte, art.get("texte") or "")
+    if annee is not None and not annee_ecrite(dict(fait=fait, preuve=preuve, contexte=contexte, annee=annee)):
+        annee = None
     # « estimé à environ 23,5 millions » : le fait ne présente pas une estimation comme une mesure
     m = re.search(r"(?:environ|estimée?s?|près de|approximately|about|around|estimated)\D{0,25}(\d[\d  \u202f.,]*\d|\d)", preuve, re.I)
     if m and not re.search(r"\b(?:environ|près|presque|vers|estim)", fait, re.I) and not re.fullmatch(r"1\d{3}|20\d\d", m.group(1)):

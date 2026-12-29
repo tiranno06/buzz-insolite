@@ -84,8 +84,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    Durée : on compte le texte ÉCRIT (`controle.duree_estimee`) ; ajout de phrases sous 60 s, arrêt à 64 s ; au-delà de 75 s, la grande IA raccourcit.
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
    perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
-   **Le plan** (`plan.py`) : 8 à 15 faits prouvés (12 pour « Et si ») ; une grande IA choisit les numéros qui forment UNE histoire et tiennent la promesse de l'accroche, le robot
-   impose l'ordre des dates (jamais une année absente de la source ; un fait sans date suit celui qu'il prolonge) et écarte hypothèses, avis d'historiens et périodes de plus de 60 ans (`hors_recit`) ; l'IA écrit UNE phrase par case ; `imposer`
+   **Le plan** (`plan.py`) : 8 à 16 faits prouvés (12 pour « Et si ») ; une grande IA choisit les numéros qui forment UNE histoire et tiennent la promesse de l'accroche, le robot
+   impose l'ordre des dates (jamais une année absente de la source ; un fait sans date suit celui qu'il prolonge) et écarte hypothèses, avis d'historiens périodes de plus de 60 ans et estimations données comme sûres (`hors_recit`) ; une année n'est gardée que si elle est ÉCRITE autour du fait (`faits.annee_ecrite`) ; l'IA écrit UNE phrase par case ; `imposer`
    compare chaque phrase à son fait (chiffre, nom, année), fait réécrire les fautives, sinon met la phrase du fait (3 au plus sans IA : au-delà, le texte attend).
    L'accroche préparée est posée mot pour mot ; une case sur deux ne dit pas l'année. Avec un plan, `prouver`, Wikidata et les ajouts par IA sont SAUTÉS (ils
    abîmaient des phrases justes) et `retablir` annule une retouche qui trahit le fait. Un fait critiqué par la porte est écarté du plan suivant (`ecartes`). Changer la façon de faire le plan = augmenter `plan.VERSION` (les textes pas encore acceptés sont refaits).

@@ -2944,3 +2944,9 @@ dépensait 5 demandes au lieu de 3.
 les colons d'Islande, « et achève leur ère » absent des sources (`plan.nommer`, `plan.nettoyer`). Napoléon 7 puis 5/10 : plan trop court complété APRÈS l'écriture
 par des phrases brutes, Cent-Jours après Waterloo (`plan.completer`, avant l'écriture, seulement à une place sûre) ; proclamation et sacre ; 7 phrases brutes faute d'IA ;
 phrase d'ambiance inventée (retirée) ; accroche préparée réécrite par l'IA. La demande de note ne contient plus que les faits : 30 000 signes au plus avant, 12 000 après.
+
+**29/12** : deux textes acceptés à 8/10 (Tamerlan, Empire espagnol), refusés tous les deux à la relecture à la main. Les fautes venaient du ROBOT, et le juge les croyait prouvées :
+« Shahrukh rétablit l'unité » daté de 1447 (l'année de sa mort, prise à une étape voisine), « late 1700s » lu 1700, « d'un à dix-sept millions » de morts devenu dix-sept millions ;
+aussi Timur et Tamerlan dans la même vidéo, une bulle du pape incompréhensible pour un enfant. Corrigé : `faits.annee_ecrite`, `plan.ESTIME`, `plan.UN_SEUL_NOM`.
+Reconquista : trop de faits écartés, plus de plan, écriture libre (`ecartes` remis à zéro). Juge qui contredit la source de mémoire (« pas à Berlin ») :
+`textes._tout_est_dans_le_fait`.
