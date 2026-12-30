@@ -1,6 +1,11 @@
 {
  "evenements": [
   {
+   "date": "2026-12-30T11:44:33+01:00",
+   "niveau": "attention",
+   "texte": "🩺 Santé du robot : ⚠️ En panne : openrouter, sambanova · 4/5 vidéos publiables du 1er coup (80%, objectif 80%)"
+  },
+  {
    "date": "2026-12-30T10:12:23+01:00",
    "niveau": "erreur",
    "texte": "🧪 Essai de la nuit : en panne : Tests du code (montage compris)"
@@ -994,11 +999,6 @@
    "date": "2026-12-12T21:37:48+01:00",
    "niveau": "info",
    "texte": "▶️ 1 création(s) en attente lancée(s) (IA disponibles : mistral, groq, gemini, openrouter ; voient : gemini, mistral, openrouter)."
-  },
-  {
-   "date": "2026-12-12T21:37:17+01:00",
-   "niveau": "attention",
-   "texte": "🔁 « 20261212-185534-1 » : la machine de GitHub s'est arrêtée pendant la fabrication. Création remise dans la file d'attente : elle repart toute seule (reprise 2/2)."
   }
  ]
 }
