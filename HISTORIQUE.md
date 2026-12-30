@@ -2950,3 +2950,8 @@ phrase d'ambiance inventée (retirée) ; accroche préparée réécrite par l'IA
 aussi Timur et Tamerlan dans la même vidéo, une bulle du pape incompréhensible pour un enfant. Corrigé : `faits.annee_ecrite`, `plan.ESTIME`, `plan.UN_SEUL_NOM`.
 Reconquista : trop de faits écartés, plus de plan, écriture libre (`ecartes` remis à zéro). Juge qui contredit la source de mémoire (« pas à Berlin ») :
 `textes._tout_est_dans_le_fait`.
+
+**30/12** : Napoléon (5/10 trois fois) et le partage de l'Afrique (6/10) : la 2e phrase, libre, racontait déjà une case (« empereur le 18 mai 1804 », puis « consul en 1799 ») ; le juge
+criait à la redite et au désordre, et le robot jetait les étapes clés au lieu de cette phrase. Le correctif du 29/12 avait aussi retiré les années de Tilsit et d'Austerlitz, racontés au
+mauvais endroit : `faits.dater` les retrouve dans les pages, avec la preuve. Nombres en lettres enfin comparés à la source (« quatre-vingt-mille » pour 90 000), « about 90,000 » garde
+« environ ». Vikings accepté à 8/10 mais refusé à la relecture : « La flotte remonte la Garonne » laissait croire que c'était celle de Séville (`plan._suite_inventee`).

@@ -68,7 +68,7 @@ PERIODE = re.compile(r"(?:entre|de) (\d{3,4}) (?:et|à|jusqu'en) (\d{3,4})", re.
 LONGUE_PERIODE = 60
 # (29/12, Tamerlan) « de un à dix-sept millions » de morts devenu « dix-sept millions » : l'estimation la plus haute n'est pas un fait
 ESTIME = re.compile(r"\bestimat|\bestim[ée]|jusqu['’]à|\bup to\b|\bas many as\b", re.I)
-PRUDENT = re.compile(r"\benviron\b|\bprès de\b|\bpresque\b|jusqu['’]à|\bestim|\bentre\b|\bplus de\b|\bau moins\b", re.I)
+PRUDENT = re.compile(r"\benviron\b|\bprès de\b|\bpresque\b|jusqu['’]à (?=\d|(?:[a-zé-]+ ){0,3}(?:mille|millions?)\b)|\bestim|\bentre\b|\bplus de\b|\bau moins\b", re.I)
 QUANTITE = re.compile(r"\b(?:millions?|milliers?|mille)\b|\d[\d \u202f\xa0]{4,}|\d+ ?%", re.I)
 # un même personnage n'a qu'un nom dans la vidéo (la page anglaise dit Timur, la française Tamerlan)
 UN_SEUL_NOM = ((r"Genghis Khan", "Gengis Khan"), (r"Timur(?: Lang| Leng)?", "Tamerlan"), (r"Octavian", "Octave"))
@@ -89,9 +89,46 @@ def hors_recit(f):
     return ""
 
 
+def _jour(f):
+    from .chronologie import jour_de
+    return f.get("jour") or jour_de(f["fait"])
+
+
+ENVIRON = re.compile(r"\b(?:environ|about|around|approximately|some|près de|nearly)\s+(\d[\d ,.\u202f\xa0]*\d)", re.I)
+
+
+def garder_environ(f):
+    """« about 90,000 » écrit « 90 000 » dans le fait : la prudence de la source est remise."""
+    chiffres = lambda t: re.sub(r"\D", "", t)  # noqa: E731
+    if PRUDENT.search(f["fait"]):
+        return
+    for m in ENVIRON.finditer(f.get("preuve") or ""):
+        x = next((x for x in re.finditer(r"\d[\d \u202f\xa0]*\d", f["fait"]) if chiffres(x.group(0)) == chiffres(m.group(1))), None)
+        if x and len(chiffres(x.group(0))) > 3:
+            f["fait"] = f"{f['fait'][:x.start()]}environ {f['fait'][x.start():]}"
+            f["fait"] = f["fait"][0].upper() + f["fait"][1:]
+            return
+
+
+def _vole_un_fait(e, L, titre=""):
+    """(30/12, Napoléon : « empereur le 18 mai 1804 » en 2e phrase, puis « Premier Consul en 1799 ») la phrase d'ambiance raconte déjà une case."""
+    from .chronologie import jour_de
+    from .histoire import annees_dites
+    if annees_dites(e) or jour_de(e) or re.search(r"\d{2}", str(e)):
+        return True
+    a = FT._racines(FT.MEMES_SENS(e)) - FT._racines(titre)
+    return bool(a) and any(len(a & FT._racines(FT.MEMES_SENS(f["fait"]))) >= max(2, 0.6 * len(a)) for f in L)
+
+
+def _suite_inventee(e, f, avant):
+    """(30/12, Vikings) « Une flotte ravage Séville », puis « LA flotte remonte la Garonne » : ce n'est pas la même, la source ne le dit pas."""
+    m = re.match(r"(?:La |Le |L['’]|Cette |Cet |Ce )([a-zà-ÿ]{4,})", e)
+    dit = lambda t: bool(FT._racines(m.group(1)) & FT._racines(t))  # noqa: E731
+    return bool(m and FT._racines(m.group(1)) and dit(avant) and not dit(f"{f['fait']} {f.get('preuve') or ''}"))
+
+
 def _choix_histoire(faits, sujet, demander=None):
     """Le fil de l'histoire, choisi par une grande IA parmi les faits PROUVÉS. Les dates décident de l'ordre, jamais l'IA. Lève AucuneIA."""
-    from .chronologie import jour_de
     connus = {f["n"]: f for f in faits}
     t = f"TITRE : {sujet.get('titre')}\nACCROCHE : {sujet.get('accroche') or 'aucune'}\n\nFAITS :\n" + "\n".join(
         f"F{f['n']} [{f['annee'] if f.get('annee') is not None else 'sans date'}{', étape clé' if 'etape' in f else ''}] {f['fait']}" for f in faits)
@@ -115,7 +152,7 @@ def _choix_histoire(faits, sujet, demander=None):
     for _ in groupes:
         for i in range(len(groupes) - 1):
             a, b = groupes[i][0], groupes[i + 1][0]
-            if a["annee"] == b["annee"] and (jour_de(a["fait"]) or 0) > (jour_de(b["fait"]) or 999999):
+            if a["annee"] == b["annee"] and (_jour(a) or 0) > (_jour(b) or 999999):
                 groupes[i], groupes[i + 1] = groupes[i + 1], groupes[i]
     return [f for g in groupes for f in g]
 
@@ -168,13 +205,12 @@ def _ordre_et_si(faits, sujet, journal, demander=None):
     return sorted(_choisir(faits, CASES["et_si"], sujet.get("titre") or ""), key=lambda f: f["n"])
 
 
-VERSION = 4                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
+VERSION = 5                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
 
 
 def construire(sujet, dossier, format_, journal=print, demander=None, exiger=False):
     """`exiger` : sans IA libre pour choisir le fil de l'histoire, lève AucuneIA (la réserve attend) au lieu de prendre les faits importants.
     Range `dossier["plan"]` = numéros des faits à raconter, dans l'ordre ; [] si les faits sont trop peu nombreux."""
-    from .chronologie import jour_de
     L = FT.de(dossier)
     if format_ != "histoire":
         L = [f for f in L if f["n"] not in (dossier.get("ecartes") or [])]
@@ -186,6 +222,7 @@ def construire(sujet, dossier, format_, journal=print, demander=None, exiger=Fal
                 f["fait"] = re.sub(rf"\b{ancien}\b", nom, f["fait"])
             if 1516 <= (f.get("annee") or 0) <= 1558:
                 f["fait"] = re.sub(r"\bCharles V\b", "Charles Quint", f["fait"])
+            garder_environ(f)
             if f.get("annee") is not None and not FT.annee_ecrite(f):
                 f["annee"] = None
         for f in L:                                      # « occupé entre 980 et 1020 » se raconte après un départ de 982
@@ -201,7 +238,7 @@ def construire(sujet, dossier, format_, journal=print, demander=None, exiger=Fal
                     raise
             if len(pris) < CASES_MINI + 2:
                 pris = _choisir(dates, CASES["histoire"], sujet.get("titre") or "")
-                pris.sort(key=lambda f: (f["annee"], jour_de(f["fait"]) or 0, f["n"]))
+                pris.sort(key=lambda f: (f["annee"], _jour(f) or 0, f["n"]))
     else:
         pris = _ordre_et_si(L, sujet, journal, demander) if len(L) >= CASES_MINI else []
     if len(pris) < CASES_MINI:
@@ -311,7 +348,7 @@ def retablir(script, journal=print):
 # ------------------------------------------------------------------ 3. chaque phrase contre son fait
 def defaut(ecrit, fait, format_="histoire"):
     """Pourquoi cette phrase ne convient pas à sa case, ou « »."""
-    from . import chronologie as CH
+    from . import chronologie as CH, nombres
     from .histoire import annees_dites
     e = str(ecrit or "").strip()
     mots = len(re.sub(r"(?<=\d)\s(?=\d)", "", e).split())
@@ -334,7 +371,7 @@ def defaut(ecrit, fait, format_="histoire"):
     dites = annees_dites(e)
     if an is not None and dites and an not in dites:
         return f"mauvaise année : ce fait se passe en {an}"
-    manque = FT.nombres_absents(e, source) + FT.noms_absents(e, [], source)
+    manque = FT.nombres_absents(nombres.en_chiffres(e.replace("\u2011", "-")), nombres.en_chiffres(source)) + FT.noms_absents(e, [], source)
     if manque:
         return f"« {', '.join(manque[:3])} » n'est pas dans ce fait"
     if len(FT._racines(FT.MEMES_SENS(e)) & FT._racines(FT.MEMES_SENS(source))) < 2:
@@ -408,6 +445,8 @@ def corriger(script, reproches, journal=print, demander=None):
         f = next((connus[n] for n in FT.numeros(ph[i]) if n in connus), None)
         if not f and 1 < i < len(ph) - 1:
             f = _fait_proche(ph[i], list(connus.values()))
+        if i == 1 and ph[i].get("case") == 1:
+            f = None
         genre = "question" if i == len(ph) - 1 else "accroche" if i == 0 else "promesse" if i == 1 and not f else ""
         if f or genre:
             taches[i] = (grave, raison, None if genre else f, genre)
@@ -489,6 +528,8 @@ def imposer(script, journal=print, demander=None):
     for k, f in enumerate(L, 2):
         p = cases[k]
         propre = nommer(p["ecrit"], f, L[k - 3] if k > 2 else None) if fmt == "histoire" else p["ecrit"]
+        if fmt == "histoire" and k > 2 and _suite_inventee(propre, f, cases[k - 1]["ecrit"]):
+            propre = f["fait"]
         if propre != p["ecrit"]:
             p.update(ecrit=propre, voix=nombres.dire_les_nombres(propre))
         p.update(case=k, fait=[f["n"]], sure=p["ecrit"], annee=f.get("annee") if script.get("format") == "histoire" else None, temps=temps_de(k - 2, len(L)))
@@ -498,7 +539,10 @@ def imposer(script, journal=print, demander=None):
         p.setdefault("image", ph[0].get("image", ""))
         corps.append(p)
     ph[0].update(case=0)
-    deux = [cases[1]] if 1 in cases and not (fmt == "histoire" and ANNONCE.match(str(cases[1].get("ecrit") or ""))) else []
+    un = str((cases.get(1) or {}).get("ecrit") or "")
+    deux = [cases[1]] if 1 in cases and not (fmt == "histoire" and (ANNONCE.match(un) or _vole_un_fait(un, L, script.get("titre") or ""))) else []
+    if deux and fmt == "histoire":
+        deux[0].update(case=1, fait=[])                  # l'ambiance n'est la phrase d'aucun fait : une correction ne la remplace pas par une case déjà dite
     accroche = (script.get("_dossier") or {}).get("accroche")
     if accroche:                                         # l'accroche préparée du sujet, jamais réécrite par une IA
         if fmt == "histoire":

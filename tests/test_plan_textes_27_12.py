@@ -420,5 +420,48 @@ class Tamerlan(unittest.TestCase):
         self.assertFalse(textes._tout_est_dans_le_fait(dict(ecrit="À Berlin, Napoléon ruine les Anglais par le Blocus continental.", fait=[9]), s))
 
 
+class Napoleon3012(unittest.TestCase):
+    """5/10 trois fois de suite : la 2e phrase disait « empereur en 1804 » avant « consul en 1799 », et Tilsit (1807) passait avant août 1806."""
+    PAGES = [dict(texte="2 décembre 1805 : bataille d'Austerlitz ;\n14 octobre 1806 : bataille d'Iéna et d'Auersted ;\n18 juin 1815 : bataille de Waterloo ;"),
+             dict(texte="The Treaty of Tilsit in 1807 resulted in the Duchy of Warsaw. Napoléon abdique le 6 avril 1814.")]
+
+    def _faits(self):
+        return [fait(6, None, "Napoléon bat les Russes lors de la bataille d'Austerlitz."), fait(8, 1806, "L'armée prussienne perd 43 000 hommes à la bataille d'Iéna."),
+                fait(12, None, "La Russie devient l'alliée de l'Empire après le traité de Tilsit."), fait(22, None, "Napoléon abdique à Fontainebleau le 6 avril."),
+                fait(25, None, "Le Code napoléonien rend chaque personne égale devant la loi.")]
+
+    def test_dates_ecrites_ailleurs(self):
+        from robot import faits
+        d = dict(faits=self._faits())
+        faits.dater(d, self.PAGES, MUET)
+        F = {f["n"]: f for f in d["faits"]}
+        self.assertEqual([F[n].get("annee") for n in (6, 8, 12, 22, 25)], [1805, 1806, 1807, 1814, None])
+        self.assertEqual((F[6]["jour"], F[8]["jour"]), (1202, 1014))
+        self.assertTrue(faits.annee_ecrite(F[12]))               # la preuve de l'année est gardée avec le fait
+        d = dict(faits=self._faits())                            # deux pages qui se contredisent : rien
+        faits.dater(d, self.PAGES + [dict(texte="Après le traité de Tilsit (1809), tout change.")], MUET)
+        self.assertIsNone(d["faits"][2].get("annee"))
+
+    def test_deuxieme_phrase(self):
+        L = [fait(2, 1799, "Napoléon Bonaparte est nommé Premier Consul en 1799."), fait(4, 1804, "Napoléon est sacré par le pape Pie VII le 2 décembre 1804.")]
+        self.assertTrue(plan._vole_un_fait("Il se proclame empereur le 18 mai 1804, officialisant l'Empire.", L))
+        self.assertTrue(plan._vole_un_fait("Napoléon est sacré par le pape.", L, "Napoléon : de la Corse à la moitié de l'Europe"))
+        self.assertFalse(plan._vole_un_fait("Des monastères riches et sans défense deviennent les premières cibles.", L))
+
+    def test_nombres_en_lettres_et_environ(self):
+        f = fait(24, 1812, "90 000 hommes marchent avec Napoléon jusqu'à Moscou.")
+        f.update(preuve="That included about 90,000 who marched with him to Moscow")
+        plan.garder_environ(f)
+        self.assertEqual(f["fait"], "Environ 90 000 hommes marchent avec Napoléon jusqu'à Moscou.")
+        self.assertTrue(plan.defaut("Environ quatre\u2011vingt\u2011mille hommes marchent avec Napoléon jusqu'à Moscou.", f))
+        self.assertFalse(plan.defaut("Environ quatre-vingt-dix mille hommes marchent avec Napoléon jusqu'à Moscou.", f))
+
+    def test_la_flotte_n_est_pas_la_meme(self):
+        f = dict(fait(11, 844, "Les Vikings atteignent Toulouse en remontant la Garonne."), preuve="Ils remontèrent la Garonne, atteignirent Toulouse en 844.")
+        avant = "Une flotte viking ravage Séville et Cadix."
+        self.assertTrue(plan._suite_inventee("La flotte remonte la Garonne et atteint Toulouse.", f, avant))
+        self.assertFalse(plan._suite_inventee("Les Vikings remontent la Garonne et atteignent Toulouse.", f, avant))
+
+
 if __name__ == "__main__":
     unittest.main()

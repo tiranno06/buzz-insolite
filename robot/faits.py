@@ -192,6 +192,60 @@ def annee_du_jour(fait, contexte, texte):
     return int(avant[-1]) if avant else None
 
 
+# (30/12, Napoléon) Tilsit et Austerlitz sans année : racontés au mauvais endroit. La date d'un événement qui porte un NOM est écrite ailleurs
+EVENEMENTS = {"bataille": "battle", "traité": "treat(?:y|ies)", "siège": "siege", "conférence": "conference", "congrès": "congress", "paix": "peace",
+              "incident": "incident", "crise": "crisis"}
+
+
+def _dates_de(nom, mots, textes):
+    """Toutes les dates écrites juste à côté d'un événement nommé : [(année, mois et jour ou None, phrase de la source)]."""
+    from .chronologie import jour_de
+    from .regles import MOIS_EN
+    mois = "|".join(MOIS_EN)
+    out = []
+    for t in textes:
+        for m in re.finditer(rf"\b(?:{mots})s?\b[^.;:\n()]{{0,30}}\b{re.escape(nom)}\b", t, re.I):
+            suite = re.match(rf"\s*(?:\(|,|en\b|in\b|on\b|du\b|le\b|of\b|\s)*(?:(\d{{1,2}}(?:er)?)\s+)?(?:({mois})\s+)?(\d{{3,4}})(?!\d|['’]?s\b| ?(?:hommes|men|soldats|troops|km))", t[m.end():m.end() + 60], re.I)
+            if suite:
+                jour = jour_de(f"{suite.group(1) or ''} {suite.group(2)}") if suite.group(2) else None
+                out.append((int(suite.group(3)), jour, t[max(0, m.start() - 20):m.end() + suite.end()].strip()))
+                continue
+            avant = re.search(rf"(?:(\d{{1,2}}(?:er)?)\s+)?(?:({mois})\s+)?(?<!\d)(\d{{3,4}})\s*[,:]\s*(?:(?:à|a|la|lors|de|pendant|at|the|in)\s+){{0,3}}$", t[max(0, m.start() - 60):m.start()], re.I)
+            if avant:                                    # « 2 décembre 1805 : bataille d'Austerlitz »
+                jour = jour_de(f"{avant.group(1) or ''} {avant.group(2)}") if avant.group(2) else None
+                out.append((int(avant.group(3)), jour, (avant.group(0) + t[m.start():m.end()]).strip()))
+    return out
+
+
+def dater(dossier, articles, journal=print):
+    """Donne aux faits l'année (et le jour) que les pages écrivent à côté de l'événement qu'ils nomment. Des pages qui se contredisent = rien."""
+    from .chronologie import jour_de
+    textes = [str(a.get("texte") or "") for a in articles or []]
+    for f in de(dossier):
+        fait, an, trouve = f["fait"], f.get("annee"), []
+        jour = re.search(r"\b(\d{1,2})(?:er)? ([a-zéû]+)\b(?! \d{3,4})", fait)
+        if an is None and jour and jour_de(jour.group(0)):               # « le 6 avril » : écrit ailleurs avec son année
+            for t in textes:
+                trouve += [(int(m.group(1)), None, m.group(0)) for m in re.finditer(rf"(?<!\d){jour.group(1)}(?:er)? {jour.group(2)} (\d{{3,4}})(?!\d)", t)]
+        for fr, en in EVENEMENTS.items() if not trouve else ():
+            m = re.search(rf"\b{fr}s?\b((?: (?:de la |de l['’]|du |des |de |d['’]|et |navale |à )*[A-ZÀ-Ý][\wà-ÿ-]+)+)", re.sub(r"(['’]) ", r"\1", fait))
+            if m:
+                noms = re.findall(r"[A-ZÀ-Ý][\wà-ÿ-]{3,}", m.group(1))
+                L = [x for nom in noms for x in _dates_de(nom, f"{fr}|{en}", textes)]
+                trouve += L
+        annees = {x[0] for x in trouve}
+        if an is None and len(annees) == 1:
+            f["annee"] = an = annees.pop()
+            f["contexte"] = f"{f.get('contexte') or ''} {trouve[0][2]}".strip()[:1800]
+            journal(f"  📅 {an} : « {fait} » (« {re.sub(r'\s+', ' ', trouve[0][2])[-90:]} »)")
+        jours = {x[1] for x in trouve if x[0] == an and x[1]}
+        preuve = str(f.get("preuve") or "")
+        dits = {jour_de(x) for x in re.findall(r"\b\d{1,2}(?:er)? [a-zéû]+\b", preuve)} - {None}
+        j = jour_de(fait) or (max(jours) if jours and max(jours) // 100 == min(jours) // 100 else None) or (dits.pop() if len(dits) == 1 else None)
+        if j and an is not None:
+            f["jour"] = j
+
+
 def etapes(dossier):
     """Les étapes que le récit ne peut pas sauter : [(année ou None, phrase)], d'après la chronologie du dossier et ses points forts."""
     from .histoire import annees_dites

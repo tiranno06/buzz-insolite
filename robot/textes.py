@@ -118,8 +118,10 @@ def juger(script, articles, format_, journal=print, demander=None):
         for r in [] if ok else reproches[:8]:
             journal(f"     - {r[:200]}")
         # un fait critiqué pour sa place ou sa vérité ne se corrige pas avec d'autres mots : le prochain texte s'en passe
+        # (30/12, Napoléon : consulat, sacre et Austerlitz jetés à cause de la 2e phrase) une étape clé du sujet n'est jamais écartée
+        etapes = {f["n"] for f in plan.FT.de(script.get("_dossier")) if "etape" in f}
         jugement["ecarter"] = sorted({n for f in graves if f["type"] in ("ordre", "redite", "faux") and (i := _phrase(f, len(ph))) is not None
-                                      for n in plan.FT.numeros(ph[i])})
+                                      for n in plan.FT.numeros(ph[i])} - etapes)
         script.setdefault("_recit", {}).update(lecture=lecture, verifie_par=qui)
         script["verifie"] = ok
         if ok or essai == JUGEMENTS - 1:
@@ -131,7 +133,7 @@ def juger(script, articles, format_, journal=print, demander=None):
                 if i is not None:
                     a_faire[i] = (grave, str(x.get("remarque") or x.get("texte") or f"{x.get('type')} : {x.get('explication')} {x.get('piste') or ''}"))
         retiree = False
-        if any(f["type"] in ("faux", "invente") and _phrase(f, len(ph)) == 1 for f in graves) and ph[1].get("case") == 1 and format_ == "histoire":
+        if any(f["type"] in ("faux", "invente", "redite", "ordre") and _phrase(f, len(ph)) == 1 for f in graves) and ph[1].get("case") == 1 and format_ == "histoire":
             from . import protection                     # (28/12) la phrase d'ambiance n'est tirée d'aucun fait : fausse, elle s'en va
             dite = ph[1]["ecrit"]
             if protection.retirer(script, 1, "invente", a_faire.get(1, (True, ""))[1], articles, journal):
@@ -157,6 +159,7 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
         premier = None                                   # écrit d'après un plan d'avant : réécrit avec les mêmes faits prouvés
     def planifier():
         try:
+            plan.FT.dater(dossier, articles, journal)
             P.avec_ia(lambda: plan.construire(sujet, dossier, format_, journal, exiger=True), journal)
         except P.IAEpuisees as e:
             e.dossier = dossier
