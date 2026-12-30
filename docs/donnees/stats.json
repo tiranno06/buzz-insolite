@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-30T10:42:18+01:00",
+ "maj": "2026-12-30T13:43:36+01:00",
  "videos_mesurees": 2,
- "vues_total": 985,
- "vues_mediane": 492,
+ "vues_total": 986,
+ "vues_mediane": 493,
  "heures": [],
  "meilleures_heures": [],
  "formats": [],
@@ -11,16 +11,16 @@
   {
    "nom": "tension",
    "videos": 2,
-   "vues_moyennes": 492,
-   "vues_mediane": 492
+   "vues_moyennes": 493,
+   "vues_mediane": 493
   }
  ],
  "hashtags": [
   {
    "nom": "#apprendresurtiktok",
    "videos": 2,
-   "vues_moyennes": 492,
-   "vues_mediane": 492
+   "vues_moyennes": 493,
+   "vues_mediane": 493
   }
  ],
  "top": [
@@ -31,16 +31,16 @@
    "jaime": 19,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-30T10:42:18+01:00"
+   "maj": "2026-12-30T13:43:36+01:00"
   },
   {
    "id": "20261226-100530-1",
    "titre": "Et si la Lune disparaissait d'un coup ?",
-   "vues": 220,
+   "vues": 221,
    "jaime": 9,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-30T10:42:18+01:00"
+   "maj": "2026-12-30T13:43:36+01:00"
   }
  ],
  "chaine": "curieuseterre",
