@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-30T16:45:08+01:00",
+ "maj": "2026-12-30T18:06:08+01:00",
  "videos_mesurees": 2,
- "vues_total": 986,
- "vues_mediane": 493,
+ "vues_total": 988,
+ "vues_mediane": 494,
  "heures": [],
  "meilleures_heures": [],
  "formats": [],
@@ -11,36 +11,36 @@
   {
    "nom": "tension",
    "videos": 2,
-   "vues_moyennes": 493,
-   "vues_mediane": 493
+   "vues_moyennes": 494,
+   "vues_mediane": 494
   }
  ],
  "hashtags": [
   {
    "nom": "#apprendresurtiktok",
    "videos": 2,
-   "vues_moyennes": 493,
-   "vues_mediane": 493
+   "vues_moyennes": 494,
+   "vues_mediane": 494
   }
  ],
  "top": [
   {
    "id": "20261225-091605-1",
    "titre": "Pompéi : le jour où tout bascule",
-   "vues": 765,
+   "vues": 766,
    "jaime": 19,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-30T16:45:08+01:00"
+   "maj": "2026-12-30T18:06:08+01:00"
   },
   {
    "id": "20261226-100530-1",
    "titre": "Et si la Lune disparaissait d'un coup ?",
-   "vues": 221,
+   "vues": 222,
    "jaime": 9,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-30T16:45:08+01:00"
+   "maj": "2026-12-30T18:06:08+01:00"
   }
  ],
  "chaine": "curieuseterre",
