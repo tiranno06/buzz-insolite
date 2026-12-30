@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-30T07:43:38+01:00",
+ "maj": "2026-12-30T10:42:18+01:00",
  "videos_mesurees": 2,
- "vues_total": 984,
+ "vues_total": 985,
  "vues_mediane": 492,
  "heures": [],
  "meilleures_heures": [],
@@ -27,11 +27,11 @@
   {
    "id": "20261225-091605-1",
    "titre": "Pompéi : le jour où tout bascule",
-   "vues": 764,
-   "jaime": 18,
+   "vues": 765,
+   "jaime": 19,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-30T07:43:38+01:00"
+   "maj": "2026-12-30T10:42:18+01:00"
   },
   {
    "id": "20261226-100530-1",
@@ -40,7 +40,7 @@
    "jaime": 9,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-30T07:43:38+01:00"
+   "maj": "2026-12-30T10:42:18+01:00"
   }
  ],
  "chaine": "curieuseterre",
