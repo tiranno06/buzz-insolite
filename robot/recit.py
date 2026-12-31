@@ -256,12 +256,18 @@ def _completer(d, format_):
     return d
 
 
+def pas_pour_ecrire():
+    """(31/12, mesuré sur 31 textes) gpt-oss écrit des listes de dates : 19 textes, 5,7/10 en moyenne, aucun accepté du premier coup ; Gemini et Particle :
+    12 textes, 7,5/10. Il n'écrit donc plus le récit ; il garde ses demandes pour NOTER les textes des autres."""
+    return [f"{f}:{m}" for f in ia.disponibles() for m in ia.modeles(f) if "gpt-oss" in str(m).lower()]
+
+
 def ecrire(sujet, articles, format_, dossier=None, journal=print):
     """1er jet : UNE grande IA écrit toute l'histoire, plan en 5 temps."""
     from .ecrire import normaliser
     # (21/12, Rome empire : une IA a rendu un récit VIDE → « texte trop court (0 phrases) », tâche plantée) : réponse
     # vide ou trop courte = nouvel essai en écartant ce modèle seulement (3 essais au plus)
-    exclure = []
+    exclure = pas_pour_ecrire()
     for essai in range(3):
         d, qui = ia.demander_json(consigne(format_, dossier), _entree(sujet, articles, dossier), temperature=0.6, max_tokens=9000,
                                   journal=journal, grand=True, seulement_grands=True, exclure=tuple(exclure))

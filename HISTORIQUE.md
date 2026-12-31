@@ -2955,3 +2955,9 @@ Reconquista : trop de faits écartés, plus de plan, écriture libre (`ecartes` 
 criait à la redite et au désordre, et le robot jetait les étapes clés au lieu de cette phrase. Le correctif du 29/12 avait aussi retiré les années de Tilsit et d'Austerlitz, racontés au
 mauvais endroit : `faits.dater` les retrouve dans les pages, avec la preuve. Nombres en lettres enfin comparés à la source (« quatre-vingt-mille » pour 90 000), « about 90,000 » garde
 « environ ». Vikings accepté à 8/10 mais refusé à la relecture : « La flotte remonte la Garonne » laissait croire que c'était celle de Séville (`plan._suite_inventee`).
+
+**31/12** : mesure sur 31 textes : écrits par gpt-oss, 5,7/10 en moyenne au premier jugement et jamais 8 (19 textes) ; par Gemini ou Particle, 7,5/10 (12 textes, notés souvent par
+gpt-oss, plus indulgent : l'écart réel est un peu plus petit, mais la relecture à la main dit la même chose). gpt-oss avait écrit 11 des 13 textes du jour et ne pouvait plus noter : attente
+sans fin. Il ne fait plus que noter. Aussi : 2e phrase libre supprimée (elle résumait la suite), ancien tri par année qui déplaçait les cases du plan coupé, faits sans date rangés
+par une année jamais dite (César au Rubicon après Actium), faits ajoutés à leur jour, liens inventés (« ne s'arrêtent pas là »). Empire espagnol et Vikings, acceptés à 8/10, refusés
+à la relecture : « bulle papale », superficie maximale racontée en 1580 ; « capitule partiellement » pour un roi qui a arrêté les Vikings, « banni d'Islande pour découvrir le Groenland ».

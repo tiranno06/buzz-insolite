@@ -470,8 +470,8 @@ def remettre_dans_l_ordre(script, journal=print):
     à année égale ; une phrase sans année suit la phrase d'avant. Renvoie le nombre de phrases déplacées."""
     ph = script.get("phrases") or []
     n = len(ph)
-    if n < 5:
-        return 0
+    if n < 5 or (script.get("_dossier") or {}).get("plan") and any(p.get("sure") for p in ph):
+        return 0                                         # (31/12, Reconquista : cases 12 et 13 passées avant la 10) le plan a déjà fixé l'ordre
     blocs, cle, seuls = [], None, []
     for i in range(1, n - 1):
         a = annee(ph[i])

@@ -72,7 +72,7 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    (`faits.etapes`, chronologie du dossier) ont chacune leur fait, cherché exprès s'il manque ; le récit qui en saute une est réécrit, sinon
    le robot l'ajoute à sa date (`faits.ajouter_les_etapes`) ; 5 faits au plus pour une même année. **Gemma 4** (`gemma.py`, `gemma.yml`, 3 machines à part, sans clé
    ni limite) les relève d'abord, ~15 min ; elle n'écrit JAMAIS le récit (pas assez bonne) ; absente ou en retard, les autres IA font tout. L'IA écrit avec cette liste, chaque phrase porte le n° de son fait.
-4. **Texte** (`recit.py`) : UNE grande IA écrit tout ; une IA d'un autre fournisseur signale les fautes et note (à défaut un autre
+4. **Texte** (`recit.py`) : UNE grande IA écrit tout, jamais gpt-oss (5,7/10 en moyenne : `recit.pas_pour_ecrire`), qui note seulement ; une IA d'un autre fournisseur signale les fautes et note (à défaut un autre
    modèle, JAMAIS l'auteur lui-même, `recit.sans_l_auteur` : sinon la création attend) ; la grande IA réécrit
    le texte entier. Le style ne provoque
    qu'UNE réécriture (`style_recit.problemes`, jamais grave), puis `simplifier`, `sans_redite` et `alleger` finissent. Puis `chronologie.py`, `wikidata.py`, `fiche.py`, `preuves.py`, `texte_niche.py`, `langue.py`.
@@ -84,8 +84,8 @@ concernée, on n'empile pas ; le récit de ce qui s'est passé va dans `HISTORIQ
    Durée : on compte le texte ÉCRIT (`controle.duree_estimee`) ; ajout de phrases sous 60 s, arrêt à 64 s ; au-delà de 75 s, la grande IA raccourcit.
    **Porte 1** `principal.verrouiller_texte` : après elle, le texte ne bouge plus ; jamais un texte non relu : une réécriture
    perd l'avis et la note de la version d'avant, et doit être relue (`recit._ameliorer`).
-   **Le plan** (`plan.py`) : 8 à 16 faits prouvés (12 pour « Et si ») ; une grande IA choisit les numéros qui forment UNE histoire et tiennent la promesse de l'accroche, le robot
-   impose l'ordre des dates (jamais une année absente de la source ; un fait sans date suit celui qu'il prolonge) et écarte hypothèses, avis d'historiens périodes de plus de 60 ans et estimations données comme sûres (`hors_recit`) ; une année n'est gardée que si elle est ÉCRITE autour du fait (`faits.annee_ecrite`) ou à côté de l'événement qu'il nomme dans une autre page (`faits.dater`) ; la 2e phrase ne raconte jamais une case (`plan._vole_un_fait`) ; l'IA écrit UNE phrase par case ; `imposer`
+   **Le plan** (`plan.py`) : 8 à 17 faits prouvés (12 pour « Et si ») ; une grande IA choisit les numéros qui forment UNE histoire et tiennent la promesse de l'accroche, le robot
+   impose l'ordre des dates (jamais une année absente de la source ; un fait sans date suit celui qu'il prolonge) et écarte hypothèses, avis d'historiens périodes de plus de 60 ans et estimations données comme sûres (`hors_recit`) ; une année n'est gardée que si elle est ÉCRITE autour du fait (`faits.annee_ecrite`) ou à côté de l'événement qu'il nomme dans une autre page (`faits.dater`) ; un fait sans date est rangé d'après l'année donnée par l'IA, jamais dite (`plan._rang`) ; après l'accroche, le récit commence tout de suite (pas de 2e phrase libre) ; l'IA écrit UNE phrase par case ; `imposer`
    compare chaque phrase à son fait (chiffre, nom, année), fait réécrire les fautives, sinon met la phrase du fait (3 au plus sans IA : au-delà, le texte attend).
    L'accroche préparée est posée mot pour mot ; une case sur deux ne dit pas l'année. Avec un plan, `prouver`, Wikidata et les ajouts par IA sont SAUTÉS (ils
    abîmaient des phrases justes) et `retablir` annule une retouche qui trahit le fait. Un fait critiqué par la porte est écarté du plan suivant (`ecartes`), sauf une étape clé. Changer la façon de faire le plan = augmenter `plan.VERSION` (les textes pas encore acceptés sont refaits).

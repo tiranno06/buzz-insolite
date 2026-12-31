@@ -306,7 +306,6 @@ class Vikings(unittest.TestCase):
         self.assertEqual(plan.nettoyer("Sauf que L'Anse aux Meadows est occupée entre 980 et 1020.", 2, self.f[18], "histoire"),
                          "L'Anse aux Meadows est occupée entre 980 et 1020.")
         self.assertIn("hypothèse", plan.defaut("Les Vikings s'installent aux Açores entre 700 et 850.", self.f[1]))
-        self.assertTrue(plan.ANNONCE.match("La suite montre les voyages vikings."))
         from robot import style_recit
         t = style_recit.consigne(dict(id="v", facon="personnage"), "histoire", [1, 2])
         self.assertNotIn("on suit ensuite ses choix", t)
@@ -442,12 +441,6 @@ class Napoleon3012(unittest.TestCase):
         faits.dater(d, self.PAGES + [dict(texte="Après le traité de Tilsit (1809), tout change.")], MUET)
         self.assertIsNone(d["faits"][2].get("annee"))
 
-    def test_deuxieme_phrase(self):
-        L = [fait(2, 1799, "Napoléon Bonaparte est nommé Premier Consul en 1799."), fait(4, 1804, "Napoléon est sacré par le pape Pie VII le 2 décembre 1804.")]
-        self.assertTrue(plan._vole_un_fait("Il se proclame empereur le 18 mai 1804, officialisant l'Empire.", L))
-        self.assertTrue(plan._vole_un_fait("Napoléon est sacré par le pape.", L, "Napoléon : de la Corse à la moitié de l'Europe"))
-        self.assertFalse(plan._vole_un_fait("Des monastères riches et sans défense deviennent les premières cibles.", L))
-
     def test_nombres_en_lettres_et_environ(self):
         f = fait(24, 1812, "90 000 hommes marchent avec Napoléon jusqu'à Moscou.")
         f.update(preuve="That included about 90,000 who marched with him to Moscow")
@@ -461,6 +454,58 @@ class Napoleon3012(unittest.TestCase):
         avant = "Une flotte viking ravage Séville et Cadix."
         self.assertTrue(plan._suite_inventee("La flotte remonte la Garonne et atteint Toulouse.", f, avant))
         self.assertFalse(plan._suite_inventee("Les Vikings remontent la Garonne et atteignent Toulouse.", f, avant))
+
+
+class Essai3112(unittest.TestCase):
+    def test_pas_de_phrase_libre_apres_l_accroche(self):
+        """« Les Vikings pillent, attaquent et fondent Hedeby » : la 2e phrase résumait la suite, critiquée dans presque tous les textes."""
+        L = [fait(1, 793, "Les Vikings pillent l'abbaye de Lindisfarne."), fait(2, 844, "Une flotte ravage Séville.")]
+        d = dict(faits=L, plan=[1, 2], accroche="Les Vikings atteignent l'Amérique.")
+        s = dict(format="histoire", titre="Les Vikings", _dossier=d, phrases=[
+            dict(ecrit="x", case=0), dict(ecrit="Les Vikings pillent, attaquent et fondent des villes.", case=1),
+            dict(ecrit="En 793, les Vikings pillent l'abbaye de Lindisfarne.", case=2), dict(ecrit="Une flotte ravage la ville de Séville.", case=3),
+            dict(ecrit="Et toi ? Dis-le en commentaire !", case=4)])
+        plan.imposer(s, MUET)
+        self.assertEqual([p.get("case") for p in s["phrases"]], [0, 2, 3, 4])
+        self.assertIn("exactement 4 phrases", plan.consigne(d, "histoire"))
+
+    def test_fait_sans_date_range_par_l_ia(self):
+        """Rome : César au Rubicon raconté après la bataille d'Actium."""
+        v = dict(titre="Rome")
+        L = [fait(1, -390, "Les Gaulois prennent la ville."), fait(2, -31, "Octave gagne à Actium."), fait(3, None, "César franchit le Rubicon avec son armée."),
+             fait(4, 330, "Constantin part vers Byzance.")]
+        P = plan._choix_histoire(L, v, lambda *a, **k: (dict(ordre=[1, 2, 3, 4], annees={"3": -49}), "x"))
+        self.assertEqual([f["n"] for f in P], [1, 3, 2, 4])
+        self.assertIsNone(L[2]["annee"])                         # l'année de l'IA range, elle n'est jamais dite
+        P = plan._choix_histoire(L, v, lambda *a, **k: (dict(ordre=[1, 2, 3, 4], annees={"3": 9999}), "x"))
+        self.assertEqual([f["n"] for f in P], [1, 2, 3, 4])
+
+    def test_lien_invente(self):
+        f = dict(fait(11, 844, "Les Vikings atteignent Toulouse en remontant la Garonne."), preuve="Ils remontèrent la Garonne, atteignirent Toulouse en 844.")
+        self.assertIn("invente un lien", plan.defaut("Les assaillants ne s'arrêtent pas là et remontent la Garonne jusqu'à Toulouse.", f))
+        self.assertFalse(plan.defaut("Les assaillants remontent la Garonne jusqu'à Toulouse.", f))
+
+    def test_ajout_a_son_jour(self):
+        """Napoléon : Iéna (14 octobre 1806) ajoutée après le Blocus continental (1er novembre)."""
+        from robot import faits
+        a, b = dict(fait(9, 1806, "Napoléon impose le Blocus continental."), jour=1101), dict(fait(8, 1806, "La Prusse perd la bataille d'Iéna."), jour=1014)
+        ph = [dict(ecrit="Accroche."), dict(ecrit="Il devient consul.", annee=1799, fait=[]), dict(ecrit="Il impose le Blocus.", annee=1806, fait=[9]),
+              dict(ecrit="Il perd.", annee=1815, fait=[]), dict(ecrit="Et toi ?")]
+        self.assertEqual(faits.place_de(dict(format="histoire", phrases=ph, _dossier=dict(faits=[a, b])), b), 2)
+
+    def test_le_plan_garde_son_ordre(self):
+        from robot import chronologie as CH
+        ph = [dict(ecrit="Accroche.")] + [dict(ecrit=e, annee=a, sure=e) for e, a in (("Un.", 1249), ("Deux.", 1492), ("Au VIIIe siècle, trois.", None), ("Quatre.", None))] + [dict(ecrit="Et toi ?")]
+        s = dict(phrases=list(ph), _dossier=dict(plan=[1, 2, 3, 4]))
+        self.assertEqual(CH.remettre_dans_l_ordre(s, MUET), 0)
+        self.assertEqual(s["phrases"], ph)
+
+    def test_gpt_oss_n_ecrit_plus(self):
+        from unittest import mock
+        from robot import ia, recit
+        with mock.patch.object(ia, "disponibles", lambda: ["groq", "gemini"]), mock.patch.object(
+                ia, "modeles", lambda f: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"] if f == "groq" else ["gemini-3.8-flash"]):
+            self.assertEqual(recit.pas_pour_ecrire(), ["groq:openai/gpt-oss-120b"])
 
 
 if __name__ == "__main__":

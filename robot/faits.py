@@ -672,9 +672,11 @@ def place_de(script, f):
     ph = script["phrases"]
     if script.get("format") != "histoire" or f.get("annee") is None:
         return len(ph) - 1
-    moi, k = jour_de(f["fait"]), len(ph) - 1
+    connus = {x["n"]: x for x in de(script.get("_dossier"))}
+    moi, k = f.get("jour") or jour_de(f["fait"]), len(ph) - 1
     for j in range(2, len(ph) - 1):
-        a, jour = annee_de(ph[j]), jour_de(ph[j].get("ecrit"))
+        a = annee_de(ph[j])      # (31/12, Napoléon : Iéna, 14 octobre, ajoutée après le Blocus de novembre) le jour connu du fait, même s'il n'est pas dit
+        jour = jour_de(ph[j].get("ecrit")) or next((connus[n].get("jour") for n in numeros(ph[j]) if n in connus), None)
         if a is not None and (a > f["annee"] or (a == f["annee"] and moi and jour and jour > moi)):
             k = j
             break
