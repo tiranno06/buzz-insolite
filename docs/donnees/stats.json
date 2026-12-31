@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-31T13:43:33+01:00",
+ "maj": "2026-12-31T16:45:09+01:00",
  "videos_mesurees": 2,
- "vues_total": 988,
- "vues_mediane": 494,
+ "vues_total": 990,
+ "vues_mediane": 495,
  "heures": [],
  "meilleures_heures": [],
  "formats": [],
@@ -11,27 +11,27 @@
   {
    "nom": "tension",
    "videos": 2,
-   "vues_moyennes": 494,
-   "vues_mediane": 494
+   "vues_moyennes": 495,
+   "vues_mediane": 495
   }
  ],
  "hashtags": [
   {
    "nom": "#apprendresurtiktok",
    "videos": 2,
-   "vues_moyennes": 494,
-   "vues_mediane": 494
+   "vues_moyennes": 495,
+   "vues_mediane": 495
   }
  ],
  "top": [
   {
    "id": "20261225-091605-1",
    "titre": "Pompéi : le jour où tout bascule",
-   "vues": 766,
+   "vues": 768,
    "jaime": 19,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-31T13:43:33+01:00"
+   "maj": "2026-12-31T16:45:09+01:00"
   },
   {
    "id": "20261226-100530-1",
@@ -40,7 +40,7 @@
    "jaime": 9,
    "commentaires": 0,
    "partages": 0,
-   "maj": "2026-12-31T13:43:33+01:00"
+   "maj": "2026-12-31T16:45:09+01:00"
   }
  ],
  "chaine": "curieuseterre",
