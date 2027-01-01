@@ -446,13 +446,27 @@ RÉPONSE : un seul objet JSON avec TOUTES les clés des deux lectures : {"proble
 "a_ameliorer": [...], "promesse_tenue": ..., "accroche_choisie": ...}"""
 
 
+def _preuves_du_plan(script):
+    """(01/01 : « aucune source ne dit que… » alors que le fait est prouvé, mais loin dans les pages) la phrase exacte de la source de chaque phrase."""
+    D = script.get("_dossier") if isinstance(script.get("_dossier"), dict) else {}
+    if not D.get("plan"):
+        return ""
+    from .faits import de, numeros
+    connus, t = {f["n"]: f for f in de(D)}, []
+    for i, p in enumerate(script.get("phrases") or []):
+        t += [f"{i}. « {str(connus[n].get('preuve') or '')[:280]} »" for n in numeros(p) if n in connus]
+    return ("\n\nPREUVES : la phrase exacte de la source pour chaque phrase du texte (retrouvée par le robot). Compare CHAQUE phrase à SA preuve : la preuve a "
+            "raison contre ta mémoire. Signale une portée, un lieu ou un doute de la preuve qui a disparu, et un détail ajouté. La forme française d'un nom "
+            "propre est juste (Adwa = Adoua).\n" + "\n".join(t)) if t else ""
+
+
 def examiner(script, articles, journal=print, porte=False):
     """(22/12, n° 8 : moins d'appels aux IA) Le vérificateur ET le lecteur en UNE seule question (avant : deux, qui renvoyaient
     deux fois le même texte). Une grande IA d'un autre fournisseur que l'auteur d'abord. Renvoie (qui, fautes, lecture) ;
     réponse sans note ou aucune IA = les deux questions séparées, comme avant."""
     fourn = str((script.get("_recit") or {}).get("auteur") or script.get("auteur_ia") or ":").split(":")[0]
     alts = accroches_possibles(script)
-    demande = f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _texte_accroches(script, alts)
+    demande = f"SOURCES :\n{_sources_du_texte(script, articles)}\n\nTEXTE :\n{_texte_numerote(script)}" + _preuves_du_plan(script) + _texte_accroches(script, alts)
     aveugles = []
     memes = sans_l_auteur(script)
     for exclure in ((fourn, *memes), (fourn, *memes), memes):

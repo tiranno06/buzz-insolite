@@ -54,6 +54,10 @@ def _meme_evenement(f, g, titre=""):
         a, b = jour_de(f["fait"]), jour_de(g["fait"])
         if a and a == b and re.search(r"\d", f["fait"]) and len(FT._racines(f["fait"]) & FT._racines(g["fait"])) >= 3:
             return True
+        # (01/01, Napoléon) le Niémen franchi le 23 juin 1812, puis la frontière franchie le 24
+        a, b = _jour(f), _jour(g)
+        if a and b and abs(a - b) <= 2 and len(FT._racines(f["fait"]) & FT._racines(g["fait"])) >= 2:
+            return True
     return bool(set(FT._compte(f["fait"])) & set(FT._compte(g["fait"])))            # deux bilans (18 puis 35 survivants) : un seul
 
 
@@ -72,7 +76,29 @@ ESTIME = re.compile(r"\bestimat|\bestim[ée]|jusqu['’]à|\bup to\b|\bas many a
 PRUDENT = re.compile(r"\benviron\b|\bprès de\b|\bpresque\b|jusqu['’]à (?=\d|(?:[a-zé-]+ ){0,3}(?:mille|millions?)\b)|\bestim|\bentre\b|\bplus de\b|\bau moins\b", re.I)
 QUANTITE = re.compile(r"\b(?:millions?|milliers?|mille)\b|\d[\d \u202f\xa0]{4,}|\d+ ?%", re.I)
 # un même personnage n'a qu'un nom dans la vidéo (la page anglaise dit Timur, la française Tamerlan)
-UN_SEUL_NOM = ((r"Genghis Khan", "Gengis Khan"), (r"Timur(?: Lang| Leng)?", "Tamerlan"), (r"Octavian", "Octave"))
+# (01/01, « Tamerlan rejoint Tughlugh Tamerlan ») un nom de famille plus long (Tughlugh Timur, Timur Shah) est celui d'un AUTRE
+UN_SEUL_NOM = ((r"Genghis Khan", "Gengis Khan"), (r"(?<!Tughlugh )(?<!Tughluq )(?<!Qutlugh )Timur(?: Lang| Leng)?(?! [A-ZÀ-Ý])", "Tamerlan"), (r"Octavian", "Octave"))
+
+
+# (01/01, Tamerlan) « selon la tradition, Tamerlan AURAIT atteint Riazan » raconté comme un fait sûr
+PAS_SUR = re.compile(r"\bselon la (?:tradition|légende)|d['’]après la légende|\b(?:seems?|seemed|appears?|is said|are said|was said|were said) to have\b|\breportedly\b|"
+                     r"\ballegedly\b|according to (?:tradition|legend)", re.I)
+AURAIT = re.compile(r"\baura(?:it|ient) (?:été |ainsi |alors |même )*([a-zà-ÿ]{4,})", re.I)
+SIECLES = re.compile(r"\b(?:du|entre le|depuis le) [IVX]+e\b.{0,12}?\b(?:au|et le) [IVX]+e siècle")
+
+
+def source_pas_sure(f):
+    """La source n'affirme pas ce fait, et le fait ne le dit pas."""
+    preuve, fait = f.get("preuve") or "", f["fait"]
+    if PAS_SUR.search(fait) or AURAIT.search(fait):
+        return False
+    return bool(PAS_SUR.search(preuve) or any(FT._racines(m.group(1)) & FT._racines(fait) for m in AURAIT.finditer(preuve)))
+
+
+def restriction_perdue(f):
+    """(01/01, Vikings) « maîtres de la Bretagne, plus précisément de la région de Nantes » : le fait ne garde que « la Bretagne »."""
+    m = re.search(r"\b(?:plus précisément|more precisely|more specifically),? ([^.,;()]+)", f.get("preuve") or "", re.I)
+    return bool(m and _noms("x " + m.group(1)) and not _noms("x " + m.group(1)) & _noms("x " + f["fait"]))
 
 
 def hors_recit(f):
@@ -83,6 +109,12 @@ def hors_recit(f):
         return "estimation donnée comme sûre"
     if DES_HISTORIENS.search(f["fait"]):
         return "parle des historiens"
+    if source_pas_sure(f):
+        return "la source n'en est pas sûre"
+    if restriction_perdue(f):
+        return "la source parle d'un endroit plus précis"
+    if SIECLES.search(f["fait"]):                        # (01/01, Reconquista) « du VIIIe au XVe siècle » n'a pas de place dans l'ordre du temps
+        return "période trop longue"
     ans = [int(x) for x in re.findall(r"(?<!\d)\d{3,4}(?!\d| (?:hommes|navires|km|morts|ans))", f["fait"])]
     if PERIODE.search(f["fait"]) or re.search(r"jusqu'en \d", f["fait"]):
         if len(ans) >= 2 and max(ans) - min(ans) > LONGUE_PERIODE:
@@ -134,7 +166,9 @@ def _choix_histoire(faits, sujet, demander=None):
     """Le fil de l'histoire, choisi par une grande IA parmi les faits PROUVÉS. Les dates décident de l'ordre, jamais l'IA. Lève AucuneIA."""
     connus = {f["n"]: f for f in faits}
     t = f"TITRE : {sujet.get('titre')}\nACCROCHE : {sujet.get('accroche') or 'aucune'}\n\nFAITS :\n" + "\n".join(
-        f"F{f['n']} [{f['annee'] if f.get('annee') is not None else 'sans date'}{', étape clé' if 'etape' in f else ''}] {f['fait']}" for f in faits)
+        f"F{f['n']} [{f['annee'] if f.get('annee') is not None else 'sans date'}{', étape clé' if 'etape' in f else ''}] {f['fait']}"
+        # (01/01, Rome) « les habitants de l'Italie deviennent citoyens » rangé après l'an 180 : la source disait « la fin de la République »
+        + (f" (source : {str(f.get('preuve') or '')[:260]})" if f.get("annee") is None and f.get("preuve") else "") for f in faits)
     d, _ = (demander or ia.demander_json)(CONSIGNE_CHOIX, t, temperature=0.2, max_tokens=2500, journal=lambda *a: None, grand=True, seulement_grands=True)
     datees = [f["annee"] for f in faits if f.get("annee") is not None]
     groupes, pris = [], []                               # [fait daté, puis les faits sans date qui le suivent]
@@ -149,6 +183,12 @@ def _choix_histoire(faits, sujet, demander=None):
             groupes[-1].append(f)
         else:
             pris.pop()                                   # rien avant lui : sa place n'est pas connue
+    for nom in FT.promesses(sujet):                      # (01/01, Tamerlan) « de Delhi à Damas » : ce que l'accroche nomme est raconté
+        if not any(FT.nomme(f, nom) for f in pris):
+            f = max((f for f in faits if f.get("annee") is not None and FT.nomme(f, nom)), key=lambda f: f["importance"], default=None)
+            if f:
+                pris.append(f)
+                groupes.append([f])
     for f in completer(faits, pris, sujet.get("titre") or ""):
         pris.append(f)
         groupes.append([f])
@@ -210,7 +250,7 @@ def _ordre_et_si(faits, sujet, journal, demander=None):
     return sorted(_choisir(faits, CASES["et_si"], sujet.get("titre") or ""), key=lambda f: f["n"])
 
 
-VERSION = 6                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
+VERSION = 7                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
 
 
 def construire(sujet, dossier, format_, journal=print, demander=None, exiger=False):
@@ -228,12 +268,15 @@ def construire(sujet, dossier, format_, journal=print, demander=None, exiger=Fal
             if 1516 <= (f.get("annee") or 0) <= 1558:
                 f["fait"] = re.sub(r"\bCharles V\b", "Charles Quint", f["fait"])
             garder_environ(f)
+            f["fait"] = re.sub(r"\bde environ\b", "d'environ", f["fait"])
             if f.get("annee") is not None and not FT.annee_ecrite(f):
                 f["annee"] = None
         for f in L:                                      # « occupé entre 980 et 1020 » se raconte après un départ de 982
             m = PERIODE.search(f["fait"])
             if m and f.get("annee") == int(m.group(1)) < int(m.group(2)):
                 f["annee"] = int(m.group(2))
+            if m and f.get("annee") == int(m.group(2)) and not f.get("jour"):
+                f["jour"] = 1231                         # (01/01, Napoléon) « de 1792 à 1815 » se dit après Waterloo
         dates, pris = [f for f in L if f.get("annee") is not None], []
         if len(dates) >= CASES_MINI:
             try:

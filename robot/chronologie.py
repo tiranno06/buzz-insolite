@@ -383,6 +383,7 @@ def problemes(script, articles=(), format_="histoire"):
         if nb > REPERES_GARDES:
             faute(1, "trop_de_reperes", f"{nb} repères de temps (une seconde, une heure, un jour…) : {REPERES_GARDES} au plus, et seulement "
                   "ceux que les sources donnent ; regroupe les étapes (« dans les jours qui suivent », « des années plus tard »)")
+    suivi = bool((script.get("_dossier") or {}).get("plan")) if isinstance(script.get("_dossier"), dict) else False
     if format_ == "histoire" and n >= 3:
         if ANNEE_TEXTE.search(str(ph[0].get("ecrit") or "")) and any(
                 100 <= int(x) <= 2030 for x in ANNEE_TEXTE.findall(str(ph[0].get("ecrit") or ""))):
@@ -392,9 +393,10 @@ def problemes(script, articles=(), format_="histoire"):
         if len(str(ph[0].get("ecrit") or "").split()) > FIN_ACCROCHE + 2:
             faute(0, "accroche_longue", f"accroche de {len(str(ph[0].get('ecrit')).split())} mots (10 au plus)")
         plus_tard = None
+        # (01/01, Reconquista : 7 fausses fautes à cause d'« au XVe siècle ») l'ordre d'un plan est déjà vérifié, date par date
         for i in range(1, n - 1):
             a = annee(ph[i])
-            if a is None:
+            if a is None or suivi and ph[i].get("fait"):
                 continue
             if plus_tard is not None and a < plus_tard[0] - 1:
                 faute(i, "annee_recule", f"raconté en {a} APRÈS une phrase de {plus_tard[0]} (phrase {plus_tard[1]}) : "
@@ -408,8 +410,10 @@ def problemes(script, articles=(), format_="histoire"):
     vus = {}
     for i, p in enumerate(ph[:-1]):
         a = annee(p)
-        for ev in evenement(p.get("ecrit")):
-            for nom in personnes(p.get("ecrit")) | ({f"an {a}"} if a is not None and ev in ("mort", "naissance") else set()):
+        # (01/01, Mongols) « Après la mort de Möngke, Hulagu se retire » : un repère, pas une 2e mort ; l'Empire timouride n'est pas l'Empire moghol
+        dit = str(p.get("ecrit") or "") if not suivi else re.sub(r"\b(?:après|avant|depuis|à|dès) (?:la |sa |le |son )(?:mort|naissance|fondation|sacre|couronnement|chute|décès)\b", " ", str(p.get("ecrit") or ""), flags=re.I)
+        for ev in evenement(dit):
+            for nom in personnes(p.get("ecrit")) - ({"empire", "royaume", "republique", "dynastie", "etat"} if suivi else set()) | ({f"an {a}"} if a is not None and ev in ("mort", "naissance") else set()):
                 if (ev, nom) in vus and vus[(ev, nom)] != i:
                     faute(i, "evenement_double", f"« {ev} » de {nom.title()} déjà raconté(e) phrase {vus[(ev, nom)]}")
                     break

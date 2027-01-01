@@ -211,6 +211,11 @@ class Reserve(unittest.TestCase):
         d = textes.pret(s, "histoire")
         self.assertEqual((d["premier_coup"], d["premiere_note"], d["essais"]), (False, 4, 3))
         self.assertEqual(textes.bilan(), dict(prets=1, juges=1, premier_coup=0))
+        self.assertEqual(textes.bilan_version(), (0, 0))         # dossier sans plan : rien à compter
+        V = str(plan.VERSION)
+        textes.ranger(s, "histoire", x, dict(ok=True, note=9, premiere_note=9, premier_coup=True, ecritures=1), dict(plan_v=V), MUET)
+        textes.ranger(s, "histoire", x, dict(ok=False, note=5, premiere_note=5, premier_coup=False, ecritures=1), dict(plan_v=V), MUET)
+        self.assertEqual(textes.bilan_version(), (1, 1))         # seul le 1er résultat compte
         textes.oublier(s)
         self.assertIsNone(textes.pret(s, "histoire"))
 
@@ -276,7 +281,7 @@ class Vikings(unittest.TestCase):
 
     def test_hors_recit(self):
         self.assertEqual([plan.hors_recit(self.f[n]) for n in (1, 2, 4)], ["hypothèse", "période trop longue", "parle des historiens"])
-        for n in (3, 5, 13, 16, 18, 19, 22, 24):
+        for n in (3, 5, 13, 16, 19, 22, 24):
             self.assertEqual(plan.hors_recit(self.f[n]), "", self.f[n]["fait"])
 
     def test_la_promesse_est_racontee(self):
@@ -290,7 +295,7 @@ class Vikings(unittest.TestCase):
         self.assertIn("bien avant Christophe Colomb", demandes[0])
         self.assertIn(24, P)                                     # Leif Erikson atteint l'Amérique : prouvé, mais sans date
         self.assertLess(P.index(19), P.index(24))                # après le départ de son père
-        self.assertLess(P.index(19), P.index(18))                # « entre 980 et 1020 » ne passe pas avant 982
+        self.assertNotIn(18, P)                                  # (01/01) « aurait été occupé » : la source n'en est pas sûre
         self.assertNotIn(1, P)
         self.assertEqual(len({3, 5, 6} & set(P)), 1)             # Lindisfarne une seule fois
 
@@ -506,6 +511,90 @@ class Essai3112(unittest.TestCase):
         with mock.patch.object(ia, "disponibles", lambda: ["groq", "gemini"]), mock.patch.object(
                 ia, "modeles", lambda f: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"] if f == "groq" else ["gemini-3.8-flash"]):
             self.assertEqual(recit.pas_pour_ecrire(), ["groq:openai/gpt-oss-120b"])
+
+
+class Essai0101(unittest.TestCase):
+    """Relecture des 5 premiers textes acceptés (1er janvier 2027)."""
+    TAMERLAN = dict(titre="L'Empire de Tamerlan", accroche="Un chef boiteux va ravager l'Asie, de Delhi à Damas.")
+
+    def test_le_doute_de_la_source(self):
+        riazan = dict(fait(7, 1395, "Tamerlan atteint la frontière de la principauté de Riazan en 1395."), preuve="Selon la tradition orthodoxe, plus tard, en 1395, "
+                      "Tamerlan aurait atteint la frontière de la principauté de Riazan.")
+        anse = dict(fait(18, 1020, "Le site de L'Anse aux Meadows est occupé entre 980 et 1020."), preuve="D'après les analyses du carbone 14, ce site aurait été occupé entre 980 et 1020.")
+        sicile = dict(fait(21, 1040, "Harald Hardrada participe à la conquête de la Sicile."), preuve="Harald seems to have been involved in the Norman conquest of Sicily.")
+        for f in (riazan, anse, sicile):
+            self.assertEqual(plan.hors_recit(f), "la source n'en est pas sûre")
+        autre = dict(fait(1, 1402, "Tamerlan bat le sultan Bayezid."), preuve="En 1402, Tamerlan bat Bayezid, qui aurait refusé de se rendre.")
+        self.assertFalse(plan.hors_recit(autre))                 # le doute porte sur autre chose
+
+    def test_endroit_plus_precis(self):
+        b = "À partir de 919, les Vikings deviennent les maîtres de la Bretagne, plus précisément de la région autour de Nantes."
+        self.assertTrue(plan.hors_recit(dict(fait(17, 919, "Les Vikings deviennent les maîtres de la Bretagne."), preuve=b)))
+        self.assertFalse(plan.hors_recit(dict(fait(17, 919, "Les Vikings deviennent les maîtres de la région de Nantes."), preuve=b)))
+
+    def test_periode_en_siecles(self):
+        self.assertTrue(plan.hors_recit(fait(23, None, "La Reconquista désigne une succession de conflits du VIIIe au XVe siècle.")))
+        self.assertFalse(plan.hors_recit(fait(5, None, "Gengis Khan fonde l'Empire mongol au début du XIIIe siècle.")))
+
+    def test_tughlugh_timur_garde_son_nom(self):
+        import re
+        ancien, nom = next(x for x in plan.UN_SEUL_NOM if x[1] == "Tamerlan")
+        self.assertEqual(re.sub(rf"\b{ancien}\b", nom, "Timur rejoint Tughlugh Timur."), "Tamerlan rejoint Tughlugh Timur.")
+        self.assertEqual(re.sub(rf"\b{ancien}\b", nom, "Timur Lang prend Delhi."), "Tamerlan prend Delhi.")
+
+    def test_le_niemen_une_seule_fois(self):
+        a = dict(fait(15, 1812, "Napoléon franchit la frontière russe après le Niémen le 24 juin 1812."), jour=624)
+        b = dict(fait(16, 1812, "La Grande Armée franchit le Niémen le 23 juin 1812."), jour=623)
+        self.assertTrue(plan._meme_evenement(a, b))
+
+    def test_la_promesse_de_l_accroche(self):
+        from robot import faits
+        self.assertEqual(faits.promesses(self.TAMERLAN), ["damas", "delhi"])
+        self.assertEqual(faits.promesses(dict(titre="Les Vikings", accroche="Les Vikings atteignent l'Amérique bien avant Christophe Colomb.")), [])
+        t = "Tamerlan mène la campagne des Indes. En 1398, Tamerlan prend et pille la ville de Delhi. En 1401, Tamerlan prend la ville de Damas."
+        d = dict(faits=[fait(1, 1370, "Tamerlan unifie des tribus."), fait(2, 1405, "Tamerlan meurt à Otrar.")])
+        def ia_(consigne, demande, **k):
+            if "ACCROCHE" in demande:
+                return dict(faits=[dict(fait="Tamerlan prend et pille la ville de Delhi.", preuve="En 1398, Tamerlan prend et pille la ville de Delhi.", annee=1398, importance=9),
+                                   dict(fait="Tamerlan prend la ville de Damas.", preuve="En 1401, Tamerlan prend la ville de Damas.", annee=1401, importance=8)]), "x:y"
+            return dict(faits=[]), "x:y"
+        s = faits.tenir_la_promesse(self.TAMERLAN, d, [dict(titre="Tamerlan", texte=t)], MUET, ia_)
+        self.assertEqual(s["accroche"], self.TAMERLAN["accroche"])
+        self.assertEqual([(f["n"], f["annee"]) for f in d["faits"]], [(1, 1370), (2, 1405), (3, 1398), (4, 1401)])
+        P = plan._choix_histoire(d["faits"], self.TAMERLAN, lambda *a, **k: (dict(ordre=[1, 2]), "x"))      # l'IA les oublie : le robot les remet
+        self.assertEqual([f["n"] for f in P], [1, 3, 4, 2])
+
+    def test_promesse_introuvable(self):
+        from robot import faits
+        d = dict(faits=[fait(1, 1370, "Tamerlan unifie des tribus.")])
+        self.assertEqual(faits.tenir_la_promesse(self.TAMERLAN, d, [dict(titre="x", texte="Rien ici.")], MUET)["accroche"], "")
+        rome = dict(titre="Rome", accroche="Un village du Tibre va avaler toute la Méditerranée.")
+        self.assertEqual(faits.tenir_la_promesse(rome, d, [dict(titre="x", texte="Rien ici.")], MUET), rome)
+
+    def test_fausses_alertes_avec_un_plan(self):
+        from robot import chronologie as CH
+        def codes(phrases, plan_=(1, 2, 3)):
+            s = dict(format="histoire", titre="x", _dossier=dict(plan=list(plan_)), phrases=[dict(ecrit="Un enfant va conquérir un continent.")] + [
+                dict(ecrit=e, annee=a, fait=[k]) for k, (e, a) in enumerate(phrases, 1)] + [dict(ecrit="Et toi ? Dis-le en commentaire !")])
+            return {f["code"] for f in CH.problemes(s, [], "histoire")}
+        self.assertNotIn("annee_recule", codes([("Ces conflits durent jusqu'au XVe siècle.", 1450), ("Alphonse prend la ville de Tolède.", 1085)]))
+        self.assertNotIn("evenement_double", codes([("Le grand khan Möngke meurt.", 1259), ("Après la mort de Möngke, Hulagu quitte la Syrie.", 1259)]))
+        self.assertNotIn("evenement_double", codes([("Il fonde l'Empire timouride.", 1370), ("Babur fonde l'Empire moghol.", 1526)]))
+        self.assertIn("evenement_double", codes([("Le grand khan Möngke meurt.", 1259), ("Möngke meurt en Chine.", 1259)]))
+
+    def test_reproches_de_memoire(self):
+        ph = [dict(ecrit="A."), dict(ecrit="L'Italie perd à Adoua."), dict(ecrit="Napoléon pouvait-il gagner ? Dis-le en commentaire !")]
+        R = lambda i, e, t="faux": textes._reproche_sans_valeur(dict(phrase=i, type=t, explication=e), ph, {})  # noqa: E731
+        self.assertTrue(R(1, "Le nom de la bataille est 'Adwa', pas 'Adoua'."))
+        self.assertTrue(R(2, "Pose une hypothèse", "invente"))
+        self.assertFalse(R(1, "La bataille est 'Cannes', pas 'Adoua'."))
+        self.assertFalse(R(1, "Le texte ajoute « victorieusement »", "invente"))
+
+    def test_le_juge_recoit_la_preuve(self):
+        from robot import recit
+        s = dict(_dossier=dict(plan=[1], faits=[fait(1, 1896, "L'Italie perd.")]), phrases=[dict(ecrit="A."), dict(ecrit="L'Italie perd.", fait=[1])])
+        self.assertIn("PREUVES", recit._preuves_du_plan(s))
+        self.assertEqual(recit._preuves_du_plan(dict(phrases=[])), "")
 
 
 if __name__ == "__main__":

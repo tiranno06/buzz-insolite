@@ -2961,3 +2961,9 @@ gpt-oss, plus indulgent : l'écart réel est un peu plus petit, mais la relectur
 sans fin. Il ne fait plus que noter. Aussi : 2e phrase libre supprimée (elle résumait la suite), ancien tri par année qui déplaçait les cases du plan coupé, faits sans date rangés
 par une année jamais dite (César au Rubicon après Actium), faits ajoutés à leur jour, liens inventés (« ne s'arrêtent pas là »). Empire espagnol et Vikings, acceptés à 8/10, refusés
 à la relecture : « bulle papale », superficie maximale racontée en 1580 ; « capitule partiellement » pour un roi qui a arrêté les Vikings, « banni d'Islande pour découvrir le Groenland ».
+
+**01/01/2027** : cinq textes acceptés par la porte (Espagne 9/10, Rome, Vikings, Mongols et Tamerlan 8/10), dont Rome, Vikings et Espagne dès le premier jugement. À la relecture à la main,
+quatre sont refusés ; seul l'Empire espagnol est gardé (petite réserve : Charles Quint appelé empereur dès 1516). Fautes : « Tughlugh Tamerlan » (le remplacement Timur → Tamerlan touchait un autre
+nom), Riazan, L'Anse aux Meadows et la Sicile sûrs alors que la source dit « aurait » ou « seems to have », Bretagne au lieu de la région de Nantes, Delhi promise et jamais racontée, citoyens
+romains rangés après l'an 180 (l'IA qui range ne voyait pas la source des faits sans date : elle la voit). Fausses alertes retirées : 7 fautes « raconté APRÈS 1450 » pour « au XVe siècle »
+(Reconquista), « après la mort de Möngke » compté comme une 2e mort, Adoua / Fachoda « faux », question finale « inventée ».

@@ -502,6 +502,62 @@ def passages_de(etapes_, articles, place=9000):
     return "\n\n".join(dict.fromkeys(out))
 
 
+CONTINENTS = {"asie", "europe", "afrique", "amerique", "mediterranee", "orient", "occident", "terre", "monde", "nord", "sud", "noel", "guerre", "seconde", "premiere"}
+PEUPLE = re.compile(r"(?:ains?|iens?|eens?|ais|ois)$")
+
+
+def promesses(sujet):
+    """Les noms propres que l'accroche préparée promet (« de Delhi à Damas »), sans ceux du titre, les continents ni une simple comparaison."""
+    from . import plan
+    a = re.sub(r"\b(?:avant|après|comme|que) (?:[A-ZÀ-Ý][\wà-ÿ'’-]+ ?)+", "", str(sujet.get("accroche") or ""))
+    return sorted(n for n in plan._noms(a) - plan._noms("x " + str(sujet.get("titre") or "")) - CONTINENTS if not PEUPLE.search(n) or n in ("calais", "beauvais"))
+
+
+def nomme(f, nom):
+    return bool(re.search(rf"\b{re.escape(nom)}\b", plat(f["fait"])))
+
+
+def tenir_la_promesse(sujet, dossier, articles, journal=print, demander=None):
+    """(01/01, Tamerlan : « de Delhi à Damas », et Delhi jamais racontée) Cherche le fait qui montre chaque nom de l'accroche.
+    Un trajet promis (« de Delhi à Damas ») introuvable dans les sources : l'accroche est retirée (l'IA en écrira une autre) ; un simple décor
+    (« un village du Tibre ») ne la retire pas. Renvoie le sujet à utiliser."""
+    faits, accroche = de(dossier), str(sujet.get("accroche") or "")
+    manque = [n for n in promesses(sujet) if not any(nomme(f, n) and f.get("annee") is not None for f in faits)]
+    if not manque or not faits:
+        return sujet
+    if dossier.get("promesse_cherchee") != accroche:
+        blocs, place = [], 9000
+        for a in articles or []:
+            ph = _phrases(a.get("texte"))
+            for i, p in enumerate(ph):
+                if any(re.search(rf"\b{re.escape(n)}\b", plat(p)) for n in manque) and place > 0:
+                    blocs.append(f"[{a.get('titre') or ''}] " + " ".join(ph[max(0, i - 1):i + 2]))
+                    place -= len(blocs[-1])
+        if blocs:
+            d, qui = (demander or ia.demander_json)(
+                CONSIGNE, f"SUJET : {sujet.get('titre')}\nL'ACCROCHE DE LA VIDÉO : {accroche}\nIL MANQUE UN FAIT DATÉ POUR CHACUN DE CES NOMS, cité dans la phrase du fait : "
+                f"{', '.join(manque)}\nARTICLES :\n" + "\n\n".join(dict.fromkeys(blocs)), temperature=0.1, max_tokens=3000, journal=lambda *a: None,
+                grand=True, seulement_grands=True)
+            neufs = []
+            for x in (d.get("faits") if isinstance(d, dict) else None) or []:
+                f, _ = _valable(x, articles)
+                if f and f["annee"] is not None and any(nomme(f, n) for n in manque) and not redite(
+                        f["fait"], [g["fait"] for g in faits + neufs if any(nomme(f, n) and nomme(g, n) for n in manque)], 0.75):      # prendre Delhi n'est pas prendre Damas
+                    neufs.append(f)
+            for f in juger(neufs, journal, (qui.split(":")[0],), demander):
+                f["n"] = max(g["n"] for g in dossier["faits"]) + 1
+                dossier["faits"].append(f)
+                journal(f"  🤝 fait promis par l'accroche : {f['annee']} « {f['fait']} »")
+        dossier["promesse_cherchee"] = accroche
+        manque = [n for n in manque if not any(nomme(f, n) and f.get("annee") is not None for f in de(dossier))]
+    trajet = plat(" ".join(" ".join(m) for m in re.findall(r"\bde l?['’]?([A-ZÀ-Ý][\wà-ÿ-]+) (?:à|jusqu'à) l?['’]?([A-ZÀ-Ý][\wà-ÿ-]+)", accroche)))
+    manque = [n for n in manque if n in trajet]
+    if not manque:
+        return sujet
+    journal(f"  🤝 accroche retirée, rien de prouvé sur {', '.join(manque)} : « {accroche} »")
+    return dict(sujet, accroche="")
+
+
 def preparer(sujet, articles, format_, journal=print, demander=None, dossier=None):
     """Liste des faits prouvés, numérotés à partir de 1. Lève AucuneIA si aucune IA n'a pu répondre une seule fois."""
     from . import gemma

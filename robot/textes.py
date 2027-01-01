@@ -66,6 +66,10 @@ def ranger(sujet, format_, script, porte, dossier, journal=print, attente=""):
              note=(porte or {}).get("note"), par=(porte or {}).get("par"), auteur=((script or {}).get("_recit") or {}).get("auteur"),
              reproches=(porte or {}).get("reproches") or [], texte=[p.get("ecrit") for p in (script or {}).get("phrases") or []],
              dossier=dossier, script=script if bon or attente else None)
+    # (01/01) le compteur général garde les échecs des anciennes règles : chaque version du plan a aussi son 1er résultat
+    v, d["premiers"] = str((dossier or {}).get("plan_v") or ""), dict(avant.get("premiers") or {})
+    if v and v not in d["premiers"] and (porte or {}).get("premier_coup") is not None:
+        d["premiers"][v] = bool(porte["premier_coup"])
     contenu = json.dumps(d, ensure_ascii=False, default=str)
 
     def appliquer():
@@ -91,6 +95,19 @@ def _tout_est_dans_le_fait(p, script):
     return bool(L and mots) and mots <= FT._racines(FT.MEMES_SENS(" ".join(f"{f['fait']} {f.get('preuve') or ''}" for f in L)))
 
 
+def _reproche_sans_valeur(f, ph, script):
+    """(01/01) Le juge parle de mémoire : une QUESTION n'est ni fausse ni inventée ; « Adoua » et « Fachoda » sont les formes françaises d'Adwa et Fashoda."""
+    import difflib
+    from .faits import plat
+    i = _phrase(f, len(ph))
+    if f.get("type") not in ("faux", "invente") or i is None:
+        return False
+    if i == len(ph) - 1 and "?" in ph[i]["ecrit"]:
+        return True
+    m = re.search(r"['«\"“]\s*([^'»\"”]{3,40}?)\s*['»\"”],? (?:et )?(?:pas|non|au lieu de) ['«\"“]\s*([^'»\"”]{3,40}?)\s*['»\"”]", str(f.get("explication") or ""))
+    return bool(m and not re.search(r"\d", m.group(0)) and difflib.SequenceMatcher(None, plat(m.group(1)), plat(m.group(2))).ratio() >= 0.6)
+
+
 def juger(script, articles, format_, journal=print, demander=None):
     """Note finale par une autre IA que l'auteur. Lève AucuneIA si personne ne peut juger : jamais un texte non jugé."""
     from . import chronologie as CH, plan, recit
@@ -104,7 +121,7 @@ def juger(script, articles, format_, journal=print, demander=None):
         faits_ = {p["fait"] for p in (script.get("_dossier") or {}).get("faits") or [] if isinstance(p, dict) and p.get("fait")}
         accroche = (script.get("_dossier") or {}).get("accroche") or None      # préparée et relue d'avance (« un officier corse inconnu »)
         # la phrase exacte d'un fait prouvé (retrouvée mot pour mot dans la source) ne peut pas être « fausse » ni « inventée »
-        graves = [f for f in fautes if f.get("type") in recit.FAUTES_GRAVES
+        graves = [f for f in fautes if f.get("type") in recit.FAUTES_GRAVES and not _reproche_sans_valeur(f, ph, script)
                   and not (f["type"] in ("faux", "invente") and _phrase(f, len(ph)) is not None and ph[_phrase(f, len(ph))]["ecrit"] == accroche)
                   and not (f["type"] in ("faux", "invente") and (i := _phrase(f, len(ph))) is not None and (ph[i]["ecrit"] in faits_ or _tout_est_dans_le_fait(ph[i], script)))]
         regles = [f for f in CH.problemes(script, articles, format_) if f["grave"] and f["code"] not in CH.POUR_LA_REECRITURE]
@@ -158,7 +175,10 @@ def ecrire(sujet, articles, format_, B=None, journal=print, dossier=None, premie
     if premier is not None and dossier.get("plan") and dossier.get("plan_v") != plan.VERSION:
         premier = None                                   # écrit d'après un plan d'avant : réécrit avec les mêmes faits prouvés
     def planifier():
+        nonlocal sujet
         try:
+            if format_ == "histoire":
+                sujet = P.avec_ia(lambda: plan.FT.tenir_la_promesse(sujet, dossier, articles, journal), journal)
             plan.FT.dater(dossier, articles, journal)
             P.avec_ia(lambda: plan.construire(sujet, dossier, format_, journal, exiger=True), journal)
         except P.IAEpuisees as e:
@@ -215,6 +235,13 @@ def bilan():
     return dict(prets=sum(1 for d in tous() if d["statut"] == "pret"), juges=len(L), premier_coup=sum(1 for d in L if d["premier_coup"]))
 
 
+def bilan_version():
+    """(bons du premier coup, jugés) avec les règles actuelles du plan."""
+    from . import plan
+    L = [d["premiers"][str(plan.VERSION)] for d in tous() if str(plan.VERSION) in (d.get("premiers") or {})]
+    return sum(L), len(L)
+
+
 def a_preparer():
     """Les sujets à écrire : les textes finis qui attendent leur note, puis de nouveaux sujets seulement si la réserve n'est pas complète, puis les refusés."""
     from . import niches
@@ -260,7 +287,7 @@ def passage(minutes, journal=print, seulement=None):
             traceback.print_exc()
             journal(f"  ⚠️ « {sujet['titre']} » : {str(e)[:160]}")
     b = bilan()
-    journal(f"📚 réserve : {b['prets']} texte(s) prêt(s) ; bons du premier coup : {b['premier_coup']} sur {b['juges']}")
+    journal(f"📚 réserve : {b['prets']} texte(s) prêt(s) ; bons du premier coup : {b['premier_coup']} sur {b['juges']} ; avec les règles actuelles : {' sur '.join(map(str, bilan_version()))}")
     return prets
 
 
