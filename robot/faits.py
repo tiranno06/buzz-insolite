@@ -266,7 +266,8 @@ def _raconte(fait, annee, etape, sujet=""):
         return False
     a, b = (_racines(MEMES_SENS(x)) for x in (texte, fait))
     a = a - _racines(sujet) - COMMUNS_ETAPE
-    return bool(a) and len(a & b) >= max(1, math.ceil(len(a) * 0.4))
+    # (02/01, Mongols) « Tokhta de la Horde d'or envoie 20 000 hommes », sans date, pris pour l'étape « 1391 : Tamerlan bat la Horde d'or »
+    return bool(a) and len(a & b) >= max(1, math.ceil(len(a) * (0.6 if an is not None and annee is None else 0.4)))
 
 
 def MEMES_SENS(t):
@@ -892,7 +893,9 @@ def allonger(script, duree, voulue, journal=print):
             break
         if script.get("format") == "histoire" and dits:  # (28/12, Napoléon : les Cent-Jours après Waterloo) d'abord ceux dont la place est sûre
             ajoutes = {n for p in ph if p.get("ajout") for n in numeros(p)}
-            L = PL.completer(L, dits + [g for g in de(script.get("_dossier")) if g["n"] in ajoutes], script.get("titre") or "", 99) or L
+            L = PL.completer(L, dits + [g for g in de(script.get("_dossier")) if g["n"] in ajoutes], script.get("titre") or "", 99) or (L if duree(ph) < voulue - 5 else [])
+            if not L:                                    # (02/01, Mongols) « L'unification des Mongols a eu lieu en 1206 » redisait la phrase d'avant
+                break
         f = L[0]
         k = place_de(script, f)
         if script.get("format") != "histoire" and len(ph) > 4:

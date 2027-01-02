@@ -2967,3 +2967,8 @@ quatre sont refusés ; seul l'Empire espagnol est gardé (petite réserve : Char
 nom), Riazan, L'Anse aux Meadows et la Sicile sûrs alors que la source dit « aurait » ou « seems to have », Bretagne au lieu de la région de Nantes, Delhi promise et jamais racontée, citoyens
 romains rangés après l'an 180 (l'IA qui range ne voyait pas la source des faits sans date : elle la voit). Fausses alertes retirées : 7 fautes « raconté APRÈS 1450 » pour « au XVe siècle »
 (Reconquista), « après la mort de Möngke » compté comme une 2e mort, Adoua / Fachoda « faux », question finale « inventée ».
+
+**02/01/2027** : règles v7 : 5 textes sur 7 acceptés du premier coup par la porte (8/10), mais un seul (Vikings) gardé à la relecture à la main. Les faits sont justes, c'est leur ORDRE qui ne l'est
+pas : Cent-Jours après Waterloo (même année, mois inconnu), Ispahan (1387, sans date dans la source) après Delhi (1398). `plan._dater_pour_ranger` pose la question à part. Aussi : phrases trop
+courtes, complétées par des faits bruts hors du plan (« L'unification des Mongols a eu lieu en 1206 ») : longueur demandée dans la consigne, ajout seulement si sa place est sûre ; Tokhta pris pour
+une étape clé ; « officiellement » pour « traditionnellement » ; un roi portugais avec deux noms ; la Chine refusée 5 fois pour une fausse « 2e mort » (on cache la mort de l'empereur).

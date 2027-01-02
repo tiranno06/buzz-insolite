@@ -413,7 +413,7 @@ def problemes(script, articles=(), format_="histoire"):
         # (01/01, Mongols) « Après la mort de Möngke, Hulagu se retire » : un repère, pas une 2e mort ; l'Empire timouride n'est pas l'Empire moghol
         dit = str(p.get("ecrit") or "") if not suivi else re.sub(r"\b(?:après|avant|depuis|à|dès) (?:la |sa |le |son )(?:mort|naissance|fondation|sacre|couronnement|chute|décès)\b", " ", str(p.get("ecrit") or ""), flags=re.I)
         for ev in evenement(dit):
-            for nom in personnes(p.get("ecrit")) - ({"empire", "royaume", "republique", "dynastie", "etat"} if suivi else set()) | ({f"an {a}"} if a is not None and ev in ("mort", "naissance") else set()):
+            for nom in personnes(p.get("ecrit")) - ({"empire", "royaume", "republique", "dynastie", "etat"} if suivi else set()) | ({f"an {a}"} if a is not None and not suivi and ev in ("mort", "naissance") else set()):
                 if (ev, nom) in vus and vus[(ev, nom)] != i:
                     faute(i, "evenement_double", f"« {ev} » de {nom.title()} déjà raconté(e) phrase {vus[(ev, nom)]}")
                     break

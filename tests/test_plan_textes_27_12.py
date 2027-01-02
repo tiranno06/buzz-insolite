@@ -597,5 +597,73 @@ class Essai0101(unittest.TestCase):
         self.assertEqual(recit._preuves_du_plan(dict(phrases=[])), "")
 
 
+class Essai0201(unittest.TestCase):
+    """Relecture des textes du 2 janvier : faits justes, mais mal rangés."""
+
+    @staticmethod
+    def ia_(ordre, dates, annees=None):
+        return lambda consigne, *a, **k: (dict(dates=dates) if consigne is plan.CONSIGNE_DATES else dict(ordre=ordre, annees=annees or {}), "x")
+
+    def test_ispahan_avant_delhi(self):
+        L = [fait(1, 1366, "Tamerlan prend Samarcande."), fait(2, 1398, "Ses troupes pillent Delhi."), fait(3, None, "Le conquérant massacre les habitants d'Ispahan."),
+             fait(4, 1405, "Le vieux chef meurt à Otrar.")]
+        P = plan._choix_histoire(L, dict(titre="x"), self.ia_([1, 2, 3, 4], [dict(n=3, annee=1387, mois=11)]))
+        self.assertEqual([f["n"] for f in P], [1, 3, 2, 4])
+        self.assertIsNone(L[2]["annee"])                         # jamais dite
+        P = plan._choix_histoire(L, dict(titre="x"), self.ia_([1, 2, 3, 4], [dict(n=3, annee=None, mois=None)]))
+        self.assertEqual([f["n"] for f in P], [1, 2, 3, 4])      # pas sûr : l'ordre proposé reste
+
+    def test_les_cent_jours_avant_waterloo(self):
+        L = [fait(17, 1814, "Il abdique une première fois."), dict(fait(18, 1815, "La bataille de Waterloo se déroule en Belgique."), jour=618),
+             fait(20, 1815, "Napoléon reprend le contrôle de la France pendant cent jours.")]
+        P = plan._choix_histoire(L, dict(titre="x"), self.ia_([17, 18, 20], [dict(n=20, annee=1815, mois=3)]))
+        self.assertEqual([f["n"] for f in P], [17, 20, 18])
+        P = plan._choix_histoire(L, dict(titre="x"), self.ia_([17, 18, 20], [dict(n=20, annee=1799, mois=3)]))
+        self.assertEqual([f["n"] for f in P], [17, 18, 20])      # une autre année que la source : ignoré
+
+    def test_sans_ia_l_ordre_reste(self):
+        def demander(consigne, *a, **k):
+            if consigne is plan.CONSIGNE_DATES:
+                raise ia.AucuneIA("x")
+            return dict(ordre=[1, 2]), "x"
+        L = [fait(1, 1366, "Tamerlan prend Samarcande."), fait(2, None, "Il massacre les habitants d'Ispahan.")]
+        self.assertEqual([f["n"] for f in plan._choix_histoire(L, dict(titre="x"), demander)], [1, 2])
+
+    def test_empire_fonde_une_seule_fois(self):
+        L = [fait(2, 1206, "Temüjin prend le titre de Gengis Khan."), fait(5, None, "Gengis Khan fonde l'Empire mongol."), fait(6, 1209, "Ses cavaliers envahissent la Chine.")]
+        P = plan._choix_histoire(L, dict(titre="x"), self.ia_([2, 5, 6], [dict(n=5, annee=1206, mois=None)]))
+        self.assertEqual([f["n"] for f in P], [2, 6])
+
+    def test_ornements_absents_de_la_source(self):
+        f = fait(1, -509, "La République romaine commence traditionnellement en 509 avant Jésus-Christ.")
+        self.assertEqual(plan.nettoyer("La République romaine commence officiellement en 509 av. J.-C.", 2, f, "histoire"), "La République romaine commence en 509 av. J.-C.")
+        f = fait(14, 1236, "Les Castillans prennent la ville de Cordoue en 1236.")
+        self.assertEqual(plan.nettoyer("Les chevaliers castillans s'emparent de Cordoue avec une immense fierté.", 2, f, "histoire"), "Les chevaliers castillans s'emparent de Cordoue.")
+        f = fait(4, -265, "Rome détruit la cité étrusque de Volsinii.")
+        self.assertIn("invente un lien", plan.defaut("Rome contre-attaque et détruit la cité étrusque de Volsinii.", f))
+
+    def test_un_roi_un_seul_nom(self):
+        import re
+        t = "Afonso Henriques, puis Alfonso Henriques, Afonso III de Portugal et Kubilaï Khan."
+        for ancien, nom in plan.UN_SEUL_NOM:
+            t = re.sub(rf"\b{ancien}\b", nom, t)
+        self.assertEqual(t, "Alphonse Henriques, puis Alphonse Henriques, Alphonse III de Portugal et Kubilai Khan.")
+
+    def test_tokhta_n_est_pas_une_etape(self):
+        from robot import faits
+        self.assertFalse(faits._raconte("Tokhta de la Horde d'or envoie 20 000 hommes.", None, (1391, "Tamerlan bat la Horde d'Or")))
+
+    def test_la_mort_cachee_n_est_pas_une_deuxieme_mort(self):
+        from robot import chronologie as CH
+        s = dict(format="histoire", titre="x", _dossier=dict(plan=[1, 2]), phrases=[
+            dict(ecrit="Un roi avale six royaumes."), dict(ecrit="Qin Shi Huang meurt en cherchant un élixir d'immortalité.", annee=-210, fait=[1]),
+            dict(ecrit="Zhao Gao et Li Si cachent la mort de l'empereur.", annee=-210, fait=[2]), dict(ecrit="Et toi ? Dis-le en commentaire !")])
+        self.assertNotIn("evenement_double", {f["code"] for f in CH.problemes(s, [], "histoire")})
+
+    def test_la_longueur_est_demandee(self):
+        d = dict(faits=[fait(n, 1000 + n, f"Le roi numéro {n} gagne.") for n in range(1, 17)], plan=list(range(1, 17)))
+        self.assertIn("LONGUEUR : ", plan.consigne(d, "histoire"))
+
+
 if __name__ == "__main__":
     unittest.main()

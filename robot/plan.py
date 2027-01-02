@@ -27,6 +27,11 @@ qu'un enfant de 12 ans ne comprendrait pas (une bulle du pape, une clause de tra
 suit. Pour chaque fait choisi marqué « sans date », donne aussi l'année où il se passe (négative avant Jésus-Christ), si tu en es sûr : elle sert SEULEMENT à le
 ranger, elle n'est jamais dite. Réponds en JSON : {"ordre": [numéros des faits], "annees": {"numéro d'un fait sans date": année}}"""
 
+CONSIGNE_DATES = """On te donne des faits d'histoire avec la phrase de la source. Pour chacun, dis QUAND il a eu lieu : l'année (négative avant Jésus-Christ) et le
+mois (1 à 12). Ces dates servent seulement à ranger les faits, elles ne seront jamais dites. Si l'année est déjà donnée, garde-la et cherche le mois. Un état
+qui dure commence à son début. Tu n'es pas sûr de l'année ou du mois : null, ne devine jamais.
+Réponds en JSON : {"dates": [{"n": numéro du fait, "annee": année ou null, "mois": mois ou null}]}"""
+
 CONSIGNE_PHRASES = """Tu corriges QUELQUES phrases d'une vidéo TikTok en français. Pour chaque case demandée, écris UNE phrase qui raconte SON fait et
 rien d'autre : 6 à 16 mots, sujet et verbe conjugué, mots simples, présent de narration (conditionnel pour une conséquence imaginée). Aucun
 chiffre, nom ou date qui ne soit pas dans le fait. Elle s'enchaîne avec la phrase d'avant et celle d'après, sans les répéter.
@@ -34,7 +39,7 @@ Réponds en JSON : {"phrases": [{"case": numéro, "ecrit": "la phrase"}]}"""
 
 
 # ------------------------------------------------------------------ 1. choisir les faits et leur ordre, sans IA pour l'Histoire
-ACCESSION = re.compile(r"\b(?:titre de|nomme|proclame|elu|couronne|sacre|devient (?:khan|roi|reine|empereur|sultan|pape|calife|consul)|accede au|monte sur le trone)")
+ACCESSION = re.compile(r"\b(?:titre de|nomme|proclame|elu|couronne|sacre|devient (?:khan|roi|reine|empereur|sultan|pape|calife|consul)|accede au|monte sur le trone|fonde l.empire)")
 
 
 def _meme_evenement(f, g, titre=""):
@@ -77,7 +82,9 @@ PRUDENT = re.compile(r"\benviron\b|\bprès de\b|\bpresque\b|jusqu['’]à (?=\d|
 QUANTITE = re.compile(r"\b(?:millions?|milliers?|mille)\b|\d[\d \u202f\xa0]{4,}|\d+ ?%", re.I)
 # un même personnage n'a qu'un nom dans la vidéo (la page anglaise dit Timur, la française Tamerlan)
 # (01/01, « Tamerlan rejoint Tughlugh Tamerlan ») un nom de famille plus long (Tughlugh Timur, Timur Shah) est celui d'un AUTRE
-UN_SEUL_NOM = ((r"Genghis Khan", "Gengis Khan"), (r"(?<!Tughlugh )(?<!Tughluq )(?<!Qutlugh )Timur(?: Lang| Leng)?(?! [A-ZÀ-Ý])", "Tamerlan"), (r"Octavian", "Octave"))
+UN_SEUL_NOM = ((r"Genghis Khan", "Gengis Khan"), (r"(?<!Tughlugh )(?<!Tughluq )(?<!Qutlugh )Timur(?: Lang| Leng)?(?! [A-ZÀ-Ý])", "Tamerlan"), (r"Octavian", "Octave"),
+               # (02/01, Reconquista) « Afonso Henriques devient le premier roi », puis « Alphonse Henriques consolide sa couronne »
+               (r"(?:Afonso|Alfonso|Alfonse) (?=Henriques|[IVX]+\b)", "Alphonse "), (r"(?:Kublai|Khubilai|Kubilaï|Koubilaï) Khan", "Kubilai Khan"))
 
 
 # (01/01, Tamerlan) « selon la tradition, Tamerlan AURAIT atteint Riazan » raconté comme un fait sûr
@@ -159,7 +166,35 @@ def _rang(f, annees, datees):
 
 
 # (31/12, Vikings) « les assaillants ne s'arrêtent pas là et remontent la Garonne » : un lien entre deux faits que la source ne fait pas
-LIEN = re.compile(r"ne s['’]arrêt\w+ pas là|\baussitôt\b|dans la foulée|immédiatement|\ble lendemain\b|\bsans attendre\b", re.I)
+LIEN = re.compile(r"ne s['’]arrêt\w+ pas là|\baussitôt\b|dans la foulée|immédiatement|\bcontre-attaque|\ble lendemain\b|\bsans attendre\b", re.I)
+
+
+def _dater_pour_ranger(pris, sujet, annees, demander=None):
+    """(02/01) Ispahan (1387) racontée après Delhi (1398), les Cent-Jours après Waterloo : une question à part pour les seuls faits dont la place n'est pas
+    sûre. Complète `annees`, renvoie {n: rang dans l'année, 100 × mois}. Aucune IA libre : l'ordre proposé reste."""
+    def douteux(f):
+        return f.get("annee") is None or not _jour(f) and any(g is not f and g.get("annee") == f["annee"] for g in pris)
+    L, mois = [f for f in pris if douteux(f)], {}
+    if not L:
+        return mois
+    t = f"SUJET : {sujet.get('titre')}\n\n" + "\n".join(
+        f"F{f['n']} [{f['annee'] if f.get('annee') is not None else 'sans année'}] {f['fait']} (source : {str(f.get('preuve') or '')[:260]})" for f in L)
+    try:
+        d, _ = (demander or ia.demander_json)(CONSIGNE_DATES, t, temperature=0.0, max_tokens=2000, journal=lambda *a: None, grand=True)
+    except ia.AucuneIA:
+        return mois
+    connus = {f["n"]: f for f in L}
+    for x in (d.get("dates") if isinstance(d, dict) else None) or []:
+        f = connus.get(int(re.sub(r"\D", "", str(x.get("n"))) or 0)) if isinstance(x, dict) else None
+        if not f or not re.fullmatch(r"-?\d{1,4}", str(x.get("annee"))):
+            continue
+        if f.get("annee") is None:
+            annees[str(f["n"])] = int(x["annee"])
+        elif f["annee"] != int(x["annee"]):
+            continue                                     # il parle d'autre chose : son mois ne vaut rien
+        if re.fullmatch(r"\d{1,2}", str(x.get("mois"))) and 1 <= int(x["mois"]) <= 12:
+            mois[f["n"]] = 100 * int(x["mois"]) + 15
+    return mois
 
 
 def _choix_histoire(faits, sujet, demander=None):
@@ -171,10 +206,18 @@ def _choix_histoire(faits, sujet, demander=None):
         + (f" (source : {str(f.get('preuve') or '')[:260]})" if f.get("annee") is None and f.get("preuve") else "") for f in faits)
     d, _ = (demander or ia.demander_json)(CONSIGNE_CHOIX, t, temperature=0.2, max_tokens=2500, journal=lambda *a: None, grand=True, seulement_grands=True)
     datees = [f["annee"] for f in faits if f.get("annee") is not None]
-    groupes, pris = [], []                               # [fait daté, puis les faits sans date qui le suivent]
+    groupes, pris, choisis = [], [], []                  # [fait daté, puis les faits sans date qui le suivent]
     for n in dict.fromkeys(int(re.sub(r"\D", "", str(x)) or 0) for x in (d.get("ordre") if isinstance(d, dict) else None) or []):
         f = connus.get(n)
-        if not f or len(pris) >= CASES["histoire"] or any(_meme_evenement(f, g, sujet.get("titre") or "") for g in pris):
+        if f and len(choisis) < CASES["histoire"] and not any(_meme_evenement(f, g, sujet.get("titre") or "") for g in choisis):
+            choisis.append(f)
+    if not isinstance(d, dict) or not isinstance(d.get("annees"), dict):
+        d = dict(d if isinstance(d, dict) else {}, annees={})
+    mois = _dater_pour_ranger(choisis, sujet, d["annees"], demander)
+    quand = lambda f: dict(f, annee=_rang(f, d["annees"], datees))  # noqa: E731
+    jour = lambda f: _jour(f) or mois.get(f["n"])  # noqa: E731
+    for f in choisis:                                    # « fonde l'Empire mongol », sans date, et « prend le titre de Gengis Khan », en 1206
+        if any(_meme_evenement(quand(f), quand(g), sujet.get("titre") or "") for g in pris):
             continue
         pris.append(f)
         if _rang(f, d.get("annees"), datees) is not None:
@@ -197,7 +240,7 @@ def _choix_histoire(faits, sujet, demander=None):
     for _ in groupes:
         for i in range(len(groupes) - 1):
             a, b = groupes[i][0], groupes[i + 1][0]
-            if rang(groupes[i]) == rang(groupes[i + 1]) and (_jour(a) or 0) > (_jour(b) or 999999):
+            if rang(groupes[i]) == rang(groupes[i + 1]) and (jour(a) or 0) > (jour(b) or 999999):
                 groupes[i], groupes[i + 1] = groupes[i + 1], groupes[i]
     return [f for g in groupes for f in g]
 
@@ -250,7 +293,7 @@ def _ordre_et_si(faits, sujet, journal, demander=None):
     return sorted(_choisir(faits, CASES["et_si"], sujet.get("titre") or ""), key=lambda f: f["n"])
 
 
-VERSION = 7                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
+VERSION = 8                 # (28/12) un plan fait par une version plus ancienne est refait, avec les mêmes faits prouvés
 
 
 def construire(sujet, dossier, format_, journal=print, demander=None, exiger=False):
@@ -325,6 +368,9 @@ def consigne(dossier, format_):
          # (31/12) la 2e phrase libre (« Les Vikings pillent, attaquent et fondent… ») était critiquée dans presque tous les textes : elle résumait la suite
          "il n'y a PAS de case 1 : après l'accroche, la case 2 entre tout de suite dans l'histoire, sans résumer la suite"
          if format_ == "histoire" else "case 1 : le choc : l'accroche préparée, ou un fait vrai et étonnant de la liste"]
+    if format_ == "histoire":                            # (02/01) des phrases de 8 mots : texte trop court, complété par des faits bruts hors du plan
+        mots = int((62 - 1.6 - 0.18 * combien) * 3.5)
+        t.append(f"LONGUEUR : {mots} à {mots + 25} mots EN TOUT, soit {round(mots / combien)} à 15 mots par phrase")
     if dossier.get("accroche"):
         t[1 if format_ == "histoire" else 2] = f"case {0 if format_ == 'histoire' else 1} : mot pour mot « {dossier['accroche']} »"
     gens, vus = [x for x in dossier.get("personnes") or [] if isinstance(x, dict) and x.get("nom") and x.get("qui")], set()
@@ -353,6 +399,7 @@ def sans_date(k, f):
     return k % 2 == 1 and not jour_de(f["fait"])
 
 
+ORNEMENT = re.compile(r"\s(?:officiellement|fièrement|soudain(?:ement)?|durement|sans (?:aucune )?pitié|avec (?:une )?(?:immense|grande|farouche) [a-zà-ÿ]+)\b", re.I)
 QUEUE = re.compile(r",\s+(?:en\s+)?(?!pendant|avant|devant|durant|cependant|maintenant|autant|pourtant)[a-zà-ÿ]{3,}ant\b[^,.!]*(?=[.!]$)")
 
 
@@ -375,6 +422,11 @@ def nettoyer(e, k, f, format_):
         if CH.a_un_verbe(debut) and CH.a_un_verbe(suite) and re.match(r"(?:s['’]|se |y |en |l['’]|le |la |les )?[a-zà-ÿ]+(?:e|ent|t|d|s)\b", suite) \
                 and not FT._racines(FT.MEMES_SENS(suite)) & source and len(debut.split()) >= 5:
             e = debut
+    if format_ == "histoire":                            # (02/01) « commence OFFICIELLEMENT en 509 » quand la source dit « traditionnellement »
+        for m in reversed(list(ORNEMENT.finditer(e))):
+            if not FT._racines(m.group(0)) & FT._racines(f"{f['fait']} {f.get('preuve') or ''}"):
+                court = re.sub(r"\s+([.,])", r"\1", re.sub(r"\s+", " ", e[:m.start()] + " " + e[m.end():])).strip()
+                e = court if len(court.split()) >= 5 and CH.a_un_verbe(court) else e
     if format_ == "histoire" and sans_date(k, f):
         court = re.sub(r"^(?:Mais |Et )?[Ee]n (?:l'an )?\d{3,4}(?: av\. J\.-C\.)?, ", "", e)
         if len(court.split()) >= 5:
